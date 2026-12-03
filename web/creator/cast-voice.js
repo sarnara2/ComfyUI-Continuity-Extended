@@ -10,13 +10,15 @@ export const isCastVoiceReference = (asset) => typeof asset?.filename === "strin
   && (asset.kind === "audio" || asset.kind === "video" && asset.track === "sound");
 
 const rowKey = asset => asset.handle ? `handle:${asset.handle}` : `file:${asset.filename}`;
+export const castVoiceAssetKey = asset => asset?.handle && asset?.filename
+  ? "voice:" + JSON.stringify([asset.handle, asset.filename]) : "";
 function voiceTrim(asset) {
   const { start, end } = asset.trim ?? {};
   return Number.isFinite(start) && Number.isFinite(end) && start >= 0 && end > start ? { start, end } : null;
 }
 
 export function openCastVoice({ subject, getAssets, isCurrent = () => true, canApplyCandidate = true,
-  canEdit = () => true, onSelect, onRemove, onImport = null, returnFocus = null, onClose = null }) {
+  canEdit = () => true, onSelect, onRemove, onDelete = null, onImport = null, returnFocus = null, onClose = null }) {
   let closed = false, busy = false, page = 0, player = null, playingKey = "";
   let loading = null, previewUrl = null;
   let unmount = () => {};
@@ -169,9 +171,10 @@ export function openCastVoice({ subject, getAssets, isCurrent = () => true, canA
     const byHandle = new Map(present.map(asset => [asset.handle, asset]));
     // Old projects may still claim a missing handle. Leave it checked and removable.
     const active = new Set(voices);
+    const hidden = new Set(subject.voice_hidden ?? []);
     const rows = [...voices.map(handle => byHandle.get(handle) ?? { handle }),
-      ...present.filter(asset => !active.has(asset.handle))];
-    const attached = new Set(present.map(asset => asset.filename));
+      ...present.filter(asset => !active.has(asset.handle) && !hidden.has(castVoiceAssetKey(asset)))];
+    const attached = new Set(rows.map(asset => asset.filename));
     for (const asset of subject.voice_candidates ?? []) {
       if (isCastVoiceReference(asset) && !attached.has(asset.filename)) rows.push(asset);
     }
@@ -200,6 +203,12 @@ export function openCastVoice({ subject, getAssets, isCurrent = () => true, canA
       const play = remember("play:" + key, el("button", { class: "mmc-cast-voice-play", type: "button",
         onclick: () => togglePlayback(asset) }));
       playButtons.set(play, asset);
+      const removeLabel = t("Remove {name}", { name: title });
+      const remove = onDelete && remember("remove:" + key, el("button", {
+        class: "mmc-cast-voice-remove", type: "button", title: removeLabel, "aria-label": removeLabel,
+        disabled: !mutable,
+        onclick: () => change(() => onDelete(asset, editable, lifetime.signal), "remove:" + key),
+      }, [icon("close", 14)]));
       const row = el("div", { class: `mmc-cast-voice-item${applied ? " selected" : ""}` }, [
         el("label", { class: "mmc-cast-voice-choice" }, [apply,
           el("span", { class: "mmc-cast-voice-file" }, [el("strong", { text: title, title: asset.filename || title }),
@@ -208,7 +217,7 @@ export function openCastVoice({ subject, getAssets, isCurrent = () => true, canA
             valid && trim && el("span", { text: t("Configured range: {start}–{end} s", trim) }),
             valid && projectReferenceBadge(asset.filename),
           ]),
-        ]), applied && el("span", { class: "mmc-cast-voice-applied", text: t("Applied") }), play,
+        ]), applied && el("span", { class: "mmc-cast-voice-applied", text: t("Applied") }), play, remove,
       ]);
       return watchProjectReferenceReadout(row, [asset.filename], () => {
         const missing = !valid || missingProjectReference(asset.filename);

@@ -1,5 +1,9 @@
 // Voice controls share one vocabulary across all prompt editor contexts.
 const rows = [
+  ['Remove this voice reference from the current cast member. Other cast references are kept.',
+    '이 출연진의 목소리 참조를 제거합니다. 다른 출연진의 참조는 유지됩니다.',
+    'この出演者の音声参照を外します。他の出演者の参照は保持されます。',
+    '移除当前角色的声音参考。其他角色的参考会保留。'],
   ['Automatic name if blank', '비워두면 자동 이름', '空欄なら自動命名', '留空自动命名'],
   ['Voice generation settings', '음성 생성 설정', '音声生成設定', '语音生成设置'],
   ['Voice type', '목소리 유형', '声のタイプ', '声音类型'],

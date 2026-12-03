@@ -2005,6 +2005,8 @@ function parseSubjects(raw, family = DEFAULT_VIDEO_FAMILY) {
       ...(voiceOf(s).length ? { voice: voiceValue(voiceOf(s)) } : {}),
       ...(Array.isArray(s.voice_candidates) && s.voice_candidates.length
         ? { voice_candidates: voiceCandidates(s.voice_candidates) } : {}),
+      ...(Array.isArray(s.voice_hidden) && s.voice_hidden.length
+        ? { voice_hidden: [...new Set(s.voice_hidden.filter(key => typeof key === "string" && key.startsWith("voice:")))] } : {}),
       ...(replacesOf(s).length ? { replaces: replacesOf(s) } : {}),
       ...(s.replaces_what ? { replaces_what: String(s.replaces_what) } : {}),
       ...(s.replacement_reference_only === true ? { replacement_reference_only: true } : {}),

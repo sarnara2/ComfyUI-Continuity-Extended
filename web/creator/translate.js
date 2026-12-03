@@ -6,6 +6,7 @@ import { chosenModel, withRefineOwner } from "./refine.js";
 import { run as runJob } from "./queue.js";
 import { compiledTagNodes } from "./compiled-tags.js";
 import { attachPromptChipLayout } from "./technique-chip-layout.js";
+import { personalPromptResultEditor } from "./personal-prompt-insert.js";
 import { translationSource } from "./translation-state.js";
 import { translationSettings, openTranslationSettings } from "./translation-settings.js";
 import { localizeDiagnostic } from "./server-messages.js";
@@ -317,12 +318,13 @@ export class TranslationPanel {
           },
         });
         this.prompt.root.classList.add("mmc-translated-text");
+        this.promptEditor = personalPromptResultEditor(this.prompt.root,
+          this.readOnly ? null : this.prompt.libraryButton);
       }
       this.prompt.root.setAttribute("aria-label", `${t("Translated")} · ${target.field}`);
       this.prompt.setValue(record.text ?? "");
-      body = this.prompt.root;
-      body.hidden = !this.readOnly && record.collapsed === true;
-      if (this.prompt.libraryButton && !body.hidden) head.querySelector(".mmc-translation-actions").prepend(this.prompt.libraryButton);
+      body = this.promptEditor;
+      this.prompt.root.hidden = body.hidden = !this.readOnly && record.collapsed === true;
       if (body.hidden) this.prompt.closeMenu();
     } else {
       this.chipLayout ??= attachPromptChipLayout(this.root);
@@ -339,7 +341,7 @@ export class TranslationPanel {
 
   releasePrompt() {
     this.prompt?.dispose();
-    this.prompt = null; this.promptRecord = null;
+    this.prompt = null; this.promptEditor = null; this.promptRecord = null;
   }
 
   destroy() {

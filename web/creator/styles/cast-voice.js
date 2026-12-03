@@ -15,8 +15,9 @@ export const css = `
 .mmc-cast-voice-note { color:var(--mmc-dim); font-size:calc(12px * var(--mmc-type)); line-height:1.6; margin:0; }
 .mmc-cast-voice-choice { display:flex; gap:12px; align-items:center; min-width:0; flex:1; cursor:pointer; }
 .mmc-cast-voice-choice input { flex:none; width:17px; height:17px; accent-color:var(--mmc-blue); }
-.mmc-cast-voice-play { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; border:1px solid var(--mmc-line-2); background:var(--mmc-surface); color:var(--mmc-text); cursor:pointer; flex:none; }
-.mmc-cast-voice-play:disabled { opacity:.4; cursor:default; }
+.mmc-cast-voice-play,.mmc-cast-voice-remove { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; border:1px solid var(--mmc-line-2); background:var(--mmc-surface); color:var(--mmc-text); cursor:pointer; flex:none; }
+.mmc-cast-voice-remove:hover:not(:disabled) { border-color:var(--mmc-bad,#e98b82); color:var(--mmc-bad,#e98b82); }
+.mmc-cast-voice-play:disabled,.mmc-cast-voice-remove:disabled { opacity:.4; cursor:default; }
 .mmc-cast-voice-dialog :is(button,input):focus-visible { outline:2px solid var(--mmc-blue); outline-offset:2px; }
 .mmc-cast-voice-file { display:flex; flex-direction:column; gap:5px; min-width:0; flex:1; font-size:calc(13px * var(--mmc-type)); }
 .mmc-cast-voice-file>span { color:var(--mmc-dim); font-size:calc(12px * var(--mmc-type)); overflow-wrap:anywhere; }

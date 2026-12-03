@@ -69,7 +69,7 @@ import * as S from "./state.js";
 import { WearsPanel } from "./wears.js";
 import { openReplacementAnnotation } from "./replacement-annotation.js";
 import { openCastPresets } from "./cast-presets.js";
-import { openCastVoice, isCastVoiceReference } from "./cast-voice.js";
+import { openCastVoice, isCastVoiceReference, castVoiceAssetKey } from "./cast-voice.js";
 import { openReferenceFieldHelp, referencePromptRow } from "./reference-fields.js";
 import { personalPromptField } from "./personal-prompt-field.js";
 import { unwrapTechniques } from "./technique-syntax.js";
@@ -2240,11 +2240,53 @@ export class CastShelf {
     ]);
   }
 
+  forgetVoiceExclusions(subject, assets) {
+    if (!subject.voice_hidden?.length) return;
+    const keys = new Set(assets.map(castVoiceAssetKey));
+    const remaining = subject.voice_hidden.filter(key => !keys.has(key));
+    if (remaining.length) subject.voice_hidden = remaining;
+    else delete subject.voice_hidden;
+  }
+
+  requestVoiceRemoval(subject, asset, isAllowed, signal) {
+    const { filename, handle } = asset;
+    const key = castVoiceAssetKey(asset);
+    const findAsset = () => key ? this.getAssets().find(row => castVoiceAssetKey(row) === key) : null;
+    const hasVoice = () => Boolean(handle && S.voiceOf(subject).includes(handle));
+    const hasCandidate = () => Boolean(filename && subject.voice_candidates?.some(row => row.filename === filename));
+    const wasAttached = Boolean(findAsset()), wasVoice = hasVoice(), wasCandidate = hasCandidate();
+    const isCurrent = () => isAllowed() && this.canEdit() && this.getCast().includes(subject)
+      && (wasAttached || wasVoice || wasCandidate) && Boolean(findAsset()) === wasAttached
+      && hasVoice() === wasVoice && hasCandidate() === wasCandidate;
+    return removeReferenceFiles({
+      files: filename ? [filename] : [],
+      label: `@${subject.handle} · ${filename?.split(/[\\/]/).at(-1) || `@${handle}`}`,
+      scope: this.root, signal, isCurrent,
+      detail: t("Remove this voice reference from the current cast member. Other cast references are kept."),
+      keepPaths: () => referenceMediaPaths(this.getAssets(), this.getCast()),
+      detach: () => {
+        if (!isCurrent()) return false;
+        if (wasVoice) this.clearRole(subject, handle, "voice");
+        if (wasCandidate) {
+          const remaining = subject.voice_candidates.filter(row => row.filename !== filename);
+          if (remaining.length) subject.voice_candidates = remaining;
+          else delete subject.voice_candidates;
+        }
+        // Shared and explicitly registered assets remain in the project pool.
+        // Hide only this member's row while its exact handle/file still exists.
+        if (findAsset()) subject.voice_hidden = [...new Set([...(subject.voice_hidden ?? []), key])];
+        this.save();
+        return true;
+      },
+    });
+  }
+
   setVoiceReference(subject, asset) {
     if (this.canEdit() === false || !this.getCast().includes(subject)
         || !this.getAssets().includes(asset) || !isCastVoiceReference(asset)) return false;
     const old = S.voiceOf(subject);
     this.referenceRequests.delete(subject);
+    this.forgetVoiceExclusions(subject, [asset]);
     subject.voice = asset.handle;
     S.inheritTake(subject, "voice", asset);
     // Bind first; releasing the old claim cannot remove the new voice. The
@@ -2294,11 +2336,14 @@ export class CastShelf {
         this.clearRole(subject, handle, "voice");
         this.save();
       },
+      onDelete: (asset, isAllowed, signal) => this.requestVoiceRemoval(subject, asset, isAllowed, signal),
       onImport: this.addAsset && this.voiceFileIntake ? async (isAllowed, signal) => {
         const request = this.referenceRequest(subject);
         const isCurrent = () => isAllowed() && this.canEdit() && request();
         const files = await this.addAsset(subject, { voiceOnly: true, voiceCandidatesOnly: true, isCurrent, signal });
         if (!files?.length || !isCurrent()) return;
+        const imported = new Set(files.map(file => file.filename ?? file.path));
+        this.forgetVoiceExclusions(subject, this.getAssets().filter(asset => imported.has(asset.filename)));
         subject.voice_candidates = S.voiceCandidates([...(subject.voice_candidates ?? []), ...files]);
         this.save();
       } : null,
@@ -2477,6 +2522,7 @@ export class CastShelf {
         && S.voiceOf(subject).length >= S.CAST_VOICE_LIMIT) throw new Error(t(
       "Up to {max} voice references can be registered for one cast member.", { max: S.CAST_VOICE_LIMIT }));
     this.referenceRequests.delete(subject);
+    if (role === "voice") this.forgetVoiceExclusions(subject, this.getAssets().filter(asset => asset.handle === handle));
     if (!LIST_ROLES.has(role)) { subject[role] = handle; return; }
     const held = inRole(subject, role);
     if (!held.includes(handle)) held.push(handle);

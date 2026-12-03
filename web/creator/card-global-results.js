@@ -2,6 +2,7 @@ import { el } from "./dom.js";
 import { t } from "./i18n.js";
 import { clearButton } from "./clear.js";
 import { PromptBox } from "./prompt.js";
+import { personalPromptResultEditor } from "./personal-prompt-insert.js";
 import { refineActivity, refineButton, refineField, withRefineOwner } from "./refine.js";
 import { createTranslationActivity, translateButton, TranslationPanel } from "./translate.js";
 import { normalizeSpeechRangeRecord } from "./speech-ranges.js";
@@ -169,8 +170,8 @@ export function cardGlobalResultTools({ timeline, segment, isCurrent, changed })
             changed(); refresh();
           });
           refined.append(el("div", { class: "mmc-refined-head" }, [
-            el("span", { class: "mmc-refined-toggle on", text: t("refined") }), resultBox.libraryButton, locked ? null : revert,
-          ]), resultBox.root);
+            el("span", { class: "mmc-refined-toggle on", text: t("refined") }), locked ? null : revert,
+          ]), personalPromptResultEditor(resultBox.root, locked ? null : resultBox.libraryButton));
         }
         resultBox.root.setAttribute("aria-label", `${LABELS[key]}: ${t("refined")}`);
         resultBox.setValue(record.text);

@@ -1,4 +1,5 @@
 import { personalPromptControl, personalPromptField } from "./personal-prompt-field.js";
+import { personalPromptResultEditor } from "./personal-prompt-insert.js";
 // The refine button, its settings, and the panel the rewrite lands in.
 //
 // No video model reads a one-line request the way its own guide says a prompt
@@ -1561,7 +1562,8 @@ export class RefinePanel {
       prompt.refresh();
     } else if (box && box.value !== next) box.value = next;
     if (box?.libraryButton) {
-      box.promptControl ??= personalPromptControl(box);
+      box.promptControl ??= key === "soundscape" || key === "music"
+        ? personalPromptControl(box) : personalPromptResultEditor(box);
       return box.promptControl;
     }
     return box;

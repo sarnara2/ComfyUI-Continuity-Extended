@@ -95,6 +95,11 @@ export const css = `
   display: flex; flex-direction: column; gap: 8px;
   padding-top: 10px; border-top: 1px solid var(--mmc-line);
 }
+.mmc-prompt-result-editor { min-width: 0; }
+.mmc-prompt-result-editor > .mmc-personal-prompt-field-tools,
+:is(.mmc-field-refined, .mmc-refined-result) .mmc-prompt-fold > .mmc-personal-prompt-field-tools {
+  justify-content: flex-start;
+}
 /* The compiled document owns its existing inset before the child indent. */
 .mmc-final-prompt-content { --mmc-final-source-inset: 26px; }
 .mmc-final-prompt-content:has(> .mmc-final-prompt-edits:not([hidden])) { --mmc-final-source-inset: 24px; }

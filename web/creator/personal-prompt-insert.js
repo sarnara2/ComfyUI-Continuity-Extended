@@ -4,6 +4,13 @@ import { serializeTechnique, unwrapTechniques } from "./technique-syntax.js";
 
 export const PERSONAL_PROMPT_CHIP = "personal-prompt/";
 
+export function personalPromptResultEditor(field, launcher = field.libraryButton) {
+  if (!launcher) return field;
+  return el("div", { class: "mmc-prompt-result-editor" }, [
+    el("div", { class: "mmc-personal-prompt-field-tools" }, [launcher]), field,
+  ]);
+}
+
 export function mayInsertPersonalPrompt(box) {
   const field = box?.root;
   return field?.isConnected && field.getAttribute("contenteditable") === "true"
