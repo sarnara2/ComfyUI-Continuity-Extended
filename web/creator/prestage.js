@@ -1,7 +1,12 @@
+import { removeReferenceFiles } from "./delete-choice.js";
+import { attachedFilenames, referenceMediaPaths } from "./reference-files.js";
+import { localizeDiagnostic, renderDiagnostic } from "./server-messages.js";
+import { revealContent } from "./content-motion.js";
 // The PreStage node: stills for the pipeline, made on the left.
 //
-// Two classes. `PreStageEditor` is the body for the *image* architectures —
-// Krea 2, Ideogram 4 and Qwen Image Edit — same skeleton as CreatorEditor
+// Two classes. `PreStageEditor` is the body for every architecture — Krea 2,
+// Ideogram 4, the Qwen and Flux edit models, MiniMax H3 Image — same skeleton
+// as CreatorEditor
 // (rail, chips, panel, pills, sampler row) because it is driven the same way,
 // and the same prompt box for the same reason.
 //
@@ -14,10 +19,9 @@
 // much all along — they have worn `@ref-1` since they existed — and there was
 // no way to write what they were offering.
 //
-// `PreStageBody` below owns the node, and on the third architecture it mounts
-// `CreatorEditor` instead — MiniMax H3's still is a video generation with one
-// latent frame decoded, so the body that drives a shot drives it too, on a
-// request in the same shape. Its docstring says what that buys.
+// `PreStageBody` below owns the node. It used to mount `CreatorEditor` for
+// MiniMax, whose still was a video generation with one latent frame decoded;
+// MiniMax H3 Image is an image model like the rest, so there is one editor.
 //
 // The model pill is the one control the video nodes do not have, and it belongs
 // to the body rather than to either editor: it is the control that swaps them.
@@ -31,30 +35,37 @@ import { el, icon, ICONS, svg, dismissable, keepScroll, placeNear, swappable } f
 import { DEFAULT_STILL_ARCH, stillFamily } from "./manifest.js";
 import { openPicker } from "./picker.js";
 import { screenChips, screenTool, screenMentions, uncitedScreens } from "./screens.js";
-import { openLoras, loraBlock, loraBase, settlePins } from "./loras.js";
+import { openLoras, loraBlock, loraBase, settlePins, watchPins } from "./loras.js";
 import { openFrameGrab } from "./framegrab.js";
+import { openVoiceClone } from "./voice-clone.js";
+import { projectOwner } from "./project-scope.js";
 import { openContactSheet } from "./contact.js";
 import { openChoicePopover, stepperPill, aspectGlyph, aspectGrid, edgeSlider, PILL_GLYPH,
          neuralPill } from "./pills.js";
-import { revealPreStage } from "./fullscreen.js";
-import { CreatorEditor } from "./editor.js";
-import { CastShelf } from "./cast.js";
+import { revealPreStage, trackPreStageSubmission } from "./fullscreen.js";
+import { isVisualReference, openReferencePreview } from "./reference-preview.js";
+import { CastShelf, castLook, validateCastReferenceSelection } from "./cast.js";
 import { castFamilies, keepAsMod } from "./refmod.js";
 import { openPresetLibrary } from "./presetlib.js";
 import * as P from "./presets.js";
 import { PromptBox, focusEnd, openEditorSheet } from "./prompt.js";
+import { RefinePanel, refineButton, refine, withRefineOwner, refineActivity } from "./refine.js";
 import { blobIO, samplingBar, seedPill } from "./sampling.js";
 import { clearButton } from "./clear.js";
-import { loadLoraNames, loraNames, refreshLoraNames } from "./turbo.js";
+import { loadLoraNames, loraNames, refreshLoraNames, NO_LORA } from "./turbo.js";
 import { STOP_TITLE } from "./guide.js";
 import { openControl } from "./control.js";
 import { Stage, stageSource } from "./stage.js";
+import { queueNode } from "./queue.js";
 import { loadCatalog, refreshCatalog, catalogByFolder, rememberedWeights,
-         rememberStillWeights } from "./models.js";
+         rememberStillWeights, weightDevicePill, deviceSpread, catalogDevices } from "./models.js";
 import { viewUrl, primeSettings } from "./api.js";
+import { outputReference } from "./output-path.js";
+import { projectReferenceBadge } from "./project-reference-status.js";
 import { editPicture, asPick, applyPick, cropLabel } from "./picture.js";
 import { t } from "./i18n.js";
 import { st } from "./sheet-locales.js";
+import { settingsHome } from "./slate.js";
 import * as S from "./state.js";
 
 const QUALITY_TITLE = {
@@ -102,6 +113,16 @@ const TURBO_CHECKPOINT = "— distilled checkpoint —";
  *  of `..._turbo_v4_step600_ema_pruned` is not a label. */
 const shortLora = (name) => name.split("/").pop().replace(/\.[^.]+$/, "");
 
+function stageWidgetIO(host) {
+  const io = blobIO(
+    () => host.samplingWidgets,
+    () => host.state.sampling,
+    (block) => { host.state.sampling = block; host.onCommit?.(); },
+    () => host.onWidgetChange?.());
+  const defaults = S.preStageSampling(host.state.arch)?.row;
+  return { ...io, value: (name, fallback) => io.value(name, defaults?.[name] ?? fallback) };
+}
+
 export class PreStageEditor {
   /**
    * @param {object} options
@@ -112,7 +133,9 @@ export class PreStageEditor {
    * @param {() => string|number} options.nodeId
    */
   constructor({ state, onCommit, samplingWidgets, onWidgetChange, nodeId,
-                stage = null, archPill = null, presetTarget = null, clearTool = null, sheetTool = null }) {
+                stage = null, archPill = null, presetTarget = null, clearTool = null,
+                sheetTool = null, refineTarget = null }) {
+    this.refineTarget = refineTarget;
     // The body's, like the preset target: what Clear empties is the pre-stage
     // on both branches, and only the body knows both.
     this.clearTool = clearTool;
@@ -122,6 +145,7 @@ export class PreStageEditor {
     // body being remounted can do.
     this.presetTarget = presetTarget;
     this.state = state;
+    this.refineEpoch = 0;
     this.onCommit = onCommit;
     this.samplingWidgets = samplingWidgets;
     this.onWidgetChange = onWidgetChange;
@@ -141,8 +165,12 @@ export class PreStageEditor {
     // `{handle, filename}` rows under a name this state does not use, so it is
     // handed a view rather than being made to carry a second list.
     this.prompt = new PromptBox({
+      techniqueOwner: () => this.state,
+      techniqueLayer: "original", techniqueField: "prompt",
       // A guide a branch reads is not citable, so it is not offered after @.
-      getState: () => ({ ...this.state, assets: S.preStageCountedRefs(this.state) }),
+      getState: () => ({ ...this.state, assets: this.promptReferences() }),
+      referenceCategoryLabel: () => t("Reference materials"),
+      onRefChip: (handle, chip) => this.openPromptReference(handle, chip),
       onInput: (text) => {
         this.state.prompt = text;
         // The whole commit, not just the write-out: the rail's Clear reads
@@ -190,6 +218,20 @@ export class PreStageEditor {
     // frame is what gets mounted, because the box brings its own disclosure.
     this.promptBox = this.prompt.root;
 
+    // The Creator's panel, over this state: the rewrite is a draft under the
+    // box, switched off or reverted the same way. No audio fields — a picture
+    // has no sound — so a reply's empty soundscape writes nothing anywhere.
+    this.refinePanel = new RefinePanel({
+      getState: () => this.state,
+      onCommit: () => this.commitPrompt(),
+      audioFields: false,
+      promptOnly: true,
+      createPromptBox: (options) => new PromptBox({ ...this.prompt.hooks,
+        compiled: null, onOverflow: null, ...options, techniqueLayer: "refined",
+        getState: () => ({ ...options.getState(), assets: this.promptReferences() }),
+        onUncited: () => {} }),
+    });
+
     this.railHost = el("div");
     this.assetsHost = el("div");
     // The cast shelf, mounted once and folded like the shot's — see
@@ -197,6 +239,7 @@ export class PreStageEditor {
     this.castHost = el("div", { class: "mmc-cast-host" });
     this.castOpen = null;
     this.loraHost = el("div");
+    watchPins(this, "pinsMoved");
     this.pillsHost = el("div");
     this.noticeHost = el("div");
     // Classed, because the fullscreen shell folds the sampler away in its simple
@@ -216,11 +259,13 @@ export class PreStageEditor {
       this.loraHost,
       this.panel = el("div", { class: "mmc-panel" }, [
         ...(this.onFace ? [this.expandHost] : []),
-        this.prompt.frame, this.pillsHost,
+        keepScroll(el("div", { class: "mmc-well" }, [this.prompt.frame, this.refinePanel.root])),
+        this.pillsHost,
       ]),
       this.noticeHost,
       this.samplingHost,
     ]);
+    if (this.onFace) keepScroll(this.root);
 
     // The whole panel is the writing area — see `PromptBox.claim`.
     this.prompt.claim(this.panel);
@@ -233,7 +278,19 @@ export class PreStageEditor {
   }
 
   destroy() {
-    // The stage is the body's — see the constructor.
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.closeVoiceClone?.();
+    this.castShelf?.destroy();
+    this.refineEpoch += 1;
+    this.sheet?.();
+    this.sheet = null;
+    this.sheetEditor?.destroy();
+    this.sheetEditor = null;
+    this.closePromptReference?.();
+    this.prompt.closeMenu();
+    this.prompt.paintWhenShown?.disconnect();
+    this.refinePanel.destroy();
   }
 
   /** Fill empty weight rows: what this machine last picked for the family
@@ -252,11 +309,7 @@ export class PreStageEditor {
    *  wanted it most: its three architectures want three different rows and there
    *  is one static widget schema underneath them, wearing Krea's numbers. */
   widgetIO() {
-    return blobIO(
-      () => this.samplingWidgets,
-      () => this.state.sampling,
-      (block) => { this.state.sampling = block; this.onCommit?.(); },
-      () => this.onWidgetChange?.());
+    return stageWidgetIO(this);
   }
 
   /** The seed this render samples on — a widget, never the blob's. */
@@ -264,7 +317,16 @@ export class PreStageEditor {
     return Number(this.widgetIO().value("seed", 0)) || 0;
   }
 
+  /** A pin's record changed on another face — a mute in the chat, a strength
+   *  on another node: bring this stack's copy in line and write it out. */
+  pinsMoved() {
+    if (this.destroyed || !this.loraHost?.isConnected) return;
+    if (settlePins(this.state, S.preStageFamilyId(this.state.arch))) this.commit();
+    else this.render();
+  }
+
   commit() {
+    this.refineEpoch += 1;
     // Before anything is drawn or written out: the adapter that reads the
     // references and the Qwen edition are both fields the blob has to carry,
     // and both have exactly one thing that can be guessed at. See
@@ -279,11 +341,70 @@ export class PreStageEditor {
   }
 
   setState(state) {
+    this.refineEpoch += 1;
+    if (state !== this.state && this.sheetEditor) {
+      this.sheetEditor.destroy();
+      this.sheetEditor = null;
+      this.sheet?.();
+      this.sheet = null;
+    }
     this.state = state;
     this.sizes.clear();
     this.prompt.setValue(this.state.prompt ?? "");
+    this.refinePanel.problems = [];
     this.render();
     this.probeInit();
+  }
+
+  /** Ask the refiner to rewrite this still's prompt. See `CreatorEditor.refine`
+   *  — the same reply, minus the audio a picture has nowhere to put. */
+  async refine(options) {
+    const owner = this.state;
+    const epoch = this.refineEpoch;
+    const target = this.refineTarget();
+    const snapshot = JSON.stringify(target);
+    const attached = !!this.root?.isConnected;
+    const retained = this.mmcRetainRefineWhileHidden === true;
+    try {
+      await withRefineOwner(owner, async () => {
+        const result = await refine(target, options);
+        if (this.destroyed || this.state !== owner || this.refineEpoch !== epoch
+            || (attached && !this.root?.isConnected && !retained)
+            || JSON.stringify(this.refineTarget()) !== snapshot) {
+          if (!this.destroyed && this.state === owner && (retained || !attached || this.root?.isConnected)) {
+            this.refinePanel.fail(t("The prompt changed while refining. No fields were changed."));
+          }
+          return;
+        }
+        if (result.unchanged) return;
+        const shot = result.shots?.[0];
+        if (typeof shot?.body !== "string" || !shot.body.trim()) {
+          throw new Error(t("the refiner returned nothing for this prompt"));
+        }
+        this.refinePanel.apply(result, shot);
+        this.commitPrompt();
+      });
+    } catch (error) {
+      if (error.cancelled || error.cancelFailed) throw error;
+      if (!this.destroyed && this.state === owner && this.refineEpoch === epoch
+          && (retained || !attached || this.root?.isConnected)) {
+        this.refinePanel.fail(String(error.message || error));
+      }
+    }
+  }
+
+  commitPrompt() {
+    this.refineEpoch += 1;
+    this.syncPrompt();
+    this.refinePanel.render();
+    this.onCommit?.();
+    this.sheetEditor?.render();
+  }
+
+  /** Dim the box while a rewrite stands in for it. See `CreatorEditor.syncPrompt`. */
+  syncPrompt() {
+    const refined = this.state.refined;
+    this.prompt.setSuperseded(!!refined?.body?.trim() && refined.enabled !== false);
   }
 
   /** Why another style reference cannot be attached, or null. The menu asks
@@ -350,16 +471,19 @@ export class PreStageEditor {
   toggleCast() {
     this.castOpen = !this.shelfShown();
     this.render();
+    if (this.castOpen) revealContent(this.castHost);
   }
 
   renderCastShelf() {
     if (!this.shelfShown()) { this.castHost.replaceChildren(); return; }
     this.castShelf ??= new CastShelf({
+      canEdit: () => !this.destroyed,
       getCast: () => this.state.subjects ?? [],
       setCast: (list) => { this.state.subjects = list; },
       family: () => S.preStageFamilyId(this.state.arch),
       getAssets: () => this.state.refs,
-      addAsset: (subject) => this.attachOneRef(subject),
+      addAsset: (subject, options) => this.attachOneRef(subject, options),
+      voiceFileIntake: false, // This still-image host accepts only image references.
       whereCited: (subject) => {
         const cited = S.citedCast(this.state).some((s) => s.handle === subject.handle);
         return { cited, text: cited ? t("in the prompt") : "" };
@@ -417,6 +541,27 @@ export class PreStageEditor {
     }
   }
 
+  promptReferences() {
+    const refs = S.preStageCountedRefs(this.state);
+    const init = this.state.init;
+    if (!init?.filename || refs.some((ref) => ref.handle === "init")
+        || this.state.subjects?.some((subject) => subject.handle === "init")
+        || this.state.screens?.some((screen) => screen.handle === "init")) return refs;
+    return [{ ...init, handle: "init", kind: "image" }, ...refs];
+  }
+
+  openPromptReference(handle, chip) {
+    const ref = this.promptReferences().find((item) => item.handle === handle);
+    const content = this.state.screens?.find((screen) => screen.handle === handle)?.content;
+    const asset = ref ? { ...ref, kind: "image" } : content && { ...content, handle };
+    if (!isVisualReference(asset)) return;
+    this.closePromptReference?.();
+    this.closePromptReference = openReferencePreview([asset], {
+      caption: t("Reference materials"), returnFocus: chip.closest(".mmc-prompt"),
+      onClose: () => { this.closePromptReference = null; },
+    });
+  }
+
   /** Write a member's name into the prompt — see `CreatorEditor.citeName`. */
   citeName(handle) {
     if (!handle) return;
@@ -430,7 +575,9 @@ export class PreStageEditor {
 
   /** One picture for the shelf's "+": attached as a reference, handed back
    *  so the shelf can hang it on somebody — or null where refused. */
-  async attachOneRef(subject = null) {
+  async attachOneRef(subject = null, options = {}) {
+    if (this.destroyed || options.isCurrent?.() === false) return null;
+    const owner = this.state;
     const blocked = this.refBlocked();
     if (blocked) { this.notice = blocked; this.render(); return null; }
     const room = S.preStageMaxRefs(this.state) - S.preStageCountedRefs(this.state).length;
@@ -442,12 +589,17 @@ export class PreStageEditor {
       plate: this.plateSpec(),
       capacity: () => ({ used: S.preStageCountedRefs(this.state).length, max: S.preStageMaxRefs(this.state), filesLeft: room }),
     });
-    if (!chosen?.length) return null;
+    if (!chosen?.length || this.destroyed || this.state !== owner || options.isCurrent?.() === false) return null;
+    validateCastReferenceSelection(subject, chosen.slice(0, room), options);
     const added = [];
     for (const picked of chosen.slice(0, room)) {
       const ref = applyPick({ handle: S.nextPreStageHandle(this.state), kind: "image", role: "reference" }, picked);
       this.state.refs.push(ref);
       added.push(ref);
+    }
+    if (options.onAttach?.(added) === false) {
+      this.state.refs = this.state.refs.filter(ref => !added.includes(ref));
+      return null;
     }
     this.commit();
     return subject ? added : added[0] ?? null;
@@ -458,6 +610,13 @@ export class PreStageEditor {
   /** Pick the init image — the still this render restyles rather than starts
    *  from nothing. From the picker, or grabbed off a video's playhead. */
   async setInit(fromVideo = false) {
+    const owner = this.state;
+    const arch = owner.arch;
+    if (arch === "h3still") {
+      if (!fromVideo) return this.flash(t("Use a reference picture with MiniMax H3 Still."));
+      const blocked = this.refBlocked();
+      if (blocked) return this.flash(blocked);
+    }
     let pick = null;
     if (fromVideo) {
       const clip = await openPicker({
@@ -481,6 +640,19 @@ export class PreStageEditor {
       });
       if (!chosen) return;
       pick = chosen[0];
+    }
+    if (this.destroyed || this.state !== owner || owner.arch !== arch) return;
+    if (arch === "h3still") {
+      const blocked = this.refBlocked();
+      if (blocked) return this.flash(blocked);
+      const ref = applyPick({
+        handle: S.nextPreStageHandle(owner), kind: "image", role: "reference",
+      }, pick);
+      owner.refs.unshift(ref);
+      owner.edit_first = true;
+      this.commit();
+      this.probeInit();
+      return;
     }
     this.state.init = applyPick(
       { denoise: this.state.init?.denoise ?? S.PRESTAGE_DEFAULT_DENOISE }, pick);
@@ -518,8 +690,11 @@ export class PreStageEditor {
                         { count: result.paths.length }));
     }
     const [sheet] = result.paths;
-    if (!this.refBlocked()) {
+    const blocked = this.refBlocked();
+    if (!blocked) {
       this.state.refs.unshift({ handle: S.nextPreStageHandle(this.state), filename: sheet, kind: "image", role: "reference" });
+    } else if (this.state.arch === "h3still") {
+      return this.flash(blocked);
     } else {
       this.state.init = { filename: sheet, denoise: this.state.init?.denoise ?? S.PRESTAGE_DEFAULT_DENOISE };
     }
@@ -537,6 +712,40 @@ export class PreStageEditor {
     });
     const row = chosen?.[0];
     return row ? { path: row.path, kind: row.kind === "video" ? "video" : "image" } : null;
+  }
+
+  /**
+   * The gallery: the picker on the renders tab, as on the shot's rail.
+   *
+   * A pick is a picture attached, where this arch reads pictures and has room
+   * for one; where it does not, the gallery is for looking — and for turning
+   * a still over, which needs no slot at all.
+   */
+  async openGallery() {
+    const blocked = this.refBlocked();
+    const room = () => S.preStageMaxRefs(this.state) - S.preStageCountedRefs(this.state).length;
+    const chosen = await openPicker({
+      kinds: ["renders", "image"], kind: "renders", rendersBucket: "image",
+      viewOnly: Boolean(blocked),
+      aspect: this.pickerAspect(),
+      plate: blocked ? null : this.plateSpec(),
+      capacity: (kind) => (blocked || (kind && kind !== "image")
+        ? { used: 0, max: 0, filesLeft: 0 }
+        : { used: S.preStageCountedRefs(this.state).length,
+            max: S.preStageMaxRefs(this.state), filesLeft: Math.max(0, room()) }),
+      home: settingsHome({
+        kind: "still",
+        nodeId: () => this.nodeId?.() ?? null,
+        target: () => this.presetTarget?.() ?? null,
+        io: () => this.widgetIO(),
+      }),
+    });
+    if (!chosen?.length || blocked) return;
+    for (const asset of chosen.filter((entry) => entry.kind === "image").slice(0, Math.max(0, room()))) {
+      this.state.refs.push(applyPick(
+        { handle: S.nextPreStageHandle(this.state), kind: "image", role: "reference" }, asset));
+    }
+    this.commit();
   }
 
   async addRefs(fromVideo = false) {
@@ -586,6 +795,9 @@ export class PreStageEditor {
    * that has been dialled in does not have its strength reset by a new guide.
    */
   takeGuide({ path, opId = null }) {
+    if (this.state.arch === "h3still") {
+      return this.flash(t("MiniMax H3 Still cannot use a ControlNet guide. Remove the guide or switch the image model."));
+    }
     // Where a guide goes is what the weights in front of it can read.
     //
     // On 2509 and 2511 the ControlNet is built in: a depth pass, an edge map or
@@ -600,8 +812,10 @@ export class PreStageEditor {
     // arrangement".
     // And on Qwen Image 2.1 the guide is a picture *slot* without being a
     // picture: the chip and the framing are the same, the compile hands it to
-    // the Fun ControlNet the weights pill loads instead of to the encoder.
-    if (S.preStageReadsGuides(this.state) || S.preStageLoadsBranch(this.state)) {
+    // the Fun ControlNet the weights pill loads instead of to the encoder. On
+    // MiniMax H3 Image it is the same slot read as an inpaint mask.
+    if (S.preStageReadsGuides(this.state) || S.preStageLoadsBranch(this.state)
+        || S.preStageMasks(this.state)) {
       return this.takeGuideAsPicture(path, opId);
     }
     this.state.init = {
@@ -626,8 +840,9 @@ export class PreStageEditor {
       S.dropMods(standing);
       standing.guide = opId;
     } else {
-      // A branch's guide takes no picture slot, so no cap refuses it.
-      const blocked = !S.preStageLoadsBranch(this.state) && this.refBlocked();
+      // A branch's guide or a mask takes no picture slot, so no cap refuses it.
+      const lifted = S.preStageLoadsBranch(this.state) || S.preStageMasks(this.state);
+      const blocked = !lifted && this.refBlocked();
       if (blocked) return this.flash(blocked);
       this.state.refs.push({
         handle: S.nextPreStageHandle(this.state), filename: path,
@@ -638,16 +853,20 @@ export class PreStageEditor {
     this.probeInit();
   }
 
-  /** The Guide tool: a tracing already made, or a picture to trace now. */
+  /** The Guide tool: a tracing already made, or a picture to trace now. On a
+   *  family that inpaints it is the Mask tool, and the tracing is a matte. */
   addGuide(anchor) {
-    const PICK = t("Pick a tracing");
-    const TRACE = t("Trace a picture");
+    const masks = S.preStageMasks(this.state);
+    const PICK = t(masks ? "Pick a matte" : "Pick a tracing");
+    const TRACE = t(masks ? "Mask a picture" : "Trace a picture");
     openChoicePopover(anchor, {
-      title: t("Guide"),
+      title: t(masks ? "Mask" : "Guide"),
       options: [PICK, TRACE],
       sub: (option) => (option === PICK
         ? t("One the ControlNet bench already wrote")
-        : t("Choose any picture, then its edges, lines, depth or pose")),
+        : masks
+          ? t("Choose the picture to change, then matte what changes")
+          : t("Choose any picture, then its edges, lines, depth or pose")),
       onPick: (option) => (option === PICK ? this.pickGuide() : this.traceGuide()),
     });
   }
@@ -677,12 +896,17 @@ export class PreStageEditor {
     });
     const row = chosen?.[0];
     if (!row) return;
+    const masks = S.preStageMasks(this.state);
     openControl({
       source: { path: row.path, kind: "image" },
+      // A mask is a matte, so the bench opens on the one tracing that makes one.
+      ...(masks ? { op: "matte" } : {}),
       targets: [{
         id: "pre", kinds: ["image"],
-        label: t("Aim the still at it"),
-        does: t("Loads the ControlNet branch that reads it."),
+        label: t(masks ? "Inpaint under it" : "Aim the still at it"),
+        does: masks
+          ? t("Repaints the white of the matte over Picture 1 and keeps the rest.")
+          : t("Loads the ControlNet branch that reads it."),
         closeOnSend: true,
         take: (result) => this.takeGuideAsPicture(result.path, result.opId ?? null),
       }],
@@ -695,14 +919,38 @@ export class PreStageEditor {
    *  invite exactly the sentence the compile refuses. It says which tracing it
    *  is instead, and where the branch file has not been picked it says that,
    *  with the weights popover one click away rather than a refusal at Render. */
+  requestReferenceRemoval(ref, init = false) {
+    const state = this.state;
+    return removeReferenceFiles({
+      label: ref.filename, files: [ref.filename],
+      isCurrent: () => !this.destroyed && this.state === state,
+      keepPaths: () => referenceMediaPaths(state),
+      detach: () => {
+        if (init ? state.init !== ref : !state.refs.includes(ref)) return false;
+        if (init) state.init = null;
+        else state.refs = state.refs.filter(item => item !== ref);
+        this.commit();
+      },
+    });
+  }
+
   renderGuideChip(ref) {
     const control = S.PRESTAGE_REFS[this.state.arch]?.control ?? {};
     const tracing = ref.guide ?? S.tracingOf(ref.filename);
     const untrained = tracing && !(control.tracings ?? []).includes(tracing);
-    const unloaded = !this.state.models[this.state.arch]?.control;
+    // A mask loads nothing, so there is no file to be missing — and what it
+    // is drawn over is Picture 1, which the chip says rather than "aimed".
+    const masks = S.preStageMasks(this.state);
+    const unloaded = !masks && !this.state.models[this.state.arch]?.control;
     return el("div", {
       class: `mmc-asset${unloaded || untrained ? " mmc-asset-offshape" : ""}`,
-      title: unloaded
+      title: masks
+        ? (untrained
+          ? t("This is not a matte. The white of it is repainted over Picture 1 all "
+            + "the same, whatever it is a picture of.")
+          : t("Picture 1 is repainted under the white of this matte; the rest of it "
+            + "is kept. The prompt says what goes there."))
+        : unloaded
         ? t("No ControlNet file is picked, so this guide cannot load. Click the label "
           + "to choose it in the weights.")
         : untrained
@@ -715,9 +963,11 @@ export class PreStageEditor {
       swappable(
         el("img", { class: "mmc-asset-thumb", alt: ref.filename,
                     src: viewUrl(ref.filename, { preview: true, crop: ref.crop ?? null }) }),
-        { title: t("Pick a different tracing"), onclick: () => this.pickGuide() },
+        { title: t(masks ? "Pick a different matte" : "Pick a different tracing"),
+          onclick: () => this.pickGuide() },
       ),
-      el("span", { class: "mmc-asset-handle", text: t("guide") }),
+      el("span", { class: "mmc-asset-handle", text: t(masks ? "mask" : "guide") }),
+      projectReferenceBadge(ref.filename),
       this.cropMark(ref),
       unloaded
         ? el("button", {
@@ -727,11 +977,8 @@ export class PreStageEditor {
           })
         : el("span", { class: "mmc-asset-role", text: tracing ? t(tracing) : t("drawing") }),
       el("button", {
-        class: "mmc-asset-x", text: "✕", title: t("Remove the guide"),
-        onclick: () => {
-          this.state.refs = this.state.refs.filter((r) => r !== ref);
-          this.commit();
-        },
+        class: "mmc-asset-x", text: "✕", title: t(masks ? "Remove the mask" : "Remove the guide"),
+        onclick: () => this.requestReferenceRemoval(ref),
       }),
     ]);
   }
@@ -773,7 +1020,7 @@ export class PreStageEditor {
           : { ratio: canvas.width / canvas.height, label: t("canvas") },
       });
     } catch (error) {
-      return this.flash(error.message);
+      return this.flash(error);
     }
     if (!answer) return;
     applyPick(chip, asPick(answer));
@@ -806,6 +1053,7 @@ export class PreStageEditor {
   async manageLoras(entry = null) {
     await openLoras({ state: this.state, checkpointModes: false, scope: "prestage",
                       family: S.preStageFamilyId(this.state.arch),
+                      unified: true, viewContext: "loras:prestage",
                       reveal: entry?.name ?? null, onChange: () => this.commit() });
     this.commit();
   }
@@ -835,20 +1083,13 @@ export class PreStageEditor {
     }
   }
 
-  /** Which pictures this editor needs the shape of.
-   *
-   *  The one the canvas follows, always. And on a family whose references do
-   *  *not* set the canvas, every reference as well: an adapter trained on pairs
-   *  that agreed about their aspect preserves visibly less from one that does
-   *  not, and nothing about the render says so. Where the first reference is
-   *  the canvas there is nothing to disagree with. */
+  /** Which pictures this editor needs the shape of: the one the canvas
+   *  follows. The references used to be measured too, to warn when one's shape
+   *  disagreed with the canvas — Krea 2's adapters were trained on pairs that
+   *  agreed — but the Krea 2 Edit V2 path fits each picture to the output's grid
+   *  the way its training did, so a mismatch is no longer worth a word. */
   measurable() {
-    const names = [S.preStageSource(this.state)];
-    const refs = S.PRESTAGE_REFS[this.state.arch];
-    if (refs?.reads && !refs.editsFirst) {
-      names.push(...(this.state.refs ?? []).map((ref) => ref.filename));
-    }
-    return names;
+    return [S.preStageSource(this.state)];
   }
 
   /** The measured size of that picture, or null while it is still loading. */
@@ -881,20 +1122,21 @@ export class PreStageEditor {
   }
 
   /** What the empty prompt box says, which is not one sentence for every
-   *  family: what `@` names is a style reference on Krea 2 and the picture the
-   *  instruction is about on an edit family. Re-read on every render, because
-   *  the arch pill can move under it. */
+   *  family: what `@` names is a reference on Krea 2 and the picture the
+   *  instruction is about on an edit family — Krea 2 too, while General Edit
+   *  reads its pictures. Re-read on every render, because the arch pill and the
+   *  adapter can move under it. */
   placeholder() {
     const refs = S.PRESTAGE_REFS[this.state.arch] ?? {};
     if (!refs.reads) {
       return t("Describe the image. These models were trained on long, detailed "
              + "natural-language prompts.");
     }
-    return refs.editsFirst
+    return S.preStageEditable(this.state)
       ? t("Describe the image, naming the attached pictures with @. Click a "
         + "picture's label to edit that picture in place instead.")
       : t("Describe the image. These models were trained on long, detailed "
-        + "natural-language prompts. Use @ to name a style reference.");
+        + "natural-language prompts. Use @ to name a reference.");
   }
 
   /** The same placeholder in two halves for the simple view — the ask, then
@@ -910,11 +1152,11 @@ export class PreStageEditor {
       return { ask: t("Describe the image"),
                openings: t("Long, detailed natural language — these models were trained on it") };
     }
-    return refs.editsFirst
+    return S.preStageEditable(this.state)
       ? { ask: t("Describe the image"),
           openings: t("@ names an attached picture · click its label to edit it in place · / brings in files") }
       : { ask: t("Describe the image"),
-          openings: t("@ names a style reference · / brings in files") };
+          openings: t("@ names a reference · / brings in files") };
   }
 
   render() {
@@ -928,6 +1170,8 @@ export class PreStageEditor {
     this.prompt.root.dataset.openings = ghost.openings;
     this.railHost.replaceChildren(this.renderRail());
     this.renderExpand();
+    this.syncPrompt();
+    this.refinePanel.render();
     const chips = [
       ...(state.init ? [this.renderInitChip()] : []),
       // Numbered among the pictures the render counts, so a guide a branch
@@ -943,28 +1187,26 @@ export class PreStageEditor {
     this.renderCastShelf();
     // The arch's pins go on before the row is read — and, since one stack
     // serves every arch on this node, a pin made for another arch comes off.
-    if (settlePins(state, S.preStageFamilyId(state.arch), () => this.commit())) this.onCommit?.();
+    if (settlePins(state, S.preStageFamilyId(state.arch))) this.onCommit?.();
     this.loraHost.replaceChildren(...(state.loras.length ? [this.renderLoras()] : []));
     this.pillsHost.replaceChildren(this.renderPills());
     // A screen the prompt never says the place of, which `compile_prestage`
     // refuses — said as it is typed, the way the Creator says it.
     const uncited = uncitedScreens(state);
     this.noticeHost.replaceChildren(
-      ...(this.notice ? [el("div", { class: "mmc-warn", text: this.notice })] : []),
+      ...(this.notice ? [this.notice instanceof Error
+        ? renderDiagnostic(el("div", { class: "mmc-warn", role: "status" }), this.notice,
+          { action: "Could not edit the reference image." })
+        : el("div", { class: "mmc-warn", text: localizeDiagnostic(this.notice) })] : []),
       ...(uncited ? [el("div", { class: "mmc-warn", text: uncited })] : []));
     // Only where there are widgets to drive: the window this body also opens
     // into is a second editor over the same state with no node behind it, and
     // the sampler row belongs to the node. `samplingBar` reads `widgets.seed`
     // on the way in, so an absent set is a throw rather than an empty row.
-    // Ideogram's steps are the preset pill's and its schedule is its own, so
-    // neither a steps stepper nor a scheduler pill is drawn for it: a control
-    // the render does not read is a control that lies.
-    const widgets = this.state.arch === "ideogram4"
-      ? { ...this.samplingWidgets, steps: undefined, scheduler: undefined }
-      : this.samplingWidgets;
+    const io = this.widgetIO();
     this.samplingHost.replaceChildren(...(this.samplingWidgets ? [samplingBar({
-      widgets,
-      ...this.widgetIO(),
+      ...this.row.samplingOptions(this.samplingWidgets),
+      ...io,
       set: (name, value) => { this.widgetIO().set(name, value); this.render(); },
       perSegment: false,
       turbo: this.row.renderTurbo(),
@@ -1020,25 +1262,30 @@ export class PreStageEditor {
    */
   openEditor({ caret = null } = {}) {
     if (this.sheet) return;
-    const editor = new PreStageEditor({
+    if (this.sheetEditor && (this.sheetEditor.destroyed || this.sheetEditor.state !== this.state)) {
+      this.sheetEditor.destroy();
+      this.sheetEditor = null;
+    }
+    const editor = this.sheetEditor ?? new PreStageEditor({
       state: this.state,
       onCommit: () => { this.onCommit?.(); this.render(); },
       archPill: this.archPill,
+      refineTarget: this.refineTarget,
     });
+    editor.mmcRetainRefineWhileHidden = true;
     // See `CreatorEditor.openEditor`: a control in the window that writes
     // through an owner's callback re-renders the *face*, so the face redraws
     // the window or it draws a stale answer to a click that worked.
     this.sheetEditor = editor;
     this.sheet = openEditorSheet({
-      title: t("Still"),
-      subtitle: t("Prompt, init image, {noun} and LoRAs. The sampler stays on the node.",
+      title: () => t("Still"),
+      subtitle: () => t("Prompt, init image, {noun} and LoRAs. The sampler stays on the node.",
                   { noun: t(S.PRESTAGE_REFS[this.state.arch]?.noun?.[1] ?? "style references") }),
       content: [editor.root],
       onClose: () => {
         this.sheet = null;
-        this.sheetEditor = null;
         this.overflowWaived = this.overflowing;
-        this.render();
+        if (!this.destroyed) this.render();
       },
     });
     // The box is a contenteditable now, so the caret is a range rather than an
@@ -1055,6 +1302,12 @@ export class PreStageEditor {
              + "one that reads pictures.", { arch: S.PRESTAGE_ARCH_LABEL[this.state.arch] });
     }
     const max = S.preStageMaxRefs(this.state);
+    if (refs.edit) {
+      return t("Up to {max} pictures read by a Krea 2 Edit LoRA, which the adapter pill "
+             + "names: Identity Edit puts the person in the last one somewhere new, "
+             + "General Edit changes a picture by the instruction. With two, the first "
+             + "is the scene and the second the person.", { max });
+    }
     if (refs.editsFirst) {
       return max === 1
         ? t("The picture the instruction is about, read by the model beside the "
@@ -1065,9 +1318,7 @@ export class PreStageEditor {
           + "The render is a new picture on the aspect pill's canvas; click the "
           + "first picture's label to edit that picture in place instead.", { max });
     }
-    return t("Up to {max} images whose look this render should carry. Encoded through "
-           + "the Qwen edit path Krea 2 was post-trained against — and only read at "
-           + "all through a reference LoRA, which the adapter pill names.", { max });
+    return t("Up to {max} images whose look this render should carry.", { max });
   }
 
   renderRail() {
@@ -1076,18 +1327,13 @@ export class PreStageEditor {
       class: "mmc-tool", title, onclick,
     }, [el("span", { class: "mmc-tool-icon" }, [icon(iconName)]), el("span", { text: label })]);
 
-    // Two groups, like the Creator's rail and the Timeline's: `.mmc-rail` is a
-    // space-between row, and the seam between the groups is what puts this
-    // render's tools at one end and the machine's at the other. Bare tools on
-    // the rail get spread across the whole card instead, each one an equal
-    // sibling of the next, which says nothing about which is which.
-    return el("div", { class: "mmc-rail" }, [
+    return el("div", { class: "mmc-rail mmc-prestage-rail" }, [
       el("div", { class: "mmc-rail-group" }, [
         ...(this.sheetTool?.() ?? []),
-        tool(t("Init image"), "frameIn",
+        ...(this.state.arch === "h3still" ? [] : [tool(t("Init image"), "frameIn",
              t("Start from an image instead of noise — img2img. The strength pill says how much of it survives."),
-             () => this.setInit(false)),
-        tool(t(refs.editsFirst ? "Pictures" : "Style refs"), "image",
+             () => this.setInit(false))]),
+        tool(t(refs.editsFirst || refs.edit ? "Pictures" : "Style refs"), "image",
              this.refsTitle(refs),
              () => this.addRefs(false)),
         // The drawing this still is aimed at, where the weights load a branch
@@ -1097,9 +1343,23 @@ export class PreStageEditor {
              t("Aim the still at a tracing — its edges, lines, depth or pose. Pick one "
              + "you traced, or trace a picture now."),
              (event) => this.addGuide(event.currentTarget))] : []),
+        // The same door on a family that inpaints: the tracing is a matte, and
+        // what it is drawn over is Picture 1 (`preStageMasks`).
+        ...(S.preStageMasks(this.state) ? [tool(t("Mask"), "pen",
+             t("Inpaint: repaint the white of a matte over Picture 1 and keep the rest. "
+             + "Pick a matte you made, or mask a picture now."),
+             (event) => this.addGuide(event.currentTarget))] : []),
         tool(t("From video"), "video",
-             t("Pull a single frame off a video's playhead — as the init image, saved as a PNG in the input folder."),
+             this.state.arch === "h3still"
+               ? t("Use a video frame as the first reference picture.")
+               : t("Pull a single frame off a video's playhead — as the init image, saved as a PNG in the input folder."),
              () => this.setInit(true)),
+        tool(t("Voice cloning"), "audio", t("Make a voice file from a reference audio and your dialogue."),
+             event => {
+               const anchor = event.currentTarget;
+               this.closeVoiceClone?.();
+               this.closeVoiceClone = openVoiceClone(anchor, projectOwner(anchor));
+             }),
         // A screen in the picture that should show a file of yours: its
         // tracker is one more reference picture, so only where the arch reads
         // pictures at all (`compile_prestage` refuses the rest).
@@ -1129,14 +1389,23 @@ export class PreStageEditor {
         tool(t("Add LoRA"), "effect",
              t("Manage the LoRAs patched onto the image model. Krea LoRAs train on RAW and apply on Turbo too."),
              () => this.manageLoras()),
-        // Last in the cluster, as on the video rail: everything to its left
-        // writes the still, and this takes it back.
+        ...(this.refineTarget ? [refineButton({
+          run: (options) => this.refine(options),
+          family: () => this.refineTarget().family,
+          activity: refineActivity(this.state, "prompt"),
+          title: t("Rewrite this prompt into a full description of the picture, keeping "
+                 + "everything you wrote and expanding it."),
+        })] : []),
         ...(this.clearTool?.() ?? []),
-      ]),
-      el("div", { class: "mmc-rail-group" }, [
         tool(t("Presets"), "star",
              t("Save this setup so you can put it back, or apply one you saved before"),
              () => openPresetLibrary({ target: this.presetTarget?.() ?? null })),
+        // What this ComfyUI has already made, as on the shot's rail — and the
+        // way to a still's back, where its prompt and settings are.
+        tool(t("Gallery"), "gallery",
+             t("Browse finished stills and renders — attach one as a picture, or turn "
+             + "one over to copy its prompt or put its settings back on this node"),
+             () => this.openGallery()),
       ]),
     ]);
   }
@@ -1153,6 +1422,7 @@ export class PreStageEditor {
         { title: t("Pick a different init image — the denoise stays"), onclick: () => this.setInit(false) },
       ),
       el("span", { class: "mmc-asset-handle", text: t("init") }),
+      projectReferenceBadge(init.filename),
       this.cropMark(init),
       el("button", {
         class: "mmc-ghost",
@@ -1172,13 +1442,13 @@ export class PreStageEditor {
       }),
       el("button", {
         class: "mmc-asset-x", text: "✕", title: t("Remove the init image"),
-        onclick: () => { this.state.init = null; this.commit(); },
+        onclick: () => this.requestReferenceRemoval(init, true),
       }),
     ]);
   }
 
   renderRefChip(ref, slot = 0) {
-    if (ref === S.preStageBranchGuide(this.state)) return this.renderGuideChip(ref);
+    if (ref === S.preStageLiftedGuide(this.state)) return this.renderGuideChip(ref);
     const refs = S.PRESTAGE_REFS[this.state.arch] ?? {};
     // What this picture is *for*, in the family's own words. On an edit family
     // nothing here is a style input: the first slot is the picture being
@@ -1198,37 +1468,33 @@ export class PreStageEditor {
     // where the drawing is.
     const untrained = guide && ref.guide
       && !(refs.nativeControl ?? []).includes(ref.guide);
-    // A cast member's picture is theirs, whatever slot it sits in: the
-    // compile puts it after what was cited plain and never edits it
-    // (`compile_image.cast_into_still`), so the chip says whose it is
-    // rather than a slot number that is not where it will land.
-    const owner = (this.state.subjects ?? []).find((subject) => S.subjectFiles(subject).includes(ref.handle));
     // The first plain picture on an edit family carries the switch: cited like
     // the rest, or the one edited in place.
-    const edits = refs.editsFirst && ref === S.preStageEditableRef(this.state) && !this.state.init;
+    const owner = (this.state.subjects ?? []).find((subject) => S.subjectFiles(subject).includes(ref.handle));
+    const editable = S.preStageEditable(this.state);
+    const edits = editable && ref === S.preStageEditableRef(this.state) && !this.state.init;
     const editing = S.preStageEditsFirst(this.state);
     const role = guide
       ? t("guide")
       : owner
         ? t("{who}'s", { who: owner.handle })
-        : refs.editsFirst
-          ? (edits && editing ? t("editing") : t("Picture {n}", { n: slot + 1 }))
-          : t(refs.noun?.[0] ?? "style reference");
+        : edits && editing
+          ? t("editing")
+          // Cited the way the Krea 2 prompt writes it — see `still.REFS_CITATION`.
+          : refs.edit
+            ? t("image {n}", { n: slot + 1 })
+            : editable
+              ? t("Picture {n}", { n: slot + 1 })
+              : t(refs.noun?.[0] ?? "style reference");
     // Past the cap, and drawn rather than dropped: the blob keeps every
     // reference it was given so the compile is the one place that decides, and
     // a chip that vanished when the edition pill moved would take two pictures
     // with it and say nothing. See `parsePreStage`.
     const refused = slot >= S.preStageMaxRefs(this.state);
-    // ...and the softer one: a shape the adapter was not trained to hold
-    // against this canvas. A warning, because it is a worse render rather than
-    // an impossible one — see `S.preStageRefOffShape`.
-    const canvas = S.resolvedPreStage(this.state, this.sourceSize());
-    const offShape = !refused && !untrained && S.preStageRefOffShape(
-      this.state, S.framedSize(this.sizes.get(ref.filename), ref.crop), canvas.width / canvas.height);
     return el("div", {
       class: `mmc-asset mmc-tag-${S.tagIndex(ref.handle)}`
              + (refused ? " mmc-asset-refused"
-                : untrained || offShape ? " mmc-asset-offshape" : ""),
+                : untrained ? " mmc-asset-offshape" : ""),
       title: refused
         ? t("This render will be refused: {arch} reads {max} of these, and this is "
           + "the one past it. Remove it, or move the edition pill.",
@@ -1237,11 +1503,6 @@ export class PreStageEditor {
           ? t("These weights follow a depth, edge or pose map — this tracing is none "
             + "of the three, so it will be read as a picture of a drawing rather "
             + "than as a guide to aim at.")
-        : offShape
-          ? t("This picture's shape does not match the canvas. The reference adapters "
-            + "were trained on pairs that agreed, so what they hold on to falls off "
-            + "when it does not — press the crop mark and lock the window to the "
-            + "canvas, or set the aspect to match.")
           : ref.filename,
     }, [
       swappable(
@@ -1253,7 +1514,16 @@ export class PreStageEditor {
           onclick: () => this.replaceRef(ref),
         },
       ),
-      el("span", { class: "mmc-asset-handle", text: `@${ref.handle}` }),
+      // The name is the door, as on the shot's chips: click it, get the card
+      // that holds everything about this picture. See `openReferenceSheet`.
+      el("button", {
+        class: "mmc-asset-handle mmc-asset-door",
+        title: t("Open @{handle} — what it is a reference to, and everything else about it",
+                 { handle: ref.handle }),
+        text: `@${ref.handle}`,
+        onclick: (event) => this.openReferenceSheet(event.currentTarget, ref),
+      }),
+      projectReferenceBadge(ref.filename),
       this.cropMark(ref),
       // What this picture is *for*, which is not the same on every arch: a
       // style reference on Krea 2, and on an edit family the first slot is the
@@ -1282,12 +1552,111 @@ export class PreStageEditor {
         : el("span", { class: "mmc-asset-role", text: role }),
       el("button", {
         class: "mmc-asset-x", text: "✕", title: t("Remove @{handle}", { handle: ref.handle }),
-        onclick: () => {
-          this.state.refs = this.state.refs.filter((r) => r.handle !== ref.handle);
-          this.commit();
-        },
+        onclick: () => this.requestReferenceRemoval(ref),
       }),
     ]);
+  }
+
+  /**
+   * Everything about one attached picture, opened from its name — the card the
+   * shot's chips open (`CreatorEditor.openReferenceSheet`), holding the rows a
+   * still has an answer to.
+   *
+   * Fewer rows than the shot's, and that is the model rather than an
+   * omission: a still's picture has no soundtrack and no trim, and no family
+   * here encodes a reference at a size of its choosing, so the shot's "detail"
+   * row is a note that says so instead of a switch that would do nothing.
+   */
+  openReferenceSheet(anchor, ref) {
+    const pop = el("div", { class: "mmc-pop mmc-refsheet" });
+    const opens = (label, title, run, danger = false) => el("button", {
+      class: `mmc-refsheet-go${danger ? " danger" : ""}`,
+      title, text: label,
+      onclick: () => { close(); run(); },
+    });
+    // Rebuilt after every pick: a commit redraws the chips, and the marks in
+    // here are the only state left to keep true. See the shot's card.
+    const paint = () => {
+      const state = this.state;
+      const refs = S.PRESTAGE_REFS[state.arch] ?? {};
+      const slot = S.preStageCountedRefs(state).indexOf(ref);
+      const editable = S.preStageEditable(state);
+      const cited = refs.edit ? t("image {n}", { n: slot + 1 })
+        : editable ? t("Picture {n}", { n: slot + 1 })
+        : t(refs.noun?.[0] ?? "style reference");
+      const rows = [];
+      // The one decision a still's picture carries: cited beside the sentence,
+      // or the picture changed in place. Offered where the chip offers it —
+      // the first plain picture on a family that edits, with no init image.
+      if (editable && ref === S.preStageEditableRef(state) && !state.init) {
+        const editing = S.preStageEditsFirst(state);
+        const pick = (key) => {
+          if ((key === "editing") === editing) return;
+          state.edit_first = key === "editing";
+          if (state.edit_first) state.refs = [ref, ...state.refs.filter((r) => r !== ref)];
+          this.commit();
+          paint();
+        };
+        rows.push(el("div", { class: "mmc-refsheet-row" }, [
+          el("span", {
+            class: "mmc-refsheet-name", text: t("attached as"),
+            title: t("A reference is read beside the sentence and the aspect pill sets the "
+                   + "canvas. Editing changes this picture in place: the canvas follows its "
+                   + "shape and the render is fitted to it."),
+          }),
+          el("div", { class: "mmc-refsheet-opts" },
+            [["reference", cited], ["editing", t("editing")]].map(([key, label]) => el("button", {
+              class: "mmc-refsheet-opt",
+              "aria-checked": String((key === "editing") === editing),
+              onclick: () => pick(key),
+            }, [el("span", { text: label })]))),
+        ]));
+      } else {
+        rows.push(el("div", { class: "mmc-refsheet-row mmc-refsheet-len" }, [
+          el("span", { class: "mmc-refsheet-name", text: t("attached as") }),
+          el("span", { class: "mmc-refsheet-note", text: cited }),
+        ]));
+      }
+      rows.push(el("div", { class: "mmc-refsheet-row mmc-refsheet-len" }, [
+        el("span", { class: "mmc-refsheet-name", text: t("detail") }),
+        el("span", { class: "mmc-refsheet-note", text:
+          t("Read at the size {arch} takes its pictures at — a still has no match or "
+          + "max to choose between.", { arch: S.PRESTAGE_ARCH_LABEL[state.arch] }) }),
+      ]));
+
+      const said = [cropLabel(S.cropOf(ref)), ref.panels?.[0]?.cut ? t("cut out") : ""]
+        .filter(Boolean);
+      pop.replaceChildren(
+        el("div", { class: "mmc-pop-title mmc-refsheet-head" }, [
+          el("span", { class: `mmc-refsheet-handle mmc-tag-${S.tagIndex(ref.handle)}`,
+                       text: `@${ref.handle}` }),
+          el("span", { class: "mmc-refsheet-file", text: ref.filename }),
+        ]),
+        ...rows,
+        el("div", { class: "mmc-refsheet-foot" }, [
+          opens(said.join(" · ") || t("Edit…"),
+                t("Crop this picture to the part that is the reference, turn or mirror "
+                + "it, and lift the subject off its background. The file stays whole; "
+                + "what is set here is kept on @{handle} and applied when the render "
+                + "reads it.", { handle: ref.handle }),
+                () => this.cropChip(ref)),
+          opens(t("Cite"),
+                t("Write @{handle} into the prompt, where the sentence can say what to "
+                + "do with it.", { handle: ref.handle }),
+                () => this.citeName(ref.handle)),
+          opens(t("Swap file"),
+                t("Swap the file behind @{handle} — the handle stays, so the prompt still fits.",
+                  { handle: ref.handle }),
+                () => this.replaceRef(ref)),
+          opens(t("Remove"), t("Remove @{handle}", { handle: ref.handle }), () => this.requestReferenceRemoval(ref), true),
+        ]),
+      );
+    };
+
+    paint();
+    document.body.appendChild(pop);
+    placeNear(pop, anchor);
+    const close = dismissable(pop);
   }
 
   renderLoras() {
@@ -1388,25 +1757,33 @@ export class PreStageEditor {
     // has to. Named and not counted: a stack holding a style LoRA and nothing
     // that reads pictures is the same silent failure as an empty one, and this
     // pill is where the difference is said out loud.
-    const adapterField = S.PRESTAGE_REFS[state.arch]?.adapter;
-    if (adapterField && state.refs.length) {
+    const refsDecl = S.PRESTAGE_REFS[state.arch];
+    if (refsDecl?.adapter && state.refs.length) {
       const stack = (state.loras ?? [])
         .filter((entry) => entry?.name && entry.enabled !== false)
         .map((entry) => entry.name);
       const named = state.ref_lora && stack.includes(state.ref_lora);
+      const kind = S.preStageRefKind(state);
+      const label = kind ? refsDecl.edit?.labels?.[kind] : null;
       pills.push(el("button", {
-        class: `mmc-pill${named ? "" : " missing"}`,
-        title: named
-          ? t("The LoRA that reads these references. Krea 2's base weights never "
-            + "learned to, so this is the only thing that makes the pictures render "
-            + "at all.")
-          : state.ref_lora
-            ? t("{name} is named as the reference adapter but is no longer in the "
-              + "stack. The render is refused until one is picked.", { name: state.ref_lora })
-            : t("These references will not render: Krea 2 reads them only through a "
-              + "reference LoRA, and none is named. Add one to the stack — "
-              + "krea2_style_reference for style, an ai-toolkit edit LoRA for edits — "
-              + "and pick it here."),
+        class: `mmc-pill${named && kind ? "" : " missing"}`,
+        title: named && kind
+          ? (kind === "identity"
+            ? t("Krea 2 Identity Edit reads these references: it puts the person in the "
+              + "last picture somewhere new. It is not a general editor — removals and "
+              + "recolours want General Edit.")
+            : t("Krea 2 General Edit reads these references: it changes a picture by the "
+              + "instruction. Click the first picture's label to edit it in place."))
+          : named
+            ? t("{name} is not a Krea 2 Edit LoRA by its name, and those are the only "
+              + "ones that read references here. The render is refused until one is "
+              + "picked.", { name: state.ref_lora })
+            : state.ref_lora
+              ? t("{name} is named as the reference adapter but is no longer in the "
+                + "stack. The render is refused until one is picked.", { name: state.ref_lora })
+              : t("These references will not render: Krea 2 reads them only through a "
+                + "Krea 2 Edit LoRA, and none is named. Add krea2_identity_edit_v2 or "
+                + "krea2_general_edit_v2 to the stack and pick it here."),
         onclick: (event) => openChoicePopover(event.currentTarget, {
           title: t("Reference adapter"),
           options: stack,
@@ -1415,30 +1792,41 @@ export class PreStageEditor {
         }),
       }, [icon("model", 16), el("span", {
         text: named ? loraBase({ name: state.ref_lora }) : t("no adapter"),
-      })]));
+      }), ...(named && label ? [el("span", { class: "mmc-pill-sub", text: t(label) })] : [])]));
     }
 
-    if (S.PRESTAGE_REFS[state.arch]?.methods.length && state.refs.length) {
-      const adapted = state.ref_lora
-        && (state.loras ?? []).some((entry) => entry?.name === state.ref_lora
-                                            && entry.enabled !== false);
+    // The last picture's two dials, once there is an edit LoRA to default
+    // them from: where it sits — pinned onto the output's layout, which is how
+    // both LoRAs were trained, or beside it, which keeps who is in it and lets
+    // go of where — and how hard it is held to. Both show the LoRA's own
+    // default for this many pictures until somebody moves them.
+    const dials = S.preStageRefDials(state);
+    if (dials && state.refs.length) {
+      const edit = refsDecl.edit;
+      const placeText = { aligned: t("pinned"), beside: t("beside") };
       pills.push(el("button", {
-        class: `mmc-pill${adapted ? "" : " missing"}`,
-        title: adapted
-          ? t("How the references are laid into the token sequence. The ai-toolkit edit "
-            + "LoRAs pin theirs at timestep zero; the identity-edit ones index them like "
-            + "any other frame. Match the adapter named beside this pill.")
-          : t("The layout only matters once an adapter reads the references — see the "
-            + "adapter pill."),
+        class: "mmc-pill",
+        title: t("Where the person — the last picture, or the only one — sits for the model. "
+               + "Pinned keeps the photo's framing and layout, how the LoRAs were trained; "
+               + "beside keeps who they are and lets the scene and pose go. With a scene "
+               + "and a person, the scene stays pinned."),
         onclick: (event) => openChoicePopover(event.currentTarget, {
-          title: t("Reference layout"),
-          options: [...S.PRESTAGE_REF_METHODS],
-          value: state.ref_method,
-          onPick: (picked) => { state.ref_method = picked; this.commit(); },
+          title: t("Reference placement"),
+          options: [...edit.placements],
+          label: (option) => placeText[option] ?? option,
+          value: dials.place,
+          onPick: (picked) => { state.ref_place = picked; this.commit(); },
         }),
-      }, [icon("image", 16), el("span", {
-        text: state.ref_method === "index" ? t("indexed") : t("t=0 refs"),
-      })]));
+      }, [icon("image", 16), el("span", { text: placeText[dials.place] ?? dials.place })]));
+      pills.push(stepperPill({
+        value: dials.boost, min: edit.boost.min, max: edit.boost.max, step: edit.boost.step,
+        width: "52px",
+        title: t("Likeness — how hard the render holds to the last picture. Higher pulls "
+               + "the face and look harder toward it; lower loosens it. The default is the "
+               + "Krea 2 Edit card's for this LoRA."),
+        format: (n) => t("likeness {value}", { value: n.toFixed(2) }),
+        onChange: (next) => { state.ref_boost = next; this.commit(); },
+      }));
     }
 
     if (state.init) {
@@ -1483,21 +1871,33 @@ export class PreStageEditor {
   }
 
   openResolution(anchor) {
+    // The arch's own range: most share 512-2048, and MiniMax H3 Image runs
+    // 512-4096 at up to 20 MP — `preStageCanvas`.
+    const canvas = S.preStageCanvas(this.state.arch);
     const body = edgeSlider({
-      min: S.PRESTAGE_MIN_EDGE, max: S.PRESTAGE_MAX_EDGE, step: S.PRESTAGE_CANVAS_MULTIPLE,
+      min: canvas.min_short_edge, max: canvas.max_short_edge, step: canvas.multiple,
       value: this.state.short_edge,
-      mark: S.PRESTAGE_DEFAULT_EDGE, markLabel: t("default"),
+      mark: canvas.default_short_edge, markLabel: t("default"),
       apply: (edge) => { this.state.short_edge = edge; },
       describe: () => {
         const geometry = S.resolvedPreStage(this.state, this.sourceSize());
+        const shared = canvas.max_short_edge === S.PRESTAGE_MAX_EDGE;
         return {
           size: `${geometry.width} × ${geometry.height}`,
-          note: this.state.short_edge >= S.PRESTAGE_MAX_EDGE
-            ? t("The models' 2048 ceiling — wide ratios trade the short edge down to hold the area.")
-            : t("{speed} {edge} is the comfortable default on every image model here.", {
-                speed: t(this.state.short_edge < S.PRESTAGE_DEFAULT_EDGE ? "Faster, softer." : "Sharper, slower."),
-                edge: S.PRESTAGE_DEFAULT_EDGE,
-              }),
+          note: this.state.short_edge >= canvas.max_short_edge
+            ? (shared
+              ? t("The models' 2048 ceiling — wide ratios trade the short edge down to hold the area.")
+              : t("This model's {edge} ceiling — wide ratios trade the short edge down to hold the area.",
+                  { edge: canvas.max_short_edge }))
+            : shared
+              ? t("{speed} {edge} is the comfortable default on every image model here.", {
+                  speed: t(this.state.short_edge < canvas.default_short_edge ? "Faster, softer." : "Sharper, slower."),
+                  edge: canvas.default_short_edge,
+                })
+              : t("{speed} {edge} is this model's cheap default; around 4096 is where it is best.", {
+                  speed: t(this.state.short_edge < canvas.default_short_edge ? "Faster, softer." : "Sharper, slower."),
+                  edge: canvas.default_short_edge,
+                }),
         };
       },
       commit: () => this.commit(),
@@ -1546,18 +1946,37 @@ export class PreStageRow {
 
   commit() { this.host.commit(); }
 
-  /** Move the blob onto another arch: release the leaving arch's turbo, set
-   *  its row aside under its name, and write the arriving arch's — the row it
-   *  dialled last time it was here, or its own defaults where it never was —
-   *  then throw the arriving arch's turbo again if it was on when it was left.
-   *  The numbers these models run at have nothing to do with each other, so
-   *  carrying the row across would be wrong on arrival; forgetting it would be
-   *  re-dialling Krea each time Ideogram was looked at. The same bargain
-   *  `state.setFamily` strikes on the video side. The prompt and the remount
-   *  are the body's. */
-  setArch(arch) {
+  samplingOptions(widgets) {
+    const state = this.state;
+    const io = this.widgetIO();
+    const { step_presets, exact_sigmas } = S.preStageSampling(state.arch) ?? {};
+    const fullDenoise = !state.init || state.init.denoise === 1
+      || (S.preStageMasks(state) && S.preStageLiftedGuide(state));
+    const chosen = io.value("sampler_name");
+    const sampler = exact_sigmas?.samplers.includes(chosen) ? chosen : exact_sigmas?.fallback_sampler;
+    return {
+      // Ideogram's quality preset owns its step count and its schedule.
+      widgets: state.arch === "ideogram4" ? { ...widgets, steps: undefined, scheduler: undefined } : widgets,
+      videoSigmas: false,
+      stepPresets: step_presets,
+      sigmaToggle: exact_sigmas ? {
+        enabled: state.exact_image_sigmas !== false,
+        active: state.exact_image_sigmas !== false && fullDenoise
+          && io.value("steps") === exact_sigmas.steps && Boolean(sampler),
+        sampler, samplers: exact_sigmas.samplers,
+        set: enabled => { state.exact_image_sigmas = enabled; this.commit(); },
+      } : null,
+    };
+  }
+
+  /** Restore the arriving arch's saved controls, keeping shared sampler and
+   *  scheduler choices. The prompt and remount belong to the body. */
+  setArch(arch, { preStage = false } = {}) {
     const io = this.widgetIO();
     const state = this.state;
+    const localRow = preStage && (S.preStageSampling(state.arch) || S.preStageSampling(arch));
+    const choices = localRow ? {} : S.samplerChoices(Object.fromEntries(["sampler_name", "scheduler"]
+      .map((key) => [key, io.value(key)])));
     // The switch is per arch, so leaving one does not throw the other's — but
     // the row on the way out is this node's one row, and it belongs to whoever
     // is arriving. Released first: switching off *is* putting the row back, and
@@ -1568,7 +1987,7 @@ export class PreStageRow {
     const leaving = state.turbo[state.arch];
     if (leaving?.on && leaving.lora) S.removeLora(state, leaving.lora);
     if (leaving?.on && leaving.saved) {
-      for (const [key, value] of Object.entries(leaving.saved)) io.set(key, value);
+      for (const [key, value] of Object.entries(S.withoutSamplerChoices(leaving.saved))) io.set(key, value);
     }
     if (leaving) leaving.saved = null;
 
@@ -1582,21 +2001,23 @@ export class PreStageRow {
     delete spare[arch];
     state.sampling_spare = spare;
     state.arch = arch;
+    // The canvas is the arch's too: an edge outside the arriving range lands
+    // on its default rather than on an end of it (`preStageEdgeFor`).
+    state.short_edge = S.preStageEdgeFor(arch, state.short_edge);
 
-    // The arch's own row first, then whatever it had dialled over it — a stash
-    // holds only what was picked, and the rest is the declaration's.
-    const native = this.nativeRow();
-    for (const [key, value] of Object.entries(native)) {
-      // A family without a scheduler control (Klein's schedule is the model's
-      // own) declares none, and the widget is left where it was rather than
-      // written undefined.
+    // Keep the selected sampler/scheduler where the arriving arch exposes
+    // them. Other settings still use its saved row over its own defaults.
+    const native = preStage ? S.preStageSampling(arch)?.row ?? this.nativeRow() : this.nativeRow();
+    const fields = S.stillRowFields(arch);
+    const incoming = { ...native, ...returning, ...choices };
+    for (const key of ["sampler_name", "scheduler"]) if (!(key in fields)) delete incoming[key];
+    for (const [key, value] of Object.entries(incoming)) {
       if (value !== undefined) io.set(key, value);
     }
-    for (const [key, value] of Object.entries(returning ?? {})) io.set(key, value);
     // Nothing of the leaving row survives that the arriving arch does not
     // read: Ideogram's row has no steps, and Krea's 30 left in it would be a
     // number the blob carries for a render that never looks at it.
-    const kept = new Set([...Object.keys(native), ...Object.keys(returning ?? {})]);
+    const kept = new Set(Object.keys(incoming));
     state.sampling = Object.fromEntries(
       Object.entries(S.parseSampling(state.sampling)).filter(([key]) => kept.has(key)));
 
@@ -1611,8 +2032,8 @@ export class PreStageRow {
 
   // ---- turbo -----------------------------------------------------------------
 
-  /** The turbo pill, under the H3 contract: save the sampler row once per
-   *  throw, put it back exactly on release, own no second stack.
+  /** The turbo pill saves steps and guidance once per throw, restores those
+   *  on release, and leaves sampler/scheduler choices to their controls.
    *
    *  What it throws is the arch's business and the manifest says which. Krea 2
    *  ships the distillation twice — as its own checkpoint and as an SVD
@@ -1645,7 +2066,7 @@ export class PreStageRow {
           // Nothing to throw yet on a LoRA-only arch: the first press is the
           // picking, on the spot — the pill was pressed to go faster, not to
           // go configure something.
-          if (!spec.checkpoint && !turbo.lora) {
+          if (!spec.checkpoint && !turbo.lora && !turbo.merged) {
             this.openTurboSource(event.currentTarget, spec, turbo,
                                  () => this.throwTurbo(true));
             return;
@@ -1660,7 +2081,7 @@ export class PreStageRow {
       parts.push(...Object.keys(spec.steps).map((quality) => el("button", {
           class: "mmc-turbo-opt",
           "aria-pressed": steps === spec.steps[quality],
-          title: t(titles[quality] ?? ""),
+          title: t(titles[quality] ?? "{steps} steps", { steps: spec.steps[quality] }),
           onclick: () => {
             turbo.quality = quality;
             io.set("steps", spec.steps[quality]);
@@ -1676,10 +2097,14 @@ export class PreStageRow {
     if (turbo.on) {
       // Which of the two the run is on, and the way to the other. Only where
       // there are two: an arch with one route has nothing to say here.
-      if (spec.lora && spec.checkpoint) {
+      if (spec.lora && (spec.checkpoint || spec.merged)) {
         pills.push(el("button", {
           class: "mmc-pill",
-          title: turbo.lora
+          title: turbo.merged
+            ? t("Uses a merged Turbo checkpoint without a LoRA.")
+            : spec.merged
+            ? t("Choose a Turbo LoRA or a merged checkpoint.")
+            : turbo.lora
             ? t("Running the distillation as a LoRA over RAW — the base checkpoint stays "
               + "loaded and the rest of the stack rides along. Press to swap to the "
               + "distilled checkpoint.", {})
@@ -1687,9 +2112,9 @@ export class PreStageRow {
               + "LoRA over RAW instead, which keeps one file resident and lets the rest "
               + "of the stack ride along."),
           onclick: (event) => this.openTurboSource(event.currentTarget, spec, turbo,
-                                                   () => this.retrowTurbo()),
+                                                   (previous) => this.retrowTurbo(previous)),
         }, [icon("model", 16), el("span", {
-          text: turbo.lora ? shortLora(turbo.lora) : t("checkpoint"),
+          text: turbo.lora ? shortLora(turbo.lora) : t(turbo.merged ? "merged" : "checkpoint"),
         })]));
       }
     }
@@ -1699,15 +2124,21 @@ export class PreStageRow {
 
   /** What the switch says it will do, per arch and per route. */
   turboTitle(spec, turbo, io) {
+    if (turbo.on && turbo.merged) {
+      return t("Merged Turbo checkpoint · {steps} steps", { steps: io.value("steps", "?") });
+    }
     if (turbo.on) {
       return turbo.lora
         ? t("Turbo — {lora} over the ordinary checkpoint at {steps} steps, cfg 1. "
-          + "Switching off removes the LoRA and puts the sampler row back.",
+          + "Switching off removes the LoRA and restores the previous steps and guidance. "
+          + "The selected sampler and scheduler stay unchanged.",
           { lora: shortLora(turbo.lora), steps: io.value("steps", "?") })
         : t("Turbo — running the Turbo checkpoint at {steps} steps, cfg 1. "
-          + "Switching off loads RAW again and puts the sampler row back.",
+          + "Switching off loads RAW again and restores the previous steps and guidance. "
+          + "The selected sampler and scheduler stay unchanged.",
           { steps: io.value("steps", "?") });
     }
+    if (spec.merged) return t("Choose a Turbo LoRA or a merged checkpoint.");
     return spec.checkpoint
       ? t("Turbo off — running RAW. On, the distillation is loaded — the Turbo checkpoint, "
         + "or the same weights as a LoRA — and the row drops to the picked quality at cfg 1.")
@@ -1737,19 +2168,20 @@ export class PreStageRow {
       title: t("Turbo source"),
       options: [
         ...(spec.checkpoint ? [t(TURBO_CHECKPOINT)] : []),
+        ...(spec.merged ? [t(NO_LORA)] : []),
         ...listed,
       ],
-      value: turbo.lora ?? (spec.checkpoint ? t(TURBO_CHECKPOINT) : ""),
+      value: turbo.lora ?? (turbo.merged ? t(NO_LORA) : spec.checkpoint ? t(TURBO_CHECKPOINT) : ""),
       onPick: (picked) => {
-        turbo.lora = picked === t(TURBO_CHECKPOINT) ? null : picked;
-        after();
+        const previous = turbo.lora;
+        turbo.merged = spec.merged && picked === t(NO_LORA);
+        turbo.lora = picked === t(TURBO_CHECKPOINT) || turbo.merged ? null : picked;
+        after(previous);
       },
     });
   }
 
-  /** Throw the switch, saving the row on the way on and restoring it on the
-   *  way off. The row it writes and the row it returns to are both the arch's
-   *  declarations — see `setArch`, which resets to the same place. */
+  /** Throw the switch without taking ownership of sampler/scheduler choices. */
   throwTurbo(on) {
     const state = this.state;
     const spec = S.turboOfArch(state.arch);
@@ -1758,7 +2190,7 @@ export class PreStageRow {
 
     if (!on) {
       const saved = turbo.saved ?? this.nativeRow();
-      for (const [key, value] of Object.entries(saved)) io.set(key, value);
+      for (const [key, value] of Object.entries(S.withoutSamplerChoices(saved))) io.set(key, value);
       if (turbo.lora) S.removeLora(state, turbo.lora);
       turbo.on = false;
       turbo.saved = null;
@@ -1770,7 +2202,7 @@ export class PreStageRow {
     // the pre-turbo one, and draft → good in between must not overwrite it.
     if (!turbo.on) {
       const native = this.nativeRow();
-      turbo.saved = Object.fromEntries(Object.entries(native)
+      turbo.saved = Object.fromEntries(Object.entries(S.withoutSamplerChoices(native))
         .map(([key, value]) => [key, typeof value === "string"
           ? String(io.value(key, value)) : Number(io.value(key, value))]));
     }
@@ -1783,21 +2215,16 @@ export class PreStageRow {
       }
     }
     io.set("steps", spec.steps[turbo.quality] ?? spec.steps[spec.default_quality]);
-    for (const [key, value] of Object.entries(spec.row)) io.set(key, value);
+    for (const [key, value] of Object.entries(S.withoutSamplerChoices(spec.row))) io.set(key, value);
     this.commit();
   }
 
   /** Swap route while the switch is on: drop whatever the old route added and
    *  engage the new one, so a run never carries both distillations at once. */
-  retrowTurbo() {
+  retrowTurbo(previous) {
     const state = this.state;
     const turbo = state.turbo[state.arch];
-    for (const entry of state.loras ?? []) {
-      if (entry.name !== turbo.lora && /turbo|distill/i.test(entry.name)) {
-        S.removeLora(state, entry.name);
-      }
-    }
-    turbo.on = false;
+    if (previous && previous !== turbo.lora) S.removeLora(state, previous);
     this.throwTurbo(true);
   }
 
@@ -1815,19 +2242,23 @@ export class PreStageRow {
         sampler_name: S.PRESTAGE_IDEOGRAM_ROW.sampler_name,
       };
     }
-    return { ...(S.PRESTAGE_BASE_ROW[this.state.arch] ?? S.PRESTAGE_STILL_ROW) };
+    return { ...S.PRESTAGE_BASE_ROW[this.state.arch] };
   }
 
   // ---- weights ---------------------------------------------------------------
 
   renderWeightsPill() {
     const missing = S.missingPreStageModels(this.state);
+    // Pinned cards before precision, as the Creator's pill orders them
+    // (`models.weightsPill`): a still split over two cards is the bigger news.
+    const spread = deviceSpread(this.state.models[this.state.arch]?.devices,
+                                S.PRESTAGE_DEVICE_FIELDS[this.state.arch] ?? []);
     const label = missing.length
       ? (missing.length === 1
           ? t("no {field}", { field: t(S.PRESTAGE_FIELD_LABEL[missing[0]]).toLowerCase() })
           : t("{count} weights missing", { count: missing.length }))
-      : this.state.models.dtype === "default"
-        ? t("weights") : t("weights · {dtype}", { dtype: this.state.models.dtype.replace("fp8_", "fp8 ") });
+      : spread ?? (this.state.models.dtype === "default"
+        ? t("weights") : t("weights · {dtype}", { dtype: this.state.models.dtype.replace("fp8_", "fp8 ") }));
     return el("button", {
       class: `mmc-pill mmc-weights${missing.length ? " missing" : ""}`,
       title: missing.length
@@ -1846,7 +2277,10 @@ export class PreStageRow {
 
     const render = () => {
       const byFolder = catalogByFolder();
+      const devices = catalogDevices();
       const side = state.models[state.arch];
+      side.devices ??= {};
+      const pinnable = S.PRESTAGE_DEVICE_FIELDS[state.arch] ?? [];
       const missing = new Set(S.missingPreStageModels(state));
 
       const rows = S.PRESTAGE_FIELDS[state.arch].map((field) => el("div", {
@@ -1872,6 +2306,19 @@ export class PreStageRow {
             },
           }),
         }),
+        // The Creator's own device pill, over this side's pins: the same
+        // control, the same ComfyUI-MultiGPU swap at render
+        // (`render_image.emit_loader`).
+        pinnable.includes(field)
+          ? weightDevicePill({
+              pins: side.devices, field, label: t(S.PRESTAGE_FIELD_LABEL[field]), devices,
+              onChange: () => {
+                rememberStillWeights(S.preStageFamilyId(state.arch), side);
+                this.commit();
+                render();
+              },
+            })
+          : null,
       ]));
 
       rows.push(el("div", { class: "mmc-weight-row" }, [
@@ -1910,24 +2357,17 @@ export class PreStageRow {
  * The PreStage node's body: the blob, the stage, and whichever editor the
  * architecture calls for.
  *
- * Two of the three architectures are image models and are driven by the editor
- * above. The third is MiniMax H3, whose still is a *video generation* with one
- * latent frame decoded — so it is driven by `CreatorEditor`, the same body the
- * Creator node and every timeline segment use, on a request in the same shape.
- * That is not a saving of a few lines: the reference pipeline, the keyframe
- * pair, the slot arithmetic, the @-mention prompt, the routing badge and the
- * weights popover are one implementation, and a still gets all of them by
- * being what it is rather than by having them re-described.
- *
- * What this owns is what has to outlive a switch between the two: the blob, the
+ * Every architecture is an image model driven by the editor above. What this
+ * owns is what has to outlive a switch between them: the blob, the
  * stage floated beside the node (the satellite bound it once), and the arch
  * pill itself — the control that does the switching cannot belong to the thing
  * being switched.
  */
 export class PreStageBody {
-  constructor({ state, onCommit, samplingWidgets, onWidgetChange, nodeId, peer = null, node = null }) {
+  constructor({ state, onCommit, onSheetCommit, samplingWidgets, onWidgetChange, nodeId, peer = null, node = null }) {
     this.state = state;
     this.onCommit = onCommit;
+    this.onSheetCommit = onSheetCommit;
     this.samplingWidgets = samplingWidgets;
     this.onWidgetChange = onWidgetChange;
     this.nodeId = nodeId;
@@ -1942,12 +2382,22 @@ export class PreStageBody {
 
     this.host = el("div", { class: "mmc-prestage-host" });
     this.root = this.host;
+    this.runButton = el("button", { class: "mmc-prestage-run", type: "button",
+      onclick: () => {
+        const id = this.nodeId?.();
+        if (id != null) queueNode(id);
+      },
+    }, [icon("play", 16), el("span", { text: t("Render still") })]);
+    const cancel = el("button", { class: "mmc-fs-cancel", type: "button", text: t("Cancel"), hidden: true });
+    this.runRow = el("div", { class: "mmc-prestage-runrow" }, [this.runButton, cancel]);
+    this.unbindCancel = this.stage.bindCancelButton(cancel);
     this.mount();
   }
 
   destroy() {
     this.destroyed = true;
-    this.sheetRoom?.close();
+    this.unbindCancel();
+    this.closeSheetRoom();
     this.editor?.destroy();
     this.stage?.destroy();
   }
@@ -1958,9 +2408,19 @@ export class PreStageBody {
     this.onRender?.();
   }
 
-  /** The still this node is about to make, from whichever editor is mounted —
-   *  the Krea branch's own, or the H3 branch's Creator body over the still's
-   *  request. For the fullscreen shell's frame; see `CreatorEditor.frame`. */
+  commitSheet(group = null) {
+    if (this.destroyed) return;
+    if (this.onSheetCommit) this.onSheetCommit(group);
+    else this.onCommit?.();
+  }
+
+  closeSheetRoom() {
+    this.sheetRoom?.close();
+    this.sheetRoom = null;
+  }
+
+  /** The still this node is about to make, off the mounted editor. For the
+   *  fullscreen shell's frame; see `CreatorEditor.frame`. */
   frame() {
     return this.editor?.frame?.() ?? null;
   }
@@ -1968,18 +2428,16 @@ export class PreStageBody {
   /** A saved workflow, or a stash restored onto a freshly spawned node. The
    *  architecture may differ from what is mounted, so this remounts. */
   setState(state) {
+    if (state !== this.state) this.closeSheetRoom();
     this.state = state;
     this.mount();
   }
 
   mount() {
     this.editor?.destroy();
-    this.editor = S.isStill(this.state) ? this.mountStill() : this.mountImage();
-    // Same hand-off the piece's face makes: the view this body is drawn in is
-    // the body's to remember, because swapping architectures builds a new
-    // editor that was never told. See `Fullscreen.setCastDefault`.
+    this.editor = this.mountImage();
     this.editor.castDefaultOpen = this.castDefaultOpen;
-    this.host.replaceChildren(this.editor.root);
+    this.host.replaceChildren(this.editor.root, this.runRow);
     // The architecture decides the canvas, so swapping editors is exactly when
     // a host drawing the frame has to redraw it.
     this.onRender?.();
@@ -1997,92 +2455,41 @@ export class PreStageBody {
       presetTarget: () => this.presetTarget(),
       clearTool: () => [this.clearTool()],
       sheetTool: () => [this.renderSheetTool()],
+      refineTarget: () => this.refineTarget(),
     });
   }
 
-  /** The pre-stage's Clear, for either branch's rail. Remounts rather than
-   *  re-rendering: the H3 branch's editor holds the request it was built on,
-   *  and the request is emptied in place, but the image branch's chips and
-   *  the still's assets both come off state a mount reads once. */
+  /** What the refine route is sent: the whole pre-stage blob, which the
+   *  server reads by its arch through the shared still prompting. */
+  refineTarget() {
+    return {
+      kind: "still",
+      family: S.preStageFamilyId(this.state.arch),
+      data: JSON.parse(S.serializePreStage(this.state)),
+    };
+  }
+
+  /** The pre-stage's Clear. Remounts rather than re-rendering: the chips come
+   *  off state a mount reads once. */
   clearTool() {
+    const files = () => attachedFilenames([this.state.init, ...(this.state.refs ?? [])]);
+    const clear = () => { S.clearPreStage(this.state); this.onCommit?.(); this.mount(); };
     return clearButton({
+      opensDialog: () => files().length > 0,
       written: S.preStageWritten(this.state),
       what: t("Empty the prompt, the init image and the references — everything you wrote "
             + "for this still. The architecture, the canvas, the LoRAs and the sampler stay."),
-      run: () => { S.clearPreStage(this.state); this.onCommit?.(); this.mount(); },
+      run: () => {
+        const selected = files();
+        if (!selected.length) return clear();
+        const before = S.serializePreStage(this.state);
+        return removeReferenceFiles({ files: selected, label: t("Clear"),
+          detail: t("Empty the prompt, the init image and the references — everything you wrote "
+            + "for this still. The architecture, the canvas, the LoRAs and the sampler stay."),
+          isCurrent: () => !this.destroyed && before === S.serializePreStage(this.state),
+          detach: clear, keepPaths: () => referenceMediaPaths(this.state) });
+      },
     });
-  }
-
-  /** The H3 branch: a Creator body on the still's own request.
-   *
-   *  Everything it is handed is what a Creator node hands it, minus three
-   *  things a still has no use for — the seconds pill (how much video gets
-   *  sampled to obtain the one frame is its own pill), the settings tool (it
-   *  holds the video rate control), and the pre-stage pill, because this *is*
-   *  the pre-stage.
-   */
-  mountStill() {
-    const still = this.state[S.PRESTAGE_STILL_ARCH];
-    const editor = new CreatorEditor({
-      state: still.request,
-      // The sampler row is the *node's*, not this request's: one row serves all
-      // three architectures, and `serializeStill` carries no row of its own.
-      samplingStore: {
-        read: () => this.state.sampling,
-        write: (block) => { this.state.sampling = block; },
-      },
-      // The body's commit, which redraws — as the piece's node does for its
-      // shot face. Forwarding to the node alone left the rail's Clear stale
-      // until something else redrew it.
-      onCommit: () => this.commit(),
-      // Prompt-only apply/Revert must not settle LoRA pins by redrawing the
-      // whole editor. The node still serializes, and the shell may resize.
-      onPromptCommit: () => { this.onCommit?.(); this.onRender?.(); },
-      // A still on H3 is H3's: what the family always wears, it wears here.
-      pinFamily: () => S.preStageFamilyId(S.PRESTAGE_STILL_ARCH),
-      samplingWidgets: this.samplingWidgets,
-      onWidgetChange: this.onWidgetChange,
-      nodeId: this.nodeId,
-      stage: this.stage,
-      durationPill: false,
-      // The settings page holds the video rate control and this node writes
-      // PNGs, so it would be a button over nothing.
-      settingsTool: false,
-      // The pre-stage's, not the request's: what you save from this node is
-      // this node, and on the H3 branch the request is only where it keeps its
-      // files. Same reasoning as the piece's face wearing its one shot.
-      presetTarget: () => this.presetTarget(),
-      // The arch pill takes the video family's slot at the head of the row —
-      // same question, a different list of answers. The still's own two pills
-      // stay where a video's duration would be, because that is what they say.
-      modelPill: () => [this.renderArchPill()],
-      extraPills: () => this.renderStillPills(),
-      extraTools: () => [this.renderSheetTool(), this.renderFrameGrabTool()],
-      clearTool: () => [this.clearTool()],
-      // The `@` menu's roster, exactly as the video face wires it — a still on
-      // this branch is a video generation, and the request is the piece a
-      // member is cast into: its assets are the shot's row, its subjects the
-      // whole of the cast.
-      castFromLibrary: (member) => {
-        const subject = P.addSubjectToPiece(member, still.request);
-        if (!subject) return null;
-        this.commit();
-        return subject.handle;
-      },
-      setRoute: (route) => {
-        still.request.models.route = route;
-        this.commit();
-      },
-      // The still is one card, and a `{day|night}` on it chooses as card 1 on
-      // the node's seed — what `prestage.py` chooses before it compiles.
-      varies: () => ({ seed: Number(this.widgetIO().value("seed", 0)) || 0, card: 1 }),
-    });
-    // The box is the shot's and asks for a video; this one makes a picture.
-    // The openings stay — cast, files and looks are all wired on this branch.
-    editor.prompt.root.dataset.placeholder =
-      t("Describe the image — @ cites what is attached, / brings in cast, files and looks");
-    editor.prompt.root.dataset.ask = t("Describe the image");
-    return editor;
   }
 
   /** The sampler row's `{value, set}` pair, over the pre-stage's own blob.
@@ -2091,11 +2498,7 @@ export class PreStageBody {
    *  wanted it most: its three architectures want three different rows and there
    *  is one static widget schema underneath them, wearing Krea's numbers. */
   widgetIO() {
-    return blobIO(
-      () => this.samplingWidgets,
-      () => this.state.sampling,
-      (block) => { this.state.sampling = block; this.onCommit?.(); },
-      () => this.onWidgetChange?.());
+    return stageWidgetIO(this);
   }
 
   /**
@@ -2114,13 +2517,22 @@ export class PreStageBody {
       scope: "prestage",
       label: t("this pre-stage"),
       arch: () => this.state.arch,
+      // What the library's member sheet encodes saved references through:
+      // this still family's VAE and every family beside it, the shelf's own
+      // pair. Without them the sheet offered no save and drew MiniMax H3 as
+      // the family being rendered.
+      vae: () => this.state.models?.[this.state.arch]?.vae ?? "",
+      families: () => castFamilies(S.preStageFamilyId(this.state.arch),
+                                  this.state.models?.[this.state.arch]?.vae ?? "", rememberedWeights()),
       capture: () => ({
         data: P.capturePreStage(this.state, this.widgetIO()),
         cover: P.coverFromResult(this.stage?.result),
         defaultName: (this.promptOf() || "").trim().split("\n")[0].slice(0, 48),
       }),
       apply: (body, keys, from) => {
-        P.applyToPreStage(body, keys, this.state, this.widgetIO(), { from });
+        P.applyToPreStage(body, keys, this.state, this.widgetIO(), {
+          from, setArch: (arch) => this.switchSamplingArch(arch),
+        });
         this.onCommit?.();
         // Not `commit`: the architecture may have moved, and the body that draws
         // one architecture cannot draw another.
@@ -2142,26 +2554,29 @@ export class PreStageBody {
     const from = this.promptOf();
     // The row is the arch's — see `PreStageRow.setArch`, which the chat
     // room's pinned copy moves through as well.
-    new PreStageRow(this).setArch(arch);
+    this.switchSamplingArch(arch);
 
     if (from && !this.promptOf()) this.setPrompt(from);
     this.onCommit?.();
     this.mount();
   }
 
+  switchSamplingArch(arch) {
+    new PreStageRow(this).setArch(arch, { preStage: true });
+  }
+
   promptOf() {
-    return (S.isStill(this.state) ? this.state[S.PRESTAGE_STILL_ARCH].request.prompt : this.state.prompt) ?? "";
+    return this.state.prompt ?? "";
   }
 
   setPrompt(text) {
-    if (S.isStill(this.state)) this.state[S.PRESTAGE_STILL_ARCH].request.prompt = text;
-    else this.state.prompt = text;
+    this.state.prompt = text;
   }
 
   renderArchPill() {
     const state = this.state;
     return el("button", {
-      class: `mmc-pill mmc-pill-model mmc-prestage-arch${S.isStill(state) ? " mmc-experimental" : ""}`,
+      class: "mmc-pill mmc-pill-model mmc-prestage-arch",
       // The description is the family's own, off its manifest — a translation
       // key like any string written in source.
       title: t("{arch} Click to switch.", { arch: t(stillFamily(state.arch).description) }),
@@ -2177,84 +2592,6 @@ export class PreStageBody {
         el("span", { class: "mmc-model-name", text: S.PRESTAGE_ARCH_LABEL[state.arch] })]);
   }
 
-  // ---- the H3 branch's own pills ---------------------------------------------
-
-  /** What a still costs and which moment of it is kept — the two things H3 has
-   *  that a video render does not, because a video render keeps all of them.
-   *
-   *  Both are written in the artist's units rather than the VAE's. The length
-   *  is a cost against the cheapest pass, because a still is one picture at
-   *  every length and what the longer ones buy is distribution, not frames.
-   *  The index is a time, because "the same shot a moment later" is what
-   *  moving off the causal frame gets you — and it is only offered once there
-   *  is somewhere to move to. */
-  renderStillPills() {
-    const still = this.state[S.PRESTAGE_STILL_ARCH];
-    const lengths = S.PRESTAGE_STILL_LENGTHS;
-    const cheapest = lengths[0];
-    const longest = lengths[lengths.length - 1];
-    const latents = S.stillLatentFrames(still.frames);
-
-    // The list is a cost ladder whose top rung is named for what it buys.
-    const lengthLabel = (n) =>
-      (n === cheapest ? t("Draft")
-        : n === longest ? t("Trained range")
-        : t("≈{factor}× draft", { factor: S.stillCostFactor(n) }));
-    const lengthSub = (n) =>
-      (n === cheapest ? t("the cheapest pass — {frames} frames", { frames: n })
-        : n === longest ? t("{frames} frames, what the weights saw — ≈{factor}× draft",
-                            { frames: n, factor: S.stillCostFactor(n) })
-        : t("{frames} frames", { frames: n }));
-
-    const length = el("button", {
-      class: "mmc-pill",
-      title: t("How long a clip is sampled to get this one picture. Every length yields the "
-           + "same single frame; a longer one is more in-distribution — the weights were "
-           + "trained from {trained} frames up — and costs proportionally more. Sampling "
-           + "{frames} frames now, ≈{factor}× the cheapest pass.",
-           { trained: longest, frames: still.frames, factor: S.stillCostFactor(still.frames) }),
-      onclick: (event) => openChoicePopover(event.currentTarget, {
-        title: t("Sampled length"),
-        options: lengths,
-        value: still.frames,
-        label: lengthLabel,
-        sub: lengthSub,
-        onPick: (frames) => {
-          still.frames = frames;
-          // A shorter clip can leave the kept frame past the end of it.
-          const total = S.stillLatentFrames(frames);
-          if (still.latent_index >= total) still.latent_index = total - 1;
-          if (still.latent_index < -total) still.latent_index = 0;
-          this.commit();
-        },
-      }),
-    }, [icon("clock", 16), el("span", { text: `${still.frames}f` }),
-        el("span", { class: "mmc-pill-sub",
-                     text: still.frames === cheapest ? t("draft")
-                       : still.frames === longest ? t("trained")
-                       : t("≈{factor}×", { factor: S.stillCostFactor(still.frames) }) })]);
-
-    // At the cheapest length there are two frames and one of them is right, so
-    // the pill is noise until either the clip is long enough for the choice to
-    // be a choice or a saved graph already made one.
-    if (still.frames === cheapest && still.latent_index === 0) return [length];
-
-    const index = stepperPill({
-      value: still.latent_index, min: 0, max: latents - 1, step: 1, width: "64px",
-      title: t("Which moment of the sampled clip becomes the picture. The first frame is the "
-             + "causal one — a function of that video frame alone, and the only one the "
-             + "decode is exact for. Later frames are the same shot a moment on, blended "
-             + "from a few frames each and correspondingly softer."),
-      format: (n) => (n === 0 ? t("first frame")
-                        : t("+{seconds} s", { seconds: S.stillLatentSeconds(n, still.frames).toFixed(2) })),
-      onChange: (next) => { still.latent_index = Math.round(next); this.commit(); },
-    });
-
-    return [length, index];
-  }
-
-  // ---- the rest of the rail --------------------------------------------------
-
   renderSheetTool() {
     return el("button", {
       class: "mmc-tool", title: st("Character sheets use separate settings and do not change PreStage."),
@@ -2263,54 +2600,14 @@ export class PreStageBody {
         button.disabled = true;
         try {
           const { openSheet } = await import("./sheet.js");
-          if (!this.destroyed && this.node?.graph) this.sheetRoom = openSheet({ node: this.node, peer: this.peer });
+          if (!this.destroyed && this.node?.graph) this.sheetRoom = openSheet({
+            node: this.node, peer: this.peer, project: () => projectOwner(this.root),
+            suggestedReference: () => this.state.init?.filename,
+            trackSubmission: submission => trackPreStageSubmission(this.node, submission),
+          });
         } finally { button.disabled = false; }
       },
     }, [el("span", { class: "mmc-tool-icon" }, [icon("gallery")]), el("span", { text: st("Character sheets") })]);
-  }
-
-  /** Not on the Creator's rail, because the Creator has this node. Here it is
-   *  the only way to turn a moment of a clip into a keyframe. */
-  renderFrameGrabTool() {
-    return el("button", {
-      class: "mmc-tool",
-      title: t("Pull a single frame off a video's playhead and open on it — saved as a PNG in "
-             + "the input folder."),
-      onclick: () => this.grabFrame(),
-    }, [el("span", { class: "mmc-tool-icon" }, [icon("video")]), el("span", { text: t("From video") })]);
-  }
-
-  async grabFrame() {
-    const request = this.state[S.PRESTAGE_STILL_ARCH].request;
-    const blocked = S.blockedReason(request, "first_frame");
-    if (blocked) return;
-    const clip = await openPicker({
-      selectionPurpose: "prestage-still-video-frame",
-      kinds: ["video", "renders"], kind: "video", single: true,
-      aspect: this.pickerAspect(),
-      plate: this.plateSpec(),
-      capacity: () => ({ used: 0, max: 1, filesLeft: 1 }),
-    });
-    if (!clip) return;
-    const grabbed = await openFrameGrab({ path: clip[0].path });
-    if (!grabbed) return;
-    this.setStillFrame(grabbed.path);
-  }
-
-  /** The H3 branch's own "start from this picture": the request's first frame,
-   *  replaced rather than added to, because there is only one of them. */
-  setStillFrame(filename) {
-    const request = this.state[S.PRESTAGE_STILL_ARCH].request;
-    if (S.blockedReason(request, "first_frame")) return;
-    const existing = S.frameAsset(request, "first_frame");
-    if (existing) request.assets = request.assets.filter((a) => a.handle !== existing.handle);
-    request.assets.push({
-      handle: S.nextHandle(request, "image"),
-      kind: "image",
-      role: "first_frame",
-      filename,
-    });
-    this.commit();
   }
 
   // ---- taking a picture in ---------------------------------------------------
@@ -2321,34 +2618,36 @@ export class PreStageBody {
    *
    * The body's, not the editor's, because the body is what a caller can reach:
    * `mmcBody` is a `PreStageBody`, and the door the bench looks for has to be on
-   * the object it is looking at. Which slot "built on" means is the arch's — an
-   * init image on the two that draw, the request's start frame on the H3 branch
-   * — and the editor already owns that answer for its own architecture.
+   * the object it is looking at. Which slot "built on" means is the arch's —
+   * the init image, a picture slot, a ControlNet's guide or an inpaint mask —
+   * and the editor already owns that answer for its own architecture.
    */
   takeGuide({ path, opId = null }) {
-    if (this.state.arch === S.PRESTAGE_STILL_ARCH) {
-      // **H3's still is a one-frame video generation, so it is aimed the way a
-      // shot is.** The Fun ControlNet branch loads beside the same checkpoint
-      // and reads the same drawing; the only difference is that one frame comes
-      // back instead of a hundred and forty. So a tracing goes to the request's
-      // guide slot, through the same door a shot's does.
-      //
-      // It used to go to the start frame, which is the worst available answer:
-      // the render *opens* on the edge map and develops away from it, so what
-      // comes back is a tidied edge map rather than a picture aimed at one.
-      // That was the fallback for a family with nothing to read a guide with,
-      // and this branch was reaching it because it had never been given the
-      // ControlNet the video path had.
-      const editor = this.editor;
-      if (editor?.takeGuide && S.controlOf(S.pieceFamily(editor.piece))) {
-        // A still, and said so: the pre-stage renders one frame, so the drawing
-        // it is aimed at is one drawing. `guide.read` holds it for the whole of
-        // a one-frame generation, which is the length of it.
-        return editor.takeGuide({ path, kind: "image", op: opId ?? "" });
-      }
-      return this.setStillFrame(path);
-    }
     this.editor?.takeGuide?.({ path, opId });
+  }
+
+  /** The crop and orientation are baked into the captured PNG. Keep the
+   * authored prompt and references and use the Image model's own sampler row. */
+  takePreviewFrame(filename, { detachGuide = false } = {}) {
+    if (this.destroyed) return false;
+    const hasGuide = this.state.refs.some(ref => ref.role === "guide");
+    if (hasGuide && !detachGuide) return false;
+    const switchModel = this.state.arch !== "minimax";
+    if (switchModel) this.switchSamplingArch("minimax");
+    // H3 inpaint uses Picture 1 in place of the explicit init. The user already
+    // chose to remove that mask reference, leaving its project media intact.
+    if (hasGuide) this.state.refs = this.state.refs.filter(ref => ref.role !== "guide");
+    const prior = this.state.init?.denoise;
+    this.state.init = applyPick({ denoise: Number.isFinite(prior) && prior < 1
+      ? prior : S.PRESTAGE_DEFAULT_DENOISE }, { path: filename });
+    if (switchModel) {
+      this.onCommit?.();
+      this.mount();
+    } else {
+      this.editor.commit();
+      this.onRender?.();
+    }
+    return true;
   }
 
   /**
@@ -2362,19 +2661,14 @@ export class PreStageBody {
    * own output among everything else in the folder.
    *
    * Where it lands is the arch's own answer to "the picture this render is
-   * about": the init image on a family that draws, or the request's start frame
-   * on H3. On an edit family, an explicit init is replaced in place and keeps
+   * about": the init image on a family that draws. On an edit family, an explicit init is replaced in place and keeps
    * its denoise setting. Otherwise the first editable plain reference is
    * replaced (or created if capacity allows), keeps its handle, moves before
    * guides, and enables `edit_first`. Cast and guide pictures are preserved;
    * a full pool with no editable reference is left unchanged with a notice.
    */
   takeBack(filename) {
-    if (this.state.arch === S.PRESTAGE_STILL_ARCH) {
-      this.setStillFrame(filename);
-      return this.reveal();
-    }
-    if (!S.PRESTAGE_REFS[this.state.arch]?.editsFirst) {
+    if (!S.preStageEditable(this.state)) {
       this.editor?.takeGuide?.({ path: filename });
       return this.reveal();
     }
@@ -2411,14 +2705,14 @@ export class PreStageBody {
    * is looking: the press that sends it is followed, every time, by writing the
    * instruction that goes with it. So the send opens the place to write.
    *
-   * Where that is depends on where the press happened. Inside the fullscreen
-   * shell the pre-stage is a step and the shell turns to it — a window on top of
-   * a window would be two rooms for one node. On the canvas there is no shell,
-   * and the window is the only place with room for the prompt.
+   * Paired PreStage work stays inside the project shell. Standalone and
+   * explicitly wired legacy graph nodes retain their own editor.
    */
   reveal() {
     if (revealPreStage(this.nodeId)) return;
-    this.editor?.openEditor?.();
+    if (this.state.peer == null || this.node?.inputs?.some(input => input.link != null)) {
+      this.editor?.openEditor?.();
+    }
   }
 
   // ---- the hand-off ----------------------------------------------------------
@@ -2428,7 +2722,7 @@ export class PreStageBody {
    *  next render's subject. The annotated `[output]` path is the same currency
    *  the gallery attach uses — one store, no copy. */
   renderResultChips(saved) {
-    const filename = `${saved.subfolder ? `${saved.subfolder}/` : ""}${saved.filename} [output]`;
+    const filename = outputReference(saved);
     const chips = [this.renderAgainChip(filename)];
     const target = this.peer?.();
     if (!target) return chips;
@@ -2451,14 +2745,11 @@ export class PreStageBody {
    *  your own still is a thing to want on a pre-stage nobody has attached to a
    *  shot yet, and it is the only chip here that does not need one. */
   renderAgainChip(filename) {
-    const edits = S.PRESTAGE_REFS[this.state.arch]?.editsFirst;
+    const edits = S.preStageEditable(this.state);
     return el("button", {
       class: "mmc-stage-chip mmc-stage-send",
       text: t(edits ? "↻ edit" : "↻ again"),
-      title: this.state.arch === S.PRESTAGE_STILL_ARCH
-        ? t("Build the next still on this one — it becomes the start frame of the "
-          + "clip this branch samples.")
-        : edits
+      title: edits
           ? t("Edit this again. It replaces the picture in the first slot, so the next "
             + "instruction is about the render you are looking at.")
           : t("Start the next render from this one — it becomes the init image, at the "

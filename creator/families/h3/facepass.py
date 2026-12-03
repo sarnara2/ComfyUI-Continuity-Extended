@@ -57,7 +57,7 @@ import folder_paths
 import latent_preview
 from comfy_api.latest import io
 
-from ... import canvas, spill
+from ... import canvas, sigma_node, spill
 from . import faces
 from ...timeline import PASS_TYPE, REEL_TYPE
 
@@ -365,6 +365,7 @@ class MiniMaxH3FacePass(io.ComfyNode):
                 # so there is always a reel — the one ending with the pass it is
                 # about to replace.
                 io.Custom(REEL_TYPE).Input("reel"),
+                io.String.Input("custom_sigmas", default="", optional=True),
             ],
             outputs=[io.Custom(REEL_TYPE).Output(display_name="reel"),
                      io.Custom(PASS_TYPE).Output(display_name="pass")],
@@ -373,7 +374,7 @@ class MiniMaxH3FacePass(io.ComfyNode):
     @classmethod
     def execute(cls, model, positive, negative, vae, audio_vae, source, detector,
                 width, height, seed, steps, cfg, sampler_name, scheduler,
-                denoise, reel) -> io.NodeOutput:
+                denoise, reel, custom_sigmas="") -> io.NodeOutput:
         import nodes
         from comfy_extras.nodes_minimax_h3 import _empty_av_latent
         # Not from core directly: `_encode_ref_audio` sits on the node class on a
@@ -419,10 +420,12 @@ class MiniMaxH3FacePass(io.ComfyNode):
             refined.append(cls._window(
                 span, frames, crops, strengths, source, model, positive, negative,
                 vae, audio_vae, width, height, seed, steps, cfg, sampler_name,
-                scheduler, denoise, nodes, _empty_av_latent, _encode_ref_audio))
+                scheduler, denoise, nodes, _empty_av_latent, _encode_ref_audio,
+                custom_sigmas=custom_sigmas))
 
         device = comfy.model_management.get_torch_device()
-        written = spill.rewrite(source, cls._blocks(
+        written = spill.rewrite({**source, "applied_passes": {
+            **(source.get("applied_passes") or {}), "face": True}}, cls._blocks(
             frames, refined, spans, blend, crops, face_rects, confidence, device))
         # The reel this was handed already ends with the pass that has just been
         # repaired — this node runs after the one that put it there — so the
@@ -433,7 +436,7 @@ class MiniMaxH3FacePass(io.ComfyNode):
     def _window(cls, span, frames, crops, strengths, source, model, positive,
                 negative, vae, audio_vae, width, height, seed, steps, cfg,
                 sampler_name, scheduler, denoise, nodes, empty_av_latent,
-                encode_ref_audio):
+                encode_ref_audio, custom_sigmas=""):
         """One window of the pass: cropped, re-sampled, decoded -> uint8 crops."""
         start, end = span
         length = end - start
@@ -489,9 +492,9 @@ class MiniMaxH3FacePass(io.ComfyNode):
         # trimming a few frames off a seam moved the face repair's noise without
         # the number on the node having changed.
         noise = comfy.sample.prepare_noise(samples, seed)
-        sampled = comfy.sample.sample(
+        sampled = sigma_node.sample(
             model, noise, steps, cfg, sampler_name, scheduler, positive, negative,
-            samples, denoise=denoise, noise_mask=mask, seed=seed,
+            samples, custom_sigmas=custom_sigmas, denoise=denoise, noise_mask=mask, seed=seed,
             callback=latent_preview.prepare_callback(model, steps),
             disable_pbar=not comfy.utils.PROGRESS_BAR_ENABLED)
 

@@ -2,6 +2,8 @@ import { el } from "./dom.js";
 import { t } from "./i18n.js";
 import { tagIndex } from "./state.js";
 import { dialogueNodes } from "./dialogue-view.js";
+import { techniqueNodes } from "./technique-view.js";
+import { sliceSpeechRanges } from "./speech-ranges.js";
 
 const MODEL_TAG = "<(?:Picture|Image|Video|Audio|Sound|Subject)[ \\t]+\\d+>";
 const HANDLE_TAG = "(?:(?<![\\w@])|(?<=\\(S))@[A-Za-z](?:[A-Za-z]*-\\d+(?::[a-z]+)?|[A-Za-z0-9_]*)(?![A-Za-z0-9_-])";
@@ -25,11 +27,15 @@ const selecting = () => {
 
 /** Selectable presentation only: neither prompt text nor reference bindings
  *  are rewritten. Unknown labels remain inspectable without guessing a file. */
-export function compiledTagNodes(text, tags = [], onOpen = null) {
-  return dialogueNodes(text, (plain) => referenceTagNodes(plain, tags, onOpen));
+export function compiledTagNodes(text, tags = [], onOpen = null, options = {}) {
+  // Compiled/translated presentation is read-only. Keep a Technique atom
+  // whole here too, without exposing an edit or drag action from display DOM.
+  return techniqueNodes(text, (plain, offset) => dialogueNodes(plain,
+    part => referenceTagNodes(part, tags, onOpen), null,
+    { ranges: sliceSpeechRanges(options.ranges, offset, offset + plain.length) ?? undefined }), { editable: false });
 }
 
-function referenceTagNodes(text, tags, onOpen) {
+export function referenceTagNodes(text, tags = [], onOpen = null) {
   const bindings = new Map(tags.map(binding => [binding.label, binding]));
   const nodes = [];
   let offset = 0;

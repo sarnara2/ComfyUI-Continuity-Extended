@@ -195,14 +195,6 @@ taken. You may expand an alternative into fuller detail inside its own slot. \
 Never pick one, never merge them into a single description, and never write \
 the group twice. Groups may nest; keep the nesting as it is.
 
-REFERENCES
-Attached media is named by handles such as @img-1, @vid-2, @aud-1. The user \
-message lists every handle, what it holds, and the H3 label it will be given. \
-Write handles in your prose wherever you mean that asset — the labels are \
-substituted in afterwards. Every handle you write is one from that list, \
-whatever kind of file it names: a clip is @vid-N and a sound is @aud-N, and \
-where the list holds those, those are the ones your prose carries.
-
 SPEECH
 Whenever the request has anyone speak, talk, say something, ask, answer, shout, \
 whisper, narrate, sing, argue or read aloud, write the words they actually say. \
@@ -237,6 +229,20 @@ camera movement in the craft section's vocabulary, and the sound occurring in \
 that moment. Prefer what is visible and audible over what is felt or meant.
 """
 
+# Only when something is attached. Shown to a T2VA request — nothing attached,
+# no cast — the handle examples (@vid-2, @aud-1) and "a clip is @vid-N" read to
+# a 27B model as references it should be writing, and the rewrite came back
+# citing clips and sounds nobody added.
+_REFS_RULE = """\
+REFERENCES
+Attached media is named by handles such as @img-1, @vid-2, @aud-1. The user \
+message lists every handle, what it holds, and the H3 label it will be given. \
+Write handles in your prose wherever you mean that asset — the labels are \
+substituted in afterwards. Every handle you write is one from that list, \
+whatever kind of file it names: a clip is @vid-N and a sound is @aud-N, and \
+where the list holds those, those are the ones your prose carries.
+"""
+
 _CUTS_RULE = """\
 SHOTS AND CUTS
 How this video is divided into shots is yours to decide. The request states how \
@@ -252,17 +258,6 @@ many shots, and writing it as a single body drops the moves it asked for. Give \
 each shot enough seconds to be read as a shot, {floor:.0f} at the very least. \
 Write each body for the length you gave it: an action, and any speech in it, has \
 to finish inside its own shot.
-"""
-
-_LANGUAGE_RULE = """\
-LANGUAGE
-Write descriptive prose in {language}, translating the request where needed. \
-Preserve every user-authored `<d>[Language] ...</d>` block verbatim, including \
-its language, words, punctuation, line breaks and inline vocal cues. Preserve \
-the speaker's `(S@handle)` binding. These spoken words are not translated by \
-the prose language setting. For new speech without an explicit language, use \
-{language}. Keep reference labels, speaker IDs, structural tags, retention \
-markers and camera-motion vocabulary in the required syntax.
 """
 
 # What each mode's shots are, said in the mode's own terms. The instruction line
@@ -475,7 +470,8 @@ def reply_shape(mode, shots, cuts=0, shown=(), piece=False, ref_shots=(), cast=(
     return "\n".join(lines)
 
 
-def system_prompt(mode, language="English", shape=None, cuts=0, extra="", cast=()):
+def system_prompt(mode, language="English", shape=None, cuts=0, extra="", cast=(),
+                  still=False, attached=True):
     """The whole instruction: rules, craft, the mode's template, the contract.
 
     With a `cast`, the reference form's template and mode note are the cast
@@ -489,6 +485,11 @@ def system_prompt(mode, language="English", shape=None, cuts=0, extra="", cast=(
     An example of the transformation followed immediately by the shape it must
     take is the strongest anti-chat pairing the prompt has.
 
+    `attached` is whether the request carries any file, pool or cast at all;
+    without one the REFERENCES lesson is left out (`_REFS_RULE`). Said by the
+    route, which knows, rather than read off `mode`: a strip whose first card
+    is T2VA can hold a picture on its second.
+
     `shape` is the JSON contract in words, from `reply_shape`, and it goes last
     of all. `cuts` is the shot ceiling when this request lets the model divide
     the video itself, from `shot_limit`. Below 2 there is nothing to divide and
@@ -496,16 +497,24 @@ def system_prompt(mode, language="English", shape=None, cuts=0, extra="", cast=(
     cards'.
     """
     parts = [_RULES]
+    if attached or cast:
+        parts.append(_REFS_RULE)
     if int(cuts) >= 2:
         parts.append(_CUTS_RULE.format(limit=int(cuts), floor=MIN_SHOT_S))
-    parts.append(_LANGUAGE_RULE.format(language=language or "English"))
     with_cast = bool(cast) and mode == "REF2VA"
     note = CAST_MODE_NOTE if with_cast else MODE_NOTES[mode]
     parts.append(f"MODE\nThis request is {mode}. {note}")
     parts.append(CRAFT)
     parts.append(CAST_TEMPLATE if with_cast else MODE_TEMPLATE[mode])
+    if still:
+        parts.append(harness.STILL_RULE)
     if (extra or "").strip():
         parts.append(harness.EXTRA_RULE.format(extra=extra.strip()))
+    parts.append(harness.language_rule(language))
+    parts.append(
+        "Only when the user explicitly requests new speech without supplying its words or "
+        f"spoken language, write that new speech in {language or 'English'}. "
+        "This does not permit changing any already-authored speech or fixed chip.")
     if shape:
         parts.append("OUTPUT\n" + shape)
     return "\n\n".join(parts)
@@ -561,7 +570,7 @@ def describe_cast(cast, images=None):
         if subject.motion:
             made_of.append("moving as in " + ", ".join(said(h) for h in subject.motion))
         if subject.voice:
-            made_of.append(f"speaking with the voice in @{subject.voice}")
+            made_of.append("speaking with the voice in " + ", ".join(f"@{handle}" for handle in subject.voices))
         if subject.replaces:
             where = ", ".join(f"@{h}" for h in subject.replaces)
             made_of.append(
@@ -1171,9 +1180,9 @@ class H3Prompting(harness.Prompting):
                            ref_shots=ref_shots, cast=cast)
 
     def system_prompt(self, mode, language="English", shape=None, cuts=0, extra="",
-                      cast=()):
+                      cast=(), still=False, attached=True):
         return system_prompt(mode, language, shape=shape, cuts=cuts, extra=extra,
-                             cast=cast)
+                             cast=cast, still=still, attached=attached)
 
     def user_message(self, shots, seconds=None, shown=(), mode=None, piece=None,
                      pool=None, footage=(), cast=()):

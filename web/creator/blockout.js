@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // The blockout bench: a scene staged out of boxes, and a camera walked through it.
 //
 // The other two benches start from a file. This one starts from nothing at all —
@@ -64,7 +65,7 @@
 // is the member's own chip hue; like every staging aid it never reaches the
 // written file.
 //
-// **The output is a file in the input folder, and a sentence.** The passes
+// **The output is a guide file and a sentence.** The passes
 // wear the tracing bench's own names — Depth, Blocks, Lines — because a user
 // who has traced footage already knows what each word buys, and As staged is
 // this bench's As shot: no tracing at all, the clay render itself, for the
@@ -74,15 +75,23 @@
 // pasted into the prompt as prose, editable like any other prose.
 
 import { el, icon, mark, spinner, mountOverlay, keepScroll } from "./dom.js";
-import { upload, blockoutFrames, blockoutWrite } from "./api.js";
+import { upload, blockoutFrames, blockoutScene, blockoutWrite } from "./api.js";
 import { openChoicePopover, openAspectPopover, aspectGlyph, PILL_GLYPH } from "./pills.js";
 import { rulesFor, resolveCanvas } from "./canvas.js";
-import { tagIndex } from "./state.js";
+import { attachGuide, blockedReason, capacity, controlOf, isClip, nextHandle, pieceFamily,
+  standingCheckpoint, tagIndex } from "./state.js";
 import { t } from "./i18n.js";
+import { blockoutObjects, cameraAt, legEnds, piecePose, poseAt, reachAt, shakeAt } from "./blockout-motion.js";
+import { BLOCKOUT_MARK_LIMIT, BLOCKOUT_OBJECT_LIMIT, BLOCKOUT_OUTPUT, cleanBlockoutScene, cleanMarkStyle } from "./blockout-scene.js";
+import { MODEL_GROUPS, MODELS, modelTriangles } from "./setmodels.js";
+import { SCENE_GROUPS } from "./setscenes.js";
+import { parseMediaPath } from "./output-path.js";
+import { patchViewPrefs, readViewPrefs } from "./viewprefs.js";
 
 /** Where a written blockout lands. The server owns it (`blockout.SUBFOLDER`);
  *  this is the display copy for the line at the foot of the rail. */
 const WRITES = "continuity/blockout/";
+const VIEW_CONTEXT = "blockout:view";
 
 /** The clip's rate. Fixed rather than dialled: a guide is read frame-for-frame
  *  against the shot, and 24 is what the families sample at. */
@@ -124,6 +133,8 @@ const PASSES = [
     note: "The set's edges and nothing else, white on black, the way most line "
         + "models want them.",
   },
+  { id: "labelled", opId: "as_shot", label: "Labelled",
+    note: "Names and cast colours are drawn into the reference." },
 ];
 const PASS_BY_ID = Object.fromEntries(PASSES.map((pass) => [pass.id, pass]));
 
@@ -163,6 +174,7 @@ const KINDS = {
   block: { label: "Block", w: 1.2, h: 0.9, d: 0.8 },
   wall: { label: "Wall", w: 3.2, h: 2.6, d: 0.14 },
   post: { label: "Post", w: 0.16, h: 2.4, d: 0.16 },
+  person: { label: "Person", w: 0.5, h: 1.75, d: 0.38 },
 };
 
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -197,6 +209,8 @@ function makePiece(id, kind, over = {}) {
     rz: number(over.rz, 0, -Math.PI, Math.PI),
     plays: String(over.plays ?? "").slice(0, 32),
     word: String(over.word ?? "").slice(0, 48),
+    ...(MODELS.has(over.model) ? { model: over.model,
+      detail: ["block", "shape", "detailed"].includes(over.detail) ? over.detail : "shape" } : {}),
   };
 }
 
@@ -418,6 +432,19 @@ class Raster {
     const m = basisOf(piece);
     const [ox, oy, oz] = centreOf(piece);
     const hx = piece.w / 2, hy = piece.h / 2, hz = piece.d / 2;
+    const model = modelTriangles(piece);
+    if (model) {
+      for (const tri of model) {
+        const v = tri.v.map(([ux, uy, uz]) => {
+          const at = applyM(m, [ux * hx, uy * hy, uz * hz]);
+          return [ox + at[0], oy + at[1], oz + at[2]];
+        });
+        const [a, b, c] = v;
+        const n = norm3(cross3(c.map((x, i) => x - a[i]), b.map((x, i) => x - a[i])));
+        out.push({ id, lit: 0.28 + 0.72 * Math.max(0, dot3(n, LIGHT)), v });
+      }
+      return;
+    }
     for (const face of FACES) {
       const wn = applyM(m, face.n);
       const lam = Math.max(0, dot3(wn, LIGHT));
@@ -530,14 +557,15 @@ class Raster {
    * tints. The aids exist only in `"stage"`, which is why the run can call this
    * with a pass id and be certain the file carries the guide and only the guide.
    */
-  shade(context, mode, { selected = 0, tints = null } = {}) {
+  shade(context, mode, { selected = 0, tints = null, depthAlpha = false } = {}) {
     const { w, h } = this;
     if (!this.image || this.image.width !== w || this.image.height !== h) {
       this.image = context.createImageData(w, h);
     }
     const data = this.image.data;
     const stage = mode === "stage";
-    const clay = stage || mode === "as_staged";
+    const clay = stage || mode === "as_staged" || mode === "labelled";
+    const tinted = stage || mode === "labelled";
     for (let y = 0; y < h; y++) {
       const row = y * w;
       for (let x = 0; x < w; x++) {
@@ -587,7 +615,7 @@ class Raster {
             // The member's chip hue, worn as a wash on the clay — stage only,
             // the way every staging aid is. The lambert stays underneath so the
             // piece keeps reading as a solid.
-            const tint = stage && tints ? tints[id] : null;
+            const tint = tinted && tints ? tints[id] : null;
             if (tint) {
               r = r * 0.68 + tint[0] * 0.32;
               g = g * 0.68 + tint[1] * 0.32;
@@ -611,6 +639,13 @@ class Raster {
         } else {   // lines
           const v = this.lineAt(at, x, y, id) ? 245 : 6;
           r = v; g = v; b = v;
+        }
+        if (depthAlpha && clay && !stage) {
+          // The MP4 guide carries RGB. Preview and export both flatten the
+          // near/far depth-opacity onto black, as in the upstream Blockout.
+          const alpha = id === SKY_ID ? 4 / 255
+            : (8 + Math.pow(clamp(1 - (1 / this.z[at] - DNEAR) / (DFAR - DNEAR), 0, 1), 1.3) * 247) / 255;
+          r *= alpha; g *= alpha; b *= alpha;
         }
         const o = at * 4;
         data[o] = r; data[o + 1] = g; data[o + 2] = b; data[o + 3] = 255;
@@ -691,6 +726,50 @@ function project(cam, point, width, height) {
 
 // These sentences are generation inputs, not interface labels. Interpolate
 // handles and values without applying the viewer's locale to model prose.
+/**
+ * The name tags of a labelled frame, drawn into it: over each named piece, far
+ * ones first so a near one's tag lies on top. A cast member's is their hue with
+ * dark letters, a thing's dark with light ones. Sized by the frame, not the
+ * screen: this is part of the file.
+ */
+function drawLabels(context, cam, objects, width, height) {
+  const size = Math.max(10, Math.round(width / 46));
+  context.save();
+  context.font = `600 ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif`;
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  const tags = [];
+  for (const piece of objects) {
+    const text = piece.plays || piece.word;
+    if (!text) continue;
+    const top = Math.max(...cornersOf(piece).map((corner) => corner[1]));
+    const at = project(cam, [piece.x, top + 0.12, piece.z], width, height);
+    if (!at || at.x < 0 || at.x > width || at.y < -size || at.y > height) continue;
+    tags.push({ piece, text, at });
+  }
+  // The nearest keeps its place over its piece; one behind that would lie under
+  // it is moved up until it is clear, so no name is hidden by another.
+  tags.sort((a, b) => a.at.z - b.at.z);
+  const tall = Math.round(size * 1.55), placed = [];
+  for (const tag of tags) {
+    tag.wide = Math.round(context.measureText(tag.text).width + size * 0.9);
+    tag.x = Math.round(clamp(tag.at.x - tag.wide / 2, 0, Math.max(0, width - tag.wide)));
+    tag.y = Math.round(clamp(tag.at.y - tall, 0, height - tall));
+    const under = () => placed.some((other) => tag.x < other.x + other.wide + 2 && other.x < tag.x + tag.wide + 2
+      && tag.y < other.y + tall + 2 && other.y < tag.y + tall + 2);
+    for (let tries = 0; tries < 8 && tag.y > 0 && under(); tries++) tag.y = Math.max(0, tag.y - Math.ceil(tall / 2));
+    placed.push(tag);
+  }
+  for (const { piece, text, x, y, wide } of tags.reverse()) {
+    const hue = piece.plays ? tagRGB(tagIndex(piece.plays)) : null;
+    context.fillStyle = hue ? `rgb(${hue[0]},${hue[1]},${hue[2]})` : "rgb(14,15,17)";
+    context.fillRect(x, y, wide, tall);
+    context.fillStyle = hue ? "rgb(14,15,17)" : "rgb(240,237,231)";
+    context.fillText(text, x + wide / 2, y + tall / 2 + 1);
+  }
+  context.restore();
+}
+
 function modelText(text, params = {}) {
   return text.replace(/\{(\w+)\}/g, (slot, name) =>
     Object.hasOwn(params, name) ? String(params[name]) : slot);
@@ -859,6 +938,54 @@ function formatSeconds(seconds) {
   return `${minutes}:${rest < 10 ? "0" : ""}${rest.toFixed(1)}`;
 }
 
+function timedMarks(marks, duration) {
+  return marks.map((markAt, index) => ({ ...markAt, t: index * duration / Math.max(1, marks.length - 1) }));
+}
+
+/** A fixed frame at progress 0–1. Tracking and shake are preview/export
+ * overlays. They never get folded back into editable camera marks. */
+export function blockoutCamera(scene, progress, { path = true, shake = true, objects } = {}) {
+  const marks = scene.marks;
+  const cam = { ...(path && marks.length > 1
+    ? (scene.steady ? cameraAt(timedMarks(marks, scene.duration), progress * scene.duration) : pathCam(marks, progress))
+    : scene.shot) };
+  const target = scene.look && (objects ?? blockoutObjects(scene, progress)).find(piece => piece.id === scene.look);
+  if (target) {
+    const centre = centreOf(target);
+    if (target.kind === "person") {
+      const up = applyM(basisOf(target), [0, target.h * 0.35, 0]);
+      for (let axis = 0; axis < 3; axis++) centre[axis] += up[axis];
+    }
+    const dx = centre[0] - cam.x, dy = centre[1] - cam.y, dz = centre[2] - cam.z;
+    const flat = Math.hypot(dx, dz);
+    if (flat >= 0.05) {
+      const turn = Math.atan2(dx, dz) - cam.yaw;
+      cam.yaw += Math.atan2(Math.sin(turn), Math.cos(turn));
+      cam.pitch = clamp(Math.atan2(dy, flat), -1.45, 1.45);
+    }
+  }
+  if (shake && scene.shake && scene.shake !== "off") {
+    const [yaw, pitch, sideways, up] = shakeAt({ kind: scene.shake, amount: 1, rate: 1 }, 0,
+      progress * scene.duration);
+    const right = rightOf(cam), above = upOf(cam);
+    [cam.x, cam.y, cam.z] = [cam.x, cam.y, cam.z].map((value, i) => value + right[i] * sideways + above[i] * up);
+    cam.yaw += yaw;
+    cam.pitch = clamp(cam.pitch + pitch, -1.45, 1.45);
+  }
+  return cam;
+}
+
+async function writeManagedFrame(blob, scene) {
+  const token = stagingToken();
+  await blockoutFrames(token, [{ index: 0, blob }], { managed: true });
+  return blockoutWrite({ token, fps: FPS, op: scene.pass, scene, managed: true });
+}
+
+function stagingToken() {
+  return crypto.getRandomValues(new Uint32Array(4))
+    .reduce((hex, part) => hex + part.toString(16).padStart(8, "0"), "");
+}
+
 // ---- the gizmo's ink -----------------------------------------------------------
 //
 // Three axes, in the three colours every 3D tool has used since the first one:
@@ -894,6 +1021,7 @@ function nearPolyline(pts, px, py) {
 
 /** The bench, or null. One at a time: it is the room. */
 let open = null;
+let openRequest = 0;
 
 /**
  * Open the bench.
@@ -907,11 +1035,93 @@ let open = null;
  * @returns {Promise<void>}  resolves when the bench is closed
  */
 export function openBlockout(options = {}) {
+  openRequest++;
   open?.close();
   return new Promise((resolve) => {
-    open = new Bench(options, resolve);
+    open = new Bench({ managed: true, ...options }, resolve);
     open.mount();
   });
+}
+
+function blockoutGuide(filename) {
+  const media = parseMediaPath(filename);
+  const name = media.path.split("/").at(-1);
+  const shelf = media.managed ? BLOCKOUT_OUTPUT : media.type === "input" ? WRITES.slice(0, -1) : null;
+  return Boolean(shelf && /^blockout-[a-z0-9_-]+\.(?:mp4|png)$/i.test(name) && media.path === `${shelf}/${name}`);
+}
+
+/** Resolve the card again on every action. A project/Undo change can replace
+ * the captured object while the bench is drawing or uploading a guide. */
+export function shotBlockoutOptions({ timeline, cardId, isCurrent = () => true, commit, returnFocus }) {
+  const segment = timeline?.segments?.find(card => card.card_id === cardId);
+  if (!segment || isClip(segment) || !isCurrent()) return null;
+  const family = pieceFamily(timeline);
+  const validate = () => {
+    if (!isCurrent() || !timeline.segments.includes(segment)) throw new Error(t("The card changed. Reopen Blockout."));
+    if (segment.hold === true) throw new Error(t("Unlock this card to save its scene or attach a guide."));
+  };
+  const sceneOf = (scene) => {
+    validate();
+    const clean = cleanBlockoutScene(scene);
+    if (!clean) throw new Error(t("This blockout scene could not be saved."));
+    return clean;
+  };
+  const save = (scene) => {
+    const clean = sceneOf(scene);
+    if (JSON.stringify(segment.blockout_scene) === JSON.stringify(clean)) return;
+    segment.blockout_scene = clean;
+    commit();
+  };
+  const target = (role, { path, kind, opId, scene }) => {
+    const clean = sceneOf(scene);
+    const source = parseMediaPath(path);
+    if (!source.managed || !blockoutGuide(path)) {
+      throw new Error(t("This guide was not saved in Continuity."));
+    }
+    if (role === "guide") {
+      if (!controlOf(family)) throw new Error(t("This model has no ControlNet guide."));
+      attachGuide(segment, timeline, { path, kind, op: opId });
+    } else {
+      const blocked = blockedReason(segment, "reference");
+      if (blocked) throw new Error(blocked);
+      if ((standingCheckpoint(timeline) ?? segment.checkpoint) === "fl2va") {
+        throw new Error(t("Reference footage requires the Ref2VA checkpoint."));
+      }
+      const exists = segment.assets.some(asset => asset.filename === path && asset.role === "reference");
+      if (!exists) {
+        const { used, max, filesLeft } = capacity(segment, kind, timeline);
+        if (used >= max || filesLeft <= 0) throw new Error(t("There are no reference slots left on this card."));
+        segment.assets.push({ handle: nextHandle(segment, kind), kind, role: "reference",
+          filename: path, ref_size: "max", ...(kind === "video" ? { track: "picture" } : {}) });
+      }
+    }
+    segment.blockout_scene = clean;
+    commit();
+  };
+  const targets = [
+    controlOf(family) && { id: "guide", label: t("Aim the shot at it"),
+      does: t("Every frame of the shot follows a frame of the drawing."), take: result => target("guide", result) },
+    { id: "reference", label: t("Attach as a reference"),
+      ...(family !== "h3" ? { kinds: ["image"] } : {}),
+      does: t("Read as a look, and named in the prompt with @."), take: result => target("reference", result) },
+  ].filter(Boolean);
+  const guide = segment.assets.find(asset => asset.role === "guide" && blockoutGuide(asset.filename))
+    ?? segment.assets.find(asset => asset.role === "reference" && blockoutGuide(asset.filename));
+  return { targets, cast: (timeline.subjects ?? []).map(subject => subject.handle), duration: segment.duration_s,
+    family, aspect: timeline.aspect, shortEdge: timeline.short_edge,
+    scene: segment.blockout_scene, restoreFrom: guide?.filename, managed: true, validate, save, returnFocus };
+}
+
+export async function openShotBlockout(options) {
+  const bench = shotBlockoutOptions(options);
+  if (!bench) return;
+  if (!bench.scene && bench.restoreFrom) {
+    const request = ++openRequest;
+    bench.scene = cleanBlockoutScene(await blockoutScene(bench.restoreFrom).catch(() => null));
+    if (request !== openRequest) return;
+    try { bench.validate(); } catch { return; }
+  }
+  return openBlockout(bench);
 }
 
 class Bench {
@@ -919,6 +1129,12 @@ class Bench {
     this.targets = options.targets ?? [];
     this.back = options.back ?? null;
     this.resolve = resolve;
+    this.managed = options.managed === true;
+    this.validate = options.validate ?? null;
+    this.save = options.save ?? null;
+    this.returnFocus = options.returnFocus ?? null;
+    const width = Number(readViewPrefs(VIEW_CONTEXT).width);
+    this.railWidth = Number.isFinite(width) && width > 0 ? width : null;
     // The piece's cast, as handles — who a block can play. Handed over by the
     // shell the way the targets are, because a bench does not know where a
     // roster lives, and resolved at open: the cast a sentence cites is the
@@ -929,11 +1145,13 @@ class Bench {
     // the ratios on offer are that family's declaration. An unknown id falls
     // back to the default the way every other reader's does.
     this.family = options.family ?? null;
+    this.shortEdge = Number.isFinite(options.shortEdge) ? options.shortEdge : this.rules().nativeShortEdge;
 
     // A bare floor. Everything below is the set's furniture, not the set.
     this.objects = [];
-    this.nextId = 1;
     this.marks = [];
+    this.people = {};
+    this.previewMotion = false;
 
     // The camera that gets written. Eye height, looking down the room.
     this.shot = { x: 0, y: 1.6, z: -3.6, yaw: 0, pitch: -0.02, mm: 32 };
@@ -953,9 +1171,16 @@ class Bench {
     this.snap = 0;             // metres, or 0 for off
     this.showPass = false;     // the glass shows the pass, not the stage
     this.scrub = 0;
-    this.duration = 4.0;
-    this.aspect = "16:9";
+    this.duration = clamp(Number(options.duration) || 4, 1, 10);
+    this.aspect = this.rules().aspects.some(([label]) => label === options.aspect) ? options.aspect : "16:9";
     this.pass = "depth";
+    this.steady = this.managed;
+    this.look = null;
+    this.shake = "off";
+    this.depthAlpha = false;
+    this.editMark = null;
+    this.focus = false;
+    this.closed = false;
     this.selected = 0;
     this.playing = false;
     this.busy = false;
@@ -977,15 +1202,18 @@ class Bench {
   /** A saved set, back on the glass. Anything malformed keeps the default. */
   restore(scene) {
     try {
+      const saved = cleanBlockoutScene(scene);
+      if (!saved) return;
+      scene = saved;
       if (Array.isArray(scene.objects)) {
         this.objects = scene.objects
           .filter((piece) => KINDS[piece.kind])
-          .map((piece, index) => makePiece(index + 1, piece.kind, piece));
-        this.nextId = this.objects.length + 1;
+          .map((piece) => makePiece(piece.id, piece.kind, piece));
       }
       if (Array.isArray(scene.marks)) {
         this.marks = scene.marks.map((markAt) => this.cleanCam(markAt));
       }
+      this.people = scene.people ?? {};
       if (scene.shot) Object.assign(this.shot, this.cleanCam(scene.shot));
       else if (this.marks.length) Object.assign(this.shot, this.marks[0]);
       if (scene.view) Object.assign(this.view, this.cleanCam(scene.view));
@@ -995,6 +1223,10 @@ class Bench {
       const said = scene.aspect ?? scene.shape;
       if (this.rules().aspects.some(([label]) => label === said)) this.aspect = said;
       if (PASS_BY_ID[scene.pass]) this.pass = scene.pass;
+      this.steady = scene.steady === true;
+      this.look = scene.look ?? null;
+      this.shake = scene.shake ?? "off";
+      this.depthAlpha = scene.depthAlpha === true;
       this.lookAtSet();
     } catch {
       /* a broken sidecar opens the default set, which is the bench either way */
@@ -1013,10 +1245,10 @@ class Bench {
     return found ? found[1] : (this.rules().aspects[0]?.[1] ?? 16 / 9);
   }
 
-  /** The pixels a frame is written at: the family's native canvas at this
+  /** The pixels a frame is written at: the chosen canvas at this
    *  ratio, snapped to its own latent grid. Not `frame`, which is the glass. */
   frameSize() {
-    const [w, h] = resolveCanvas(this.ratio(), this.rules().nativeShortEdge, this.rules());
+    const [w, h] = resolveCanvas(this.ratio(), this.shortEdge, this.rules());
     return { w, h };
   }
 
@@ -1030,6 +1262,7 @@ class Bench {
       yaw: number(cam.yaw, 0),
       pitch: clamp(number(cam.pitch, 0), -1.45, 1.45),
       mm: clamp(number(cam.mm, 32), 18, 85),
+      ...cleanMarkStyle(cam),
     };
   }
 
@@ -1041,19 +1274,30 @@ class Bench {
   scene() {
     const { w, h } = this.frameSize();
     const stops = this.marks.length ? this.marks : [this.shot];
-    const layout = this.objects
-      .filter((piece) => piece.plays || piece.word)
-      .map((piece) => ({
-        who: piece.plays || undefined, what: piece.word || undefined,
-        boxes: stops.map((markAt) => this.screenBox(piece, markAt, w, h)),
-      }));
-    return {
-      objects: this.objects.map(({ id, ...piece }) => piece),
-      marks: this.marks.map((markAt) => ({ ...markAt })),
+    const scene = {
+      objects: this.objects.map(piece => ({ ...piece })),
+      marks: this.marks.map(markAt => ({ ...markAt, ...cleanMarkStyle(markAt) })),
+      ...(Object.keys(this.people).length ? { people: Object.fromEntries(Object.entries(this.people)
+        .map(([id, marks]) => [id, marks.map(markAt => ({ ...markAt, ...cleanMarkStyle(markAt) }))])) } : {}),
       shot: { ...this.shot }, view: { ...this.view },
       duration: this.duration, aspect: this.aspect, pass: this.pass,
-      layout: layout.length ? layout : undefined,
+      ...(this.steady ? { steady: true } : {}),
+      ...(this.look ? { look: this.look } : {}),
+      ...(this.shake !== "off" ? { shake: this.shake } : {}),
+      ...(this.depthAlpha ? { depthAlpha: true } : {}),
     };
+    const named = scene.objects.filter(piece => piece.plays || piece.word);
+    if (!named.length) return scene;
+    const frames = stops.map((_mark, index) => {
+      const at = index / Math.max(1, stops.length - 1);
+      const objects = blockoutObjects(scene, at);
+      return { cam: blockoutCamera(scene, at, { objects }), pieces: new Map(objects.map(piece => [piece.id, piece])) };
+    });
+    scene.layout = named.map(piece => ({
+      who: piece.plays || undefined, what: piece.word || undefined,
+      boxes: frames.map(({ cam, pieces }) => this.screenBox(pieces.get(piece.id), cam, w, h)),
+    }));
+    return scene;
   }
 
   /** A piece's bounding box on a mark's frame, normalised — or null when the
@@ -1079,11 +1323,11 @@ class Bench {
 
   mount() {
     this.stops = el("div", { class: "mmc-bn-stops" });
-    this.rail = keepScroll(el("div", { class: "mmc-bn-rail" }, [
+    this.rail = keepScroll(el("div", { id: "mmc-bo-controls", class: "mmc-bn-rail" }, [
       this.stops,
       el("div", { class: "mmc-bn-where" }, [
         el("b", { text: t("Writes into") }),
-        el("span", { class: "mmc-bn-path", text: `input/${WRITES}` }),
+        el("span", { class: "mmc-bn-path", text: this.managed ? `user_data/output/${BLOCKOUT_OUTPUT}` : `input/${WRITES}` }),
       ]),
     ]));
     this.canvas = el("canvas", { class: "mmc-bn-layer", draggable: "false" });
@@ -1093,58 +1337,159 @@ class Bench {
     this.cut = el("div", { class: "mmc-bo-cut" });
     this.foot = el("div", { class: "mmc-bn-foot" });
     this.work = el("div", { class: "mmc-bn-work" }, [this.box, this.cut, this.foot]);
-    this.room = el("div", { class: "mmc-bn-room" }, [this.rail, this.work]);
-    this.sheet = el("div", { class: "mmc-bn mmc-bo" }, [
-      el("div", { class: "mmc-bn-bar" }, [
-        // The wordmark is the door, exactly as it is on the other benches.
-        this.back
-          ? el("button", {
-              class: "mmc-bn-home", title: t("Back to the tools"),
-              onclick: () => { this.close(); this.back(); },
-            }, [
-              el("span", { class: "mmc-bn-logo" }, [mark(20)]),
-              el("span", { text: "Continuity" }),
-              el("span", { class: "mmc-bn-caret" }, [icon("chevron", 12)]),
-            ])
-          : el("span", { class: "mmc-bn-mark" }, [
-              el("span", { class: "mmc-bn-logo" }, [mark(20)]),
-              el("span", { class: "mmc-bn-word", text: "Continuity" }),
-            ]),
-        el("span", { class: "mmc-bn-slash", text: "/" }),
-        el("span", { class: "mmc-bn-here", text: t("Blockout") }),
-        el("span", { class: "mmc-bn-gap" }),
-        el("button", {
-          class: "mmc-close", text: "✕", title: t("Close the bench"),
-          onclick: () => this.close(),
-        }),
-      ]),
-      this.room,
-    ]);
+    this.split = this.makeRailSplit();
+    this.room = el("div", { class: "mmc-bn-room" }, [this.rail, this.split, this.work]);
+    this.setRailWidth(this.railWidth);
+    this.sheet = el("div", { class: "mmc-bn mmc-bo" }, [this.header(), this.room]);
     this.overlay = el("div", { class: "mmc-overlay mmc-bn-over" }, [this.sheet]);
-    this.unmount = mountOverlay(this.overlay, () => this.close());
+    this.unmount = mountOverlay(this.overlay, () => {
+      if (!this.finishRailResize()) this.close();
+    });
 
     this.keys = (event) => this.onKey(event, true);
     this.keysUp = (event) => this.onKey(event, false);
-    this.dropKeys = () => this.held.clear();
+    this.dropKeys = () => { this.held.clear(); this.finishRailResize(); };
     document.addEventListener("keydown", this.keys);
     document.addEventListener("keyup", this.keysUp);
     globalThis.addEventListener("blur", this.dropKeys);
 
     this.render();
     this.watchBox();
+    this.paintRailSplit();
     this.fit();
     this.paint();
   }
 
+  header() {
+    const wordmark = [el("span", { class: "mmc-bn-logo" }, [mark(20)]),
+      el("span", { class: "mmc-bn-word", text: "Continuity" })];
+    const home = this.back ? el("button", {
+      class: "mmc-bn-home", type: "button", title: t("Back to the tools"),
+      onclick: () => { this.close(); this.back(); },
+    }, [...wordmark, el("span", { class: "mmc-bn-caret" }, [icon("chevron", 12)])])
+      : el("span", { class: "mmc-bn-mark" }, wordmark);
+    return el("div", { class: "mmc-bn-bar" }, [
+      el("div", { class: "mmc-bo-crumb" }, [home,
+        el("span", { class: "mmc-bn-slash", "aria-hidden": true, text: "/" }),
+        el("span", { class: "mmc-bn-here", text: t("Blockout") })]),
+      el("div", { class: "mmc-bo-bar-actions" }, [
+        el("button", { class: "mmc-bn-verb mmc-bo-focus", type: "button",
+          text: t("Focus view"), "aria-pressed": false, onclick: event => {
+            this.finishRailResize();
+            this.focus = !this.focus;
+            this.sheet.classList.toggle("mmc-bo-focused", this.focus);
+            event.currentTarget.setAttribute("aria-pressed", String(this.focus));
+          } }),
+        this.save ? el("button", { class: "mmc-bn-verb", type: "button", text: t("Save scene"),
+          onclick: () => {
+            this.error = null;
+            try { this.save(this.scene()); this.status = t("Scene saved to the card."); }
+            catch (error) { this.error = error.message; this.status = null; }
+            this.paintFoot();
+          } }) : null,
+      ]),
+      el("button", {
+        class: "mmc-close mmc-bo-close", type: "button", text: "✕",
+        title: t("Close the bench"), "aria-label": t("Close the bench"), onclick: () => this.close(),
+      }),
+    ]);
+  }
+
+  makeRailSplit() {
+    const label = t("Resize Blockout controls");
+    return el("div", {
+      class: "mmc-bo-split", role: "separator", tabindex: 0, title: label,
+      "aria-label": label, "aria-orientation": "vertical", "aria-controls": "mmc-bo-controls",
+      onpointerdown: event => this.beginRailResize(event),
+      onpointermove: event => this.moveRailResize(event),
+      onpointerup: event => this.finishRailResize(event, true),
+      onpointercancel: event => this.finishRailResize(event),
+      onlostpointercapture: event => this.finishRailResize(event),
+      onkeydown: event => this.railSplitKey(event),
+    });
+  }
+
+  railBounds() {
+    const hit = this.split.getBoundingClientRect().width;
+    if (!hit) return null;
+    const style = getComputedStyle(this.room);
+    const min = Math.ceil(Number.parseFloat(getComputedStyle(this.rail).minWidth));
+    const max = Math.floor(Math.min(Number.parseFloat(style.getPropertyValue("--mmc-bo-rail-max")),
+      this.room.clientWidth - hit - Number.parseFloat(style.getPropertyValue("--mmc-bo-work-min"))));
+    return max > min ? { min, max } : null;
+  }
+
+  paintRailSplit() {
+    const bounds = this.railBounds();
+    if (!bounds) return;
+    this.split.setAttribute("aria-valuemin", String(bounds.min));
+    this.split.setAttribute("aria-valuemax", String(bounds.max));
+    this.split.setAttribute("aria-valuenow", String(Math.round(this.rail.getBoundingClientRect().width)));
+  }
+
+  setRailWidth(width, remember = false) {
+    this.railWidth = width;
+    if (width === null) this.room.style.removeProperty("--mmc-bo-rail-width");
+    else this.room.style.setProperty("--mmc-bo-rail-width", `${width}px`);
+    this.paintRailSplit();
+    if (remember) patchViewPrefs(VIEW_CONTEXT, { width: String(Math.round(width)) });
+  }
+
+  beginRailResize(event) {
+    if (event.button !== 0 || !event.isPrimary || this.railDrag || !this.railBounds()) return;
+    event.preventDefault();
+    this.split.focus({ preventScroll: true });
+    this.railDrag = { id: event.pointerId, x: event.clientX,
+      width: this.rail.getBoundingClientRect().width, savedWidth: this.railWidth };
+    this.split.setPointerCapture(event.pointerId);
+    this.split.classList.add("dragging");
+  }
+
+  moveRailResize(event) {
+    const drag = this.railDrag;
+    if (!drag || drag.id !== event.pointerId) return;
+    const bounds = this.railBounds();
+    if (!bounds) { this.finishRailResize(); return; }
+    this.setRailWidth(clamp(drag.width + event.clientX - drag.x, bounds.min, bounds.max));
+  }
+
+  finishRailResize(event = null, remember = false) {
+    const drag = this.railDrag;
+    if (!drag || (event && drag.id !== event.pointerId)) return false;
+    this.railDrag = null;
+    this.split.classList.remove("dragging");
+    if (this.split.hasPointerCapture(drag.id)) this.split.releasePointerCapture(drag.id);
+    if (remember && this.railWidth !== drag.savedWidth) this.setRailWidth(this.railWidth, true);
+    else if (!remember) this.setRailWidth(drag.savedWidth);
+    if (!this.closed) { this.fit(); this.paint(); }
+    return true;
+  }
+
+  railSplitKey(event) {
+    const { key } = event;
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+    const bounds = this.railBounds();
+    if (!bounds || this.railDrag) return;
+    const width = this.rail.getBoundingClientRect().width;
+    const next = key === "Home" ? bounds.min : key === "End" ? bounds.max : width + (key === "ArrowRight" ? 16 : -16);
+    event.preventDefault();
+    event.stopPropagation();
+    this.setRailWidth(clamp(next, bounds.min, bounds.max), true);
+  }
+
   close() {
+    if (this.closed) return;
+    this.closed = true;
     if (open === this) open = null;
     this.stopPlay();
+    this.finishRailResize();
     this.held.clear();
     this.watcher?.disconnect();
     document.removeEventListener("keydown", this.keys);
     document.removeEventListener("keyup", this.keysUp);
     globalThis.removeEventListener("blur", this.dropKeys);
     this.unmount?.();
+    this.returnFocus?.focus({ preventScroll: true });
     this.resolve?.();
   }
 
@@ -1192,6 +1537,8 @@ class Bench {
           class: "mmc-bo-preset", title: t(preset.note),
           onclick: () => this.usePreset(preset),
         }, [el("span", { text: t(preset.label) })]))),
+        this.library(t("Scene library"), SCENE_GROUPS, "scenes", scene => this.usePreset(scene)),
+        this.library(t("Set objects"), MODEL_GROUPS, "models", model => this.addModel(model)),
         this.piecePanel(),
         el("div", { class: "mmc-bn-dial" }, [
           el("div", { class: "mmc-bn-diallabel" }, [el("span", { text: t("Snap") })]),
@@ -1211,7 +1558,7 @@ class Bench {
             + "F swings the view round to look at it.") }),
       ]),
       this.section(t("Camera"), [
-        el("div", { class: "mmc-bo-verbs" }, [
+        el("div", { class: "mmc-bo-verbs mmc-bo-camera-verbs" }, [
           el("button", {
             class: "mmc-bn-verb", disabled: this.through || null,
             title: t("Move the shot camera to where you are standing now."),
@@ -1229,6 +1576,28 @@ class Bench {
           this.paintSay();
           this.paint();
         }, (value) => `${Math.round(value)} mm`),
+        el("label", { class: "mmc-bo-option" }, [
+          el("span", { text: t("Keep camera on") }),
+          el("select", { class: "mmc-bn-text", "aria-label": t("Keep camera on"), onchange: event => {
+            this.look = Number(event.currentTarget.value) || null;
+            this.markStale(); this.paint();
+          } }, [
+            el("option", { value: "", text: t("Off"), selected: !this.look }),
+            ...this.objects.map(piece => el("option", {
+              value: piece.id, selected: this.look === piece.id,
+              text: piece.plays ? `@${piece.plays}` : piece.word || `${t(KINDS[piece.kind].label)} ${piece.id}`,
+            })),
+          ]),
+        ]),
+        el("label", { class: "mmc-bo-option" }, [
+          el("span", { text: t("Camera shake") }),
+          el("select", { class: "mmc-bn-text", "aria-label": t("Camera shake"), onchange: event => {
+            this.shake = event.currentTarget.value;
+            this.markStale(); this.paint();
+          } }, [["off", "Off"], ["barely", "Subtle"], ["hand", "Handheld"],
+                 ["walking", "Walking shake"], ["running", "Running shake"]].map(([value, label]) =>
+            el("option", { value, text: t(label), selected: this.shake === value }))),
+        ]),
         el("div", { class: "mmc-bn-dial" }, [
           el("div", { class: "mmc-bn-diallabel" }, [
             el("span", { text: t("Frame") }),
@@ -1258,6 +1627,12 @@ class Bench {
           el("button", { class: "mmc-bo-step", text: "+", "aria-label": t("Longer"),
             onclick: () => this.setDuration(this.duration + 0.5) }),
         ]),
+        el("button", { class: "mmc-bn-verb", type: "button", "aria-pressed": this.steady,
+          text: t("Steady camera path"), onclick: () => {
+            this.steady = !this.steady;
+            this.markStale(); this.paintBench(); this.paint();
+          } }),
+        this.pathDetails(),
         el("p", { class: "mmc-bn-note", text:
           t("Frame the shot, press Mark, frame the next one. The clip walks the marks in order.") }),
       ]),
@@ -1268,6 +1643,11 @@ class Bench {
           title: t(pass.note),
           onclick: () => this.setPass(pass.id),
         }, [el("span", { class: "mmc-bn-pickname", text: t(pass.label) })]))),
+        ["as_staged", "labelled"].includes(this.pass) ? el("button", { class: "mmc-bn-verb", type: "button",
+          text: t("Depth as alpha"), "aria-pressed": this.depthAlpha, onclick: () => {
+            this.depthAlpha = !this.depthAlpha;
+            this.markStale(); this.paintBench(); this.paint();
+          } }) : null,
         el("p", {
           class: "mmc-bn-note", text: t(this.passOf().note),
           title: t("Press for the rest"),
@@ -1275,6 +1655,69 @@ class Bench {
         }),
       ]),
     );
+  }
+
+  library(label, groups, field, choose) {
+    const items = groups.flatMap(group => group[field]);
+    return el("label", { class: "mmc-bo-option" }, [
+      el("span", { text: label }),
+      el("select", { class: "mmc-bn-text", onchange: event => {
+        const item = items.find(row => row.id === event.currentTarget.value);
+        if (item) choose(item);
+        if (event.currentTarget.isConnected) event.currentTarget.value = "";
+      } }, [
+        el("option", { value: "", text: t("Choose…"), selected: true }),
+        ...groups.map(group => el("optgroup", { label: t(group.label) },
+          group[field].map(item => el("option", { value: item.id, text: t(item.label),
+            ...(item.note ? { title: t(item.note) } : {}) })))),
+      ]),
+    ]);
+  }
+
+  pathDetails() {
+    const index = this.editMark;
+    const markAt = this.marks[index];
+    if (!markAt || this.marks.length < 2) return null;
+    const marks = timedMarks(this.marks, this.duration);
+    const changed = () => {
+      this.steady = true;
+      this.markStale(); this.paint();
+    };
+    const bend = (key) => {
+      const leg = index === marks.length - 1 ? index - 1 : index;
+      const sign = index === leg ? 1 : -1;
+      return markAt.bend?.[key] ?? sign * reachAt(marks, index, leg)[key];
+    };
+    return el("div", { class: "mmc-bo-piece mmc-bo-curve" }, [
+      el("b", { text: t("Camera curve · Mark {n}", { n: index + 1 }) }),
+      index > 0 ? this.dial(t("Arrival speed"), markAt.in ?? legEnds(marks, index - 1)[1], 0, 3, 0.1,
+        value => { markAt.in = value; changed(); }, value => `${value.toFixed(1)}×`) : null,
+      index < marks.length - 1 ? this.dial(t("Departure speed"), markAt.out ?? legEnds(marks, index)[0], 0, 3, 0.1,
+        value => { markAt.out = value; changed(); }, value => `${value.toFixed(1)}×`) : null,
+      this.vector(t("Bend"), ["x", "y", "z"], bend, (key, value) => {
+        markAt.bend ??= Object.fromEntries(["x", "y", "z"].map(axis => [axis, bend(axis)]));
+        markAt.bend[key] = clamp(value, -FAR, FAR);
+        delete markAt.corner;
+        changed();
+      }),
+      el("div", { class: "mmc-bo-verbs" }, [
+        el("button", { class: "mmc-bn-verb", type: "button", text: t("Corner"), "aria-pressed": Boolean(markAt.corner),
+          onclick: () => {
+            if (markAt.corner) delete markAt.corner;
+            else { markAt.corner = true; delete markAt.bend; }
+            changed(); this.paintBench();
+          } }),
+        el("button", { class: "mmc-bn-verb", type: "button", text: t("Reset curve"), onclick: () => {
+            for (const key of ["in", "out", "bend", "corner"]) delete markAt[key];
+            changed(); this.paintBench();
+          } }),
+      ]),
+    ]);
+  }
+
+  addModel(model) {
+    const piece = this.addPiece("block", { model: model.id, word: model.word, w: model.w, h: model.h, d: model.d });
+    if (piece) this.focusOn(piece);
   }
 
   /** One dial, in the bench's own dress. */
@@ -1343,7 +1786,7 @@ class Bench {
     if (!piece) return null;
     return el("div", { class: "mmc-bo-piece" }, [
       el("div", { class: "mmc-bo-piecename" }, [
-        el("span", { text: t(KINDS[piece.kind].label) }),
+        el("span", { text: t(MODELS.get(piece.model)?.label ?? KINDS[piece.kind].label) }),
         el("span", { class: "mmc-bn-gap" }),
         el("button", {
           class: "mmc-bo-remove", text: t("Duplicate"), title: t("Make another of this piece"),
@@ -1354,6 +1797,14 @@ class Bench {
           onclick: () => this.removePiece(),
         }),
       ]),
+      piece.model ? el("label", { class: "mmc-bo-option" }, [
+        el("span", { text: t("Model detail") }),
+        el("select", { class: "mmc-bn-text", onchange: event => {
+          piece.detail = event.currentTarget.value;
+          this.markStale(); this.paint();
+        } }, [["block", "Block"], ["shape", "Shape"], ["detailed", "Detailed"]].map(([value, label]) =>
+          el("option", { value, text: t(label), selected: piece.detail === value }))),
+      ]) : null,
       // Who this piece is. Two answers and they are different kinds of answer:
       // a cast member, whose handle the prompt's substitution already knows how
       // to spend, or a plain word for a thing. A piece playing somebody needs
@@ -1402,7 +1853,66 @@ class Bench {
         (key) => piece[`r${key}`] * DEG,
         (key, value) => { piece[`r${key}`] = clamp(value, -180, 180) / DEG; this.markStale(); },
         { step: 1, suffix: "°" }),
+      this.managed ? this.objectPathPanel(piece) : null,
     ]);
+  }
+
+  objectPathPanel(piece) {
+    const marks = this.people[piece.id] ?? [];
+    return el("div", { class: "mmc-bo-object-path" }, [
+      el("b", { text: t("Object motion") }),
+      el("p", { class: "mmc-bn-note", text: t("Set poses at two times to make the object move.") }),
+      el("div", { class: "mmc-bo-object-actions" }, [
+        el("button", { class: "mmc-bn-verb", text: t("Save pose here"), onclick: () => this.savePose(piece) }),
+        marks.length ? el("button", { class: "mmc-bn-verb", text: t("Edit pose here"), onclick: () => {
+          this.stopPlay();
+          this.editPose(piece);
+          this.paintBench(); this.paint();
+        } }) : null,
+      ]),
+      ...marks.map((mark, index) => el("div", { class: "mmc-bo-markrow" }, [
+        el("span", { class: "mmc-bo-markdot" }),
+        el("button", { class: "mmc-bo-markgo", text: t("Pose {n}", { n: index + 1 }), onclick: () => {
+          this.stopPlay();
+          this.applyPath(mark.t);
+          this.editPose(piece);
+          this.paintBench(); this.paint();
+        } }),
+        el("span", { class: "mmc-bo-markwhen", text: formatSeconds(mark.t * this.duration) }),
+        el("button", { class: "mmc-bo-remove", text: "✕", "aria-label": t("Remove pose {n}", { n: index + 1 }),
+          onclick: () => {
+            marks.splice(index, 1);
+            if (!marks.length) delete this.people[piece.id];
+            this.refreshMotion();
+          } }),
+      ])),
+    ]);
+  }
+
+  editPose(piece) {
+    const pose = poseAt(this.people[piece.id], this.scrub);
+    if (pose) Object.assign(piece, pose);
+    this.previewMotion = false;
+  }
+
+  savePose(piece) {
+    this.stopPlay();
+    const marks = this.people[piece.id] ?? [];
+    const frames = Math.round(this.duration * FPS);
+    const time = Math.round(this.scrub * frames) / frames;
+    const index = marks.findIndex(mark => Math.abs(time - mark.t) < 0.5 / frames);
+    if (index < 0 && marks.length >= BLOCKOUT_MARK_LIMIT) return;
+    const pose = this.previewMotion ? poseAt(marks, time) : null;
+    const mark = { ...marks[index], t: time, ...(pose ?? piecePose(piece)) };
+    if (index >= 0) marks[index] = mark;
+    else marks.push(mark);
+    this.people[piece.id] = marks.sort((a, b) => a.t - b.t);
+    this.refreshMotion();
+  }
+
+  refreshMotion() {
+    this.markStale();
+    this.paintBench(); this.paintCut(); this.paintFoot(); this.paint();
   }
 
   /** The cast, offered. `openChoicePopover` is the pack's own chooser, so the
@@ -1431,10 +1941,12 @@ class Bench {
         class: "mmc-bo-markgo", text: t("Mark {n}", { n: index + 1 }),
         title: t("Put the shot camera back on this mark"),
         onclick: () => {
+          this.editMark = index;
           Object.assign(this.shot, markAt);
           this.scrub = this.marks.length < 2 ? 0 : index / (this.marks.length - 1);
           this.paintPlayhead();
           this.paintSay();
+          this.paintBench();
           this.paint();
         },
       }),
@@ -1443,6 +1955,7 @@ class Bench {
         class: "mmc-bo-remove", text: "✕", title: t("Drop this mark"),
         onclick: () => {
           this.marks.splice(index, 1);
+          this.editMark = null;
           this.markStale();
           this.paintBench();
           this.paintCut();
@@ -1455,31 +1968,38 @@ class Bench {
 
   // ---- the set, edited -------------------------------------------------------
 
-  addPiece(kind) {
+  addPiece(kind, attributes = {}) {
     // In front of whatever you are looking through, on the floor: the piece
     // lands where you were already looking rather than at an origin you would
     // then have to go and find.
     const cam = this.eye();
     const ahead = flatForwardOf(cam);
-    const piece = makePiece(this.nextId++, kind, {
+    const id = this.freePieceId();
+    if (!id) return;
+    const piece = makePiece(id, kind, {
       x: clamp(cam.x + ahead[0] * 4.5, -FAR, FAR),
       z: clamp(cam.z + ahead[2] * 4.5, -FAR, FAR),
+      ...attributes,
     });
     this.objects.push(piece);
     this.selected = piece.id;
     this.markStale();
     this.paintBench();
+    this.paintCut();
     this.paint();
+    return piece;
   }
 
   duplicate() {
     const piece = this.piece();
-    if (!piece) return;
-    const copy = makePiece(this.nextId++, piece.kind, { ...piece, x: piece.x + 0.6, z: piece.z + 0.6 });
+    const id = this.freePieceId();
+    if (!piece || !id) return;
+    const copy = makePiece(id, piece.kind, { ...piece, x: piece.x + 0.6, z: piece.z + 0.6 });
     this.objects.push(copy);
     this.selected = copy.id;
     this.markStale();
     this.paintBench();
+    this.paintCut();
     this.paint();
   }
 
@@ -1487,9 +2007,12 @@ class Bench {
     const piece = this.piece();
     if (!piece) return;
     this.objects = this.objects.filter((candidate) => candidate !== piece);
+    delete this.people[piece.id];
+    if (this.look === piece.id) this.look = null;
     this.selected = 0;
     this.markStale();
     this.paintBench();
+    this.paintCut(); this.paintFoot();
     this.paint();
   }
 
@@ -1499,10 +2022,13 @@ class Bench {
   usePreset(preset) {
     const made = preset.make();
     this.objects = made.objects.map((piece, index) => makePiece(index + 1, piece.kind, piece));
-    this.nextId = this.objects.length + 1;
     this.marks = (made.marks ?? []).map((markAt) => this.cleanCam(markAt));
+    this.people = {};
+    this.previewMotion = false;
     if (this.marks.length) Object.assign(this.shot, this.marks[0]);
     this.selected = 0;
+    this.look = null;
+    this.editMark = null;
     this.scrub = 0;
     this.lookAtSet();
     this.markStale();
@@ -1510,6 +2036,12 @@ class Bench {
     this.paintCut();
     this.paintFoot();
     this.paint();
+  }
+
+  freePieceId() {
+    const used = new Set(this.objects.map(piece => piece.id));
+    for (let id = 1; id <= BLOCKOUT_OBJECT_LIMIT; id++) if (!used.has(id)) return id;
+    return null;
   }
 
   // ---- getting about ---------------------------------------------------------
@@ -1693,6 +2225,7 @@ class Bench {
    *  camera changes nothing about the file, and so stales nothing. */
   markStale() {
     this.revision++;
+    this.status = null;
     if (!this.result) return;
     this.result = null;
     this.sentTo.clear();
@@ -1760,7 +2293,9 @@ class Bench {
     const tall = Math.max(1, Math.round(h * scale));
     this.frame.style.width = `${wide}px`;
     this.frame.style.height = `${tall}px`;
-    this.sizeRaster(wide);
+    // The viewport can stretch the previous buffer during a divider drag.
+    // Refresh its pixel size once the controls settle.
+    if (!this.railDrag) this.sizeRaster(wide);
   }
 
   sizeRaster(wide = this.frame.getBoundingClientRect().width) {
@@ -1772,8 +2307,8 @@ class Bench {
     const key = `${rw}x${rh}`;
     if (this.raster && this.raster.w === rw && this.raster.h === rh) return;
     if (!this.rasters.has(key)) {
-      // Two sizes get used per shape — full and draft — so the map stays small;
-      // it is cleared on a shape change rather than grown.
+      // Keep the full and draft buffers, with room for a recent resized view.
+      if (this.rasters.size >= 3) this.rasters.delete(this.rasters.keys().next().value);
       this.rasters.set(key, new Raster(rw, rh));
     }
     this.raster = this.rasters.get(key);
@@ -1793,7 +2328,12 @@ class Bench {
 
   watchBox() {
     this.watcher?.disconnect();
-    this.watcher = new ResizeObserver(() => { this.fit(); this.paint(); });
+    this.watcher = new ResizeObserver(() => {
+      if (this.railDrag && !this.railBounds()) this.finishRailResize();
+      this.paintRailSplit();
+      this.fit();
+      if (!this.railDrag) this.paint();
+    });
     this.watcher.observe(this.box);
   }
 
@@ -1813,15 +2353,18 @@ class Bench {
    *  reading a buffer nothing had drawn into yet. */
   draw() {
     if (!this.overlay.isConnected || !this.raster) return;
-    const cam = this.eye();
+    const objects = this.previewMotion ? blockoutObjects(this, this.scrub) : this.objects;
+    const cam = this.through || this.showPass
+      ? blockoutCamera(this, this.scrub, { path: false, objects }) : this.eye();
     const tints = {};
-    for (const piece of this.objects) {
+    for (const piece of objects) {
       if (piece.plays) tints[piece.id] = tagRGB(tagIndex(piece.plays));
     }
-    this.raster.raster(this.objects, cam);
-    this.raster.shade(this.context, this.showPass ? this.pass : "stage",
-                      { selected: this.selected, tints });
-    if (!this.showPass) this.paintInk(cam);
+    this.raster.raster(objects, cam);
+    const mode = this.showPass ? this.pass : "stage";
+    this.raster.shade(this.context, mode, { selected: this.selected, tints, depthAlpha: this.depthAlpha });
+    if (mode === "labelled") drawLabels(this.context, cam, objects, this.raster.w, this.raster.h);
+    if (!this.showPass && !this.previewMotion) this.paintInk(cam);
     this.syncFields();
     this.paintSay();
   }
@@ -1921,8 +2464,12 @@ class Bench {
     context.lineWidth = 1.4 * scale;
     context.beginPath();
     let started = false;
-    for (let step = 0; step <= 64; step++) {
-      const on = pathCam(this.marks, step / 64);
+    if (this.inkPathRevision !== this.revision) {
+      this.inkPathRevision = this.revision;
+      const scene = { ...this, look: null };
+      this.inkPathPoints = Array.from({ length: 65 }, (_, step) => blockoutCamera(scene, step / 64, { shake: false }));
+    }
+    for (const on of this.inkPathPoints) {
       const at = project(cam, [on.x, on.y, on.z], w, h);
       if (!at) { started = false; continue; }
       started ? context.lineTo(at.x, at.y) : context.moveTo(at.x, at.y);
@@ -2111,7 +2658,7 @@ class Bench {
     const slide = event.button === 1 || event.button === 2 || event.shiftKey;
     let move = null;
 
-    if (!slide && !this.showPass) {
+    if (!slide && !this.showPass && !this.previewMotion) {
       const grab = this.grabbed(this.gizmo(cam), px, py, scale);
       if (grab) move = this.dragHandle(grab, event, cam);
     }
@@ -2119,10 +2666,12 @@ class Bench {
       const id = this.raster.id[Math.floor(py) * this.raster.w + Math.floor(px)];
       const piece = this.objects.find((candidate) => candidate.id === id);
       if (piece) {
+        if (this.previewMotion) this.editPose(piece);
         if (piece.id !== this.selected) {
           this.selected = piece.id;
           this.paintBench();
           this.paintBox();
+          this.paintCut();
         }
         // A press on the body of a piece slides it on the floor, gizmo or no —
         // it is the gesture that made this bench worth using before there were
@@ -2133,6 +2682,7 @@ class Bench {
         this.selected = 0;
         this.paintBench();
         this.paintBox();
+        this.paintCut();
         this.paint();
       }
     }
@@ -2439,6 +2989,7 @@ class Bench {
   // ---- the path, under the glass ---------------------------------------------
 
   paintCut() {
+    if (!this.cut) return;
     this.track = el("div", {
       class: "mmc-bo-track",
       onpointerdown: (event) => this.scrubFrom(event),
@@ -2447,12 +2998,15 @@ class Bench {
         class: "mmc-bo-mark",
         style: { left: `${this.marks.length < 2 ? 0 : (index / (this.marks.length - 1)) * 100}%` },
       })),
+      ...(this.people[this.selected] ?? []).map(mark => el("span", {
+        class: "mmc-bo-mark mmc-bo-object-mark", style: { left: `${mark.t * 100}%` },
+      })),
       this.playhead = el("span", { class: "mmc-bo-playhead" }),
     ]);
     this.playBtn = el("button", {
       class: "mmc-bo-play", title: t("Play the move"),
       "aria-label": t("Play the move"),
-      onclick: () => this.togglePlay(),
+      disabled: !this.hasMotion(), onclick: () => this.togglePlay(),
     }, [icon("play", 13)]);
     this.cut.replaceChildren(
       this.playBtn,
@@ -2474,9 +3028,10 @@ class Bench {
    *  behind the lens, that is the picture moving too. In free look you watch
    *  the frustum travel its own track, which is the better way to judge a move. */
   applyPath(at) {
-    if (this.marks.length < 2) return;
     this.scrub = clamp(at, 0, 1);
-    Object.assign(this.shot, pathCam(this.marks, this.scrub));
+    this.previewMotion = Object.keys(this.people).length > 0;
+    const scene = { ...this, look: null };
+    Object.assign(this.shot, blockoutCamera(scene, this.scrub, { shake: false }));
     this.paintPlayhead();
     this.paintSay();
     this.paint();
@@ -2501,7 +3056,10 @@ class Bench {
   }
 
   setMark() {
-    this.marks.push({ ...this.shot });
+    if (this.marks.length >= BLOCKOUT_MARK_LIMIT) return;
+    const { x, y, z, yaw, pitch, mm } = this.shot;
+    this.marks.push({ x, y, z, yaw, pitch, mm });
+    this.editMark = this.marks.length - 1;
     this.scrub = 1;
     this.markStale();
     this.paintBench();
@@ -2512,7 +3070,7 @@ class Bench {
 
   togglePlay() {
     if (this.playing) return this.stopPlay();
-    if (this.marks.length < 2) return;
+    if (!this.hasMotion()) return;
     this.playing = true;
     this.setDraft(true);
     this.playBtn.replaceChildren(icon("pause", 13));
@@ -2559,7 +3117,11 @@ class Bench {
 
   runLabel() {
     if (this.busy) return this.progress ?? t("Working…");
-    return this.marks.length >= 2 ? t("Render the guide") : t("Trace the frame");
+    return this.hasMotion() ? t("Render the guide") : t("Trace the frame");
+  }
+
+  hasMotion() {
+    return this.marks.length >= 2 || Object.values(this.people).some(marks => marks.length >= 2);
   }
 
   paintFoot() {
@@ -2580,7 +3142,8 @@ class Bench {
         text: t("Copy"),
       }),
       el("span", { class: "mmc-bn-gap" }),
-      this.error ? el("span", { class: "mmc-bn-bad", text: this.error }) : null,
+      this.error ? el("span", { class: "mmc-bn-bad", text: localizeDiagnostic(this.error) })
+        : this.status ? el("span", { class: "mmc-bn-ok", role: "status", text: this.status }) : null,
       el("button", {
         class: "mmc-bn-run",
         disabled: this.busy || null,
@@ -2613,6 +3176,7 @@ class Bench {
       if (this.overlay.isConnected) this.paintFoot();
     };
     try {
+      this.validate?.();
       const { w, h } = this.frameSize();
       // Freeze the whole job, not just its objects. Encoding/uploading yields
       // between frames, while the camera marks, pass and prose remain editable.
@@ -2621,33 +3185,40 @@ class Bench {
       const scene = this.scene();
       const pass = this.passOf();
       const words = this.said();
-      const staged = this.objects.map((piece) => ({ ...piece }));
-      const still = scene.marks.length < 2;
+      const still = !this.hasMotion();
       let result;
       if (still) {
         step(t("Tracing the frame…"));
-        const blob = await this.drawFull(w, h, scene.shot, staged, scene.pass);
-        const asset = await upload(
-          new File([blob], `blockout-${scene.pass}.png`, { type: "image/png" }), WRITES.slice(0, -1));
-        result = { path: asset.path, kind: "image" };
+        const objects = blockoutObjects(scene, 0);
+        const blob = await this.drawFull(w, h, blockoutCamera(scene, 0, { objects }), objects, scene.pass, scene.depthAlpha);
+        if (this.closed) return;
+        if (this.managed) result = await writeManagedFrame(blob, scene);
+        else {
+          const asset = await upload(
+            new File([blob], `blockout-${scene.pass}.png`, { type: "image/png" }), WRITES.slice(0, -1));
+          result = { path: asset.path, kind: "image" };
+        }
       } else {
-        const token = crypto.getRandomValues(new Uint32Array(4))
-          .reduce((hex, part) => hex + part.toString(16).padStart(8, "0"), "");
+        const token = stagingToken();
         const count = Math.max(2, Math.round(scene.duration * FPS));
         let batch = [];
         for (let index = 0; index < count; index++) {
+          if (this.closed) return;
           step(t("Drawing frame {n} of {count}…", { n: index + 1, count }));
-          const cam = pathCam(scene.marks, index / (count - 1));
-          batch.push({ index, blob: await this.drawFull(w, h, cam, staged, scene.pass) });
+          const at = index / (count - 1);
+          const objects = blockoutObjects(scene, at);
+          const cam = blockoutCamera(scene, at, { objects });
+          batch.push({ index, blob: await this.drawFull(w, h, cam, objects, scene.pass, scene.depthAlpha) });
+          if (this.closed) return;
           if (batch.length >= BATCH || index === count - 1) {
             step(t("Sending frame {n} of {count}…", { n: index + 1, count }));
-            await blockoutFrames(token, batch);
+            await blockoutFrames(token, batch, { managed: this.managed });
             batch = [];
           }
         }
         step(t("Writing the clip…"));
         result = await blockoutWrite({
-          token, fps: FPS, op: scene.pass, scene,
+          token, fps: FPS, op: scene.pass, scene, ...(this.managed ? { managed: true } : {}),
         });
       }
       result.op = pass.label;
@@ -2655,19 +3226,21 @@ class Bench {
       // The prose, stamped on the file's record: staging and move together, so
       // a door's take() — and anything later that wants the words — has them.
       result.words = words;
+      result.scene = scene;
       // A finished old snapshot remains in the picker, but it must not reopen
       // the attachment doors after an edit has made the live scene different.
       if (this.revision === revision) this.result = result;
     } catch (error) {
       this.error = String(error.message || error);
+    } finally {
+      this.busy = false;
+      this.progress = null;
+      if (this.overlay.isConnected) this.paintFoot();
     }
-    this.busy = false;
-    this.progress = null;
-    if (this.overlay.isConnected) this.paintFoot();
   }
 
   /** One frame at the run's size, as a PNG blob. */
-  drawFull(width, height, cam, staged = this.objects, pass = this.pass) {
+  drawFull(width, height, cam, staged = this.objects, pass = this.pass, depthAlpha = this.depthAlpha) {
     if (!this.full || this.full.w !== width || this.full.h !== height) {
       this.full = new Raster(width, height);
       this.fullCanvas = el("canvas");
@@ -2676,7 +3249,10 @@ class Bench {
       this.fullContext = this.fullCanvas.getContext("2d");
     }
     this.full.raster(staged, cam);
-    this.full.shade(this.fullContext, pass);
+    const tints = pass === "labelled" ? Object.fromEntries(staged.filter(piece => piece.plays)
+      .map(piece => [piece.id, tagRGB(tagIndex(piece.plays))])) : null;
+    this.full.shade(this.fullContext, pass, { tints, depthAlpha });
+    if (pass === "labelled") drawLabels(this.fullContext, cam, staged, width, height);
     return new Promise((resolve, reject) => {
       this.fullCanvas.toBlob((blob) =>
         blob ? resolve(blob) : reject(new Error(t("a frame could not be encoded"))), "image/png");
@@ -2720,7 +3296,7 @@ class Bench {
     const lead = doors.find((door) => !door.frame) ?? null;
     this.resultRow.replaceChildren(
       el("div", { class: "mmc-bn-outword" }, [
-        el("span", { class: "mmc-bn-outname", text: this.result.path.split("/").pop() }),
+        el("span", { class: "mmc-bn-outname", text: parseMediaPath(this.result.path).path.split("/").pop() }),
         el("span", { class: "mmc-bn-outnote", text: this.outLine() }),
       ]),
       el("span", { class: "mmc-bn-gap" }),
@@ -2734,7 +3310,8 @@ class Bench {
   outLine() {
     const parts = [t(this.result.op)];
     if (this.result.kind === "video") parts.push(formatSeconds(this.duration));
-    parts.push(`input/${this.result.path.split("/").slice(0, -1).join("/")}`);
+    const path = parseMediaPath(this.result.path).path.split("/").slice(0, -1).join("/");
+    parts.push(`${this.managed ? "user_data/output" : "input"}/${path}`);
     return parts.join(" · ");
   }
 
@@ -2744,7 +3321,7 @@ class Bench {
     const done = this.sentTo.has(id);
     return el("button", {
       class: `mmc-bn-door${lead ? " lead" : ""}${done ? " done" : ""}`,
-      disabled: Boolean(this.sending) || null,
+      disabled: Boolean(this.sending) || done,
       onclick: () => this.send(door),
     }, [
       el("span", { class: "mmc-bn-doorname", text: door.target.label }),
@@ -2754,38 +3331,41 @@ class Bench {
 
   doorLine(door, busy, done) {
     if (busy) return t("Drawing that frame…");
-    if (done) return t("Sent. The file is in the input folder either way.");
+    if (done) return this.managed ? t("Sent. The file is in Continuity’s output folder.")
+      : t("Sent. The file is in the input folder either way.");
     if (door.frame) return t("The frame on the glass, drawn as a still.");
     if (this.result?.kind === "image" && door.target.doesStill) return door.target.doesStill;
     return door.target.does ?? "";
   }
 
   async send(door) {
-    if (!this.result || this.sending) return;
-    let handed = this.result;
-    if (door.frame) {
-      this.sending = door.target.id;
-      this.error = null;
-      this.paintFoot();
-      try {
-        const { w, h } = this.frameSize();
-        const blob = await this.drawFull(w, h, this.shot);
-        const asset = await upload(
-          new File([blob], `blockout-${this.pass}.png`, { type: "image/png" }), WRITES.slice(0, -1));
-        handed = { path: asset.path, kind: "image",
-                   op: this.result.op, opId: this.result.opId, words: this.result.words };
-      } catch (error) {
-        this.error = String(error.message || error);
-        this.sending = null;
-        this.paintFoot();
-        return;
-      }
-      this.sending = null;
-      if (!this.overlay.isConnected) return;
-    }
-    door.target.take(handed);
-    this.sentTo.add(door.target.id);
-    if (door.target.closeOnSend) return this.close();
+    if (!this.result || this.sending || this.sentTo.has(door.target.id)) return;
+    const result = this.result;
+    let handed = result;
+    this.sending = door.target.id;
+    this.error = null;
     this.paintFoot();
+    try {
+      this.validate?.();
+      if (door.frame) {
+        const { w, h } = this.frameSize();
+        const scene = this.scene();
+        const objects = blockoutObjects(scene, this.scrub);
+        const blob = await this.drawFull(w, h, blockoutCamera(scene, this.scrub, { path: false, objects }), objects);
+        if (this.result !== result || this.closed) return;
+        const asset = this.managed ? await writeManagedFrame(blob, scene)
+          : await upload(new File([blob], `blockout-${scene.pass}.png`, { type: "image/png" }), WRITES.slice(0, -1));
+        handed = { ...result, path: asset.path, kind: "image", scene };
+      }
+      if (!this.overlay.isConnected || this.result !== result) return;
+      await door.target.take(handed);
+      this.sentTo.add(door.target.id);
+      if (door.target.closeOnSend) this.close();
+    } catch (error) {
+      this.error = String(error.message || error);
+    } finally {
+      this.sending = null;
+      if (this.overlay.isConnected) this.paintFoot();
+    }
   }
 }

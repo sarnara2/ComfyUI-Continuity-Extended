@@ -1,3 +1,6 @@
+import { removeReferenceFiles } from "./delete-choice.js";
+import { referenceMediaPaths } from "./reference-files.js";
+import { localizeDiagnostic } from "./server-messages.js";
 // Image to 3D: a picture in, a textured mesh out, and every stage in between.
 //
 // **Not a bench.** The benches are a file on a light box with an instrument
@@ -42,8 +45,9 @@
 // button that does nothing the second time is a broken button.
 
 import { el, icon, mark, dragsFiles, mountOverlay, keepScroll } from "./dom.js";
-import { upload, viewUrl, outputUrl, liftModels, liftRun, revealFolder, invalidate,
+import { upload, viewUrl, outputUrl, outputRootLabel, liftModels, liftRun, revealFolder, invalidate, download,
          blockoutFrames, blockoutWrite } from "./api.js";
+import { outputReference } from "./output-path.js";
 import { openPicker } from "./picker.js";
 import { t } from "./i18n.js";
 import { follow, stopPrompt, busy as queueBusy, watch as watchQueue } from "./queue.js";
@@ -51,7 +55,7 @@ import { follow, stopPrompt, busy as queueBusy, watch as watchQueue } from "./qu
 /** Where a dropped picture is uploaded to, under input/. */
 const SUBFOLDER = "continuity/lift";
 /** Where the finished mesh lands, under output/ — `outputs.MESHES`. */
-const SHELF = "continuity/meshes";
+const SHELF = "minimax_h3/meshes";
 const PREFS_KEY = "mmc.lift";
 // How the stage shades the mesh. A way of looking, not a build setting, so it
 // is kept apart from `PREFS_KEY`: the settings there are what a build is keyed
@@ -366,7 +370,7 @@ class Lift {
       this.applyStaging();
     } catch (error) {
       console.error("[Continuity] the 3D stage could not start", error);
-      this.error = t("The 3D stage could not start: {message}", { message: String(error.message || error) });
+      this.error = t("The 3D stage could not start: {message}", { message: localizeDiagnostic(error) });
       this.render();
     }
     try {
@@ -439,7 +443,17 @@ class Lift {
     }
     const remove = side === "front" ? null : el("i", {
       class: "mmc-lf-x", text: "✕", title: t("Remove this view"),
-      onclick: (event) => { event.stopPropagation(); this.setView(side, null); },
+      onclick: (event) => {
+        event.stopPropagation();
+        void removeReferenceFiles({
+          files: [asset.path], label, isCurrent: () => this.overlay.isConnected,
+          keepPaths: () => referenceMediaPaths(this.views),
+          detach: () => {
+            if (this.views[side] !== asset) return false;
+            this.setView(side, null);
+          },
+        });
+      },
     });
     return el("button", {
       class: "mmc-lf-slot", title: t("Replace the {side} picture", { side: label.toLowerCase() }),
@@ -684,7 +698,7 @@ class Lift {
     if (has("light")) {
       stage.setLight(g.light).catch((error) => {
         console.error("[Continuity] the stage's light could not be loaded", error);
-        this.toast(t("That light could not be loaded: {message}", { message: String(error.message || error) }));
+        this.toast(t("That light could not be loaded: {message}", { message: localizeDiagnostic(error) }));
       });
     }
     if (has("turn")) stage.setTurn(g.turn);
@@ -942,7 +956,7 @@ class Lift {
     this.runButton.title = this.built && !this.stale() && !this.running
       ? t("Nothing has changed, so this draws a different take.") : "";
     const waiting = this.running && !STAGES.some((stage) => ["run", "done"].includes(this.state[stage]));
-    const note = this.error ? this.error
+    const note = this.error ? localizeDiagnostic(this.error)
       : !this.views.front ? t("Add a picture to lift.")
         : missing ? t("Download the missing models first.")
           : waiting && (this.queue.remaining > 1 || queueBusy()) ? t("Waiting for the render ahead of it")
@@ -1005,7 +1019,7 @@ class Lift {
     try {
       await stageView.show(outputUrl(record.mesh), look);
     } catch (error) {
-      this.error = t("That mesh could not be loaded: {message}", { message: String(error.message || error) });
+      this.error = t("That mesh could not be loaded: {message}", { message: localizeDiagnostic(error) });
       this.paintRun();
       return;
     }
@@ -1133,9 +1147,16 @@ class Lift {
         ]),
         el("button", {
           class: "mmc-lf-reveal", disabled: !final, title: t("Show in folder"), "aria-label": t("Show in folder"),
-          onclick: () => revealFolder("output", final.mesh.subfolder)
+          onclick: () => revealFolder(final.mesh.continuity_output === true || outputRootLabel() === "output/"
+            ? "output" : "legacy-output", final.mesh.subfolder)
             .catch((error) => this.toast(String(error.message || error))),
         }, [icon("folderOpen", 15)]),
+        // The GLB alone: its texture and PBR maps are embedded in it, and the
+        // swatches in `.lift/` beside it are copies the panel shows.
+        el("button", {
+          class: "mmc-lf-reveal", disabled: !final, title: t("Download"), "aria-label": t("Download"),
+          onclick: () => download(outputReference(final.mesh)),
+        }, [icon("download", 15)]),
       ]),
       el("div", { class: "mmc-lf-doors" }, [
         el("button", {
@@ -1245,7 +1266,7 @@ class Lift {
   }
 
   toast(text) {
-    this.toastBox.textContent = text;
+    this.toastBox.textContent = localizeDiagnostic(text);
     this.toastBox.classList.add("show");
     clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => this.toastBox.classList.remove("show"), 3200);

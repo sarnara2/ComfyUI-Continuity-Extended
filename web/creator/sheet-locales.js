@@ -1,7 +1,13 @@
-import { t } from "./i18n.js";
+import { t, uiLocale } from "./i18n.js";
 
 // This optional tool has its own vocabulary; existing PreStage dictionaries stay unchanged.
 const ROWS = {
+  "Filter by filename": ["파일명 검색", "ファイル名で検索", "按文件名搜索"],
+  "From date": ["시작 날짜", "開始日", "开始日期"],
+  "To date": ["종료 날짜", "終了日", "结束日期"],
+  "No matching sheets.": ["조건에 맞는 시트가 없습니다.", "該当するシートはありません。", "没有匹配的设定图。"],
+  "{n} files": ["파일 {n}개", "{n} ファイル", "{n} 个文件"],
+  "Load more": ["더 보기", "さらに表示", "加载更多"],
   "Character sheets": ["시트 작업실", "シート作成", "角色设定图工作室"],
   "Builder is not installed. Install and restart ComfyUI to use sheets.": ["시트 Builder가 설치되지 않았습니다. 설치 후 ComfyUI를 다시 시작하세요.", "シート Builder が未インストールです。インストール後に ComfyUI を再起動してください。", "未安装设定图 Builder。安装后请重启 ComfyUI。"],
   "Builder is unavailable": ["시트 Builder를 사용할 수 없습니다", "シート Builder を利用できません", "设定图 Builder 不可用"],
@@ -68,6 +74,7 @@ const ROWS = {
   "No existing cast members.": ["기존 출연진이 없습니다.", "既存の出演者はいません。", "没有现有角色。"],
   "Character sheets use separate settings and do not change PreStage.": ["시트는 별도 설정을 사용하며 기존 프리스테이지 설정을 바꾸지 않습니다.", "シートは独立した設定を使い、既存の PreStage 設定は変更しません。", "设定图使用独立设置，不会更改原有 PreStage 设置。"],
   "Generated originals stay in ComfyUI output. Save copies individually or add them to cast.": ["원본은 ComfyUI output에 보관됩니다. 원하는 시트를 개별 저장하거나 출연진에 추가하세요.", "原本は ComfyUI の output に保存されます。シートを個別保存するか、出演者に追加してください。", "原始文件保留在 ComfyUI output 中。可逐张另存或添加到角色。"],
+  "New finished sheets are saved in the node’s output folder.": ["새로 완성된 시트는 노드의 출력 폴더에 저장됩니다.", "新しく完成したシートはノードの出力フォルダーに保存されます。", "新完成的设定图将保存到节点的输出文件夹。"],
   "Could not load Builder capabilities.": ["Builder 기능을 확인하지 못했습니다. 설치 상태와 ComfyUI 서버를 확인하세요.", "Builder の機能を確認できません。インストール状態と ComfyUI サーバーを確認してください。", "无法检查 Builder 功能。请检查安装状态和 ComfyUI 服务器。"],
   "Check the model selections before generating.": ["생성 전에 필요한 모델을 모두 선택하세요.", "生成前に必要なモデルをすべて選択してください。", "生成前请选择所有必需模型。"],
   "Discard invalid JSON and return to the form.": ["잘못된 JSON을 취소하고 입력 화면으로 돌아갑니다.", "無効な JSON を破棄して入力画面に戻ります。", "放弃无效 JSON 并返回表单。"],
@@ -487,15 +494,12 @@ export const SHEET_LOCALES = Object.freeze(Object.fromEntries(
 ));
 
 export function sheetLocale() {
-  let language;
-  try { language = globalThis.app?.extensionManager?.setting?.get?.("Comfy.Locale"); }
-  catch { language = null; }
-  language ||= (typeof navigator !== "undefined" && navigator.language) || "en";
-  return SHEET_LOCALES[language] ? language : (SHEET_LOCALES[language.split("-")[0]] ? language.split("-")[0] : "en");
+  return uiLocale();
 }
 
 export function st(text, params) {
-  const translated = SHEET_LOCALES[sheetLocale()]?.[text] ?? t(text);
+  const catalog = SHEET_LOCALES[sheetLocale()];
+  const translated = catalog && Object.hasOwn(catalog, text) ? catalog[text] : t(text);
   if (!params) return translated;
   return translated.replace(/\{(\w+)\}/g, (slot, name) =>
     Object.hasOwn(params, name) ? String(params[name]) : slot);

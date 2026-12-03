@@ -2,16 +2,16 @@
 
 The Creator consumes images — a start frame, an end frame, references, style
 sheets — and until this node existed it had no way to make one. The PreStage
-generates them locally with Krea 2, Ideogram 4.0 (both open weights, both native
-in core) or MiniMax H3 itself, and saves them where the picker already looks, so
-a finished still is one chip away from being the next render's keyframe.
+generates them locally on any still family the registry knows — Krea 2,
+Ideogram 4.0, Qwen Image Edit, Flux 2 Klein, MiniMax H3 Image and the rest, all
+native in core — and saves them where the picker already looks, so a finished
+still is one chip away from being the next render's keyframe.
 
-The third of those is a different animal and lives in `families/h3/still.py`:
-H3 is a video model, so a still from it is a video generation with one latent
-frame decoded as a picture. It reuses the video pipeline outright — the same
-segment node, the same checkpoints, the same canvas, the same VAE — which is the
-point of having it: no second model family loaded, no extra file to fetch, and a
-keyframe made by the weights that will render the shot it opens.
+Every one of them is an image family now. MiniMax used to be the exception: a
+still from it was a video generation with one latent frame decoded as a
+picture, driven by a Creator-shaped request of its own. MiniMax H3 Image
+replaced that (`families/h3image`), and its `migrate` is where an old blob's
+request is lifted into the shared fields.
 
 It is built exactly like the Creator, because it is driven exactly like the
 Creator: zero sockets, one JSON blob the UI owns, weights named by filename,
@@ -34,14 +34,14 @@ import json
 
 from comfy_api.latest import io
 
-from . import (canvas, compile_image, media, neural, refmod, render_image, sampling,
+from . import (compile_image, media, neural, refmod, render_image, sampling,
                settings, variations)
 from .core import emit as loop
 from .compile import CompileError
 from .families import registry
-from .families.h3 import still, subjects
+from .families.h3 import subjects
+from .families.h3image import still as h3image
 from .screens import spec as screen_spec
-from .families.h3 import declare as h3_rules
 from .families.ideogram4 import still as ideogram4
 from .families.krea2 import still as krea2
 
@@ -56,16 +56,6 @@ DEFAULT_DATA = json.dumps({
     "loras": [],
     "turbo": {"on": False, "quality": krea2.DEFAULT_TURBO_QUALITY, "saved": None},
     "quality": ideogram4.DEFAULT_IDEOGRAM_QUALITY,
-    # The H3 branch: how long a clip it samples and which of that clip's latent
-    # frames becomes the picture, plus the generation itself in the Creator's
-    # own shape — because it is one. See `families/h3/still`.
-    "minimax": {
-        "frames": still.DEFAULT_FRAMES,
-        "latent_index": still.DEFAULT_LATENT_INDEX,
-        "request": {"prompt": "", "assets": [], "loras": [],
-                    "aspect": "16:9", "short_edge": h3_rules.RULES.native_short_edge,
-                    "models": {}},
-    },
     # Per-arch sub-blocks, so switching the model pill never forgets the other
     # side's files. Empty rather than guessed — the UI fills it from the
     # listing route, exactly as the Creator's block is filled. Keyed off the
@@ -97,13 +87,14 @@ def _cast_refmod_spaces(data, family):
         return data
     family_id = registry.STILL_ARCHES.get(getattr(family, "ARCH", None))
     try:
-        cast = subjects.parse(raw, family_id)
+        cast = subjects.parse(raw, registry.cast_family(family_id))
     except subjects.SubjectError as exc:
         raise CompileError(str(exc)) from exc
     refs = [dict(r) if isinstance(r, dict) else r for r in data.get("refs") or []]
     by_handle = {str(r["handle"]): r for r in refs if isinstance(r, dict) and r.get("handle")}
     spaces = {}
-    for member in subjects.cited(cast, [str(data.get("prompt") or "")]):
+    visual = compile_image.with_authored_visual_sections(data, family)
+    for member in subjects.cited(cast, [str(visual.get("prompt") or "")]):
         # Supply every source's header facts; cast_into_still alone chooses
         # the first usable look and whether this member is sent as words.
         for handle in member.sources:
@@ -137,7 +128,7 @@ class MiniMaxH3PreStage(io.ComfyNode):
             display_name="Continuity PreStage",
             category="Continuity",
             description=(
-                "Generate a still with Krea 2, Ideogram 4.0 or MiniMax H3 for "
+                "Generate a still with Krea 2, Ideogram 4.0, MiniMax H3 Image or another image model for "
                 "the video pipeline — a start or end frame, a reference, a style "
                 "sheet. Spawned from the pre-stage pill on a Continuity node."
             ),
@@ -179,7 +170,8 @@ class MiniMaxH3PreStage(io.ComfyNode):
             init = data.get("init")
             if isinstance(init, dict):
                 names.append(init.get("filename"))
-            # The H3 branch keeps its media in a creator-shaped request.
+            # A blob from before MiniMax H3 Image keeps its media in the old
+            # branch's request until it is compiled; watch those files too.
             request = (data.get("minimax") or {}).get("request") or {}
             names.extend(asset.get("filename") for asset in request.get("assets") or [])
             entries = list(data.get("loras") or []) + list(request.get("loras") or [])
@@ -208,54 +200,54 @@ class MiniMaxH3PreStage(io.ComfyNode):
             raise ValueError(f"prestage_data is not valid JSON: {exc}") from exc
 
         # The row off the blob, falling back to the widgets — see `sampling.py`.
-        # This node is the case that argues for the move most plainly: its three
-        # architectures want three different rows (Krea at 52 steps and cfg 3.5,
-        # Ideogram at 7.0, H3 at 20 and 1.0) and there is one static schema
+        # This node is the case that argues for the move most plainly: its
+        # architectures want different rows (Krea at 52 steps and cfg 3.5,
+        # Ideogram at 7.0, H3 Image at 6 and 1.0) and there is one static schema
         # underneath them wearing Krea's numbers. The accelerator half comes back
         # off and is dropped: no image branch emits a patch, so there is nothing
         # here for one to sit between.
-        sampler, _ = sampling.resolve(data, {
+        arch = data.get("arch", registry.DEFAULT_STILL_ARCH)
+        widgets = {
             "seed": seed, "steps": steps, "cfg": cfg,
             "sampler_name": sampler_name, "scheduler": scheduler,
-        })
+        }
+        native_image_row = arch == h3image.ARCH
+        if native_image_row:
+            # The stored row overrides these defaults. The hidden widgets still
+            # have Krea's schema and pre-upgrade H3 stills sampled video latents.
+            widgets.update(h3image.PRESTAGE_ROW)
+            data = h3image.upgrade_prestage_sampling(data)
+            data["exact_image_sigmas"] = data.get("exact_image_sigmas") is not False
+        sampler, _ = sampling.resolve(data, widgets, video_sigmas=False)
 
         # A `{day|night}` in the prompt is chosen here, on the seed this render
         # samples on, the way `compile.varied_piece` chooses for a strip. A
         # still is one card, so it chooses as card 1 — the number the prompt
-        # box lights the alternative by. The image arches write the sentence
-        # on the blob; the H3 branch keeps the Creator's request under its own
-        # block, and that request is chosen whole, `refined` and all.
-        data = variations.vary_mapping(data, sampler.seed, 1, keys=("prompt",))
-        h3_block = data.get(still.ARCH)
-        if isinstance(h3_block, dict) and isinstance(h3_block.get("request"), dict):
-            request = variations.vary_mapping(h3_block["request"], sampler.seed, 1)
-            if request is not h3_block["request"]:
-                data = {**data, still.ARCH: {**h3_block, "request": request}}
-
-        # One dispatch for all three pills: the registry answers the arch with
-        # the family's still module, and every family speaks the same two
-        # verbs. H3's answer is a video render that keeps one latent frame —
-        # same widgets, same blob, same save node; everything between them is
-        # the other pipeline (`families/h3/still.py`).
-        # The screens' trackers as this machine draws them (`settings`),
-        # stamped on before compiling so they are part of what the render is.
-        # The image arches keep screens on the blob; the H3 branch in its
-        # request, like everything else of the Creator's.
-        if data.get("screens"):
-            data = {**data, "screens": screen_spec.stamp(data["screens"],
-                                                         settings.screen_tracker())}
-        h3_block = data.get(still.ARCH)
-        if isinstance(h3_block, dict) and isinstance(h3_block.get("request"), dict) \
-                and h3_block["request"].get("screens"):
-            request = h3_block["request"]
-            data = {**data, still.ARCH: {**h3_block, "request": {
-                **request, "screens": screen_spec.stamp(request["screens"],
-                                                        settings.screen_tracker())}}}
-
-        arch = data.get("arch", registry.DEFAULT_STILL_ARCH)
+        # box lights the alternative by. A blob from before MiniMax H3 Image is
+        # lifted into the shared fields first, so its sentence is chosen here
+        # like everybody else's (`h3image.still.migrate`).
         family = registry.still(arch)
         if family is None:
             raise ValueError(f"unknown model architecture {arch!r}")
+        migrate = getattr(family, "migrate", None)
+        if migrate is not None:
+            data = migrate(data)
+        from . import projects
+        data = projects.without_deleted_references(data)
+        data = variations.vary_mapping(data, sampler.seed, 1, keys=("prompt",))
+        # Then the refiner's prose in the sentence's place, before anything
+        # reads the prompt — the cast's saved renditions below are looked up
+        # off the members it cites, and a rewrite may cite one the typed
+        # sentence did not.
+        data = compile_image.with_refined(data, family)
+
+        # One dispatch for every pill: the registry answers the arch with the
+        # family's still module, and every family speaks the same two verbs.
+        # The screens' trackers as this machine draws them (`settings`),
+        # stamped on before compiling so they are part of what the render is.
+        if data.get("screens"):
+            data = {**data, "screens": screen_spec.stamp(data["screens"],
+                                                         settings.screen_tracker())}
         try:
             data = _cast_refmod_spaces(data, family)
             plan = family.compile_still(data, media.image_size)
@@ -309,12 +301,14 @@ class MiniMaxH3SaveImage(io.ComfyNode):
         from PIL import Image
         from PIL.PngImagePlugin import PngInfo
 
-        import folder_paths
         from comfy.cli_args import args
+        from . import model_loading
+
+        measured = model_loading.current(final=True)
 
         height, width = int(images.shape[1]), int(images.shape[2])
-        directory, name, counter, subfolder, _ = folder_paths.get_save_image_path(
-            filename_prefix, folder_paths.get_output_directory(), width, height)
+        from . import outputs
+        directory, name, counter, subfolder, _ = outputs.save_path(filename_prefix, width, height)
 
         # The workflow, so a still dropped back onto the canvas rebuilds the
         # node that made it — the same two hidden fields core's savers write.
@@ -324,6 +318,10 @@ class MiniMaxH3SaveImage(io.ComfyNode):
 
             collected = dict(cls.hidden.extra_pnginfo or {})
             collected.pop(neuraltwin.PRODUCER_KEY, None)
+            collected.pop("mmc_model_loading", None)
+            collected.pop("mmc_sampling_progress", None)
+            if measured is not None:
+                collected["mmc_model_loading"] = measured
             if cls.hidden.prompt is not None:
                 collected["prompt"] = cls.hidden.prompt
 
@@ -342,82 +340,19 @@ class MiniMaxH3SaveImage(io.ComfyNode):
             filename = f"{name}_{counter:05}_.png"
             Image.fromarray(array).save(os.path.join(directory, filename),
                                         pnginfo=metadata, compress_level=4)
-            results.append({"filename": filename, "subfolder": subfolder, "type": "output"})
+            results.append({"filename": filename, "subfolder": subfolder, "type": "output",
+                            "continuity_output": True})
             counter += 1
 
-        return io.NodeOutput(True, ui={"mmc_image": results})
+        report = {"mmc_image": results}
+        from . import project_covers
+        if receipt := project_covers.note_saved(cls.hidden, results, "image"):
+            report["mmc_project_covers"] = receipt
+        if measured is not None:
+            report["mmc_model_loading"] = [measured]
+            if measured.get("sampling") is not None:
+                report["mmc_sampling_progress"] = [measured["sampling"]]
+        return io.NodeOutput(True, ui=report)
 
 
-class MiniMaxH3StillLatent(io.ComfyNode):
-    """The shortest legal clip around one temporal slice of a sampled H3 latent.
-
-    H3 samples a NestedTensor pair — video `[B,24,T,H/16,W/16]` and audio — and
-    this takes the video half's frame `index` and hands it on as a plain video
-    latent of *two* tokens: the chosen one, twice.
-
-    Two rather than one because the H3 VAE has no decode for a single token. Its
-    grid is 17k+5 pixel frames <-> 5k+2 latent tokens, so the shortest legal clip
-    is two tokens, and handing the decoder one produces tile seams and 16px
-    patch-grid noise instead of a picture — 31.4 and 93.7 mean absolute error
-    tiled and untiled, against 3.92 for a legal decode of the same content
-    (Comfy-Org/ComfyUI#15416). Duplicating the token and keeping pixel frame 0 of
-    the five that come back is what that issue settled on, and for index 0 it is
-    exact: the VAE is causal, so the first pixel frame is a function of the first
-    token alone and never sees the copy. A later index is decoded as if it opened
-    a clip, which is the same approximation the reference workaround makes.
-
-    This is why a still needs no image VAE. The experimental T=1 decoder this
-    branch used to require exists to make the illegal shape decodable; the legal
-    shape is decoded by the video VAE the render already loads, and better —
-    that decoder is fitted on 51k images and its own card warns it softens text,
-    hair and microtexture.
-
-    Negative indexes from the end, so -1 is the clip's last latent frame. The
-    audio half is dropped here rather than never generated: the DiT samples the
-    pair together, and a still simply does not read one of them.
-    """
-
-    @classmethod
-    def define_schema(cls):
-        return io.Schema(
-            node_id="MiniMaxH3StillLatent",
-            display_name="H3 Still Latent",
-            category="Continuity/internal",
-            description="Takes one temporal frame of a sampled H3 latent as the shortest clip the H3 VAE can decode.",
-            is_dev_only=True,
-            inputs=[
-                io.Latent.Input("samples"),
-                io.Int.Input("index", default=0, min=-4096, max=4096,
-                             tooltip="Which latent frame becomes the picture. 0 is the causal first frame, where the decode is exact; a later frame is decoded as if it opened the clip. Negative counts from the end."),
-            ],
-            outputs=[io.Latent.Output()],
-        )
-
-    @classmethod
-    def execute(cls, samples, index) -> io.NodeOutput:
-        latent = samples["samples"]
-        # The pair arrives nested from the sampler and un-nested from anything
-        # that has already taken it apart; both are worth accepting, because
-        # this node is also the obvious place to point a hand-built graph.
-        video = latent.unbind()[0] if getattr(latent, "is_nested", False) else latent
-        if video.ndim != 5:
-            raise ValueError(
-                f"This is not a video latent — it has {video.ndim} dimensions, and "
-                f"an H3 latent has five [B, 24, T, H/16, W/16]."
-            )
-
-        total = video.shape[2]
-        resolved = index if index >= 0 else total + index
-        if not 0 <= resolved < total:
-            raise ValueError(
-                f"Latent frame {index} does not exist: this clip packs into "
-                f"{total} latent frames (0..{total - 1})."
-            )
-        # `repeat` copies, so nothing downstream holds the whole sampled clip
-        # alive to read one frame of it — and the copy is the second token the
-        # VAE needs to have a legal clip to decode.
-        return io.NodeOutput(
-            {"samples": video[:, :, resolved:resolved + 1].repeat(1, 1, 2, 1, 1)})
-
-
-NODES = [MiniMaxH3PreStage, MiniMaxH3SaveImage, MiniMaxH3StillLatent]
+NODES = [MiniMaxH3PreStage, MiniMaxH3SaveImage]

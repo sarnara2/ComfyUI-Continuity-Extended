@@ -21,8 +21,7 @@
 //   — it hands the stage to a column and stops following.
 // * **the queue.** ComfyUI's Run button is behind the shell, so the shell grows
 //   its own, and a Cancel beside it. Render is `app.queuePrompt`, the same call
-//   the toolbar makes; Cancel is `api.interrupt()`, the same call its cancel
-//   makes. Neither reimplements anything.
+//   the toolbar makes; Cancel targets the prompt owned by that row's stage.
 //
 //   What it does add is an aim. A pre-stage is an output node of the same graph
 //   the shot is in, so a plain queue runs both — which is right on the canvas,
@@ -36,37 +35,32 @@
 // already sit in the body's own rail, at the far edge where `.mmc-rail-group`
 // puts them, and a second copy in the title bar would be two doors to one room.
 //
-// **Two views over the one shell.** `full` is the desk: the pre-stage, the shot
-// and the picture side by side, which is what a piece being built out of parts
-// actually looks like. `simple` is the other half of the day — one column in the
-// middle of the screen, the frame above it and the writing below, for when the
-// piece is one prompt and everything else is in the way. They are a class on the
-// shell and nothing more: the same bodies, the same state, the same queue, so
-// switching mid-sentence keeps the sentence.
-//
-// **And in the simple view a pre-stage is a step, not a second panel.** There is
-// no room beside one column for another one, and there should not be: the pair
-// is a sequence — make the still, then make the video out of it — so the card in
-// the middle shows whichever of the two you are on and a switch at its top says
-// which — and the Render under it runs the step you are on. Both nodes stay in
-// the graph either way; the step is what you are writing *and* what you press.
-// The desk, having both columns on screen, gives each its own button.
+// The desk hosts the pre-stage, video controls and live preview together.
 
 import { app } from "../../../scripts/app.js";
 import { api } from "../../../scripts/api.js";
 import { watch as watchQueue } from "./queue.js";
 import { viewUrl, uiSetting } from "./api.js";
-import { el, icon, mark, spinner } from "./dom.js";
+import { el, icon, mark, mountOverlay, spinner } from "./dom.js";
 import { buildDashboard } from "./navigate.js";
+import { libraryLabel } from "./personal-prompt-library-labels.js";
 import { openBlockout } from "./blockout.js";
 import { openControl } from "./control.js";
 import { openUpscale } from "./upscale.js";
 import { openLift } from "./lift.js";
+import { openForge } from "./forge.js";
 import { openChat } from "./chat.js";
 import { openLoupe } from "./loupe.js";
 import { openPresetLibrary } from "./presetlib.js";
-import { elapsed, stageSource, timingChips, watchFooterSize } from "./stage.js";
-import { t } from "./i18n.js";
+import { takeSlate, turner } from "./slate.js";
+import { elapsed, replaceStageReadout, samplingProgressLabel, stageSource, timingChips, totalTimingChip, watchFooterSize } from "./stage.js";
+import { createSystemMonitor } from "./system-monitor.js";
+import { t, watchUiLocale } from "./i18n.js";
+import { hasWholePreviewSources } from "./whole-preview-source.js";
+import { capturePreviewFrame, frameHandoffButton } from "./preview-frame.js";
+import { decodePreStageSnapshot } from "./prestage-snapshot.js";
+import { uploadProjectFile } from "./project-editor.js";
+import { renderDiagnostic } from "./server-messages.js";
 import { noteFullscreen } from "./styles.js";
 import * as S from "./state.js";
 
@@ -76,41 +70,23 @@ const PIECE = ["MiniMaxH3Creator", "MiniMaxH3Timeline"];
 const PRESTAGE = "MiniMaxH3PreStage";
 
 /**
- * A tool card's plate.
+ * A tool card's plate is drawn, not photographed — see `DRAWN` in navigate.js.
  *
  * The two Go-to cards show the piece, because the piece is what they take you
- * to. A bench does not: it is a room of its own with its own subject, and the
- * first cut of this surface — every card cut from whatever frame the piece was
- * carrying — put the same photograph on the grid five times over.
- *
- * So each tool has a picture of its own, shipped beside the code. They are one
- * set on purpose: a black stage, one warm key, deep falloff, no text and no
- * faces. And each was chosen for what its card *does* to it — the mannequin and
- * its rigging because a depth pass over it is a figure you can read at a glance,
- * the knurled lens barrel because the detail on it visibly dies at forty-four
- * pixels wide. The ControlNet card ships two: the frame, and the depth map the
- * bench itself made of it.
- *
- * Off `import.meta.url`, so the installed folder's name stays the browser's
- * business — the same trick `presets/atlasref.js` uses for the atlas.
+ * to, and fall back to a drawing on the day it has no frame. Every tool has a
+ * drawing of its own, built in navigate.js from constants in that module: one
+ * set in one ink, amber on the one thing that moves. The first cut shipped a
+ * photograph per bench beside the code and the grid read as two surfaces.
  */
-const cardArt = (name) => new URL(`./cards/${name}.webp`, import.meta.url).href;
 
 /** The open editor, or null. One at a time: it is the window. */
 let open = null;
+const previewProjects = new WeakMap();
 
-/** Which view the shell opens in. localStorage rather than ComfyUI's setting
- *  store: this is a switch you flip while working, several times an hour, and a
- *  preference that has to be found in a settings dialog to be changed is not
- *  that. It survives a reload, which is all it has to do. */
-const VIEW_KEY = "mmc.fullscreen.view";
-const VIEWS = ["full", "simple"];
-
-/** How big the live picture is drawn, as a fraction of the room the plate has.
- *  Stored beside the view and for the same reason: it is a thing you reach for
- *  while working — small to see the take beside the writing, full to judge a
- *  face — not a preference to go and find in a dialog. */
+/** The live picture's size, as a fraction of the preview area. */
 const PLATE_KEY = "mmc.fullscreen.plate";
+const DESK_PRE_WIDTH_KEY = "mmc.fullscreen.pre-width";
+const WORKSPACE_LAYOUT_KEYS = [PLATE_KEY, DESK_PRE_WIDTH_KEY, "mmc.picker.folder-width", "continuity.promptEditor.width"];
 const PLATE_MIN = 0.4;
 const PLATE_MAX = 1;
 /** Sizes the grip catches on the way past, and how near it has to be. Not a
@@ -121,12 +97,9 @@ const PLATE_CATCH = 0.03;
 
 const clampPlate = (value) => Math.min(PLATE_MAX, Math.max(PLATE_MIN, value));
 
-/** Forget the view the shell opens in and how large it draws the picture. Both
- *  are switches you flip while working rather than settings, so they are not in
- *  the settings file — which is why the danger zone has to reach for them by
- *  name to be able to say it cleared everything. */
+/** Reset the panel sizes this browser remembers for the workspace. */
 export function forgetLayout() {
-  for (const key of [VIEW_KEY, PLATE_KEY]) {
+  for (const key of WORKSPACE_LAYOUT_KEYS) {
     try { localStorage.removeItem(key); } catch { /* nothing to remove */ }
   }
 }
@@ -135,7 +108,7 @@ export function forgetLayout() {
  *  too: it is still a remembered choice, not an absent preference. */
 export function layoutPrefsHeld() {
   let count = 0;
-  for (const key of [VIEW_KEY, PLATE_KEY]) {
+  for (const key of WORKSPACE_LAYOUT_KEYS) {
     try { if (localStorage.getItem(key) !== null) count++; } catch { /* inaccessible */ }
   }
   return count;
@@ -147,6 +120,15 @@ function storedPlate() {
     return Number.isFinite(seen) && seen > 0 ? clampPlate(seen) : PLATE_MAX;
   } catch {
     return PLATE_MAX;
+  }
+}
+
+function storedDeskWidth() {
+  try {
+    const width = Number(localStorage.getItem(DESK_PRE_WIDTH_KEY));
+    return Number.isFinite(width) && width > 0 ? width : null;
+  } catch {
+    return null;
   }
 }
 
@@ -171,19 +153,6 @@ const flipFrom = (from, to) =>
   + `${(from.top + from.height / 2) - (to.top + to.height / 2)}px) `
   + `scale(${from.width / to.width}, ${from.height / to.height})`;
 
-/** The pair, in the order the hand-off runs: the pre-stage makes the still the
- *  shot is built on. Labels are the pack's own words for the two nodes. */
-const STEPS = [["pre", "Pre-stage"], ["shot", "Shot"]];
-
-function storedView() {
-  try {
-    const seen = localStorage.getItem(VIEW_KEY);
-    return VIEWS.includes(seen) ? seen : "full";
-  } catch {
-    return "full";
-  }
-}
-
 export function isFullscreen() {
   return open !== null;
 }
@@ -193,6 +162,26 @@ export function fullscreenNode() {
   return open?.node ?? null;
 }
 
+export function pendingPreStageSubmit(node) {
+  const shell = open;
+  if (shell?.node !== node || !shell?.preSubmissions?.size) return null;
+  return (async () => {
+    while (open === shell && shell.preSubmissions.size) {
+      await Promise.allSettled([...shell.preSubmissions]);
+    }
+  })();
+}
+
+/** Navigation may continue once the auxiliary job's receipt is saved. */
+export function trackPreStageSubmission(preStageNode, submission) {
+  const shell = open;
+  if (!shell || preStageOf(shell.node) !== preStageNode) return submission;
+  const release = () => shell.preSubmissions.delete(submission);
+  shell.preSubmissions.add(submission);
+  void submission.then(release, release);
+  return submission;
+}
+
 const creators = () =>
   (app.graph?._nodes ?? []).filter((n) => PIECE.includes(n.comfyClass) && n.mmcBody);
 
@@ -200,8 +189,14 @@ const creators = () =>
  *  blob's `peer` field, never a stored id, because ids renumber on paste. */
 const preStageOf = (node) =>
   (node.graph?._nodes ?? []).find((n) =>
-    n.comfyClass === PRESTAGE && n.mmcBody
+    n.comfyClass === PRESTAGE && n.mmcBody && !n.mmcBody.destroyed
     && String(n.mmcBody.state?.peer) === String(node.id)) ?? null;
+
+const { NEVER = 2, BYPASS = 4 } = globalThis.LiteGraph ?? {};
+const activePreStageOf = (node) => {
+  const pre = preStageOf(node);
+  return pre && pre.mode !== NEVER && pre.mode !== BYPASS ? pre : null;
+};
 
 /**
  * Which piece the editor opens on: the selected one, else the only one, else
@@ -218,130 +213,62 @@ export function subject() {
 class Fullscreen {
   constructor(node) {
     this.node = node;
+    this.toolsContext = null;
     // The PreStage whose body this editor is currently holding, or null. See
     // `mount`, which is re-runnable and has to know what it is replacing.
     this.hosted = null;
-    // What each half of the pair is doing, because each half is now pressed
-    // on its own: the desk runs the shot and the still from two buttons, and
-    // the simple view runs whichever step it is standing on. One shared flag
-    // said "something is going" and lit both.
+    // Keep video and still queue and cancellation state separate.
     this.runs = {
       shot: { queued: false, state: "idle", progress: null },
       pre: { queued: false, state: "idle", progress: null },
     };
-    this.view = storedView();
-    // Which of the pair the simple view's card is showing. Not remembered: it
-    // is where you are in a piece, not a preference, and a session that opened
-    // on the pre-stage of a piece you had finished would be answering a
-    // question nobody asked.
-    this.step = "shot";
-    // Whether the simple view is showing the sampler row. Off by default and
-    // not remembered: it is a look under the hood, and a hood that stayed open
-    // between sessions would make the simple view the desk with extra steps.
-    this.advanced = false;
-
+    this.preSubmissions = new Set();
     this.piece = el("span", { class: "mmc-fs-piece" });
     this.run = el("button", {
-      class: "mmc-fs-run", onclick: () => this.render_(this.step),
+      class: "mmc-fs-run", onclick: () => this.render_(),
     });
-    // The desk's second press. On the foot of the pre-stage's own column, under
-    // the thing it makes, because a still and a shot are two renders and a
-    // single button that quietly did both was the reason you could not make one
-    // without waiting for the other. Quiet, not amber: the accent is the piece's
-    // and this is the step before it. The simple view has no second column and
-    // no need for it — there the one button follows the step switch.
+    // The desk puts the active still button with its own controls.
     this.preRun = el("button", {
-      class: "mmc-fs-run ghost", onclick: () => this.render_("pre"),
+      class: "mmc-fs-run", onclick: () => this.render_(true),
     });
-    this.preRunRow = el("div", { class: "mmc-fs-runrow mmc-fs-prerun" }, [this.preRun]);
     this.cancel = el("button", {
-      class: "mmc-fs-cancel", text: t("Cancel"), onclick: () => this.interrupt(),
+      class: "mmc-fs-cancel", type: "button", text: t("Cancel"), hidden: true,
     });
+    this.preCancel = el("button", {
+      class: "mmc-fs-cancel", type: "button", text: t("Cancel"), hidden: true,
+    });
+    this.preRunRow = el("div", { class: "mmc-fs-runrow mmc-fs-prerun" }, [this.preRun, this.preCancel]);
     this.note = el("span", { class: "mmc-fs-note" });
-    // Only the simple view folds the sampler away, so only the simple view
-    // offers the fold. It sits with Render because that is what it is about:
-    // the numbers this press is going to use.
-    this.more = el("button", {
-      class: "mmc-fs-more",
-      title: t("Show the seed, the steps and the sampler for this render"),
-      onclick: () => { this.advanced = !this.advanced; this.paint(); },
-    }, [icon("sliders", 15), el("span", { text: t("Sampling settings") })]);
-    this.runRow = el("div", { class: "mmc-fs-runrow" }, [
-      this.run, this.cancel, this.more, this.note,
-    ]);
+    const runButtons = el("div", { class: "mmc-fs-runbuttons" }, [this.run, this.cancel]);
+    this.runRow = el("div", { class: "mmc-fs-runrow" }, [runButtons, this.note]);
 
-    // Which half of the pair the card is showing, and — in the simple view — the
-    // only control over the pair at all. On the card rather than in the title
-    // bar, because the bar is about the window (which view, the way back) and
-    // this is about the work.
-    //
-    // It is always here, whether or not a pre-stage exists: pressing Pre-stage
-    // when there is none spawns one and takes you to it. The shot's own row used
-    // to carry an amber pill that did the spawning, and two controls over one
-    // node is one too many — the switch says where you are *and* gets you there,
-    // which is what a step is.
-    //
-    // Two segments and nothing else. The pre step used to carry an × that took
-    // the node back out of the graph, and a switch is the wrong place for it: in
-    // this view you are on one step or the other, and the only thing either
-    // segment should do is take you there. Removing the pre-stage is the desk's
-    // — the toggle in the shot's own row, which the desk still draws.
-    // The lit segment, as one object that travels rather than as a background
-    // that appears on whichever button was pressed. It is the only thing on
-    // screen that is continuous across the switch — the card's contents are
-    // replaced outright — so it is what the eye follows, and the direction it
-    // travels is the direction the new card arrives from. See `paintInk`.
-    this.stepInk = el("span", { class: "mmc-fs-step-ink" });
-    this.stepBar = el("div", { class: "mmc-fs-stepbar" }, [this.stepInk,
-      ...STEPS.map(([step, label]) =>
-        el("button", {
-          class: "mmc-fs-step", "data-step": step,
-          title: step === "pre"
-            ? t("The still this shot is built on — its prompt, its references, its checkpoint.")
-            : t("The video: the prompt, the cast and everything the render reads."),
-          onclick: () => this.setStep(step),
-        }, [el("span", { text: t(label) })]))]);
-    // The segments are the width of their words, and the words change size
-    // under the text-size setting while the bar is up: the ink is repainted
-    // whenever the bar's box moves, or it keeps the old width over a wider
-    // "Shot" until the next switch.
-    if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(() => this.paintInk()).observe(this.stepBar);
-    }
-
-    // What each column is, said once at the top of it. The desk shows two
-    // node faces that are built from the same parts — the same rail, the same
-    // prompt well, the same pills — so without a name on each, the first thing
-    // the eye meets on the left is a second copy of the toolbar it is already
-    // reading on the right. The simple view has the step switch instead and
-    // hides these.
     this.preHead = el("div", { class: "mmc-fs-head" }, [el("span", { text: t("Pre-stage") })]);
     this.colHeadName = el("span");
     this.colHead = el("div", { class: "mmc-fs-head" }, [this.colHeadName]);
 
     this.preStill = el("div", { class: "mmc-fs-still" });
-    this.pre = el("div", { class: "mmc-fs-pre" });
+    this.pre = el("div", { class: "mmc-fs-pre", tabindex: "-1" });
     this.face = el("div", { class: "mmc-fs-face" });
-    this.col = el("div", { class: "mmc-fs-col" });
+    this.col = el("div", { class: "mmc-fs-col", tabindex: "-1" });
     // The dock is never empty, because an empty dock is a third of the window
     // with nothing in it and a hairline border ending in mid-air. Until there
     // is a picture it holds the frame the piece is about to make, drawn at its
     // own ratio — so the render lands in the box that was already there rather
     // than into a void, and nothing on screen moves when it does.
-    this.frame = el("div", { class: "mmc-fs-frame" });
+    this.frameMedia = el("div", { class: "mmc-stage-media" });
+    this.frameTimes = el("div", { class: "mmc-stage-side mmc-stage-times" });
+    this.systemMonitor = createSystemMonitor();
+    this.frameReadout = el("div", { class: "mmc-stage-readout" });
+    this.frame = el("div", { class: "mmc-fs-frame mmc-stage" }, [this.frameMedia, this.frameReadout]);
+    this.stopFrameFooterSize = watchFooterSize(this.frame, this.frameReadout);
     this.dock = el("div", { class: "mmc-fs-dock" }, [this.frame]);
     // Everything this editor has finished, oldest at the top, with the live
     // stage at the bottom of the column — so the newest picture is always the
     // one nearest the writing and the older ones are up the scroll. See
     // `keepTake`: the stage is cleared by the next queue, and without somewhere
     // to put what it was holding, every render erased the one before it.
-    // One per step. A still and a clip are two different things to have made,
-    // and one column alternating between them would be a history you cannot
-    // read — so each step keeps its own and the reel shows the one you are on.
-    this.past = { shot: el("div", { class: "mmc-fs-strip-run" }),
-                  pre: el("div", { class: "mmc-fs-strip-run" }) };
-    // The result each step's stage is showing, and the only one not in `past`.
-    this.shown = { shot: null, pre: null };
+    this.past = el("div", { class: "mmc-fs-strip-run" });
+    this.shown = null;
     // The take the plate has been borrowed for, or null. See `review`: an older
     // render is shown in a layer *over* the stage rather than written into it,
     // so the run underneath goes on running and there is nothing to put back.
@@ -395,14 +322,23 @@ class Fullscreen {
         if (event.target === this.reel || event.target === this.dock) this.endReview();
       },
     }, [this.dock]);
-    this.strip = el("div", { class: "mmc-fs-strip" }, [this.past.shot]);
+    this.strip = el("div", { class: "mmc-fs-strip" }, [this.past]);
     // The two control cards are one object: the desk. They are wrapped rather
     // than laid out beside the reel as three equals so that stretching them to
     // each other stretches them to *each other* — a flex line takes the height
     // of its container, and the body is the window. The wrapper is only as tall
-    // as the taller card, so that is the height they both get. In the simple
-    // view it is display:contents and this row does not exist at all.
-    this.desk = el("div", { class: "mmc-fs-desk" }, [this.pre, this.col]);
+    // as the taller card, so that is the height they both get.
+    this.pre.id = "mmc-fs-pre-pane";
+    this.deskSplit = this.makeDeskSplit();
+    this.desk = el("div", { class: "mmc-fs-desk" }, [this.pre, this.deskSplit, this.col]);
+    this.setDeskWidth(storedDeskWidth());
+    if (typeof ResizeObserver !== "undefined") {
+      this.deskObserver = new ResizeObserver(() => {
+        if (!this.deskBounds()) this.finishDeskResize();
+        this.paintDeskSplit();
+      });
+      this.deskObserver.observe(this.desk);
+    }
     this.body = el("div", { class: "mmc-fs-body" }, [this.desk, this.reel]);
     // Everything under the bar, as one box, so the dashboard has something to
     // cover. It covers rather than replaces: the desk stays mounted and laid
@@ -412,7 +348,7 @@ class Fullscreen {
     this.room = el("div", { class: "mmc-fs-room" }, [this.body, this.strip]);
 
     this.root = el("div", { class: "mmc-fs" }, [
-      el("div", { class: "mmc-fs-bar" }, [
+      this.bar = el("div", { class: "mmc-fs-bar" }, [
         // The pack's own mark rather than a rail glyph: the bar is the one place
         // in the window that says whose room this is, and `timeline` is a control
         // icon that means "the strip" everywhere else it is drawn.
@@ -447,22 +383,31 @@ class Fullscreen {
           this.piece,
         ]),
         el("span", { class: "mmc-fs-gap" }),
-        this.views = el("div", { class: "mmc-fs-views" }, VIEWS.map((view) =>
-          el("button", {
-            class: "mmc-fs-view",
-            "data-view": view,
-            title: view === "simple"
-              ? t("One column in the middle: the frame, the prompt, and Render.")
-              : t("The desk: the pre-stage, the shot and the picture side by side."),
-            onclick: () => this.setView(view),
-          }, [el("span", { text: view === "simple" ? t("Simple") : t("Full") })]))),
+        this.projectSelect = el("button", {
+          class: "mmc-fs-project-select", type: "button", hidden: true,
+          onclick: () => void this.showProjects(),
+        }, [icon("folderOpen", 15), this.projectSelectLabel = el("span")]),
+        this.projectBack = el("button", {
+          class: "mmc-fs-project-back", type: "button", hidden: true,
+          title: t("Back to the workspace"), "aria-label": t("Back to the workspace"),
+          onclick: () => {
+            const body = this.node.mmcBody;
+            if (body?.projectLanding && body.project?.session.current?.id === this.workspaceProjectId) {
+              body.project.enterWorkspace();
+            }
+          },
+        }, [el("span", { text: "←", "aria-hidden": "true", class: "mmc-fs-back-arrow" }),
+            el("span", { text: t("Back to the workspace") })]),
         el("button", {
           class: "mmc-fs-exit", title: t("Back to the graph"),
-          onclick: () => close(),
+          onclick: () => this.leave(),
         }, [icon("expand", 15), el("span", { text: t("Back to the graph") })]),
       ]),
       this.room,
     ]);
+    this.headerNodes = [...this.bar.childNodes];
+    this.refreshLocale();
+    this.stopLocaleWatch = watchUiLocale(this);
 
     // Escape belongs to whatever is on top, and the shell is the bottom of that
     // stack — everything in this pack that takes Escape opens *over* it.
@@ -482,12 +427,13 @@ class Fullscreen {
     this.onKey = (event) => {
       if (event.key !== "Escape") return;
       if (this.reviewing) { this.endReview(); return; }
+      if (this.toolsContext) { this.returnToTimeline(); return; }
       // The dashboard is the shell's own layer, like a review — not a popover
       // and not a modal, so it has nothing registered in capture and takes its
       // Escape here. Topmost first either way: the press that puts the room
       // back is not the press that leaves the editor.
       if (this.dash) { this.closeDash(); return; }
-      close();
+      void this.leave();
     };
     document.addEventListener("keydown", this.onKey);
 
@@ -525,6 +471,7 @@ class Fullscreen {
     this.setPlate(this.plateScale, { store: false });
     this.mount();
     document.body.appendChild(this.root);
+    this.systemMonitor.start();
     // The shell is the only surface the dark pin applies to — see applyTheme()
     // in styles.js for why a node body is the wrong place for it.
     noteFullscreen(true);
@@ -537,96 +484,103 @@ class Fullscreen {
    * which is why what is hosted is tracked rather than assumed.
    */
   mount() {
+    const body = this.node.mmcBody;
+    const projectHome = Boolean(body.projectLanding);
+    const projectId = body.project?.session.current?.id;
+    if (projectHome || this.workspaceProjectId !== projectId) {
+      this.hosted?.mmcBody?.editor?.closeVoiceClone?.();
+      this.endReview({ animate: false });
+      this.previewClose?.();
+      this.previewClose = null;
+      this.shown = null;
+      this.past.replaceChildren();
+    }
+    if (!projectHome) this.workspaceProjectId = projectId;
+    this.projectBack.hidden = !projectHome || !projectId || this.workspaceProjectId !== projectId;
+    this.projectSelect.hidden = projectHome || !body.project;
+    this.mark.disabled = projectHome;
+    if (projectHome) {
+      this.closeDash();
+    }
+    this.root.classList.toggle("mmc-fs-project-home", projectHome);
+    for (const run of Object.values(this.runs)) run.unbindCancel?.();
     const paired = preStageOf(this.node);
-    // A step you cannot be on. The pill that removes the pre-stage is in the
-    // shot's own row, so this is reachable, and landing back on the shot is the
-    // only answer: there is nothing else left to show.
-    if (!paired || this.view !== "simple") this.step = "shot";
-    // The desk shows both at once, so it has no step to be on and no switch to
-    // draw. In the simple view the switch is the card's, and only once there is
-    // a second thing for it to switch to.
-    const stepping = this.view === "simple" && !!this.node.mmcBody?.preStage;
-    this.stepBar.style.display = stepping ? "" : "none";
-
-    // The one the card is showing, and the one beside it on the desk. In the
-    // simple view the second is null and its node keeps its body on the canvas,
-    // exactly as an unopened node does — nothing about it is hidden or held.
-    const front = this.step === "pre" ? paired : this.node;
-    const beside = this.view === "simple" ? null : paired;
-
-    const body = front.mmcBody;
-    // Kept, because the frame and the teardown both have to ask the body that
-    // is actually on the card rather than the node the editor was opened on.
-    this.front = front;
+    if (paired !== this.renderPreStage) {
+      this.renderPreStage = paired;
+      this.runs.pre = { queued: false, state: paired?.mmcBody.stage?.state ?? "idle",
+                        progress: paired?.mmcBody.stage?.progress ?? null };
+    }
+    const shotStage = body.stage;
+    const preStage = paired?.mmcBody.stage;
+    for (const [kind, stage, button] of [["shot", shotStage, this.cancel], ["pre", preStage, this.preCancel]]) {
+      this.runs[kind].stage = stage;
+      this.runs[kind].unbindCancel = stage?.bindCancelButton(button, () => {
+        this.runs[kind].queued = false;
+        this.paint();
+      });
+    }
+    if (this.previewStage !== shotStage) this.releasePreviewStage();
+    if (shotStage) {
+      shotStage.readoutAccessory = projectHome ? null : this.systemMonitor.root;
+      shotStage.onIdleTiming = (clocks) => {
+        this.paintFrameTimes(clocks);
+        const monitor = this.systemMonitor.root;
+        if (!body.projectLanding && monitor.parentNode !== this.frameReadout) this.frameReadout.append(monitor);
+      };
+      if (this.previewStage !== shotStage) {
+        this.previewStage = shotStage;
+        this.baseResultChips = shotStage.resultChips;
+        shotStage.resultChips = (saved) => [
+          ...(this.baseResultChips?.call(shotStage, saved) ?? []),
+          ...this.videoPreviewActions(shotStage.result),
+          this.previewFrameAction(shotStage.result, () => shotStage.root.querySelector("video.mmc-stage-video"),
+            () => shotStage.result, undefined, () => shotStage.state === "done"),
+        ];
+      }
+    }
     this.colHeadName.textContent =
       this.node.mmcBody?.showsStrip?.() ? t("Strip") : t("Shot");
     this.paintMark();
-    // The body goes inside a wrapper the card keeps, rather than straight into
-    // the card. What it buys is a stable element: `mount` replaces the body on
-    // every step change, and the turn between the two steps has to be run on
-    // something that is still there afterwards. See `turnTo`.
-    this.col.replaceChildren(this.colHead, this.stepBar, this.face, this.runRow);
+    this.col.replaceChildren(this.colHead, this.face, this.runRow);
     this.face.replaceChildren(body.root);
-    // The simple view starts with the cast shelf folded — one column, and the
-    // sentence is what it is for — where the desk starts with it up whenever
-    // there is a cast. Told to the body, which outlives the editor.
-    this.setCastDefault(body, this.view !== "simple");
-    // The stage is the satellite's until it is told otherwise.
+    this.setCastDefault(body);
     body.satellite?.dock(this.dock);
-    // `onVisibility` stays the satellite's — it owns "is there a picture". This
-    // is the other question, and the run row is the only thing that asks it.
-    const step = this.step;
-    if (body.stage) body.stage.onState = (state, progress) => {
-      Object.assign(this.runs[step], { state, progress });
-      this.keepTake(body.stage, step);
-      this.paint();
-    };
-    // The lip is the front step's history, and the front step's alone — so a
-    // review borrowed from the lip we are about to swap out has to go first,
-    // and without the flight home: the cell it would fly back to is leaving.
-    this.endReview({ animate: false });
-    this.strip.replaceChildren(this.past[step]);
+    if (shotStage) {
+      Object.assign(this.runs.shot, { state: shotStage.state, progress: shotStage.progress });
+      shotStage.onState = (state, progress) => {
+        Object.assign(this.runs.shot, { state, progress });
+        this.keepTake(shotStage);
+        this.paint();
+      };
+      this.keepTake(shotStage);
+      shotStage.renderReadout?.();
+    }
     // And the grip goes on whatever picture is now on the plate. It lives
     // inside the stage's own element because that element *is* the picture —
     // the dock around it is a centring box the size of the whole plate, and a
     // corner of that is a corner of the room rather than of the render.
     if (body.stage) body.stage.root.appendChild(this.sizer);
-    // The empty frame is drawn from whatever the card is about to make — the
-    // shot's canvas and length, or the still's canvas. The body says when it
-    // has redrawn — which is after every commit, and so is also the only
-    // notice the bar gets that the family pill moved.
-    body.onRender = () => { this.paintFrame(); this.paintMark(); };
+    body.onRender = () => {
+      this.paintFrame();
+      this.paintMark();
+      if (shotStage?.state === "done") shotStage.renderReadout?.();
+    };
     this.paintFrame();
 
-    // Whatever is no longer where it belongs goes home first. This is the path
-    // a closed pre-stage takes out, and the path the step it just left takes:
-    // its node may well still exist, and a body left parented in a hidden column
-    // is a node with a blank face and nothing on screen to say so.
-    for (const node of [this.hosted, this.node, paired]) {
-      if (node && node !== front && node !== beside) this.release(node);
-    }
-    this.hosted = beside;
-    if (beside) {
-      // Still above controls, the same order the canvas pair reads in: the
-      // PreStage's satellite already puts its result on the far side of it.
-      this.pre.replaceChildren(this.preHead, this.preStill, beside.mmcBody.root,
-                               this.preRunRow);
-      beside.mmcBody.satellite?.dock(this.preStill);
-      // The desk's other column starts its shelf up like the front one: it may
-      // have been the simple view's pre step a moment ago, stamped folded.
-      this.setCastDefault(beside.mmcBody, true);
-      // Its own button has to say what its own node is doing. No `keepTake`:
-      // the reel belongs to the step the card is on, and on the desk that is
-      // always the shot — the still keeps its picture in the column above.
-      const preStage = beside.mmcBody.stage;
+    if (this.hosted && this.hosted !== paired) this.release(this.hosted);
+    this.hosted = paired;
+    if (paired) {
+      this.pre.replaceChildren(this.preHead, paired.mmcBody.root, this.preRunRow, this.preStill);
+      paired.mmcBody.satellite?.dock(this.preStill);
+      this.setCastDefault(paired.mmcBody);
       if (preStage) preStage.onState = (state, progress) => {
         Object.assign(this.runs.pre, { state, progress });
         this.paint();
       };
-    } else {
-      this.pre.replaceChildren();
-    }
-    this.pre.classList.toggle("on", Boolean(beside));
+    } else this.pre.replaceChildren();
+    this.pre.classList.toggle("on", Boolean(paired));
+    this.desk.classList.toggle("paired", Boolean(paired) && !projectHome);
+    if (!paired || projectHome) this.finishDeskResize();
 
     // The node's own title, which LiteGraph already lets you rename and already
     // saves into the workflow. A piece name is a thing this pack would otherwise
@@ -644,150 +598,123 @@ class Fullscreen {
     this.pieceGroup.classList.toggle("on", !untitled);
   }
 
-  /**
-   * Switch which half of the pair the card is showing.
-   *
-   * `mount` again, for the same reason `setView` does: the bodies swap places
-   * and the reel swaps with them. Neither node leaves the graph and neither
-   * blob is touched, so this is a change of what is on screen and nothing else
-   * — including for the queue, which runs both nodes on one Render whichever
-   * step you pressed it from.
-   */
-  setStep(step) {
-    if (!STEPS.some(([name]) => name === step)) return;
-    // Pressing a step there is nothing behind is asking for it. The same call
-    // the removed pill made, and the node it spawns is not in the graph until
-    // the next frame — `preStage.toggle` already schedules the remount that
-    // finds it, so this only has to say where to land.
-    if (step === "pre" && !preStageOf(this.node)) {
-      this.step = "pre";
-      this.node.mmcBody?.preStage?.toggle();
-      return;
-    }
-    if (step === this.step) return;
-    // Which way the pair reads, so the turn goes the way the switch does.
-    // Pre-stage is left of Shot and always has been — it is the step before it
-    // — so the sign is the whole of the direction.
-    const was = STEPS.findIndex(([name]) => name === this.step);
-    this.turnTo(step, Math.sign(STEPS.findIndex(([name]) => name === step) - was));
+  refreshLocale() {
+    const label = t("Select project");
+    this.projectSelect.title = label;
+    this.projectSelect.setAttribute("aria-label", label);
+    this.projectSelectLabel.textContent = label;
   }
 
-  /**
-   * Turn the card over onto its other step.
-   *
-   * Both steps are now the same rectangle — a fixed measure in both axes, see
-   * styles/fullscreen.js — and two faces the same size that you switch between
-   * is a *card*. So the switch turns it: the work rotates away on its own
-   * vertical axis, the other step is mounted while its back is to you, and it
-   * comes round the rest of the way. Only the work turns. The switch you pressed
-   * and the Render under it stay where they are, because they belong to the
-   * window rather than to the step, and a control that flees the press is a
-   * control you press twice.
-   *
-   * The two halves are deliberately uneven. Leaving is quicker than arriving and
-   * accelerates into the edge; arriving decelerates out of it and carries a
-   * touch of overshoot in the light rather than in the geometry — the lit
-   * segment of the switch is still travelling underneath the whole time, which
-   * is what says the two halves are one gesture.
-   *
-   * With reduced motion it is the swap and nothing else.
-   */
-  turnTo(step, dir) {
-    const land = () => {
-      this.step = step;
-      this.mount();
-      this.paint();
-    };
-    // The surface that turns is the column, not the face inside it: in the
-    // simple view the face is display:contents (see styles/fullscreen.js) so
-    // that the tool row and Render can share the card's last line, and a
-    // transform on it would be a transform on nothing.
-    const card = this.col;
-    if (reduced() || this.view !== "simple" || !card.animate) {
-      land();
-      return;
-    }
-    // A second press mid-turn would mount under a running animation and leave
-    // the card edge-on. The switch itself stays live — this only drops presses
-    // that arrive inside the third of a second the turn takes.
-    if (this.turning) return;
-    this.turning = true;
-    // The lit segment goes now, on the press, rather than at the swap: it is
-    // the one thing on screen that crosses the whole gesture, and a highlight
-    // that waited for the card to be half-turned would have nothing to say
-    // about the first half of it.
-    this.paintInk(step);
-    // Lit from the side it is turning away from, so the face darkens as it goes
-    // edge-on and comes back up into the light. Nothing else says a flat
-    // rectangle has a thickness.
-    const away = card.animate([
-      { transform: "perspective(1600px) rotateY(0deg)", filter: "brightness(1)" },
-      { transform: `perspective(1600px) rotateY(${dir * -90}deg) scale(.94)`,
-        filter: "brightness(.45)" },
-    ], { duration: 190, easing: "cubic-bezier(.6, 0, .9, .5)", fill: "forwards" });
-    away.finished.then(() => {
-      land();
-      // Started before the half that held the card edge-on is cancelled, and
-      // not after: two animations on one element resolve in the order they were
-      // started, so this one is already overriding that held state by the time
-      // it goes. Cancelling first would show the new face flat for one frame.
-      const back = card.animate([
-        { transform: `perspective(1600px) rotateY(${dir * 90}deg) scale(.94)`,
-          filter: "brightness(.45)" },
-        { transform: "perspective(1600px) rotateY(0deg)", filter: "brightness(1)" },
-      ], { duration: 280, easing: "cubic-bezier(.2, .85, .3, 1)" });
-      back.finished.finally(() => { away.cancel(); this.turning = false; });
-    }, () => { this.turning = false; });
-  }
-
-  /**
-   * Put the lit segment under the step you are on.
-   *
-   * Measured rather than declared: the two segments are the width of their own
-   * words, in whatever language the shell is drawn in, so there is no fraction
-   * to slide the ink by. The first placement is silent — a pill that slid in
-   * from the left edge on open would announce a switch nobody made.
-   */
-  paintInk(step = this.step, retry = true) {
-    const on = [...this.stepBar.children].find((el) => el.dataset?.step === step);
-    if (!on) return;
-    // Nothing to measure until the bar is in the document and displayed, which
-    // on the first open is a frame away. Asked once more and then let go.
-    if (!on.offsetWidth) {
-      if (retry && this.stepBar.style.display !== "none") {
-        requestAnimationFrame(() => this.paintInk(step, false));
-      }
-      return;
-    }
-    this.stepInk.style.width = `${on.offsetWidth}px`;
-    this.stepInk.style.transform = `translateX(${on.offsetLeft}px)`;
-    if (!this.inked) {
-      this.inked = true;
-      // After the placement above has been painted, or the class that turns the
-      // transition on is in force for the placement itself.
-      requestAnimationFrame(() => this.stepInk.classList.add("travels"));
+  async showProjects() {
+    const body = this.node.mmcBody;
+    if (this.leaving || body?.projectLanding || !body?.project) return;
+    this.leaving = true;
+    this.projectSelect.disabled = true;
+    try {
+      await body.project.returnHome({ isCurrent: () => open === this });
+    } finally {
+      this.projectSelect.disabled = false;
+      this.leaving = false;
     }
   }
 
-  /**
-   * Switch views. `mount` again rather than rebuild: the simple view hosts one
-   * body where the desk hosts two, so which nodes are borrowed changes — and
-   * everything else about the switch is a class name, which is why the prompt
-   * you were half-way through typing is still there afterwards.
-   */
-  setView(view) {
-    if (!VIEWS.includes(view) || view === this.view) return;
-    // The switch is in the bar and stays pressable while the dashboard is up,
-    // so it puts the room back: a control whose whole result is hidden behind
-    // the surface you are looking at is a control that appears to do nothing.
-    this.closeDash();
-    this.view = view;
-    try { localStorage.setItem(VIEW_KEY, view); } catch { /* private mode; the session still switches */ }
-    this.mount();
-    this.paint();
+  videoPreviewActions(result) {
+    const body = this.node.mmcBody;
+    if (!result?.saved || result.isImage || body?.projectLanding || !body?.openVideoPreview) return [];
+    const projectId = body.project?.session.current?.id ?? null;
+    if (result.projectId !== undefined && result.projectId !== projectId) return [];
+    const submitted = body.queued?.get(String(result.promptId));
+    if (submitted && (submitted.projectId ?? null) !== projectId) return [];
+    if (previewProjects.has(result) && previewProjects.get(result) !== projectId) return [];
+    previewProjects.set(result, projectId);
+    if (!hasWholePreviewSources(body.timeline)) return [];
+
+    const h3 = S.pieceFamily(body.timeline) === "h3";
+    return [
+      ["exact", "Exact preview"],
+      ["export", "Export"],
+      ...(h3 ? [["footage", "Edit saved clips"], ["joint", "Joint upscale"]] : []),
+    ].map(([action, label]) => el("button", {
+      type: "button", class: "mmc-stage-chip mmc-fs-video-action", text: t(label),
+      "aria-haspopup": "dialog",
+      onclick: (event) => {
+        if (this.busy("shot") || this.node.mmcBody !== body || body.stage?.result !== result
+            || body.projectLanding || (body.project?.session.current?.id ?? null) !== projectId) return;
+        this.previewClose?.();
+        this.previewClose = body.openVideoPreview(action, event.currentTarget);
+      },
+    }));
+  }
+
+  previewFrameAction(result, player, currentResult, afterCommit, ready = () => true) {
+    if (!result?.saved || result.isImage || !result.url || !ready() || !canSendPreviewFrameToPreStage(this.node.id)) return null;
+    const body = this.node.mmcBody;
+    const project = body.project.session.current.id;
+    const submitted = body.queued?.get(String(result.promptId));
+    if (submitted && (submitted.projectId ?? null) !== project) return null;
+    if (previewProjects.has(result) && previewProjects.get(result) !== project) return null;
+    previewProjects.set(result, project);
+    let chosen = null;
+    const status = el("span", { class: "mmc-stage-chip warn", role: "status", hidden: true });
+    const action = frameHandoffButton({
+      className: "mmc-stage-chip mmc-stage-gallery",
+      isCurrent: () => open === this && this.node.mmcBody === body && !body.projectLanding && ready() && !this.busy("shot")
+        && body.project.session.current?.id === project && currentResult() === result && (!chosen || chosen === player()),
+      capture: isCurrent => {
+        status.hidden = true;
+        chosen = player();
+        if (!chosen) throw new Error(t("could not read the frame"));
+        return capturePreviewFrame(chosen, { filename: stageSource(result)?.path ?? result.name, isCurrent });
+      },
+      send: (file, isCurrent) => sendPreviewFrameToPreStage(this.node.id, file, { isCurrent, afterCommit }),
+      onError: message => { chosen = null; status.textContent = message; status.hidden = false; },
+    });
+    action.style.whiteSpace = "normal";
+    action.style.maxWidth = "100%";
+    return el("span", { style: { display: "contents" } }, [action, status]);
+  }
+
+  async leave() {
+    if (open !== this || this.leaving) return;
+    const body = this.node.mmcBody;
+    if (!body?.project || body.projectLanding) {
+      close();
+      return;
+    }
+    this.leaving = true;
+    try {
+      await body.project.returnHome({ leaveFullscreen: true, isCurrent: () => open === this });
+    } finally {
+      this.leaving = false;
+    }
   }
 
   // ---- where else the editor can go ------------------------------------------
+
+  setToolsContext({ onReturn = null, onClose = null } = {}, preserveShell = false) {
+    const previous = this.toolsContext;
+    this.toolsContext = null;
+    this.bar.replaceChildren(...this.headerNodes);
+    previous?.onClose?.();
+    if (!onReturn) return;
+    const context = this.toolsContext = { onReturn, onClose, preserveShell };
+    this.bar.replaceChildren(
+      el("span", { class: "mmc-fs-gap" }),
+      el("button", {
+        class: "mmc-fs-exit mmc-fs-timeline-return", title: t("Back to the timeline"),
+        onclick: () => this.returnToTimeline(context),
+      }, [icon("rewind", 15), el("span", { text: t("Back to the timeline") })]),
+    );
+  }
+
+  returnToTimeline(context = this.toolsContext) {
+    if (!context || this.toolsContext !== context || open !== this) return;
+    this.toolsContext = null;
+    this.bar.replaceChildren(...this.headerNodes);
+    this.closeDash();
+    if (!context.preserveShell) close();
+    context.onReturn();
+  }
 
   /**
    * The mark, pressed. Up becomes down and down becomes up — one control for
@@ -806,7 +733,7 @@ class Fullscreen {
    * the step can have changed since the last time this was up.
    */
   openDash() {
-    if (this.dash) return;
+    if (this.dash || this.node?.mmcBody?.projectLanding) return;
     this.dash = buildDashboard({
       groups: this.destinations(),
       onLeave: () => this.closeDash(),
@@ -834,62 +761,88 @@ class Fullscreen {
   /**
    * Everywhere the wordmark can take you.
    *
-   * Two groups, and the split between them is what a card *does* to the window.
-   * **Go to** rearranges the room you are already in: the same piece, one column
-   * in the middle of the screen, showing the step you named. **Tools** open a
-   * surface over it. Both are cards because both are destinations, and a person
+   * Two groups, and the split between them is what a card is *for*. **Go to**
+   * is the places a piece is made: the pre-stage, where its still is drawn;
+   * the shot, where its video is; and the chat, where both are asked for in
+   * words and a whole piece can be planned and run. **Tools** are what you do
+   * around a piece — a bench for a guide, a bigger file, a mesh, a game's
+   * assets. Both are cards because both are destinations, and a person
    * pressing the mark is asking the same question either way — where else can I
-   * be — but a card that moves the furniture and a card that opens a door should
-   * not be adjacent without a line between them.
+   * be — but a card that makes the thing and a card that works on it should not
+   * be adjacent without a line between them. (The chat sat under Tools once, on
+   * the older rule that Go to only rearranged the room while a tool opened a
+   * surface over it; that rule filed the third way of making a piece beside the
+   * upscaler, and read wrong every time the dashboard opened.)
    *
-   * The quick links exist because the two halves of a piece are two rooms and the
-   * way between them was three presses in two different places: the view switch
-   * in the bar, then the step switch on the card, and the step switch is not even
-   * drawn until the view is simple. One card, one press, and pressing Pre-stage
-   * when the piece has none spawns it on the way — the same thing `setStep` has
-   * always done, said out loud.
+   * The quick links bring each panel into view in the workspace.
    *
    * Built fresh on every open, because every one of these is resolved against
    * whichever body is on the card *now*. A tool becomes reachable by becoming a
    * card here, not by growing a button somewhere.
    */
   destinations() {
-    const body = this.front?.mmcBody;
+    const body = this.node.mmcBody;
     const editor = body?.editor ?? body;
     const strip = this.node.mmcBody?.showsStrip?.();
-    // What the two Go-to cards are made of: the piece itself. The tools carry
-    // their own plates — see `cardArt` for why the two halves of this surface
-    // are pictured differently.
+    // What the two Go-to cards are made of: the piece itself, when it has a
+    // frame. The tools draw their own plates — see `DRAWN` in navigate.js.
     const still = this.pieceFrame();
-    const clip = this.shown?.shot && !this.shown.shot.isImage ? this.shown.shot.url : null;
+    const clip = this.shown && !this.shown.isImage ? this.shown.url : null;
     return [
       { title: t("Go to"), items: [
         { label: t("Pre-stage"), glyph: "image",
-          sub: t("The still this shot is built on, alone in the middle of the screen"),
-          art: { kind: "still", url: still },
+          sub: t("The still this shot is built on — its prompt, its references, its checkpoint."),
+          art: still ? { kind: "still", url: still } : { kind: "frame" },
           go: () => this.goTo("pre") },
         { label: strip ? t("Strip") : t("Shot"), glyph: "video",
           sub: t("The video — the prompt, the cast and everything the render reads"),
-          // The rendered clip if there is one, and the still it was built from
-          // cut into frames if there is not: the card says what the shot *is* so
-          // far, and never repeats the pre-stage card's photograph whole.
-          art: clip ? { kind: "clip", url: clip } : { kind: "strip", url: still },
+          // The rendered clip if there is one, the still it was built from cut
+          // into frames if there is not, and a drawn strip before there is
+          // either: the card says what the shot *is* so far, and never repeats
+          // the pre-stage card's photograph whole.
+          art: clip ? { kind: "clip", url: clip }
+            : still ? { kind: "strip", url: still } : { kind: "reel" },
           go: () => this.goTo("shot") },
+        // The third place a piece is made, and the one that is a conversation
+        // rather than a step on the card: its plate is drawn, not the piece's
+        // own frame, because what it does is the exchange, and a photograph of
+        // a frame would be a picture of something else.
+        { label: t("Chat"), glyph: "speech",
+          sub: t("Ask for a picture or a shot, then ask for changes."),
+          art: { kind: "chat" },
+          go: () => openChat({
+            back: () => this.openDash(),
+            // The nodes the room renders with: this piece's, and the pre-stage
+            // beside it — spawned on the room's first picture, since a
+            // picture is a pre-stage's to make. See `chatnode.js`.
+            node: () => this.node,
+            preStage: () => preStageOf(this.node),
+            spawnPreStage: () => this.spawnPreStage(),
+          }) },
       ] },
       { title: t("Tools"), items: [
+        ...(body?.project?.session.current ? [{
+          label: t("Named versions"), glyph: "clock",
+          sub: t("Save a named copy of your prompts, cards, and settings at a point in time."),
+          art: { kind: "dials" },
+          go: () => void body.project.versions().catch(error => {
+            const status = body.project.strip.querySelector(".mmc-project-save");
+            if (status) renderDiagnostic(status, error, { action: "Project request failed" });
+          }),
+        }] : []),
         { label: t("Presets"), sub: t("Apply a saved setup, or save this one"),
-          glyph: "star",
-          art: { kind: "deck", url: cardArt("presets") },
+          glyph: "star", art: { kind: "dials" },
           go: () => openPresetLibrary({
             target: editor?.presetTarget?.() ?? body?.pieceTarget?.() ?? null,
           }).then(() => editor?.render?.()) },
+        { label: libraryLabel("Personal prompt library"), glyph: "edit",
+          go: () => void import("./personal-prompt-library.js").then(({ openPersonalPromptLibrary }) => openPersonalPromptLibrary()) },
         // The bench, and the pair of doors back. Not a preview and not a node:
         // what it hands back is a file in the input folder, and the targets below
         // are the two places this piece can take one.
         { label: t("ControlNet"), glyph: "pen",
           sub: t("Trace footage into edges, lines or tones — then aim a render at it"),
-          art: { kind: "trace", url: cardArt("controlnet"),
-                 made: cardArt("controlnet-depth") },
+          art: { kind: "edges" },
           go: () => openControl({ targets: this.guideTargets(), back: () => this.openDash() }) },
         // The bench that needs no footage: the scene is staged in the browser
         // and rendered there too, so the card's targets are the tracing
@@ -897,8 +850,7 @@ class Fullscreen {
         // whichever pass drew it, As staged included.
         { label: t("Blockout"), glyph: "cube",
           sub: t("Stage a scene out of boxes, walk one camera through it — then render along it"),
-          art: { kind: "trace", url: cardArt("blockout"),
-                 made: cardArt("blockout-depth") },
+          art: { kind: "blocks" },
           go: () => openBlockout({
             targets: this.guideTargets(),
             // The piece's cast, as handles: who a block can play. The bench
@@ -914,24 +866,9 @@ class Fullscreen {
         // The other bench, and the one with no doors: what it makes is the
         // finished file rather than something a render reads, so it lands on a
         // shelf beside the renders and nothing here has to take it anywhere.
-        // The one tool that is a conversation rather than a bench. Its plate is
-        // drawn rather than photographed: what it does is the exchange, and a
-        // photograph of a frame would be a picture of something else.
-        { label: t("Chat"), glyph: "speech",
-          sub: t("Ask for a picture or a shot, then ask for changes."),
-          art: { kind: "chat" },
-          go: () => openChat({
-            back: () => this.openDash(),
-            // The nodes the room renders with: this piece's, and the pre-stage
-            // beside it — spawned on the room's first picture, since a
-            // picture is a pre-stage's to make. See `chatnode.js`.
-            node: () => this.node,
-            preStage: () => preStageOf(this.node),
-            spawnPreStage: () => this.spawnPreStage(),
-          }) },
         { label: t("Upscale"), glyph: "expand",
           sub: t("Make a still or a clip bigger — the file itself, not a new render"),
-          art: { kind: "scale", url: cardArt("upscale") },
+          art: { kind: "grow" },
           go: () => openUpscale({
             source: this.lastTake(), targets: this.upscaleTargets(),
             // The way back. A card opened a room; its wordmark is what puts the
@@ -946,51 +883,31 @@ class Fullscreen {
           sub: t("Lift a picture into a textured mesh you can stage and shoot around"),
           art: { kind: "lift" },
           go: () => openLift({ source: this.stillTake(), back: () => this.openDash() }) },
+        // A room of its own and not attached to the piece: a game's assets
+        // are a project that outlives any one shot, kept on a shelf beside the
+        // renders and exported to engines rather than handed to a card.
+        { label: t("Game Forge"), glyph: "cube",
+          sub: t("Keep a game's assets in one project, check them against an engine, export them"),
+          art: { kind: "forge" },
+          go: () => openForge({ back: () => this.openDash() }) },
       ] },
     ];
   }
 
   /** The piece's still as an asset, or the shot's take when that is a picture. */
   stillTake() {
-    const pre = stageSource(this.shown?.pre ?? null);
+    const pre = stageSource(preStageOf(this.node)?.mmcBody.stage?.result ?? null);
     if (pre) return pre;
     const take = this.lastTake();
     return take?.kind === "image" ? take : null;
   }
 
-  /**
-   * Put a pre-stage beside the piece and wait for its body. The same call the
-   * removed pill makes, and the same wait `stepTarget` takes for the same
-   * reason: the node is not in the graph until the next frame. The step is
-   * not changed — the room is over the shell, and what is on the card under
-   * it is not the room's to move.
-   */
+  /** Wait for the paired pre-stage body to be mounted. */
   async spawnPreStage() {
     if (!preStageOf(this.node)) this.node.mmcBody?.preStage?.toggle();
     for (let tries = 0; tries < 30; tries += 1) {
       const spawned = preStageOf(this.node);
       if (spawned?.mmcBody) return spawned;
-      await new Promise((done) => requestAnimationFrame(done));
-    }
-    return null;
-  }
-
-  /**
-   * The preset target of a step, waiting for a node the step just spawned.
-   *
-   * `setStep("pre")` on a piece with no pre-stage asks for one, and the node it
-   * makes is not in the graph until the next frame — `preStage.toggle` schedules
-   * the remount that finds it. So this waits for the body rather than assuming
-   * it, and gives up after a handful of frames rather than never: a door that
-   * hangs is worse than one that says it could not.
-   */
-  async stepTarget(step) {
-    for (let tries = 0; tries < 30; tries += 1) {
-      const target = step === "pre"
-        ? preStageOf(this.node)?.mmcBody?.presetTarget?.()
-        : (this.front?.mmcBody?.editor?.presetTarget?.()
-           ?? this.node.mmcBody?.pieceTarget?.());
-      if (target) return target;
       await new Promise((done) => requestAnimationFrame(done));
     }
     return null;
@@ -1012,7 +929,7 @@ class Fullscreen {
    * is the picker's old mistake, and core re-encodes on request.
    */
   pieceFrame() {
-    const shown = this.shown?.pre ?? (this.shown?.shot?.isImage ? this.shown.shot : null);
+    const shown = preStageOf(this.node)?.mmcBody.stage?.result;
     if (shown?.url) return shown.url;
     const pre = preStageOf(this.node)?.mmcBody?.state;
     const attached = pre?.init?.filename
@@ -1056,7 +973,7 @@ class Fullscreen {
           // file was going to, which is where somebody would go looking for it.
           if (handle === null) pre.flash?.(t("The pre-stage has no slot free for it."));
           this.paintFrame();
-          this.revealPreStage();
+          this.revealPane(this.pre);
         },
       });
     }
@@ -1074,23 +991,24 @@ class Fullscreen {
    * `media.resolve` reads it without a second species of path being invented.
    */
   lastTake() {
-    return stageSource(this.shown?.shot ?? this.shown?.pre ?? null);
+    return stageSource(this.shown ?? preStageOf(this.node)?.mmcBody.stage?.result ?? null);
   }
 
-  /** Put the pre-stage in front, wherever this shell happens to be.
-   *
-   *  In the desk view both columns are already on screen and there is nothing
-   *  to do; in the simple view the pre-stage is a step, and a step you are not
-   *  on is a step you cannot see. */
-  revealPreStage() {
-    if (this.view === "simple" && preStageOf(this.node)) this.setStep("pre");
+  revealPane(pane) {
+    if (open !== this || this.node.mmcBody.projectLanding) return;
+    this.closeDash();
+    pane.focus({ preventScroll: true });
+    pane.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   }
 
-  /** A quick link, pressed: one column, showing the step named. `setView` first,
-   *  because `setStep` in the desk view has no card to turn and nothing to say. */
-  goTo(step) {
-    this.setView("simple");
-    this.setStep(step);
+  async goTo(pane) {
+    this.closeDash();
+    if (pane === "pre") {
+      const pre = await this.spawnPreStage();
+      if (!pre || open !== this || this.node.mmcBody.projectLanding) return;
+      if (this.hosted !== pre) this.mount();
+    }
+    this.revealPane(pane === "pre" ? this.pre : this.col);
   }
 
   /**
@@ -1121,14 +1039,19 @@ class Fullscreen {
       // drawing and they do genuinely different things to the render.
       const native = S.preStageReadsGuides(pre.state);
       const branch = S.preStageLoadsBranch(pre.state);
+      // And a fourth: on a family that inpaints, the drawing is a mask.
+      const mask = S.preStageMasks(pre.state);
       targets.push({
         id: "pre", kinds: ["image"],
-        label: native || branch ? t("Aim the still at it") : t("Build the still on it"),
-        does: native
-          ? t("These weights follow a tracing on their own — nothing to load.")
-          : branch
-            ? t("Loads the ControlNet branch that reads it.")
-            : t("Becomes the pre-stage's init image."),
+        label: mask ? t("Inpaint under it")
+          : native || branch ? t("Aim the still at it") : t("Build the still on it"),
+        does: mask
+          ? t("Repaints the white of the matte over Picture 1 and keeps the rest.")
+          : native
+            ? t("These weights follow a tracing on their own — nothing to load.")
+            : branch
+              ? t("Loads the ControlNet branch that reads it.")
+              : t("Becomes the pre-stage's init image."),
         // Closes the bench and puts the pre-stage in front, because sending is
         // the end of the errand: the guide exists to be written a prompt
         // around, and the next thing anybody does is write it.
@@ -1136,7 +1059,7 @@ class Fullscreen {
         take: (result) => {
           pre.takeGuide(result);   // carries `opId`, which the pre-stage reads
           this.paintFrame();
-          this.revealPreStage();
+          this.revealPane(this.pre);
         },
       });
     }
@@ -1204,22 +1127,22 @@ class Fullscreen {
    * the entry points at the same file the gallery would open, which is why
    * closing the editor loses only the list and not a single render.
    */
-  keepTake(stage, step) {
+  keepTake(stage) {
     if (stage.state === "sampling") {
-      if (this.shown[step]) {
+      if (this.shown) {
         // Newest first. The lip reads outward from the plate: the take nearest
         // the left edge is the one that was on the picture a moment ago, and
         // the further right you look the older it gets. Appending put the
         // newest at the far end of a row that only grows, so the one thing you
         // reach for was the one thing that kept moving away and had to be
         // scrolled back to.
-        this.past[step].prepend(this.take(this.shown[step]));
-        this.shown[step] = null;
+        this.past.prepend(this.take(this.shown));
+        this.shown = null;
         this.strip.scrollLeft = 0;
       }
       return;
     }
-    if (stage.state === "done" && stage.result) this.shown[step] = stage.result;
+    if (stage.state === "done" && stage.result) this.shown = stage.result;
   }
 
   /**
@@ -1294,32 +1217,6 @@ class Fullscreen {
   // ---- looking at an earlier take -------------------------------------------
 
   /**
-   * The hand-off chips, on a take borrowed back from the lip.
-   *
-   * A still does not stop being usable because a newer one was made. The
-   * pre-stage's plate has carried "→ start / → end / → ref" since the pair
-   * existed, but the moment the next queue retired that still to the lip the
-   * only way to reach the row again was to re-render the picture you were
-   * already looking at — which is the one thing the lip exists to make
-   * unnecessary. Reviewing is *for* choosing between takes; the choice has to
-   * be actionable where it is made.
-   *
-   * Not re-implemented here: the row is whatever the body on the card builds
-   * from an `executed` payload, which is `PreStageBody.renderResultChips` and
-   * its late-resolved peer. So a take answers to the same capacity and
-   * exclusivity rules the live still does, resolved at the press rather than
-   * at the render — and a step whose body has no such row (the shot's, whose
-   * takes are clips) simply gets none.
-   */
-  reviewChips(result) {
-    // `saved` is the output entry the chips name the file from, and a clip is
-    // not a frame: the shot's own takes are videos, and a video has no place in
-    // a start-frame slot.
-    if (!result.saved || !result.isImage) return [];
-    return this.front?.mmcBody?.renderResultChips?.(result.saved) ?? [];
-  }
-
-  /**
    * Put a take from the lip on the picture.
    *
    * **A layer over the stage, not a picture written into it.** The stage owns
@@ -1346,7 +1243,7 @@ class Fullscreen {
       ? el("img", {
           class: "mmc-fs-review-media", src: result.url, alt: result.name,
           onload: (event) => this.reviewSized(event.currentTarget.naturalWidth,
-                                              event.currentTarget.naturalHeight),
+                                              event.currentTarget.naturalHeight, event.currentTarget),
         })
       // The finished stage's playback and audio preference also apply here.
       : el("video", {
@@ -1354,7 +1251,7 @@ class Fullscreen {
           autoplay: true, controls: true, loop: true, playsinline: true,
           preload: "metadata",
           onloadedmetadata: (event) => this.reviewSized(event.currentTarget.videoWidth,
-                                                        event.currentTarget.videoHeight),
+                                                        event.currentTarget.videoHeight, event.currentTarget),
           onmouseenter: (event) => {
             if (uiSetting("preview_audio", "muted") === "hover") event.currentTarget.muted = false;
           },
@@ -1364,11 +1261,13 @@ class Fullscreen {
         });
     if (media.tagName === "VIDEO") media.muted = true;
 
-    const clocks = el("div", { class: "mmc-stage-side end mmc-stage-times" }, timingChips(result));
+    const reviewClocks = () => [totalTimingChip(result.overallTiming), ...timingChips(result)].filter(Boolean);
+    const clocks = el("div", { class: "mmc-stage-side end mmc-stage-times" }, reviewClocks());
     this.reviewCard = el("div", {
       class: "mmc-fs-review-card", "data-media": result.isImage ? "image" : "video",
     }, [
       media,
+
       // Same footer as the live video, outside the native seek controls.
       // The result carries its own clocks; reviewing it during a later queue
       // must not borrow that queue's timing.
@@ -1378,11 +1277,18 @@ class Fullscreen {
             class: "mmc-stage-chip mmc-fs-review-back",
             onclick: () => this.endReview(),
           }, [icon("rewind", 13), el("span", { text: t("Back to the render") })]),
-          ...this.reviewChips(result),
+          this.previewFrameAction(result, () => media, () => this.reviewing?.result,
+            () => this.endReview({ animate: false })),
         ]),
         clocks,
       ]),
     ]);
+    // The one control on the picture, as on a card in the chat: it turns the
+    // take over to what made it, and the back can put that on the node.
+    this.reviewCard.appendChild(turner(this.reviewCard, media, () => takeSlate({
+      source: stageSource(result), name: result.name, media, tookMs: result.tookMs,
+      home: (scope) => this.takeHome(scope),
+    })).button);
     this.stopReviewFooterSize = watchFooterSize(this.reviewCard,
       this.reviewCard.querySelector(".mmc-stage-readout"));
     this.reviewLayer = el("div", {
@@ -1408,7 +1314,7 @@ class Fullscreen {
           state.timingTicker = null;
           return;
         }
-        clocks.replaceChildren(...timingChips(result));
+        clocks.replaceChildren(...reviewClocks());
         if (!result.totalPending) {
           clearInterval(state.timingTicker);
           state.timingTicker = null;
@@ -1417,14 +1323,24 @@ class Fullscreen {
     }
   }
 
+  // ---- the back of a take ---------------------------------------------------
+
+  /** Where a take's settings go back to: a still is the pre-stage's and a
+   *  clip the piece's, whichever step is up. See `slate.takeSlate`. */
+  takeHome(scope) {
+    const node = scope === "prestage" ? preStageOf(this.node) : this.node;
+    const target = node?.mmcBody?.presetTarget?.() ?? null;
+    return target ? { target, io: node.mmcBody.widgetIO?.() ?? null } : null;
+  }
+
   /**
    * The card has a shape, so it has a size — and only now can the flight be
    * measured. The same two custom properties the stage hands its own dock, for
    * the same reason: which of the two bounds a picture hits first is arithmetic
    * CSS will not do from a ratio alone.
    */
-  reviewSized(width, height) {
-    if (!width || !height || !this.reviewCard) return;
+  reviewSized(width, height, media = this.reviewing?.media) {
+    if (media !== this.reviewing?.media || !width || !height || !this.reviewCard) return;
     this.reviewCard.style.setProperty("--mmc-review-ar", `${width} / ${height}`);
     this.reviewCard.style.setProperty("--mmc-review-arn", `${width / height}`);
     this.reviewCard.dataset.sized = "1";
@@ -1485,18 +1401,24 @@ class Fullscreen {
     tile.classList.remove("up");
     layer.classList.remove("lit");
 
-    // The flight out may still be running, and a rectangle read off a card
-    // mid-transform is not the rectangle the card is laid out at. Cancelling
-    // puts it back where CSS says it is, this frame, before it is measured.
-    for (const running of card.getAnimations()) running.cancel();
+    const animations = card.getAnimations();
+    if (!animate) {
+      for (const running of animations) running.cancel();
+      layer.remove();
+      return;
+    }
+    layer.inert = true;
+    // Capture the painted pose before cancellation. Measure the untransformed
+    // layout afterwards to compute the destination at the original thumbnail.
+    const style = getComputedStyle(card);
+    const start = { transform: style.transform, borderRadius: style.borderRadius, opacity: style.opacity };
+    for (const running of animations) running.cancel();
     const home = tile.isConnected ? tile.getBoundingClientRect() : null;
     const from = card.getBoundingClientRect();
-    const flight = animate && !reduced() && home?.width && from.width
-      ? card.animate([{ transform: "none", borderRadius: "18px" },
-                      { transform: flipFrom(home, from), borderRadius: "10px" }],
+    const flight = !reduced() && home?.width && from.width
+      ? card.animate([start, { transform: flipFrom(home, from), borderRadius: "10px", opacity: 1 }],
                      REVIEW_FLIGHT)
-      : card.animate([{ opacity: 1 }, { opacity: 0 }],
-                     animate ? REVIEW_FADE : { duration: 0 });
+      : card.animate([start, { ...start, opacity: 0 }], REVIEW_FADE);
     const done = () => layer.remove();
     flight.finished.then(done, done);
   }
@@ -1582,24 +1504,104 @@ class Fullscreen {
     this.setPlate(this.plateScale + step);
   }
 
+  makeDeskSplit() {
+    const label = t("Resize pre-stage and strip");
+    return el("div", {
+      class: "mmc-fs-desk-split", role: "separator", tabindex: 0, title: label,
+      "aria-label": label, "aria-orientation": "vertical", "aria-controls": "mmc-fs-pre-pane",
+      onpointerdown: event => this.beginDeskResize(event),
+      onpointermove: event => this.moveDeskResize(event),
+      onpointerup: event => this.finishDeskResize(event, true),
+      onpointercancel: event => this.finishDeskResize(event),
+      onlostpointercapture: event => this.finishDeskResize(event),
+      onkeydown: event => this.deskSplitKey(event),
+    });
+  }
+
+  deskBounds() {
+    const separator = this.deskSplit.getBoundingClientRect().width;
+    if (!separator) return null;
+    const min = parseFloat(getComputedStyle(this.pre).minWidth);
+    const strip = parseFloat(getComputedStyle(this.col).minWidth);
+    const max = this.desk.getBoundingClientRect().width - separator - strip;
+    return Number.isFinite(min) && max >= min ? { min, max } : null;
+  }
+
+  paintDeskSplit() {
+    const bounds = this.deskBounds();
+    if (!bounds) return;
+    this.deskSplit.setAttribute("aria-valuemin", String(Math.ceil(bounds.min)));
+    this.deskSplit.setAttribute("aria-valuemax", String(Math.floor(bounds.max)));
+    this.deskSplit.setAttribute("aria-valuenow", String(Math.round(this.pre.getBoundingClientRect().width)));
+  }
+
+  setDeskWidth(width, remember = false) {
+    this.deskWidth = width;
+    if (width === null) this.desk.style.removeProperty("--mmc-fs-pre-width");
+    else this.desk.style.setProperty("--mmc-fs-pre-width", `${width}px`);
+    this.paintDeskSplit();
+    if (!remember) return;
+    try { localStorage.setItem(DESK_PRE_WIDTH_KEY, String(width)); }
+    catch { /* The panes still resize when storage is unavailable. */ }
+  }
+
+  beginDeskResize(event) {
+    const bounds = this.deskBounds();
+    if (event.button !== 0 || !event.isPrimary || this.deskDrag || !bounds || bounds.min === bounds.max) return;
+    event.preventDefault();
+    this.deskSplit.focus({ preventScroll: true });
+    this.deskDrag = { id: event.pointerId, fromX: event.clientX,
+      fromWidth: this.pre.getBoundingClientRect().width, savedWidth: this.deskWidth };
+    this.deskSplit.setPointerCapture(event.pointerId);
+    this.deskSplit.classList.add("dragging");
+  }
+
+  moveDeskResize(event) {
+    const drag = this.deskDrag;
+    if (!drag || drag.id !== event.pointerId) return;
+    const bounds = this.deskBounds();
+    if (!bounds) return this.finishDeskResize();
+    const width = Math.min(bounds.max, Math.max(bounds.min, drag.fromWidth + event.clientX - drag.fromX));
+    this.setDeskWidth(width);
+  }
+
+  finishDeskResize(event = null, remember = false) {
+    const drag = this.deskDrag;
+    if (!drag || event && drag.id !== event.pointerId) return;
+    this.deskDrag = null;
+    this.deskSplit.classList.remove("dragging");
+    if (this.deskSplit.hasPointerCapture(drag.id)) this.deskSplit.releasePointerCapture(drag.id);
+    if (remember && this.deskWidth !== drag.savedWidth) this.setDeskWidth(this.deskWidth, true);
+    else if (!remember) this.setDeskWidth(drag.savedWidth);
+  }
+
+  deskSplitKey(event) {
+    const bounds = this.deskBounds();
+    const { key } = event;
+    if (!bounds || this.deskDrag || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+    const width = this.pre.getBoundingClientRect().width;
+    const next = key === "Home" ? bounds.min : key === "End" ? bounds.max
+      : width + (key === "ArrowRight" ? 16 : -16);
+    event.preventDefault();
+    this.setDeskWidth(Math.min(bounds.max, Math.max(bounds.min, next)), true);
+  }
+
   /** Give one node's body back to the wrapper the DOM widget positions, and its
    *  picture back to the card that follows the node. */
   /** Whether the cast shelf starts up or folded in the view this body is
    *  drawn in. Both bodies an editor can be — the Creator's, and a PreStage's
    *  H3 branch — answer through the same editor, so this asks the body. */
-  setCastDefault(body, open) {
+  setCastDefault(body) {
     if (!body) return;
     // On the body first, because the body is what outlives the editor. A card's
     // editor is rebuilt whenever the segment object under it changes — a preset
     // carrying a strip, the piece cleared, a workflow re-read — and the new one
     // would otherwise start on the canvas's default. The body remembers;
     // whoever builds the next editor stamps it.
-    body.castDefaultOpen = open;
+    body.castDefaultOpen = true;
     const editor = body.editor;
     if (!editor) return;
-    editor.castDefaultOpen = open;
-    // Each view opens on its own default; what the tool set in the other view
-    // does not carry across.
+    editor.castDefaultOpen = true;
     editor.castOpen = null;
     editor.render?.();
   }
@@ -1607,9 +1609,16 @@ class Fullscreen {
   release(node) {
     const body = node?.mmcBody;
     if (!body) return;
+    const editor = body.editor ?? body;
+    editor.castShelf?.closeReferences();
+    editor.closePromptReference?.();
+    editor.closeVoiceClone?.();
     // Home to the canvas, where the shelf is up whenever there is a cast.
-    this.setCastDefault(body, true);
-    if (body.stage) body.stage.onState = null;
+    this.setCastDefault(body);
+    if (body.stage) {
+      body.stage.onState = null;
+      body.stage.onIdleTiming = null;
+    }
     // Before the body goes home: the grip is the editor's, and a node dropped
     // back on the canvas with a resize handle on its satellite would be sizing
     // a card that is sized by the node.
@@ -1633,78 +1642,92 @@ class Fullscreen {
    * instead, which lands near the plate's own 18px at the sizes a frame is
    * actually drawn at. The outline has to be the shape the picture will be.
    */
-  /** The family crumb: what the card in front of you renders with.
-   *
-   *  Read off the step rather than off the piece, because the two steps do not
-   *  answer to the same pill. The shot's family is the piece's — the family pill
-   *  on the rail — while a pre-stage's is its arch pill, which is a separate
-   *  choice on a separate node and is routinely a different one: a Krea 2 still
-   *  feeding a shot that lands on LTX 2.5 is the ordinary case, not a corner.
-   *
-   *  Only the simple view has a step to be on; the desk puts both columns on
-   *  screen with the arch pill visible above the still, and forces `step` to
-   *  the shot. So on the desk this is the piece's family, which is the one the
-   *  bar is not otherwise saying.
-   *
-   *  **The piece is `mmcBody.timeline`, and only a pre-stage's is `.state`.**
-   *  Worth saying because the two bodies are reached through the same property
-   *  and the wrong one costs nothing at the time: `familyOf(undefined)` is a
-   *  valid call that answers with the default family, so reading `.state` off a
-   *  piece drew "MiniMax H3" over an LTX 2.5 shot and never once looked broken.
-   *  Neither branch below is allowed to pass a missing object on. */
   paintMark() {
-    const pre = this.step === "pre" ? preStageOf(this.node)?.mmcBody?.state : null;
     const piece = this.node.mmcBody?.timeline;
-    const label = pre ? S.PRESTAGE_ARCH_LABEL[pre.arch]
-                : piece ? S.familyOf(piece).label
-                : null;
-    this.family.textContent = label ? t(label) : "";
+    this.family.textContent = piece ? t(S.familyOf(piece).label) : "";
   }
 
   paintFrame() {
-    const spec = this.front?.mmcBody?.frame?.();
-    if (!spec?.width || !spec?.height) { this.frame.replaceChildren(); return; }
-    const holder = document.createElement("span");
-    holder.innerHTML = '<svg class="mmc-fs-frame-box" viewBox="0 0 ' + spec.width + ' '
-      + spec.height + '" width="' + spec.width + '" height="' + spec.height
-      + '"><rect x="0.5" y="0.5" width="' + (spec.width - 1) + '" height="' + (spec.height - 1)
-      + '" rx="' + Math.round(spec.width / 45)
-      + '" vector-effect="non-scaling-stroke"/></svg>';
-    this.frame.replaceChildren(
-      holder.firstElementChild,
-      el("div", {
+    if (this.node?.mmcBody?.projectLanding) return;
+    const spec = this.node.mmcBody?.frame?.();
+    const hasFrame = spec?.width > 0 && spec?.height > 0;
+    this.frame.toggleAttribute("data-no-frame", !hasFrame);
+    this.frameMedia.replaceChildren();
+    const rows = [];
+    if (hasFrame) {
+      this.dock.style.setProperty("--mmc-fs-frame-arn", String(spec.width / spec.height));
+      const holder = document.createElement("span");
+      holder.innerHTML = '<svg class="mmc-fs-frame-box" viewBox="0 0 ' + spec.width + ' '
+        + spec.height + '" width="' + spec.width + '" height="' + spec.height
+        + '"><rect x="0.5" y="0.5" width="' + (spec.width - 1) + '" height="' + (spec.height - 1)
+        + '" rx="' + Math.round(spec.width / 45)
+        + '" vector-effect="non-scaling-stroke"/></svg>';
+      this.frameMedia.append(holder.firstElementChild);
+      rows.push(el("div", {
         class: "mmc-fs-frame-note",
-        // A still has no length, so the pre-stage's frame is a size and nothing
-        // else. Said by leaving it out rather than by printing "0.0 s".
         text: spec.width + " × " + spec.height
             + (spec.seconds ? " · " + spec.seconds.toFixed(1) + " s" : ""),
-      }),
-    );
+      }));
+    } else this.dock.style.removeProperty("--mmc-fs-frame-arn");
+    const monitor = this.previewStage?.showing?.() ? null : this.systemMonitor.root;
+    replaceStageReadout(this.frameReadout, [...rows, this.frameTimes], monitor);
+    this.paintFrameTimes(this.node.mmcBody?.stage?.clockTiming());
+  }
+
+  paintFrameTimes(clocks) {
+    this.frameTimes.replaceChildren(...[totalTimingChip(clocks?.overallTiming),
+      ...timingChips({ ...clocks, showFinal: true })].filter(Boolean));
+  }
+
+  releasePreviewStage() {
+    const stage = this.previewStage;
+    if (!stage) return;
+    this.previewStage = null;
+    stage.readoutAccessory = null;
+    stage.onIdleTiming = null;
+    stage.resultChips = this.baseResultChips;
+    stage.renderReadout?.();
   }
 
   /** Put everything back where the canvas expects it. */
   unmount() {
+    const context = this.toolsContext;
+    this.toolsContext = null;
     // The layer hangs off the dock, which is the shell's, so it would go with
     // it — but the clip inside it would keep playing until the object was
     // collected. Stopped rather than dropped.
     this.endReview({ animate: false });
+    this.previewClose?.();
+    this.stopLocaleWatch?.();
+    this.systemMonitor.destroy();
+    this.releasePreviewStage();
+    this.deskObserver?.disconnect();
+    this.finishDeskResize();
     document.removeEventListener("keydown", this.onKey);
     this.unwatchQueue?.();
+    for (const run of Object.values(this.runs)) run.unbindCancel?.();
+    this.stopFrameFooterSize();
     api.removeEventListener("promptQueued", this.onQueued);
     this.release(this.node);
     this.release(this.hosted);
-    this.release(this.front);
     this.hosted = null;
-    this.front = null;
     this.root.remove();
     noteFullscreen(false);
+    context?.onClose?.();
   }
 
   // ---- the queue ------------------------------------------------------------
 
   /** Named with a trailing underscore so it cannot be mistaken for the `render`
    *  every body in this pack has, which draws rather than queues. */
-  render_(kind) {
+  render_(requiresPreStage = false) {
+    if (this.leaving || this.node.mmcBody?.projectLanding) return;
+    // Resolve again at the click: a closed PreStage cannot remain a target
+    // between graph removal and an upcoming remount.
+    const pre = activePreStageOf(this.node);
+    if (requiresPreStage && !pre) { this.paint(); return; }
+    const kind = pre ? "pre" : "shot";
+    const target = pre ?? this.node;
     // Pressable while a render is running, exactly as ComfyUI's own Queue button
     // is: the queue is a queue, and the whole gesture of lining up three takes
     // and going to make coffee was refused by a button that disabled itself on
@@ -1731,14 +1754,14 @@ class Fullscreen {
     // asks whether the node id is a *key* of `{queueNodeIds: [...]}`, finds it
     // is not, counts no output nodes and refuses the prompt: "Prompt has no
     // outputs", from a graph whose output node is sitting right there.
-    const target = kind === "pre" ? preStageOf(this.node) : this.node;
     const before = this.accepted;
     this.inflight += 1;
-    app.queuePrompt(0, 1, [String(target?.id ?? this.node.id)])
+    const submission = app.queuePrompt(0, 1, [String(target.id)])
       // A rejection here is the exception rather than the rule — ComfyUI
       // swallows the ordinary refusal — and it lands where that one does.
       .catch(() => {})
       .finally(() => {
+        this.preSubmissions.delete(submission);
         this.inflight -= 1;
         // The press went out and nothing was accepted while it was in the air:
         // the prompt was refused, and the row goes back to offering the press
@@ -1749,18 +1772,13 @@ class Fullscreen {
         run.queued = false;
         this.paint();
       });
-  }
-
-  /** ComfyUI's own cancel. Unscoped on purpose: the editor is a one-piece view,
-   *  so the run in front of the user is the run they mean. */
-  interrupt() {
-    api.interrupt();
+    if (pre) this.preSubmissions.add(submission);
   }
 
   /** Whether one half of the pair has work in the queue or on the sampler. */
   busy(kind) {
     const run = this.runs[kind] ?? this.runs.shot;
-    return run.queued || run.state === "sampling";
+    return run.queued || run.state === "sampling" || Boolean(run.stage?.cancelTarget());
   }
 
   /** One run button, saying what its own node is doing. Never disabled — see
@@ -1769,73 +1787,76 @@ class Fullscreen {
   paintRun(button, kind, label) {
     const busy = this.busy(kind);
     const run = this.runs[kind];
-    // Through el() rather than straight into replaceChildren: the step count is
-    // an optional child, and el() is where this pack drops the ones that are not
-    // there. replaceChildren would take the null and throw.
+    const progress = busy ? samplingProgressLabel(run.progress) : null;
     button.replaceChildren(el("span", { class: "mmc-fs-label" }, [
       busy ? spinner() : icon("play", 16),
-      el("span", { text: busy ? t("Sampling") : label }),
-      busy && run.progress?.total
-        ? el("span", {
-            class: "mmc-fs-steps",
-            text: `${run.progress.step} / ${run.progress.total}`,
-          })
-        : null,
+      el("span", {
+        class: progress ? "mmc-fs-steps" : "",
+        text: busy ? progress ?? t("Sampling") : label,
+      }),
     ]));
     button.classList.toggle("busy", busy);
     button.title = busy ? t("Queue another render behind this one") : "";
   }
 
   paint() {
-    // The card's button runs the card's node, so what it is called is what that
-    // node makes. On the desk the two are named apart because both are on
-    // screen; in the simple view the step switch above has already said which.
-    this.paintRun(this.run, this.step, t("Render"));
+    const paired = Boolean(activePreStageOf(this.node));
+    const shotCanCancel = !this.cancel.hidden;
+    this.run.style.display = paired ? "none" : "";
+    this.preRunRow.style.display = paired || !this.preCancel.hidden ? "" : "none";
+    this.preRun.disabled = !paired;
+    this.paintRun(this.run, "shot", t("Render"));
     this.paintRun(this.preRun, "pre", t("Render still"));
-    // One Cancel for the shell, because `api.interrupt` is one call: it stops
-    // whatever the sampler is on, and a copy of it under each column would have
-    // promised a choice the server does not offer.
-    const anyBusy = this.busy("shot") || this.busy("pre");
-    this.cancel.style.display = anyBusy ? "" : "none";
-    // The whole of what a view is, on the outside of everything it changes.
-    this.root.classList.toggle("simple", this.view === "simple");
-    this.root.classList.toggle("advanced", this.advanced);
-    // Whether there is a picture column at all. The simple view opens it on the
-    // press rather than on the first preview — `queued` is optimistic for exactly
-    // this reason, and a column that arrived thirty seconds after the button
-    // would read as something going wrong rather than as something starting.
+    const videoBusy = this.busy("shot");
+    this.root.classList.toggle("mmc-fs-video-busy", videoBusy);
     this.root.classList.toggle("working",
-      this.busy(this.step) || this.dock.classList.contains("showing")
-      || this.past[this.step].childElementCount > 0);
-    for (const button of this.views.children) {
-      button.setAttribute("aria-pressed", String(button.dataset.view === this.view));
-    }
-    for (const button of this.stepBar.children) {
-      if (!button.dataset?.step) continue;   // the travelling ink, which is not a control
-      button.setAttribute("aria-pressed", String(button.dataset.step === this.step));
-    }
-    this.paintInk();
-    this.more.setAttribute("aria-pressed", String(this.advanced));
+      videoBusy || this.dock.classList.contains("showing") || this.past.childElementCount > 0);
     const sampling = Object.values(this.runs).some((run) => run.state === "sampling");
     const left = Math.max(0, (this.remaining ?? 0) - (sampling ? 1 : 0));
     this.note.textContent = left > 0 ? t("{count} more in the queue", { count: left }) : "";
+    const noteRow = paired ? this.preRunRow : this.runRow;
+    if (this.note.parentNode !== noteRow) noteRow.appendChild(this.note);
+    this.note.hidden = !left;
+    this.runRow.style.display = paired && !shotCanCancel ? "none" : "";
   }
 }
 
 /** Open the editor on `node`, replacing whatever it was showing. */
-export function openFullscreen(node) {
-  if (!node?.mmcBody) return;
-  if (open?.node === node) return;
+export function openFullscreen(node, { enterProject = false } = {}) {
+  const body = node?.mmcBody;
+  if (!body || body.destroyed) return;
+  if (open?.node === node) {
+    if (!enterProject) { open.setToolsContext(); return; }
+    body.projectLanding = false;
+    remount(node);
+    body.render();
+    return;
+  }
+  const previous = open;
+  const pending = previous?.preSubmissions?.size && pendingPreStageSubmit(previous.node);
+  if (pending) return pending.then(() => {
+    if (open === previous || !open) return openFullscreen(node, { enterProject });
+  });
   close();
+  if (enterProject) body.projectLanding = false;
   open = new Fullscreen(node);
+  if (enterProject) body.render();
 }
 
 /** The strip face's Tools shortcut. Reuse the shell and its own dashboard;
  *  opening it does not choose a destination or run anything. */
-export function openFullscreenTools(node) {
+export function openFullscreenTools(node, { onReturn = null, onClose = null } = {}) {
   if (!node?.mmcBody) return;
-  openFullscreen(node);
-  if (open?.node === node) open.openDash();
+  const preserveShell = open?.node === node;
+  const show = () => {
+    if (open?.node === node) {
+      open.setToolsContext({ onReturn, onClose }, preserveShell);
+      open.openDash();
+    }
+  };
+  const opening = openFullscreen(node);
+  if (opening) return opening.then(show);
+  show();
 }
 
 /** Rebuild the columns in place — a PreStage spawned or closed under the editor
@@ -1844,21 +1865,12 @@ export function openFullscreenTools(node) {
 export function remount(node) {
   if (!open || (node && open.node !== node)) return;
   open.mount();
-  // The step switch is drawn from what mount() just found — whether there is a
-  // pre-stage at all, and which half is in front — so a remount that skipped
-  // this left the switch lit for a node that had just been spawned or deleted.
   open.paint();
 }
 
-/**
- * Put the card on the shot, because something the pre-stage made just landed on
- * it. The frame-grab and the result chips are the whole point of the pair — you
- * make the still to build the shot out of — so the moment one is handed over,
- * the step you want is the one that received it. A no-op unless the editor is
- * open on the simple view's pre-stage step.
- */
-export function stepToShot() {
-  open?.setStep("shot");
+/** Keep a still hand-off beside the video controls that received it. */
+export function revealVideoWorkspace(node) {
+  if (open?.node === node) open.revealPane(open.col);
 }
 
 /**
@@ -1876,18 +1888,100 @@ export function revealPreStage(nodeId) {
   // its pre-stage through it, so a send from either lands in the same room.
   const ids = [open.node?.id, preStageOf(open.node)?.id];
   if (nodeId != null && !ids.some((id) => String(id) === String(nodeId))) return false;
-  open.revealPreStage();
+  if (open.node.mmcBody.projectLanding) return false;
+  open.revealPane(open.pre);
   return true;
 }
 
-export function close() {
-  open?.unmount();
+export function canSendPreviewFrameToPreStage(nodeId) {
+  const body = open?.node?.mmcBody;
+  return nodeId != null && !!body && !body.projectLanding && String(open.node.id) === String(nodeId)
+    && !!body.project?.session.current?.id;
+}
+
+function confirmFrameReplacement({ replaceInit, detachGuide }) {
+  return new Promise(resolve => {
+    const cancel = el("button", { class: "mmc-pill", type: "button", text: t("Cancel"), onclick: () => close(false) });
+    const replace = el("button", { class: "mmc-pill mmc-project-primary", type: "button",
+      text: t(replaceInit ? "Replace" : "Use this frame"), onclick: () => close(true) });
+    const title = t(replaceInit ? "Replace the PreStage init image?" : "Use this frame without the current mask?");
+    const dialog = el("div", { class: "mmc-modal mmc-project-dialog mmc-project-compact-dialog",
+      role: "alertdialog", "aria-modal": true, "aria-label": title,
+      onkeydown: event => {
+        if (event.key !== "Tab") return;
+        event.preventDefault(); (document.activeElement === cancel ? replace : cancel).focus();
+      },
+    }, [
+      el("div", { class: "mmc-modal-head" }, [el("strong", { text: title })]),
+      el("div", { class: "mmc-project-dialog-content" }, [
+        el("div", { text: t("The captured frame will become the MiniMax H3 Image init image.") }),
+        detachGuide && el("div", { text: t("The existing mask will be detached. Its file stays in the project.") }),
+        el("div", { class: "mmc-project-actions", style: { justifyContent: "flex-end" } }, [cancel, replace]),
+      ]),
+    ]);
+    const overlay = el("div", { class: "mmc-overlay", onpointerdown: event => {
+      if (event.target === overlay) close(false);
+    } }, [dialog]);
+    const unmount = mountOverlay(overlay, () => close(false));
+    const close = value => { unmount(); resolve(value); };
+    cancel.focus();
+  });
+}
+
+/** A preview action owns both its source player and the project selected when
+ * it started. An upload completing during navigation never edits the new one. */
+export async function sendPreviewFrameToPreStage(nodeId, file, { isCurrent = () => true, afterCommit } = {}) {
+  if (!canSendPreviewFrameToPreStage(nodeId) || !isCurrent()) return false;
+  const shell = open, body = shell.node.mmcBody, project = body.project;
+  const projectId = project.session.current.id, navigation = project.navigation;
+  const valid = () => open === shell && canSendPreviewFrameToPreStage(nodeId) && shell.node.mmcBody === body
+    && body.project === project && project.navigation === navigation && project.session.current?.id === projectId && isCurrent();
+  const busy = () => shell.busy("pre") || !!shell.preSubmissions?.size;
+  if (busy()) throw new Error(t("Wait for the still render to finish before replacing the init image."));
+  const preState = () => {
+    const active = preStageOf(shell.node)?.mmcBody;
+    if (active) return active.state;
+    const saved = decodePreStageSnapshot(project.capture?.()?.prestage);
+    return saved ? S.parsePreStage(saved.blob) : null;
+  };
+  const guides = state => (state?.refs ?? []).filter(ref => ref.role === "guide");
+  const editInput = state => JSON.stringify([state?.init ?? null, guides(state)]);
+  const before = preState(), previousInput = editInput(before), previousArch = before?.arch;
+  const sameTarget = () => {
+    const state = preState();
+    return editInput(state) === previousInput && (!previousArch || state?.arch === previousArch);
+  };
+  const replaceInit = Boolean(before?.init), detachGuide = guides(before).length > 0;
+  if ((replaceInit || detachGuide) && !await confirmFrameReplacement({ replaceInit, detachGuide })) return false;
+  if (!valid() || busy() || !sameTarget()) return false;
+  const saved = await uploadProjectFile(projectId, file);
+  if (!valid() || busy() || !sameTarget()) return false;
+  const paired = await shell.spawnPreStage();
+  if (!valid() || busy() || !sameTarget()) return false;
+  if (!paired?.mmcBody?.takePreviewFrame || !saved.path) throw new Error(t("Could not open PreStage for this frame."));
+  if (!paired.mmcBody.takePreviewFrame(saved.path, { detachGuide })) return false;
+  afterCommit?.();
+  if (shell.hosted !== paired) shell.mount();
+  shell.revealPane(shell.pre);
+  return true;
+}
+
+export function close({ restoreChooser = true } = {}) {
+  const closing = open;
+  const pending = restoreChooser && closing?.preSubmissions?.size && pendingPreStageSubmit(closing.node);
+  if (pending) return pending.then(() => {
+    if (open === closing) return close({ restoreChooser });
+  });
   open = null;
+  // A shell replaced by another node still gives the graph its chooser back.
+  const body = closing?.node?.mmcBody;
+  if (restoreChooser && body?.project && !body.projectLanding) body.project.onHome();
+  closing?.unmount();
 }
 
 /** The command and the keybinding both land here. */
 export function toggleFullscreen() {
-  if (open) return close();
+  if (open) return open.leave();
   const node = subject();
   if (node) openFullscreen(node);
 }

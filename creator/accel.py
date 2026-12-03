@@ -101,6 +101,13 @@ before the guider. They compose — the caches are wrappers and block patches
 respectively, the attention and the MLP are object patches under both, and none
 of them trips another's conflict check.
 
+**VSA is an optional H3 block replacement after the dense attention backend.**
+It uses core's sparse implementation with trained gates and keeps Kitchen as
+the dense fallback. It cannot share ownership with VDN, Sage, SLA or
+FirstBlockCache. Spectrum's native-core adapter is not assumed compatible with
+this guarded gate-loading wrapper, so that pairing is refused as well. With
+VSA off, neither its node nor its optional core backend is loaded by this plan.
+
 Nothing here is Timeline-specific. `graph_apply` is for the nodes that build a
 subgraph and `direct_apply` for the ones holding a real MODEL, so the Creator
 node can take the same settings later without this module changing.
@@ -118,6 +125,7 @@ SLA_NODE = "H3SLAAttention"
 CHUNK_FFN_NODE = "MiniMaxChunkFeedForward"
 TORCH_SETTINGS_NODE = "ModelPatchTorchSettings"
 VDN_NODE = "ContinuityVDN"
+VSA_NODE = "ContinuityVSA"
 
 # What the `vdn` field holds when no stage is picked. Every other value is a
 # stage directory's name under `models/vdn`, and the list of those is asked
@@ -148,6 +156,7 @@ SOURCES = {
     # Ours. Missing means the pack itself failed to register, which a restart
     # and the console's IMPORT FAILED line will say more about than this can.
     VDN_NODE: "this pack itself (creator/vdn.py) — check ComfyUI's log for an import failure",
+    VSA_NODE: "this pack itself (creator/vsa.py), with ComfyUI core BlockSparseAttention",
 }
 
 # What the `attention` widget offers. One backend at a time, because a model has
@@ -200,12 +209,16 @@ class Settings:
     # switches for one decision would let them disagree.
     vdn: str = VDN_OFF
     vdn_turbo: bool = False
+    # A copy of h3_vsa at sampling resolution, not a live settings lookup.
+    # Off must not load a gate, import a sparse backend, or emit a graph node.
+    vsa: dict | None = None
 
     @property
     def any(self):
         return (self.block_cache != "off" or self.spectrum
                 or self.attention != "default" or self.chunk_ffn
-                or self.fp16_accumulation or self.vdn != VDN_OFF)
+                or self.fp16_accumulation or self.vdn != VDN_OFF
+                or bool(self.vsa and self.vsa.get("enabled") is True))
 
 
 def uncached(settings):
@@ -368,6 +381,18 @@ def plan(settings, sampler_steps=None):
     how a node gets run, never which nodes or with what. `sampler_steps` is the
     run's real step count, which TeaCache needs to place its skip window.
     """
+    vsa_enabled = bool(settings.vsa and settings.vsa.get("enabled") is True)
+    if vsa_enabled:
+        # These patches replace the same block/attention forward. A silent
+        # last-writer win would make the VSA switch claim something it did not do.
+        if settings.vdn != VDN_OFF or settings.attention in ("sage", "sla"):
+            raise ValueError(
+                "VSA cannot be combined with VDN, Sage attention, or SLA. "
+                "Switch those off and use default or Kitchen attention, or turn VSA off.")
+        if settings.block_cache in _FBC_MODES or settings.spectrum:
+            raise ValueError(
+                "VSA cannot currently be combined with FirstBlockCache or Spectrum "
+                "in Continuity. Switch that cache off, or turn VSA off.")
     if settings.block_cache == "easy" and settings.spectrum:
         raise ValueError(
             "Spectrum cannot be combined with EasyCache — its own conflict "
@@ -406,6 +431,11 @@ def plan(settings, sampler_steps=None):
         steps.append((KITCHEN_NODE, _kitchen_kwargs(_require(KITCHEN_NODE))))
     elif settings.attention == "sla":
         steps.append((SLA_NODE, _sla_kwargs(_require(SLA_NODE), settings.sla_sparsity)))
+    if vsa_enabled:
+        from .vsa import options
+
+        _require(VSA_NODE)
+        steps.append((VSA_NODE, {**options(settings.vsa), "dense_backend": settings.attention}))
     # Then the MLP, which is the other object patch and the other thing every
     # step pays for. Its order against the attention does not matter — they
     # patch different keys on different modules and neither wraps the other —

@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // The room's first run: three questions, asked in the transcript.
 //
 // A person who opens the chat before any node has been on the canvas has
@@ -178,11 +179,11 @@ export class FirstRun {
     // The scan's failure, once, over the first question: the questions are
     // still asked, with nothing found, and the person should know why.
     if (setup.scanError && key === QUESTIONS[0]) {
-      body.push(el("div", { class: "mmc-ch-note mmc-ch-bad", text: setup.scanError }));
+      body.push(el("div", { class: "mmc-ch-note mmc-ch-bad", text: localizeDiagnostic(setup.scanError) }));
     }
     body.push(chips);
     if (setup.detail === key) body.push(question.detail());
-    else if (setup.error) body.push(el("div", { class: "mmc-ch-note mmc-ch-bad", text: setup.error }));
+    else if (setup.error) body.push(el("div", { class: "mmc-ch-note mmc-ch-bad", text: localizeDiagnostic(setup.error) }));
     return this.bubble(question.ask, el("div", { class: "mmc-ch-askbody" }, body));
   }
 
@@ -539,7 +540,7 @@ export class FirstRun {
     const key = this.pending();
     const question = this[key]();
     return el("div", { class: "mmc-ch-askfoot" }, [
-      this.state.error ? el("span", { class: "mmc-ch-askerror", text: this.state.error }) : null,
+      this.state.error ? el("span", { class: "mmc-ch-askerror", text: localizeDiagnostic(this.state.error) }) : null,
       el("span", { class: "mmc-bn-gap" }),
       el("button", {
         class: "mmc-ch-ask primary", text: label, disabled: disabled || null,

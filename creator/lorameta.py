@@ -53,6 +53,13 @@ import struct
 import time
 import zlib
 
+# This module is also loaded standalone by metadata consumers. Pika's local
+# identity helper has no ComfyUI import until a selected name is resolved.
+if __package__:
+    from . import pika
+else:
+    pika = None
+
 # ---------------------------------------------------------------------------
 # what counts as media
 # ---------------------------------------------------------------------------
@@ -196,6 +203,8 @@ def forget():
     _SCANS.clear()
     _ROWS.clear()
     _SETTINGS.clear()
+    if pika is not None:
+        pika.forget()
 
 
 # ---------------------------------------------------------------------------
@@ -1427,6 +1436,8 @@ def row(name, path):
     signature = probe.signature()
     cached = _ROWS.get(name)
     if cached and cached[0] == signature:
+        if pika is not None:
+            cached[1]["pika"] = pika.identify_path(name, path)
         return cached[1]
 
     # The model file is its own companion — the scan measured it along with
@@ -1448,6 +1459,7 @@ def row(name, path):
         "preview": (_card_preview(probe, record) or {}).get("kind"),
         "sources": record["sources"],
         "downloads": (record.get("stats") or {}).get("downloads"),
+        "pika": pika.identify_path(name, path) if pika is not None else None,
     }
     for field in ROW_FIELDS:
         built[field] = record.get(field)
@@ -1503,6 +1515,7 @@ def detail(name, path):
         "size": size,
         "mtime": mtime,
         "header": probe.header(deep=True),
+        "pika": pika.identify_path(name, path, verify=True) if pika is not None else None,
         "meta": meta,
         "showcase": [{"index": index, "kind": item["kind"],
                       "thumb": bool(item.get("thumb")), "meta": item.get("meta"),

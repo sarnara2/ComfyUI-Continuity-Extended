@@ -1,6 +1,9 @@
 // Tiny DOM helpers and the icon set. No framework — the node body is small
 // enough that hand-built elements stay clearer than a template layer.
 
+import { t } from "./i18n.js";
+import { projectOwner, setProjectOwner } from "./project-scope.js";
+
 export function el(tag, props = {}, children = []) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
@@ -48,6 +51,15 @@ export function dragsFiles(event) {
   return types ? Array.prototype.includes.call(types, "Files") : false;
 }
 
+/** Give a <video>'s player back to the browser. Dropping the element is not
+ *  enough: the player lives until the collector reaches it. */
+export function releaseVideo(video) {
+  if (!video.hasAttribute("src")) return;
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+}
+
 /**
  * Copy the frame a <video> is sitting on onto a canvas, sizing the backing
  * store to the clip's own aspect and capping it — neither a 230 px card nor a
@@ -90,6 +102,8 @@ export const ICONS = {
   video: `<rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10.5L22 7v10l-6-3.5z"/>`,
   cube: `<path d="M12 2.6l8.4 4.85v9.1L12 21.4l-8.4-4.85v-9.1z"/><path d="M12 12.15L3.6 7.45M12 12.15l8.4-4.7M12 12.15v9.25"/>`,
   download: `<path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/>`,
+  volume: `<path d="M4 9h4l5-4v14l-5-4H4zM16 8a6 6 0 010 8m2.6-11a10 10 0 010 14"/>`,
+  volumeOff: `<path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6m0-6l-5 6"/>`,
   audio: `<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>`,
   effect: `<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>`,
   clock: `<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.9"/>`,
@@ -136,6 +150,7 @@ export const ICONS = {
   // Writing, as against bringing: the two ways a timeline card can exist. Drawn
   // for the empty strip's choices, where "a shot you write" needed a glyph that
   // was not another rectangle.
+  pipette: `<path d="m12 7 5 5M4 20l3-.6 10.8-10.8a2.4 2.4 0 0 0-3.4-3.4L3.6 16 3 21z"/><path d="m11 8 5 5"/>`,
   pen: `<path d="M4 20l4.6-1.1 9.6-9.6a2.1 2.1 0 10-3-3L5.6 15.9z"/><path d="M14.4 5.6l4 4"/>`,
   // Out of the box and into the window: the corner control on a node face.
   // The texture of a corner you can pull, angled to the corner it sits in — the
@@ -151,6 +166,7 @@ export const ICONS = {
   // same mark with a box round it, for the one place removing is done to a
   // picture rather than to a line of writing.
   close: `<path d="M6 6l12 12M18 6L6 18"/>`,
+  copy: `<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>`,
   plus: `<path d="M12 5v14M5 12h14"/>`,
   panel: `<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/>`,
   trash: `<path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l.9 12.2A1.5 1.5 0 0 0 8.4 20.5h7.2a1.5 1.5 0 0 0 1.5-1.3L18 7"/><path d="M10 11v6M14 11v6"/>`,
@@ -224,6 +240,8 @@ export const ICONS = {
   // sphere with one soft meridian, flat is that sphere cut into facets.
   smooth: `<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a4.5 8.5 0 000 17"/>`,
   flat: `<path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/><path d="M12 3.5v8.5l7.4 4.25M12 12l-7.4 4.25"/>`,
+  // Lucide's clapperboard: Director's Plan switch and plan card.
+  clapperboard: `<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>`,
   shuffle: `<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>`,
 };
 
@@ -365,6 +383,42 @@ export function swappable(thumb, { title, onclick }) {
 const popoverOwners = new WeakMap();
 const popoverClosers = new Map();
 
+const layerEase = "cubic-bezier(.22, .75, .25, 1)";
+let clearClosingScrim = null;
+
+function canAnimateLayer(layer) {
+  return typeof layer.animate === "function"
+    && !globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+}
+
+function enterLayer(layer, popover = false) {
+  clearClosingScrim?.();
+  if (!canAnimateLayer(layer)) return null;
+  // Keep coordinates stable for anchored menus, focus and media layout.
+  return layer.animate({ opacity: [popover ? .62 : .4, 1] }, {
+    id: popover ? "mmc-popover-enter" : "mmc-overlay-enter",
+    duration: popover ? 130 : 180, easing: layerEase,
+  });
+}
+
+function fadeScrim(color, opacity, zIndex) {
+  clearClosingScrim?.();
+  const shade = el("div", { class: "mmc-overlay-exit-scrim", "aria-hidden": "true", inert: true,
+    style: { position: "fixed", inset: "0", backgroundColor: color, pointerEvents: "none", zIndex } });
+  document.body.appendChild(shade);
+  const animation = shade.animate({ opacity: [opacity, 0] }, {
+    id: "mmc-overlay-exit", duration: 115, easing: layerEase,
+  });
+  const clear = () => {
+    if (clearClosingScrim !== clear) return;
+    clearClosingScrim = null;
+    shade.remove();
+    animation.cancel();
+  };
+  clearClosingScrim = clear;
+  animation.finished.then(clear, clear);
+}
+
 export function closeOwnedPopovers(root) {
   if (!root) return;
   const closing = new Set();
@@ -393,10 +447,13 @@ export function closeOwnedPopovers(root) {
  *  explicit cleanup still works, and ordinary callers keep the same behavior. */
 export function dismissable(node, onClose, { suspended = () => false } = {}) {
   floatAbove(node);
+  const entrance = enterLayer(node, true);
   let closed = false;
   let pending;
+  const covered = () => [...document.querySelectorAll(".mmc-overlay[data-over-popovers]")].some(overlay =>
+    node.compareDocumentPosition(overlay) & Node.DOCUMENT_POSITION_FOLLOWING);
   const away = (event) => {
-    if (suspended()) return;
+    if (suspended() || covered()) return;
     if (node.contains(event.target)) return;
     // A popover opened from this one — a choice list under a row of the gear
     // or the weights popover — is mounted on <body> after it, not inside it.
@@ -408,9 +465,16 @@ export function dismissable(node, onClose, { suspended = () => false } = {}) {
     close();
   };
   const key = (event) => {
+    if (event.key !== "Escape" || suspended() || covered()) return;
+    // A nested menu is portaled beside its parent. Let the front menu (or
+    // its search field) handle this key while the parent keeps its place.
+    const front = [...popoverClosers.keys()].filter(popover => popover.isConnected).at(-1);
+    if (front !== node) return;
     // A popover with something to clear first — a find line holding a query —
     // says so on itself, and Escape is its to answer this once.
-    if (event.key === "Escape" && !suspended() && node.dataset.holdEscape !== "1") { event.stopPropagation(); close(); }
+    if (node.dataset.holdEscape === "1") return;
+    event.stopImmediatePropagation();
+    close();
   };
   function close() {
     if (closed) return;
@@ -420,13 +484,14 @@ export function dismissable(node, onClose, { suspended = () => false } = {}) {
     document.removeEventListener("pointerdown", away, true);
     document.removeEventListener("keydown", key, true);
     node.remove();
+    entrance?.cancel();
     onClose?.();
   }
-  // Deferred so the click that opened the popover does not immediately shut it.
   popoverClosers.set(node, close);
+  document.addEventListener("keydown", key, true);
+  // Ignore the outside pointer press that opened this menu.
   pending = setTimeout(() => {
     document.addEventListener("pointerdown", away, true);
-    document.addEventListener("keydown", key, true);
   }, 0);
   return close;
 }
@@ -443,30 +508,61 @@ export function dismissable(node, onClose, { suspended = () => false } = {}) {
  *
  * @returns {() => void} unmount
  */
-export function mountOverlay(overlay, onEscape) {
-  overlay.style.zIndex = String(1400 + document.querySelectorAll(".mmc-overlay").length * 10);
+export function mountOverlay(overlay, onEscape, { abovePopovers = false } = {}) {
+  const owner = projectOwner();
+  setProjectOwner(overlay, owner);
+  if (owner) overlay.addEventListener("keydown", event => owner.replay(event));
+  const layers = [...document.querySelectorAll(".mmc-overlay")];
+  const coversPopovers = abovePopovers || layers.some(layer => layer.hasAttribute("data-over-popovers"));
+  let zIndex = 1400 + layers.length * 10;
+  if (coversPopovers) {
+    overlay.dataset.overPopovers = "";
+    for (const layer of [...layers, ...document.querySelectorAll(".mmc-pop")]) {
+      zIndex = Math.max(zIndex, (Number(getComputedStyle(layer).zIndex) || 0) + 1);
+    }
+  }
+  overlay.style.zIndex = String(zIndex);
   const onKey = (event) => {
     if (event.key !== "Escape") return;
     // A popover opened from inside an overlay is portaled to <body> rather than
     // nested in it, so it is not "the last overlay" and this would close the
     // room out from under it. While a transient layer is up Escape is its —
     // `dismissable` is holding a listener for exactly that.
-    if (document.querySelector(".mmc-pop")) return;
+    if ([...document.querySelectorAll(".mmc-pop")].some(popover => !coversPopovers
+        || overlay.compareDocumentPosition(popover) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
     const open = document.querySelectorAll(".mmc-overlay");
     if (open[open.length - 1] !== overlay) return;
-    event.stopPropagation();
+    // The upper close removes its marker synchronously. Keep lower layers'
+    // listeners from receiving that same Escape after the overlay is gone.
+    if (coversPopovers) event.stopImmediatePropagation();
+    else event.stopPropagation();
     onEscape();
   };
   document.addEventListener("keydown", onKey, true);
   document.body.appendChild(overlay);
+  const entrance = enterLayer(overlay);
+  let mounted = true;
   return () => {
+    if (!mounted) return;
+    mounted = false;
     document.removeEventListener("keydown", onKey, true);
+    const top = canAnimateLayer(overlay) && overlay.isConnected
+      && [...document.querySelectorAll(".mmc-overlay")].at(-1) === overlay;
+    const appearance = top ? getComputedStyle(overlay) : null;
+    const color = appearance?.backgroundColor;
+    const opacity = Number(appearance?.opacity);
+    // The original dialog must disconnect immediately. Only its backdrop can
+    // linger briefly, without interactive elements, media or stack membership.
     overlay.remove();
+    entrance?.cancel();
+    if (color && color !== "rgba(0, 0, 0, 0)" && opacity > 0) {
+      fadeScrim(color, opacity, overlay.style.zIndex);
+    }
   };
 }
 
 /** Anchor a popover to a pill, kept inside the viewport. */
-export function placeNear(popover, anchor, { above = true } = {}) {
+export function placeNear(popover, anchor, { above = true, avoidAnchor = false } = {}) {
   popoverOwners.set(popover, {
     anchor,
     section: anchor.closest?.(".mmc-tl-section-body") ?? null,
@@ -484,12 +580,20 @@ export function placeNear(popover, anchor, { above = true } = {}) {
   const place = () => {
     if (anchor.isConnected !== false) rect = anchor.getBoundingClientRect();
     const box = popover.getBoundingClientRect();
-    const left = Math.max(8, Math.min(rect.left, window.innerWidth - box.width - 8));
+    let left = Math.max(8, Math.min(rect.left, window.innerWidth - box.width - 8));
     const top = above && rect.top - box.height - 8 > 8
       ? rect.top - box.height - 8
       : Math.min(rect.bottom + 8, window.innerHeight - box.height - 8);
+    const visibleTop = Math.max(8, top);
+    if (avoidAnchor && left < rect.right && left + box.width > rect.left
+        && visibleTop < rect.bottom && visibleTop + box.height > rect.top) {
+      const besideRight = rect.right + 8;
+      const besideLeft = rect.left - box.width - 8;
+      if (besideRight + box.width <= window.innerWidth - 8) left = besideRight;
+      else if (besideLeft >= 8) left = besideLeft;
+    }
     popover.style.left = `${left}px`;
-    popover.style.top = `${Math.max(8, top)}px`;
+    popover.style.top = `${visibleTop}px`;
   };
   place();
   // A popover is not a fixed-size thing: the refiner's lists arrive after
@@ -502,4 +606,37 @@ export function placeNear(popover, anchor, { above = true } = {}) {
     place();
   });
   observer.observe(popover);
+}
+
+/** Put text on the clipboard. -> whether it got there.
+ *
+ *  `navigator.clipboard` only exists on a secure origin, and a ComfyUI reached
+ *  over the LAN by address is not one — so the old selection-based copy stands
+ *  behind it, which is what still works there. */
+export async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch { /* no clipboard API here, or it was refused; try the other way */ }
+  const field = el("textarea", { style: { position: "fixed", opacity: "0", top: "0", left: "0" } });
+  field.value = text;
+  document.body.appendChild(field);
+  field.select();
+  let done = false;
+  try { done = document.execCommand("copy"); } catch { /* refused as well */ }
+  field.remove();
+  return done;
+}
+
+/** A button that copies one text and says, on its own face, that it did. */
+export function copyDoor(label, text) {
+  const button = el("button", {
+    class: "mmc-copy-door", text: label,
+    onclick: async () => {
+      const done = await copyText(text);
+      button.textContent = done ? t("Copied") : t("Could not copy");
+      setTimeout(() => { button.textContent = label; }, 1400);
+    },
+  });
+  return button;
 }

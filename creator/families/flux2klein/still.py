@@ -229,4 +229,4 @@ def emit_still(data, plan, sampling, unique_id):
     return render_image.emit(plan, weights, sampling, unique_id,
                              sys.modules[__name__],
                              filename_prefix=outputs.image(
-                                 data, settings.image_prefix(declare.ID)))
+                                 data, settings.image_prefix(declare.ID), family=declare.ID))

@@ -11,18 +11,31 @@ import { css as stage } from "./styles/stage.js";
 import { css as editor } from "./styles/editor.js";
 import { css as prompt } from "./styles/prompt.js";
 import { css as dialogueComposer } from "./styles/dialogue-composer.js";
+import { css as expression } from "./styles/expression.js";
+import { css as targetPicker } from "./styles/technique-target-picker.js";
+import { css as savedPromptChip } from "./styles/saved-prompt-chip.js";
+import { css as environmentComposer } from "./styles/environment-composer.js";
+import { css as screenTextComposer } from "./styles/screen-text-composer.js";
+import { css as speechRanges } from "./styles/speech-ranges.js";
 import { css as popovers } from "./styles/popovers.js";
 import { css as picker } from "./styles/picker.js";
 import { css as loras } from "./styles/loras.js";
 import { css as overlays } from "./styles/overlays.js";
 import { css as settings } from "./styles/settings.js";
+import { css as previewPlayer } from "./styles/preview-player.js";
+import { css as takeHistory } from "./styles/take-history.js";
+import { css as hunter } from "./styles/hunter.js";
 import { css as timeline } from "./styles/timeline.js";
+import { css as project } from "./styles/project.js";
 import { css as cast } from "./styles/cast.js";
+import { css as castVoice } from "./styles/cast-voice.js";
 import { css as castpresets } from "./styles/castpresets.js";
 import { css as refine } from "./styles/refine.js";
+import { css as translate } from "./styles/translate.js";
 import { css as prestage } from "./styles/prestage.js";
 import { css as presets } from "./styles/presets.js";
 import { css as fullscreen } from "./styles/fullscreen.js";
+import { css as systemMonitor } from "./styles/system-monitor.js";
 import { css as bench } from "./styles/bench.js";
 import { css as control } from "./styles/control.js";
 import { css as upscale } from "./styles/upscale.js";
@@ -31,7 +44,13 @@ import { css as screens } from "./styles/screens.js";
 import { css as loupe } from "./styles/loupe.js";
 import { css as blockout } from "./styles/blockout.js";
 import { css as chat } from "./styles/chat.js";
+import { css as director } from "./styles/director.js";
 import { css as lift } from "./styles/lift.js";
+import { css as forge } from "./styles/forge.js";
+import { css as fields } from "./styles/fields.js";
+import { css as promptWorkbench } from "./styles/prompt-workbench.js";
+import { css as agentSettingsData } from "./styles/agent-settings-data.js";
+import { css as voiceClone } from "./styles/voice-clone.js";
 
 const CSS = [
   base,
@@ -39,18 +58,30 @@ const CSS = [
   editor,
   prompt,
   dialogueComposer,
+  expression,
+  targetPicker,
+  savedPromptChip,
+  environmentComposer,
+  screenTextComposer,
+  speechRanges,
   popovers,
   picker,
   loras,
   overlays,
   settings,
   timeline,
+  previewPlayer,
+  takeHistory,
+  hunter,
+  project,
   // After the timeline's: the shelf is mounted inside both the node body and
   // the timeline window, and a couple of its rules narrow what each of those
   // says about the elements it wraps.
   cast,
+  castVoice,
   castpresets,
   refine,
+  translate,
   prestage,
   // After the picker's: the library reuses its modal, tabs and shelves and
   // overrides the grid inside them.
@@ -74,12 +105,22 @@ const CSS = [
   // other side, so the two rules it turns round have to win over the ones they
   // are turning round.
   chat,
+  // The plan card is a chat message, so after the chat's own rules: it turns
+  // the message's row into a column.
+  director,
   // The image-to-3D room borrows the benches' bar and overlay, so it comes
   // after them; nothing later reaches into it.
   lift,
-  // Last: the shell hosts every body in the pack and lifts the caps the node
+  forge,
+  // The shell hosts every body in the pack and lifts the caps the node
   // face put on them, so its rules have to win over the sections that set them.
   fullscreen,
+  systemMonitor,
+  // Text fields share a surface and type size across the node and its rooms.
+  fields,
+  promptWorkbench,
+  agentSettingsData,
+  voiceClone,
 ].join("");
 
 /* What the settings hold that the stylesheet cannot: how large the text is
@@ -116,6 +157,22 @@ export function applySurfaceLift(lift) {
   const value = Number(lift);
   const safe = Number.isFinite(value) ? Math.min(2, Math.max(0.4, value)) : 1;
   document.documentElement.style.setProperty("--mmc-lift", String(safe));
+}
+
+export const PROMPT_ACCENTS = [
+  { id: "amber", label: "Soft amber", colour: "#B89B72" },
+  { id: "sage", label: "Sage green", colour: "#90A58C" },
+  { id: "teal", label: "Muted teal", colour: "#7FABA7" },
+  { id: "blue", label: "Slate blue", colour: "#8BA2BF" },
+  { id: "lavender", label: "Soft lavender", colour: "#A59AB9" },
+  { id: "rose", label: "Dusty rose", colour: "#B3939C" },
+  { id: "clay", label: "Warm clay", colour: "#B79A8B" },
+  { id: "slate", label: "Cool slate", colour: "#99A4AD" },
+];
+
+export function applyPromptAccent(value) {
+  const choice = PROMPT_ACCENTS.find((entry) => entry.id === value) ?? PROMPT_ACCENTS[0];
+  document.documentElement.style.setProperty("--mmc-prompt-accent", choice.colour);
 }
 
 /* Whether the pack keeps a dark ground of its own, and where.

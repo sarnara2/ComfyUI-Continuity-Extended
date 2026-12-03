@@ -1,12 +1,32 @@
 // The settings page.
 // No backticks or ${} anywhere in the CSS: each chunk is one template literal.
 export const css = `
+.mmc-set-card.mmc-set-language { padding-top: 20px; }
+.mmc-set-prompt-colours { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+.mmc-set-prompt-swatches { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 5px; }
+.mmc-set-prompt-swatch {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  box-sizing: border-box; width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--swatch) 65%, var(--mmc-line-2));
+  background: color-mix(in srgb, var(--swatch) 88%, var(--mmc-surface-2));
+  cursor: pointer; color: #20242a;
+}
+.mmc-set-prompt-swatch[aria-pressed="true"] { outline: 2px solid var(--mmc-strong); outline-offset: 2px; }
+.mmc-set-prompt-swatch:focus-visible { box-shadow: 0 0 0 6px var(--mmc-wash-2); }
+.mmc-set-prompt-check { visibility: hidden; font: 700 14px/1 sans-serif; }
+.mmc-set-prompt-swatch[aria-pressed="true"] .mmc-set-prompt-check { visibility: visible; }
+.mmc-set-prompt-colour-name { color: var(--mmc-dim); font-size: calc(11px * var(--mmc-type)); }
 /* --- settings page -------------------------------------------------------- */
-/* A sibling of the LoRA manager rather than a new species: same overlay, same
-   head, same Done. Wider than it was, because a row is now a name and a set of
-   buttons side by side rather than a card of options stacked under a heading —
-   and the index down the left takes its own column. */
-.mmc-settings { width: min(920px, 100%); height: min(700px, 100%); border-radius: 12px; }
+.mmc-modal.mmc-settings {
+  width: min(1300px, 100%); height: min(800px, 100%); min-width: 0; border-radius: 12px;
+}
+.mmc-storage-location { display: flex; flex-direction: column; gap: 10px; padding: 8px 0 4px; min-width: 0; }
+.mmc-storage-caption { color: var(--mmc-dim); font-size: calc(12px * var(--mmc-type)); }
+.mmc-storage-path { color: var(--mmc-text); font-size: calc(12px * var(--mmc-type)); line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+.mmc-storage-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mmc-storage-actions > .mmc-pill { max-width: 100%; white-space: normal; min-height: 28px; height: auto; padding: 5px 12px; }
+.mmc-storage-status { color: var(--mmc-dim); font-size: calc(12px * var(--mmc-type)); line-height: 1.5; }
+.mmc-storage-status:empty { display: none; }
 .mmc-set-title { font-size: calc(15px * var(--mmc-type)); color: var(--mmc-strong); font-weight: 600; }
 /* A shallow head: the title and the way out, and no band under it that the
    first row has to wait beneath. */
@@ -15,30 +35,53 @@ export const css = `
    on a page of rounded rectangles. */
 .mmc-settings .mmc-close { background: none; width: 36px; height: 36px; margin-right: -10px; color: var(--mmc-dim); }
 .mmc-settings .mmc-close:hover { color: var(--mmc-strong); }
-.mmc-set-body { display: grid; grid-template-columns: 200px 1fr; flex: 1; min-height: 0; }
-/* The index: one press per group, the current one lifted. It follows the
-   scroll rather than driving it — the page is one page, and the index only
-   says where in it you are. The inventory is pushed a step below the four
-   groups of settings, as it sits apart on the page. It starts level with the
-   first row, so the two columns share a top edge. */
-.mmc-set-index { display: flex; flex-direction: column; gap: 2px; padding: 20px 12px 16px 16px; }
-/* The current group is a filled pill: the one lifted surface in the rail, and
-   no accent — the amber is the answers', and the rail is not an answer. */
-.mmc-set-ix {
-  position: relative; text-align: left; padding: 0 12px; border-radius: 6px; border: 0; background: none;
-  color: var(--mmc-dim); font-family: inherit; font-size: calc(13px * var(--mmc-type)); font-weight: 500;
-  cursor: pointer; line-height: 32px; height: 32px;
+.mmc-set-body {
+  display: grid; grid-template-columns: clamp(148px, 15vw, 192px) minmax(0,1fr); flex: 1; min-height: 0;
 }
-.mmc-set-ix:hover { color: var(--mmc-text); background: var(--mmc-wash); }
-.mmc-set-ix[aria-current="true"] { color: var(--mmc-strong); background: var(--mmc-wash-2); }
-.mmc-set-ix[aria-current="true"]::before {
+.mmc-set-category {
+  display: grid; grid-template-columns: clamp(154px, 17vw, 225px) minmax(0,1fr); min-width: 0; min-height: 0;
+}
+.mmc-set-category.is-loading { grid-template-columns: 1fr; }
+.mmc-set-category.is-loading > .mmc-set-section-rail { display: none; }
+.mmc-set-rail { display: flex; flex-direction: column; min-height: 0; }
+.mmc-set-index,.mmc-set-section-index {
+  display: flex; flex-direction: column; gap: 3px; padding: 20px 12px 16px 16px;
+}
+.mmc-set-index { overflow-y: auto; scrollbar-width: thin; }
+.mmc-set-section-rail {
+  min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: thin;
+  border-left: 1px solid var(--mmc-line); background: color-mix(in srgb,var(--mmc-surface) 45%,transparent);
+}
+.mmc-set-section-index { padding-inline: 10px; }
+.mmc-set-all-defaults { display: flex; align-items: center; justify-content: center; gap: 7px;
+  margin: auto 12px 16px 16px; min-height: 34px; flex: none; }
+.mmc-set-ix,.mmc-set-section-link {
+  position: relative; text-align: left; padding: 7px 11px; border-radius: 6px; border: 0; background: none;
+  color: var(--mmc-dim); font-family: inherit; font-size: calc(13px * var(--mmc-type)); font-weight: 500;
+  cursor: pointer; line-height: 1.35; min-height: 32px; overflow-wrap: anywhere; white-space: normal;
+}
+.mmc-set-ix:hover,.mmc-set-section-link:hover { color: var(--mmc-text); background: var(--mmc-wash); }
+.mmc-set-ix[aria-selected="true"] { color: var(--mmc-strong); background: var(--mmc-wash-2); }
+.mmc-set-section-link[aria-selected="true"] {
+  color: var(--mmc-accent); background: color-mix(in srgb,var(--mmc-accent) 12%,transparent);
+}
+.mmc-set-ix[aria-selected="true"]::before {
   content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; border-radius: 1px;
   background: var(--mmc-accent);
 }
-.mmc-set-ix:focus-visible { outline: 2px solid var(--mmc-blue); outline-offset: -2px; }
+.mmc-set-ix:focus-visible,.mmc-set-section-link:focus-visible,.mmc-set-section-select:focus-visible {
+  outline: 2px solid var(--mmc-blue); outline-offset: -2px;
+}
+.mmc-set-section-select {
+  display: none; min-width: 0; width: 100%; padding: 7px 10px;
+  color: var(--mmc-text); background: var(--mmc-surface-2); border: 1px solid var(--mmc-line);
+  border-radius: 7px; font-family: inherit; font-size: calc(13px * var(--mmc-type));
+  font-weight: 500; line-height: 1.35;
+}
 /* The inventory is not a group of settings: a step of air sets it apart. */
 .mmc-set-ix:last-child { margin-top: 20px; }
-.mmc-set-page { overflow-y: auto; min-height: 0; padding: 0 24px 48px; }
+.mmc-set-page { overflow-y: auto; min-width: 0; min-height: 0; padding: 0 24px 48px; border-left: 1px solid var(--mmc-line); }
+.mmc-set-page:focus-visible { outline: 1px solid var(--mmc-blue); outline-offset: -4px; }
 /* A refusal, beside the title: the one place on a page this long that is
    always on screen. */
 .mmc-set-problem { color: var(--mmc-warn); font-size: calc(12px * var(--mmc-type)); line-height: 1.45; flex: 1; }
@@ -50,19 +93,28 @@ export const css = `
    over them. */
 .mmc-set-group { padding: 0; }
 .mmc-set-card { padding: 0; }
-/* The head over a run of rows: small tracked capitals in the text colour, 36
-   of air above and 8 below, the same everywhere. No rule — the air is the
-   separator, and a rule under a head would be two marks for one seam. */
+/* Section titles share the timeline accent and scale with the body text. */
 .mmc-set-card-name {
-  display: flex; align-items: baseline; gap: 10px;
-  color: var(--mmc-dim); font-size: calc(10px * var(--mmc-type)); font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase; line-height: 1;
-  padding: 32px 0 6px; margin: 0 0 6px; border-bottom: 1px solid var(--mmc-line);
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px;
+  color: var(--mmc-accent); font-size: calc(16.9px * var(--mmc-type)); font-weight: 600;
+  letter-spacing: 0; text-transform: none; line-height: 1.25;
+  padding: 40px 0 10px; margin: 0 0 8px; border-bottom: 1px solid var(--mmc-line);
 }
-.mmc-set-group:first-child > .mmc-set-card:first-child > .mmc-set-card-name { padding-top: 18px; }
+.mmc-set-card-name > span:first-child { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.mmc-set-subhead {
+  margin: 14px 0 4px; color: var(--mmc-dim);
+  font-size: calc(11px * var(--mmc-type)); font-weight: 600;
+}
+.mmc-set-card-name > .mmc-set-section-defaults { display: inline-grid; place-items: center; align-self: center;
+  width: 25px; height: 25px; padding: 0; flex: none; color: var(--mmc-dim); }
+.mmc-set-card-name > .mmc-set-section-defaults:hover:not(:disabled) { color: var(--mmc-accent); }
+.mmc-set-card-action { margin-left: auto; align-self: center; }
+.mmc-set-card-action > button { white-space: normal; }
+.mmc-set-group:first-child > .mmc-set-card:first-child > .mmc-set-card-name { padding-top: 22px; }
 .mmc-set-card-under {
   color: var(--mmc-dim); font-weight: 400; letter-spacing: 0; text-transform: none;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: calc(11.5px * var(--mmc-type));
+  max-width: 100%; overflow-wrap: anywhere;
 }
 .mmc-set-card-desc {
   color: var(--mmc-dim); font-size: calc(12px * var(--mmc-type)); line-height: 1.45;
@@ -87,7 +139,7 @@ export const css = `
   align-items: center; min-height: 40px; padding: 0;
 }
 .mmc-set-what { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.mmc-set-name { font-size: calc(13px * var(--mmc-type)); font-weight: 500; color: var(--mmc-text); white-space: nowrap; }
+.mmc-set-name { font-size: calc(13px * var(--mmc-type)); font-weight: 500; color: var(--mmc-text); overflow-wrap: anywhere; }
 /* The reading in force — crf 23, 8 GB, Extracted — at the far right of the
    row, so the readouts stack into one column down the page. */
 .mmc-set-hint {
@@ -95,7 +147,7 @@ export const css = `
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
 }
 .mmc-set-ctl {
-  display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0;
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 12px; min-width: 0;
   justify-self: stretch; min-height: 40px;
 }
 /* A field is the one control that takes the column: it has nothing to be
@@ -108,15 +160,37 @@ export const css = `
 .mmc-set-note .over { color: var(--mmc-warn); }
 .mmc-set-more { grid-column: 2; padding-top: 4px; }
 .mmc-set-more .mmc-set-hint { max-width: 78ch; }
+.mmc-set-sigma-input {
+  color: var(--mmc-text); background: var(--mmc-bg); border: 1px solid var(--mmc-line);
+  border-radius: 12px; font: inherit; line-height: 1.5;
+}
+.mmc-set-sigma-input:focus { outline: 1px solid var(--mmc-accent); outline-offset: 1px; }
+
+.mmc-set-row[data-key="seam_defaults.audio_frames"],
+.mmc-set-row[data-key="seam_defaults.join_match"],
+.mmc-set-row[data-key="seam_defaults.diagnostics"] { margin-top: 8px; }
+.mmc-set-seam-window { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mmc-set-seam-window-slider { display: flex; align-items: center; gap: 12px; }
+.mmc-set-seam-window-slider input { flex: 1; min-width: 48px; accent-color: var(--mmc-accent); }
+.mmc-set-seam-window-slider output { flex: none; color: var(--mmc-text); font-size: calc(12px * var(--mmc-type)); white-space: nowrap; }
 
 /* The answers: one track, one segment pressed. A choice, not a tab — the
    pressed one is a solid amber block with dark text, and that block is the
    only amber on the page besides the rail's mark. The track is a wash with no
    border: the pressed block is the chrome. */
-.mmc-set-seg { display: flex; align-items: center; gap: 8px; }
+.mmc-set-seg { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
 .mmc-set-seg-row {
-  display: inline-flex; gap: 2px; padding: 2px; border-radius: 15px;
+  display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 15px;
   background: var(--mmc-bg); border: 1px solid var(--mmc-line);
+}
+.mmc-set-row[data-key="seam_defaults.video_handoff"] {
+  grid-template-columns: minmax(0, 1fr); gap: 9px; padding: 5px 0 10px;
+}
+.mmc-set-row[data-key="seam_defaults.video_handoff"] .mmc-set-ctl,
+.mmc-set-row[data-key="seam_defaults.video_handoff"] .mmc-set-seg { width: 100%; }
+.mmc-set-row[data-key="seam_defaults.video_handoff"] .mmc-set-seg-row {
+  width: 100%; max-width: 100%; flex-wrap: nowrap; gap: 6px; padding: 0;
+  border: 0; border-radius: 0; background: none;
 }
 .mmc-set-seg-opt {
   display: flex; padding: 0; border: 0; background: none; color: var(--mmc-dim); font-family: inherit;
@@ -133,6 +207,23 @@ export const css = `
 .mmc-set-seg-opt[aria-pressed="true"] .mmc-set-seg-in { background: var(--mmc-surface-3); }
 .mmc-set-seg-opt:focus-visible { outline: none; }
 .mmc-set-seg-opt:focus-visible .mmc-set-seg-in { outline: 2px solid var(--mmc-accent); outline-offset: -2px; }
+/* Distinct pills, rather than a second line inside a single segmented track.
+   On exceptionally narrow screens only the label may reflow inside its pill. */
+.mmc-set-row[data-key="seam_defaults.video_handoff"] .mmc-set-seg-opt {
+  flex: 1 1 auto; min-width: 0; align-items: stretch; white-space: normal;
+}
+.mmc-set-row[data-key="seam_defaults.video_handoff"] .mmc-set-seg-in {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%;
+  height: auto; min-height: calc(30px * var(--mmc-type)); padding: 5px 11px;
+  line-height: 1.4; border: 1px solid var(--mmc-line-2); border-radius: 999px;
+  background: var(--mmc-surface-2); overflow-wrap: anywhere; text-align: center;
+}
+.mmc-set-row[data-key="seam_defaults.video_handoff"] .mmc-set-seg-opt:hover:not(:disabled) .mmc-set-seg-in {
+  border-color: color-mix(in srgb, var(--mmc-accent) 55%, var(--mmc-line-2));
+}
+.mmc-set-row[data-key="seam_defaults.video_handoff"] .mmc-set-seg-opt[aria-pressed="true"] .mmc-set-seg-in {
+  background: var(--mmc-accent); border-color: var(--mmc-accent); color: var(--mmc-accent-ink, #181818);
+}
 .mmc-set-seg-opt:disabled { cursor: default; }
 .mmc-set-seg.off .mmc-set-seg-opt { color: var(--mmc-off); }
 .mmc-set-seg.off .mmc-set-seg-opt[aria-pressed="true"] { color: var(--mmc-dim); }
@@ -227,16 +318,31 @@ export const css = `
 .mmc-neural-verdict.ok { color: var(--mmc-accent); }
 .mmc-neural-verdict.bad { color: var(--mmc-warn); }
 
-/* Narrow: the index turns into a row of presses above the page, and a row's
-   control drops under its name. */
+@media (max-width: 1050px) {
+  .mmc-set-category { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }
+  .mmc-set-category.is-loading { grid-template-rows: minmax(0,1fr); }
+  .mmc-set-section-rail { padding: 9px 14px; border-bottom: 1px solid var(--mmc-line); }
+  .mmc-set-section-index { display: none; }
+  .mmc-set-section-select { display: block; }
+}
 @media (max-width: 720px) {
-  .mmc-set-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .mmc-set-index { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--mmc-line); padding: 10px 12px; }
+  .mmc-set-body { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }
+  .mmc-set-rail { flex-direction: row; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--mmc-line); }
+  .mmc-set-index { flex: 1 1 auto; flex-direction: row; flex-wrap: wrap; padding: 6px 8px; }
+  .mmc-set-all-defaults { flex: none; margin: 4px 12px 8px auto; }
   .mmc-set-ix:last-child { margin-top: 0; margin-left: auto; }
-  .mmc-set-row, .mmc-set-dest { grid-template-columns: 1fr; }
-  .mmc-set-ctl { justify-self: start; max-width: 100%; }
-  .mmc-set-seg-row { max-width: 100%; flex-wrap: wrap; }
-  .mmc-set-note { grid-column: 1; }
+  .mmc-set-section-rail,.mmc-set-page { border-left: 0; }
+  .mmc-set-page { padding-inline: 14px; }
+  .mmc-set-row, .mmc-set-dest { grid-template-columns: minmax(0,1fr); }
+  .mmc-set-ctl { justify-content: flex-start; max-width: 100%; }
+  .mmc-set-seg-row { box-sizing: border-box; max-width: 100%; }
+  .mmc-set-seg-opt { min-width: 0; max-width: 100%; white-space: normal; }
+  .mmc-set-seg-in {
+    display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%;
+    height: auto; min-height: calc(26px * var(--mmc-type)); padding-block: 4px;
+    line-height: 1.35; overflow-wrap: anywhere; text-align: center;
+  }
+  .mmc-set-note,.mmc-set-more { grid-column: 1; }
   .mmc-set-dest .mmc-out-problem, .mmc-set-dest .mmc-out-tokens { grid-column: 1; }
 }
 
@@ -287,4 +393,42 @@ export const css = `
   .mmc-zone-row { grid-template-columns: 1fr auto; }
   .mmc-zone-what { grid-column: 1 / -1; }
 }
+
+/* Selected seam guidance has its own quiet reading surface. */
+.mmc-seam-explanation {
+  margin: 14px 0 4px; padding: 12px 14px 13px;
+  border-top: 1px solid color-mix(in srgb, var(--mmc-accent) 23%, var(--mmc-line));
+  border-left: 2px solid color-mix(in srgb, var(--mmc-accent) 35%, var(--mmc-line));
+  border-radius: 0 0 10px 4px;
+  background: color-mix(in srgb, var(--mmc-surface-2) 94%, var(--mmc-accent) 6%);
+  color: var(--mmc-text); min-width: 0;
+}
+.mmc-seam-explanation-title {
+  margin: 0 0 7px; color: var(--mmc-strong);
+  font-size: calc(11.5px * var(--mmc-type)); font-weight: 600; line-height: 1.5;
+}
+.mmc-seam-explanation-line {
+  margin: 5px 0 0; color: var(--mmc-dim);
+  font-size: calc(11px * var(--mmc-type)); line-height: 1.6; overflow-wrap: anywhere;
+}
+.mmc-set-card[data-seam-group] .mmc-seam-explanation { margin-top: 15px; }
+.mmc-set-card[data-seam-group="audio"] .mmc-set-card-foot { padding-top: 10px; }
+
+/* Prerequisites are separate from ordinary guidance, in every option surface. */
+.mmc-option-restriction {
+  box-sizing: border-box; display: block; min-width: 0; max-width: 100%;
+  margin: 8px 0 0; padding: 7px 10px;
+  border-left: 2px solid color-mix(in srgb, var(--mmc-warn) 65%, transparent);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--mmc-warn) 5%, transparent);
+  color: var(--mmc-warn); font-size: calc(11.5px * var(--mmc-type));
+  line-height: 1.55; white-space: normal; overflow-wrap: anywhere;
+}
+.mmc-option-restriction > strong { color: inherit; font: inherit; font-weight: 700; }
+.mmc-set-row > .mmc-option-restriction { grid-column: 1 / -1; }
+.mmc-vsa-field > .mmc-option-restriction { flex-basis: 100%; }
+.mmc-seam-explanation > .mmc-option-restriction { margin-top: 9px; }
+.mmc-tl-problem > .mmc-option-restriction { margin-top: 0; flex: 1; }
+.mmc-storyboard-guidance > .mmc-option-restriction { margin-top: 0; }
+.mmc-set-note .over, .mmc-set-dest .mmc-out-problem { color: var(--mmc-warn); font-weight: 700; }
 `;

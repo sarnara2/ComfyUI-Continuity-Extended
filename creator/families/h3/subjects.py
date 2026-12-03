@@ -79,7 +79,7 @@ SENDS = ("pictures", "saved", "words")
 # shapes can never be confused for one another by eye or by pattern.
 HANDLE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,31}$")
 
-# A vocal event, as the prompt box writes one: `(S@anna)`, `(S@anna,@ben)`.
+# A vocal event can name cast or a pictured reference: `(S@anna,@ref-1)`.
 #
 # The handle rather than a literal `(S1)`, because the number is not the user's
 # to know. It is allocated in cast order — see `speakers` — so reordering the
@@ -89,8 +89,30 @@ HANDLE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,31}$")
 # wrong mouth moving.
 #
 # The shape cannot occur in prose: `(S@` is not something anyone writes.
-SPEAKER_RE = re.compile(
-    r"\(S(@[A-Za-z][A-Za-z0-9_]{0,31}(?:\s*,\s*@[A-Za-z][A-Za-z0-9_]{0,31})*)\)")
+_SPEAKER_HANDLE = r"@(?:[A-Za-z]+-\d+|[A-Za-z][A-Za-z0-9_]{0,31})"
+SPEAKER_RE = re.compile(rf"\(S({_SPEAKER_HANDLE}(?:\s*,\s*{_SPEAKER_HANDLE})*)\)")
+NARRATOR_RE = re.compile(r"\(S#narrator\)")
+COMPLETE_DIALOGUE_RE = re.compile(r"<d>(?:(?!</?d>)[\s\S])*</d>")
+
+
+def prose_matches(pattern, text):
+    """Find prompt syntax outside complete dialogue, using source offsets."""
+    start = 0
+    for dialogue in COMPLETE_DIALOGUE_RE.finditer(text):
+        yield from pattern.finditer(text, start, dialogue.start())
+        start = dialogue.end()
+    yield from pattern.finditer(text, start)
+
+
+def substitute_prose(pattern, replacement, text):
+    if "<d>" not in text:
+        return pattern.sub(replacement, text)
+    chunks, start = [], 0
+    for match in prose_matches(pattern, text):
+        chunks.extend((text[start:match.start()], replacement(match)))
+        start = match.end()
+    chunks.append(text[start:])
+    return "".join(chunks)
 
 
 def _spoken(match):
@@ -158,7 +180,7 @@ class Subject:
     a dataclass so the optional halves can carry their own docstrings."""
 
     __slots__ = ("handle", "sources", "takes", "description", "usage_rules", "features",
-                 "motion", "voice", "replaces", "replaces_what", "marker",
+                 "motion", "voice", "voices", "replaces", "replaces_what", "marker",
                  "seeded", "notes", "triggers", "loras", "wears", "send", "replacement_reference_only")
 
     def __init__(self, handle, sources, takes="person", description="",
@@ -178,7 +200,10 @@ class Subject:
         # held one handle, hanging the second on them evicted the first (#72).
         # A string is still read (`parse`), as the one-element list it meant.
         self.motion = tuple(motion or ())
-        self.voice = voice                 # an audio reference that is its voice
+        self.voices = tuple(dict.fromkeys(_handles(voice)))
+        # The primary scalar remains readable by older integrations. Internal
+        # compilation and persistence use all voices; none is silently replaced.
+        self.voice = self.voices[0] if self.voices else None
         # The references identifying who it stands in for. A tuple, because one
         # person can occupy the same role in several clips — a medium shot and a
         # close-up of the same scene is the ordinary case, and while this held a
@@ -303,10 +328,15 @@ class Subject:
         return out
 
     @property
+    def voice_data(self):
+        """Legacy-compatible JSON: one handle stays scalar, several stay a list."""
+        return list(self.voices) if len(self.voices) > 1 else self.voice
+
+    @property
     def files(self):
         """Every asset handle this subject claims, in citation order."""
         out = list(self.sources)
-        for extra in (*self.motion, self.voice):
+        for extra in (*self.motion, *self.voices):
             if extra and extra not in out:
                 out.append(extra)
         return out
@@ -349,7 +379,7 @@ def parse(raw, family=None):
 
         sources = [str(h).strip() for h in (item.get("from") or []) if str(h).strip()]
         motion = _handles(item.get("motion"))
-        voice = str(item.get("voice") or "").strip() or None
+        voice = _handles(item.get("voice"))
         # A string or a list of them. The scalar form is every blob written
         # before a person could stand in for somebody twice, and it is read as
         # the one-element list it always meant — the alternative is a migration
@@ -614,7 +644,7 @@ def citation_re(cast):
     if not cast:
         return None
     names = sorted((s.handle for s in cast), key=len, reverse=True)
-    return re.compile(r"@(" + "|".join(re.escape(n) for n in names) + r")\b")
+    return re.compile(r"@(" + "|".join(re.escape(n) for n in names) + r")(?![\w-])")
 
 
 def cited(cast, texts):
@@ -629,7 +659,7 @@ def cited(cast, texts):
         return []
     found = set()
     for text in texts:
-        found.update(pattern.findall(str(text or "")))
+        found.update(match[1] for match in prose_matches(pattern, str(text or "")))
     return [s for s in cast if s.handle in found]
 
 
@@ -664,7 +694,7 @@ def here(cast, assets):
     for subject in cast:
         keep = [h for h in subject.sources if h in present]
         motion = tuple(h for h in subject.motion if h in present)
-        voice = subject.voice if subject.voice in present else None
+        voice = tuple(handle for handle in subject.voices if handle in present)
         replaces = tuple(h for h in subject.replaces if h in present)
         if not keep and not motion and not replaces and not subject.description \
                 and not _described(subject.features) and not subject.lora_words:
@@ -675,7 +705,7 @@ def here(cast, assets):
                 f"out of this shot's prompt"
             )
         if (len(keep) == len(subject.sources) and motion == subject.motion
-                and voice == subject.voice and replaces == subject.replaces):
+                and voice == subject.voices and replaces == subject.replaces):
             out.append(subject)
             continue
         out.append(Subject(
@@ -761,11 +791,11 @@ def check(cast, assets):
                     f"about one moment of the target video, not a reference "
                     f"somebody is made of"
                 )
-        if subject.voice:
-            asset = by_handle[subject.voice]
+        for voice_handle in subject.voices:
+            asset = by_handle[voice_handle]
             if not _is_audio(asset):
                 raise SubjectError(
-                    f"@{subject.handle}'s voice is @{subject.voice}, which is "
+                    f"@{subject.handle}'s voice is @{voice_handle}, which is "
                     f"a {asset.kind} — a voice reference is audio"
                 )
         # The clip somebody is replaced *in* is not one of `files`: its own
@@ -817,15 +847,15 @@ def speaking(texts):
     """
     out = []
     for text in texts:
-        for match in SPEAKER_RE.finditer(str(text or "")):
+        for match in prose_matches(SPEAKER_RE, str(text or "")):
             for handle in _spoken(match):
                 if handle not in out:
                     out.append(handle)
     return out
 
 
-def speakers(cast, texts=()):
-    """handle -> `S1`… for the subjects that vocalise, in cast order.
+def speakers(cast, texts=(), picture_labels=()):
+    """Assign vocal IDs in cast order, then by first cue for direct picture speakers.
 
     A subject vocalises if a voice reference is bound to them — §2.3's
     voice-timbre line names a target speaker, so the binding is itself the claim
@@ -837,15 +867,34 @@ def speakers(cast, texts=()):
     video, which nothing here can know. Cast order is the substitute, and it is
     the user's to set: move Anna above Ben and Anna becomes S1.
     """
-    heard = set(speaking(texts))
+    texts = tuple(texts)
+    heard = dict.fromkeys(speaking(texts))
     out = {}
     for subject in cast:
         if subject.voice or subject.handle in heard:
             out[subject.handle] = f"S{len(out) + 1}"
+    next_id = len(out) + 1
+    picture_ids = {}
+    for handle in heard:
+        if handle in picture_labels and handle not in out:
+            label = picture_labels[handle]
+            if label not in picture_ids:
+                picture_ids[label] = f"S{next_id}"
+                next_id += 1
+            out[handle] = picture_ids[label]
+    if any(any(prose_matches(NARRATOR_RE, text)) for text in texts):
+        # A narrator is a vocal identity, never an invented cast member or
+        # image reference. Respect manually imported numeric speaker IDs too.
+        numeric = re.compile(r"\(S\d+(?:\s*,\s*S?\d+)*\)")
+        reserved = {int(n) for text in texts for marker in prose_matches(numeric, text)
+                    for n in re.findall(r"\d+", marker[0])}
+        while next_id in reserved:
+            next_id += 1
+        out["#narrator"] = f"S{next_id}"
     return out
 
 
-def substitute_speakers(text, subject_labels, ids):
+def substitute_speakers(text, speaker_labels, ids):
     """Replace every `(S@anna)` with the guide's own two-label speaker form.
 
     Section 5.4 keeps the two apart on purpose: `<Subject N>` identifies the
@@ -866,14 +915,21 @@ def substitute_speakers(text, subject_labels, ids):
         handles = _spoken(match)
         for handle in handles:
             if handle not in ids:
+                if "-" in handle:
+                    raise SubjectError(f"@{handle} speaks here, but no such picture reference is sent")
                 raise SubjectError(
                     f"@{handle} speaks here, but nobody by that name is in the "
                     f"cast — cast them, or take the line out"
                 )
-        who = _english([subject_labels[h] for h in handles])
-        return f"{who} ({','.join(ids[h] for h in handles)})"
+        voices = {ids[handle]: speaker_labels[handle] for handle in handles}
+        return f"{_english(list(voices.values()))} ({','.join(voices)})"
 
-    return SPEAKER_RE.sub(one, text)
+    result = substitute_prose(SPEAKER_RE, one, text)
+    def narrator(match):
+        if "#narrator" not in ids:
+            raise SubjectError("the narrator has no speaker identity")
+        return f"Narrator ({ids['#narrator']})"
+    return substitute_prose(NARRATOR_RE, narrator, result)
 
 
 def claimed(cast):
@@ -987,7 +1043,7 @@ def bound_text(text, bindings):
     names = sorted(bindings, key=len, reverse=True)
     pattern = re.compile(r"(?<![\w@])@(" + "|".join(re.escape(name) for name in names)
                          + r")(?![\w-])")
-    return pattern.sub(lambda match: bindings[match.group(1)], text)
+    return substitute_prose(pattern, lambda match: bindings[match[1]], text)
 
 
 def _cite(handles, asset_labels, notes=None):
@@ -1097,12 +1153,12 @@ def definitions(cast, asset_labels, extra_lines=(), ids=None, reference_annotati
         # The audio line is the guide's own form, and it carries the speaker ID
         # rather than the subject line doing it: section 2.3 binds a voice
         # reference to a target speaker there.
-        if subject.voice:
+        for voice_handle in subject.voices:
             speaker = voices[subject.handle]
-            explicit = any(row["handle"] == subject.voice and row.get("usage_rules")
+            explicit = any(row["handle"] == voice_handle and row.get("usage_rules")
                            for row in reference_annotations)
             lines.append(
-                f"{_cite([subject.voice], asset_labels)} is the voice-timbre "
+                f"{_cite([voice_handle], asset_labels)} is the voice-timbre "
                 f"reference for {label} ({speaker})" +
                 ("." if explicit else ", and its own words and background sound are not copied.")
             )
@@ -1329,12 +1385,12 @@ def retention(cast, asset_labels, body, identification_handles=(), scopes=None,
             lines.append(f"{head}: {subject.relationship} - "
                          + (prefix + "\n" if prefix else "") + said + ".")
 
-        if subject.voice:
-            voice_label = _cite([subject.voice], asset_labels)
-            rules = [row for row in reference_annotations if row["handle"] == subject.voice
+        for voice_handle in subject.voices:
+            voice_label = _cite([voice_handle], asset_labels)
+            rules = [row for row in reference_annotations if row["handle"] == voice_handle
                      and row.get("usage_rules")]
             remaining = (_remaining_windows(target_scopes.get(subject.handle) or
-                                            target_scopes.get(subject.voice, ()),
+                                            target_scopes.get(voice_handle, ()),
                          [window for row in rules for window in row["intervals"]])
                          if rules and all(row["intervals"] for row in rules) else [])
             if not rules or remaining:

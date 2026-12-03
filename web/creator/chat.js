@@ -1,3 +1,8 @@
+import { unwrapTechniques } from "./technique-syntax.js";
+import { removeReferenceFiles } from "./delete-choice.js";
+import { referenceMediaPaths } from "./reference-files.js";
+import { localizeDiagnostic } from "./server-messages.js";
+import { markdown } from "./markdown.js";
 // The chat room: ask for a picture or a shot, then ask for changes.
 //
 // The other tools in this pack are benches — a subject on the glass and dials
@@ -40,29 +45,30 @@ import { el, icon, mark, spinner, dragsFiles, mountOverlay, keepScroll, placeNea
 import { openChoicePopover, openAspectPopover, edgeSlider, aspectGlyph } from "./pills.js";
 import { seedPill, seedMarkBits } from "./sampling.js";
 import { rulesFor, resolveCanvas } from "./canvas.js";
-import { resolvedPreStage, PRESTAGE_CANVAS_MULTIPLE, PRESTAGE_MIN_EDGE, PRESTAGE_MAX_EDGE,
-         PRESTAGE_DEFAULT_EDGE } from "./state.js";
+import { resolvedPreStage, preStageCanvas, preStageEdgeFor, PRESTAGE_DEFAULT_EDGE } from "./state.js";
 import { openPicker } from "./picker.js";
 import { loadLoraPrefs, outputUrl, upload, uiSetting, patchSettings, primeSettings,
-         viewUrl } from "./api.js";
+         viewUrl, download } from "./api.js";
+import { outputReference } from "./output-path.js";
 import { settings as refinerSettings, chosenModel, listSkills } from "./refine.js";
 import { openThinker, thinkerName } from "./chatmodel.js";
 import { openWeightsPopover, adoptWeights, rememberedWeights } from "./models.js";
 import { PreStageRow } from "./prestage.js";
 import { FAMILIES, STILL_ARCHES, VIDEO_FAMILIES, DEFAULT_VIDEO_FAMILY, DEFAULT_STILL_ARCH, DEFAULT_EDIT_FAMILY,
          videoFamily, stillFamily } from "./manifest.js";
-import { run, watch as watchQueue, promptQueueState, cancelPrompt } from "./queue.js";
+import { run, watch as watchQueue, promptQueueState, cancelPrompt, isHunterRaylightPreview } from "./queue.js";
 import { openLoupe } from "./loupe.js";
 import { FirstRun, freshSetup, scanMachine } from "./chatsetup.js";
 import { Sync, PICTURE_ARCHES, EDIT_ARCHES } from "./chatnode.js";
-import { pinsFor } from "./loras.js";
+import { pinsFor, setPinEnabled, watchPins, loraBase } from "./loras.js";
 import * as S from "./state.js";
 import { castIntoPiece } from "./presets.js";
 import { styleCastMember } from "./presetlib.js";
 import { PromptBox } from "./prompt.js";
 import { listChats, loadChat, saveChat, renameChat, deleteChat, newId, pack, groupByDay,
-         coverOf } from "./chatstore.js";
-import { t } from "./i18n.js";
+         coverOf, packPiece, unpackPiece } from "./chatstore.js";
+import * as D from "./director.js";
+import { t, uiLocale } from "./i18n.js";
 import { api } from "../../../scripts/api.js";
 
 /** Where a pasted or dropped file lands. Its own shelf under the input folder,
@@ -90,7 +96,7 @@ const EXCHANGES = 5;
  *  comes back as the route's own `{error}` or `{problem}` and is already a
  *  bubble by the time a card exists. */
 const CARD_EVENTS = ["progress_state", "b_preview_with_metadata", "b_preview",
-                     "kj_preview_override", "executed", "execution_error",
+                     "kj_preview_override", "mmc_preview", "executed", "execution_error",
                      "execution_interrupted"];
 
 /** Whether the sidebar is open, per browser. A choice about the window
@@ -102,6 +108,9 @@ const SIDE_KEY = "continuity-chat-side";
  *  transcript does, and `pack` drops the steps, so a save that compares
  *  before writing costs a `stringify` per tick and a write per turn. */
 const SAVE_AFTER = 600;
+
+/** What runs an approved plan when said in the composer instead of pressed. */
+const RUN_WORDS = /^(?:\/run|run it|run|go)[.!]?$/i;
 
 /**
  * The conversation, for the life of the page.
@@ -122,6 +131,11 @@ const state = {
   // for the life of the page even after it scrolls out of the ledger block.
   counts: { pic: 0, clip: 0, snd: 0 },
   turn: 0,
+  // Where the conversation was taken back and said again — see "versions"
+  // below. Each is `{index, versions, at}`: the place in `messages` it split
+  // at, every continuation from there, and which one is on screen (its slot
+  // holds null; the live one is `messages` itself).
+  forks: [],
   // The chat's own piece: who is cast here and the files they are built
   // from. Everything else a render needs — the family, the row, the stack —
   // is assembled from the rail and the LoRA pins when it is asked for, so
@@ -130,6 +144,10 @@ const state = {
   rail: null,
   railTouched: false,
   busy: false,
+  // The composer's Plan switch: the next message is a brief for a whole
+  // piece rather than a turn (`director.js`). The page's, not the chat's —
+  // it says how the next message is sent, not what the conversation is.
+  planning: false,
   // How far into its reply a queued turn is, as the refine button's token
   // counter. On the state rather than on the room for the same reason
   // everything else here is: the turn outlives the overlay.
@@ -168,7 +186,8 @@ const home = () => {
     state.chat = { id: newId(), title: "", created: Date.now() };
   }
   return { messages: state.messages, ledger: state.ledger, strip: state.strip,
-           counts: state.counts, chat: state.chat, piece: state.piece, turn: state.turn };
+           counts: state.counts, chat: state.chat, piece: state.piece, turn: state.turn,
+           forks: state.forks };
 };
 
 /** Whether the sidebar starts open: what was chosen last, else the width. */
@@ -190,6 +209,8 @@ function setSide(on) {
 
 /** The room, or null. One at a time: it is the room. */
 let open = null;
+let roomSelection = 0;
+const composerDrafts = new Map();
 
 /**
  * Repaint whatever is on screen, if anything is.
@@ -228,7 +249,7 @@ async function saveNow(where = home()) {
   const line = await saveChat(where.chat, where);
   if (!line) return; // Its render finished after the conversation was deleted.
   where.chat.title = line.title;
-  if (current) lastWritten = body;
+  if (where.messages === state.messages) lastWritten = body;
   state.index = [line, ...state.index.filter((entry) => entry.id !== line.id)];
   open?.paintSide();
   open?.paintBar();
@@ -252,10 +273,17 @@ async function readIndex() {
 
 /** Start over: the current conversation is on the shelf already (or was
  *  nothing), and the room opens on the question. */
-function newChat() {
+async function newChat() {
   if (state.busy) return;
+  const selection = ++roomSelection;
   clearTimeout(saveTimer);
-  saveNow().catch(report);
+  try {
+    await saveNow();
+  } catch (error) {
+    if (selection === roomSelection) report(error);
+    return;
+  }
+  if (selection !== roomSelection) return;
   reset();
   open?.paint();
   open?.box.root.focus();
@@ -263,12 +291,15 @@ function newChat() {
 
 /** The room on the question again, writing nothing. */
 function reset() {
+  roomSelection++;
+  open?.leaveComposer();
   clearTimeout(saveTimer);
   state.messages = [];
   state.ledger = [];
   state.strip = [];
   state.counts = { pic: 0, clip: 0, snd: 0 };
   state.turn = 0;
+  state.forks = [];
   state.piece = { subjects: [], assets: [] };
   state.chat = null;
   state.error = null;
@@ -286,39 +317,69 @@ function reset() {
  * running, it is watched again; gone, it says so.
  */
 async function openSaved(id) {
-  if (state.busy || state.chat?.id === id) return;
+  if (state.busy) return;
+  const selection = ++roomSelection;
+  if (state.chat?.id === id) return;
   clearTimeout(saveTimer);
-  await saveNow().catch(report);
   let body;
   try {
+    await saveNow();
+    if (selection !== roomSelection) return;
     body = await loadChat(id);
   } catch (error) {
-    return report(error);
+    if (selection === roomSelection) report(error);
+    return;
   }
+  if (selection !== roomSelection) return;
   const line = state.index.find((entry) => entry.id === id);
   if (!body) {
     state.error = t("That chat is no longer on the shelf.");
     state.index = state.index.filter((entry) => entry.id !== id);
     return open?.paint();
   }
+  open?.leaveComposer();
   state.messages = body.messages;
   state.ledger = body.ledger;
   state.strip = body.strip;
   state.counts = body.counts;
   state.turn = body.turn;
+  state.forks = body.forks;
   state.piece = body.piece ?? { subjects: [], assets: [] };
+  normalizeSavedReferences(body);
   state.chat = { id, title: line?.title ?? "", created: line?.created ?? Date.now() };
+  open?.restoreComposer();
   state.error = null;
   state.editing = null;
   state.confirming = null;
   lastWritten = JSON.stringify(pack(home()));
   for (const message of state.messages) {
-    if (message.card?.state === "left") settle(message.card, home());
+    // A run's clips are the run's to say: after a restart the queue's history
+    // is empty, and a clip the run landed would be called lost here.
+    if (message.card?.state === "left" && !message.card.run) settle(message.card, home());
   }
+  catchUp();
   if (open) {
     open.paint();
     open.log.scrollTop = open.log.scrollHeight;
     open.box.root.focus();
+  }
+}
+
+/** Keep explicit references from every saved version when migrating old chats. */
+function normalizeSavedReferences(saved) {
+  const homes = [saved];
+  for (let i = 0; i < homes.length; i += 1) {
+    for (const fork of homes[i].forks ?? []) {
+      homes.push(...fork.versions.filter(Boolean));
+    }
+  }
+  const prompt = homes.flatMap((where) => where.messages ?? []).map((message) =>
+    [message.text, message.say, message.action ? JSON.stringify(message.action) : ""]
+      .filter(Boolean).join("\n")).join("\n");
+  const soundscape = homes.flatMap((where) => where.ledger ?? [])
+    .map((entry) => entry.text ?? "").join("\n");
+  for (const where of homes) {
+    if (where.piece) S.normalizeReferenceOwners({ ...where.piece, prompt, soundscape });
   }
 }
 
@@ -367,6 +428,7 @@ async function settle(card, where, removed = false) {
 function fail(card, message) {
   card.state = "failed";
   card.error = message;
+  prepFailed(card);
   notify();
 }
 
@@ -421,6 +483,10 @@ function defaultRail() {
     // How long a reply may run, in tokens — a plan line and one object, so
     // far below the refiner's rewrite budget. Mirrors `chat.REPLY_TOKENS`.
     reply_tokens: 1024,
+    // How many model calls Director plans a piece in: "small", one decision
+    // a call, which holds on every model; or "large", two calls, for a model
+    // that can carry a whole brief at once (`director_calls.STEPS`).
+    plan_steps: "small",
     // A file under the node's skills/ folder, appended to the room's own
     // prompting. Only ever appended — the room's reply contract is what turns
     // an answer into a render, so replacing it would leave nothing to queue.
@@ -476,6 +542,15 @@ function nextHandle(media, where = home()) {
   return `${prefix}-${where.counts[prefix]}`;
 }
 
+/** A handle taken off the counter earlier (a Director run reserves its clips'
+ *  when Run is pressed), with the counter made sure to be past it — a chat
+ *  catching up in another browser never saw the reservation. */
+function reserved(handle, where) {
+  const [prefix, number] = String(handle).split("-");
+  where.counts[prefix] = Math.max(where.counts[prefix] ?? 0, Number(number) || 0);
+  return handle;
+}
+
 /**
  * Add one made or uploaded thing to the ledger. -> its entry.
  *
@@ -484,11 +559,212 @@ function nextHandle(media, where = home()) {
  * describe it. Nothing else travels — pixels never enter the model's context,
  * which is what makes the handle the load-bearing part.
  */
-function remember({ media, kind, aspect, filename, text, turn = state.turn }, where = home()) {
-  const entry = { handle: nextHandle(media, where), kind, aspect: aspect || "",
+function remember({ media, kind, aspect, filename, text, turn = state.turn, handle = null }, where = home()) {
+  const entry = { handle: handle ? reserved(handle, where) : nextHandle(media, where), kind, aspect: aspect || "",
                   turn, filename, text: text || "" };
   where.ledger.push(entry);
   return entry;
+}
+
+// ---- versions -----------------------------------------------------------------
+//
+// Taking a message back and saying it again, or asking for a reply again, used
+// to cut the conversation there: everything after went, the ledger lines and
+// the strip with it, and the renders were left in the output folder with
+// nothing pointing at them. Now the cut is kept. What followed becomes one
+// version of the conversation from that point, the new answer another, and
+// the transcript shows one at a time with a way to step between them (the
+// row under the message that changed — see `Room.versionsRow`).
+//
+// Only the version on screen is the conversation: it is what `forServer`
+// sends and what the ledger offers, so a picture made in a version you
+// stepped away from is never cited by the model. A version takes with it the
+// ledger lines made on its turns, the strip as it left it, its turn counter
+// and the splits further down it; handles are never reused, so putting one
+// back can collide with nothing.
+//
+// Everything here works on the live arrays in place. A render in flight holds
+// on to them (`home`) and files its picture into them when it lands; a
+// replaced array would take the picture somewhere nobody draws. A split above
+// a render in flight is refused (`Room.cuttable`), so a render never lands in
+// a version that is not on screen.
+
+/** The first turn a stretch of the transcript was said on, or null. */
+function firstTurn(messages) {
+  const turns = messages.map((message) => message.turn ?? message.card?.turn).filter(Boolean);
+  return turns.length ? Math.min(...turns) : null;
+}
+
+/** Keep only what `keep` passes, in the same array. */
+function keepIn(list, keep) {
+  const kept = list.filter(keep);
+  list.splice(0, list.length, ...kept);
+}
+
+/** Lift the conversation from `index` on off the live state, with what was
+ *  made in it. -> the version, ready to be kept or put back. */
+function takeTail(index) {
+  const messages = state.messages.splice(index);
+  const forks = state.forks.filter((fork) => fork.index > index);
+  keepIn(state.forks, (fork) => fork.index <= index);
+  const version = { messages, ledger: [], strip: [...state.strip], turn: state.turn, forks,
+                    piece: JSON.parse(JSON.stringify(packPiece(state.piece))) };
+  const first = firstTurn(messages);
+  if (first !== null) {
+    version.ledger = state.ledger.filter((entry) => entry.turn >= first);
+    keepIn(state.ledger, (entry) => entry.turn < first);
+    const kept = new Set(state.ledger.map((entry) => entry.handle));
+    keepIn(state.strip, (segment) => kept.has(segment.chat_handle));
+    state.turn = first - 1;
+  }
+  return version;
+}
+
+/** Put a kept version back on the end of the live state. */
+function putTail(version) {
+  state.messages.push(...version.messages);
+  // By handle: an edit re-attaches a message's files under the handles they
+  // had, so the same line can be on both sides of a switch.
+  const have = new Set(state.ledger.map((entry) => entry.handle));
+  state.ledger.push(...version.ledger.filter((entry) => !have.has(entry.handle)));
+  state.strip.splice(0, state.strip.length, ...version.strip);
+  state.turn = version.turn;
+  state.forks.push(...version.forks);
+  if (version.piece) {
+    // A render earlier on the live transcript still holds this piece in its
+    // home. Restore in place so its eventual save keeps the selected version.
+    const restored = unpackPiece(version.piece);
+    for (const key of ["subjects", "assets", "translations", "translation_ui"]) {
+      if (Object.hasOwn(restored, key)) state.piece[key] = restored[key];
+      else delete state.piece[key];
+    }
+  }
+}
+
+/** Keep everything from `index` on as a version, and leave the place empty
+ *  for the next one. Nothing to keep past the end, so nothing happens there. */
+function branch(index) {
+  if (index >= state.messages.length) return;
+  let fork = state.forks.find((entry) => entry.index === index);
+  if (!fork) {
+    fork = { index, versions: [null], at: 0 };
+    state.forks.push(fork);
+  }
+  fork.versions[fork.at] = takeTail(index);
+  fork.versions.push(null);
+  fork.at = fork.versions.length - 1;
+}
+
+/** Show version `to` of a split. The one on screen is kept in its place —
+ *  unless it is empty (an ask that failed, a message never sent), which is
+ *  not a version of anything and is dropped. */
+function switchTo(fork, to) {
+  const live = takeTail(fork.index);
+  if (live.messages.length) {
+    fork.versions[fork.at] = live;
+  } else {
+    fork.versions.splice(fork.at, 1);
+    if (to > fork.at) to -= 1;
+  }
+  putTail(fork.versions[to]);
+  fork.versions[to] = null;
+  fork.at = to;
+  if (fork.versions.length < 2) keepIn(state.forks, (entry) => entry !== fork);
+  // A version kept while one of its renders was mid-flight on a reload comes
+  // back the way a reopened chat does: asked about against the queue.
+  for (const message of state.messages.slice(fork.index)) {
+    if (message.card?.state === "left") settle(message.card, home());
+  }
+}
+
+/** The plan the server answered, with the render records the plan has now:
+ *  renders land while a request is away, so the records are the ones on
+ *  `now`, less any the server took off what was `sent` (an entity recast as
+ *  somebody cited loses its sheet; a replan drops the old shots' clips). */
+function withLanded(now, sent, answered) {
+  const renders = { ...(now.renders ?? {}) };
+  for (const id of Object.keys(sent.renders ?? {})) if (!(id in (answered.renders ?? {}))) delete renders[id];
+  return { ...answered, renders };
+}
+
+/** The room's one line after a plan turn: what moved, said in the card's
+ *  own words — beats and shots by their number on the card as it was. */
+function turnWords(result, sent) {
+  if (result.act === "say") return result.say || "";
+  const doc = result.plan;
+  if (result.act === "replan") {
+    return t("Planned again: “{title}”, {seconds} seconds in {count} shots.",
+             { title: doc.title, seconds: doc.seconds, count: doc.shots.length });
+  }
+  const row = result.row ?? "";
+  const entity = doc.entities.find((e) => e.id === row);
+  if (result.recast && entity) {
+    return t("@{name} is now played by @{cast}, as they are in the cast.", { name: entity.name, cast: result.recast });
+  }
+  if (entity) return t("Changed @{name}.", { name: entity.name });
+  const beat = sent.beats.findIndex((b) => b.id === row);
+  if (beat >= 0) return t("Changed beat {n}.", { n: beat + 1 });
+  const was = sent.shots.findIndex((s) => s.id === row) + 1;
+  const now = doc.shots.findIndex((s) => s.id === row) + 1;
+  if (result.act === "add") return t("Added shot {n}.", { n: now });
+  if (result.act === "move") {
+    return was === now ? t("Shot {n} stays where it is.", { n: now })
+                       : t("Shot {was} is now shot {now}.", { was, now });
+  }
+  if (result.act === "remove") {
+    const gone = sent.beats.findIndex((b) => b.id === row) + 1;
+    if (gone) return t("Removed beat {n} and its shots.", { n: gone });
+    const beats = sent.beats.length - doc.beats.length;
+    return beats ? t("Removed shot {n}, and its beat with it.", { n: was }) : t("Removed shot {n}.", { n: was });
+  }
+  if (was) return t("Changed shot {n}.", { n: was });
+  return t("Changed the title, length or look.");
+}
+
+/** The message holding the chat's plan, or null. A chat holds one live plan:
+ *  the newest. A card whose plan a later brief replaced is drawn as a record
+ *  and cannot be changed (`director.js`). */
+function livePlan(messages = state.messages) {
+  // A plan the room made unasked and the person turned down for one clip
+  // stays in the transcript as a record, and is nobody's plan.
+  return messages.findLast((message) => message.plan?.doc && !message.plan.dropped) ?? null;
+}
+
+/** Every message the chat holds: the transcript on screen, and every
+ *  version of it the person stepped away from (`branch`). */
+function everyMessage() {
+  const out = [...state.messages];
+  const walk = (forks) => {
+    for (const fork of forks ?? []) {
+      for (const version of fork.versions ?? []) {
+        if (!version) continue;
+        out.push(...(version.messages ?? []));
+        walk(version.forks);
+      }
+    }
+  };
+  walk(state.forks);
+  return out;
+}
+
+/** The subject's existing Director sheets, including sheets from older plan versions. */
+function directorSheetHandles(subject, piece) {
+  const handles = new Set(subject.from ?? []);
+  if (!handles.size) return new Set();
+  const files = new Set(everyMessage().filter((message) => /^e\d+$/.test(message.card?.prep?.row ?? ""))
+    .map((message) => message.card.entry?.filename).filter(Boolean));
+  return new Set((piece.assets ?? [])
+    .filter((asset) => asset.reference_owner !== "project" && handles.has(asset.handle) && files.has(asset.filename))
+    .map((asset) => asset.handle));
+}
+
+/** The last thing a stretch of the transcript made that has a picture. */
+function lastPicture(messages) {
+  for (let i = messages.length - 1; i >= 0; i -= 1) {
+    const entry = messages[i]?.card?.entry;
+    if (entry?.filename && !entry.handle.startsWith(PREFIX.audio)) return entry;
+  }
+  return null;
 }
 
 // ---- talking to the server --------------------------------------------------
@@ -513,6 +789,10 @@ function forServer() {
     // The first run's bubbles are the room's own and say nothing the model
     // should read — the machine card already tells it what is set up.
     if (message.local) continue;
+    // A brief and its plan are Director's, and the turn model never reads
+    // them: a brief is not a request for one render, and answering one as
+    // if it were is what the plan exists to avoid.
+    if (message.brief || message.plan || message.planAsk || message.planTurn || message.planReply) continue;
     if (message.role === "user") {
       exchanges += 1;
       if (exchanges > EXCHANGES) break;
@@ -540,6 +820,7 @@ function requestBlock(sync) {
   return {
     backend: current.backend === "remote" ? "remote" : "local",
     model: chosenModel(current),
+    device: current.chatDevice || "",
     temperature: current.temperature,
     seed: current.seed,
     max_tokens: current.maxTokens,
@@ -550,6 +831,7 @@ function requestBlock(sync) {
     skill_mode: bar.skill ? "add" : "",
     verbosity: Number(bar.verbosity) || 0,
     reply_tokens: Number(bar.reply_tokens) || 1024,
+    plan_steps: bar.plan_steps === "large" ? "large" : "small",
     magic: bar.magic === true,
     magic_bboxes: bar.magic_bboxes === true,
     // The pill's shape: what a magic caption places its elements on where the
@@ -579,7 +861,7 @@ function aspectOf(label) {
  */
 function watchRender(card) {
   const handle = (type, detail) => {
-    if (!detail) return;
+    if (!detail || isHunterRaylightPreview(detail)) return;
     switch (type) {
       case "progress_state": {
         if (detail.prompt_id !== card.promptId) return;
@@ -609,7 +891,10 @@ function watchRender(card) {
         if (card.metaFrameAt && Date.now() - card.metaFrameAt < 2000) return;
         return frame(card, detail instanceof Blob ? detail : detail.blob);
       }
-      case "kj_preview_override": {
+      case "kj_preview_override":
+      // This pack's stand-in for it when KJNodes is not installed
+      // (`livepreview.py`) — the same payload under its own name.
+      case "mmc_preview": {
         // The pack's own previewer — `models.graph_preview` patches it onto
         // every render of ours and suppresses core's, so on a stock install
         // (previews off) this is the only frame that ever arrives. The queue
@@ -668,6 +953,7 @@ function watchRender(card) {
     card.error = message;
     release(card);
     stop();
+    prepFailed(card);
     notify();
   };
 
@@ -705,7 +991,6 @@ function release(card) {
  */
 function land(card) {
   const saved = card.saved;
-  const path = saved.subfolder ? `${saved.subfolder}/${saved.filename}` : saved.filename;
   // Into the conversation that asked for it, which is not always the one
   // open: see `home`. The turn is the card's own, kept on it when it was
   // queued, so a chat reopened later still numbers the render on the turn
@@ -720,18 +1005,25 @@ function land(card) {
   const last = segments.length - 1;
   const take = card.isClip
     ? (card.takes ?? []).find((report) => Number(report.segment) === last + 1) : null;
-  const shot = take ? `${[take.subfolder, take.filename].filter(Boolean).join("/")} [output]` : null;
+  const shot = take ? outputReference(take) : null;
   card.entry = remember({
     media: card.isClip ? "video" : "image",
     kind: card.isClip ? "clip" : "still",
     aspect: card.action.aspect || card.piece?.aspect || rail().aspect,
-    filename: shot ?? `${path} [${saved.type ?? "output"}]`,
+    filename: shot ?? outputReference(saved),
     text: card.action.prompt,
     turn: card.turn ?? state.turn,
+    handle: card.run?.handle ?? null,
   }, where);
   if (card.isClip && last >= 0) {
+    // A shot in front of this one that landed after the piece was built (the
+    // shots of a Director chain land one after another off one piece) is on
+    // the strip with its take already, and that card is the one kept.
+    const have = new Map(where.strip.filter((held) => held.chat_handle && held.take)
+                                    .map((held) => [held.chat_handle, held]));
+    const front = segments.map((segment) => have.get(segment.chat_handle) ?? segment);
     where.strip.length = 0;
-    where.strip.push(...segments.map((segment, index) => index !== last ? segment : {
+    where.strip.push(...front.map((segment, index) => index !== last ? segment : {
       ...segment, chat_handle: card.entry.handle,
       ...(take ? { hold: true, take: {
         filename: shot, duration_s: Number(take.duration_s) || 0,
@@ -740,7 +1032,226 @@ function land(card) {
       } } : {}),
     }));
   }
+  filePrep(card, where);
   if (where.messages !== state.messages) saveNow(where).catch(report);
+  notify();
+}
+
+// ---- Director's prep renders ----------------------------------------------------
+//
+// A sheet or an opening frame the plan needs is an ordinary render with a
+// card in the transcript (`Room.prepRow`). What makes it the plan's is
+// `card.prep`: the row it renders, the fingerprint `director/action` answered
+// for it, and a ticket naming this render among the row's renders. Landing or
+// failing, it is written onto the plan from here, at module level, for the
+// same reason `land` is: a sheet that finishes while the room is closed is
+// still the plan's, in the conversation it was asked for in. The ticket keeps
+// a redo honest — a render the person has since asked for again lands as a
+// picture in the ledger, but the plan waits for the newer one.
+
+/** What ties a card to its plan row: `card.prep` for a prep render, the
+ *  same three fields under `card.run` for a clip the run made. */
+const jobOf = (card) => card?.prep ?? card?.run ?? null;
+
+/** The message holding the plan a prep or run card renders for, or null
+ *  when the plan was replaced or no longer has the row. */
+function planFor(card, where = card.home ?? home()) {
+  const job = jobOf(card);
+  if (!job) return null;
+  const message = livePlan(where.messages);
+  if (!message) return null;
+  // Row ids are minted per plan, so a later plan has an `s1` too: a run's
+  // card files only on the plan it was run from.
+  if (job.brief !== undefined && job.brief !== message.plan.doc.brief) return null;
+  try {
+    return D.rows(message.plan.doc).some((row) => row.id === job.row) ? message : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Whether `card` is the render its row is waiting on. */
+function current(card, message) {
+  const job = jobOf(card);
+  return message.plan.doc.renders?.[job.row]?.ticket === job.ticket;
+}
+
+function filePrep(card, where) {
+  const message = planFor(card, where);
+  if (!message || !card.entry || !current(card, message)) return;
+  const job = jobOf(card);
+  message.plan.doc = D.land(message.plan.doc, job.row, card.entry.handle, job.mark);
+}
+
+function prepFailed(card) {
+  const message = planFor(card);
+  if (!message || !current(card, message)) return;
+  const job = jobOf(card);
+  message.plan.doc = D.fail(message.plan.doc, job.row, card.error || t("the render failed"));
+}
+
+/** A prep or run card's row and its state now, or null for any other card. */
+function prepState(card) {
+  const message = planFor(card);
+  if (!message) return null;
+  const job = jobOf(card);
+  try {
+    return { message, row: job.row, current: current(card, message),
+             state: D.stateOf(message.plan.doc, job.row) };
+  } catch {
+    return null;
+  }
+}
+
+// ---- Director's run ------------------------------------------------------------------
+//
+// The server drives a run (`routes/director.py`): it puts each clip on the
+// queue as the one before lands, keeps what happened in the chat's run file,
+// and says each step on the socket as `mmc_director`. What the room does
+// with that is what it does with a render it queued itself — a message and a
+// card per clip, the clip landed into the ledger and the strip by `land`,
+// filed on the plan by `filePrep` — so after the run "make shot 3 darker" is
+// an ordinary turn about an ordinary clip. Two things differ. The handle was
+// reserved when Run was pressed (`Room.runPlan`) and comes with the step.
+// And the card lands on the run's word rather than on `executed`, which goes
+// only to the tab that queued the prompt, and that tab may be closed. A chat
+// opened later asks `director/status` and lands what it missed (`catchUp`).
+
+/** The card already in the transcript for a run step, or null. */
+function runCardFor(step) {
+  // By its row as well as its prompt: clips that carry straight on are one
+  // render (`director_run`), so several steps share a prompt id.
+  return state.messages.find((message) => message.card?.run?.ticket === step.prompt_id
+                                          && message.card.run.row === step.row)?.card ?? null;
+}
+
+/** A run step's message and card, hung on the end of the conversation as the
+ *  room would hang a clip it queued, and its row marked rendering on the
+ *  plan it was run from. */
+function runCard(step, brief) {
+  const planMessage = livePlan();
+  const doc = planMessage?.plan?.doc;
+  const words = doc && doc.brief === brief ? D.runWords(doc, step.row) : { say: "", tag: t("Plan") };
+  state.turn += 1;
+  const card = {
+    action: step.action, state: "queued", progress: 0, home: home(), turn: state.turn,
+    shape: rail().aspect, promptId: step.prompt_id, piece: step.piece ?? null, seed: step.seed ?? null,
+    run: { row: step.row, mark: step.mark, ticket: step.prompt_id, handle: step.handle, brief },
+  };
+  state.messages.push({ role: "assistant", say: words.say, action: step.action, card,
+                        runRow: { row: step.row, tag: words.tag } });
+  if (planFor(card)) {
+    planMessage.plan.doc = D.note(D.start(doc, step.row, step.mark), step.row, { ticket: step.prompt_id });
+  }
+  return card;
+}
+
+/** One step of the run, on its card: queued (watched for progress and
+ *  previews), landed, or failed. A step that failed before it was queued
+ *  has no card; the plan card says why. */
+function runStep(kind, step, brief) {
+  if (!step?.prompt_id) return;
+  const card = runCardFor(step) ?? runCard(step, brief);
+  if (["done", "failed"].includes(card.state)) return;
+  if (kind === "queued") {
+    if (card.state === "left") card.state = "queued";
+    if (!card.stop) watchRender(card);
+    return;
+  }
+  card.stop?.();
+  card.stop = null;
+  release(card);
+  if (kind !== "landed") return fail(card, step.error || t("the render failed"));
+  card.saved = step.saved;
+  card.takes = step.takes ?? [];
+  card.isClip = step.clip !== false;
+  card.piece = step.piece ?? card.piece;
+  card.state = "done";
+  card.progress = 1;
+  card.landedAt = Date.now();
+  if (card.startedAt) card.took = card.landedAt - card.startedAt;
+  if (!card.entry) land(card);
+}
+
+/** The room's one line when a run finishes. */
+function finished(planMessage) {
+  const doc = planMessage?.plan?.doc;
+  if (!doc) return;
+  state.messages.push({
+    role: "assistant", runDone: true,
+    say: t("“{title}” is finished: {seconds} seconds in {count} shots. The last clip plays the whole piece.",
+           { title: doc.title, seconds: doc.seconds, count: doc.shots.length }),
+  });
+}
+
+/** The run as the plan card shows it: everything but the steps. */
+function runSummary(run) {
+  if (!run) return null;
+  const { steps: _steps, ...rest } = run;
+  return rest;
+}
+
+/** What the server said about a run, as it happened. */
+function onRunEvent(detail) {
+  if (!detail?.chat || detail.chat !== state.chat?.id) return;
+  const planMessage = livePlan();
+  const before = planMessage?.plan?.run?.state;
+  if (planMessage?.plan && detail.run?.brief === planMessage.plan.doc.brief) {
+    planMessage.plan.run = runSummary(detail.run);
+  }
+  if (["queued", "landed", "failed"].includes(detail.kind)) runStep(detail.kind, detail.step, detail.run?.brief);
+  if (detail.kind === "state" && before === "running" && detail.run?.state === "done") finished(planMessage);
+  notify();
+}
+
+let following = false;
+
+/** Listen for runs, once for the page: a clip lands whether or not the room
+ *  is open, as any render does. */
+function followRuns() {
+  if (following) return;
+  following = true;
+  api.addEventListener("mmc_director", (event) => onRunEvent(event.detail));
+}
+
+/**
+ * Land what the chat's run did while the room was not looking.
+ *
+ * The run file has every step with what it landed as, so a clip that
+ * finished while the tab was closed lands now, in order, as it would have.
+ * Asking also makes this tab the one the next clip's progress goes to. A
+ * run card the run no longer knows (its file was replaced) is settled
+ * against the queue's history like any other card.
+ */
+async function catchUp() {
+  const id = state.chat?.id;
+  if (!id) return;
+  let result = null;
+  try {
+    const response = await api.fetchApi(`/continuity/director/status?chat=${encodeURIComponent(id)}`
+                                        + `&client_id=${encodeURIComponent(api.clientId ?? "")}`);
+    result = response.ok ? (await response.json()).result ?? null : null;
+  } catch { result = null; }
+  if (state.chat?.id !== id) return;
+  const planMessage = livePlan();
+  if (result && planMessage?.plan && result.brief === planMessage.plan.doc.brief) {
+    planMessage.plan.run = runSummary(result);
+  }
+  const steps = result?.steps ?? [];
+  let landedNow = false;
+  for (const step of steps) {
+    if (!step.prompt_id) continue;
+    const card = runCardFor(step);
+    if (card && ["done", "failed"].includes(card.state)) continue;
+    const kind = step.state === "landed" ? "landed" : ["queued", "building"].includes(step.state) ? "queued" : "failed";
+    landedNow ||= kind === "landed";
+    runStep(kind, step, result.brief);
+  }
+  const known = new Set(steps.map((step) => step.prompt_id));
+  for (const message of state.messages) {
+    if (message.card?.run && message.card.state === "left" && !known.has(message.card.promptId)) settle(message.card, home());
+  }
+  if (landedNow && result?.state === "done" && !state.messages.at(-1)?.runDone) finished(planMessage);
   notify();
 }
 
@@ -776,6 +1287,68 @@ function took(ms) {
 }
 
 /**
+ * The pinned LoRAs of one family, under the model popover that chose it.
+ *
+ * A pin goes on every chat render made on its family, and the room has no
+ * stack of its own to show it on — so without this a pin muted on a node
+ * was invisible here, and one wanted off for a single chat meant a trip to
+ * the canvas. One row per pin, the name its mute, the same switch the chip
+ * on every node face is: a mute here is the pin's, and every stack wearing
+ * it follows (`loras.setPinEnabled`). The popover stays up while it is
+ * flipped; `onChange` repaints whatever counts them. Null where the family
+ * wears none.
+ */
+function pinSection(family, onChange) {
+  if (!pinsFor(family).length) return null;
+  return () => {
+    const section = el("div", { class: "mmc-twopass mmc-ch-pins" });
+    const draw = () => {
+      const pins = pinsFor(family);
+      section.replaceChildren(
+        el("div", { class: "mmc-pop-title mmc-ch-pins-title", text: t("Pinned LoRAs") }),
+        ...pins.map((pin) => el("button", {
+          class: `mmc-opt mmc-ch-pin${pin.enabled ? "" : " off"}`,
+          role: "switch",
+          "aria-checked": pin.enabled,
+          title: pin.enabled
+            ? t("{name} — on every render on this model. Click to mute it.", { name: loraBase(pin) })
+            : t("{name} is muted — pinned, and out of every render on this model. Click to bring it back.",
+                { name: loraBase(pin) }),
+          onclick: (event) => {
+            event.stopPropagation();
+            setPinEnabled(pin.name, family, !pin.enabled);
+            draw();
+            onChange?.();
+          },
+        }, [
+          el("span", { class: "mmc-opt-label mmc-opt-col" }, [
+            el("span", { text: loraBase(pin) }),
+            el("span", { class: "mmc-opt-sub", text: pin.enabled
+              ? t("strength {s}", { s: Number(pin.strength ?? 1).toFixed(2) })
+              : t("muted") }),
+          ]),
+          el("span", { class: "mmc-ch-switch" }),
+        ])),
+      );
+    };
+    draw();
+    return section;
+  };
+}
+
+/** What a model pill says about its family's pins: "2 LoRAs", "1/2 LoRAs"
+ *  where some are muted, nothing where there are none. */
+function pinCount(family) {
+  const pins = pinsFor(family);
+  if (!pins.length) return null;
+  const on = pins.filter((pin) => pin.enabled).length;
+  const text = on === pins.length
+    ? (on === 1 ? t("1 LoRA") : t("{n} LoRAs", { n: on }))
+    : t("{on}/{n} LoRAs", { on, n: pins.length });
+  return el("span", { class: `mmc-ch-pincount${on ? "" : " off"}`, text });
+}
+
+/**
  * The blob a chat render is built over, and the node's widget values beside it.
  *
  * The chat's piece and nothing of the canvas: a blank blob of the room's
@@ -802,6 +1375,7 @@ function renderBase(sync, kind, arch = null) {
   if (kind === "still") {
     const drawn = PICTURE_ARCHES.includes(arch) ? arch : sync.stillArch();
     const blob = { ...S.emptyPreStage(), arch: drawn, loras: worn(STILL_ARCHES[drawn]), sampling: row.sampling };
+    if (row.exact_image_sigmas === false) blob.exact_image_sigmas = false;
     if (row.turbo) blob.turbo = { ...blob.turbo, [drawn]: { ...row.turbo } };
     return { piece: JSON.parse(S.serializePreStage(blob)), widgets: row.widgets };
   }
@@ -813,13 +1387,15 @@ function renderBase(sync, kind, arch = null) {
   // The serializer leaves the default family unwritten and the server reads
   // the same default back; said outright so the two ends never have to agree
   // on what "unwritten" means.
-  return { piece: { ...JSON.parse(S.serializeTimeline(blob)), family }, widgets: row.widgets };
+  return { piece: { ...JSON.parse(S.serializeTimelineForGeneration(blob)), family }, widgets: row.widgets };
 }
 
 /** The ledger as the box's "attached" list: what `@` offers first. */
-function ledgerAssets() {
+function ledgerAssets(pending) {
   const media = { still: "image", clip: "video", sound: "audio" };
-  return state.ledger.map((entry) => ({
+  const entries = new Map(state.ledger.map(entry => [entry.handle, entry]));
+  for (const { entry } of pending) entries.set(entry.handle, entry);
+  return [...entries.values()].map((entry) => ({
     handle: entry.handle, filename: entry.filename, kind: media[entry.kind] ?? "image",
   }));
 }
@@ -863,6 +1439,8 @@ class Room {
     // way an attachment does on any chat surface: shown in the composer, gone
     // from it on Enter, and in the transcript under the words they went with.
     this.pending = [];
+    // The index of the message being edited, while it is — see `edit`.
+    this.revising = null;
     this.firstRun = new FirstRun({
       setup: () => state.setup,
       rail, setRail, sides: this.sync,
@@ -883,8 +1461,8 @@ class Room {
     // citation it is. A file's chip is a control: pressing it says what the
     // file is for — a start frame, an end frame, its look.
     this.box = new PromptBox({
-      placeholder: t("Ask for a picture or a shot…"),
-      getState: () => ({ assets: ledgerAssets() }),
+      placeholder: t("Ask for a picture or a shot…"), personalPrompts: true,
+      getState: () => ({ prompt: this.box?.getValue() ?? "", assets: ledgerAssets(this.pending) }),
       onInput: () => this.paintSend(),
       onSubmit: () => this.send(),
       // A file out of the input folder, named in the `@` menu: staged as the
@@ -905,22 +1483,53 @@ class Room {
       class: "mmc-ch-tool", title: t("Add a picture, a clip or a sound"),
       onclick: () => this.browse(),
     }, [icon("plus", 18)]);
+    // Director's switch. A brief is a message like any other, so it is said
+    // in the same box; what changes is what the room does with it.
+    this.planButton = el("button", {
+      class: "mmc-ch-tool mmc-ch-plan",
+      title: t("Plan a whole piece: your next message is a brief, and the answer is a plan you can change before anything renders."),
+      "aria-pressed": false,
+      onclick: () => {
+        state.planning = !state.planning;
+        this.replacing = false;
+        this.paintComposer();
+        this.box.root.focus();
+      },
+    }, [icon("clapperboard", 16), el("span", { text: t("Plan") })]);
     this.sendButton = el("button", {
       class: "mmc-ch-send", title: t("Send"),
       onclick: () => this.send(),
     }, [icon("arrowUp", 18)]);
     this.chips = el("div", { class: "mmc-ch-chips" });
     this.pills = el("div", { class: "mmc-ch-pills" });
+    // Shown while a message is being edited: what sending will do, and the
+    // way out that changes nothing.
+    this.revisingBar = el("div", { class: "mmc-ch-revising", hidden: true }, [
+      el("span", { text: t("Editing your message. Sending keeps the old version as well.") }),
+      el("button", { class: "mmc-ch-door", text: t("Cancel"), onclick: () => this.cancelRevision() }),
+    ]);
     // Built once and never rebuilt. A repaint that replaced the box would take
     // the caret out of it, and the queue's `status` arrives on every step of
     // every render — which is to say, in the middle of every sentence anybody
     // types while something is sampling. The pills and chips inside it are
     // hosts that repaint on their own.
+    // Shown when a brief is about to replace the chat's plan: a chat holds
+    // one, and replacing it is a thing to have said yes to.
+    this.replacing = false;
+    this.replacingText = el("span");
+    this.replacingBar = el("div", { class: "mmc-ch-revising", hidden: true }, [
+      this.replacingText,
+      el("button", { class: "mmc-ch-door", text: t("Replace it"), onclick: () => this.send(true) }),
+      el("button", { class: "mmc-ch-door", text: t("Cancel"),
+                     onclick: () => { this.replacing = false; this.paintComposer(); } }),
+    ]);
     this.composer = el("div", { class: "mmc-ch-compose" }, [
+      this.revisingBar,
+      this.replacingBar,
       this.chips,
       this.box.root,
       el("div", { class: "mmc-ch-foot" }, [
-        this.attachButton, this.pills, el("span", { class: "mmc-bn-gap" }), this.sendButton,
+        this.attachButton, this.box.libraryButton, this.planButton, this.pills, el("span", { class: "mmc-bn-gap" }), this.sendButton,
       ]),
     ]);
     this.talk = el("div", { class: "mmc-ch-talk" }, [
@@ -1044,10 +1653,15 @@ class Room {
       if (this.overlay.isConnected) this.paint();
     });
     if (!state.indexRead) readIndex();
+    followRuns();
+    catchUp();
     // The family's pins go on every chat render; warm the store so the first
     // render wears them too.
-    loadLoraPrefs().catch(() => {});
+    loadLoraPrefs().then(() => this.pinsMoved()).catch(() => {});
+    // A pin muted on a node, or here, is said on the model pills at once.
+    watchPins(this, "pinsMoved");
 
+    this.restoreComposer();
     this.paint();
     this.box.root.focus();
   }
@@ -1059,13 +1673,40 @@ class Room {
   }
 
   close() {
-    if (open === this) open = null;
+    if (open === this) {
+      roomSelection++;
+      this.leaveComposer();
+      open = null;
+    }
     this.stopThinking();
-    this.unfollow?.();
     this.unwatchQueue?.();
     this.unfollow?.();
     this.unmount?.();
     this.resolve?.();
+  }
+
+  leaveComposer() {
+    const id = state.chat?.id;
+    const text = this.box.getValue();
+    if (id && this.revising === null && (text || this.pending.length || state.planning)) {
+      composerDrafts.set(id, { text, pending: this.pending, planning: state.planning });
+    }
+    this.revising = null;
+    this.replacing = false;
+    this.pending = [];
+    state.planning = false;
+    this.box.setValue("");
+  }
+
+  restoreComposer() {
+    const id = state.chat?.id;
+    const draft = composerDrafts.get(id);
+    if (!draft) return;
+    composerDrafts.delete(id);
+    this.pending = draft.pending;
+    for (const { entry } of this.pending) reserved(entry.handle, home());
+    state.planning = draft.planning;
+    this.box.setValue(draft.text);
   }
 
   // ---- painting --------------------------------------------------------------
@@ -1137,6 +1778,7 @@ class Room {
     const box = el("input", {
       class: "mmc-ch-sidebox", type: "text", value: entry.title, spellcheck: "false",
       onkeydown: (event) => {
+        if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") { event.preventDefault(); commit(); }
         if (event.key === "Escape") { event.preventDefault(); cancel(); }
       },
@@ -1190,8 +1832,10 @@ class Room {
               // The one open: the room starts over without writing, or the
               // next autosave would put the line straight back.
               reset();
+              composerDrafts.delete(entry.id);
               return this.paint();
             }
+            composerDrafts.delete(entry.id);
             this.paintSide();
           },
         }),
@@ -1230,6 +1874,10 @@ class Room {
             message.attached?.length
               ? el("div", { class: "mmc-ch-thumbs" }, message.attached.map((entry) => this.thumb(entry)))
               : null,
+            message.brief
+              ? el("span", { class: "mmc-ch-briefmark", title: t("Sent as a brief for a planned piece.") },
+                   [icon("clapperboard", 12), el("span", { text: t("Plan") })])
+              : null,
             message.text ? el("div", { class: "mmc-ch-said", text: message.text }) : null,
           ].filter(Boolean)),
           message.local ? null : this.acts([
@@ -1238,8 +1886,16 @@ class Room {
         ].filter(Boolean)));
       } else {
         if (message.say) {
+          // A refused render appends a server diagnostic to the model's reply.
+          // Localize that suffix only; the authored/model conversation stays raw.
+          let said = message.say;
+          if (message.bad && message.said !== undefined) {
+            const prefix = message.said ? `${message.said}\n\n` : "";
+            if (said.startsWith(prefix)) said = prefix + localizeDiagnostic(said.slice(prefix.length));
+          }
           nodes.push(el("div", { class: `mmc-ch-msg mmc-ch-bot${message.bad ? " mmc-ch-bad" : ""}` }, [
-            el("div", { class: "mmc-ch-said", text: message.say }),
+            message.local || message.bad ? el("div", { class: "mmc-ch-said", text: said })
+              : el("div", { class: "mmc-ch-said mmc-md" }, markdown(said)),
             message.local ? null : this.acts([
               // A reply that refused its own render is asked to render again,
               // not to think again: the model's answer stood, the machine did not.
@@ -1249,11 +1905,51 @@ class Room {
             ], index, flight),
           ].filter(Boolean)));
         }
+        if (message.offer && !livePlan()) {
+          const ceiling = message.offer.ceiling;
+          const why = {
+            long: t("Past about 15 seconds one clip drifts. Planned as a piece, it is shots chained on the strip."),
+            ceiling: t("The video model renders at most {seconds} seconds in one clip, so this one stops there. Planned as a piece, it runs the whole length.",
+                       { seconds: ceiling ?? "" }),
+            shots: t("You named several shots, and this is one clip. Planned as a piece, each is a shot of its own."),
+          }[message.offer.why];
+          nodes.push(el("div", { class: "mmc-ch-oneclip" }, [
+            el("button", { class: "mmc-ch-door", text: t("Plan it as a piece"),
+                           disabled: state.busy || undefined, title: why ?? null,
+                           onclick: () => this.planOffered(message) }),
+          ]));
+        }
+        if (message.plan?.held && message === livePlan()) {
+          nodes.push(el("div", { class: "mmc-ch-oneclip" }, [
+            el("button", { class: "mmc-ch-door", text: t("Render it as one clip"),
+                           disabled: state.busy || undefined,
+                           title: t("Turn the plan down and render what you asked for as a single clip. Past about 15 seconds one clip drifts more than chained shots."),
+                           onclick: () => this.oneClip(message) }),
+          ]));
+        }
         if (message.card) nodes.push(this.renderCard(message.card, message));
+        if (message.plan?.doc) nodes.push(this.planCardFor(message));
       }
       this.rows.set(message, { key, nodes });
       rows.push(...nodes);
     });
+    // Dimmed from the message being edited on: still the conversation until
+    // the edit is sent. Toggled on every paint, since the rows are kept.
+    state.messages.forEach((message, index) => {
+      for (const node of this.rows.get(message)?.nodes ?? []) {
+        node.classList.toggle("mmc-ch-revised", this.revising !== null && index >= this.revising);
+      }
+    });
+    // Each split's row goes under the message that changed; one whose version
+    // on screen is still empty — asked again and not answered — goes last.
+    for (const fork of [...state.forks].sort((a, b) => b.index - a.index)) {
+      const message = state.messages[fork.index];
+      const row = this.versionsRow(fork, message?.role ?? "assistant", flight);
+      if (!message) { rows.push(row); continue; }
+      const after = rows.lastIndexOf(this.rows.get(message)?.nodes.at(-1));
+      if (after < 0) rows.push(row);
+      else rows.splice(after + 1, 0, row);
+    }
     for (const message of this.rows.keys()) if (!seen.has(message)) this.rows.delete(message);
     if (state.setup) rows.push(this.firstRun.render());
     if (state.busy) rows.push(this.thinkingRow());
@@ -1265,7 +1961,7 @@ class Room {
       const askable = last >= 0 && state.messages[last].role === "user" && !state.messages[last].local;
       rows.push(el("div", { class: "mmc-ch-msg mmc-ch-bot mmc-ch-bad" }, [
         el("div", { class: "mmc-ch-fail" }, [
-          el("div", { class: "mmc-ch-said", text: state.error }),
+          el("div", { class: "mmc-ch-said", text: localizeDiagnostic(state.error) }),
           askable ? el("button", {
             class: "mmc-ch-door", text: t("Ask again"),
             title: t("Send the same message again."),
@@ -1274,8 +1970,65 @@ class Room {
         ].filter(Boolean)),
       ]));
     }
+    // A field being typed into on a plan card survives the repaint: the rows
+    // are kept, but putting them back takes the focus out of the one the
+    // person is in, and the queue repaints on every step of every render.
+    const focused = this.log.contains(document.activeElement) ? document.activeElement : null;
+    const caret = focused && typeof focused.selectionStart === "number"
+      ? [focused.selectionStart, focused.selectionEnd] : null;
     this.log.replaceChildren(...rows);
+    if (focused?.isConnected && document.activeElement !== focused) {
+      focused.focus({ preventScroll: true });
+      if (caret) focused.setSelectionRange(...caret);
+    }
     if (bottom) this.log.scrollTop = this.log.scrollHeight;
+  }
+
+  /**
+   * The versions of the conversation from one split: the arrows, the count,
+   * and a strip of what each version made, so "the snowy one" is found by
+   * its picture rather than by stepping through. A version that made no
+   * picture shows its number. Hovering one says what it asked.
+   *
+   * Kept between paints by what it shows, like a message's rows: the strip is
+   * images, and rebuilding them on every step of a render reloads them.
+   */
+  versionsRow(fork, role, flight) {
+    const can = this.cuttable(fork.index, flight);
+    const takes = fork.versions.map((version) => {
+      const messages = version ? version.messages : state.messages.slice(fork.index);
+      const first = messages[0];
+      return { picture: lastPicture(messages),
+               said: (first?.role === "user" ? first.text : first?.say) ?? "" };
+    });
+    const key = JSON.stringify([uiLocale(), fork.at, can, takes.map((take) => [take.picture?.filename, take.said])]);
+    this.forkRows ??= new WeakMap();
+    const kept = this.forkRows.get(fork);
+    if (kept?.key === key) return kept.node;
+    const count = fork.versions.length;
+    const step = (delta, title) => el("button", {
+      class: `mmc-ch-vstep${delta < 0 ? " back" : ""}`, title,
+      disabled: can && fork.at + delta >= 0 && fork.at + delta < count ? null : true,
+      onclick: () => this.switchVersion(fork, fork.at + delta),
+    }, [icon("chevron", 13)]);
+    const node = el("div", { class: `mmc-ch-msg mmc-ch-versions${role === "user" ? " mmc-ch-user" : ""}` }, [
+      el("div", { class: "mmc-ch-vbar" }, [
+        step(-1, t("The version before")),
+        el("span", { class: "mmc-ch-vcount", text: t("{at} / {count}", { at: fork.at + 1, count }) }),
+        step(1, t("The version after")),
+        el("span", { class: "mmc-ch-vtakes" }, takes.map((take, index) => el("button", {
+          class: `mmc-ch-vtake${index === fork.at ? " on" : ""}${take.picture ? "" : " words"}`,
+          title: t("Version {n}", { n: index + 1 }) + (take.said ? ` — ${take.said}` : ""),
+          disabled: can ? null : true,
+          onclick: () => this.switchVersion(fork, index),
+        }, [take.picture
+          ? el("img", { src: viewUrl(take.picture.filename, { preview: true }), alt: "",
+                        loading: "lazy", draggable: false })
+          : el("span", { text: String(index + 1) })]))),
+      ]),
+    ]);
+    this.forkRows.set(fork, { key, node });
+    return node;
   }
 
   /** The verbs under a message, shown under the pointer. Disabled rather
@@ -1296,7 +2049,9 @@ class Room {
     if (message.role === "user") return `user:${can}`;
     const card = message.card;
     return JSON.stringify([
-      message.say, message.bad, message.action?.kind, can,
+      uiLocale(), message.say, message.bad, message.action?.kind, can,
+      message.plan && [message.plan, message === livePlan(), state.busy],
+      jobOf(card) && (() => { const now = prepState(card); return now && [now.state, now.current]; })(),
       card && [card.state, card.progress, card.frameUrl, card.frameIsClip,
                card.saved, card.error, card.entry?.handle, card.isClip,
                card.state === "queued" ? this.queue.remaining : 0],
@@ -1470,7 +2225,7 @@ class Room {
     }
 
     const body = [this.plate(card, media)];
-    const note = card.state === "failed" ? card.error
+    const note = card.state === "failed" ? localizeDiagnostic(card.error)
       : card.state === "done" ? null
       : card.state === "running" ? t("Rendering…")
       : card.state === "starting" ? t("Starting…")
@@ -1536,15 +2291,75 @@ class Room {
           send("end", "→ end", "Cite this still as the next clip's end frame"),
           send("ref", "→ ref", "Cite this still as a reference"),
         ]),
-        el("button", {
+        // The render to this machine's Downloads, which is the only way it
+        // reaches a laptop driving a box through a tunnel. Under the path
+        // the loupe reads, so the file is the one on screen.
+        card.saved && el("button", {
+          class: "mmc-ch-door mmc-ch-save", title: t("Download this render."),
+          onclick: () => download(this.sourceOf(card).path),
+        }, [icon("download", 14)]),
+        card.prep ? null : el("button", {
           class: "mmc-ch-door", text: t("Retake"),
           title: t("The same request again, on a new seed."),
           onclick: () => this.retake(card),
         }),
-      ]));
+      ].filter(Boolean)));
     }
+    const prep = this.prepDoors(card, message);
+    if (prep) body.push(prep);
     return el("div", { class: "mmc-ch-msg mmc-ch-bot" },
                  [el("div", { class: "mmc-ch-card" }, body)]);
+  }
+
+  /**
+   * What a prep render's card adds: the plan row it belongs to, and the two
+   * things the person does with it — Approve, or Redo on a new seed. Only on
+   * the render its row is waiting on; an earlier take, or one whose plan has
+   * gone, is an ordinary picture with a note saying so.
+   */
+  prepDoors(card, message) {
+    if (card.run) {
+      // A clip the run made: its row, and whether the plan has moved on
+      // since. It is redone by running again, not from here.
+      const now = card.state === "done" ? prepState(card) : null;
+      return el("div", { class: "mmc-ch-doors" }, [
+        el("span", { class: "mmc-dr-for", text: message.runRow?.tag || t("Plan") }),
+        now?.current && now.state === "stale"
+          ? el("span", { class: "mmc-ch-note", text: t("Out of date: the plan changed since. Run renders it again.") })
+          : null,
+      ].filter(Boolean));
+    }
+    if (!card.prep || card.state !== "done") return null;
+    const now = prepState(card);
+    const tag = el("span", { class: "mmc-dr-for", text: message.prep?.tag || t("Plan") });
+    if (!now) {
+      return el("div", { class: "mmc-ch-doors" }, [
+        tag, el("span", { class: "mmc-ch-note", text: t("Its plan has been replaced.") })]);
+    }
+    if (!now.current) {
+      return el("div", { class: "mmc-ch-doors" }, [
+        tag, el("span", { class: "mmc-ch-note", text: t("An earlier take; the plan uses a newer one.") })]);
+    }
+    const redo = el("button", {
+      class: "mmc-ch-door", text: t("Redo"),
+      title: t("Make it again on a new seed. The new picture needs approving."),
+      disabled: state.busy || now.message.plan.making ? true : null,
+      onclick: () => this.redoPrep(message),
+    });
+    const word = { approved: t("Approved"), stale: t("Out of date: the plan changed since.") }[now.state];
+    return el("div", { class: "mmc-ch-doors" }, [
+      tag,
+      el("span", { class: "mmc-bn-gap" }),
+      word ? el("span", { class: `mmc-dr-verdict ${now.state}`, text: word }) : null,
+      redo,
+      now.state === "pending"
+        ? el("button", {
+            class: "mmc-ch-door mmc-dr-approve", text: t("Approve"),
+            title: t("Use this picture in the piece."),
+            onclick: () => this.approvePrep(message),
+          })
+        : null,
+    ].filter(Boolean));
   }
 
   /** The turning part of a card: the picture on the front, the slate on the
@@ -1651,8 +2466,7 @@ class Room {
    *  the annotated path the gallery uses, so nothing is copied. */
   sourceOf(card) {
     const saved = card.saved;
-    const folder = saved.subfolder ? `${saved.subfolder}/` : "";
-    return { path: `${folder}${saved.filename} [${saved.type || "output"}]`,
+    return { path: outputReference(saved),
              kind: card.isClip ? "video" : "image" };
   }
 
@@ -1680,9 +2494,21 @@ class Room {
     // Closed while the first run is being answered: a message sent before the
     // room has a model to think with is a message answered with a refusal.
     const asking = Boolean(state.setup);
+    this.revisingBar.hidden = this.revising === null;
     this.box.root.contentEditable = state.busy || asking ? "false" : "true";
+    this.box.libraryButton.disabled = state.busy || asking;
     this.box.root.classList.toggle("mmc-ch-off", state.busy || asking);
-    this.box.root.dataset.placeholder = asking ? t("Answer above first") : t("Ask for a picture or a shot…");
+    this.box.root.dataset.placeholder = asking ? t("Answer above first")
+      : state.planning ? t("Describe the piece: what happens, how long, the mood…")
+      : livePlan() ? t("Say what to change in the plan, or ask about it…")
+      : t("Ask for a picture or a shot…");
+    this.planButton.setAttribute("aria-pressed", String(state.planning));
+    this.planButton.disabled = asking;
+    this.replacingBar.hidden = !this.replacing;
+    if (this.replacing) {
+      this.replacingText.textContent = t("This chat already has a plan, “{title}”. A new brief replaces it.",
+                                         { title: livePlan()?.plan.doc.title ?? "" });
+    }
     this.paintSend();
     this.chips.hidden = !this.pending.length;
     this.chips.replaceChildren(...this.pending.map((asset) => this.chip(asset)));
@@ -1695,9 +2521,7 @@ class Room {
     this.paintPills();
   }
 
-  /** A file waiting in the composer: its picture, the handle it already has
-   *  — minted when it was staged, so the sentence can cite it — and a way to
-   *  change your mind, which takes the handle back out of the ledger. */
+  /** A file waiting to be sent, with the handle the composer can cite. */
   chip(asset) {
     const shown = asset.kind === "audio" ? null : asset.path;
     return el("div", { class: "mmc-ch-chip", title: `@${asset.entry.handle} · ${asset.name || asset.path}` }, [
@@ -1706,7 +2530,18 @@ class Room {
         : el("span", { class: "mmc-ch-sound" }, [icon("audio", 18)]),
       el("button", {
         class: "mmc-ch-unchip", title: t("Remove"),
-        onclick: () => this.unstage(asset),
+        onclick: () => {
+          const room = state.messages;
+          return removeReferenceFiles({
+            files: [asset.path], label: asset.name || asset.path,
+            isCurrent: () => open === this && state.messages === room && !state.busy,
+            keepPaths: () => referenceMediaPaths(this.pending, state.ledger, state.messages, state.strip),
+            detach: () => {
+              if (!this.pending.includes(asset)) return false;
+              this.unstage(asset);
+            },
+          });
+        },
       }, [icon("close", 11)]),
     ]);
   }
@@ -1785,6 +2620,11 @@ class Room {
     ]));
   }
 
+  /** A pin's record changed — here or on a node: the pills count them. */
+  pinsMoved() {
+    if (this.overlay?.isConnected) this.paintPills();
+  }
+
   /** What a message is made against, in the composer's foot: which model
    *  draws a picture, which changes one where that model cannot, which makes
    *  a clip, and the shape — all the room's own. Size and the sampler rows
@@ -1797,6 +2637,7 @@ class Room {
     const arch = this.sync.stillArch();
     const edit = this.sync.editArch();
     const family = this.sync.videoFamily();
+    const repaint = () => this.paintPills();
     this.pills.replaceChildren(...[
       el("button", {
         class: "mmc-ch-pill", title: t("Which model draws a picture."),
@@ -1805,8 +2646,10 @@ class Room {
           options: PICTURE_ARCHES, value: arch,
           label: (which) => t(S.PRESTAGE_ARCH_LABEL[which]),
           onPick: (which) => this.sync.moveStill(which),
+          extra: pinSection(STILL_ARCHES[arch], repaint),
         }),
-      }, [icon("image", 14), el("span", { text: t(S.PRESTAGE_ARCH_LABEL[arch]) })]),
+      }, [icon("image", 14), el("span", { text: t(S.PRESTAGE_ARCH_LABEL[arch]) }),
+          pinCount(STILL_ARCHES[arch])].filter(Boolean)),
       // Only where the image model cannot read a cited picture: a model that
       // edits its own pictures has nothing to hand off, and the pill would be
       // a choice about nothing. "" is the pack's default edit family where
@@ -1822,8 +2665,12 @@ class Room {
             : t("Auto: {family} if ready",
                 { family: t(FAMILIES.find((entry) => entry.id === DEFAULT_EDIT_FAMILY)?.label ?? DEFAULT_EDIT_FAMILY) })),
           onPick: (which) => setRail({ edit_arch: which }),
+          // The auto edit family is the server's pick, per turn: there is no
+          // one family's pins to show until one is chosen.
+          extra: edit ? pinSection(STILL_ARCHES[edit], repaint) : null,
         }),
-      }, [icon("pen", 14), el("span", { text: edit ? t(S.PRESTAGE_ARCH_LABEL[edit]) : t("Edits: auto") })]),
+      }, [icon("pen", 14), el("span", { text: edit ? t(S.PRESTAGE_ARCH_LABEL[edit]) : t("Edits: auto") }),
+          edit ? pinCount(STILL_ARCHES[edit]) : null].filter(Boolean)),
       el("button", {
         class: "mmc-ch-pill", title: t("Which model makes a clip."),
         onclick: (event) => openChoicePopover(event.currentTarget, {
@@ -1831,8 +2678,10 @@ class Room {
           options: VIDEO_FAMILIES, value: family,
           label: (which) => t(S.FAMILY_LABEL[which] ?? which),
           onPick: (which) => this.sync.moveVideo(which),
+          extra: pinSection(family, repaint),
         }),
-      }, [icon("video", 14), el("span", { text: t(S.FAMILY_LABEL[family] ?? family) })]),
+      }, [icon("video", 14), el("span", { text: t(S.FAMILY_LABEL[family] ?? family) }),
+          pinCount(family)].filter(Boolean)),
       el("button", {
         class: "mmc-ch-pill", title: t("Aspect Ratio"),
         onclick: (event) => {
@@ -1865,8 +2714,9 @@ class Room {
    * The short-edge slider for one kind — the pack's own control, alone.
    *
    * Two of these, because a picture and a clip are drawn on different canvases
-   * with different ceilings: the still's is the pre-stage's (the image
-   * families share one block), the clip's is the video family's. The node's
+   * with different ceilings: the still's is the pre-stage's for the room's
+   * still arch (most image families share one block; MiniMax H3 Image runs at
+   * 4-20 MP), the clip's is the video family's. The node's
    * resolution popover carries a second section — two passes, a finishing
    * backend — that the room's blob does not send, so it is not offered here.
    */
@@ -1876,19 +2726,21 @@ class Room {
     const still = kind === "still";
     const rules = still ? null : rulesFor(this.sync.videoFamily());
     const ratio = still ? null : (rules.aspects.find(([name]) => name === label)?.[1] ?? 16 / 9);
-    const mark = still ? PRESTAGE_DEFAULT_EDGE : rules.nativeShortEdge;
-    const target = { short_edge: still ? Number(bar.still_edge) || mark : clipEdge(this.sync) };
+    const arch = still ? this.sync.stillArch() : null;
+    const canvas = still ? preStageCanvas(arch) : null;
+    const mark = still ? canvas.default_short_edge : rules.nativeShortEdge;
+    const target = { short_edge: still ? preStageEdgeFor(arch, Number(bar.still_edge) || mark) : clipEdge(this.sync) };
     const size = () => {
       if (still) {
-        const { width, height } = resolvedPreStage({ aspect: label, short_edge: target.short_edge });
+        const { width, height } = resolvedPreStage({ arch, aspect: label, short_edge: target.short_edge });
         return [width, height];
       }
       return resolveCanvas(ratio, target.short_edge, rules);
     };
     const body = edgeSlider({
-      min: still ? PRESTAGE_MIN_EDGE : rules.minShortEdge,
-      max: still ? PRESTAGE_MAX_EDGE : rules.maxShortEdge,
-      step: still ? PRESTAGE_CANVAS_MULTIPLE : rules.multiple,
+      min: still ? canvas.min_short_edge : rules.minShortEdge,
+      max: still ? canvas.max_short_edge : rules.maxShortEdge,
+      step: still ? canvas.multiple : rules.multiple,
       value: target.short_edge, mark, markLabel: still ? "default" : "native",
       apply: (edge) => { target.short_edge = edge; },
       describe: () => {
@@ -2059,7 +2911,13 @@ class Room {
   stillWeightsState() {
     const state = S.emptyPreStage();
     state.arch = this.sync.stillArch();
-    S.adoptRememberedPreStage(state.models, rememberedWeights());
+    const remembered = rememberedWeights();
+    S.adoptRememberedPreStage(state.models, remembered);
+    // The pins too: this state *is* the machine's memory, and a pick in the
+    // popover writes the side back whole (`rememberStillWeights`), so a side
+    // read without them would forget them on the next pick.
+    state.models[state.arch].devices = S.parsePreStageDevices(
+      remembered?.[S.preStageFamilyId(state.arch)]?.devices, state.arch);
     return state;
   }
 
@@ -2068,6 +2926,10 @@ class Room {
   clipWeightsPiece() {
     const piece = { ...S.emptyTimeline(), family: this.sync.videoFamily() };
     adoptWeights(piece);
+    // The machine's pins, for `stillWeightsState`'s reason: a pick here writes
+    // the block back whole, and `adoptWeights` fills files only.
+    const family = S.pieceFamily(piece);
+    piece.models.devices = S.parseModels(rememberedWeights()?.[family] ?? {}, family).devices;
     return piece;
   }
 
@@ -2108,15 +2970,43 @@ class Room {
    * a file that now exists is a thing to talk about on the next turn, not a
    * turn.
    */
-  async send() {
-    const text = this.box.getValue().trim();
+  async send(replace = false) {
+    const text = unwrapTechniques(this.box.getValue()).trim();
     if ((!text && !this.pending.length) || state.busy || state.setup) return;
+    roomSelection++;
+    // A brief, when the Plan switch is on — or when the room just asked the
+    // brief's questions, since the answer is the brief's and nothing else.
+    const asked = state.messages.at(-1)?.planAsk;
+    const brief = Boolean(text) && (state.planning || Boolean(asked));
+    // "run it", "go" or /run while the plan is ready is the Run button
+    // (§5.5), said rather than pressed. Nothing goes to the model.
+    if (!brief && !this.pending.length && RUN_WORDS.test(text) && livePlan()) {
+      const planMessage = livePlan();
+      if (D.canRun(planMessage.plan.doc) && D.runSteps(planMessage.plan.doc).length) {
+        this.box.setValue("");
+        return this.runPlan(planMessage);
+      }
+    }
+    // While the chat holds a plan, what is said is said about it (§5.4 of
+    // the spec): a plan turn, which edits a row, plans again, or answers.
+    const planTurn = Boolean(text) && !brief && Boolean(livePlan());
+    if (brief && !asked && !replace && this.revising === null && livePlan()) {
+      this.replacing = true;
+      return this.paintComposer();
+    }
+    this.replacing = false;
+    // An edit is sent as a new version from where the edited message stood.
+    if (this.revising !== null) {
+      const at = this.revising;
+      this.revising = null;
+      if (!this.cuttable(at)) return this.paint();
+      branch(at);
+    }
     this.box.setValue("");
     state.turn += 1;
     state.error = null;
-    // The attachments were remembered when they were staged, under the turn
-    // this message was going to be; they are that turn's now, and the words
-    // they went with are their description where they had none of their own.
+    // Commit staged files to this turn. Its words describe an attachment
+    // that has no description of its own.
     const attached = this.pending.map((asset) => {
       const entry = asset.entry;
       entry.turn = state.turn;
@@ -2125,14 +3015,18 @@ class Room {
       return entry;
     });
     this.pending = [];
-    state.messages.push({ role: "user", text, attached, turn: state.turn });
-    if (!text) return this.paint();
+    state.messages.push({ role: "user", text, attached, turn: state.turn,
+                          ...(brief ? { brief: true } : {}), ...(planTurn ? { planTurn: true } : {}) });
+    if (!text) return notify();
     await this.ask();
   }
 
   /** Ask the model about the conversation as it stands, and hang its answer
    *  — and the render it asked for — on the end of it. */
   async ask() {
+    const last = state.messages.at(-1);
+    if (last?.role === "user" && last.brief) return this.askPlan(last);
+    if (last?.role === "user" && last.planTurn && livePlan()) return this.askPlanTurn(last);
     state.busy = true;
     state.error = null;
     this.paint();
@@ -2167,22 +3061,444 @@ class Room {
     state.tokens = null;
     state.busy = false;
 
-    const message = { role: "assistant", say: turn.say || "" };
+    // Longer than one shot holds well, longer than the family renders, or
+    // several shots named (`director.wants_plan`): the clip still renders as
+    // asked — with the Plan switch off this is the refiner, and it does not
+    // start a project by itself — and the answer carries a door to plan the
+    // same message as a piece instead.
+    const message = { role: "assistant", say: turn.say || "",
+                      ...(turn.plan && last?.role === "user"
+                        ? { offer: { why: turn.plan, ceiling: turn.ceiling ?? null } } : {}) };
     state.messages.push(message);
     notify();
     if (turn.action) await this.queueRender(turn.action, message);
     notify();
   }
 
+  // ---- planning a piece ------------------------------------------------------------
+
+  /**
+   * Plan the brief `message` holds, and hang the plan — or the brief call's
+   * questions — on the end of the conversation.
+   *
+   * One request, however many model calls the plan takes: the server runs the
+   * brief, basics, beats, entities and every beat's shots inside one job
+   * (`routes/director.py`) and answers the way a turn does, so the wait is the
+   * same thinking row with the same token count. A brief that answers the
+   * room's questions is sent beside the brief it answers, and is planned
+   * without asking again.
+   */
+  async askPlan(message) {
+    state.busy = true;
+    state.error = null;
+    this.paint();
+    const at = state.messages.indexOf(message);
+    const asked = state.messages[at - 1]?.planAsk;
+    let result;
+    try {
+      result = await run("/continuity/director/plan", {
+        brief: asked ? asked.brief : withAttached(message),
+        ...(asked ? { answer: withAttached(message) } : {}),
+        ledger: state.ledger,
+        piece: state.piece,
+        settings: requestBlock(this.sync),
+      }, {
+        onProgress: (_fraction, value, max) => {
+          state.tokens = { value, max };
+          notify();
+        },
+      });
+    } catch (error) {
+      state.tokens = null;
+      state.busy = false;
+      state.error = String(error.message || error);
+      return notify();
+    }
+    state.tokens = null;
+    state.busy = false;
+    if (!result.plan) {
+      state.messages.push({ role: "assistant", say: (result.questions ?? []).join("\n"),
+                            planAsk: { brief: result.brief } });
+      return notify();
+    }
+    const doc = result.plan;
+    state.messages.push({
+      role: "assistant",
+      say: t("A plan for “{title}”: {seconds} seconds in {count} shots. Press anything on it to change it.",
+             { title: doc.title, seconds: doc.seconds, count: doc.shots.length }),
+      plan: { doc, warnings: result.warnings ?? [] },
+    });
+    notify();
+  }
+
+  /**
+   * "Plan it as a piece": the message the offer answered is sent again as a
+   * brief, and its plan lands at the end of the chat. The clip the turn
+   * rendered stays where it is. The offer goes once taken.
+   */
+  async planOffered(answer) {
+    if (state.busy) return;
+    const at = state.messages.indexOf(answer);
+    const asked = state.messages.slice(0, at).findLast((message) => message.role === "user");
+    if (!asked?.text) return;
+    delete answer.offer;
+    state.turn += 1;
+    const brief = { role: "user", text: asked.text, attached: asked.attached ?? [], turn: state.turn,
+                    brief: true };
+    state.messages.push(brief);
+    notify();
+    await this.askPlan(brief);
+  }
+
+  /**
+   * "Render it as one clip": the plan the room made unasked is turned down,
+   * and the clip the turn asked for is rendered as the turn would have. The
+   * plan stays on screen as a record but is no longer the chat's, so what is
+   * said next is an ordinary turn again.
+   */
+  async oneClip(planMessage) {
+    const plan = planMessage.plan;
+    const action = plan?.held;
+    if (!action || state.busy) return;
+    delete plan.held;
+    plan.dropped = true;
+    state.turn += 1;
+    const message = { role: "assistant", say: t("As one clip, then.") };
+    state.messages.push(message);
+    notify();
+    await this.queueRender(action, message);
+    notify();
+  }
+
+  /** One row of the plan changed on its card. The server holds the change to
+   *  the rules a model's reply is held to (`director.edit`) and answers the
+   *  plan, or the sentence it refused it in, which the card shows. */
+  async editPlan(message, row, fields) {
+    const plan = message.plan;
+    if (!plan || plan.pending) return;
+    plan.pending = true;
+    plan.error = null;
+    notify();
+    const sent = plan.doc;
+    try {
+      const result = await run("/continuity/director/edit", { plan: sent, row, fields });
+      plan.doc = withLanded(plan.doc, sent, result.plan);
+    } catch (error) {
+      plan.error = String(error.message || error);
+    }
+    plan.pending = false;
+    notify();
+  }
+
+  /** A shot added, taken out or moved from the card's own buttons
+   *  (`director/arrange`): the server's rules, the card's words. */
+  async arrangePlan(message, op, fields) {
+    const plan = message.plan;
+    if (!plan || plan.pending) return;
+    plan.pending = true;
+    plan.error = null;
+    notify();
+    const sent = plan.doc;
+    try {
+      const result = await run("/continuity/director/arrange", { plan: sent, op, ...fields });
+      plan.doc = withLanded(plan.doc, sent, result.plan);
+    } catch (error) {
+      plan.error = String(error.message || error);
+    }
+    plan.pending = false;
+    notify();
+  }
+
+  /**
+   * What the person said while a plan is open, about the plan.
+   *
+   * The server decides what it asks — one row changed, the piece planned
+   * again, or a question — and answers the changed plan, or the answer
+   * (`routes/director.py`, `director/turn`). The plan is changed where it
+   * stands, on its card; the room says in one line what moved. A change to a
+   * picture already made comes back as an action for the edit path, queued
+   * here as a prep render of that row: a new candidate to approve again.
+   */
+  async askPlanTurn(message) {
+    const planMessage = livePlan();
+    const plan = planMessage.plan;
+    state.busy = true;
+    state.error = null;
+    plan.error = null;
+    this.paint();
+    const sent = plan.doc;
+    let result;
+    try {
+      result = await run("/continuity/director/turn", {
+        plan: sent,
+        text: withAttached(message),
+        ledger: state.ledger,
+        piece: state.piece,
+        settings: requestBlock(this.sync),
+      }, {
+        onProgress: (_fraction, value, max) => {
+          state.tokens = { value, max };
+          notify();
+        },
+      });
+    } catch (error) {
+      state.tokens = null;
+      state.busy = false;
+      state.error = String(error.message || error);
+      return notify();
+    }
+    state.tokens = null;
+    state.busy = false;
+    if (result.plan) {
+      plan.doc = withLanded(plan.doc, sent, result.plan);
+      const warnings = result.warnings ?? [];
+      plan.warnings = result.act === "replan" ? warnings : [...(plan.warnings ?? []), ...warnings];
+    }
+    state.messages.push({ role: "assistant", say: turnWords(result, sent), planReply: true });
+    notify();
+    if (result.render) await this.prepRow(planMessage, result.render.row, { answer: result.render });
+    notify();
+  }
+
+  planCardFor(message) {
+    return D.planCard(message.plan, {
+      live: message === livePlan(),
+      busy: state.busy,
+      edit: (row, fields) => this.editPlan(message, row, fields),
+      arrange: (op, fields) => this.arrangePlan(message, op, fields),
+      make: () => this.makePieces(message),
+      run: () => this.runPlan(message),
+      stop: () => this.stopRun(message),
+      picture: (handle) => {
+        const entry = state.ledger.find((line) => line.handle === handle);
+        return entry?.filename ? viewUrl(entry.filename, { preview: true }) : null;
+      },
+      family: (id) => (id ? t(FAMILIES.find((entry) => entry.id === id)?.label ?? id) : ""),
+    });
+  }
+
+  // ---- prep: what the plan needs, made for approval ---------------------------------
+
+  /**
+   * *Make the missing pieces*: every prep row that is ready, one render each.
+   *
+   * Ready is `director.prep_steps`: not made, failed or gone stale, with
+   * everything it cites approved — so the first press makes the sheets, and
+   * the opening frames wait for a second, after the faces they cite have been
+   * looked at. Queued one after another, each with its own card.
+   */
+  async makePieces(planMessage) {
+    const plan = planMessage.plan;
+    if (plan.making || state.busy) return;
+    plan.making = true;
+    plan.error = null;
+    notify();
+    try {
+      for (const row of D.prepSteps(plan.doc)) {
+        if (!(await this.prepRow(planMessage, row))) break;
+      }
+    } finally {
+      plan.making = false;
+      notify();
+    }
+  }
+
+  /**
+   * One prep row, rendered: the server answers the chat action the row
+   * becomes and the fingerprint it lands under (`director/action`), the row
+   * is marked rendering, and the action is queued as any turn's is, as a
+   * message of its own. -> whether it was queued.
+   *
+   * A still is stamped against the rail as it is now (`over.again`), which
+   * is what puts the room's still family on it: the plan never picks one.
+   */
+  async prepRow(planMessage, row, { seed, answer } = {}) {
+    const plan = planMessage.plan;
+    if (livePlan() !== planMessage) return false;
+    const requested = plan.doc;
+    // A plan turn that changed a picture already made hands its action in:
+    // the edit path's, citing the old picture (`director.change_action`).
+    if (!answer) {
+      try {
+        answer = await run("/continuity/director/action", { plan: requested, row });
+      } catch (error) {
+        plan.error = String(error.message || error);
+        notify();
+        return false;
+      }
+    }
+    if (livePlan() !== planMessage || plan.doc !== requested) return false;
+    const ticket = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    plan.doc = D.note(D.start(plan.doc, row, answer.mark), row, { ticket });
+    const words = D.prepWords(plan.doc, row);
+    state.turn += 1;
+    const message = { role: "assistant", say: words.say, prep: { row, tag: words.tag } };
+    state.messages.push(message);
+    notify();
+    await this.queueRender(answer.action, message, {
+      again: answer.action.kind === "still",
+      prep: { row, mark: answer.mark, ticket },
+      ...(seed !== undefined ? { seed } : {}),
+    });
+    notify();
+    return true;
+  }
+
+  /** The prep render on `message`, made again on a new seed, as a new card. */
+  async redoPrep(message) {
+    const planMessage = planFor(message.card ?? { prep: message.prep });
+    if (!planMessage || state.busy) return;
+    planMessage.plan.error = null;
+    await this.prepRow(planMessage, message.prep.row, { seed: Math.floor(Math.random() * 0xffffffff) });
+  }
+
+  /**
+   * The person approves a prep render.
+   *
+   * A place or a thing needs nothing more: its shots cite its picture by
+   * handle (`director._resolve`). A person becomes a member of the chat's
+   * cast under the entity's name, with the sheet as their picture, which is
+   * how every shot that names them cites them. A member of that name the
+   * plan did not cast is somebody else's, and is not overwritten: the
+   * person is told to rename one or cite the other. One the plan cast
+   * itself, from an earlier take of the sheet, is replaced.
+   */
+  approvePrep(message) {
+    const card = message.card;
+    const planMessage = planFor(card);
+    if (!planMessage || !card?.entry) return;
+    const plan = planMessage.plan;
+    let doc = plan.doc;
+    try {
+      const row = D.rows(doc).find((r) => r.id === card.prep.row);
+      doc = D.approve(doc, card.prep.row);
+      const entity = row?.kind === "sheet" ? doc.entities.find((e) => e.id === row.entity) : null;
+      if (entity?.kind === "person") {
+        const refused = this.castSheet(entity, card.entry, doc.renders?.[row.id]?.cast);
+        if (refused) {
+          plan.error = refused;
+          return notify();
+        }
+        doc = D.note(doc, row.id, { cast: entity.name });
+      }
+      plan.doc = doc;
+      plan.error = null;
+    } catch (error) {
+      plan.error = String(error.message || error);
+    }
+    notify();
+  }
+
+  /** `entity`'s approved sheet onto the chat's piece as a cast member. ->
+   *  the sentence that refused it, or null. `ours` is the name the plan last
+   *  cast this entity as. */
+  castSheet(entity, entry, ours) {
+    const piece = state.piece;
+    const taken = (piece.subjects ?? []).find((subject) => subject.handle === entity.name);
+    const sheets = taken ? directorSheetHandles(taken, piece) : new Set();
+    // A member Director cast from a sheet — this plan's earlier take, a plan
+    // this one replaced, or the version of the brief the person stepped away
+    // from — is the plan's own, and the newer sheet takes its place. Only
+    // somebody cast another way is somebody else's.
+    if (taken && ours !== entity.name && !sheets.size) {
+      return t("@{name} is already somebody in this chat's cast. Rename them on the plan, or cite @{name} to use them as they are.",
+               { name: entity.name });
+    }
+    const staged = structuredClone(piece);
+    const index = (staged.subjects ?? []).findIndex((subject) => subject.handle === entity.name);
+    if (index >= 0) staged.subjects.splice(index, 1);
+    const subject = castIntoPiece({
+      handle: entity.name, takes: "person", description: entity.description,
+      files: [{ filename: entry.filename, kind: "image", slot: "from" }],
+    }, staged, { pool: true });
+    if (subject?.handle !== entity.name || !subject.from?.length) {
+      return t("@{name} could not be added to the cast.", { name: entity.name });
+    }
+    if (taken) {
+      staged.subjects.pop();
+      const updated = { ...subject, ...taken,
+        from: [...new Set([...subject.from, ...(taken.from ?? []).filter((handle) => !sheets.has(handle))])] };
+      if (updated.notes) updated.notes = S.subjectNotes(updated);
+      if (updated.triggers) updated.triggers = S.subjectTriggers(updated);
+      staged.subjects.splice(index, 0, updated);
+      S.dropCastAssets(staged, sheets);
+    }
+    piece.assets = staged.assets;
+    piece.subjects = staged.subjects;
+    return null;
+  }
+
+  // ---- the run ---------------------------------------------------------------------
+
+  /**
+   * Run the plan: every clip not yet rendered, one after another, on the
+   * server (`director/run`), which carries on with the tab closed.
+   *
+   * The room hands over what a clip is built from, as it would for a clip
+   * it queued: the plan, the ledger, the strip, the chat's piece, the rail
+   * and the base. And it reserves a handle per clip off its own counter,
+   * so the clips the run makes are numbered in the chat's sequence and
+   * nothing the room makes meanwhile can take their numbers. The server
+   * rehearses the whole piece before queueing anything, and a clip that
+   * would not render is refused here, in its words, on the plan card.
+   */
+  async runPlan(planMessage) {
+    const plan = planMessage.plan;
+    if (livePlan() !== planMessage || plan.starting || plan.run?.state === "running" || state.busy) return;
+    const todo = D.runSteps(plan.doc);
+    if (!D.canRun(plan.doc) || !todo.length) return;
+    const where = home();
+    plan.starting = true;
+    plan.error = null;
+    notify();
+    const handles = D.runHandles(plan.doc).map((step) => nextHandle(step.media, where));
+    const bar = railFor(this.sync);
+    const base = renderBase(this.sync, "video");
+    base.widgets.seed = Number(bar.seed) || 0;
+    try {
+      const input = structuredClone({
+        plan: plan.doc, ledger: where.ledger, strip: where.strip,
+        piece: where.piece, rail: bar, base, handles,
+      });
+      // The chat must be on the shelf before its clips can land into it
+      // from a later visit: the run file names it.
+      await saveNow(where);
+      const result = await run("/continuity/director/run", { ...input, chat: where.chat.id });
+      plan.run = runSummary(result);
+    } catch (error) {
+      plan.error = String(error.message || error);
+    } finally {
+      plan.starting = false;
+      notify();
+    }
+  }
+
+  /** Stop the run: the clip on the queue is taken off it or interrupted, and
+   *  what landed stays. Run carries on from there. */
+  async stopRun(planMessage) {
+    const plan = planMessage.plan;
+    if (!state.chat?.id) return;
+    plan.stopping = true;
+    notify();
+    try {
+      const result = await run("/continuity/director/stop", { chat: state.chat.id });
+      if (result) plan.run = { ...runSummary(result), stopping: true };
+    } catch (error) {
+      plan.error = String(error.message || error);
+    } finally {
+      plan.stopping = false;
+      notify();
+    }
+  }
+
   // ---- going back ----------------------------------------------------------------
   //
   // A conversation is not all or nothing. A message can be taken back and
   // said differently, a reply can be asked for again, a render that failed
-  // can be tried again — each from where it happened, with what came after
-  // it dropped, because what came after was an answer to what is being
-  // changed. The ledger goes with it: a picture made on a turn that is no
-  // longer in the conversation is not a picture the model should be offered.
-  // Handles are never reused, so nothing that was cited elsewhere goes stale.
+  // can be tried again — each from where it happened. What came after is not
+  // dropped but kept as a version (see "versions" above): it was an answer to
+  // what is being changed, so it leaves the conversation the model reads, and
+  // stays a step away on screen.
 
   /** Whether the transcript can be cut at `index`: not while the model is
    *  writing, and not above a render still in flight. `flight` is
@@ -2198,51 +3514,79 @@ class Room {
       message.card && !["done", "failed"].includes(message.card.state));
   }
 
-  /** Cut the conversation back to before `index`. */
-  truncate(index) {
-    const cut = state.messages.slice(index);
-    state.messages.length = index;
-    const turns = cut.map((message) => message.turn ?? message.card?.turn).filter(Boolean);
-    if (turns.length) {
-      const first = Math.min(...turns);
-      state.ledger = state.ledger.filter((entry) => entry.turn < first);
-      const kept = new Set(state.ledger.map((entry) => entry.handle));
-      state.strip = state.strip.filter((segment) => kept.has(segment.chat_handle));
-      state.turn = first - 1;
-    }
-    state.error = null;
-  }
-
-  /** Take a message back into the composer, with what went with it, and
-   *  drop everything from it on. Sending is what commits the change. */
+  /** Take a message back into the composer, with what went with it. Nothing
+   *  is cut yet: the message and what followed it are dimmed until it is
+   *  sent, which keeps them as a version and starts a new one (`branch`), or
+   *  until Cancel, which leaves the conversation as it was. */
   edit(index) {
     if (!this.cuttable(index)) return;
     const message = state.messages[index];
-    this.truncate(index);
+    this.revising = index;
     // The attachments come back under the handles they had — the sentence
-    // cites them by those — and into the ledger, so the chips resolve; the
-    // turn is the message's again when it is sent.
+    // cites them by those, and they are still in the ledger until the send
+    // cuts. Copies, because sending stamps its turn and words onto an entry,
+    // and the originals belong to the version being kept.
     const media = Object.fromEntries(Object.entries(PREFIX).map(([kind, prefix]) => [prefix, kind]));
-    this.pending = (message.attached ?? []).map((entry) => {
-      if (!state.ledger.includes(entry)) state.ledger.push(entry);
-      return { path: entry.filename, name: entry.filename.split("/").pop(),
-               kind: media[entry.handle.split("-")[0]] ?? "image", entry };
-    });
+    this.pending = (message.attached ?? []).map((entry) => ({
+      path: entry.filename, name: entry.filename.split("/").pop(),
+      kind: media[entry.handle.split("-")[0]] ?? "image", entry: { ...entry },
+    }));
     this.box.setValue(message.text ?? "");
+    // A brief taken back is sent as a brief again unless the switch is
+    // turned off.
+    state.planning = Boolean(message.brief);
     this.paint();
     this.box.root.focus();
   }
 
-  /** Ask again from the reply at `index`: it and everything after it go, and
-   *  the model answers the same message afresh. */
+  /** Leave an edit without sending it: the composer empties and the
+   *  conversation is as it was. */
+  cancelRevision() {
+    if (this.revising === null) return;
+    this.dropRevision();
+    this.box.setValue("");
+    this.paint();
+  }
+
+  /** Forget an edit in progress, writing nothing — the conversation under it
+   *  changed (another chat opened, a version switched). */
+  dropRevision() {
+    if (this.revising === null) return;
+    this.revising = null;
+    this.pending = [];
+  }
+
+  /** Ask again from the reply at `index`: it and what followed it are kept
+   *  as a version, and the model answers the same message afresh. */
   async again(index) {
     if (!this.cuttable(index)) return;
-    this.truncate(index);
+    this.dropRevision();
+    branch(index);
+    state.error = null;
     await this.ask();
   }
 
-  /** The same action on the same reply, after a render that failed. */
+  /** Show another version of the conversation from a split. */
+  switchVersion(fork, to) {
+    if (to < 0 || to >= fork.versions.length || to === fork.at) return;
+    if (!this.cuttable(fork.index)) return;
+    this.dropRevision();
+    switchTo(fork, to);
+    state.error = null;
+    notify();
+  }
+
+  /** The same action on the same reply, after a render that failed. A prep
+   *  render is asked for again through its row, which answers its action
+   *  afresh: what it cites may have changed since. */
   async retry(message) {
+    if (message.prep) return this.redoPrep(message);
+    // A run's clip is made again by running again, which carries on from the
+    // first clip not yet rendered — this one.
+    if (message.runRow) {
+      const planMessage = livePlan();
+      return planMessage ? this.runPlan(planMessage) : undefined;
+    }
     if (state.busy || !message.action) return;
     message.bad = false;
     if (message.said !== undefined) message.say = message.said;
@@ -2287,13 +3631,19 @@ class Room {
     message.action = action;
     message.shape = bar.aspect;
     const card = { action, state: "starting", progress: 0, home: home(), turn: state.turn,
-                   shape: bar.aspect };
+                   shape: bar.aspect, ...(over.prep ? { prep: over.prep } : {}) };
     message.card = card;
     notify();
 
     // The refusal goes under the model's own line, which is kept apart so a
-    // second try does not stack a second refusal under the first.
+    // second try does not stack a second refusal under the first. A prep
+    // render refused before it queued is a failed row on the plan, as one
+    // that failed on the queue is.
     const said = (line) => {
+      if (card.prep) {
+        card.error = line;
+        prepFailed(card);
+      }
       message.card = null;
       message.said ??= message.say;
       message.say = [message.said, line].filter(Boolean).join("\n\n");
@@ -2417,11 +3767,12 @@ class Room {
    *  already here, and the picker is where everything else in this pack finds
    *  those. */
   async browse() {
+    const owner = state.messages;
     const chosen = await openPicker({
       selectionPurpose: "chat-attachments",
       kinds: ["image", "video", "audio", "renders"], kind: "image",
     });
-    if (!chosen?.length) return;
+    if (open !== this || owner !== state.messages || !chosen?.length) return;
     for (const asset of chosen) this.stage(asset);
     this.box.root.focus();
   }
@@ -2436,41 +3787,38 @@ class Room {
   /** A pasted or dropped file: uploaded to the room's own shelf, then staged
    *  like anything the picker chose. */
   async attach(file) {
+    const owner = state.messages;
     try {
-      this.stage(await upload(file, UPLOADS));
+      const asset = await upload(file, UPLOADS);
+      if (open === this && owner === state.messages) this.stage(asset);
     } catch (error) {
+      if (open !== this || owner !== state.messages) return;
       state.error = String(error.message || error);
       notify();
     }
   }
 
   /**
-   * Into the composer, and into the ledger under the turn the next message
-   * will be — its handle is minted now so the sentence can cite it, and the
-   * `@` menu lists it with everything else that is here. -> the staged
-   * asset, or the one already waiting under that path.
+   * Reserve a handle for the composer; sending the message commits it.
    */
   stage(asset) {
     const waiting = this.pending.find((other) => other.path === asset.path);
     if (waiting) return waiting;
-    const staged = { ...asset, entry: remember({
-      media: asset.kind || "image",
+    const staged = { ...asset, entry: {
+      handle: nextHandle(asset.kind || "image"), aspect: "",
       kind: asset.kind === "video" ? "clip" : asset.kind === "audio" ? "sound" : "still",
       filename: asset.path,
       text: asset.name || asset.path,
       turn: state.turn + 1,
-    }) };
+    } };
     this.pending.push(staged);
     this.paintComposer();
     return staged;
   }
 
-  /** Out of the composer and out of the ledger: a handle nobody sent is a
-   *  handle nobody made. The chip in the sentence, if any, is left to the
-   *  person — it reads as text once the handle is gone. */
+  /** Remove the pending attachment. Its typed citation remains editable. */
   unstage(asset) {
     this.pending = this.pending.filter((other) => other !== asset);
-    state.ledger = state.ledger.filter((entry) => entry !== asset.entry);
     this.paintComposer();
     this.box.refresh?.();
   }

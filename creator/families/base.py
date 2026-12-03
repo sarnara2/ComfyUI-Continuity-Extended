@@ -206,6 +206,11 @@ class Family:
         """
         raise NotImplementedError(f"{self.id}.emit_refine")
 
+    def emit_seam_quality(self, graph, links, compiled, seams, context_latent,
+                          latent, card, unique_id):
+        """Optional seam measurement/correction after sampling and refinement."""
+        return latent
+
     def face_payload(self, payload, face):
         """The payload the face pass's conditioning is compiled from."""
         raise NotImplementedError(f"{self.id}.face_payload")

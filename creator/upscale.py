@@ -63,7 +63,6 @@ import os
 import numpy as np
 from PIL import Image
 
-import folder_paths
 
 from . import bench
 from . import neural
@@ -568,7 +567,7 @@ def run(filename, op, raw, trim=None, keep_sound=True, on_progress=None, at=None
 
     path = media.resolve(filename)
     values = _params(op, raw)
-    out_dir = os.path.join(folder_paths.get_output_directory(), *outputs.UPSCALED.split("/"))
+    out_dir = outputs.managed_folder(outputs.UPSCALED)
     if bench.is_video(path) and at is not None:
         at = max(0.0, float(at))
         frame = enlarge(bench.video_frame(path, at), op, values)
@@ -593,4 +592,5 @@ def run(filename, op, raw, trim=None, keep_sound=True, on_progress=None, at=None
                                  out_dir, bench.stem(path, op, trim))
         kind = "image"
     log.info("continuity: upscaled %s -> %s/%s", os.path.basename(path), outputs.UPSCALED, name)
-    return {"path": f"{outputs.UPSCALED}/{name}", "kind": kind, "root": "output"}
+    return {"path": f"{outputs.UPSCALED}/{name}", "kind": kind, "root": "output",
+            "continuity_output": True}

@@ -49,7 +49,8 @@ def _plate_job(body):
     return plate.build(_plate_panels(body), _plate_models(body),
                        float(body.get("backdrop", 0.5)),
                        int(body.get("width") or 1280),
-                       int(body.get("height") or 704))
+                       int(body.get("height") or 704),
+                       force_canvas=body.get("force_canvas") is True)
 
 
 jobs.register("plate", _plate_job)
@@ -110,19 +111,17 @@ _PANEL_CACHE = {}
 _PANEL_KEEP = 64
 
 
-def _panel_png(panel, models):
-    """One panel's cutout as RGBA PNG bytes — the subject over transparency.
-
-    Transparent rather than composited, because the editor lays the panel over
-    the backdrop itself: one encode serves every backdrop, and the browser's
-    compositing is the same alpha-over `cutout.over` bakes on Accept.
-    """
+def _panel_png(panel, models, backdrop=None):
+    """A transparent cutout for the crop editor, or a matted sheet panel."""
     import io as _io
 
     import numpy as np
     from PIL import Image
 
     image, alpha = plate.cut_panel(panel, models)
+    if alpha is not None and backdrop is not None:
+        image = plate.cutout.over(image, alpha, backdrop)
+        alpha = None
     rgb = image[0].clamp(0.0, 1.0).mul(255.0).round().to("cpu").numpy().astype(np.uint8)
     if alpha is None:
         made = Image.fromarray(rgb, "RGB")
@@ -150,14 +149,16 @@ async def cut_plate_panel(request):
 
     try:
         stamp = media.stamp(panel["path"])
+        backdrop = body.get("preview_backdrop")
+        backdrop = max(0.0, min(1.0, float(backdrop))) if backdrop is not None else None
         key = json.dumps([stamp, models, panel.get("points") or [],
-                          bool(panel.get("cut")), panel.get("crop") or {}],
+                          bool(panel.get("cut")), panel.get("crop") or {}, backdrop],
                          sort_keys=True, default=str)
         png = _PANEL_CACHE.get(key)
         if png is None:
             loop = asyncio.get_running_loop()
             png = await loop.run_in_executor(
-                None, lambda: _panel_png(panel, models))
+                None, lambda: _panel_png(panel, models, backdrop))
             while len(_PANEL_CACHE) >= _PANEL_KEEP:
                 _PANEL_CACHE.pop(next(iter(_PANEL_CACHE)))
             _PANEL_CACHE[key] = png

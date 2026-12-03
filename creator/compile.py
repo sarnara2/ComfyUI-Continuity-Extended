@@ -16,6 +16,8 @@ lists this module produces in exactly that order; the two must be read together.
 
 import re
 import json
+import math
+from collections import Counter
 from dataclasses import dataclass, field, replace
 
 from . import canvas
@@ -24,8 +26,10 @@ from . import redetail
 from . import refmod
 from . import sound
 from . import variations
+from .prompt_text import terminal_period
+from .prompt_techniques import canonicalize_prompt_inputs, mask_techniques, unwrap_techniques
 from .families import grammar, registry
-from .families.h3 import contextir, declare as h3, subjects
+from .families.h3 import contextir, declare as h3, expression, subjects
 from .screens import spec as screen_spec
 
 # Two bounds, on two different quantities, and only the second one is about work.
@@ -160,8 +164,7 @@ FACE_OVERRIDES = ("on", "off")
 
 # H3's pair, which is what every reader that predates a second family spells.
 # `registry.ROUTED` is the family-aware answer and is what the functions below
-# ask; this stays because H3's own modules (`families/h3/still.py`) mean these
-# two and nothing else.
+# ask; this stays because H3's own modules mean these two and nothing else.
 CHECKPOINTS = registry.ROUTED[registry.DEFAULT_VIDEO]
 
 # Which of a reference video's streams are actually referenced. "sound" drops the
@@ -303,6 +306,13 @@ class Asset:
     # the plan, and the asset is what the plan holds. See `storyboard_hold`.
     hold: str = ""
     carries: str = ""
+    # Which editor owns this entry. Both owners still share the same generation
+    # registry: this is UI/persistence metadata, never an encoding instruction.
+    # Empty keeps legacy blobs byte-for-byte unchanged when serialized.
+    reference_owner: str = ""
+    # Optional H3 prose preference for an ordinary unclaimed visual reference.
+    # It does not change the pixels, encoding size, or reference identity.
+    retention_mode: str = ""
 
     @property
     def mod(self):
@@ -419,6 +429,7 @@ class Compiled:
     # by its shape, a subject's only by being declared. See `subjects.py`.
     cast: list = field(default_factory=list)               # subjects.Subject
     subject_labels: dict[str, str] = field(default_factory=dict)  # name -> "<Subject 1>"
+    speaker_ids: dict[str, str] = field(default_factory=dict)     # handle -> "S1"
     # The reference walk, on a reference generation only — whatever the family
     # calls one (H3's REF2VA, LTX 2.5's REF2V). See `plan_references`.
     plan: list[dict] = field(default_factory=list)
@@ -482,6 +493,16 @@ class Compiled:
     # whose music keeps playing is an ordinary thing to want.
     continues_audio: bool = False
     audio_tail_s: float = 0.0
+    seam_audio_handoff: str = "pcm"
+    seam_audio_frames: int = 0
+    seam_join_match: bool = False
+    seam_diagnostics: bool = False
+    # None preserves the legacy machine preference. Explicit values belong to
+    # the receiving card, independently of its neighbour's incoming road.
+    seam_handoff: str | None = None
+    # Resolved from the chosen position or card_id to an earlier payload index.
+    # None selects the first compatible earlier baseline.
+    seam_clown_source: int | None = None
     # Timeline only: the piece's sound lane has a block over this pass, cut to
     # it by `_stamp_sound`. A fact about the payload rather than the request,
     # which is why it arrives as its own flag — and it is an encode, so it
@@ -568,8 +589,7 @@ class Compiled:
         video cited with its soundtrack, or a sound-lane block over this pass —
         the things the encoder turns into an audio latent (`_encode_ref_audio`,
         `audiolatent.fill`). A picture-only video reference does not count, which
-        is the same line `families/h3/still.py` draws when it decides whether to
-        build the audio loader at all. Otherwise the audio VAE is a decode-time
+        leaves the audio loader out of conditioning. Otherwise the audio VAE is a decode-time
         loader only — the counterpart to `encodes_video`, gated the same way for
         the same reason.
 
@@ -591,6 +611,18 @@ def lora_modes(entry, family=registry.DEFAULT_VIDEO):
     return claimed or routed
 
 
+def lora_strength(entry, field="strength"):
+    raw = entry.get(field, 1.0)
+    try:
+        strength = float(raw)
+        if isinstance(raw, bool) or not math.isfinite(strength):
+            raise ValueError
+    except (ValueError, TypeError, OverflowError):
+        label = "uncond strength" if field == "uncond" else field
+        raise CompileError(f"LoRA {entry.get('name')}: {label} must be a number") from None
+    return strength
+
+
 def active_loras(entries, checkpoint, family=registry.DEFAULT_VIDEO):
     """The entries that will actually be patched onto `checkpoint`, in order.
 
@@ -607,15 +639,12 @@ def active_loras(entries, checkpoint, family=registry.DEFAULT_VIDEO):
     """
     active = []
     for entry in entries or []:
-        if not entry.get("name") or entry.get("enabled") is False:
+        if not isinstance(entry, dict) or not entry.get("name") or entry.get("enabled") is False:
             continue
         if checkpoint and checkpoint not in lora_modes(entry, family):
             continue
-        try:
-            if float(entry.get("strength", 1.0)) == 0.0:
-                continue
-        except (TypeError, ValueError):
-            raise CompileError(f"LoRA {entry['name']}: strength must be a number")
+        if lora_strength(entry) == 0.0:
+            continue
         active.append(entry)
     return active
 
@@ -840,6 +869,9 @@ def _parse_assets(raw):
                                 if isinstance(item.get("replacement_origin"), dict) else {}),
             description=str(item.get("description") or "").strip(),
             usage_rules=str(item.get("usage_rules") or "").strip(),
+            retention_mode=_parse_retention_mode(item.get("retention_mode")),
+            reference_owner=(item.get("reference_owner")
+                             if item.get("reference_owner") in ("cast", "project") else ""),
             # The bench's tracing id, on a guide and nowhere else. Not validated
             # against a list: the catalogue of tracings is `control.py`'s and
             # grows, and a guide naming one this build has never heard of is
@@ -897,6 +929,9 @@ def _parse_panels(owner, role, kind, raw, seen):
                             cut=bool(item.get("cut")), rect=rect,
                             description=str(item.get("description") or "").strip(),
                             usage_rules=str(item.get("usage_rules") or "").strip(),
+                            retention_mode=_parse_retention_mode(item.get("retention_mode")),
+                            reference_owner=(item.get("reference_owner")
+                                             if item.get("reference_owner") in ("cast", "project") else ""),
                             # Recorded, like `cut` and `rect`: the plate file
                             # already looks this way. Validated so a blob
                             # cannot carry a framing nothing could apply.
@@ -1141,6 +1176,10 @@ def _keyframe_labels(first_frame, last_frame, seam_presented=False,
     return labels
 
 
+def _asset_citations(text):
+    return (match[1] for match in subjects.prose_matches(HANDLE_RE, text))
+
+
 def _substitute(prompt, labels, assets, where="prompt", muted=()):
     """Replace every `@handle` with its H3 label.
 
@@ -1159,7 +1198,7 @@ def _substitute(prompt, labels, assets, where="prompt", muted=()):
     # refuse a card the picker had just built.
     known = {a.handle for a in assets}
     known.update(panel.handle for a in assets for panel in a.panels)
-    dangling = sorted({h for h in HANDLE_RE.findall(prompt) if h not in known})
+    dangling = sorted({h for h in _asset_citations(prompt) if h not in known})
     # A muted reference is attached and on screen, so "no such asset" is a lie
     # about the one case where the user is looking straight at the file. It is
     # still a refusal: the label it would take names a picture this run does not
@@ -1180,7 +1219,7 @@ def _substitute(prompt, labels, assets, where="prompt", muted=()):
             f"{where} references " + ", ".join("@" + h for h in dangling)
             + " but no such asset is attached"
         )
-    return HANDLE_RE.sub(lambda m: labels.get(m.group(1), m.group(0)), prompt)
+    return subjects.substitute_prose(HANDLE_RE, lambda m: labels.get(m[1], m[0]), prompt)
 
 
 def _substitute_subjects(text, cast, subject_labels):
@@ -1194,7 +1233,7 @@ def _substitute_subjects(text, cast, subject_labels):
     pattern = subjects.citation_re(cast)
     if pattern is None:
         return text
-    return pattern.sub(lambda m: subject_labels[m.group(1)], text)
+    return subjects.substitute_prose(pattern, lambda m: subject_labels[m[1]], text)
 
 
 def refined_body(data):
@@ -1211,6 +1250,8 @@ def refined_body(data):
     """
     refined = data.get("refined")
     if not isinstance(refined, dict) or refined.get("enabled") is False:
+        return None
+    if refined.get("technique_source_prompt") is True:
         return None
     if isinstance(refined.get("fields"), list) and "prompt" not in refined["fields"]:
         return None
@@ -1280,7 +1321,7 @@ def apply_field_refinement(segment):
     out = dict(segment)
     draft = dict(refined)
     draft.pop("fields", None)
-    if "prompt" not in fields:
+    if "prompt" not in fields or refined.get("technique_source_prompt") is True:
         draft.pop("body", None)
     sections = {key: value for key, value in draft.get("sections", {}).items()
                 if key not in {"summary", "retention_analysis"} or key in fields} \
@@ -1332,7 +1373,7 @@ def inherited_prompt_inputs(piece, segment):
     own = own if isinstance(own, dict) else {}
     if standing:
         request["prompt_sections"] = {**own, **{
-            name: contextir.join_paragraphs(standing.get(name), own.get(name))
+            name: contextir.join_paragraphs(terminal_period(standing.get(name)), terminal_period(own.get(name)))
             for name in ("summary", "retention_analysis")
             if name in standing or name in own}}
     global_blocks, local_blocks = piece.get("retention_blocks"), segment.get("retention_blocks")
@@ -1422,7 +1463,7 @@ def _rule_scope(data, shots, text="", cast=()):
                   and assets[handle].get("track", "picture") in ("picture", "picture+sound")
                   and not assets[handle].get("replacement_origin")]
     if not references:
-        cited = set(HANDLE_RE.findall(text or ""))
+        cited = set(_asset_citations(text or ""))
         references = ["@" + handle for handle in local if handle in cited
                       and handle not in identity and not assets.get(handle, {}).get("replacement_origin")]
     if not references:
@@ -1446,32 +1487,39 @@ def _target_scopes(data):
             if (ranges := _scope_windows(data, scope))}
 
 
+def _parse_retention_mode(value):
+    return value if value in ("fully_preserved", "partially_preserved", "weak_reference") else ""
+
+
 def _reference_annotations(data, assets):
     """Prose for references this pass already sends; it never activates files."""
     present = {part.handle: part for asset in assets if asset.role == "reference"
                for part in (asset, *asset.panels)}
     rows = [{"handle": asset.handle, "description": asset.description,
-             "usage_rules": asset.usage_rules}
-            for asset in present.values() if asset.description or asset.usage_rules]
+             "usage_rules": asset.usage_rules, "retention_mode": asset.retention_mode}
+            for asset in present.values() if asset.description or asset.usage_rules or asset.retention_mode]
     rows += [dict(row) for row in data.get("reference_annotations") or ()
              if isinstance(row, dict) and row.get("handle") in present]
     result = []
     for row in rows:
         description, rules = (str(row.get(key) or "").strip()
                               for key in ("description", "usage_rules"))
-        if not description and not rules:
+        mode = _parse_retention_mode(row.get("retention_mode"))
+        if not description and not rules and not mode:
             continue
         ranges = row.get("intervals") or _scope_windows(data, row.get("shots"))
         if row.get("shots") and not ranges:
             raise CompileError("reference instructions need their target-video time range "
                                "to keep local rules inside the intended segment")
         old = next((entry for entry in result if entry["handle"] == row["handle"]
-                    and entry["description"] == description and entry["usage_rules"] == rules), None)
+                    and entry["description"] == description and entry["usage_rules"] == rules
+                    and entry.get("retention_mode", "") == mode), None)
         if old is not None:
             old["intervals"] = old["intervals"] + ranges if old["intervals"] and ranges else []
         else:
             result.append({"handle": row["handle"], "description": description,
-                           "usage_rules": rules, "intervals": ranges})
+                           "usage_rules": rules, "intervals": ranges,
+                           **({"retention_mode": mode} if mode else {})})
     return result
 
 
@@ -1513,7 +1561,7 @@ def _reference_subjects(annotations, declared, active):
     handles = {subject.handle for subject in active}
     for row in annotations:
         for key in ("description", "usage_rules"):
-            dormant = sorted(set(pattern.findall(str(row.get(key) or ""))) - handles)
+            dormant = sorted({m[1] for m in subjects.prose_matches(pattern, str(row.get(key) or ""))} - handles)
             if dormant:
                 raise CompileError(f"@{row['handle']} {key} mentions " +
                     ", ".join("@" + handle for handle in dormant) +
@@ -1547,7 +1595,7 @@ def _explicit_rules(data, cast):
         if block["type"] != "text":
             continue
         pattern = subjects.citation_re(cast)
-        owners = set(pattern.findall(str(block.get("text") or ""))) if pattern else set()
+        owners = {m[1] for m in subjects.prose_matches(pattern, str(block.get("text") or ""))} if pattern else set()
         scope = set(block.get("shots") or ())
         if scope:
             owners.update(other["handle"] for other in blocks
@@ -1598,9 +1646,9 @@ def _retention_text(data, cast, body, structured=True, shots=1):
                                    "so their rules are not applied to the whole merged video")
             head = (f"For {reference}:\n" if reference else f"{timed}:\n" if timed else "") + (
                 f"@{handle}:\n" if structured else f"For @{handle}:\n")
-            pieces.append(head + rules)
+            pieces.append(head + terminal_period(rules))
         else:
-            text = str(block.get("text") or "").strip()
+            text = terminal_period(str(block.get("text") or "").strip())
             if structured and block.get("shots"):
                 all_shots = set(range(1, max(1, int(shots)) + 1))
                 all_shots.update(n for own in (data.get("reference_scopes") or {}).values() for n in own)
@@ -1638,6 +1686,30 @@ def audio_tail_seconds(raw):
     if seconds <= 0:
         raise CompileError("audio_tail_s must be greater than 0")
     return min(seconds, MAX_AUDIO_TAIL_S)
+
+
+def seam_audio_window(raw, fps=24):
+    """An optional blend audio window; zero keeps the existing overlap length."""
+    try:
+        value = float(raw or 0)
+    except (TypeError, ValueError) as exc:
+        raise CompileError("seam_audio_frames must be a whole number of frames") from exc
+    if not math.isfinite(value) or value < 0 or not value.is_integer():
+        raise CompileError("seam_audio_frames must be a non-negative whole number of frames")
+    return min(int(value), int(MAX_AUDIO_TAIL_S * fps))
+
+
+# A position-based choice in the workflow, kept separate from stable card IDs.
+CLOWN_PREVIOUS = "@previous"
+
+
+def seam_video_handoff(raw):
+    """A receiving card's optional H3 video road; absent keeps the old default."""
+    if raw is None:
+        return None
+    if not isinstance(raw, str) or raw not in ("frames", "latent", "levelled", "masked", "clown"):
+        raise CompileError("seam_handoff must be frames, latent, levelled, masked or clown")
+    return raw
 
 
 def refine_denoise(raw):
@@ -1775,9 +1847,8 @@ def plain_prompt(body, soundscape, music):
     wraps the result in `Reference sheet: … Generated video: …` and defines every
     panel in the first half; see `families/ltx25/grammar.compose`.
     """
-    parts = [str(body or "").strip(),
-             str(soundscape or "").strip(),
-             str(music or "").strip()]
+    parts = [terminal_period(str(value or "").strip())
+             for value in (body, soundscape, music)]
     return "\n\n".join(part for part in parts if part).strip()
 
 
@@ -1851,12 +1922,18 @@ def _check_feather(width, live, what, rules):
     return width
 
 
+def speaker_texts(data, body):
+    return (body, str(data.get("soundscape") or ""), str(data.get("music") or ""))
+
+
 def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=None,
                     continues_audio=False, shots=1, feather=1, feather_pin=False,
                     seam_restore=0.0, carries_sound=False,
                     ends_on=False, ends_on_audio=False, ends_feather=1,
                     ends_feather_pin=False, storyboard=False, motion_fix=False,
-                    family=registry.DEFAULT_VIDEO):
+                    family=registry.DEFAULT_VIDEO, seam_audio_handoff="pcm",
+                    seam_audio_frames=0, seam_join_match=False, seam_diagnostics=False,
+                    seam_handoff=None, seam_clown_source=None):
     """`creator_data` dict -> `Compiled`.
 
     `family` is which architecture this generation is for, and it decides two
@@ -1900,7 +1977,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     if not isinstance(data, dict):
         raise CompileError("creator_data must be a JSON object")
 
-    data = apply_field_refinement(data)
+    data = apply_field_refinement(canonicalize_prompt_inputs(data, expressions=None if family == h3.ID else "omit"))
 
     rules = registry.RULES[family]
     # How this family reads a request — its caps, its mode names, its routing
@@ -1949,8 +2026,8 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
                 continue
             owner = block["handle"]
             text = str(block.get("rules") or by_handle[owner].usage_rules)
-            inactive.update((owner, handle) for handle in pattern.findall(text)
-                            if handle not in active_handles)
+            inactive.update((owner, match[1]) for match in subjects.prose_matches(pattern, text)
+                            if match[1] not in active_handles)
     warnings = [f"The usage rule for @{owner} mentions @{handle}, but @{handle} is not "
                 f"cited in this shot. Cite @{handle} in a segment field to send that reference."
                 for owner, handle in sorted(inactive)]
@@ -1988,7 +2065,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     # handle in a segment's own prompt to use it just there"), and `cited_pool`
     # keeps it by exactly this rule — cutting it here left the citation
     # dangling and refused the shot for a picture that was attached (#91).
-    absent -= {h for text in prose for h in HANDLE_RE.findall(text)}
+    absent -= {h for text in prose for h in _asset_citations(text)} | set(subjects.speaking(prose))
     for subject in cast:
         # Every file of theirs cut for want of a word, and no words of their
         # own to stand on: `subjects.here` would refuse this as pictures not
@@ -2012,11 +2089,11 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     # never change the saved asset or infer sound intent from natural language.
     locators = {h for s in cast if s.replacement_reference_only for h in s.replaces}
     independent = {h for s in cast if not s.replacement_reference_only for h in s.replaces}
-    independent.update(s.voice for s in cast if s.voice)
+    independent.update(handle for s in cast for handle in s.voices)
     audio_texts = [str(data.get(key) or "") for key in ("soundscape", "music")]
     audio_texts += [manual_sections.get(name, "") for name in
                    (contextir.SOUNDSCAPE_FIELD, contextir.MUSIC_FIELD)]
-    independent.update(h for text in audio_texts for h in HANDLE_RE.findall(text))
+    independent.update(h for text in audio_texts for h in _asset_citations(text))
     assets = [replace(a, track="picture")
               if a.handle in locators - independent and a.kind == "video"
               and a.track == "picture+sound" and a.takes not in ("edit", "continue")
@@ -2078,7 +2155,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
                 f"@{clash[0]} is the name of an attached file and of a screen — "
                 f"rename the file")
         uncited = screen_spec.uncited(
-            screens, {h for text in prose for h in HANDLE_RE.findall(text)})
+            screens, {h for text in prose for h in _asset_citations(text)})
         if uncited:
             raise CompileError(uncited)
     # Citable like any attachment: the body's `@phone-1` is substituted with
@@ -2130,18 +2207,25 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     # read the same way a feather on a hard cut is.
     seam_restore = seam_restore_denoise(seam_restore) if continues else 0.0
     audio_tail_s = audio_tail_seconds(data.get("audio_tail_s")) if continues_audio else 0.0
-    # A feathered seam pins the tail end-aligned with the inherited frames on
-    # this segment's own timeline, and the two are the tail of the same source:
-    # they have to cover the same instants, not merely overlap. So the blend
-    # decides the tail outright rather than capping it. Longer would reach back
-    # past the clip's origin into coordinates nothing was trained on; shorter
-    # would pin frames across a span the sound says nothing about, and the
-    # sound is what the model follows hardest — the picture would carry the
-    # motion through while the soundtrack restarted inside the same instants.
-    # The piece's tail setting still governs every unblended sound seam; see
-    # `timeline.js`, which hides it once there are none left to govern.
+    h3_seam = family == "h3"
+    seam_handoff = seam_video_handoff(seam_handoff) if h3_seam and continues else None
+    if seam_clown_source is not None:
+        if isinstance(seam_clown_source, bool) or not isinstance(seam_clown_source, int) or seam_clown_source < 0:
+            raise CompileError("Clown seam baseline must name an earlier card.")
+        if seam_handoff != "clown":
+            seam_clown_source = None
+    seam_audio_handoff = str(seam_audio_handoff or "pcm") if h3_seam and continues_audio else "pcm"
+    if seam_audio_handoff not in ("pcm", "latent"):
+        raise CompileError("seam_audio_handoff must be pcm or latent")
+    seam_audio_frames = seam_audio_window(seam_audio_frames, rules.fps) \
+        if h3_seam and continues_audio and feather > 1 else 0
+    seam_join_match = bool(seam_join_match) and h3_seam and continues and feather > 1
+    seam_diagnostics = bool(seam_diagnostics) and h3_seam and (continues or continues_audio)
+    # A separate audio window changes how far back the sound reaches, never
+    # its end anchor or the number of picture frames trimmed from the pass.
+    # Absent/zero keeps the previous behaviour byte-for-byte.
     if feather > 1 and continues_audio:
-        audio_tail_s = feather / rules.fps
+        audio_tail_s = (seam_audio_frames or feather) / rules.fps
     # The same rule at the other end: what crosses into the clip is its own
     # opening, and the sound has to cover the instants the pinned frames do.
     ends_tail_s = audio_tail_seconds(data.get("audio_tail_s")) if ends_on_audio else 0.0
@@ -2186,27 +2270,24 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     except subjects.SubjectError as exc:
         raise CompileError(str(exc)) from exc
     subject_labels = subjects.labels(cast)
-    # Who vocalises, numbered in cast order. Off the *raw* body, because the
-    # `(S@anna)` tokens it is read from are about to be substituted away, and
-    # `sections` below still needs the same numbering to write the voice line.
-    speaker_ids = subjects.speakers(cast, [raw_body])
+    # A direct picture speaker uses the same label as the image sent to the
+    # encoder. Cast IDs remain first, including voices bound through audio.
+    picture_labels = {part.handle: labels[part.handle] for asset in refs if asset.kind == "image"
+                      for part in (asset, *asset.panels) if part.handle in labels}
+    speaker_labels = {**picture_labels, **subject_labels}
+    speaker_ids = subjects.speakers(cast, prose, picture_labels)
 
-    # The refiner's prose stands in for the user's sentence and is substituted the
-    # same way — it holds the same `@handles`, which is the whole reason it is
-    # stored in that form. Switching the panel's toggle off falls back here
-    # rather than anywhere downstream, so nothing else has to know it exists.
-    #
-    # Speakers before subjects, and it has to be that way round: the `@anna`
-    # inside a `(S@anna)` is a citation like any other, so the subject pass
-    # would reach it first and leave `(S<Subject 1>)` behind.
-    try:
-        body = _substitute_subjects(
-            subjects.substitute_speakers(
-                _substitute(raw_body, labels, citable, muted=muted),
-                subject_labels, speaker_ids),
-            cast, subject_labels)
-    except subjects.SubjectError as exc:
-        raise CompileError(str(exc)) from exc
+    def resolve_text(text, where="prompt"):
+        # Expand the whole speaker token before an ordinary @ substitution
+        # can leave it as (S<Picture N>) or (S<Subject N>).
+        try:
+            spoken = subjects.substitute_speakers(text, speaker_labels, speaker_ids)
+        except subjects.SubjectError as exc:
+            raise CompileError(str(exc)) from exc
+        return _substitute_subjects(
+            _substitute(spoken, labels, citable, where=where, muted=muted), cast, subject_labels)
+
+    body = resolve_text(raw_body)
 
     # Trigger words come from the LoRAs that are actually in this run — an entry
     # set to the other checkpoint contributes neither weights nor words. Keyed on
@@ -2277,27 +2358,15 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     # The instruction line carries the real duration to two decimals, so this has
     # to come after the frame count and never off `duration_s`.
     #
-    # Substituted like the body: the reference form cites `<Audio N>` in the
-    # soundscape, and the refiner stores that citation as `@aud-1` exactly as it
-    # does in a shot body.
-    soundscape = _substitute_subjects(
-        _substitute(str(data.get("soundscape") or ""), labels, citable,
-                    where="overall_soundscape", muted=muted), cast, subject_labels)
-    music = _substitute_subjects(
-        _substitute(str(data.get("music") or ""), labels, citable,
-                    where="non_diegetic_music", muted=muted), cast, subject_labels)
+    soundscape = resolve_text(str(data.get("soundscape") or ""), "overall_soundscape")
+    music = resolve_text(str(data.get("music") or ""), "non_diegetic_music")
     sections = raw_sections
     if sections:
-        sections = {name: _substitute_subjects(
-                        _substitute(text, labels, citable, where=name, muted=muted),
-                        cast, subject_labels)
-                    for name, text in sections.items()}
+        sections = {name: resolve_text(text, name) for name, text in sections.items()}
     structured = "retention_analysis" in family_grammar.written_sections
     manual_sections["retention_analysis"] = contextir.join_paragraphs(
         manual_sections.get("retention_analysis"), _retention_text(data, cast, body, structured, shots))
-    manual_sections = {name: _substitute_subjects(
-        _substitute(text, labels, citable, where=name, muted=muted), cast, subject_labels)
-        for name, text in manual_sections.items() if text}
+    manual_sections = {name: resolve_text(text, name) for name, text in manual_sections.items() if text}
     if not structured:
         body = contextir.join_paragraphs(body, *manual_sections.values())
         manual_sections = {}
@@ -2353,7 +2422,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     for row in annotations:
         row["label"] = annotation_labels.get(row["handle"])
         for key in ("description", "usage_rules"):
-            tokens = " ".join("@" + handle for handle in reference_handles.findall(row[key]))
+            tokens = " ".join(match[0] for match in subjects.prose_matches(reference_handles, row[key]))
             _substitute(tokens, annotation_labels, citable,
                         where=f"@{row['handle']} {key}", muted=muted)
             row[key] = subjects.bound_text(row[key], bindings)
@@ -2439,6 +2508,10 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     # being an H3 shape with a `pipeline` switch across it: the alignment line
     # and the seam sentence used to be built here, out of `contextir`, and
     # handed in as a finished `preamble` that only one family could have used.
+    # The Ingredients sheet is an independently authored/refined text field,
+    # composed outside the plain caption. Finish it after all raw dedup/merges.
+    if family == "ltx25" and sections and sections.get("reference_sheet"):
+        sections = {**sections, "reference_sheet": terminal_period(sections["reference_sheet"])}
     prompt = family_grammar.compose(
         mode=prompt_mode, encode_mode=mode, body=body,
         soundscape=soundscape, music=music,
@@ -2451,6 +2524,13 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
         # family citing by ordinal has a label with nothing defining it.
         audio_seam=continues_audio and feather == 1,
         shots=shots, sections=sections, plan=plan, cast=cast, reference_annotations=annotations)
+    # Wrappers survive structural parsing so chip-internal section headings
+    # cannot become sibling fields.  Only literal technique prose reaches the
+    # encoder and the compiled-prompt viewer, for every generation family.
+    prompt = unwrap_techniques(prompt)
+    body = unwrap_techniques(body)
+    soundscape = unwrap_techniques(soundscape)
+    music = unwrap_techniques(music)
 
     # In the image modes the aspect comes from the keyframe (the hosted API calls
     # this "adaptive"); the slider still owns the scale. The first frame wins
@@ -2556,6 +2636,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
         labels=labels,
         cast=cast,
         subject_labels=subject_labels,
+        speaker_ids=speaker_ids,
         warnings=warnings,
         plan=plan,
         triggers=triggers,
@@ -2567,6 +2648,12 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
         continues_audio=continues_audio,
         carries_sound=bool(carries_sound),
         audio_tail_s=audio_tail_s,
+        seam_audio_handoff=seam_audio_handoff,
+        seam_audio_frames=seam_audio_frames,
+        seam_join_match=seam_join_match,
+        seam_diagnostics=seam_diagnostics,
+        seam_handoff=seam_handoff,
+        seam_clown_source=seam_clown_source,
         feather=feather,
         seam_restore=seam_restore,
         ends_on=ends_on,
@@ -2802,6 +2889,96 @@ def take_spec(segment, index):
     return card
 
 
+def _pin_width(pin, side, rules):
+    width = pin.get(f"{side}_frames", 1)
+    if type(width) is not int or width not in canvas.feather_grid(rules):
+        raise CompileError(f"invalid {side} clip pin window: {width!r}")
+    return width
+
+
+def _pin_source(anchor, source, index, width, audio, rules, require_held):
+    if (not isinstance(anchor, dict) or not isinstance(anchor.get("card_id"), str)
+            or not anchor["card_id"] or anchor["card_id"] != source.get("card_id")):
+        raise CompileError(f"saved clip pin source changed at segment {index + 1}; choose the source again")
+    if not is_clip(source):
+        if require_held and not is_kept(source):
+            raise CompileError(f"lock the adopted take on segment {index + 1} for this render")
+        source = {**source, "hold": True}
+        if not is_kept(source):
+            raise CompileError(f"segment {index + 1} has no adopted clip pin source")
+        source = take_spec(source, index)
+    expected = clip_spec(anchor, index)
+    selected = clip_spec(source, index)
+    if (not all(math.isfinite(spec["start"]) and math.isfinite(spec["duration"])
+                for spec in (expected, selected))
+            or any(expected.get(key) != selected.get(key)
+                   for key in ("filename", "start", "duration", "crop"))):
+        raise CompileError(f"take, trim or crop changed at segment {index + 1}; choose the clip pin source again")
+    if round(selected["duration"] * rules.fps) < width:
+        raise CompileError(f"segment {index + 1} has fewer than {width} frames after trimming; shorten the clip pin window")
+    if audio and (not selected["sound"] or source.get("has_audio") is False):
+        raise CompileError(f"segment {index + 1} has no enabled audio for its clip pin")
+    digest = anchor.get("sha256")
+    if digest is not None:
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise CompileError(f"invalid saved clip pin digest at segment {index + 1}")
+        selected["pin_sha256"] = digest
+    return selected
+
+
+def seam_pin_plans(data, segments=None, runs=None, *, require_held=False):
+    """Validate the authored clip pins and resolve immutable windows for a queue."""
+    segments = timeline_segments(data) if segments is None else segments
+    if not any(card.get("seam_pin") is not None and not (require_held and is_held(card))
+               for card in segments):
+        return {}
+    if piece_family(data) != h3.ID:
+        raise CompileError("saved clip pins require MiniMax H3")
+    rules = rules_of(data)
+    runs = timeline_runs(data, segments) if runs is None else runs
+    positions = {start: position for position, (start, _) in enumerate(runs)}
+    identity_counts = Counter(card.get("card_id") for card in segments
+                              if isinstance(card.get("card_id"), str) and card["card_id"])
+    plans = {}
+    for index, target in enumerate(segments):
+        pin = target.get("seam_pin")
+        if pin is None or (require_held and is_held(target)):
+            continue
+        mode = pin.get("mode") if isinstance(pin, dict) else None
+        identity = target.get("card_id")
+        position = positions.get(index)
+        if (mode not in ("prepend", "bridge", "loop") or position is None
+                or runs[position][1] != index + 1
+                or is_clip(target) or not isinstance(identity, str) or identity_counts[identity] != 1):
+            raise CompileError(f"segment {index + 1}: a clip pin needs an identified, separate generation card")
+        if mode == "loop" and index != len(segments) - 1:
+            raise CompileError("a loop closure must remain the last card")
+        right = position + 1
+        if mode == "loop":
+            right = position - 1 if pin.get("loop_target") == "previous" else 0
+        neighbors = {"right": right} if mode == "prepend" else {"left": position - 1, "right": right}
+        if mode == "prepend" and (pin.get("left") is not None or pin.get("left_audio") is True):
+            raise CompileError("a prepend clip pin only has a right source")
+        plan = {"mode": mode, "card_id": target["card_id"]}
+        for side, neighbor in neighbors.items():
+            if not 0 <= neighbor < len(runs) or neighbor == position:
+                raise CompileError(f"segment {index + 1}: the {side} clip pin source is missing")
+            source_index = runs[neighbor][0]
+            donor = segments[source_index]
+            identity = donor.get("card_id")
+            if not isinstance(identity, str) or identity_counts[identity] != 1:
+                raise CompileError(f"segment {index + 1}: the {side} clip pin source has no unique identity")
+            width = _pin_width(pin, side, rules)
+            audio = pin.get(f"{side}_audio", False)
+            if type(audio) is not bool:
+                raise CompileError(f"invalid {side} clip pin audio switch")
+            selected = _pin_source(pin.get(side), donor, source_index, width, audio, rules, require_held)
+            plan[side] = {"card_id": donor["card_id"], "index": source_index, "clip": selected,
+                          "frames": width, "audio": audio}
+        plans[index] = plan
+    return plans
+
+
 def segment_seed(segment, index):
     """This card's own seed, or None for the piece's.
 
@@ -2811,8 +2988,17 @@ def segment_seed(segment, index):
     that take rather than about the piece.
     """
     raw = segment.get("seed")
-    if raw is None or raw == "":
+    if raw is None or isinstance(raw, str) and not raw.strip():
+        take = segment.get("take")
+        has_take = isinstance(take, dict) and bool(str(take.get("filename") or "").strip())
+        if not (is_held(segment) or has_take):
+            return None
+        for value in (segment.get("inherited_seed"), take.get("seed") if has_take else None):
+            if type(value) is int and value >= 0:
+                return value
         return None
+    if type(raw) is bool or isinstance(raw, float) and not raw.is_integer():
+        raise CompileError(f"segment {index + 1}: seed must be a whole number")
     try:
         seed = int(raw)
     except (TypeError, ValueError) as exc:
@@ -2823,7 +3009,7 @@ def segment_seed(segment, index):
     return seed
 
 
-def rendered_piece(data):
+def rendered_piece(data, *, selected_clips=None):
     """The piece as the next render will make it: holds resolved, takes spliced.
 
     Two rewrites, run by run, both of them the strip's own state said in the one
@@ -2859,11 +3045,27 @@ def rendered_piece(data):
     """
     data = as_piece(data)
     segments = timeline_segments(data)
-    if not any(is_held(segment) for segment in segments):
+    if selected_clips is not None:
+        if not isinstance(selected_clips, list) or any(not isinstance(card_id, str) for card_id in selected_clips):
+            raise CompileError("invalid selected render clip list")
+        selected_clips = set(selected_clips)
+
+    def include(segment):
+        return not is_clip(segment) or selected_clips is None or segment.get("card_id") in selected_clips
+
+    pin_plans = seam_pin_plans(data, segments, require_held=True)
+    if pin_plans:
+        data = {**data, "_validated_pin_render": True}
+    if not any(is_held(segment) or not include(segment) for segment in segments):
         return data
 
     runs = timeline_runs(data, segments)
+    pin_sources = {source["card_id"] for plan in pin_plans.values()
+                   for side in ("left", "right") if (source := plan.get(side))}
     rendered = []
+    clown_sources = {s["seam_clown_source"] for s in segments
+                     if s.get("seam_handoff") == "clown"
+                     and isinstance(s.get("seam_clown_source"), str)}
     # Where each card of the strip ended up in the render, so a seam naming one
     # can be pointed at it afterwards. A dropped card has no entry, which is the
     # whole of the test below. Every card of a kept run maps to the one clip
@@ -2872,18 +3074,44 @@ def rendered_piece(data):
     place = {}
     for start, end in runs:
         head = segments[start]
+        if not include(head):
+            continue
         if not is_held(head):
+            # The previous card means its original strip position. A held
+            # pass without a take disappears below, but cannot change this
+            # baseline to an older card, even with a different motion source.
+            if (start and start - 1 not in place and piece_family(data) == h3.ID
+                    and not is_clip(head) and head.get("continue")
+                    and head.get("seam_handoff") == "clown"
+                    and head.get("seam_clown_source") == CLOWN_PREVIOUS):
+                raise CompileError(
+                    f"segment {start + 1}: The immediately preceding card has no video "
+                    "for the Clown baseline. Generate it or keep its take first.")
             first = len(rendered)
             for index in range(start, end):
                 place[index] = len(rendered)
                 rendered.append({**segments[index], "card_no": index + 1})
+            if selected_clips is not None and is_clip(head) and start - 1 not in place:
+                # A supplied clip lands its seam on the original previous pass.
+                # A gap left by an omitted card must leave that seam inactive.
+                rendered[first].pop("continue", None)
+                rendered[first].pop("continue_audio", None)
             _rebase_seam(rendered[first], segments, start, first, place)
             _rebase_storyboard(rendered[first], data, segments, start, place)
             continue
         if is_kept(head):
             for index in range(start, end):
                 place[index] = len(rendered)
-            rendered.append({**take_spec(head, start), "card_no": start + 1})
+            kept = {**take_spec(head, start), "card_no": start + 1}
+            if head.get("card_id") in pin_sources:
+                kept["card_id"] = head["card_id"]
+            # Kept merged passes represent all their cards. Preserve these
+            # identities only when a Clown baseline actually refers to one.
+            identities = [s.get("card_id") for s in segments[start:end]
+                          if s.get("card_id") in clown_sources]
+            if identities:
+                kept["_clown_card_ids"] = identities
+            rendered.append(kept)
         # ...and a held pass with no take is not in this render at all.
 
     if not rendered:
@@ -2937,18 +3165,34 @@ def varied_piece(data, seed):
     for index, segment in enumerate(segments):
         own = segment_seed(segment, index)
         card = int(segment.get("card_no") or index + 1)
-        varied = variations.vary_mapping(
-            segment, seed if own is None else own, card)
+        card_seed = seed if own is None else own
+        varied = variations.vary_mapping(segment, card_seed, card)
+        override = card_global_overrides(segment)
+        if override is not None:
+            chosen_override = variations.vary_mapping(override, card_seed, card)
+            if chosen_override is not override:
+                varied = {**varied, "global_overrides": {**chosen_override, "enabled": True}}
         if varied is not segment or usage_changed or piece is not data:
-            passed = variations.passed_over(segment, varied, HANDLE_RE)
             inherited_before = inherited_prompt_inputs(data, segment)
             inherited_after = inherited_prompt_inputs(piece, varied)
-            before_texts = _cited_texts(inherited_before, global_before)
-            after_texts = _cited_texts(inherited_after, global_after)
+            if override is None:
+                passed = variations.passed_over(segment, varied, HANDLE_RE)
+                before_texts = _cited_texts(inherited_before, global_before)
+                after_texts = _cited_texts(inherited_after, global_after)
+            else:
+                passed = set()
+                inherited_before = _without_legacy_card_refinement(inherited_before)
+                inherited_after = _without_legacy_card_refinement(inherited_after)
+                before_texts = _cited_texts(
+                    _card_with_global_audio(inherited_before, override),
+                    (_without_prompt_audio(override["prompt"]),))
+                after_texts = _cited_texts(
+                    _card_with_global_audio(inherited_after, chosen_override),
+                    (_without_prompt_audio(chosen_override["prompt"]),))
             before_texts += _usage_texts(inherited_before, subjects.cited(cast_before, before_texts))
             after_texts += _usage_texts(inherited_after, subjects.cited(cast_after, after_texts))
-            passed |= ({h for text in before_texts for h in HANDLE_RE.findall(text)}
-                       - {h for text in after_texts for h in HANDLE_RE.findall(text)})
+            passed |= ({h for text in before_texts for h in _asset_citations(text)}
+                       - {h for text in after_texts for h in _asset_citations(text)})
             if passed:
                 varied = dict(varied)
                 varied["assets"] = [
@@ -3180,6 +3424,16 @@ def timeline_windows(data, segments=None, runs=None):
         after = segments[end] if end < len(segments) else None
         tail = _blend(after) if after is not None and is_clip(after) \
             and after.get("continue") else 0
+        if isinstance(pin := head.get("seam_pin"), dict):
+            # For an editing/readout route a stale or half-written pin may be
+            # on the card. The queue validates before pricing the real run.
+            grid = canvas.feather_grid(rules)
+            lead = pin.get("left_frames", 1) if pin.get("left") else 1
+            tail = pin.get("right_frames", 1)
+            lead = lead if type(lead) is int and lead in grid else 1
+            tail = tail if type(tail) is int and tail in grid else 1
+            lead = lead if lead > 1 else 0
+            tail = tail if tail > 1 else 0
 
         windows.append(Window(at=at, frames=sampled - lead - tail,
                               sampled_at=at - lead, sampled=sampled, clip=False))
@@ -3251,14 +3505,17 @@ def _join_prompt(global_prompt, segment_prompt):
     """
     global_body, global_sections = contextir.split_sections(global_prompt)
     segment_body, segment_sections = contextir.split_sections(segment_prompt)
+    # The global field is a separate contribution even when both end up in
+    # detailed_description. Finish it before its boundary disappears in a join.
+    global_body = terminal_period(global_body)
     if global_sections or segment_sections:
-        merged = dict(global_sections)
+        merged = {name: terminal_period(value) for name, value in global_sections.items()}
         for name, value in segment_sections.items():
-            merged[name] = contextir.join_paragraphs(merged.get(name), value)
+            merged[name] = contextir.join_paragraphs(merged.get(name), terminal_period(value))
         return contextir.join_paragraphs(
             *(f"{name}: {value}" for name, value in merged.items()),
             "detailed_description: " + contextir.join_paragraphs(global_body, segment_body))
-    parts = [p for p in (global_prompt.strip(), str(segment_prompt or "").strip()) if p]
+    parts = [p for p in (terminal_period(global_prompt.strip()), str(segment_prompt or "").strip()) if p]
     return "\n\n".join(parts)
 
 
@@ -3329,13 +3586,12 @@ def timeline_cast(data):
         raise CompileError(str(exc)) from exc
 
 
-def cited_pool(pool, request, extra_texts=(), cast=()):
+def cited_pool(pool, request, extra_texts=(), cast=(), family_grammar=None):
     """Which pool assets this segment's text cites, in pool order.
 
-    The texts scanned are exactly the ones `compile_request` will substitute:
-    the prompt (or the refined body standing in for it — both, since the
-    toggle can flip after queueing was planned), the refined reference
-    sections, and the two audio fields. A citation anywhere in them is what
+    The texts scanned cover the prompt, the refined reference sections and
+    the two audio fields. Supplying a grammar selects the effective body and
+    applicable sections rather than both versions of the prompt. A citation anywhere in them is what
     carries the asset into this segment's generation — and since the chained
     prompt already holds the global prompt joined in front, a citation *there*
     is a citation in every segment, which is the whole "attach once, applies
@@ -3344,10 +3600,16 @@ def cited_pool(pool, request, extra_texts=(), cast=()):
     """
     if not pool:
         return []
-    texts = _cited_texts(request, extra_texts)
-    found = set()
+    found = _reference_citations(request, extra_texts, cast, family_grammar)
+    return [asset for asset in pool if asset.handle in found
+            or any(panel.handle in found for panel in asset.panels)]
+
+
+def _reference_citations(request, extra_texts, cast, family_grammar):
+    texts = _cited_texts(request, extra_texts, family_grammar)
+    found = set(subjects.speaking(texts))
     for text in texts:
-        found.update(HANDLE_RE.findall(text))
+        found.update(_asset_citations(text))
     # A subject citation is a citation of every file behind it: writing `@anna`
     # is the whole gesture, and it would be a strange one that made you name them
     # photographs beside them. Only the files a subject is *made of* — the clip
@@ -3357,7 +3619,7 @@ def cited_pool(pool, request, extra_texts=(), cast=()):
     if pattern is not None:
         named = set()
         for text in texts:
-            named.update(pattern.findall(text))
+            named.update(match[1] for match in subjects.prose_matches(pattern, text))
         for subject in cast:
             if subject.handle in named:
                 usage = _usage_texts(request, [subject])
@@ -3373,19 +3635,22 @@ def cited_pool(pool, request, extra_texts=(), cast=()):
                 # generation was refused for a file the citation should have
                 # brought with it.
                 found.update(subject.replaces)
-                found.update(h for text in usage for h in HANDLE_RE.findall(text))
-    return [asset for asset in pool if asset.handle in found
-            or any(panel.handle in found for panel in asset.panels)]
+                found.update(h for text in usage for h in _asset_citations(text))
+                found.update(subjects.speaking(usage))
+    return found
 
 
-def _cited_texts(request, extra_texts=()):
+def _cited_texts(request, extra_texts=(), family_grammar=None):
     """Every text of a request a citation counts in — see `cited_pool`."""
-    texts = [str(request.get("prompt") or ""),
-             str(request.get("soundscape") or ""),
-             str(request.get("music") or "")]
+    texts = [str(request.get("prompt") or "")] if family_grammar is None else []
+    texts += [str(request.get("soundscape") or ""), str(request.get("music") or "")]
     texts.extend(str(text or "") for text in extra_texts)
+    if family_grammar is not None:
+        body, sections = prompt_parts(request, family_grammar)
+        texts.extend((body, *sections.values(),
+                      *(refined_sections(request, family_grammar) or {}).values()))
     owned = request.get("prompt_sections")
-    if isinstance(owned, dict):
+    if family_grammar is None and isinstance(owned, dict):
         texts.extend(str(text or "") for name, text in owned.items()
                      if name != "retention_analysis" or not isinstance(request.get("retention_blocks"), list))
     blocks = request.get("retention_blocks")
@@ -3393,7 +3658,7 @@ def _cited_texts(request, extra_texts=()):
         texts.extend(str(block.get("text") or "") for block in blocks
                      if isinstance(block, dict) and block.get("type") == "text")
     refined = request.get("refined")
-    if isinstance(refined, dict) and refined.get("enabled") is not False:
+    if family_grammar is None and isinstance(refined, dict) and refined.get("enabled") is not False:
         texts.append(str(refined.get("body") or ""))
         sections = refined.get("sections")
         if isinstance(sections, dict):
@@ -3401,7 +3666,7 @@ def _cited_texts(request, extra_texts=()):
     return texts
 
 
-def cast_loras(cast, request, extra_texts=()):
+def cast_loras(cast, request, extra_texts=(), family_grammar=None):
     """The LoRAs the members this segment cites wear, in cast order.
 
     A LoRA hung on a person goes on with them: patched onto the shots their
@@ -3418,12 +3683,62 @@ def cast_loras(cast, request, extra_texts=()):
     """
     if not cast:
         return []
-    texts = _cited_texts(request, extra_texts)
+    texts = _cited_texts(request, extra_texts, family_grammar)
     return [dict(entry) for subject in subjects.cited(cast, texts)
             for entry in subject.loras]
 
 
-def _inject_pool(pool, request, extra_texts=(), cast=()):
+def _structural_timeline_asset(item):
+    if (item.get("role") or "reference") != "reference" or item.get("handle") == STORYBOARD_HANDLE:
+        return True
+    kind, takes, track = item.get("kind"), item.get("takes"), item.get("track")
+    return (kind == "video" and track != "sound" and takes in ("camera", "edit", "continue")) \
+        or ((kind == "audio" or (kind == "video" and track == "sound")) and takes == "copy")
+
+
+def _timeline_reference_assets(pool, request, extra_texts, cast, family_grammar):
+    """Select references from the current prose without changing saved attachments."""
+    handles = _reference_citations(request, extra_texts, cast, family_grammar)
+    own = request.get("assets")
+    if own is not None and not isinstance(own, list):
+        return own  # Let the existing asset validator report malformed requests.
+    own = own or []
+    named = {item.get("handle") for item in own if isinstance(item, dict)}
+    shared = [_asset_dict(asset) for asset in pool if asset.handle not in named]
+    structural = {id(item) for item in own if isinstance(item, dict)
+                  and _structural_timeline_asset(item)}
+
+    def parts(item):
+        panels = item.get("panels")
+        return [item, *(panel for panel in panels if isinstance(panel, dict))] \
+            if isinstance(panels, list) else [item]
+
+    def matches(item):
+        return id(item) in structural or any(part.get("handle") in handles for part in parts(item))
+
+    # Retention prose and replacement captures may name a second file. Only
+    # follow those links once the owning attachment is in this shot.
+    remaining = [item for item in shared + own if isinstance(item, dict)
+                 and item.get("enabled") is not False]
+    while remaining:
+        selected = [item for item in remaining if matches(item)]
+        if not selected:
+            break
+        for item in selected:
+            remaining.remove(item)
+            for part in parts(item):
+                for key in ("description", "usage_rules"):
+                    handles.update(_asset_citations(str(part.get(key) or "")))
+                origin = part.get("replacement_origin")
+                if isinstance(origin, dict) and isinstance(origin.get("handle"), str):
+                    handles.add(origin["handle"])
+
+    result = [item for item in shared if matches(item)] + [
+        item for item in own if not isinstance(item, dict) or matches(item)]
+    return result if result or request.get("assets") is not None else None
+
+
+def _inject_pool(pool, request, extra_texts=(), cast=(), family_grammar=None):
     """The cited pool assets, merged in front of the segment's own list.
 
     In front, so a reference shared by several segments keeps the low ordinals
@@ -3432,6 +3747,8 @@ def _inject_pool(pool, request, extra_texts=(), cast=()):
     entry is the one the user was editing, the same rule `merge_loras` applies
     to a shadowed name.
     """
+    if family_grammar is not None:
+        return _timeline_reference_assets(pool, request, extra_texts, cast, family_grammar)
     cited = cited_pool(pool, request, extra_texts, cast)
     if not cited:
         return request.get("assets")
@@ -3455,7 +3772,8 @@ PIECE_FIELDS = ("family", "aspect", "aspect_source", "short_edge", "upscale",
                 "sample_edge", "refine_denoise", "refine_upscaler", "refine_steps",
                 "face_schema", "models",
                 "models_spare", "upscale_models", "turbo",
-                "output_prefix", "subjects", "sampling", "sampling_spare")
+                "output_prefix", "subjects", "sampling", "sampling_spare",
+                "hybrid_windows", "hybrid_director_action")
 
 # What only a lone generation ever carried at the top level. Used to tell a
 # version-1 `creator_data` blob from a fresh node's "{}" — which is an empty
@@ -3532,6 +3850,8 @@ def as_piece(data):
     shot = dict(data)
     shot.pop("version", None)
     piece = {"version": 2, "prompt": "", "models": {}}
+    if "project_id" in shot:
+        piece["project_id"] = shot.pop("project_id")
     for field in PIECE_FIELDS:
         if field in shot:
             piece[field] = shot.pop(field)
@@ -3628,16 +3948,14 @@ def storyboard_policy(data):
     return mode
 
 
-def storyboard_wording(data):
-    """How firmly the piece's storyboard holds, and what it says carries over.
+def storyboard_wording(data, segment=None):
+    """The card's storyboard wording, or the piece's when it has no local hold.
 
-    -> `{"hold": ..., "carries": ...}`, each only where the piece set it. The
-    hold is one of `STORYBOARD_HOLDS`, absent for the first; the line is the
-    piece's own, on one line and with no closing full stop (the prompt adds
-    one), absent when blank. Read off the piece whether or not the storyboard
-    is on: it is a setting of the sheet, and turning the sheet off and on again
-    should not lose it."""
-    piece = as_piece(data)
+    A local hold owns its carry-over line too; a blank local line uses that
+    hold's default rather than the global custom line. Default values stay
+    absent from the payload so unchanged sheets keep their cache keys.
+    """
+    piece = segment if segment is not None and segment.get("storyboard_hold") not in (None, "") else as_piece(data)
     out = {}
     hold = piece.get("storyboard_hold")
     if hold not in (None, "", STORYBOARD_HOLDS[0]):
@@ -3754,7 +4072,7 @@ def _run_seconds(segments, run):
     return sum(_duration_seconds(segments[index]) for index in range(start, end))
 
 
-def timeline_payloads(data, image_size_lookup=None):
+def timeline_payloads(data, image_size_lookup=None, *, authored=None):
     """`timeline_data` dict -> one self-contained payload per segment, in play order.
 
     A payload is everything one segment needs and nothing the others do: a
@@ -3767,7 +4085,7 @@ def timeline_payloads(data, image_size_lookup=None):
     the whole timeline would mean editing the last shot re-generated all of them.
     A payload only changes when its own segment does.
     """
-    return _timeline_payloads(data, image_size_lookup)
+    return _timeline_payloads(data, image_size_lookup, authored=authored)
 
 
 def _runtime_prompt_overrides(data, segments, runs):
@@ -3795,11 +4113,16 @@ def _runtime_prompt_overrides(data, segments, runs):
     return result
 
 
-def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
+def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None, *, authored=None):
     # Rebound rather than lifted piecemeal: everything below reads the piece —
     # the global prompt, the pool, the canvas — and a half-lifted blob would
     # read a lone generation's keyframes as a reference pool.
+    cited_only = _timeline_cites_references(data)
     data = as_piece(data)
+    h3_timeline = piece_family(data) == h3.ID
+    data = canonicalize_prompt_inputs(data, expressions="recipe" if h3_timeline else "omit")
+    if h3_timeline:
+        data = _project_timeline_expressions(data)
     segments = timeline_segments(data)
     global_prompt = str(data.get("prompt") or "")
     pool = timeline_pool(data)
@@ -3810,6 +4133,15 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
     # cited globally rides into the whole strip without a per-segment mention,
     # keyframe segments included, whose frames ride as pinned guides on Ref2VA.
     runs = timeline_runs(data, segments)
+    if data.get("_validated_pin_render"):
+        pin_plans = seam_pin_plans(data, segments, runs, require_held=True)
+    else:
+        # Prompt inspection and refiner context can still open a card whose
+        # pending render source needs to be chosen again.
+        try:
+            pin_plans = seam_pin_plans(data, segments, runs)
+        except CompileError:
+            pin_plans = {}
     runtime_overrides = _runtime_prompt_overrides(data, segments, runs)
 
     # The work bound, asked here because this is the one function both node paths
@@ -3866,10 +4198,10 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
             # is a fact about the cut, not about how the card is made.
             payloads.append({"clip": clip_spec(head, start)})
         elif end - start > 1:
-            payloads.append(_group_payload(data, start, end, bindings))
+            payloads.append(_group_payload(data, start, end, bindings, cited_only=cited_only))
         else:
             payloads.append({"request": _chained_request(
-                data, head, pool, global_prompt, cast)})
+                data, head, pool, global_prompt, cast, cited_only=cited_only)})
 
         payload = payloads[-1]
 
@@ -3888,11 +4220,11 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
             override = payload["request"].pop("prompt_override", None)
             if override:
                 payload["prompt_override"] = (contextir.normalize_model_prompt(override)
-                    if piece_family(data) == h3.ID else override)
+                    if piece_family(data) == h3.ID else unwrap_techniques(terminal_period(override)))
         if position in runtime_overrides:
             text = runtime_overrides[position]["text"]
             payload["prompt_override"] = (contextir.normalize_model_prompt(text)
-                if piece_family(data) == h3.ID else text)
+                if piece_family(data) == h3.ID else unwrap_techniques(terminal_period(text)))
             payload["prompt_override_binding"] = runtime_overrides[position]["binding"]
 
         # Segment 1 has nothing in front of it, so the flags are ignored there
@@ -3910,6 +4242,12 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
         # an ordinary thing to want, and so is a match cut that resets the
         # sound. Two switches on the seam rather than one with three states.
         payload["continue_audio"] = live and bool(head.get("continue_audio"))
+        source = _continue_source(head.get("continue_from"), start) \
+            if payload["continue"] or payload["continue_audio"] else None
+        if payload["continue_audio"]:
+            donor = segments[start - 1 if source is None else source]
+            if is_clip(donor) and (donor.get("sound") is False or donor.get("has_audio") is False):
+                payload["continue_audio"] = False
 
         # Which earlier segment the seam inherits from — 1-based in the segment
         # data because that is the number on the card, a payload index here
@@ -3918,7 +4256,6 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
         # flags above, that is a leftover from reordering rather than a mistake
         # worth refusing a whole timeline over.
         if payload["continue"] or payload["continue_audio"]:
-            source = _continue_source(head.get("continue_from"), start)
             if source is not None and payload_of[source] != position - 1:
                 payload["continue_from"] = payload_of[source]
         # The seam's width. Validated in compile_request, where the frame count
@@ -3941,6 +4278,40 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
             restore = seam_restore_denoise(head.get("seam_restore"))
             if restore:
                 payload["seam_restore"] = restore
+        if piece_family(data) == "h3" and live:
+            if payload["continue"]:
+                picture_handoff = seam_video_handoff(head.get("seam_handoff"))
+                if picture_handoff is not None:
+                    payload["seam_handoff"] = picture_handoff
+                if picture_handoff == "clown":
+                    identity = head.get("seam_clown_source")
+                    if identity == CLOWN_PREVIOUS:
+                        payload["seam_clown_source"] = payload_of[start - 1]
+                    elif identity not in (None, ""):
+                        if not isinstance(identity, str):
+                            raise CompileError("Clown seam baseline must name an earlier card.")
+                        matches = [i for i, card in enumerate(segments[:start])
+                                   if card.get("card_id") == identity
+                                   or identity in card.get("_clown_card_ids", [])]
+                        if len(matches) != 1 or payload_of[matches[0]] >= position:
+                            raise CompileError("Clown seam baseline is no longer before this card. Choose another baseline or Automatic.")
+                        payload["seam_clown_source"] = payload_of[matches[0]]
+            if payload["continue_audio"]:
+                handoff = str(head.get("seam_audio_handoff") or "pcm")
+                if handoff not in ("pcm", "latent"):
+                    raise CompileError("seam_audio_handoff must be pcm or latent")
+                if handoff != "pcm":
+                    payload["seam_audio_handoff"] = handoff
+                if payload.get("feather", 1) > 1:
+                    audio_frames = seam_audio_window(head.get("seam_audio_frames"), rules.fps)
+                    if audio_frames:
+                        payload["seam_audio_frames"] = audio_frames
+            if payload.get("feather", 1) > 1 and head.get("seam_join_match"):
+                payload["seam_join_match"] = True
+            if (payload["continue"] or payload["continue_audio"]) and head.get("seam_diagnostics"):
+                payload["seam_diagnostics"] = True
+            if head.get("geiru_keystone") is True:
+                payload["geiru_keystone"] = True
         # The motion fix is the card's own switch rather than the seam's, read
         # off the run's first segment like the rest; carried only when it is
         # on, so a strip without it keeps every cache key it had. Never on
@@ -3966,11 +4337,11 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
                 payload["storyboard"] = {
                     "cells": [[where, count] for where, count
                               in zip(sources[-len(counts):], counts)],
-                    # Only where the piece loosened it or wrote its own line,
+                    # Only where this card or its default changed the wording,
                     # so a sheet on the defaults keeps the cache key it had.
-                    **storyboard_wording(data)}
+                    **storyboard_wording(data, head)}
 
-    _stamp_sound(data, segments, runs, payloads, rules, frames)
+    _stamp_sound(data, segments, runs, payloads, rules, frames, authored=authored)
 
     # One pass over the whole strip has nothing to be concatenated with, so
     # there is nothing to hold to one geometry and a start frame sets the aspect
@@ -3981,8 +4352,10 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
         return payloads
 
     _stamp_clip_seams(segments, runs, payloads)
+    _stamp_seam_pins(pin_plans, payload_of, payloads)
+    _check_seam_sources(data, segments, runs, payloads)
 
-    spec = _timeline_canvas(data, segments, payloads, image_size_lookup)
+    spec = _timeline_canvas(data, segments, payloads, image_size_lookup, authored=authored)
     delivered = output_canvas(data, spec)
     for payload in payloads:
         payload["canvas"] = dict(spec)
@@ -3996,7 +4369,36 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
     return payloads
 
 
-def _stamp_sound(data, segments, runs, payloads, rules, total_frames):
+def _check_seam_sources(data, segments, runs, payloads):
+    """Check readers against the source pass after both seam trims."""
+    windows = timeline_windows(data, segments, runs)
+
+    def check(position, source, width):
+        request = payloads[source].get("request", {})
+        # A duration head decides this source's length at execution time.
+        if request.get("auto_duration") and registry.DURATION_HEAD.get(piece_family(data)):
+            return
+        available = windows[source].frames
+        if width <= available:
+            return
+        card = segments[runs[position][0]]
+        donor = segments[runs[source][0]]
+        number = card.get("card_no") or runs[position][0] + 1
+        source_number = donor.get("card_no") or runs[source][0] + 1
+        raise CompileError(
+            f"segment {number}: this seam inherits {width} frames, but its source "
+            f"on segment {source_number} delivers only {available} after trimming — "
+            "shorten the blend or lengthen the source")
+
+    for position, payload in enumerate(payloads):
+        if payload.get("continue"):
+            width = int(payload.get("feather", 1))
+            check(position, payload.get("continue_from", position - 1), width)
+        if payload.get("ends_on") and not payload.get("ends_clip"):
+            check(position, position + 1, int(payload.get("ends_feather", 1)))
+
+
+def _stamp_sound(data, segments, runs, payloads, rules, total_frames, *, authored=None):
     """The lane's blocks, cut up and written onto the passes they cover.
 
     Each payload is handed only its own stretch, on its own clock, and that is
@@ -4013,11 +4415,24 @@ def _stamp_sound(data, segments, runs, payloads, rules, total_frames):
     They used to be dropped here on the strength of a comment saying the muxer
     read the lane itself, which it never did (issue #47).
     """
-    lane = sound.parse(data.get("sound"), rules, total_frames)
+    if not data.get("sound"):
+        return
+    authored_starts = None
+    if authored is not None:
+        cards = timeline_segments(authored)
+        authored_runs = timeline_runs(authored, cards)
+        authored_windows = timeline_windows(authored, cards, authored_runs)
+        total_frames = sum(window.frames for window in authored_windows)
+        authored_starts = {start + 1: window.at for (start, _), window in zip(authored_runs, authored_windows)}
+    lane = sound.parse(data["sound"], rules, total_frames)
     if not lane:
         return
     windows = timeline_windows(data, segments, runs)
-    for payload, window in zip(payloads, windows):
+    for payload, window, (start, _) in zip(payloads, windows, runs):
+        if authored_starts is not None:
+            card = int(segments[start].get("card_no") or start + 1)
+            offset = authored_starts[card] - window.at
+            window = replace(window, at=window.at + offset, sampled_at=window.sampled_at + offset)
         blocks = sound.for_window(lane, window, rules)
         if not blocks:
             continue
@@ -4079,7 +4494,30 @@ def _stamp_clip_seams(segments, runs, payloads):
             before["ends_on_audio"] = True
 
 
-def _timeline_canvas(data, segments, payloads, image_size_lookup):
+def _stamp_seam_pins(plans, payload_of, payloads):
+    for index, plan in plans.items():
+        target = payloads[payload_of[index]]
+        if "request" not in target:
+            continue
+        left, right = plan.get("left"), plan["right"]
+        for key in ("continue_from", "feather", "feather_pin", "seam_restore", "seam_clown_source",
+                    "seam_audio_handoff", "seam_audio_frames", "seam_join_match", "geiru_keystone"):
+            target.pop(key, None)
+        target.update({"continue": left is not None, "continue_audio": bool(left and left["audio"]),
+                       "ends_on": True, "ends_on_audio": right["audio"],
+                       "ends_feather": right["frames"], "ends_feather_pin": right["frames"] > 1,
+                       "ends_clip": right["clip"], "seam_handoff": "frames"})
+        if left is not None:
+            target.update({"continue_from": payload_of[left["index"]], "feather": left["frames"],
+                           "feather_pin": left["frames"] > 1, "starts_clip": left["clip"]})
+        target["pin_lineage"] = {"mode": plan["mode"], "card_id": plan["card_id"]}
+        for side, source in (("left", left), ("right", right)):
+            if source is not None:
+                target["pin_lineage"][side] = {"card_id": source["card_id"], "frames": source["frames"],
+                                                "audio": source["audio"], "clip": source["clip"]}
+
+
+def _timeline_canvas(data, segments, payloads, image_size_lookup, *, authored=None):
     """The one geometry every pass is held to, and where it comes from.
 
     Three sources, in order, and the order is the whole of the decision:
@@ -4116,7 +4554,11 @@ def _timeline_canvas(data, segments, payloads, image_size_lookup):
         # same reading the frontend's parse gives it.
         source = {"card": 1, "handle": source}
     if isinstance(source, dict):
-        return _source_canvas(data, segments, source, image_size_lookup)
+        source_segments = timeline_segments(authored) if authored is not None else segments
+        spec = _source_canvas(data, source_segments, source, image_size_lookup)
+        if authored is not None and (int(segments[0].get("card_no") or 1) != 1 or is_clip(segments[0])):
+            spec["from_image"] = False
+        return spec
 
     if is_clip(segments[0]):
         # Payload 1 is footage: there is nothing to compile, and the clip is
@@ -4283,14 +4725,155 @@ def output_canvas(data, spec):
         spec["ratio"], data.get("short_edge", rules.native_short_edge), rules)
 
 
-def _chained_request(data, segment, pool, global_prompt, cast=()):
+CARD_GLOBAL_FIELDS = ("prompt", "soundscape", "music")
+
+
+def card_global_overrides(segment):
+    """The card's three replacements, or None when it inherits the piece."""
+    override = segment.get("global_overrides")
+    if not isinstance(override, dict) or override.get("enabled") is not True:
+        return None
+    return {key: value if isinstance(value := override.get(key), str) else ""
+            for key in CARD_GLOBAL_FIELDS}
+
+
+def _without_prompt_audio(text):
+    """Remove legacy audio headings when the card's separate audio fields win."""
+    body, sections = contextir.split_sections(text)
+    names = (contextir.SOUNDSCAPE_FIELD, contextir.MUSIC_FIELD)
+    if not any(name in sections for name in names):
+        return text
+    return contextir.join_paragraphs(body, *(
+        f"{name}:\n{value}" for name, value in sections.items() if name not in names))
+
+
+def _without_legacy_card_refinement(segment):
+    """Keep whole-document rewrites dormant when local globals replace shared prose.
+
+    Call before field refinement, which consumes the explicit field list.
+    """
+    refined = segment.get("refined")
+    if (isinstance(refined, dict) and refined.get("scope") != "shot"
+            and not isinstance(refined.get("fields"), list)):
+        segment = dict(segment)
+        del segment["refined"]
+    return segment
+
+
+def _card_with_global_audio(segment, override):
+    segment = {**segment, "soundscape": override["soundscape"], "music": override["music"],
+               "prompt": _without_prompt_audio(str(segment.get("prompt") or ""))}
+    refined = segment.get("refined")
+    if isinstance(refined, dict):
+        refined = dict(refined)
+        if refined_scope(segment) == "shot":
+            refined["body"] = _without_prompt_audio(str(refined["body"]))
+        else:
+            # Old rewrites absorbed the original global prose. Their stored
+            # body still comes back when the card inherits the piece again.
+            refined.pop("body", None)
+        if isinstance(refined.get("sections"), dict):
+            refined["sections"] = {key: value for key, value in refined["sections"].items()
+                                   if key not in (contextir.SOUNDSCAPE_FIELD, contextir.MUSIC_FIELD)}
+        segment["refined"] = refined
+    return segment
+
+
+def _timeline_cites_references(data):
+    return isinstance(data, dict) and isinstance(data.get("segments"), list) \
+        and piece_family(data) == h3.ID
+
+
+def _project_timeline_expressions(data, group=None):
+    """Select expression sequences while they still carry actor and card IDs.
+
+    Lower-scope cues decorate existing appearances. Only a direct card cue can
+    cite a new actor, and all scoping metadata stays off the compiled request.
+    """
+    whole_text, whole_cues = expression.split(data.get("prompt"))
+    segments = timeline_segments(data)
+    positions = range(*group.indices(len(segments))) if group is not None else range(len(segments))
+    stripped = []
+    for index, card in enumerate(segments):
+        if index not in positions or is_clip(card):
+            stripped.append((card, (), (), ()))
+            continue
+        prompt, direct = expression.split(card.get("prompt"))
+        refined = card.get("refined")
+        override = card_global_overrides(card)
+        refined_text, refined_cues = expression.split(refined.get("body") if isinstance(refined, dict) else "")
+        local_text, local_cues = expression.split(override["prompt"] if override is not None else "")
+        if direct:
+            card = {**card, "prompt": prompt}
+        if refined_cues:
+            card = {**card, "refined": {**refined, "body": refined_text}}
+        if local_cues:
+            card = {**card, "global_overrides": {**card["global_overrides"], "prompt": local_text}}
+        stripped.append((card, direct, refined_cues, local_cues))
+
+    if not whole_cues and not any(direct or refined or local for _, direct, refined, local in stripped):
+        return data
+
+    cast = [who for who in timeline_cast(data) if who.takes == "person" and who.sources]
+    actors = {who.handle for who in cast}
+    pass_heads = set()
+    if whole_cues:
+        pass_heads = ({positions.start} if group is not None else
+                      {start for start, _ in timeline_runs(data, segments)})
+    result = []
+    for index, (card, direct, refined, local) in enumerate(stripped):
+        if index not in positions or is_clip(card):
+            result.append(card)
+            continue
+        override = card_global_overrides(card)
+        effective = _without_legacy_card_refinement(card) if override is not None else card
+        # A valid rewrite containing only a cue still selects that refined
+        # layer, even though its temporary stripped body is empty.
+        before = segments[index]
+        before = _without_legacy_card_refinement(before) if override is not None else before
+        use_refined = refined_body(before) is not None
+        selected = expression.select(refined if use_refined else direct, actors)
+        inherited_text = override["prompt"] if override is not None else (whole_text if index in pass_heads else "")
+        text = effective["refined"]["body"] if use_refined else str(effective.get("prompt") or "")
+        plain_body = contextir.split_sections(text)[0]
+        plain_global = contextir.split_sections(inherited_text)[0]
+        visible = {who.handle for who in subjects.cited(cast, (plain_body, plain_global))}
+        defaults = expression.select(whole_cues, visible, card_id=card.get("card_id"), global_scope=True)
+        local_selected = expression.select(local, visible)
+        chosen = {**defaults, **local_selected, **selected}
+        if chosen:
+            seconds = _duration_seconds(card)
+            card_no = card.get("card_no") or index + 1
+            for who, cue in chosen.items():
+                try:
+                    hold = expression.duration(cue, untimed=defaults.get(who) is cue)
+                except ValueError as exc:
+                    raise CompileError(f"segment {card_no}: {exc}") from exc
+                if hold is not None and hold > seconds + 1e-6:
+                    raise CompileError(f"segment {card_no}: Expression for @{who} lasts {hold:g} seconds, "
+                                       f"but the card is {seconds:g} seconds.")
+            text = expression.visual_prompt(text, chosen.values())
+            card = ({**card, "refined": {**card["refined"], "body": text}} if use_refined
+                    else {**card, "prompt": text})
+        result.append(card)
+    return {**data, "prompt": whole_text, "segments": result}
+
+
+def _chained_request(data, segment, pool, global_prompt, cast=(), *, cited_only=False):
     """One unmerged segment's request: everything it needs and nothing the
     others do. Split out of `timeline_payloads` when a payload stopped being one
     segment, and unchanged otherwise — a segment in no pass compiles to exactly
     the bytes it did before merging existed, which is what keeps its node a
     cache hit."""
+    override = card_global_overrides(segment)
+    if override is not None:
+        segment = _without_legacy_card_refinement(segment)
     segment = inherited_prompt_inputs(data, apply_field_refinement(segment))
+    if override is not None:
+        segment = _card_with_global_audio(segment, override)
+        global_prompt = _without_prompt_audio(override["prompt"])
     request = dict(segment)
+    request.pop("global_overrides", None)
     # Lifted out of the request and onto the payload: they are facts about
     # the seam in front of this segment, not about the generation. `merge` goes
     # with them — it is the statement that there is no seam here at all, and it
@@ -4301,6 +4884,10 @@ def _chained_request(data, segment, pool, global_prompt, cast=()):
     request.pop("feather", None)
     request.pop("feather_pin", None)
     request.pop("seam_restore", None)
+    for key in ("seam_handoff", "seam_clown_source", "seam_audio_handoff",
+                "seam_audio_frames", "seam_join_match", "seam_diagnostics",
+                "geiru_keystone", "seam_pin"):
+        request.pop(key, None)
     request.pop("motion_fix", None)
     request.pop("merge", None)
     request.pop("storyboard", None)
@@ -4323,7 +4910,7 @@ def _chained_request(data, segment, pool, global_prompt, cast=()):
     #   part-render missed the cache the whole render had just filled.
     # - `card_id` is persistent UI ownership for queued takes, not a model
     #   input. Assigning/recovering an identity must not re-encode a shot.
-    for key in ("seed", "take", "hold", "card_no", "card_id"):
+    for key in ("seed", "inherited_seed", "take", "hold", "card_no", "card_id"):
         request.pop(key, None)
     request["prompt"] = _join_prompt(global_prompt, segment.get("prompt"))
     # A shot-scoped rewrite gets the same join: it stands in for the
@@ -4355,24 +4942,26 @@ def _chained_request(data, segment, pool, global_prompt, cast=()):
     # The soundscape and the score are properties of the piece, not of one
     # shot — a cut is not where the room tone changes. A segment may still
     # say its own; an empty one inherits rather than clearing.
-    for key in ("soundscape", "music"):
-        request[key] = str(segment.get(key) or data.get(key) or "")
+    if override is None:
+        for key in ("soundscape", "music"):
+            request[key] = str(segment.get(key) or data.get(key) or "")
     # The piece's stack, then what the members this shot cites wear, then the
     # shot's own — after every text above is final, since the middle one is
     # read off them. A piece whose cast wears nothing compiles to the bytes it
     # did before, so its segment nodes stay cache hits.
+    citation_grammar = grammar.of(h3.ID) if cited_only else None
     request["loras"] = merge_loras(
-        merge_loras(data.get("loras"), cast_loras(cast, request)),
+        merge_loras(data.get("loras"), cast_loras(cast, request, family_grammar=citation_grammar)),
         segment.get("loras"))
-    # The tail length is the timeline's — one seam sounding different from
-    # the next is not a thing anyone tunes per cut.
+    # The unblended tail length is the timeline's. A blend may carry a
+    # separate audio window in its own seam payload.
     request["audio_tail_s"] = data.get("audio_tail_s", DEFAULT_AUDIO_TAIL_S)
     # The piece's own references, where this segment cites them — its own
     # text, or the global prompt riding in front of it. After every text
     # field above is final, so the scan reads exactly what will be
     # substituted; a segment citing none is byte-identical to one compiled
     # before the pool existed, which is what keeps its cache key still.
-    merged_assets = _inject_pool(pool, request, cast=cast)
+    merged_assets = _inject_pool(pool, request, cast=cast, family_grammar=citation_grammar)
     if merged_assets is not request.get("assets"):
         request["assets"] = merged_assets
     # The cast rides along whole and `compile_request` cuts it down to the
@@ -4386,7 +4975,7 @@ def _chained_request(data, segment, pool, global_prompt, cast=()):
     # Nothing here resolves a cutout any more: a cut-out reference is a file the
     # picker already wrote (`creator/plate.py`), so what reaches the segment node
     # is the picture itself rather than an instruction to make one.
-    return request
+    return canonicalize_prompt_inputs(request)
 
 
 # ---- one pass ---------------------------------------------------------------
@@ -4401,6 +4990,10 @@ def _asset_dict(asset):
     """
     out = {"handle": asset.handle, "kind": asset.kind, "role": asset.role,
            "filename": asset.filename}
+    if asset.reference_owner:
+        out["reference_owner"] = asset.reference_owner
+    if asset.retention_mode:
+        out["retention_mode"] = asset.retention_mode
     if asset.track:
         out["track"] = asset.track
     # Video parsing defaults to max, unlike images. Omitting an explicit match
@@ -4439,6 +5032,10 @@ def _asset_dict(asset):
 def _panel_dict(panel):
     """`Asset` (a panel) -> the blob shape `_parse_panels` reads."""
     out = {"handle": panel.handle, "filename": panel.filename}
+    if panel.reference_owner:
+        out["reference_owner"] = panel.reference_owner
+    if panel.retention_mode:
+        out["retention_mode"] = panel.retention_mode
     if panel.takes != "full":
         out["takes"] = panel.takes
     if panel.cut:
@@ -4456,9 +5053,9 @@ def _panel_dict(panel):
 def _renamed_text(text, rename):
     if not rename:
         return text
-    pattern = re.compile(r"(?<![\w@])@(" + "|".join(
+    pattern = re.compile(r"(?:(?<![\w@])|(?<=\(S))@(" + "|".join(
         re.escape(h) for h in sorted(rename, key=len, reverse=True)) + r")(?![\w-])")
-    return pattern.sub(lambda m: "@" + rename[m.group(1)], text)
+    return subjects.substitute_prose(pattern, lambda m: "@" + rename[m[1]], text)
 
 
 def _renamed(subject, rename):
@@ -4473,7 +5070,7 @@ def _renamed(subject, rename):
         description=_renamed_text(subject.description, rename),
         usage_rules=_renamed_text(subject.usage_rules, rename),
         motion=[pick(h) for h in subject.motion],
-        voice=pick(subject.voice),
+        voice=[pick(handle) for handle in subject.voices],
         notes={pick(h): _renamed_text(text, rename) for h, text in subject.notes.items()},
         triggers={pick(h): words for h, words in subject.triggers.items()},
         features=[subjects.Feature(_renamed_text(feature.text, rename),
@@ -4533,7 +5130,7 @@ def _subject_dict(subject):
                         for family, row in subject.wears.items()}
     for key, value in (("description", subject.description),
                        ("usage_rules", subject.usage_rules),
-                       ("voice", subject.voice),
+                       ("voice", subject.voice_data),
                        ("replaces_what", subject.replaces_what),
                        ("relationship", subject.marker)):
         if value:
@@ -4599,13 +5196,34 @@ def group_payload(data, start=0, end=None):
     front of the run, which is `timeline_payloads`' business — and inside a run
     there are no seams at all, which is what merging means.
     """
+    if piece_family(data) == h3.ID:
+        data = _project_timeline_expressions(
+            canonicalize_prompt_inputs(as_piece(data), expressions="recipe"), slice(start, end))
+    else:
+        data = canonicalize_prompt_inputs(data, expressions="omit")
     return _group_payload(data, start, end)
 
 
-def _group_payload(data, start=0, end=None, reference_bindings=None):
+def _group_payload(data, start=0, end=None, reference_bindings=None, *, cited_only=None):
+    if cited_only is None:
+        cited_only = _timeline_cites_references(data)
     segments = timeline_segments(data)
+    cards = segments[start:end]
+    override_index = next((index for index, card in enumerate(cards)
+                           if card_global_overrides(card) is not None), None)
+    if override_index is not None:
+        if len(cards) > 1:
+            card_no = cards[override_index].get("card_no") or start + override_index + 1
+            raise CompileError(
+                f"segment {card_no}: Card prompt overrides require a separate generation pass for each card.")
+        request = _chained_request(data, cards[0], timeline_pool(data), "", timeline_cast(data),
+                                   cited_only=cited_only)
+        family_grammar = grammar.of(piece_family(data))
+        body, _ = prompt_parts(request, family_grammar)
+        return {"request": request, "shots": family_grammar.count_shots(body, 1),
+                "continue": False, "continue_audio": False}
     group = [apply_field_refinement(segment)
-             for segment in segments[start:len(segments) if end is None else end]]
+             for segment in cards]
     if not group:
         raise CompileError("a pass needs at least one segment")
     # Absolute card numbers throughout: every refusal below names a segment the
@@ -4614,6 +5232,7 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
     last_number = start + len(group)
     global_prompt = str(data.get("prompt") or "").strip()
     family_grammar = grammar.of(piece_family(data))
+    citation_grammar = family_grammar if cited_only else None
     sectioned = "retention_analysis" in family_grammar.written_sections
     group_sections = {}
     group_blocks = []
@@ -4629,6 +5248,7 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
     standing_sections.pop("retention_analysis", None)
     for name, value in standing_sections.items():
         global_sections[name] = contextir.join_paragraphs(global_sections.get(name), value)
+    global_sections = {name: terminal_period(value) for name, value in global_sections.items()}
     if sectioned:
         group_sections = global_sections
     else:
@@ -4648,10 +5268,11 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
                     *_cited_texts({key: data[key] for key in ("prompt_sections", "retention_blocks")
                                   if key in data}))
     standing_pool = cited_pool(pool, {key: data[key] for key in
-        ("prompt_sections", "retention_blocks", "retention_overrides") if key in data})
+        ("prompt_sections", "retention_blocks", "retention_overrides") if key in data},
+        family_grammar=citation_grammar)
 
     def binding(subject):
-        return subject.sources, subject.motion, subject.voice, subject.replaces
+        return subject.sources, subject.motion, subject.voices, subject.replaces
 
     standing_cast = subjects.cited(cast, global_texts)
     pool_handles = {h for asset in pool if not asset.cut
@@ -4705,9 +5326,9 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
             position = position_of[key] = len(assets)
             handle = allocate(asset.kind, asset.handle if pooled else None, pooled)
             assets.append(replace(
-                asset, handle=handle, description="", usage_rules="",
+                asset, handle=handle, description="", usage_rules="", retention_mode="",
                 panels=tuple(replace(panel, handle=allocate(panel.kind, panel.handle, pooled),
-                                     description="", usage_rules="")
+                                     description="", usage_rules="", retention_mode="")
                              for panel in asset.panels)))
         return assets[position]
 
@@ -4747,7 +5368,7 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
             # citing it twice.
             parsed = _parse_assets(_inject_pool(
                 pool, inherited, extra_texts=global_texts if number == first_number else (),
-                cast=cast))
+                cast=cast, family_grammar=citation_grammar))
         except CompileError as exc:
             raise CompileError(f"shot {number}: {exc}") from exc
 
@@ -4756,14 +5377,15 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
             # seed an original that the first card shadows: the unrenamed global
             # description must still mean that original, even if every card has
             # its own override. Ordinary payload ordering/cache keys stay put.
-            for asset in cited_pool(pool, {}, extra_texts=global_texts, cast=cast):
+            for asset in cited_pool(pool, {}, extra_texts=global_texts, cast=cast,
+                                    family_grammar=citation_grammar):
                 if not any(a.handle == asset.handle and _asset_identity(a) == _asset_identity(asset)
                            for a in parsed):
                     seeded = merged_asset(asset)
                     remember_asset(asset, seeded)
                     seeded_notes.extend((part, target) for part, target in
                         zip((asset, *asset.panels), (seeded, *seeded.panels))
-                        if part.description or part.usage_rules)
+                        if part.description or part.usage_rules or part.retention_mode)
                     for handle in (asset.handle, *(panel.handle for panel in asset.panels)):
                         cast_rename.setdefault(handle, handle)
 
@@ -4809,11 +5431,13 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
                     and piece_aspect_source.get("handle") == asset.handle):
                 merged_aspect_source = target_asset.handle
 
-        local_texts = _cited_texts(inherited, global_texts if number == first_number else ())
+        local_texts = _cited_texts(inherited, global_texts if number == first_number else (),
+                                   citation_grammar)
         local_cast = subjects.cited(cast, local_texts)
         note_texts = local_texts + _usage_texts(inherited, local_cast)
         dormant_files = subjects.claimed(cast) - subjects.awake(local_cast, note_texts)
-        dormant_files -= {handle for text in note_texts for handle in HANDLE_RE.findall(text)}
+        dormant_files -= ({handle for text in note_texts for handle in _asset_citations(text)}
+                          | set(subjects.speaking(note_texts)))
         noted_parts = [part for asset in parsed
                        if asset.role == "reference" and asset.handle not in dormant_files
                        for part in (asset, *asset.panels)]
@@ -4868,9 +5492,9 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
             for name, value in (refined_sections(segment, family_grammar) or {}).items():
                 if value != local_sections.get(name):
                     local_sections[name] = contextir.join_paragraphs(local_sections.get(name), value)
-        text = _renamed_text(source_text, rename).strip()
+        text = terminal_period(_renamed_text(source_text, rename).strip())
         if sectioned:
-            count = max(1, len(contextir.SHOT_RE.findall(text)))
+            count = max(1, len(contextir.SHOT_RE.findall(mask_techniques(text))))
             scope = list(range(next_shot, next_shot + count))
             next_shot += count
             for n in scope:
@@ -4879,12 +5503,14 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
                 reference_annotations.append({"handle": target.handle,
                     "description": _renamed_text(part.description, {part.handle: target.handle}),
                     "usage_rules": _renamed_text(part.usage_rules, {part.handle: target.handle}),
+                    **({"retention_mode": part.retention_mode} if part.retention_mode else {}),
                     **({"shots": scope} if len(group) > 1 else {})})
             for part in noted_parts:
-                if part.description or part.usage_rules:
+                if part.description or part.usage_rules or part.retention_mode:
                     reference_annotations.append({"handle": rename[part.handle],
                         "description": _renamed_text(part.description, rename),
                         "usage_rules": _renamed_text(part.usage_rules, rename),
+                        **({"retention_mode": part.retention_mode} if part.retention_mode else {}),
                         **({"shots": scope} if len(group) > 1 else {})})
             for name, value in local_sections.items():
                 value = _renamed_text(value, rename)
@@ -4894,7 +5520,7 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
                     key = "soundscape" if name == contextir.SOUNDSCAPE_FIELD else "music"
                     audio_fields[key].append(value)
                 else:
-                    group_sections[name] = contextir.join_paragraphs(group_sections.get(name), value)
+                    group_sections[name] = contextir.join_paragraphs(group_sections.get(name), terminal_period(value))
             for subject in local_cast:
                 subject_scopes.setdefault(rename[subject.handle], []).extend(scope)
             if number == first_number:
@@ -4981,7 +5607,7 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
         # neither of them is.
         if number == first_number and global_prompt and (not written
                                                          or refined_scope(segment) == "shot"):
-            text = contextir.join_paragraphs(global_prompt, text)
+            text = contextir.join_paragraphs(terminal_period(global_prompt), text)
         shots.append((at, text))
         at += float(segment.get("duration_s", 6) or 0)
 
@@ -5120,10 +5746,10 @@ def prompt_binding(compiled):
     """Exact model-label/media binding, independent of freeform source prose."""
     def reference(asset):
         row = _asset_dict(asset)
-        for key in ("description", "usage_rules", "replacement_annotation"):
+        for key in ("description", "usage_rules", "retention_mode", "replacement_annotation"):
             row.pop(key, None)
         for panel in row.get("panels", []):
-            for key in ("description", "usage_rules"):
+            for key in ("description", "usage_rules", "retention_mode"):
                 panel.pop(key, None)
         return row
     value = {
@@ -5133,7 +5759,7 @@ def prompt_binding(compiled):
             *compiled.ref_images, *compiled.ref_videos, *compiled.ref_audios,
             *[item for item in (compiled.first_frame, compiled.last_frame) if item is not None]]],
         "subjects": [{"handle": subject.handle, "from": list(subject.sources),
-            "motion": list(subject.motion), "voice": subject.voice,
+            "motion": list(subject.motion), "voice": subject.voice_data,
             "replaces": list(subject.replaces), "takes": subject.takes} for subject in compiled.cast],
         "continues": compiled.continues, "ends_on": compiled.ends_on,
         "storyboard": compiled.storyboard,
@@ -5161,6 +5787,12 @@ def compile_segment(payload, image_size_lookup=None, family=registry.DEFAULT_VID
         feather=int(payload.get("feather", 1)),
         feather_pin=bool(payload.get("feather_pin")),
         seam_restore=payload.get("seam_restore", 0.0),
+        seam_audio_handoff=payload.get("seam_audio_handoff", "pcm"),
+        seam_audio_frames=payload.get("seam_audio_frames", 0),
+        seam_join_match=payload.get("seam_join_match", False),
+        seam_diagnostics=payload.get("seam_diagnostics", False),
+        seam_handoff=payload.get("seam_handoff"),
+        seam_clown_source=payload.get("seam_clown_source"),
         motion_fix=bool(payload.get("motion_fix")),
         # The seam on this pass's *far* side, stamped on by `timeline_payloads`
         # when the pass after it is supplied footage.

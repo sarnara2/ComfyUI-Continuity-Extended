@@ -100,6 +100,7 @@ GUIDER_NODE = "RayCFGGuider"
 SAMPLER_NODE = "XFuserSamplerCustomAdvanced"
 K3U_EXPORT_NODE = "KarmabuExport"
 K3U_IMPORT_NODE = "KarmabuImport"
+HUNTER_PREVIEW_SCOPE_NODE = "ContinuityHunterPreviewScope"
 
 # The node whose presence means the fork is installed rather than upstream
 # Raylight. Upstream registers the initializer and the samplers; only the
@@ -126,6 +127,27 @@ def available():
 
     return all(node_id in nodes.NODE_CLASS_MAPPINGS
                for node_id in (INIT_NODE, SAMPLER_NODE, FORK_NODE))
+
+
+def hunter_preview_display_id():
+    """An exclusive KJ display key for the currently expanding Hunter prompt."""
+    import nodes
+
+    try:
+        from comfy_execution.utils import get_executing_context
+
+        context = get_executing_context()
+        registry = nodes.NODE_CLASS_MAPPINGS
+        if not context or not context.prompt_id or context.node_id is None:
+            return None
+        if not all(node in registry for node in (K3U_EXPORT_NODE, K3U_IMPORT_NODE, SAMPLER_NODE)):
+            return None
+        if "k3u_adapter_context" not in registry[SAMPLER_NODE].INPUT_TYPES().get("optional", {}):
+            return None
+        return f"continuity-hunter-preview:{context.node_id}:{context.prompt_id}"
+    except (ImportError, AttributeError, TypeError):
+        # An incompatible preview bridge must not block a candidate render.
+        return None
 
 
 def _require(node_id):
@@ -252,6 +274,12 @@ def refuse_accel(acceleration):
             "render's model is in the workers. Switch the VDN pill off, or set "
             "the backend back to single-GPU."
         )
+    if acceleration.vsa and acceleration.vsa.get("enabled") is True:
+        raise ValueError(
+            "VSA patches the model on this side of the wire and does not reach "
+            "Raylight's workers. Turn VSA off under Settings -> Rendering, "
+            "or set the backend back to single-GPU."
+        )
     if acceleration.spectrum:
         raise ValueError(
             "Spectrum patches the model on this side of the wire, and a Ray "
@@ -312,6 +340,8 @@ def refuse_run(compiled, splits, label=None, *, audio_anchors=False):
             f"to a build with native audio timeline anchors, switch the sound "
             f"seam off for this shot, or set the backend back to single-GPU."
         )
+    if getattr(compiled, "motion_fix", False):
+        raise ValueError(f"{where}Raylight cannot run motion fix. Turn it off for this card or switch to one GPU.")
     for pass_name, attribute, setting in (
             ("refine", "refine", "the two-pass upscale"),
             ("face", "face", "the face pass"),

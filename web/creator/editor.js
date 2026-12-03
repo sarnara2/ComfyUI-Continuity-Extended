@@ -1,3 +1,8 @@
+import { removeReferenceFiles } from "./delete-choice.js";
+import { attachedFilenames, referenceMediaPaths } from "./reference-files.js";
+import { localizeDiagnostic } from "./server-messages.js";
+import { restrictionNote } from "./option-notes.js";
+import { missingProjectReference, projectReferenceBadge, watchProjectReferenceReadout } from "./project-reference-status.js";
 // The generation body: tool rail, attached assets, prompt, pill row, mode badge.
 //
 // Used twice — as the Continuity node's body, and as a timeline segment's
@@ -12,23 +17,27 @@
 // commits *while the user is typing in it*.
 
 import { el, icon, ICONS, closeOwnedPopovers, dismissable, keepScroll, placeNear, svg, swappable } from "./dom.js";
-import { CastShelf, CAST_REFERENCE_TAKES } from "./cast.js";
+import { CastShelf, CAST_REFERENCE_TAKES, validateCastReferenceSelection } from "./cast.js";
 import { isVisualReference, previewable, openReferencePreview } from "./reference-preview.js";
 import { castFamilies, keepAsMod } from "./refmod.js";
-import { t } from "./i18n.js";
+import { t, watchUiLocale } from "./i18n.js";
+import { settingsHome } from "./slate.js";
 import { openPicker } from "./picker.js";
 import { screenChips, screenTool, screenMentions, uncitedScreens } from "./screens.js";
-import { openLoras, globalLoraOptions, loraBlock, settlePins } from "./loras.js";
+import { openLoras, globalLoraOptions, loraBlock, settlePins, watchPins } from "./loras.js";
 import { openSettings } from "./settings.js";
 import { openPresetLibrary, styleCastMember } from "./presetlib.js";
 import { castIntoPiece, keepSubject } from "./presets.js";
 import { openTrim, trimLabel } from "./trim.js";
-import { editPicture, asPick, applyPick, cropLabel } from "./picture.js";
+import { editPicture, asPick, applyPick, cropLabel, savedPlateSize } from "./picture.js";
 import { PromptBox, focusEnd, openEditorSheet } from "./prompt.js";
-import { SegmentPromptSections, openCompiledPrompt } from "./prompt-sections.js";
+import { registerTechniqueView, composerButton, openPromptComposer } from "./technique-controls.js";
+import { SegmentPromptSections, openCompiledPrompt, translationTags } from "./prompt-sections.js";
 import { createDisclosure } from "./disclosure.js";
 import { clearButton } from "./clear.js";
-import { RefinePanel, refineButton, refineField, refineSegment, withRefineOwner, refineActivity } from "./refine.js";
+import { RefinePanel, refineButton, refine, refineField, refineSegment, withRefineOwner, refineActivity } from "./refine.js";
+import { TranslationPanel, translateButton, translationSource, clearTranslations } from "./translate.js";
+import { clearCardGlobalRefinements } from "./card-global-result-state.js";
 import { openAspectPopover, openResolutionPopover, openChoicePopover, facesPill, motionPill, neuralPill, guideLoraPill, aspectGlyph,
          resolutionPillText,
          PILL_GLYPH, pillSet, pillClass } from "./pills.js";
@@ -42,8 +51,6 @@ import { viewUrl, thumbUrl, probe, probeAudio, primeSettings, buildPlate, stillU
 import * as S from "./state.js";
 import { describeRatio, framesForSeconds, isTrainedLength,
          rulesFor, secondsForFrames } from "./canvas.js";
-
-const HANDLE_RE = /@([A-Za-z]+-\d+)/g;
 
 // What a reference video's chip says it is doing, and what the chip switches to
 // when you click it. "sound only" goes back to bringing the picture along,
@@ -136,7 +143,8 @@ export class CreatorEditor {
    * @param {boolean} [options.continuePill]  true for a timeline segment after the
    *   first, which may start from the previous segment's last frame
    * @param {() => object} [options.refineTarget]  the payload the refine route
-   *   wants — `{kind, data, index}`. Supplied by the owner because only it knows
+   *   wants — `{kind, data, index}`, with `family` for a pre-stage's blob.
+   *   Supplied by the owner because only it knows
    *   whether this state is a whole `creator_data` or one card of a timeline;
    *   without it the Refine button is not drawn at all.
    * @param {(result: object) => void} [options.onRefined]  legacy owner marker.
@@ -168,9 +176,9 @@ export class CreatorEditor {
    */
   /**
    * @param {boolean} [options.durationPill]  false where the generation's length
-   *   is not the user's seconds — the pre-stage's H3 branch samples the shortest
-   *   clip it can and keeps one frame, so it puts its own length pill in
-   *   `extraPills` instead.
+   *   is not the user's seconds. Written for the pre-stage's old H3 branch,
+   *   which sampled the shortest clip it could and kept one frame; no caller
+   *   passes it since MiniMax H3 Image replaced that branch.
    * @param {() => Element[]} [options.extraPills]  pills for the row, in the
    *   duration pill's place. What a caller that is *not* rendering a video
    *   needs to say about the generation.
@@ -224,10 +232,13 @@ export class CreatorEditor {
                 settingsTool = true, stage = null, editorTitle = null,
                 piece = null, castPiece = null, growShot = null, presetTarget = null,
                 samplingStore = null, pinFamily = null,
-                clearTool = null, seedTarget = null, compiledPrompt = null,
-                castFromLibrary = null, fullscreen = null, varies = null,
-                openCast = null, structuredPrompt = false }) {
+                clearTool = null, nodeWorkspace = false, projectTools = null, seedTarget = null, compiledPrompt = null,
+                castFromLibrary = null, varies = null,
+                openCast = null, structuredPrompt = false, readOnly = false, canEdit = null,
+                frameReferences = false }) {
     this.structuredPrompt = structuredPrompt;
+    this.canEdit = canEdit;
+    this.frameReferences = frameReferences;
     // The seed and card a `{day|night}` in this prompt is chosen on, for the
     // box to light the alternative the render will take. Null where there is
     // no node under the box to answer for it — see `PromptBox.paintVariations`.
@@ -254,20 +265,18 @@ export class CreatorEditor {
     this.castOpen = null;
     this.piece = piece ?? state;
     // Where the sampler row is kept, which is not always where the piece is.
-    // The pre-stage's H3 branch mounts this body on a *nested* creator request
-    // (`state.minimax.request`) while the sampler widgets belong to the
-    // pre-stage node itself — one row for all three architectures — so a row
-    // written into the request would be serialized by `serializeStill`, which
-    // does not carry one, and would be gone by the next load. Defaults to the
-    // piece, which is the answer on every body that owns its own row.
+    // A body mounted on a *nested* creator request (the pre-stage's old H3
+    // branch was the one) keeps its row on the node above it, not in the
+    // request. Defaults to the piece, which is the answer on every body that
+    // owns its own row — every body today.
     this.samplingStore = samplingStore ?? {
       read: () => this.piece.sampling,
       write: (block) => { this.piece.sampling = block; },
     };
-    // Where the cast lives, which is not always where the piece does — the
-    // pre-stage's H3 branch mounts this body on a nested request whose subjects
-    // belong to the node above it. Defaults to the piece, which is the answer on
-    // every body that owns its own cast, a strip's card included.
+    // Where the cast lives, which is not always where the piece does — a
+    // strip's card is mounted on one shot while its subjects belong to the
+    // strip. Defaults to the piece, which is the answer on every body that owns
+    // its own cast.
     this.castPiece = castPiece ?? this.piece;
     // The piece's way to grow a shot, when this body's owner has one — a pill
     // in the tail of the row, beside the other two controls that act on the
@@ -277,6 +286,7 @@ export class CreatorEditor {
     // of one generation, and the window is that generation — so the owner names
     // it for what it makes rather than for the control that opened it.
     this.editorTitle = editorTitle ?? t("Shot");
+    this.defaultEditorTitle = editorTitle == null;
     this.preStage = preStage;
     this.pieceView = pieceView;
     this.durationPill = durationPill;
@@ -290,6 +300,8 @@ export class CreatorEditor {
     this.modelPill = modelPill;
     this.extraTools = extraTools;
     this.clearTool = clearTool;
+    this.nodeWorkspace = nodeWorkspace;
+    this.projectTools = projectTools;
     this.state = state;
     // A field rewrite arriving after an edit, even an edit-and-undo, is stale.
     this.refineEpoch = 0;
@@ -313,10 +325,6 @@ export class CreatorEditor {
     this.samplingWidgets = samplingWidgets;
     this.onWidgetChange = onWidgetChange;
     this.nodeId = nodeId;
-    // Opens the shell on this piece, where the host has a node to open it on.
-    // Null in a window and in a card's editor: both are already something other
-    // than a node face, and neither has a node of its own to draw over.
-    this.fullscreen = fullscreen;
     this.sizes = new Map();   // filename -> {width,height}, for the adaptive canvas readout
     // filename -> seconds, null while the probe is out. The other half of the
     // same header: how long a reference runs, which is what the duration pill
@@ -324,9 +332,13 @@ export class CreatorEditor {
     this.lengths = new Map();
 
     this.prompt = new PromptBox({
+      readOnly,
+      techniqueOwner: () => this.state,
+      techniqueLayer: "original", techniqueField: "prompt",
       getState: () => this.sectionEditor?.detailedState() ?? this.state,
       replaceHandles: true,
       onInput: (text) => {
+        if (this.canEdit?.() === false) return;
         if (this.sectionEditor) { this.sectionEditor.inputBody(text); return; }
         this.state.prompt = text;
         this.onCommit?.();
@@ -335,6 +347,7 @@ export class CreatorEditor {
         // Citing a pool reference is what attaches it, so the finished prompt
         // moves on keystrokes that never touch the sentence's own words.
         this.prompt.refreshCompiled();
+        this.renderTranslations();
       },
       compiled: this.compiledPrompt && !this.structuredPrompt ? () => this.compiledPrompt() : null,
       pick: () => this.varies?.() ?? null,
@@ -428,27 +441,56 @@ export class CreatorEditor {
       promptOnly: true,
       createPromptBox: (options) => new PromptBox({ ...this.prompt.hooks,
         compiled: null, onOverflow: null, ...options,
+        techniqueLayer: ["soundscape", "music"].includes(options.techniqueField) ? "original" : "refined",
         // A generated draft is not ownership of an original attachment.
         onUncited: () => {},
       }),
     });
+    this.translationHosts = new Map();
+    this.translationReaders = new Map();
+    this.translationPanels = new Map();
+    this.translationTargets = new Map();
 
     this.railHost = el("div", { class: this.structuredPrompt ? "mmc-editor-sheet-tools" : "" });
-    this.headerTools = this.railHost;
     this.assetsHost = el("div", { class: "mmc-assets-host" });
     if (this.structuredPrompt) {
       this.assetsSection = createDisclosure({ title: t("Cast and piece references"), content: this.assetsHost,
         inlineActions: true, actionsBeforeHint: true });
       this.assetsSection.root.classList.add("mmc-editor-references");
       this.sectionEditor = new SegmentPromptSections(this);
+    } else {
+      this.translationHost = el("div", { class: "mmc-field-translation", "data-translated-field": "prompt" });
+      this.mountTranslationField("prompt", this.translationHost);
+      this.techniquePromptActions = el("div", { class: "mmc-technique-prompt-actions" }, [
+        composerButton("Screen text", () => openPromptComposer(this, "screen-text"), "edit"),
+      ]);
     }
     // The cast, under the files it is built out of, because a subject is built
     // out of what is there and reads as nonsense above it. Left empty — not
-    // hidden — while the shelf is folded or the host has a shelf of its own,
-    // so the column pays it no gap; see `renderCastShelf`.
+    // hidden — while the shelf is folded, so the column pays it no gap; see
+    // `renderCastShelf`.
     this.castHost = el("div", { class: "mmc-cast-host" });
     this.loraHost = el("div");
-    this.pillsHost = el("div");
+    watchPins(this, "pinsMoved");
+    this.pillsHost = el("div", { class: this.structuredPrompt ? "mmc-editor-sheet-pills" : "" });
+    this.routeHost = this.structuredPrompt ? el("div", { class: "mmc-editor-sheet-routing" }) : null;
+    this.loraScopeHost = this.structuredPrompt ? el("div", { class: "mmc-editor-sheet-loras" }) : null;
+    this.scopedClearHost = this.structuredPrompt ? el("div", { class: "mmc-editor-sheet-clear-tools" }) : null;
+    this.utilityHost = this.structuredPrompt ? el("div", { class: "mmc-editor-sheet-utilities" }) : null;
+    // Keep the actual controls/panel intact: only their layout owner changes
+    // in a segment sheet. The shared refinement head and warnings still render
+    // through RefinePanel, including its toggle and revert handlers.
+    this.headerTools = this.structuredPrompt
+      ? el("div", { class: "mmc-editor-sheet-header-tools" }, [
+          this.railHost,
+          this.routeHost,
+          el("div", { class: "mmc-editor-sheet-secondary" }, [
+            el("div", { class: "mmc-editor-sheet-shot-tools" }, [this.pillsHost, this.loraScopeHost]),
+            this.refinePanel.root,
+            this.utilityHost,
+          ]),
+        ])
+      : this.railHost;
     this.noticeHost = el("div");
     // Last, the way the Timeline puts it last: the panel says what the piece is
     // and this says how it is run.
@@ -481,10 +523,18 @@ export class CreatorEditor {
     // that window, and there it is the window, so nothing about it escalates.
     this.onFace = !!this.nodeId;
     this.expandHost = el("div", { class: "mmc-panel-corner" });
+    if (S.usesCitedCardReferences(this.state)) {
+      this.unusedAssetsHost = el("div", { class: "mmc-assets-host" });
+      this.unusedAssetsSection = createDisclosure({ title: t("Unused segment files"),
+        content: this.unusedAssetsHost, initialOpen: false });
+      this.unusedAssetsSection.root.classList.add("mmc-editor-references");
+      this.unusedAssetsSection.root.hidden = true;
+    }
     this.root = el("div", { class: `mmc-root${this.structuredPrompt ? " mmc-structured-editor" : ""}` }, [
       ...(!this.structuredPrompt ? [this.railHost] : []),
       ...(this.structuredPrompt ? [this.loraHost] : []),
       this.assetsSection?.root ?? this.assetsHost,
+      ...(this.unusedAssetsSection ? [this.unusedAssetsSection.root] : []),
       this.castHost,
       ...(!this.structuredPrompt ? [this.loraHost] : []),
       // `frame`, not `root`: the box brings its own disclosure, which folds it
@@ -500,9 +550,12 @@ export class CreatorEditor {
         // keepScroll: the well is the face's scroll container once a rewrite
         // outgrows the node, and on the canvas the wheel is the zoom.
         this.well = keepScroll(el("div", { class: "mmc-well" }, [
-          this.sectionEditor?.root ?? this.prompt.frame, this.refinePanel.root,
+          ...(!this.structuredPrompt ? [this.techniquePromptActions] : []),
+          this.sectionEditor?.root ?? this.prompt.frame,
+          ...(!this.structuredPrompt ? [this.refinePanel.root] : []),
+          ...(this.translationHost ? [this.translationHost] : []),
         ])),
-        this.pillsHost,
+        ...(!this.structuredPrompt ? [this.pillsHost] : []),
       ]),
       this.noticeHost,
       this.samplingHost,
@@ -553,21 +606,33 @@ export class CreatorEditor {
       primeSettings(() => this.adoptWeights());
     }
 
+    registerTechniqueView(this);
     this.prompt.setValue(this.sectionEditor?.detailedState().prompt ?? this.state.prompt ?? "");
     this.render();
     this.probeKeyframe();
+    this.localeView = { refreshLocale: () => this.refreshLocale() };
+    this.stopLocaleWatch = watchUiLocale(this.localeView);
+    this.localeFocusOut = () => queueMicrotask(() => {
+      if (this.localeRenderPending && !this.destroyed
+          && !document.activeElement?.matches?.("input, textarea, select, [contenteditable]")) this.refreshLocale();
+    });
+    document.addEventListener("focusout", this.localeFocusOut, true);
   }
 
   /** Called when the node body goes away. */
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
+    this.castShelf?.destroy();
+    this.stopLocaleWatch?.();
+    document.removeEventListener("focusout", this.localeFocusOut, true);
     this.refineEpoch = (this.refineEpoch ?? 0) + 1;
     this.sheet?.();
     this.sheet = null;
     this.sheetEditor?.destroy();
     this.sheetEditor = null;
     closeOwnedPopovers(this.root);
+    for (const button of this.scopedClearHost?.children ?? []) button.cancelClear?.();
     this.referenceNameReadouts = [];
     clearTimeout(this.referenceNameTimer);
     this.referenceNameTimer = null;
@@ -582,6 +647,8 @@ export class CreatorEditor {
     this.prompt.paintWhenShown?.disconnect();
     this.sectionEditor?.destroy();
     this.refinePanel?.destroy();
+    for (const { panel } of this.translationPanels?.values() ?? []) panel.destroy();
+    this.translationPanels?.clear();
     this.compiledView?.close();
   }
 
@@ -616,6 +683,14 @@ export class CreatorEditor {
       () => this.onWidgetChange?.());
   }
 
+  /** A pin's record changed on another face — a mute in the chat, a strength
+   *  on another node: bring this stack's copy in line and write it out. */
+  pinsMoved() {
+    if (this.destroyed || !this.loraHost?.isConnected) return;
+    if (settlePins(this.state, this.pinFamily())) this.commit();
+    else this.render();
+  }
+
   commit() {
     this.refineEpoch = (this.refineEpoch ?? 0) + 1;
     // Before notifying, because attaching a reference can invalidate a
@@ -634,7 +709,22 @@ export class CreatorEditor {
     this.refineEpoch = (this.refineEpoch ?? 0) + 1;
     this.syncPrompt();
     this.refinePanel?.render();
+    this.renderTranslations();
+    this.renderScopedClearTools();
+    this.renderAssetsRow();
+    this.refreshReferenceLength();
     (this.onPromptCommit ?? this.onCommit)?.();
+  }
+
+  /** An external revert also invalidates replies and clears cached result views. */
+  resetRefinementView() {
+    this.refineEpoch = (this.refineEpoch ?? 0) + 1;
+    this.refinePanel.problems = [];
+    this.refinePanel.seen = "";
+    this.syncPrompt();
+    this.refinePanel.render();
+    this.renderTranslations();
+    this.compiledView?.refresh();
   }
 
   /** Point the editor at a different state object.
@@ -651,6 +741,7 @@ export class CreatorEditor {
       this.sheet = null;
     }
     this.state = state;
+    this.translationTargets.clear();
     this.sectionEditor?.reset();
     this.sizes.clear();
     this.lengths.clear();
@@ -660,8 +751,102 @@ export class CreatorEditor {
     this.probeKeyframe();
   }
 
+  translationTarget(field) {
+    const existing = this.translationTargets.get(field);
+    if (existing?.state === this.state) return existing;
+    const state = this.state;
+    const original = () => this.translationReaders.get(field)?.()
+      ?? (field === "prompt" ? state.prompt ?? "" : field === "summary" || field === "retention_analysis"
+        ? state.prompt_sections?.[field] ?? "" : state[field] ?? "");
+    const target = { state, field, original,
+      read: () => translationSource(state, field, original()),
+      tags: () => translationTags({ assets: [...(state.assets ?? []), ...(this.prompt.hooks.getPool?.() ?? [])],
+        cast: this.prompt.hooks.getCast?.() ?? [], screens: this.prompt.hooks.getScreens?.() ?? [] }),
+      isCurrent: () => !this.destroyed && this.state === state && this.canEdit?.() !== false
+        && (!Array.isArray(this.piece?.segments) || this.piece === state || this.piece.segments.includes(state))
+        && (Boolean(this.root?.isConnected) || this.mmcRetainRefineWhileHidden === true),
+      changed: ({ generation = false } = {}) => {
+        if (this.destroyed || this.state !== state) return;
+        if (generation) { this.commitPrompt(); this.compiledView?.refresh(); }
+        else { this.onCommit?.(); this.renderTranslations(); }
+      },
+    };
+    this.translationTargets.set(field, target);
+    return target;
+  }
+
+  translationFields() { return this.structuredPrompt ? ["summary", "retention_analysis", "prompt"] : ["prompt"]; }
+
+  mountTranslationField(field, host, read = null) {
+    this.translationHosts.set(field, host);
+    if (read) this.translationReaders.set(field, read);
+    this.renderTranslations();
+  }
+
+  renderTranslations() {
+    for (const [field, host] of this.translationHosts ?? []) {
+      let entry = this.translationPanels.get(field);
+      if (!entry || entry.state !== this.state) {
+        entry?.panel.destroy();
+        const state = this.state;
+        const panel = new TranslationPanel({ target: this.translationTarget(field), canApply: true,
+          createPromptBox: options => new PromptBox({ ...this.prompt.hooks,
+            compiled: null, onOverflow: null, ...options,
+            techniqueOwner: () => this.state === state ? state : null,
+            techniqueLayer: "translation", techniqueField: field,
+            onUncited: () => {},
+          }),
+        });
+        entry = { state: this.state, panel };
+        this.translationPanels.set(field, entry); host.replaceChildren(panel.root);
+      }
+      entry.panel.render();
+    }
+    this.renderScopedClearTools();
+  }
+
+  /** These are card results, not the timeline's global prose or other cards. */
+  renderScopedClearTools() {
+    if (!this.scopedClearHost) return;
+    for (const button of this.scopedClearHost.children) button.cancelClear?.();
+    const control = (kind, written, labelText, confirmText, what, getValue, run) => {
+      const button = clearButton({ written, compact: true, labelText, confirmText, what: () => t(what),
+        getOwner: () => this.state, getValue, run });
+      button.classList.add(`mmc-card-clear-${kind}`);
+      return button;
+    };
+    this.scopedClearHost.replaceChildren(
+      control("refinements", !!this.state.refined || Object.keys(this.state.global_overrides?.refined ?? {}).length > 0,
+        "Clear all refinements on this card", "Confirm clear card refinements",
+        "Discard this card's refined results and use its original text. Other cards and global fields stay as they are.",
+        () => [this.state.refined, this.state.global_overrides?.refined], () => {
+          if (this.canEdit?.() === false || this.prompt.hooks.readOnly) return;
+          // The panel owns restoration. Its commit also increments refineEpoch,
+          // so an outstanding reply cannot put the discarded draft back.
+          clearCardGlobalRefinements(this.state);
+          this.refinePanel.clear();
+          this.compiledView?.refresh();
+        }),
+      control("translations", [this.state, this.state.global_overrides]
+        .some(owner => Object.keys(owner?.translations ?? {}).length > 0),
+        "Clear all translations on this card", "Confirm clear card translations",
+        "Discard this card's translations. Other cards and global fields stay as they are.",
+        () => [this.state.translations, this.state.global_overrides?.translations], () => {
+          if (this.canEdit?.() === false || this.prompt.hooks.readOnly) return;
+          const owners = [this.state, this.state.global_overrides].filter(Boolean);
+          const generation = owners.some(owner => Object.values(owner.translations ?? {})
+            .some(record => record.enabled === true));
+          clearTranslations(owners);
+          if (generation) this.commitPrompt();
+          else { this.onCommit?.(); this.renderTranslations(); }
+          this.compiledView?.refresh();
+        }),
+    );
+  }
+
   /** Rewrite only this editor's prompt; the owner's other prose is read-only. */
   async refine(options, field = this.structuredPrompt ? "segment" : "prompt") {
+    if (this.canEdit?.() === false) return;
     const owner = this.state;
     const epoch = this.refineEpoch ?? 0;
     const target = this.refineTarget();
@@ -670,8 +855,11 @@ export class CreatorEditor {
     const retained = this.mmcRetainRefineWhileHidden === true;
     try {
       await withRefineOwner(this.piece ?? owner, async () => {
-        const result = field === "segment" ? await refineSegment(target, options)
+        const still = target.kind === "still";
+        const result = still ? await refine(target, options)
+          : field === "segment" ? await refineSegment(target, options)
           : await refineField(target, field, options);
+        if (this.canEdit?.() === false) return;
         if (this.destroyed || this.state !== owner || (this.refineEpoch ?? 0) !== epoch
             || (attached && !this.root?.isConnected && !retained)
             || JSON.stringify(this.refineTarget()) !== snapshot) {
@@ -682,7 +870,10 @@ export class CreatorEditor {
         }
         if (result.unchanged) return;
         const previous = owner.refined?.enabled !== false ? owner.refined : null;
-        const shot = { body: result.body };
+        const shot = still ? result.shots?.[0] : { body: result.body, speech_ranges: result.speech_ranges };
+        if (!shot || typeof shot.body !== "string" || (still && !shot.body.trim())) {
+          throw new Error(t("the refiner returned nothing for this prompt"));
+        }
         if (this.structuredPrompt) {
           shot.fields = field === "segment" ? ["summary", "retention_analysis", "prompt"] : [field];
           shot.sources = Object.fromEntries(shot.fields.map((name) => [name, this.sectionEditor.readField(name)]));
@@ -703,6 +894,7 @@ export class CreatorEditor {
         this.commitPrompt();
       });
     } catch (error) {
+      if (error.cancelled || error.cancelFailed) throw error;
       if (!this.destroyed && this.state === owner && (this.refineEpoch ?? 0) === epoch
           && (retained || !attached || this.root?.isConnected)) {
         this.refinePanel.fail(String(error.message || error));
@@ -792,6 +984,8 @@ export class CreatorEditor {
    *  "Edit sheet…" and "Combine…" — rather than at the grid. */
   async pickReferences(kind, sheet, { edit = false } = {}) {
     const spec = this.plateSpec();
+    const canvas = spec && await savedPlateSize(sheet);
+    if (this.destroyed || (sheet && !this.state.assets.includes(sheet))) return;
     const chosen = await openPicker({
       selectionPurpose: edit ? "segment-edit-sheet" : "segment-references",
       kinds: edit ? ["image", "renders"] : ["image", "video", "audio", "renders", "refmods"],
@@ -805,7 +999,7 @@ export class CreatorEditor {
       // where a plate's panels name the pictures its composite was built from,
       // which is what makes re-picking a cut-out reference start from the
       // photograph rather than from the cut-out of it.
-      plate: spec ? { ...spec, edit,
+      plate: spec ? { ...spec, ...canvas, edit,
         panels: sheet
           ? (sheet.panels?.length
               ? sheet.panels.map((panel) => ({ path: panel.filename, cut: Boolean(panel.cut),
@@ -813,7 +1007,7 @@ export class CreatorEditor {
                   ...(panel.points?.length ? { points: panel.points.map((p) => ({ ...p })) } : {}),
                   ...(panel.crop ? { crop: { ...panel.crop } } : {}),
                   ...(panel.takes ? { takes: panel.takes } : {}) }))
-              : [{ path: sheet.filename, cut: false }])
+              : [{ path: sheet.filename, cut: false, ...(sheet.crop ? { crop: { ...sheet.crop } } : {}) }])
           : [] } : null,
     });
     if (!chosen) return;
@@ -903,6 +1097,7 @@ export class CreatorEditor {
     const still = {
       handle: S.nextHandle(this.state, "image"),
       kind: "image", role: "reference", filename: answer.frame.path,
+      reference_owner: "project",
       ref_size: asset.ref_size ?? "max",
       ...(answer.crop ? { crop: answer.crop } : {}),
     };
@@ -933,7 +1128,7 @@ export class CreatorEditor {
     this.state.assets.splice(at, 1);
     if (sheet) {
       this.state.assets.splice(at, 0,
-        S.plateEntry({ ...sheet, takes: sheet.takes ?? seed.takes,
+        S.plateEntry({ ...sheet, reference_owner: seed.reference_owner, takes: sheet.takes ?? seed.takes,
           ref_size: sheet.ref_size ?? seed.ref_size }, S.takenHandles(this.state), { handle: seed.handle, kept }));
     } else {
       // The sheet came back as loose pictures — narrowed to one, or taken
@@ -946,6 +1141,7 @@ export class CreatorEditor {
         const before = kept.get(heir.path);
         this.state.assets.splice(at, 0, {
           handle: seed.handle, kind: "image", role: "reference",
+          reference_owner: seed.reference_owner,
           filename: heir.path, ref_size: heir.ref_size ?? seed.ref_size ?? "max",
           ...((heir.takes ?? before?.takes) ? { takes: heir.takes ?? before.takes } : {}),
           // The framing was drawn on this file and stays with it, whether it
@@ -957,7 +1153,9 @@ export class CreatorEditor {
       }
     }
     this.commit();
-    if (loose.length) await this.attachAssets(loose);
+    if (loose.length) await this.attachAssets(loose.map((picked) => ({
+      ...picked, reference_owner: seed.reference_owner,
+    })));
   }
 
   /**
@@ -1021,6 +1219,18 @@ export class CreatorEditor {
     this.commit();
   }
 
+  /** Where a render's settings land when its card is turned over in the
+   *  gallery: a clip's on this shot's own preset target, a still's on the
+   *  pre-stage paired with this node. See `slate.settingsHome`. */
+  settingsHome() {
+    return settingsHome({
+      kind: "video",
+      nodeId: () => this.nodeId?.() ?? null,
+      target: () => this.presetTarget?.() ?? null,
+      io: () => this.widgetIO(),
+    });
+  }
+
   /**
    * The gallery: the same picker, opened on the renders tab. No capacity
    * precheck, unlike addReferences — looking at finished renders is legal with
@@ -1032,6 +1242,8 @@ export class CreatorEditor {
     // the card's sheet the same way an upload does.
     const spec = this.plateSpec();
     const sheet = this.seedSheet("image");
+    const canvas = spec && await savedPlateSize(sheet);
+    if (this.destroyed || (sheet && !this.state.assets.includes(sheet))) return;
     const chosen = await openPicker({
       selectionPurpose: "segment-gallery-reference",
       kinds: ["renders", "image", "video", "audio", "refmods"],
@@ -1040,7 +1252,8 @@ export class CreatorEditor {
       referenceOptions: sheet ? { takes: S.takes(sheet), ref_size: S.refSize(sheet) } : {},
       capacity: (k) => S.capacity(this.state, k, this.piece, sheet),
       cardSeconds: this.cardSeconds(),
-      plate: spec ? { ...spec,
+      home: this.settingsHome(),
+      plate: spec ? { ...spec, ...canvas,
         panels: sheet
           ? (sheet.panels?.length
               ? sheet.panels.map((panel) => ({ path: panel.filename, cut: Boolean(panel.cut),
@@ -1048,7 +1261,7 @@ export class CreatorEditor {
                   ...(panel.points?.length ? { points: panel.points.map((p) => ({ ...p })) } : {}),
                   ...(panel.crop ? { crop: { ...panel.crop } } : {}),
                   ...(panel.takes ? { takes: panel.takes } : {}) }))
-              : [{ path: sheet.filename, cut: false }])
+              : [{ path: sheet.filename, cut: false, ...(sheet.crop ? { crop: { ...sheet.crop } } : {}) }])
           : [] } : null,
     });
     if (!chosen) return;
@@ -1059,15 +1272,17 @@ export class CreatorEditor {
 
   /** Turn picked assets into reference entries. The shared tail of both the
    *  slot buttons and the gallery. */
-  async attachAssets(chosen) {
+  async attachAssets(chosen, { onAttach = null } = {}) {
+    const before = onAttach ? new Set(this.state.assets) : null;
     const undecided = [];
     for (const asset of chosen) {
       // A plate is one reference and several pictures, and it arrives whole:
       // the file was written while the picker was open, so there is nothing to
       // build here and nothing to ask the server about.
       if (asset.plate) {
-        this.state.assets.push(
-          S.plateEntry(asset, S.takenHandles(this.state)));
+        const entry = S.plateEntry(asset, S.takenHandles(this.state));
+        entry.reference_owner = asset.reference_owner === "cast" ? "cast" : "project";
+        this.state.assets.push(entry);
         continue;
       }
       const entry = {
@@ -1076,6 +1291,7 @@ export class CreatorEditor {
         role: "reference",
         filename: asset.path,
         ref_size: asset.ref_size ?? "max",
+        reference_owner: asset.reference_owner === "cast" ? "cast" : "project",
       };
       if (asset.kind === "video") entry.track = S.trackFor(asset);
       if (S.takeOptions(entry).includes(asset.takes)) entry.takes = asset.takes;
@@ -1094,6 +1310,10 @@ export class CreatorEditor {
       if (asset.track) this.setTrack(entry, asset.track, { defer: true });
       else undecided.push(entry);
     }
+    if (onAttach?.(this.state.assets.filter(asset => !before.has(asset))) === false) {
+      this.state.assets = this.state.assets.filter(asset => before.has(asset));
+      return;
+    }
     this.commit();
     for (const entry of undecided) await this.applySoundDefault(entry);
   }
@@ -1105,11 +1325,13 @@ export class CreatorEditor {
    * than raced for.
    */
   async applySoundDefault(asset) {
+    const owner = this.state;
     const has = await probeAudio(asset.filename);
     // A silent clip stays silent: switching sound on for a file with no audio
     // track would fail at queue time over a choice the user never made.
     if (has === false) return;
-    if (!this.state.assets.includes(asset)) return;   // removed while we were asking
+    if (this.destroyed || this.state !== owner || this.canEdit?.() === false || this.prompt?.hooks?.readOnly
+        || !this.state.assets.includes(asset)) return;
     if (this.setTrack(asset, "picture+sound", { defer: true })) this.commit();
   }
 
@@ -1253,6 +1475,7 @@ export class CreatorEditor {
    */
   dropCited(handles) {
     if (!handles?.length) return;
+    if (S.usesCitedCardReferences(this.state)) return;
     let dropped = false;
 
     // Not the cast. A member whose last mention was deleted stays on the
@@ -1454,7 +1677,9 @@ export class CreatorEditor {
         + "a reference the render is conditioned by and the prompt can cite, or the guide "
         + "every frame is aimed at. Stills take the two frames, clips take the guide, and "
         + "both can be a reference. Moving one into a slot that is taken swaps the two."),
-        S.ATTACH_ROLES.map((key) => ({
+        (this.frameReferences ? S.ATTACH_ROLES.filter((key) =>
+          key === S.roleOf(asset) || (key !== "first_frame" && key !== "last_frame"))
+          : S.ATTACH_ROLES).map((key) => ({
           key, label: S.roleLabel(key),
           blocked: S.reroleBlocked(this.state, asset, key, this.piece),
         })),
@@ -1552,7 +1777,7 @@ export class CreatorEditor {
                         { handle: asset.handle }),
                       () => this.replaceAsset(asset)));
       foot.push(opens(t("Remove"), t("Remove @{handle}", { handle: asset.handle }),
-                      () => this.remove(asset.handle), true));
+                      () => this.requestAssetRemoval([asset]), true));
 
       pop.replaceChildren(
         el("div", { class: "mmc-pop-title mmc-refsheet-head" }, [
@@ -1617,6 +1842,108 @@ export class CreatorEditor {
     this.probeKeyframe();
   }
 
+  referenceFrameBlocked(role) {
+    const why = S.blockedReason(this.state, role);
+    if (why) return why;
+    const index = this.piece.segments?.indexOf(this.state) ?? -1;
+    const pass = S.isSingle(this.piece) && this.piece.segments?.length
+      ? { start: 0, end: this.piece.segments.length }
+      : index >= 0 ? S.passOf(this.piece, index) : null;
+    if (pass && role === "first_frame" && index !== pass.start) {
+      return t("Only segment {first} can set the start frame in this pass.",
+        { first: pass.start + 1 });
+    }
+    if (pass && role === "last_frame" && index !== pass.end - 1) {
+      return t("Only segment {last} can set the end frame in this pass.",
+        { last: pass.end });
+    }
+    const next = pass ? this.piece.segments[pass.end] : null;
+    if (role === "last_frame" && S.isClip(next) && S.continues(next)) {
+      return t("This segment ends on the next clip’s first frame. Turn off that continuation to choose an end frame.");
+    }
+    return null;
+  }
+
+  canUseReferenceFrame(asset) {
+    return asset?.kind === "image" && asset.role === "reference" && Boolean(asset.filename)
+      && !S.isRefMod(asset) && !asset.replacement_origin;
+  }
+
+  referenceFrameFor(asset) {
+    return this.state.assets.find((frame) =>
+      (frame.role === "first_frame" || frame.role === "last_frame")
+      && frame.frame_source?.handle === asset.handle
+      && frame.frame_source.filename === asset.filename
+      && frame.filename === asset.filename
+      && JSON.stringify(frame.crop ?? null) === JSON.stringify(asset.crop ?? null));
+  }
+
+  setReferenceFrame(asset, role) {
+    if (!this.frameReferences || this.destroyed || this.canEdit?.() === false || this.prompt.hooks.readOnly
+        || !this.canUseReferenceFrame(asset) || (role !== "first_frame" && role !== "last_frame")
+        || ![...this.state.assets, ...S.citedPool(this.state)].includes(asset)) return;
+    const blocked = this.referenceFrameBlocked(role);
+    if (blocked) return this.flash(blocked);
+    const previous = S.frameAsset(this.state, role);
+    const assigned = this.referenceFrameFor(asset);
+    if (assigned?.role === role) return;
+    const frame = {
+      handle: previous?.handle ?? assigned?.handle
+        ?? S.nextHandle({ assets: [...this.state.assets, ...(this.state.pool ?? [])] }, "image"),
+      kind: "image", role, filename: asset.filename,
+      frame_source: { handle: asset.handle, filename: asset.filename },
+      ...(asset.crop ? { crop: { ...asset.crop } } : {}),
+    };
+    if (assigned && previous) {
+      // Preserve both handles when an already assigned frame changes ends.
+      previous.role = assigned.role;
+      assigned.role = role;
+    } else if (previous || assigned) {
+      this.state.assets.splice(this.state.assets.indexOf(previous ?? assigned), 1, frame);
+    } else {
+      this.state.assets.push(frame);
+    }
+    this.commit();
+  }
+
+  clearReferenceFrame(frame) {
+    if (!this.frameReferences || this.destroyed || this.canEdit?.() === false || this.prompt.hooks.readOnly
+        || !this.state.assets.includes(frame) || (frame.role !== "first_frame" && frame.role !== "last_frame")) return;
+    if (frame.frame_source) {
+      this.remove(frame.handle, { silent: true });
+    } else {
+      const blocked = S.reroleBlocked(this.state, frame, "reference", this.piece);
+      if (blocked) return this.flash(blocked);
+      S.rerole(this.state, frame, "reference");
+    }
+    this.commit();
+  }
+
+  referenceFramePill(asset) {
+    if (!this.frameReferences || !asset) return null;
+    const label = (role) => role === "first_frame" ? t("Start frame") : t("End frame");
+    const locked = this.canEdit?.() === false || this.prompt.hooks.readOnly;
+    const frame = asset.role === "first_frame" || asset.role === "last_frame"
+      ? asset : this.referenceFrameFor(asset);
+    if (frame) return pillSet([
+      (seg) => el("span", { class: pillClass(seg, " mmc-asset-frame-selected"), text: label(frame.role) }),
+      (seg) => el("button", {
+        class: pillClass(seg, " mmc-asset-frame-clear"), type: "button", disabled: locked,
+        title: t("Clear the frame assignment"), "aria-label": t("Clear the frame assignment"),
+        onclick: () => this.clearReferenceFrame(frame),
+      }, [icon("close", 11)]),
+    ], { className: "mmc-asset-frame" });
+    if (!this.canUseReferenceFrame(asset)) return null;
+    return pillSet(["first_frame", "last_frame"].map((role) => (seg) => {
+      const blocked = this.referenceFrameBlocked(role);
+      return el("button", {
+        class: pillClass(seg, " mmc-asset-frame-choice"), type: "button", disabled: locked || Boolean(blocked),
+        title: blocked || label(role), text: label(role),
+        onclick: () => this.setReferenceFrame(asset, role),
+      });
+    }), { className: "mmc-asset-frame" });
+  }
+
   /** Attach a picture already on this card as something else — the end frame
    *  rather than the start, a reference rather than either. The card's own row;
    *  see `S.rerole` for what survives it and why an occupied slot is a swap. */
@@ -1624,15 +1951,31 @@ export class CreatorEditor {
     const blocked = S.reroleBlocked(this.state, asset, role, this.piece);
     if (blocked) return this.flash(blocked);
     S.rerole(this.state, asset, role);
+    if (role !== "first_frame" && role !== "last_frame") delete asset.frame_source;
     this.commit();
     // A frame is a canvas donor and a reference is not, so the readout has a
     // new picture to measure — or one fewer.
     this.probeKeyframe();
   }
 
+  requestAssetRemoval(assets) {
+    const state = this.state, piece = this.castPiece;
+    return removeReferenceFiles({
+      label: t("References"), files: attachedFilenames(assets),
+      isCurrent: () => !this.destroyed && this.state === state && this.castPiece === piece && this.canEdit?.() !== false,
+      keepPaths: () => referenceMediaPaths(piece, state),
+      detach: () => {
+        if (assets.some(asset => !state.assets.includes(asset))) return false;
+        for (const asset of assets) this.remove(asset.handle, { silent: true });
+        this.commit();
+      },
+    });
+  }
+
   remove(handle, { silent = false } = {}) {
-    this.state.assets = this.state.assets.filter((a) => a.handle !== handle);
-    this.releaseHere(handle);
+    const asset = this.state.assets.find((a) => a.handle === handle);
+    if (asset) S.removeProjectAsset(this.castPiece, this.state, asset,
+      this.castPiece.subjects ?? this.state.cast ?? []);
     if (!silent) this.commit();
   }
 
@@ -1684,14 +2027,15 @@ export class CreatorEditor {
     // too, and a length nobody asked the server for is a length the pill cannot
     // offer to match. It was the one file on the card this loop had never
     // probed.
-    for (const asset of S.timedAssets(this.state)) {
+    for (const asset of S.timedAssets(this.state, this.varies?.() ?? null)) {
       if (asset.trim || this.lengths.has(asset.filename)) continue;
       this.lengths.set(asset.filename, null);
       probe(asset.filename).then(({ duration }) => {
         if (this.destroyed || this.state !== owner) return;
         if (!duration) return;
         this.lengths.set(asset.filename, duration);
-        this.render();
+        if (S.usesCitedCardReferences(owner)) this.paintPills();
+        else this.render();
       });
     }
   }
@@ -1746,8 +2090,28 @@ export class CreatorEditor {
 
   // ---- render --------------------------------------------------------------
 
+  refreshLocale() {
+    if (this.destroyed) return;
+    this.sectionEditor?.refreshLocale();
+    this.castShelf?.refreshHeaderActions();
+    this.assetsSection?.setText(t("Cast and piece references"));
+    this.unusedAssetsSection?.setText(t("Unused segment files"));
+    // Relabel controls immediately, but never rebuild a focused prompt/IME.
+    if (document.activeElement?.matches?.("input, textarea, select, [contenteditable]")) {
+      this.localeRenderPending = true; this.prompt.refresh(); return;
+    }
+    this.localeRenderPending = false;
+    const asynchronous = [...this.railHost.querySelectorAll(".mmc-refine-split, .mmc-translate-control")];
+    this.render();
+    // Locale is presentation only: retain the exact controls carrying jobs,
+    // progress and confirmation handlers rather than introducing fresh views.
+    const replacements = [...this.railHost.querySelectorAll(".mmc-refine-split, .mmc-translate-control")];
+    asynchronous.forEach((control, index) => replacements[index]?.replaceWith(control));
+  }
+
   render() {
     if (this.destroyed) return;
+    if (this.defaultEditorTitle) this.editorTitle = t("Shot");
     const state = this.state;
     this.onRender?.();
     this.probeKeyframe();
@@ -1763,11 +2127,11 @@ export class CreatorEditor {
     this.renderCastShelf();
     // The family's pins go on before the row is read: a stack that does not
     // hold them yet takes them here, and is written out with them.
-    if (settlePins(state, this.pinFamily(), () => this.commit())) this.onCommit?.();
+    if (settlePins(state, this.pinFamily())) this.onCommit?.();
+    this.loraScopeHost?.replaceChildren();
     this.loraHost.replaceChildren(...(state.loras.length || (this.structuredPrompt && this.piece !== state)
       ? [this.renderLoras()] : []));
-    this.pillsHost.replaceChildren(
-      this.renderPills(geometry, S.mode(state, this.piece)));
+    this.paintPills(geometry);
     // A card's own seed, where the sampler row belongs to the node above it.
     // It takes the row's place on the body, holding the one pill of that row
     // this card is entitled to set.
@@ -1881,6 +2245,7 @@ export class CreatorEditor {
     this.prompt.refreshCompiled();
     this.compiledView?.refresh();
     this.refinePanel.render();
+    this.renderTranslations();
     this.renderExpand();
     this.renderNotices();
     // The window over the same state, if one is open. Render, never commit —
@@ -2013,8 +2378,8 @@ export class CreatorEditor {
     // reads as a dead control.
     this.sheetEditor = editor;
     this.sheet = openEditorSheet({
-      title: this.editorTitle,
-      subtitle: t("Prompt, references, LoRAs and canvas. The sampler stays on the node."),
+      title: () => this.defaultEditorTitle ? t("Shot") : this.editorTitle,
+      subtitle: () => t("Prompt, references, LoRAs and canvas. The sampler stays on the node."),
       content: [editor.root],
       headerTools: editor.structuredPrompt ? [editor.headerTools] : [],
       onClose: () => {
@@ -2041,6 +2406,7 @@ export class CreatorEditor {
   syncPrompt() {
     const refined = this.state.refined;
     const owns = (field) => !!refined && refined.enabled !== false
+      && (field !== "prompt" || refined.technique_source_prompt !== true)
       && (!Array.isArray(refined.fields) || refined.fields.includes(field));
     this.prompt.setSuperseded(owns("prompt") && !!refined.body?.trim());
     if (this.sectionEditor) {
@@ -2053,7 +2419,7 @@ export class CreatorEditor {
 
   renderNotices() {
     this.noticeHost.replaceChildren(
-      ...(this.notice ? [el("div", { class: "mmc-warn", text: this.notice })] : []),
+      ...(this.notice ? [restrictionNote(localizeDiagnostic(this.notice))] : []),
       ...(this.renderDangling() || []),
     );
   }
@@ -2070,12 +2436,32 @@ export class CreatorEditor {
       }
     } else {
       this.renderAssetsRow();
+      this.refreshReferenceLength();
     }
     this.prompt.refresh();
     this.sectionEditor?.refresh();
     this.prompt.refreshCompiled();
     this.compiledView?.refresh();
     this.renderNotices();
+  }
+
+  refreshReferenceLength() {
+    if (!this.durationPill || !S.usesCitedCardReferences(this.state)) return;
+    this.probeLengths();
+    this.paintPills();
+  }
+
+  paintPills(geometry = null) {
+    if (!geometry) {
+      const source = S.aspectSourceAsset(this.state);
+      geometry = S.resolved(this.state, source ? this.sizeOf(source) : null, this.piece);
+    }
+    const pills = this.renderPills(geometry, S.mode(this.state, this.piece));
+    if (this.routeHost) {
+      const tail = pills.querySelector(":scope > .mmc-pills-tail");
+      this.routeHost.replaceChildren(...(tail ? [el("div", { class: "mmc-pills" }, [tail])] : []));
+    }
+    this.pillsHost.replaceChildren(pills);
   }
 
   /**
@@ -2089,11 +2475,14 @@ export class CreatorEditor {
    * one answer, this prompt.
    *
    * Every body draws it — the node face, the fullscreen shell's two views, the
-   * pre-stage's H3 branch, the editor sheet — except one whose host has a shelf
-   * of its own: a card in the Timeline window, where the piece's shelf is a few
-   * rows down and a second editable copy would be two places to change one
-   * thing. That host passes `openCast`, and a name pressed in the card opens
-   * the window's shelf instead.
+   * editor sheet, and a card of the Timeline window.
+   * The card used to draw none and hand a pressed name to the window's shelf,
+   * so as not to be a second place to edit one person. But the card is a sheet
+   * *over* that window: the window's shelf is behind it, and with a member's
+   * files kept off the reference row the card showed no picture of anybody,
+   * no Cast tool and no way to change one — #91 again, as #124. The card's
+   * shelf is the piece's cast (`castPiece`), not a copy of it, and the window
+   * redraws its own from the card's commits, so there is still one cast.
    *
    * Folded or unfolded is the one thing the body remembers about it, and the
    * rail's Cast tool is the switch. Untouched, the shelf is up whenever there
@@ -2122,6 +2511,7 @@ export class CreatorEditor {
       this.castHost.replaceChildren(); return;
     }
     this.castShelf ??= new CastShelf({
+      canEdit: () => !this.destroyed && this.canEdit?.() !== false && !this.prompt.hooks.readOnly,
       getCast: () => this.castPiece.subjects ?? [],
       setCast: (list) => { this.castPiece.subjects = list; },
       family: () => S.pieceFamily(this.piece ?? this.state),
@@ -2155,8 +2545,8 @@ export class CreatorEditor {
       // where a pool asset lands and what has to be redrawn once one has.
       keep: (subject, assets) => keepSubject(subject, assets),
       // Offered only where somebody could actually land: a cast belongs to a
-      // piece, and this body is also what a PreStage's H3 branch draws, where
-      // the roster would open on a tab whose every Apply is refused.
+      // piece, and a body whose preset target is anything else would open the
+      // roster on a tab whose every Apply is refused.
       library: this.presetTarget?.()?.scope === "piece"
         ? (options = {}) => openPresetLibrary({ target: this.presetTarget(), scope: "cast", ...options })
             .then(() => this.render())
@@ -2173,7 +2563,7 @@ export class CreatorEditor {
         texts: () => S.allTexts(this.castPiece),
         cast: () => this.castPiece.subjects ?? [],
         drop: (handles) => {
-          this.state.assets = this.state.assets.filter((a) => !handles.includes(a.handle));
+          S.dropCastAssets(this.state, handles, this.castPiece.subjects ?? []);
         },
       }).then((rows) => { this.commit(); this.render(); return rows; }),
       vae: () => (this.piece ?? this.state).models?.vae ?? "",
@@ -2201,8 +2591,7 @@ export class CreatorEditor {
       // in: it belongs to the piece, and one card is not the place a file is
       // taken off every other card.
       dropAssets: (handles) => {
-        this.state.assets = (this.state.assets ?? []).filter(
-          (asset) => !handles.includes(asset.handle));
+        S.dropCastAssets(this.state, handles, this.castPiece.subjects ?? []);
       },
       touch: () => this.onCommit?.({ namesOnly: true }),
       onNameChange: () => this.refreshReferences({ namesOnly: true }),
@@ -2221,12 +2610,13 @@ export class CreatorEditor {
    * Somebody's name in the sentence was clicked: show what they are made of.
    *
    * The shelf comes up if it was folded and opens on them; pressing the same
-   * name again shuts their card and leaves the shelf where it is. A host with
-   * a shelf of its own — the Timeline window, for a card of the strip — is
-   * handed the press instead, and opens the member on that one.
+   * name again shuts their card and leaves the shelf where it is.
    */
   openCastMember(handle) {
-    if (this.openCast) return this.openCast(handle);
+    if (this.openCast) {
+      this.openCast(handle);
+      return;
+    }
     const before = this.castOpen;
     this.castOpen = true;
     this.render();
@@ -2248,30 +2638,41 @@ export class CreatorEditor {
 
   /** Picked files, attached to this shot, for the cast shelf's plus tile. */
   async attachOneAsset(subject = null, options = {}) {
+    if (this.canEdit?.() === false || options.isCurrent?.() === false) return null;
     const owner = this.state, piece = this.castPiece;
     const blocked = S.blockedReason(this.state, "reference");
-    if (blocked) { this.flash(blocked); return null; }
+    if (blocked && !options.voiceCandidatesOnly) { this.flash(blocked); return null; }
     const spec = this.plateSpec();
-    const chosen = await openPicker({
+    const chosen = options.voiceOnly && options.voicePick ? [options.voicePick] : await openPicker({
       selectionPurpose: "segment-cast-files",
+      signal: options.signal,
       rememberSelection: false,
-      kinds: options.replacement ? ["image", "video", "renders"] : ["image", "video", "audio", "renders", "refmods"],
+      kinds: options.voiceOnly ? ["audio", "video", "renders"] : options.replacement ? ["image", "video", "renders"] : ["image", "video", "audio", "renders", "refmods"],
       aspect: this.pickerAspect(),
-      kind: "image",
-      referenceOptions: { allowedTakes: CAST_REFERENCE_TAKES },
-      capacity: (kind) => {
-        const room = S.capacity(this.state, kind, this.piece);
-        return kind === "audio" ? { ...room, max: Math.min(room.max, room.used + 1) } : room;
-      },
+      kind: options.voiceOnly ? "audio" : "image",
+      single: false,
+      forceAudioTrack: Boolean(options.voiceOnly),
+      referenceOptions: { allowedTakes: CAST_REFERENCE_TAKES, ...(options.voiceOnly ? { takes: "voice" } : {}) },
+      capacity: options.voiceCandidatesOnly ? null : (kind) => options.voiceOnly
+        ? S.voiceCapacity(subject, S.capacity(this.state, "audio", this.piece))
+        : S.capacity(this.state, kind, this.piece),
       // The scissors ride along: a picture attached while casting somebody is
       // the purest cutout case there is — the `takes` prose already promises
       // the background is dropped, and the chip makes the pixels agree.
-      plate: !options.replacement && spec ? { ...spec, panels: [] } : null,
+      plate: !options.voiceOnly && !options.replacement && spec ? { ...spec, panels: [] } : null,
     });
     if (!chosen?.length || this.destroyed || this.state !== owner || this.castPiece !== piece
-        || options.isCurrent?.() === false) return null;
+        || this.canEdit?.() === false || options.isCurrent?.() === false) return null;
+    if (options.voiceCandidatesOnly) return chosen;
+    if (options.voiceOnly && chosen.length > S.voiceCapacity(subject,
+      S.capacity(this.state, "audio", this.piece)).filesLeft) {
+      throw new Error(t("Not enough audio reference slots remain. Remove a reference and try again."));
+    }
+    validateCastReferenceSelection(subject, chosen, options);
     const before = new Set(this.state.assets.map((a) => a.handle));
-    await this.attachAssets(chosen);
+    await this.attachAssets(chosen.map((asset) => ({ ...asset,
+      ...(options.voiceOnly ? { takes: "voice", ...(asset.kind === "video" ? { track: "sound" } : {}) } : {}),
+      reference_owner: options.replacement ? "project" : "cast" })), { onAttach: options.onAttach });
     const added = this.state.assets.filter((a) => !before.has(a.handle));
     return subject ? added : added[0] ?? null;
   }
@@ -2312,13 +2713,15 @@ export class CreatorEditor {
     // machine — the Gallery is what this ComfyUI has already made, Settings is
     // how it writes the next one, and neither moves whatever the prompt says.
     // Seven equal siblings said none of that.
-    return el("div", { class: "mmc-rail" }, [
+    this.renderScopedClearTools();
+    const projectTools = this.projectTools?.();
+    const rail = el("div", { class: projectTools ? "mmc-rail mmc-project-rail" : "mmc-rail" }, [
       el("div", { class: "mmc-rail-group" }, [
         // Per kind, not per family: LTX 2.5 reads a sheet of stills, so it
         // offers the image tool and not the other two. Same argument as the
         // family-wide case above — a tool that would only ever refuse is not a
         // tool this node has.
-        ...(takes ? [
+        ...(takes && !this.nodeWorkspace ? [
           ["image", "Add image", "image"],
           ["video", "Add video", "video"],
           ["audio", "Add audio", "audio"],
@@ -2348,11 +2751,11 @@ export class CreatorEditor {
         })] : []),
         // LoRAs sit on the checkpoint, not in the reference slots, so no
         // attach rule ever gates them.
-        el("button", {
+        ...(!this.nodeWorkspace ? [el("button", {
           class: "mmc-tool",
           title: t("Manage the LoRAs patched onto the routed checkpoint"),
           onclick: () => this.manageLoras(),
-        }, [el("span", { class: "mmc-tool-icon" }, [icon("effect")]), el("span", { text: t("Add LoRA") })]),
+        }, [el("span", { class: "mmc-tool-icon" }, [icon("effect")]), el("span", { text: t("Add LoRA") })])] : []),
         // Who is in it, as against what is attached to it. Ungated, and
         // deliberately: a subject can be a name and a description with no file
         // behind them at all, which is what a cast is in a text-only generation
@@ -2383,14 +2786,23 @@ export class CreatorEditor {
         ...(this.refineTarget ? [refineButton({
           run: (options) => this.refine(options),
           activity: refineActivity(this.state, this.structuredPrompt ? "segment" : "prompt"),
-          label: this.structuredPrompt ? t("Refine segment {n}", { n: this.refineTarget().index + 1 }) : "Refine",
+          label: () => this.structuredPrompt ? t("Refine segment {n}", { n: this.refineTarget().index + 1 }) : t("Refine"),
           // Off the same blob the press sends, so the templates the popover
           // offers cannot disagree with the refiner that will write the prose.
-          family: () => S.pieceFamily(this.refineTarget().data),
+          family: () => {
+            const target = this.refineTarget();
+            return target.family ?? S.pieceFamily(target.data);
+          },
+        }), translateButton({
+          owner: () => this.piece ?? this.state,
+          targets: () => this.translationFields().map((field) => this.translationTarget(field)),
+          label: () => this.structuredPrompt ? t("Translate segment {n}", { n: this.refineTarget().index + 1 }) : t("Translate"),
+          className: "mmc-tool mmc-tool-translate",
         })] : []),
         // Then the end of the cluster, and the end of the piece: everything to
         // its left writes the scene, and this is the one that takes it back.
         ...(this.clearTool?.() ?? []),
+        ...(this.scopedClearHost ? [this.scopedClearHost] : []),
       ]),
       el("div", { class: "mmc-rail-group" }, [
         // With the machine's cluster rather than the piece's: a preset outlives
@@ -2420,18 +2832,6 @@ export class CreatorEditor {
           title: t("Browse, organize and attach finished renders and pre-stage stills"),
           onclick: () => this.openGallery(),
         }, [el("span", { class: "mmc-tool-icon" }, [icon("gallery")]), el("span", { text: t("Gallery") })]),
-        // The way into the shell, with the machine's cluster rather than the
-        // piece's: which window you look at a piece through outlives the
-        // generation, exactly as the gallery and the settings page do. Absent
-        // inside the shell, where "Back to the graph" is the same door from the
-        // other side (styles/fullscreen.js hides it).
-        ...(this.fullscreen ? [el("button", {
-          class: "mmc-tool mmc-tool-expand",
-          title: t("Draw this piece over the whole window. The node stays in the graph "
-                 + "and is queued exactly as it is now; Escape brings you back."),
-          onclick: () => this.fullscreen(),
-        }, [el("span", { class: "mmc-tool-icon" }, [icon("expand")]),
-            el("span", { text: t("Fullscreen") })])] : []),
         // Absent where it would be a control over nothing — see `settingsTool`.
         ...(this.settingsTool ? [el("button", {
           class: "mmc-tool",
@@ -2441,7 +2841,16 @@ export class CreatorEditor {
           onclick: () => openSettings().then(() => this.render()),
         }, [el("span", { class: "mmc-tool-icon" }, [icon("gear")]), el("span", { text: t("Settings") })])] : []),
       ]),
+      ...(projectTools ? [projectTools] : []),
     ]);
+    // Keep the existing utility controls and their callbacks; only their
+    // layout host changes in the segment sheet.
+    if (this.utilityHost) {
+      const utilities = rail.children[1];
+      utilities.remove();
+      this.utilityHost.replaceChildren(utilities);
+    }
+    return rail;
   }
 
   /** `reveal` is the chip that asked. Opening the manager from one means "this
@@ -2489,8 +2898,7 @@ export class CreatorEditor {
     if (!this.structuredPrompt || this.piece === this.state) return own;
     const inherited = this.piece.loras ?? [];
     if (!inherited.length && !this.state.loras?.length) return own;
-    return el("section", { class: "mmc-segment-loras" }, [
-      el("div", { class: "mmc-segment-lora-scope",
+    this.loraScopeHost.replaceChildren(el("div", { class: "mmc-segment-lora-scope",
         title: t("Same filename: segment settings override the global entry. Merged cards share one LoRA stack for the entire pass.") }, [
         el("button", { class: "mmc-pill mmc-segment-lora-global",
           title: t("Manage the LoRAs patched onto every segment of this timeline"), onclick: async () => {
@@ -2504,8 +2912,8 @@ export class CreatorEditor {
           el("span", { text: t("Segment LoRAs") }),
           el("span", { class: "mmc-pill-sub", text: t("{count} files", { count: this.state.loras?.length ?? 0 }) }),
         ]),
-      ]), own,
-    ]);
+      ]));
+    return own;
   }
 
   /** For each cast file awake in this shot on its words: the words, and the
@@ -2536,6 +2944,11 @@ export class CreatorEditor {
    *  every render, without the caret ever leaving the box (#92). */
   renderAssetsRow() {
     const state = this.state;
+    const pick = this.varies?.() ?? null;
+    const cast = S.citedCast(state, pick);
+    const attached = S.usesCitedCardReferences(state)
+      ? [...S.activeReferenceAssets(state, pick), ...state.assets.filter((asset) => asset.role !== "reference")]
+      : [...state.assets, ...S.citedPool(state)];
     this.referenceNameReadouts = [];
     // The screens under the attachments, and drawn whatever the family: a
     // screen carried onto one that cannot render it is refused by the
@@ -2543,38 +2956,62 @@ export class CreatorEditor {
     const screens = screenChips({ state, commit: () => this.commit(),
                                   pick: (kind) => this.pickScreenContent(kind) });
     this.assetsHost.replaceChildren(
-      ...(state.assets.length || S.citedPool(state).length ? [this.renderAssets()] : []),
+      ...(attached.length || cast.length ? [this.renderAssets(attached, cast)] : []),
       ...(screens ? [screens] : []));
+    if (this.unusedAssetsSection) {
+      const active = new Set(attached);
+      const unused = S.projectAssets(state.assets).filter((asset) => !active.has(asset));
+      this.unusedAssetsSection.root.hidden = unused.length === 0;
+      this.unusedAssetsSection.setHint(t("{count} references", { count: unused.length }));
+      this.unusedAssetsHost.replaceChildren(...(unused.length ? [this.renderAssets(unused, [])] : []));
+    }
     if (this.assetsSection) {
-      const assets = [...state.assets, ...S.citedPool(state)];
-      this.assetsSection.setHint(t("{count} references", { count: assets.length }));
-      this.assetsClear ??= clearButton({ written: true, compact: true,
-        what: t("Clear files attached to this segment only. Shared piece references and written prompt tags stay unchanged."),
+      const assets = S.projectAssets(attached)
+        .filter((asset) => !this.frameReferences || asset.role === "reference");
+      const castCount = cast.length;
+      const paths = assets.map(asset => asset.filename);
+      const hint = el("span");
+      watchProjectReferenceReadout(hint, paths, () => {
+        hint.textContent = [
+          ...(castCount ? [t("Cast {count}", { count: castCount })] : []),
+          t("{count} references", { count: paths.filter(path => !missingProjectReference(path)).length }),
+        ].join(" · ");
+      });
+      this.assetsSection.setHintNodes(hint);
+      this.assetsClear ??= clearButton({ written: true, compact: true, opensDialog: true,
+        what: () => t("Clear files attached to this segment only. Shared piece references and written prompt tags stay unchanged."),
         getOwner: () => this.state,
         getValue: () => [this.refineEpoch, this.state.assets],
         run: () => {
           closeOwnedPopovers(this.assetsHost);
-          for (const asset of [...this.state.assets]) this.remove(asset.handle, { silent: true });
-          this.commit();
+          if (this.unusedAssetsHost) closeOwnedPopovers(this.unusedAssetsHost);
+          return this.requestAssetRemoval(S.projectAssets(this.state.assets));
         },
       });
-      this.assetsClear.disabled = !state.assets.length;
+      this.assetsClear.disabled = !S.projectAssets(state.assets).length;
       if (this.assetsClear.disabled) this.assetsClear.cancelClear?.();
       if (!this.assetsClear.isConnected) this.assetsSection.setActions(this.assetsClear);
     }
   }
 
-  renderAssets() {
+  renderAssets(attached = [...this.state.assets, ...S.citedPool(this.state)],
+               citedCast = S.citedCast(this.state)) {
     // This editor also serves Prestage. Change the thumbnail gesture only for
     // timeline shots; other callers keep their existing file-replacement door.
     const previewReferences = this.piece.segments?.includes(this.state) ?? false;
-    // Whose files these are. Casting somebody attaches their pictures — the
-    // roster does it, `presets.addSubjectToPiece` does it — so some of this row
-    // is there because a name in the sentence put it there rather than because
-    // you picked it. Marked, not filtered: the simple view used to leave them
-    // out on the grounds that the @name says it already, and a row drawing only
-    // some of what is attached is a row you cannot trust to be the answer —
-    // which matters now that a file can be sitting there muted.
+    const castRowsWithSources = S.sortByHandle(citedCast).map((subject) => {
+      const pictures = S.subjectFiles(subject).map((handle) => attached.find((asset) =>
+        asset.handle === handle || asset.panels?.some((panel) => panel.handle === handle))).filter(Boolean);
+      return { subject, first: pictures.find((asset) => asset.kind === "image") ?? pictures[0] };
+    });
+    const visibleFrames = new Set();
+    const framePill = (asset) => {
+      const frame = this.referenceFrameFor(asset);
+      if (frame) visibleFrames.add(frame);
+      return this.referenceFramePill(asset);
+    };
+    // Cast-owned files stay in the resolver, but have one public entry under
+    // their subject. Independently attached project files keep their own entry.
     const cast = new Set();
     for (const subject of this.castPiece.subjects ?? []) {
       for (const handle of S.subjectFiles(subject)) cast.add(handle);
@@ -2591,7 +3028,7 @@ export class CreatorEditor {
     const asleep = S.asleepHere(this.state, this.varies?.() ?? null);
     // Which members the sentence writes, for the two reasons a file can be
     // out: their owner is not in the shot at all, or is and left it behind.
-    const named = new Set(S.citedCast(this.state).map((subject) => subject.handle));
+    const named = new Set(citedCast.map((subject) => subject.handle));
     const ownerAttributes = (asset, owner, pooled = false) => {
       const mod = S.isRefMod(asset);
       const note = S.subjectNotes(owner)[asset.handle] ?? "";
@@ -2660,6 +3097,7 @@ export class CreatorEditor {
       });
 
       const parts = [thumb, handle];
+      parts.push(projectReferenceBadge(asset.filename));
       // Who is built out of this file: the ✕ says what the press costs them,
       // and the chip says whose it is.
       const owners = (this.castPiece.subjects ?? []).filter(
@@ -2702,7 +3140,7 @@ export class CreatorEditor {
                  + "stretch of it this shot uses."),
           onclick: (event) => this.openReferenceSheet(event.currentTarget, asset),
         }));
-      } else if (asset.role !== "reference") {
+      } else if (asset.role !== "reference" && !this.frameReferences) {
         parts.push(el("button", {
           class: "mmc-asset-role mmc-asset-role-pick",
           text: S.roleLabel(asset.role),
@@ -2771,6 +3209,7 @@ export class CreatorEditor {
           this.commit();
         },
       }));
+      if (this.frameReferences) parts.push(framePill(asset));
 
       // The mute, on references only: a keyframe is where the shot opens or
       // closes rather than something the prompt reaches for, so there is
@@ -2782,25 +3221,21 @@ export class CreatorEditor {
       // already the door onto its card. So it is a glyph beside the ✕, in the
       // row where the other thing you can do to a whole file lives.
       if (asset.role === "reference") parts.push(this.muteButton(asset));
-      // What the press means where a name is built out of the file: this shot
-      // loses it and nobody else does — see `releaseHere`. Said on the button
-      // because the row marks a cast file and does not say what happens to it.
+      // Removing project membership does not detach a file still used by cast.
       const remove = el("button", {
         class: "mmc-asset-x", text: "✕",
-        onclick: () => this.remove(asset.handle),
+        onclick: () => this.requestAssetRemoval([asset]),
       });
       parts.push(remove);
       const row = el("div", {
-        class: `mmc-asset mmc-tag-${S.tagIndex(asset.handle)}${
+        class: `mmc-asset${this.frameReferences ? " mmc-asset-frame-row" : ""} mmc-tag-${S.tagIndex(asset.handle)}${
           cast.has(asset.handle) ? " mmc-asset-cast" : ""}${S.muted(asset) ? " off" : ""}${
           passed.has(asset.handle) ? " passed" : ""}${asleep.has(asset.handle) ? " asleep" : ""}`,
       }, parts);
       const paintNames = () => {
         paintOwner(ownerLabel, row, asset, owner);
         remove.title = owners.length
-          ? t("Remove @{handle} — {who} is built out of it and is built without it "
-            + "in this shot. Every other shot keeps it.",
-              { handle: asset.handle, who: owners.map((s) => `@${s.handle}`).join(", ") })
+          ? t("Remove this project reference. Cast members using this file keep their reference.")
           : t("Remove @{handle}", { handle: asset.handle });
         row.title = passed.has(asset.handle)
           ? t("Not in this take: the sentence names it only in an alternative this seed passes over.")
@@ -2864,6 +3299,7 @@ export class CreatorEditor {
       // to the piece. Opening it here would offer a card-shaped edit to
       // something every other card is reading.
       const parts = [thumb, el("span", { class: "mmc-asset-handle", text: `@${asset.handle}` })];
+      parts.push(projectReferenceBadge(asset.filename));
       const owner = (this.castPiece.subjects ?? []).find(
         (subject) => S.subjectFiles(subject).includes(asset.handle)
                      || S.replacesOf(subject).includes(asset.handle));
@@ -2901,6 +3337,7 @@ export class CreatorEditor {
           this.commit();
         },
       }));
+      if (this.frameReferences) parts.push(framePill(asset));
       parts.push(el("span", {
         class: "mmc-asset-pooled",
         text: t("on the piece"),
@@ -2909,7 +3346,7 @@ export class CreatorEditor {
                + "shelf, where it answers for every shot at once."),
       }));
       const row = el("div", {
-        class: `mmc-asset mmc-asset-pooled-chip mmc-tag-${S.tagIndex(asset.handle)}${
+        class: `mmc-asset mmc-asset-pooled-chip${this.frameReferences ? " mmc-asset-frame-row" : ""} mmc-tag-${S.tagIndex(asset.handle)}${
           owner ? " mmc-asset-cast" : ""}${S.muted(asset) ? " off" : ""}${
           passed.has(asset.handle) ? " passed" : ""}`,
         title: passed.has(asset.handle)
@@ -2927,9 +3364,30 @@ export class CreatorEditor {
     // Bounded on the face (see the stylesheet), so it needs the wheel the way
     // the prompt box does — otherwise the row that scrolls zooms the canvas.
     // Sort the readout, not the source arrays: their order numbers model inputs.
-    const shown = S.sortByHandle([...this.state.assets, ...S.citedPool(this.state)]);
-    return keepScroll(el("div", { class: "mmc-assets" }, shown.map((asset) =>
-      this.state.assets.includes(asset) ? chip(asset) : pooledChip(asset))));
+    const shown = S.sortByHandle(S.projectAssets(attached));
+    const castRows = castRowsWithSources.map(({ subject, first }) => {
+      const thumb = first?.filename && first.kind !== "audio"
+        ? el("img", { class: "mmc-asset-thumb", alt: `@${subject.handle}`,
+          src: viewUrl(first.filename, { preview: true, crop: S.thumbCrop(first) }) })
+        : el("span", { class: "mmc-asset-thumb" }, [icon("face", 15)]);
+      const row = el("div", {
+        class: `mmc-asset mmc-asset-cast${this.frameReferences ? " mmc-asset-frame-row" : ""} mmc-tag-${S.tagIndex(subject.handle)}`,
+      }, [thumb, el("button", {
+        class: "mmc-asset-handle mmc-asset-door",
+        text: `@${subject.handle}`,
+        onclick: () => this.openCastMember(subject.handle),
+      }), el("span", { class: "mmc-asset-owner", text: t("Cast") }),
+      ...(this.frameReferences && first && !shown.includes(first) ? [framePill(first)] : [])]);
+      thumb.onclick = () => this.openCastMember(subject.handle);
+      return row;
+    });
+    const rowFor = (asset) => this.state.assets.includes(asset) ? chip(asset) : pooledChip(asset);
+    const referenceRows = shown.filter((asset) => !this.frameReferences || !asset.frame_source).map(rowFor);
+    // The assigned image remains accessible when its source is no longer on
+    // the rail, for example after the prompt stops citing a shared reference.
+    const standaloneFrames = this.frameReferences
+      ? shown.filter((asset) => asset.frame_source && !visibleFrames.has(asset)).map(rowFor) : [];
+    return keepScroll(el("div", { class: "mmc-assets" }, [...castRows, ...referenceRows, ...standaloneFrames]));
   }
 
   /**
@@ -3068,7 +3526,7 @@ export class CreatorEditor {
     // Turning auto off brings both back.
     if (this.state.auto_duration) return [];
     const match = offer === undefined
-      ? S.lengthMatch(this.state, (filename) => this.lengthOf(filename), this.piece)
+      ? S.lengthMatch(this.state, (filename) => this.lengthOf(filename), this.piece, this.varies?.() ?? null)
       : offer;
     if (!match) return [];
     const handle = match.asset.handle;
@@ -3163,7 +3621,7 @@ export class CreatorEditor {
     const predicts = S.canDo(this.piece, "duration");
     const auto = predicts && state.auto_duration === true;
     const lengthMatch = state.auto_duration ? null
-      : S.lengthMatch(state, (filename) => this.lengthOf(filename), this.piece);
+      : S.lengthMatch(state, (filename) => this.lengthOf(filename), this.piece, this.varies?.() ?? null);
     const setAuto = (on) => { state.auto_duration = on; this.commit(); };
     const duration = el("div", {
       class: `mmc-pill mmc-pill-group${trained || auto ? "" : " off-distribution"}`,
@@ -3281,8 +3739,8 @@ export class CreatorEditor {
       ...(this.continuePill ? [this.renderContinue()] : []),
       // The two ends of the shot in one pill: they are one question asked twice,
       // and either of them can be a file, a handle or nothing at all.
-      pillSet([framePill("first_frame", "Start frame", "frameIn"),
-               framePill("last_frame", "End frame", "frameOut")], { className: "mmc-frames" }),
+      ...(!this.frameReferences ? [pillSet([framePill("first_frame", "Start frame", "frameIn"),
+        framePill("last_frame", "End frame", "frameOut")], { className: "mmc-frames" })] : []),
       // A body that is not making a video says how long it runs in its own
       // terms, or not at all — see `extraPills`.
       ...(this.durationPill ? [durationControl] : []),

@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // A replacement locator is a new PNG, never a mask or an edit of the source.
 import { el, icon, mountOverlay } from "./dom.js";
 import { upload, viewUrl } from "./api.js";
@@ -225,7 +226,7 @@ export class ReplacementAnnotation {
           source_filename: this.asset.filename, strokes: this.strokes.map((stroke) => ({ ...stroke, points: stroke.points.map((point) => [...point]) })) },
       });
     } catch (error) {
-      this.status.textContent = t("failed — {error}", { error: String(error.message || error) });
+      this.status.textContent = t("failed — {error}", { error: localizeDiagnostic(error) });
       this.busy = false;
       for (const [node, disabled] of controls) node.disabled = disabled;
     }

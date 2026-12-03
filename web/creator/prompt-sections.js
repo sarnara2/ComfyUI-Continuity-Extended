@@ -1,70 +1,51 @@
 import { el, icon, svg, mountOverlay } from "./dom.js";
 import { PromptBox } from "./prompt.js";
 import { createDisclosure } from "./disclosure.js";
-import { t } from "./i18n.js";
+import { t, watchUiLocale } from "./i18n.js";
 import { localizeDiagnostic } from "./server-messages.js";
 import * as S from "./state.js";
-import { compiledTagNodes } from "./compiled-tags.js";
+import { compiledTagNodes, referenceTagNodes } from "./compiled-tags.js";
+import { attachPromptChipLayout } from "./technique-chip-layout.js";
 import { openCompiledTagPreview } from "./compiled-tag-preview.js";
+import { openPreparedReferences, preparedReferenceKey } from "./prepared-references.js";
 import { clearButton } from "./clear.js";
 import { refineButton, refineActivity } from "./refine.js";
+import { TranslationPanel, translateButton, createTranslationActivity } from "./translate.js";
+import { compiledTranslationSession } from "./compiled-translation.js";
+import { terminalPeriod } from "./prompt-text.js";
+import { mayInsertPersonalPrompt, personalPromptButton } from "./personal-prompt-insert.js";
 import { openTaskHelp, openTaskPresets } from "./summary-tasks.js";
-import { openDialogueComposer } from "./dialogue-composer.js";
+import { openDialogueComposer, openNonverbalComposer } from "./dialogue-composer.js";
+import { composerButton, openPromptComposer } from "./technique-controls.js";
+import { parseDialogue, automaticSpeechRanges } from "./dialogue.js";
+import { normalizeSpeechRangeRecord, readSpeechRanges, writeSpeechRanges, sliceSpeechRanges,
+  rebaseSpeechRanges, transformSpeechRangeRecord } from "./speech-ranges.js";
+import { parseTechniques, unwrapTechniques } from "./technique-syntax.js";
+import { splitExplicitPrompt } from "./prompt-source.js";
+import { finalPromptCatalog, finalPromptText } from "./prompt-overrides.js";
+export { splitExplicitPrompt } from "./prompt-source.js";
 
 const FIELDS = new Set(["subject_definitions", "summary", "retention_analysis",
   "detailed_description", "integrated_multimodal_description", "overall_soundscape", "non_diegetic_music"]);
 const LOCK_HELP = "These rules were written in Cast. Edit their contents in the Cast tab.";
 
-// Opening a saved prompt does not rewrite it. Explicit sections move into the
-// new fields only on the first edit; quoted dialogue and fenced examples stay prose.
-export function splitExplicitPrompt(text) {
-  const sections = {}, plain = [];
-  let name = "", lines = [], fence = "", quote = "";
-  const flush = () => {
-    const value = lines.join("\n").trim();
-    if (name) sections[name] = [sections[name], value].filter(Boolean).join("\n\n");
-    else if (value) plain.push(value);
-    lines = [];
+/** Bind reading-layer handles to the same current catalog as the prompt box.
+ *  These labels never attach files or rewrite the translated sentence. */
+export function translationTags({ assets = [], cast = [], screens = [] } = {}) {
+  const rows = new Map();
+  const files = (asset) => {
+    if (asset.handle) rows.set(asset.handle, { label: `@${asset.handle}`, handles: [asset.handle], assets: [asset] });
+    for (const panel of asset.panels ?? []) files(panel);
   };
-  for (const line of String(text ?? "").split(/\r?\n/)) {
-    const trimmed = line.trimStart();
-    const mark = trimmed.match(/^(`{3,}|~{3,})/);
-    if (mark && !quote) {
-      if (!fence) fence = mark[1][0];
-      else if (fence === mark[1][0]) fence = "";
-      lines.push(line);
-      continue;
-    }
-    let quotedLine = line;
-    let matched = false;
-    if (!fence && !quote) {
-      const heading = line.match(/^[ \t]*([a-z_]+)[ \t]*:[ \t]*(.*)$/);
-      if (heading && FIELDS.has(heading[1])) {
-        flush(); name = heading[1]; lines.push(heading[2]);
-        quotedLine = heading[2]; matched = true;
-      }
-    }
-    if (!matched) lines.push(line);
-    if (!fence) {
-      if (quote) {
-        const end = quote.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        if (new RegExp(`(?<!\\\\)${end}`).test(quotedLine)) quote = "";
-      } else {
-        const opening = quotedLine.match(/^\s*("""|'''|[“‘])/);
-        if (opening) {
-          const end = ({ "“": "”", "‘": "’" })[opening[1]] ?? opening[1];
-          if (!quotedLine.slice(opening[0].length).includes(end)) quote = end;
-        } else if ((quotedLine.match(/(?<!\\)"/g)?.length ?? 0) % 2) quote = '"';
-      }
-    }
-  }
-  flush();
-  const body = [...plain, sections.detailed_description, sections.integrated_multimodal_description];
-  for (const key of ["subject_definitions", "overall_soundscape", "non_diegetic_music"]) {
-    if (sections[key]) body.push(`${key}:\n${sections[key]}`);
-  }
-  const explicit = Object.keys(sections).length > 0;
-  return { body: explicit ? body.filter(Boolean).join("\n\n") : String(text ?? ""), sections, explicit };
+  for (const asset of assets) files(asset);
+  for (const subject of cast) if (subject.handle) rows.set(subject.handle, {
+    label: `@${subject.handle}`, handles: [subject.handle],
+    assets: S.subjectFiles(subject).flatMap(handle => rows.get(handle)?.assets ?? []),
+  });
+  for (const screen of screens) if (screen.handle) rows.set(screen.handle, {
+    label: `@${screen.handle}`, handles: [screen.handle], assets: [screen],
+  });
+  return [...rows.values()];
 }
 
 export function refineSources(state) {
@@ -88,8 +69,10 @@ export class SegmentPromptSections {
   constructor(editor) {
     this.editor = editor;
     editor.prompt.hooks.onDialogueEdit = (detail) => openDialogueComposer(editor.prompt.root, editor, detail);
+    editor.prompt.hooks.onNonverbalEdit = (detail) => openNonverbalComposer(detail.box.root, editor, detail);
     this.rows = new Map();
     this.textBoxes = new Map();
+    this.retentionSelections = new WeakMap();
     this.blockOrder = [];
     this.retentionHost = el("div", { class: "mmc-retention-blocks" });
     this.summary = this.makeBox(() => this.field("summary"), (text) => {
@@ -109,6 +92,9 @@ export class SegmentPromptSections {
     ].map(([field, section]) => {
       const host = el("div", { class: "mmc-field-refined", "data-refined-field": field });
       section.body.append(host);
+      const translated = el("div", { class: "mmc-field-translation", "data-translated-field": field });
+      section.body.append(translated);
+      editor.mountTranslationField(field, translated, () => this.readField(field));
       return [field, host];
     })));
     this.refresh();
@@ -119,7 +105,7 @@ export class SegmentPromptSections {
       summary: true, actionsBeforeHint: true });
     section.root.classList.add("mmc-prompt-section");
     const field = title === "detailed_description" ? "prompt" : title;
-    const clear = clearButton({ written: true, what: t("Clear only this segment field and its refined draft. Shared Cast rules stay unchanged."),
+    const clear = clearButton({ written: true, what: () => t("Clear only this segment field and its refined draft. Shared Cast rules stay unchanged."),
       getOwner: () => this.editor.state,
       getValue: () => [this.editor.refineEpoch, this.readField(field), this.editor.state.refined],
       run: () => this.clearField(field),
@@ -133,10 +119,21 @@ export class SegmentPromptSections {
       const compose = el("button", { class: "mmc-pill", type: "button", text: t("Dialogue & sounds"),
         "data-dialogue-open": "", onpointerdown: (event) => event.preventDefault(),
         onclick: (event) => { event.stopPropagation(); openDialogueComposer(event.currentTarget, this.editor); } });
-      actions.unshift(compose);
+      const sounds = el("button", { class: "mmc-pill", type: "button", text: t("Nonverbal sounds"),
+        "data-nonverbal-open": "", onpointerdown: event => event.preventDefault(),
+        onclick: event => { event.stopPropagation(); openNonverbalComposer(event.currentTarget, this.editor); } });
+      const expression = composerButton("Expression", anchor => openPromptComposer(this.editor, "expression", anchor), "face");
+      expression.disabled = this.editor.canEdit?.() === false || Boolean(this.editor.prompt.hooks.readOnly);
+      actions.unshift(compose, expression, sounds);
     }
+    if (field === "prompt") actions.unshift(
+      composerButton("Screen text", () => openPromptComposer(this.editor, "screen-text"), "edit"));
     if (this.editor.refineTarget) {
       actions.push(this.refineControl(field, title));
+      const translate = translateButton({ owner: () => this.editor.piece ?? this.editor.state,
+        targets: () => [this.editor.translationTarget(field)], className: "mmc-pill mmc-section-translate" });
+      translate.dataset.mmcTranslateSection = field;
+      actions.push(translate);
     }
     if (field === "summary") {
       section.root.classList.add("mmc-summary-section");
@@ -144,7 +141,7 @@ export class SegmentPromptSections {
         "aria-label": t("Summary task type help"), title: t("Summary task type help"),
         onclick: (event) => { event.stopPropagation(); openTaskHelp(event.currentTarget); } });
       section.toggle.after(help);
-      actions.unshift(el("button", { class: "mmc-pill", type: "button", text: t("Task type"),
+      actions.unshift(el("button", { class: "mmc-pill", type: "button", text: t("Task type"), "data-summary-task-open": "",
           onclick: (event) => {
             const owner = this.editor.state;
             openTaskPresets(event.currentTarget, () => this.field("summary"), (text) => {
@@ -158,6 +155,17 @@ export class SegmentPromptSections {
           },
         }));
     }
+    if (field === "prompt") actions.push(this.editor.prompt.libraryButton);
+    if (field === "summary") actions.push(this.summary.libraryButton);
+    if (field === "retention_analysis") {
+      const library = personalPromptButton(() => this.retentionPromptBox(), {
+        capture: box => this.retentionInsertion(box), disabled: Boolean(this.editor.prompt.hooks.readOnly),
+      });
+      library.addEventListener("click", () => {
+        if (!section.isOpen() && this.editor.canEdit?.() !== false) section.setOpen(true, { animate: true });
+      }, { capture: true });
+      actions.push(library);
+    }
     section.setActions(...actions);
     return section;
   }
@@ -165,7 +173,7 @@ export class SegmentPromptSections {
   refineControl(field, title) {
     const control = refineButton({ className: "mmc-pill mmc-section-refine", variant: "pill",
       activity: refineActivity(this.editor.state, field), label: "Refine", contextLabel: title,
-      title: t("Refine only {field}. Other fields stay unchanged.", { field: title }),
+      title: () => t("Refine only {field}. Other fields stay unchanged.", { field: title }),
       family: () => S.pieceFamily(this.editor.piece),
       run: (options) => this.editor.refine(options, field) });
     control.dataset.mmcRefineSection = field;
@@ -227,9 +235,11 @@ export class SegmentPromptSections {
   makeBox(read, write, field = null) {
     const hooks = this.editor.prompt.hooks;
     const box = new PromptBox({ ...hooks, compiled: null, onOverflow: null,
+      techniqueField: field,
       getState: () => ({ ...this.editor.state, prompt: read() }),
       onInput: write,
       onDialogueEdit: (detail) => openDialogueComposer(detail.box.root, this.editor, { ...detail, field }),
+      onNonverbalEdit: (detail) => openNonverbalComposer(detail.box.root, this.editor, { ...detail, field }),
       // Unciting in one field must not put files used by another field to sleep.
       onUncited: (handles) => this.editor.dropCited(handles.filter((handle) =>
         !S.allTexts(this.editor.castPiece).some((text) => S.handleWritten([text], handle)))),
@@ -242,7 +252,6 @@ export class SegmentPromptSections {
   changed() {
     this.editor.commitPrompt();
     this.editor.renderNotices();
-    this.editor.renderAssetsRow();
     this.refresh();
     this.editor.compiledView?.refresh();
   }
@@ -263,7 +272,29 @@ export class SegmentPromptSections {
     return this.editor.state.retention_overrides ?? this.editor.castPiece.retention_overrides ?? [];
   }
 
+  refreshLocale() {
+    this.summary.root.setAttribute("data-placeholder", t("Briefly describe what this segment makes."));
+    for (const box of this.textBoxes.values()) box.root.setAttribute("data-placeholder", t("Add rules for this segment here…"));
+    const captions = [["[data-dialogue-open]", "Dialogue & sounds"], ["[data-nonverbal-open]", "Nonverbal sounds"],
+      ["[data-summary-task-open]", "Task type"]];
+    for (const [selector, key] of captions) {
+      const button = this.root.querySelector(selector); if (button) button.textContent = t(key);
+    }
+    const help = this.root.querySelector(".mmc-summary-task-help");
+    if (help) { help.title = t("Summary task type help"); help.setAttribute("aria-label", t("Summary task type help")); }
+    for (const row of this.rows.values()) {
+      const hand = row.querySelector(".mmc-rule-hand");
+      if (!hand) continue;
+      hand.title = t("Hold this hand and drag to move the block. Drag the text to select and copy it.");
+      hand.setAttribute("aria-label", t("Move Cast rule block"));
+      row.title = t(LOCK_HELP); row._rule.text.title = t(LOCK_HELP);
+      row._rule.toggle.textContent = t("Use manual rules instead");
+      row._rule.toggle.title = t("Exclude only this Cast usage rule in this segment. Write its replacement above or below; identity and source defaults stay intact.");
+    }
+  }
+
   refresh() {
+    this.refreshLocale();
     const state = this.editor.state, subjects = this.inherited();
     if (!state.retention_blocks && !this.blocks) {
       this.blocks = [{ type: "text", text: this.field("retention_analysis") }];
@@ -306,9 +337,37 @@ export class SegmentPromptSections {
     const box = this.makeBox(() => block.text ?? "", (text) => {
       this.migrate(); block.text = text; this.changed();
     }, "retention_analysis");
+    box.hooks.chipSlot = () => this.blocks.includes(block) ? block : null;
+    box.refresh();
     box.root.setAttribute("data-placeholder", t("Add rules for this segment here…"));
     this.textBoxes.set(block, box);
+    box.root.addEventListener("focusin", () => { this.lastRetentionBox = box; });
+    for (const name of ["pointerup", "keyup", "input", "focusout"]) {
+      box.root.addEventListener(name, () => {
+        if (this.retentionHasSelection(box)) {
+          this.retentionSelections.set(box, { text: box.getValue(), spot: box.captureInsertion() });
+        }
+      });
+    }
     return el("div", { class: "mmc-retention-text" }, [box.root]);
+  }
+
+  retentionPromptBox() {
+    if (this.editor.canEdit?.() === false) return null;
+    const boxes = this.blocks.map(block => this.textBoxes.get(block));
+    const last = this.lastRetentionBox;
+    return boxes.includes(last) && mayInsertPersonalPrompt(last) ? last : boxes.find(mayInsertPersonalPrompt);
+  }
+
+  retentionHasSelection(box) {
+    const selection = window.getSelection();
+    return selection?.rangeCount && box.root.contains(selection.anchorNode) && box.root.contains(selection.focusNode);
+  }
+
+  retentionInsertion(box) {
+    if (this.retentionHasSelection(box)) return box.captureInsertion();
+    const previous = this.retentionSelections.get(box);
+    return previous?.text === box.getValue() ? previous.spot : box.captureInsertion();
   }
 
   subjectRow(block) {
@@ -426,19 +485,31 @@ export class SegmentPromptSections {
 
 function compiledPromptParts(text) {
   const offsets = [0];
+  // Spoken lines are literal even when they contain section-looking words,
+  // quotes or Markdown fences. Scan a same-length mask so source slice offsets
+  // and line endings stay exact; the actual prompt is never rewritten here.
+  let scan = text;
+  for (const span of parseTechniques(text).reverse()) {
+    scan = scan.slice(0, span.start) + scan.slice(span.start, span.end).replace(/[^\r\n]/g, " ") + scan.slice(span.end);
+  }
+  for (const span of parseDialogue(scan).filter((span) => span.complete).reverse()) {
+    scan = scan.slice(0, span.start) + scan.slice(span.start, span.end).replace(/[^\r\n]/g, " ") + scan.slice(span.end);
+  }
   let fence = null, quote = "";
-  for (const match of text.matchAll(/[^\n]*(?:\n|$)/g)) {
+  for (const match of scan.matchAll(/[^\n]*(?:\n|$)/g)) {
     if (!match[0]) continue;
     const line = match[0].replace(/\r?\n$/, "");
+    const rawLine = text.slice(match.index, match.index + match[0].length).replace(/\r?\n$/, "");
     const marker = line.trimStart().match(/^(`{3,}|~{3,})/);
-    if (marker && !quote) {
+    if (marker && !quote && rawLine.trimStart().startsWith(marker[1])) {
       if (!fence) fence = marker[1];
       else if (fence[0] === marker[1][0] && marker[1].length >= fence.length
         && !line.trimStart().slice(marker[1].length).trim()) fence = null;
       continue;
     }
     const heading = !fence && !quote && line.match(/^[ \t]*([a-z_]+)[ \t]*:[ \t]*(.*)$/);
-    const known = heading && FIELDS.has(heading[1]);
+    const known = heading && FIELDS.has(heading[1])
+      && rawLine.match(/^[ \t]*([a-z_]+)[ \t]*:/)?.[1] === heading[1];
     if (known && match.index) offsets.push(match.index);
     if (fence) continue;
     const value = known ? heading[2] : line;
@@ -456,8 +527,56 @@ function compiledPromptParts(text) {
   return offsets.map((start, index) => text.slice(start, offsets[index + 1] ?? text.length));
 }
 
-function renderCompiledPrompt(doc, text, tags = [], onOpen = null) {
+/** Compiler headings and the separators between fields are framing, not prose.
+ * Keep their exact bytes outside each editable body so Ctrl+A, Delete and paste
+ * can only change the field the viewer is actually editing. */
+function compiledEditParts(text) {
+  return compiledPromptParts(text).map((part) => {
+    const match = part.match(/^([ \t]*([a-z_]+)[ \t]*:)([ \t]*(?:\r?\n)?)/);
+    const heading = match && FIELDS.has(match[2]) ? match : null;
+    const prefix = heading ? heading[0] : "";
+    const value = part.slice(prefix.length);
+    const suffix = value.match(/(?:\r?\n)+$/)?.[0] ?? "";
+    return { label: heading?.[1] ?? "", field: heading?.[2] ?? "",
+      prefix, body: suffix ? value.slice(0, -suffix.length) : value, suffix };
+  });
+}
+
+function completeCompiledFields(text) {
+  return compiledEditParts(text).map(part =>
+    part.prefix + terminalPeriod(part.body) + part.suffix).join("");
+}
+
+function completeCompiledSpeechRecord(value) {
+  const record = normalizeSpeechRangeRecord(value);
+  if (!record) return null;
+  let sourceOffset = 0, text = "";
+  const ranges = [];
+  for (const part of compiledEditParts(record.text)) {
+    const start = sourceOffset + part.prefix.length, end = start + part.body.length;
+    const selected = sliceSpeechRanges(record.ranges, start, end);
+    const body = terminalPeriod(part.body);
+    const shifted = rebaseSpeechRanges(part.body, body, selected);
+    if (!shifted) return null;
+    for (const range of shifted) ranges.push({ ...range,
+      start: range.start + text.length + part.prefix.length,
+      end: range.end + text.length + part.prefix.length });
+    sourceOffset += part.prefix.length + part.body.length + part.suffix.length;
+    text += part.prefix + body + part.suffix;
+  }
+  // Never silently drop a confirmed chip crossing a section boundary.
+  return ranges.length === record.ranges.length
+    ? normalizeSpeechRangeRecord({ version: 1, text, ranges }) : null;
+}
+
+function sameCompiledFields(original, translated) {
+  const names = (value) => compiledEditParts(value).map((part) => part.field).filter(Boolean);
+  return JSON.stringify(names(original)) === JSON.stringify(names(translated));
+}
+
+function renderCompiledPrompt(doc, text, tags = [], onOpen = null, ranges = null) {
   const nodes = [], parts = compiledPromptParts(text);
+  let offset = 0;
   for (const part of parts) {
     const gap = part.match(/(?:\r?\n)+$/)?.[0] ?? "";
     const value = gap ? part.slice(0, -gap.length) : part;
@@ -465,62 +584,269 @@ function renderCompiledPrompt(doc, text, tags = [], onOpen = null) {
     const block = el("span", { class: "mmc-final-prompt-block" });
     if (heading && FIELDS.has(heading[1])) {
       block.append(el("strong", { class: "mmc-final-prompt-heading", text: heading[0] }),
-        ...compiledTagNodes(value.slice(heading[0].length), tags, onOpen));
-    } else block.append(...compiledTagNodes(value, tags, onOpen));
+        ...compiledTagNodes(value.slice(heading[0].length), tags, onOpen,
+          { ranges: sliceSpeechRanges(ranges, offset + heading[0].length, offset + value.length) ?? undefined }));
+    } else block.append(...compiledTagNodes(value, tags, onOpen,
+      { ranges: sliceSpeechRanges(ranges, offset, offset + value.length) ?? undefined }));
     nodes.push(block);
     if (gap) nodes.push(document.createTextNode(gap));
+    offset += part.length;
   }
   doc.replaceChildren(...nodes);
   doc.classList.toggle("sectioned", parts.length > 1);
+}
+
+/** The ordinary prompt editor over a detached, already-compiled pass catalog.
+ * Model labels remain their own atomic identities; original @names are only
+ * aliases, and may collide between merged cards. No attachment hooks escape.
+ */
+class FinalPromptBox extends PromptBox {
+  catalog() { return this.hooks.finalCatalog(); }
+
+  buildHandleRefs(text) {
+    return referenceTagNodes(text, this.catalog().tags).flatMap(node => {
+      if (node.nodeType === Node.TEXT_NODE) return super.buildHandleRefs(node.nodeValue);
+      const label = node.dataset?.modelTag;
+      if (label?.startsWith("@")) return super.buildHandleRefs(label);
+      if (label) {
+        node.dataset.finalModelTag = "";
+        node.dataset.say = label; // PromptBox's lossless atomic-token contract.
+        node.contentEditable = "false";
+        for (const name of ["role", "tabindex", "aria-haspopup"]) node.removeAttribute(name);
+      }
+      return [node];
+    });
+  }
+
+  chip(handle, subject = false, muted = false, scope = null, missing = null) {
+    const catalog = this.catalog(), key = scope ? `${handle}:${scope}` : handle;
+    const row = catalog.unique(key) ?? (scope ? catalog.unique(handle) : null);
+    const chip = super.chip(handle, row ? /^<Subject\s+\d+>$/.test(row.label) : subject,
+      muted, scope, !row);
+    if (!row) chip.title = catalog.targets.get(key)?.size > 1 || catalog.targets.get(handle)?.size > 1
+      ? t("Several references use @{handle}. Choose the exact model tag from the @ menu.", { handle })
+      : t("@{handle} is not bound to this pass. Choose a current-pass model tag from the @ menu.", { handle });
+    return chip;
+  }
+
+  mentionCategories() {
+    const query = this.query ?? "";
+    const rows = this.catalog().rows.filter(row => [row.label, ...(row.handles ?? []),
+      ...(row.assets ?? []).map(asset => asset.filename)].join(" ").toLowerCase().includes(query));
+    const options = rows.map(binding => {
+      const subject = /^<Subject\s+\d+>$/.test(binding.label), asset = binding.assets?.[0];
+      return { kind: subject ? "cast" : "pool", handle: binding.handles?.[0],
+        path: asset?.filename ?? binding.label, mediaKind: asset?.filename ? asset.kind : undefined,
+        subject: subject ? { handle: binding.handles?.[0], from: [], description: binding.label } : null,
+        finalBinding: binding };
+    });
+    return [{ id: "cast", label: t("Cast"), options: options.filter(option => option.kind === "cast") },
+      { id: "refs", label: t("Piece references"), options: options.filter(option => option.kind !== "cast") }];
+  }
+
+  renderMenu() {
+    super.renderMenu();
+    this.flat?.forEach((option, index) => {
+      const binding = option.finalBinding, row = this.rows?.[index];
+      if (!binding || !row) return;
+      row.dataset.modelTag = binding.label;
+      const title = row.querySelector(".mmc-mention-handle");
+      if (title) title.textContent = [...(binding.handles ?? []).map(handle => `@${handle}`), binding.label].join(" · ");
+      const subtitle = row.querySelector(".mmc-mention-sub");
+      if (subtitle) subtitle.textContent = (binding.assets ?? []).map(asset => asset.filename).filter(Boolean).join(" · ") || binding.label;
+    });
+  }
+
+  async choose(index) {
+    const binding = this.mode === "@" && this.flat?.[index]?.finalBinding;
+    if (!binding) return super.choose(index);
+    const spot = this.triggerSpot(), cursor = this.captureInsertion();
+    this.closeMenu();
+    this.replaceRange(spot ? { start: spot.at, end: spot.at + spot.length } : cursor, `${binding.label} `);
+  }
+
+  openMenu(query, mode = "@") {
+    // A final draft cannot import/cast files: those would not be in this pass's
+    // already-compiled model inputs. Keep slash text as literal prose instead.
+    if (mode === "/") { this.closeMenu(); return; }
+    return super.openMenu(query, mode);
+  }
+
+  speakerOptions() {
+    return super.speakerOptions().map(group => ({ ...group,
+      options: group.options.filter(option => !["newvoice", "saycast"].includes(option.kind)),
+    })).filter(group => group.options.length);
+  }
+
+  editSaid(chip) {
+    if (!chip.hasAttribute("data-final-model-tag")) return super.editSaid(chip);
+  }
 }
 
 // Blocks wrap exact source slices; copying and model input keep the compiler's string.
 export function openCompiledPrompt(compile, onClose) {
   const previous = document.activeElement;
   let closed = false, busy = false, dirty = false;
+  let stopLocaleWatch = () => {}, statusKey = null;
   let childClose = null, revision = 0;
   const closeChild = () => { childClose?.(); childClose = null; };
   const status = el("span", { class: "mmc-final-prompt-status", role: "status" });
+  const individualGlobals = el("span", { class: "mmc-final-prompt-globals", hidden: true,
+    text: t("Individual global prompts in use") });
+  const sayStatus = key => { statusKey = key; status.textContent = t(key); };
   const doc = el("pre", { class: "mmc-final-prompt-doc", tabindex: 0 });
+  const chipLayout = attachPromptChipLayout(doc);
   const edits = el("div", { class: "mmc-final-prompt-edits", hidden: true });
-  let currentAnswer = null;
+  let editBoxes = [], editIssues = [], catalog = finalPromptCatalog();
+  const clearEdits = () => {
+    for (const box of editBoxes) {
+      box.dispose();
+    }
+    editBoxes = []; edits.replaceChildren();
+  };
+  let currentAnswer = null, forceEditorOwner = {};
+  const forceRecord = () => normalizeSpeechRangeRecord(currentAnswer?.override?.readingScope?.forceSpeech, text);
   const force = el("button", { class: "mmc-pill", role: "switch", "aria-checked": "false",
     text: t("Force edit"), disabled: true,
     onclick: () => {
       if (!currentAnswer?.override) return;
       const enabled = !currentAnswer.override.enabled;
+      if (enabled) {
+        const source = normalizeSpeechRangeRecord(currentAnswer.speech_ranges, text);
+        if (source && !forceRecord() && currentAnswer.override.readingScope) currentAnswer.override.readingScope.forceSpeech = source;
+      }
       if (!currentAnswer.override.set(enabled, text)) return refresh();
       refresh();
     },
   });
   const warnings = el("div", { class: "mmc-final-prompt-warnings", role: "status", hidden: true });
   let text = "";
+  const storeForceRanges = () => {
+    const scope = currentAnswer?.override?.readingScope;
+    if (!scope) return;
+    const ranges = [];
+    let composed = "";
+    for (const box of editBoxes) {
+      const value = box.getValue(), selected = readSpeechRanges(box, value);
+      const record = { version: 1, text: value, ranges: selected ?? automaticSpeechRanges(value) };
+      const transformed = transformSpeechRangeRecord(record, part => finalPromptText(unwrapTechniques(part), catalog).text);
+      const mappedText = finalPromptText(unwrapTechniques(value), catalog).text, complete = terminalPeriod(mappedText);
+      const mapped = transformed && rebaseSpeechRanges(transformed.text, complete, transformed.ranges);
+      // A cross-boundary transformation is ambiguous: keep the text, never invent a range.
+      const offset = composed.length + box.compiledPart.prefix.length;
+      for (const range of mapped ?? []) ranges.push({ ...range, start: range.start + offset, end: range.end + offset });
+      composed += box.compiledPart.prefix + complete + box.compiledPart.suffix;
+    }
+    if (composed === text) scope.forceSpeech = { version: 1, text, ranges };
+  };
+  const emptyTranslationState = {}, idleTranslationActivity = createTranslationActivity();
+  let translationState = emptyTranslationState, translationSession = null;
+  const canApplyTranslation = () => !closed && !busy && !currentAnswer?.problem
+    && !currentAnswer?.message && Boolean(currentAnswer?.override?.enabled)
+    && translationSession?.isCurrent() === true;
+  const translationTarget = { state: translationState, field: "compiled",
+    read: () => ({ text: currentAnswer?.problem || currentAnswer?.message ? "" : text, kind: "original" }),
+    original: () => currentAnswer?.problem || currentAnswer?.message ? "" : text,
+    tags: () => currentAnswer?.tags ?? [],
+    isCurrent: () => !closed && !busy && !currentAnswer?.problem && !currentAnswer?.message,
+    canApplyTranslation,
+    applyTranslation: (translated, record) => {
+      // Both the button and this owner recheck freshness. A detached control,
+      // late result, or toggled-off draft must never change the model input.
+      if (!canApplyTranslation() || !record || translationState.translations?.compiled !== record
+          || record.source_kind !== "original" || record.source !== text
+          || typeof translated !== "string" || translated !== record.text || !translated.trim()) return false;
+      if (!sameCompiledFields(text, translated)) {
+        sayStatus("the translation changed or dropped protected prompt syntax");
+        return false;
+      }
+      const result = finalPromptText(translated, catalog);
+      const completed = completeCompiledFields(result.text);
+      const incoming = normalizeSpeechRangeRecord(record.speech_ranges?.compiled, translated);
+      const mapped = incoming && transformSpeechRangeRecord(incoming, part => finalPromptText(part, catalog).text);
+      const selected = mapped && completeCompiledSpeechRecord(mapped)?.ranges;
+      if (incoming && !selected) {
+        sayStatus("the translation changed or dropped protected prompt syntax");
+        return false;
+      }
+      if (!currentAnswer.override.set(true, completed)) { refresh(); return false; }
+      text = completed; editIssues = result.issues;
+      if (currentAnswer.override.readingScope) {
+        if (selected) currentAnswer.override.readingScope.forceSpeech = { version: 1, text: completed, ranges: selected };
+        else delete currentAnswer.override.readingScope.forceSpeech;
+      }
+      delete translationState.translations.compiled;
+      if (!Object.keys(translationState.translations).length) delete translationState.translations;
+      translationPanel.render(); refresh();
+      return true;
+    },
+    changed: () => translationPanel.render(),
+  };
+  const translationPanel = new TranslationPanel({ target: translationTarget, canApply: false });
+  const translate = translateButton({ owner: () => translationSession?.owner ?? translationState,
+    targets: () => {
+      if (!translationTarget.isCurrent() || !text.trim() || !translationSession) return [];
+      const session = translationSession;
+      // A background job belongs to its source snapshot. Closing or replacing
+      // this view is not a source edit and must never discard its completion.
+      return [{ state: session.state, field: "compiled", read: session.read,
+        original: () => session.read().text, isCurrent: session.isCurrent }];
+    },
+    className: "mmc-pill mmc-compiled-translate", context: "compiled" });
+  const bindTranslation = () => {
+    translationSession = currentAnswer && !currentAnswer.problem && !currentAnswer.message
+      ? compiledTranslationSession(compile, { ...currentAnswer, text }) : null;
+    translationState = translationSession?.state ?? emptyTranslationState;
+    translationTarget.state = translationState;
+    translationPanel.setTarget(translationTarget);
+    translate.mmcTranslation.setActivity(translationSession?.activity ?? idleTranslationActivity);
+  };
   const close = () => {
     if (closed) return;
-    closed = true; closeChild(); unmount(); onClose?.(); previous?.focus();
+    closed = true; stopLocaleWatch(); translate.mmcTranslation.destroy(); translationPanel.destroy();
+    chipLayout.destroy(); clearEdits(); closeChild(); unmount(); onClose?.(); previous?.focus();
   };
   const copy = el("button", { class: "mmc-pill", text: t("Copy prompt"),
     onclick: async () => {
-      try { await navigator.clipboard.writeText(text); status.textContent = t("Copied"); }
-      catch { status.textContent = t("Select the prompt text and copy it with Ctrl+C."); }
+      try { await navigator.clipboard.writeText(text); sayStatus("Copied"); }
+      catch { sayStatus("Select the prompt text and copy it with Ctrl+C."); }
     },
   });
+  const prepared = el("button", { class: "mmc-pill", type: "button", disabled: true,
+    text: t("Prepared references"), onclick: () => {
+      if (closed || busy || currentAnswer?.problem || currentAnswer?.message) return;
+      closeChild();
+      childClose = openPreparedReferences({ key: preparedReferenceKey(currentAnswer),
+        tags: currentAnswer?.tags ?? [], returnFocus: prepared, onClose: () => { childClose = null; } });
+    } });
+  const heading = el("span", { class: "mmc-tab", "aria-selected": true, text: t("What the model reads") });
+  const closeButton = el("button", { class: "mmc-close", text: "✕", title: t("Close"), onclick: close });
   const overlay = el("div", { class: "mmc-overlay",
     onpointerdown: (event) => { if (event.target === overlay) close(); } }, [
     el("div", { class: "mmc-modal mmc-final-prompt" }, [
       el("div", { class: "mmc-modal-head" }, [
-        el("span", { class: "mmc-tab", "aria-selected": true, text: t("What the model reads") }),
-        status, force, copy,
-        el("button", { class: "mmc-close", text: "✕", title: t("Close"), onclick: close }),
-      ]), warnings, doc, edits,
+        heading, individualGlobals,
+        status, force, translate, prepared, copy,
+        closeButton,
+      ]), warnings, el("div", { class: "mmc-final-prompt-content" }, [doc, edits, translationPanel.root]),
     ]),
   ]);
   const unmount = mountOverlay(overlay, close);
+  const renderWarnings = () => {
+    const messages = (currentAnswer?.warnings ?? []).map(localizeDiagnostic);
+    for (const issue of editIssues) messages.push(issue.reason === "ambiguous"
+      ? t("Several references use @{handle}. Choose the exact model tag from the @ menu.", issue)
+      : issue.reason === "speaker"
+        ? t("The speaker number for @{handle} is not defined in this pass. Keep or enter its explicit (S1) form.", issue)
+        : t("@{handle} is not bound to this pass. Choose a current-pass model tag from the @ menu.", issue));
+    warnings.textContent = [...new Set(messages)].join("\n"); warnings.hidden = !warnings.textContent;
+  };
   async function refresh() {
     if (closed) return;
     revision++; closeChild();
     if (busy) { dirty = true; return; }
-    busy = true; status.textContent = t("compiling…");
+    busy = true; sayStatus("compiling…");
+    prepared.disabled = true;
     let answer;
     try { answer = await compile(); }
     catch (error) { answer = { problem: error.message }; }
@@ -528,34 +854,69 @@ export function openCompiledPrompt(compile, onClose) {
     if (closed) return;
     if (dirty) { dirty = false; return refresh(); }
     currentAnswer = answer;
+    individualGlobals.hidden = answer.individualGlobals !== true;
     text = answer.text ?? "";
+    catalog = finalPromptCatalog(answer.tags ?? [], text); editIssues = [];
     const editable = !answer.problem && Boolean(answer.override?.enabled);
     force.disabled = !answer.override || Boolean(answer.problem);
     force.setAttribute("aria-checked", String(editable));
     force.classList.toggle("active", editable);
     force.textContent = `${t("Force edit")} · ${editable ? t("On") : t("Off")}`;
     doc.hidden = editable; edits.hidden = !editable;
-    edits.replaceChildren();
+    clearEdits();
     if (editable) {
-      const fields = compiledPromptParts(text).map((part) => {
-        const field = el("textarea", { class: "mmc-final-prompt-edit", value: part,
-          "aria-label": part.match(/^\s*([a-z_]+)\s*:/)?.[1] ?? t("What the model reads"),
-          spellcheck: false,
+      forceEditorOwner = {};
+      const persisted = forceRecord();
+      let bodyOffset = 0;
+      const fields = compiledEditParts(text).map((part, partIndex) => {
+        const start = bodyOffset + part.prefix.length;
+        bodyOffset += part.prefix.length + part.body.length + part.suffix.length;
+        const selected = persisted ? sliceSpeechRanges(persisted.ranges, start, start + part.body.length) : null;
+        const state = { prompt: part.body, assets: catalog.assets };
+        const box = new FinalPromptBox({ finalCatalog: () => catalog, personalPrompts: true,
+          techniqueOwner: () => forceEditorOwner, techniqueLayer: "original", techniqueField: `compiled:${partIndex}`,
+          getState: () => state, getCast: () => catalog.cast, getScreens: () => catalog.screens,
+          attachBlocked: () => null, onAttach: () => null,
+          onInput: value => {
+            if (closed || !editBoxes.includes(box)) return;
+            state.prompt = value;
+            const result = finalPromptText(editBoxes.map(editor =>
+              editor.compiledPart.prefix + terminalPeriod(unwrapTechniques(editor.getValue())) + editor.compiledPart.suffix).join(""), catalog);
+            text = result.text; editIssues = result.issues;
+            if (!currentAnswer.override.set(true, text)) { refresh(); return; }
+            storeForceRanges();
+            bindTranslation(); copy.disabled = !text.trim(); renderWarnings(); resize();
+          },
         });
-        const resize = () => { field.style.height = "auto"; field.style.height = `${Math.max(80, field.scrollHeight + 2)}px`; };
-        field.addEventListener("input", () => {
-          text = fields.map((box) => box.value).join("");
-          if (!currentAnswer.override.set(true, text)) { refresh(); return; }
-          copy.disabled = !text.trim(); resize();
+        box.compiledPart = part;
+        const field = box.root; field.classList.add("mmc-final-prompt-edit");
+        // Keep typing and dragging caret-stable. The outgoing draft is already
+        // completed above; show its final period once editing leaves this field.
+        field.addEventListener("blur", () => {
+          if (closed || !editBoxes.includes(box) || box.libraryButton.getAttribute("aria-expanded") === "true") return;
+          const value = terminalPeriod(box.getValue());
+          if (value !== box.getValue()) { state.prompt = value; box.setValue(value); resize(); }
         });
+        field.setAttribute("aria-label", part.field || t("What the model reads"));
+        field.style.maxHeight = "none"; field.style.minHeight = "36px";
+        if (selected !== null) writeSpeechRanges(box, part.body, selected);
+        box.setValue(part.body); editBoxes.push(box);
+        const resize = () => {
+          if (!field.isConnected) return;
+          field.style.height = "auto"; field.style.height = `${Math.max(36, field.scrollHeight + 2)}px`;
+        };
         requestAnimationFrame(resize);
-        return field;
+        return el("div", { class: "mmc-final-prompt-field", "data-compiled-field": part.field || null }, [
+          ...(part.label ? [el("strong", { class: "mmc-final-prompt-field-label",
+            contenteditable: "false", text: part.label })] : []),
+          el("div", { class: "mmc-personal-prompt-field-tools" }, [box.libraryButton]), field,
+        ]);
       });
       edits.append(...fields);
     }
-    warnings.textContent = (answer.warnings ?? []).map(localizeDiagnostic).join("\n");
-    warnings.hidden = !warnings.textContent;
-    status.textContent = answer.problem ? t("could not compile") : localizeDiagnostic(answer.note);
+    renderWarnings();
+    statusKey = answer.problem ? "could not compile" : null;
+    status.textContent = statusKey ? t(statusKey) : localizeDiagnostic(answer.note);
     const current = revision;
     renderCompiledPrompt(doc, answer.problem || answer.message
       ? localizeDiagnostic(answer.problem || answer.message) : text,
@@ -564,10 +925,28 @@ export function openCompiledPrompt(compile, onClose) {
         closeChild();
         childClose = openCompiledTagPreview(binding, { returnFocus: span,
           onClose: () => { childClose = null; } });
-      });
+      }, (editable ? forceRecord() : normalizeSpeechRangeRecord(answer.speech_ranges, text))?.ranges);
     doc.classList.toggle("problem", Boolean(answer.problem));
     copy.disabled = !text || Boolean(answer.problem);
+    prepared.disabled = Boolean(answer.problem || answer.message);
+    bindTranslation();
   }
+  const localeView = { refreshLocale() {
+    if (closed) return;
+    heading.textContent = t("What the model reads"); copy.textContent = t("Copy prompt"); closeButton.title = t("Close");
+    individualGlobals.textContent = t("Individual global prompts in use");
+    prepared.textContent = t("Prepared references");
+    force.textContent = `${t("Force edit")} · ${t(force.getAttribute("aria-checked") === "true" ? "On" : "Off")}`;
+    if (statusKey) status.textContent = t(statusKey);
+    else if (currentAnswer) status.textContent = localizeDiagnostic(currentAnswer.note);
+    renderWarnings(); translationPanel.render();
+    // The viewed source, force-edit boxes, selection, draft and pending job
+    // keep their identity. Language changes never rerun the compiler.
+    if (currentAnswer?.problem || currentAnswer?.message) renderCompiledPrompt(doc,
+      localizeDiagnostic(currentAnswer.problem || currentAnswer.message), []);
+  } };
+  stopLocaleWatch = watchUiLocale(localeView);
+  overlay.mmcLocaleView = localeView;
   refresh();
   return { refresh, close };
 }

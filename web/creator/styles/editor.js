@@ -76,6 +76,22 @@ export const css = `
   background: var(--mmc-surface-2); border: 1px solid var(--mmc-line);
   border-radius: 10px; font-size: calc(12px * var(--mmc-type));
 }
+.mmc-project-reference-pending {
+  display: inline-flex; align-items: center; flex: none;
+  padding: 2px 6px; border: 1px solid color-mix(in srgb, var(--mmc-warn) 43%, transparent);
+  border-radius: 999px; color: var(--mmc-warn); white-space: nowrap;
+  font-size: calc(10px * var(--mmc-type)); font-weight: 600;
+}
+.mmc-project-reference-pending[hidden] { display: none !important; }
+.mmc-asset-frame-row { flex-wrap: wrap; box-sizing: border-box; max-width: 100%; }
+.mmc-asset .mmc-asset-frame {
+  flex: none; min-height: 25px; height: 25px; gap: 0; padding: 0; white-space: nowrap;
+}
+.mmc-asset-frame .mmc-pill-seg {
+  justify-content: center; padding-inline: 8px; font-size: calc(11px * var(--mmc-type));
+}
+.mmc-asset-frame .mmc-asset-frame-selected { color: var(--mmc-accent); }
+.mmc-asset-frame .mmc-asset-frame-clear { padding-inline: 6px; }
 .mmc-asset-thumb {
   width: 30px; height: 30px; border-radius: 7px; object-fit: cover;
   background: var(--mmc-surface-3); display: flex; align-items: center; justify-content: center;
@@ -389,27 +405,71 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
    scrolls, so the body is free to be as tall as its content. */
 .mmc-editor-sheet-body .mmc-root { height: auto; overflow: visible; padding: 18px 24px 24px; }
 .mmc-editor-sheet-sub { color: var(--mmc-dim); font-size: calc(13px * var(--mmc-type)); }
+.mmc-card-lock-notice {
+  margin: 0; color: var(--mmc-bad, #ed8686); font-weight: 700;
+  font-size: calc(13px * var(--mmc-type)); line-height: 1.45; overflow-wrap: anywhere;
+}
+.mmc-editor-sheet > .mmc-card-lock-notice { padding: 10px 24px 0; }
+.mmc-prompt[aria-readonly="true"] { user-select: text; cursor: text; }
 .mmc-editor-sheet-body { overflow: auto; flex: 1; min-height: 0; }
 /* In the window the box gets the room the face cannot give it — but still a
    cap, because a pasted log is not a thing to scroll the whole window past. */
 .mmc-editor-sheet-body .mmc-prompt { max-height: 40vh; }
 
 /* A shot's fields use the Timeline's same section headers, not a second form. */
-.mmc-modal.mmc-editor-sheet-structured { width: min(1440px, 100%); height: min(1040px, 100%); }
-.mmc-editor-sheet-structured > .mmc-modal-head { position: relative; flex-wrap: wrap; gap: 10px 16px; padding: 16px 66px 16px 22px; }
-.mmc-editor-sheet-structured > .mmc-modal-head > .mmc-close { position: absolute; right: 18px; top: 16px; }
-.mmc-editor-sheet-structured .mmc-editor-sheet-tools { flex: 1 1 760px; min-width: 0; }
-.mmc-editor-sheet-tools .mmc-rail { gap: 8px 16px; align-items: center; }
-.mmc-editor-sheet-tools .mmc-rail-group { gap: 6px; align-items: center; }
-.mmc-editor-sheet-tools .mmc-tool {
+.mmc-modal.mmc-editor-sheet-structured { width: min(1680px, 100%); height: min(1040px, 100%); }
+.mmc-editor-sheet-structured > .mmc-modal-head {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content 30px;
+  align-items: center; gap: 12px 14px; padding: 16px 22px; --mmc-pill-h: 30px;
+}
+.mmc-editor-sheet-caption { display: flex; align-items: center; gap: 8px; white-space: nowrap; min-width: 0; align-self: start; min-height: 30px; }
+.mmc-editor-sheet-structured > .mmc-modal-head > .mmc-close {
+  position: static; grid-column: 4; grid-row: 1; width: 30px; height: 30px; align-self: start;
+}
+.mmc-editor-sheet-routing { grid-column: 3; grid-row: 1; align-self: start; min-width: 0; }
+.mmc-editor-sheet-routing .mmc-pills { padding: 0; }
+.mmc-editor-sheet-routing .mmc-pills-tail { margin-left: 0; }
+.mmc-editor-sheet-header-tools, .mmc-editor-sheet-structured .mmc-editor-sheet-tools { display: contents; }
+.mmc-editor-sheet-tools .mmc-rail { grid-column: 2; grid-row: 1; min-width: 0; gap: 8px 10px; align-items: center; justify-content: flex-start; }
+.mmc-editor-sheet-tools .mmc-rail-group { gap: 6px; align-items: center; min-width: 0; }
+.mmc-editor-sheet-tools .mmc-rail-group:last-child { margin-left: 0; }
+.mmc-editor-sheet-tool-divider { width: 1px; height: 18px; flex: 0 0 1px; margin: 0 4px; background: var(--mmc-line-2); pointer-events: none; }
+.mmc-editor-sheet-secondary {
+  grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 8px 20px; align-items: center; min-width: 0; border-top: 1px solid var(--mmc-line); padding-top: 11px;
+}
+.mmc-editor-sheet-shot-tools { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-width: 0; }
+.mmc-editor-sheet-pills { min-width: 0; --mmc-pill-h: 30px; }
+.mmc-editor-sheet-loras { display: flex; align-items: center; min-width: 0; }
+.mmc-editor-sheet-loras:empty { display: none; }
+.mmc-editor-sheet-loras::before { content: ""; width: 1px; height: 18px; flex: 0 0 1px; margin-right: 16px; background: var(--mmc-line-2); }
+.mmc-editor-sheet-loras .mmc-segment-lora-scope { margin: 0; gap: 8px; }
+.mmc-editor-sheet-loras .mmc-pill { height: 30px; min-height: 30px; padding: 0 10px; font-size: calc(11px * var(--mmc-type)); }
+.mmc-editor-sheet-pills .mmc-pills { padding: 0; gap: 6px; }
+.mmc-editor-sheet-pills .mmc-pill { font-size: calc(11px * var(--mmc-type)); }
+.mmc-editor-sheet-pills .mmc-pill-seg { font-size: calc(11px * var(--mmc-type)); padding: 0 9px; }
+.mmc-editor-sheet-pills .mmc-step { height: 28px; }
+.mmc-editor-sheet-secondary > .mmc-refined { display: contents; }
+.mmc-editor-sheet-secondary .mmc-refined-head { grid-column: 2; grid-row: 1; min-width: 0; gap: 7px; }
+.mmc-editor-sheet-secondary .mmc-refined-toggle { white-space: nowrap; flex: 0 0 auto; }
+.mmc-editor-sheet-secondary .mmc-refined-model { min-width: 0; max-width: 220px; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mmc-editor-sheet-secondary .mmc-refined-model-file { flex: 0 1 220px; }
+.mmc-editor-sheet-clear-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.mmc-editor-sheet-clear-tools .mmc-pill { height: 30px; min-height: 30px; padding: 0 9px; font-size: calc(11px * var(--mmc-type)); white-space: nowrap; }
+.mmc-editor-sheet-utilities { grid-column: 3; grid-row: 1; min-width: 0; }
+.mmc-editor-sheet-utilities .mmc-rail-group { gap: 6px; align-items: center; justify-content: flex-end; }
+.mmc-editor-sheet-secondary .mmc-refined-stale { white-space: nowrap; flex: 0 1 auto; }
+.mmc-editor-sheet-secondary > .mmc-refined > :not(.mmc-refined-head) { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }
+.mmc-editor-sheet-tools > .mmc-translation-status { grid-column: 1 / -1; grid-row: 3; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+:is(.mmc-editor-sheet-tools, .mmc-editor-sheet-utilities) .mmc-tool {
   flex-direction: row; gap: 5px; border: 1px solid var(--mmc-line); border-radius: 20px;
-  min-height: 32px; padding: 0 10px; font-size: calc(12px * var(--mmc-type));
+  min-height: 30px; padding: 0 8px; font-size: calc(11px * var(--mmc-type));
   white-space: nowrap; background: var(--mmc-surface-2); transition: background .12s ease;
 }
-.mmc-editor-sheet-tools .mmc-tool-icon {
+:is(.mmc-editor-sheet-tools, .mmc-editor-sheet-utilities) .mmc-tool-icon {
   width: 18px; height: 24px; border: 0; background: transparent; border-radius: 0;
 }
-.mmc-editor-sheet-tools .mmc-tool svg { width: 16px; height: 16px; }
+:is(.mmc-editor-sheet-tools, .mmc-editor-sheet-utilities) .mmc-tool svg { width: 16px; height: 16px; }
 .mmc-editor-sheet-tools .mmc-refine-split { align-items: stretch; }
 .mmc-editor-sheet-tools .mmc-refine-split > .mmc-tool {
   border-radius: 20px 0 0 20px; border-right: 0;
@@ -420,10 +480,10 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
   box-sizing: border-box; border: 1px solid var(--mmc-line); border-left: 0;
   border-radius: 0 20px 20px 0; color: var(--mmc-dim); background: var(--mmc-surface-2);
 }
-.mmc-editor-sheet-tools .mmc-tool:hover:not(:disabled) { background: var(--mmc-surface-3); }
-.mmc-editor-sheet-tools .mmc-tool:hover:not(:disabled) .mmc-tool-icon { background: transparent; }
-.mmc-editor-sheet-tools .mmc-tool-compiled { color: var(--mmc-blue); }
-.mmc-editor-sheet-tools .mmc-tool-compiled:hover { border-color: var(--mmc-blue); }
+:is(.mmc-editor-sheet-tools, .mmc-editor-sheet-utilities) .mmc-tool:hover:not(:disabled) { background: var(--mmc-surface-3); }
+:is(.mmc-editor-sheet-tools, .mmc-editor-sheet-utilities) .mmc-tool:hover:not(:disabled) .mmc-tool-icon { background: transparent; }
+.mmc-editor-sheet-utilities .mmc-tool-compiled { color: var(--mmc-blue); }
+.mmc-editor-sheet-utilities .mmc-tool-compiled:hover { border-color: var(--mmc-blue); }
 .mmc-editor-sheet-structured .mmc-structured-editor { gap: 16px; }
 .mmc-structured-editor > .mmc-panel { padding: 0; border: 0; background: transparent; gap: 16px; }
 .mmc-structured-editor .mmc-well { overflow: visible; flex: none; gap: 16px; }
@@ -489,6 +549,13 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
 .mmc-modal.mmc-final-prompt { width: min(1320px, 100%); height: min(980px, 100%); }
 .mmc-final-prompt .mmc-modal-head { flex-wrap: wrap; gap: 8px 14px; }
 .mmc-final-prompt-status { flex: 1; min-width: 0; color: var(--mmc-dim); font-size: calc(12px * var(--mmc-type)); }
+.mmc-final-prompt-globals {
+  display: inline-flex; align-items: center; flex: 0 1 auto;
+  padding: 4px 9px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--mmc-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--mmc-accent) 10%, var(--mmc-surface));
+  color: var(--mmc-accent); font-size: calc(11px * var(--mmc-type)); line-height: 1.4;
+}
 .mmc-final-prompt-warnings { margin: 12px 20px 0; padding: 10px 14px; border: 1px solid var(--mmc-line-2); border-radius: 12px; color: var(--mmc-accent); font-size: calc(12px * var(--mmc-type)); white-space: pre-line; }
 .mmc-final-prompt-warnings[hidden] { display: none; }
 .mmc-final-prompt-doc {
@@ -515,6 +582,10 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
 .mmc-final-prompt-doc.problem { color: var(--mmc-warn); }
 .mmc-final-prompt-edits { flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; }
 .mmc-final-prompt-edit { display: block; box-sizing: border-box; width: 100%; overflow: hidden; resize: none; margin: 0 0 12px; padding: 14px 18px; border: 1px solid var(--mmc-blue); border-radius: 14px; background: var(--mmc-wash); color: var(--mmc-text); font: inherit; line-height: 1.8; }
+.mmc-final-prompt-field { margin: 0 0 12px; padding: 14px 18px; border: 1px solid var(--mmc-field-line, var(--mmc-line-2)); border-radius: 12px; background: var(--mmc-field-bg, var(--mmc-bg)); }
+.mmc-final-prompt-field:focus-within { border-color: var(--mmc-line-3); }
+.mmc-final-prompt-field-label { display: block; margin: 0 0 6px; color: var(--mmc-text); font-size: var(--mmc-field-type, calc(13px * var(--mmc-type))); font-weight: 600; line-height: 1.6; }
+.mmc-final-prompt-field > .mmc-prompt.mmc-final-prompt-edit { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
 .mmc-final-prompt [hidden] { display: none !important; }
 .mmc-structured-editor .mmc-prompt-section > .mmc-tl-section-head-leading {
   flex-wrap: wrap; gap: 6px; padding-right: 12px;
@@ -590,7 +661,7 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
 .mmc-task-choices .mmc-pill { justify-content: center; min-width: 0; padding: 6px 8px; height: auto; min-height: 34px; white-space: normal; text-align: center; font-size: calc(12px * var(--mmc-type)); }
 .mmc-task-choices [aria-pressed="true"] { color: var(--mmc-blue); border-color: var(--mmc-blue); }
 .mmc-task-preview-group { display: flex; flex-direction: column; gap: 7px; padding: 13px 0; color: var(--mmc-dim); font-size: calc(12px * var(--mmc-type)); }
-.mmc-task-preview { display: block; min-height: 30px; box-sizing: border-box; padding: 9px 12px; border: 1px solid var(--mmc-line); border-radius: 12px; color: var(--mmc-blue); background: var(--mmc-wash); font-size: calc(12px * var(--mmc-type)); line-height: 1.5; overflow-wrap: anywhere; }
+.mmc-summary-task-prefix { display: block; min-height: 30px; box-sizing: border-box; padding: 9px 12px; border: 1px solid var(--mmc-line); border-radius: 12px; color: var(--mmc-blue); background: var(--mmc-wash); font-size: calc(12px * var(--mmc-type)); line-height: 1.5; overflow-wrap: anywhere; }
 .mmc-task-custom-group { border-top: 1px solid var(--mmc-line); padding-top: 12px; }
 .mmc-task-saved { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-bottom: 10px; }
 .mmc-task-preset-row { display: flex; gap: 5px; align-items: center; min-width: 0; }
@@ -626,13 +697,23 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
 }
 .mmc-prompt-section .mmc-tl-section-actions { flex-wrap: wrap; gap: 6px; }
 .mmc-tl-card-compiled { flex: none; padding: 3px 6px; }
-.mmc-segment-loras { min-width: 0; padding: 0; border: 0; background: none; }
 .mmc-segment-lora-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; margin-bottom: 8px; color: var(--mmc-dim); font-size: calc(12px * var(--mmc-type)); }
 .mmc-segment-lora-divider { width: 1px; height: 16px; flex: 0 0 1px; background: var(--mmc-line); pointer-events: none; }
+@media (max-width: 1100px) {
+  .mmc-editor-sheet-structured > .mmc-modal-head { grid-template-columns: minmax(0, 1fr) max-content 30px; }
+  .mmc-editor-sheet-structured > .mmc-modal-head > .mmc-close { grid-column: 3; }
+  .mmc-editor-sheet-routing { grid-column: 2; }
+  .mmc-editor-sheet-tools .mmc-rail { grid-column: 1 / -1; grid-row: 2; }
+  .mmc-editor-sheet-secondary { grid-row: 3; grid-template-columns: minmax(0, 1fr); }
+  .mmc-editor-sheet-secondary .mmc-refined-head { grid-column: 1; grid-row: 2; flex-wrap: wrap; }
+  .mmc-editor-sheet-secondary .mmc-refined-model { max-width: min(220px, 100%); }
+  .mmc-editor-sheet-utilities { grid-column: 1; grid-row: 3; justify-self: end; }
+  .mmc-editor-sheet-tools > .mmc-translation-status { grid-row: 4; }
+}
 @media (max-width: 680px) {
-  .mmc-editor-sheet-structured .mmc-modal-head { padding: 12px; padding-right: 52px; }
-  .mmc-editor-sheet-structured > .mmc-modal-head > .mmc-close { right: 12px; top: 12px; }
-  .mmc-editor-sheet-structured .mmc-editor-sheet-tools { flex-basis: 100%; }
+  .mmc-editor-sheet-structured .mmc-modal-head { padding: 12px; }
+  .mmc-editor-sheet-caption { gap: 6px; }
+  .mmc-editor-sheet-caption .mmc-editor-sheet-sub { font-size: calc(11px * var(--mmc-type)); }
   .mmc-editor-sheet-structured .mmc-editor-sheet-body .mmc-root { padding: 12px; }
   .mmc-structured-editor .mmc-tl-section-body { padding: 10px; }
   .mmc-rule-hand { flex-basis: 32px; }
@@ -677,6 +758,29 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
    its content — undersized, it is the well that scrolls, not this that folds
    its text over the rewrite underneath. */
 .mmc-prompt-fold { display: flex; flex-direction: column; gap: 8px; flex: 1 0 auto; min-height: 0; }
+.mmc-personal-prompt-field-tools { display:flex; justify-content:flex-end; gap:6px; padding-block:2px; }
+.mmc-personal-prompt-field-tools:empty { display:none; }
+.mmc-personal-prompt-launch.mmc-pill {
+  box-sizing:border-box; flex:none; min-width:24px; height:auto; min-height:20px; justify-content:center;
+  padding:2px 5px;
+  font-size:calc(11px * var(--mmc-type, 1)); font-weight:700; line-height:1;
+  background:#493721; color:#ffd38d; border:1px solid #a87231;
+}
+.mmc-structured-editor .mmc-prompt-section > .mmc-tl-section-head-leading > .mmc-tl-section-actions > .mmc-personal-prompt-launch {
+  align-self:center; height:auto; min-height:20px; padding:2px 5px; line-height:1;
+}
+.mmc-personal-prompt-launch.mmc-pill:not(:disabled):is(:hover,:focus-visible) { color:#fff0cb; background:#65481e; border-color:#efaa52; }
+.mmc-personal-prompt-launch.mmc-pill:disabled { opacity:.5; }
+.mmc-personal-prompt-control { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; align-items:start; min-width:0; }
+.mmc-personal-prompt-field.mmc-prompt {
+  min-height:calc(var(--mmc-personal-prompt-rows, 2) * 1.4em + 14px); max-height:43vh; padding:7px 9px;
+  border:1px solid var(--border-color,#49443c); border-radius:7px; background:var(--comfy-input-bg,#171719);
+}
+.mmc-personal-prompt-field[aria-disabled="true"] { opacity:.6; }
+.mmc-personal-prompt-single-line.mmc-prompt { min-height:0; max-height:2.5em; white-space:nowrap; overflow:auto hidden; }
+.mmc-personal-prompt-chip .mmc-technique-chip-preview { display:none; }
+.mmc-personal-prompt-chip .mmc-technique-chip-icon { font-weight:750; }
+.mmc-personal-prompt-field-label { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .mmc-prompt-fold:not([open]) { flex: 0 0 auto; }
 /* The box has to fill the fold, or the panel is mostly dead space: a
    contenteditable is only clickable where its box is, so a short prompt in a
@@ -695,6 +799,32 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
    there the box is a flex item of the fold, which is what it was written as. */
 .mmc-prompt-fold[open]::details-content {
   display: flex; flex-direction: column; flex: 1; min-height: 0;
+}
+/* The native disclosure keeps its keyboard behavior and normal open sizing.
+   Its short exit paints only while the closed controls are inert. */
+@supports (interpolate-size: allow-keywords) and (interactivity: inert) and selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.mmc-prompt-fold.superseded, .mmc-pw-draft) { interpolate-size: allow-keywords; }
+    :is(.mmc-prompt-fold.superseded, .mmc-pw-draft)::details-content {
+      block-size: 0;
+      transition: block-size 180ms cubic-bezier(.35,.02,.23,1), content-visibility 180ms allow-discrete;
+    }
+    :is(.mmc-prompt-fold.superseded, .mmc-pw-draft)[open]::details-content {
+      block-size: auto;
+    }
+    :is(.mmc-prompt-fold.superseded, .mmc-pw-draft) > :not(summary):not([hidden]) {
+      transition: opacity 150ms ease, translate 175ms cubic-bezier(.25,.7,.25,1);
+    }
+    :is(.mmc-prompt-fold.superseded, .mmc-pw-draft):not([open]) > :not(summary) {
+      opacity: 0; translate: 0 -4px; interactivity: inert;
+    }
+    @starting-style {
+      :is(.mmc-prompt-fold.superseded, .mmc-pw-draft)[open] > :not(summary):not([hidden]) {
+        opacity: 0; translate: 0 -4px;
+      }
+    }
+    :is(.mmc-prompt-fold.superseded, .mmc-pw-draft):not([open])::details-content { overflow: clip; }
+  }
 }
 /* No disclosure until there is something standing in for the box: with no
    rewrite this is the prompt, and a prompt does not need announcing.
@@ -718,6 +848,9 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
   transform: rotate(-90deg); transition: transform .14s ease;
 }
 .mmc-prompt-fold[open] > .mmc-prompt-head svg { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mmc-prompt-head svg { transition: none; }
+}
 .mmc-prompt-head-name { flex: none; }
 /* The sentence's own first line, so the box can be recognised without opening
    it. Hidden once it is open — the text itself is right underneath. */
@@ -1262,6 +1395,21 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
   font-size: calc(16px * var(--mmc-type)); width: calc(26px * var(--mmc-type)); height: calc(36px * var(--mmc-type)); font-family: inherit;
 }
 .mmc-step:disabled { color: var(--mmc-off); cursor: not-allowed; }
+.mmc-step-value {
+  align-self: stretch; padding: 0 3px; border: 0; background: none;
+  color: inherit; font: inherit; cursor: pointer;
+}
+.mmc-step-value:hover { color: var(--mmc-accent); }
+.mmc-step-preset-controls { display: flex; align-items: center; gap: 8px; }
+.mmc-step-preset-controls + .mmc-step-preset-controls { margin-top: 8px; }
+.mmc-step-preset-controls input {
+  width: 64px; padding: 6px 8px; box-sizing: border-box;
+  background: var(--mmc-bg); color: var(--mmc-text); font: inherit;
+  border: 1px solid var(--mmc-line); border-radius: 8px;
+}
+.mmc-step-presets button[aria-pressed="true"],
+.mmc-step-presets button[aria-checked="true"],
+.mmc-official-sigmas { color: var(--mmc-accent); border-color: currentColor; }
 /* No text-transform: the socket name has to read exactly as it does on the
    input, and 'model_fl2va' uppercased is not the name of anything. */
 /* The row's tail: the route badge and the pills that say what this shot belongs

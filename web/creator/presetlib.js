@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // The preset library: the window you save a setup into and get it back from.
 //
 // It is the picker's window with a different grid in it — scope tabs where the
@@ -34,11 +35,16 @@
 // `presets.captureSubject`.
 
 import { el, icon, mountOverlay } from "./dom.js";
+import { personalPromptField } from "./personal-prompt-field.js";
+import { referencePromptRow } from "./reference-fields.js";
 import { t } from "./i18n.js";
 import { readViewPrefs, patchViewPrefs } from "./viewprefs.js";
-import { deleteRefMod, describeRefMod, isRefMod, makeRefMod, moveRefMod, renderMeta, stillUrl,
+import { chooseRemoval, removalResultText, referencedMediaPaths } from "./delete-choice.js";
+import { projectOwner } from "./project-scope.js";
+import { chooseRenderCapture } from "./render-source-choice.js";
+import { loadPickerPrefs, pickerMediaKey, setPickerMediaHidden, removeMediaFiles, describeRefMod, isRefMod, makeRefMod, moveRefMod, renderMeta, stillUrl,
          uploadRefMod, viewUrl } from "./api.js";
-import { DEFAULT_SPACE, SUBFOLDER as MOD_FOLDER, castFamilies, modIn, modRow, modRows, modeWord, remakeMods, remakeRows } from "./refmod.js";
+import { DEFAULT_SPACE, SUBFOLDER as MOD_FOLDER, castFamilies, forgetMods, keepSteps, modIn, modNeedsUpdate, modRow, modRows, modeWord, remakeMods, remakeRows } from "./refmod.js";
 import { WearsPanel } from "./wears.js";
 import { rememberedWeights } from "./models.js";
 import { atlasRef } from "./presets/atlasref.js";
@@ -47,7 +53,8 @@ import { downloadMod, openLoraMenu, openMenu, noteField, sizeRows, triggerField,
          MARKER_NOTE, ROLES, TAKES_NOTE, CAST_REFERENCE_TAKES, referenceRole } from "./cast.js";
 import { openLoras } from "./loras.js";
 import { SUBJECT_TAKES, seedFeatures, showSeconds, splitTriggers, tagIndex, tidyWears, wearOn,
-         GUIDE_LORA_STRENGTH, guideLoraStyle, DEFAULT_VIDEO_FAMILY, checkpointsOf, routing, routesOf } from "./state.js";
+         GUIDE_LORA_STRENGTH, guideLoraStyle, DEFAULT_VIDEO_FAMILY, checkpointsOf, routing, routesOf, CAST_VOICE_LIMIT,
+         referenceRetentionMode } from "./state.js";
 import { neuralDial } from "./neural.js";
 import { attributeWarning, styleAttributes } from "./presets/stylelib.js";
 import { BUILTIN } from "./presets/builtin.js";
@@ -184,7 +191,6 @@ class PresetLibrary {
     this.modsFailed = null;
     this.modsRead = false;
     this.reveal = reveal;
-    this.modArmed = null;
     // Members' bodies, read once for the panel's "in @anna" line: the index row
     // says how many files a member has, not which.
     this.bodies = new Map();
@@ -229,6 +235,7 @@ class PresetLibrary {
       canSave: () => Boolean(this.target?.vae),
       save: (member, mode, family) => this.keepAsMod(member, mode, family),
       remake: (member, mode, mods, family) => this.remake(member, mode, mods, family),
+      clear: (member, family, paths) => this.forgetMods(member, family, paths),
       library: (path) => { this.reveal = path; this.closeSheet(); this.renderInspector(); },
       hangLora: (member, family, reveal) => this.addLora(member, family, reveal),
       loraMenu: (anchor, member, family, entry) => this.pickLora(anchor, member, family, entry),
@@ -304,7 +311,7 @@ class PresetLibrary {
     this.sheet = el("div", { class: "mmc-cast-sheet", style: { display: "none" } });
     this.shelves = el("div", { class: "mmc-shelves" }, [this.shelfRow]);
 
-    this.modal = el("div", { class: "mmc-modal" }, [
+    this.modal = el("div", { class: "mmc-modal mmc-preset-library" }, [
       el("div", { class: "mmc-modal-head" }, [
         ...this.tabs,
         el("button", { class: "mmc-close", text: "✕", title: t("Close"), onclick: () => this.close() }),
@@ -402,7 +409,7 @@ class PresetLibrary {
     } catch (error) {
       if (this.closed) return;
       this.rows = [...BUILTIN];
-      this.say(t("Could not read the library — {error}", { error: error.message }));
+      this.say(t("Could not read the library — {error}", { error: localizeDiagnostic(error) }));
     }
     this.renderShelves();
     this.renderGrid();
@@ -418,7 +425,7 @@ class PresetLibrary {
 
   say(problem) {
     this.problem = problem;
-    this.problemLine.textContent = problem ?? "";
+    this.problemLine.textContent = localizeDiagnostic(problem);
     this.problemLine.style.display = problem ? "" : "none";
   }
 
@@ -457,7 +464,9 @@ class PresetLibrary {
   /** Read the listing, and the members' bodies the "in @anna" line needs. */
   async loadMods() {
     try {
-      this.mods = [...(await modRows()).values()];
+      const [rows, prefs] = await Promise.all([modRows(), loadPickerPrefs()]);
+      const hidden = new Set(prefs.hiddenMedia);
+      this.mods = [...rows.values()].filter(row => !hidden.has(pickerMediaKey(row)));
       this.modsFailed = null;
     } catch (error) {
       this.mods = [];
@@ -511,7 +520,7 @@ class PresetLibrary {
     );
     if (this.modsFailed) {
       panel.appendChild(el("p", { class: "mmc-mod-panel-bad",
-                             text: t("Could not read models/refmods — {error}", { error: this.modsFailed }) }));
+                             text: t("Could not read models/refmods — {error}", { error: localizeDiagnostic(this.modsFailed) }) }));
       return;
     }
     if (!this.modsRead) {
@@ -590,7 +599,6 @@ class PresetLibrary {
   /** The file's menu: into the roster, and the file itself. */
   pickModRow(anchor, mod) {
     const members = this.rows.filter((row) => row.scope === "cast" && !row.builtin);
-    const armed = this.modArmed === mod.path;
     openMenu(anchor, {
       title: `${mod.name} · ${mod.kind === "video" && mod.source !== "stack" ? t("video") : modeWord(mod)} · ${t("{tokens} tokens", { tokens: (mod.tokens ?? 0).toLocaleString() })}`,
       // The description in the file's header, written back on Enter — the one
@@ -608,7 +616,7 @@ class PresetLibrary {
             if (text === (mod.description ?? "")) return;
             describeRefMod(mod.path, text)
               .then(() => this.loadMods())
-              .catch((error) => this.say(t("Could not write the description — {error}", { error: error.message })));
+              .catch((error) => this.say(t("Could not write the description — {error}", { error: localizeDiagnostic(error) })));
           },
         });
       },
@@ -636,20 +644,30 @@ class PresetLibrary {
           { label: t("Rename or move…"),
             note: t("A new name, or folder/name to move it. Members keep working — they are rewritten to the new name."),
             onPick: () => this.renameMod(anchor, mod) },
-          { label: armed ? t("Really delete?") : t("Delete from disk"),
-            note: armed
-              ? t("Members built out of it will show a missing tile until it is replaced.")
-              : t("Two presses. There is no undo."),
-            onPick: () => {
-              if (!armed) { this.modArmed = mod.path; this.pickModRow(anchor, mod); return; }
-              this.modArmed = null;
-              deleteRefMod(mod.path).then(() => this.loadMods())
-                .catch((error) => this.say(t("Could not delete it — {error}", { error: error.message })));
-            } },
+          { label: t("Delete"), onPick: () => this.removeMod(mod, anchor) },
         ] },
       ],
-      onClose: () => { if (this.modArmed && this.modArmed !== mod.path) this.modArmed = null; },
     });
+  }
+
+  async removeMod(mod, trigger) {
+    const owner = projectOwner(trigger);
+    const projectId = owner?.session?.current?.id;
+    const mode = await chooseRemoval({ label: mod.path, trigger,
+      nodeDetail: t("Hide these files in the file browser. Existing attachments and local files are kept.") });
+    if (!mode || this.closed || owner?.disposed || owner?.session?.current?.id !== projectId) return;
+    try {
+      const hide = mode === "node";
+      if (mode === "local") {
+        const used = this.usedBy(mod.path).length || referencedMediaPaths(owner?.capture?.(), [mod.path]).size;
+        const result = used ? { retained: [{path: mod.path}] } : await removeMediaFiles([mod.path], projectId);
+        const message = removalResultText(result);
+        if (message) this.say(message);
+        if (result.failed?.length || result.retained?.length) return;
+      }
+      if (hide) await setPickerMediaHidden([pickerMediaKey(mod)], true);
+      if (!this.closed) await this.loadMods();
+    } catch (error) { this.say(localizeDiagnostic(error.message)); }
   }
 
   /** A field for the new name, in the place the menu was. */
@@ -661,7 +679,7 @@ class PresetLibrary {
       moveRefMod(mod.path, name)
         .then((row) => this.rewritePaths(mod.path, row.path))
         .then(() => this.loadMods())
-        .catch((error) => this.say(t("Could not rename it — {error}", { error: error.message })));
+        .catch((error) => this.say(t("Could not rename it — {error}", { error: localizeDiagnostic(error) })));
     };
     openMenu(anchor, {
       title: t("Rename {name}", { name: mod.name }),
@@ -726,7 +744,7 @@ class PresetLibrary {
       await this.edit(row);
     } catch (error) {
       this.busy = false;
-      this.say(t("Could not make a cast member — {error}", { error: error.message }));
+      this.say(t("Could not make a cast member — {error}", { error: localizeDiagnostic(error) }));
     }
   }
 
@@ -744,7 +762,7 @@ class PresetLibrary {
       this.renderGrid();
       this.renderInspector();
     } catch (error) {
-      this.say(t("Could not hang it on @{handle} — {error}", { handle: row.name, error: error.message }));
+      this.say(t("Could not hang it on @{handle} — {error}", { handle: row.name, error: localizeDiagnostic(error) }));
     }
   }
 
@@ -778,7 +796,7 @@ class PresetLibrary {
       // true before anybody had asked for it — so a tab that had simply never
       // started loading reported a failure that had not happened.
       this.atlasFailed = error.message || true;
-      this.say(t("Could not read the style atlas — {error}", { error: error.message }));
+      this.say(t("Could not read the style atlas — {error}", { error: localizeDiagnostic(error) }));
     }
     this.stylesLoading = false;
     if (this.scope !== "style") return;
@@ -1220,10 +1238,14 @@ class PresetLibrary {
     // is still selected.
     if (this.selected?.id !== row.id) return;
     this.body = body;
-    // Everything applicable, ticked. "Everything" is the right default; being
-    // able to take part of it is what stops the library going unused the moment
-    // you have a prompt worth keeping.
-    this.keys = new Set(Object.keys(body ?? {}).filter((key) => this.crossable(key, row).ok));
+    // Everything applicable, ticked — less whatever was last unticked, on any
+    // preset: the ticks are remembered across the library rather than per
+    // card (`P.sectionsOff`). "Everything" is the right default; being able to
+    // take part of it is what stops the library going unused the moment you
+    // have a prompt worth keeping.
+    const off = P.sectionsOff();
+    this.keys = new Set(Object.keys(body ?? {})
+      .filter((key) => this.crossable(key, row).ok && !off.has(key)));
     this.renderInspector();
   }
 
@@ -1296,7 +1318,7 @@ class PresetLibrary {
       field?.select();
     } catch (error) {
       this.busy = false;
-      this.say(t("Could not make a cast member — {error}", { error: error.message }));
+      this.say(t("Could not make a cast member — {error}", { error: localizeDiagnostic(error) }));
     }
   }
 
@@ -1357,7 +1379,7 @@ class PresetLibrary {
       this.rows = this.rows.map((entry) => (entry.id === row.id ? { ...entry, ...named } : entry));
       if (this.editing?.id === row.id) this.editing = { ...this.editing, ...named };
     } catch (error) {
-      this.say(t("Could not save them — {error}", { error: error.message }));
+      this.say(t("Could not save them — {error}", { error: localizeDiagnostic(error) }));
     }
   }
 
@@ -1631,17 +1653,16 @@ class PresetLibrary {
 
   /** Who they replace, which only exists once a clip says they replace somebody. */
   sheetReplaces(member) {
-    const field = el("input", {
-      class: "mmc-cast-sheet-desc mmc-cast-sheet-replaces",
-      value: member.replaces_what ?? "",
+    const field = personalPromptField(member.replaces_what ?? "", text => {
+      if (!this.closed) { member.replaces_what = text; this.queueSave(); }
+    }, { className: "mmc-cast-sheet-desc mmc-cast-sheet-replaces", rows: 1, singleLine: true,
+      ariaLabel: t("in place of"),
       placeholder: t("who they replace in that clip — the person at the counter"),
-      title: t("Written into the retention line, so the model knows who is going."),
-      onkeydown: (event) => event.stopPropagation(),
-      oninput: (event) => { member.replaces_what = event.target.value; this.queueSave(); },
     });
+    field.title = t("Written into the retention line, so the model knows who is going.");
     return el("div", { class: "mmc-cast-sheet-line" }, [
       el("span", { class: "mmc-cast-sheet-of", text: t("in place of") }),
-      field,
+      referencePromptRow(field),
     ]);
   }
 
@@ -1657,21 +1678,15 @@ class PresetLibrary {
    */
   sheetWords(member) {
     const bare = !(member.files ?? []).length;
-    const field = el("textarea", {
-      class: "mmc-cast-sheet-desc",
-      rows: 3,
-      // `text`, not `value`: a textarea has no value attribute — what it holds
-      // is its content — and `el` sets attributes. As `value` this rendered an
-      // empty box over the top of somebody's description on every open.
-      text: member.description ?? "",
+    const field = personalPromptField(member.description ?? "", text => {
+      if (!this.closed) { member.description = text; this.queueSave(); }
+    }, { className: "mmc-cast-sheet-desc", rows: 3, ariaLabel: t("Reference description"),
       placeholder: bare
         ? t("A retired lighthouse keeper in a salt-stained oilskin, white stubble, "
           + "one clouded eye…")
         : t("Nervous around strangers, never takes the cardigan off."),
-      onkeydown: (event) => event.stopPropagation(),
-      oninput: (event) => { member.description = event.target.value; this.queueSave(); },
-      onblur: () => this.flushSave(),
     });
+    field.addEventListener("blur", () => this.flushSave());
     return el("div", { class: "mmc-cast-sheet-band" }, [
       el("div", {
         class: "mmc-cast-sheet-legend",
@@ -1679,7 +1694,7 @@ class PresetLibrary {
           ? t("Describe them — this is all the model will know")
           : t("What a picture cannot say"),
       }),
-      field,
+      referencePromptRow(field),
     ]);
   }
 
@@ -1726,7 +1741,7 @@ class PresetLibrary {
       this.editing = null;
       this.body = null;
     } catch (error) {
-      this.say(t("Could not delete it — {error}", { error: error.message }));
+      this.say(t("Could not delete it — {error}", { error: localizeDiagnostic(error) }));
     }
     this.closeSheet();
   }
@@ -1740,7 +1755,7 @@ class PresetLibrary {
       this.close();
     } catch (error) {
       this.busy = false;
-      this.say(t("Could not cast them — {error}", { error: error.message }));
+      this.say(t("Could not cast them — {error}", { error: localizeDiagnostic(error) }));
       this.renderSheet();
     }
   }
@@ -1755,14 +1770,26 @@ class PresetLibrary {
    *  and this used to be the one picker without the chip. A cut picture comes
    *  back as a plate — the file stored is the cutout the server wrote, and the
    *  panels ride with it so casting them into a piece keeps the clicks. */
-  /** What a member can be saved out of, per mode: their looks, not already
-   *  mods, not sheets; clips only for a stack. Mirrors `refmod.keepable` for a
-   *  stored member. */
+  /** What one job can be saved out of, per mode: their looks, not already
+   *  mods, not sheets; clips for a stack and the clip modes, stills for the
+   *  rest. Mirrors `refmod.keepable` for a stored member. */
   modSources(member, mode = "stack", space = DEFAULT_SPACE) {
+    const kind = mode === "clip" || mode === "motion" ? "video" : "image";
     return (member.files ?? []).filter((file) =>
       file.slot === "from" && ["image", "video"].includes(file.kind ?? "image")
-      && !modIn(file, space) && !file.panels?.length
-      && (mode === "stack" || (file.kind ?? "image") === (mode === "clip" ? "video" : "image")));
+      && !isRefMod(file.filename) && (!modIn(file, space) || modNeedsUpdate(file, space)) && !file.panels?.length
+      && (mode === "stack" || (file.kind ?? "image") === kind));
+  }
+
+  /** Take a stored member's renditions for one family off their pictures —
+   *  every one, or only `paths` — and save the roster. The files stay in
+   *  models/refmods; the Saved references column is where they are deleted. */
+  async forgetMods(member, family, paths = null) {
+    if (this.encoding) return;
+    const files = (member.files ?? []).filter((file) => file.slot === "from");
+    this.modNote = null;
+    if (forgetMods(files, family?.space ?? DEFAULT_SPACE, paths)) await this.flushSave();
+    this.renderSheet();
   }
 
   /** Write their mods again for one family, in place. The roster does not
@@ -1787,7 +1814,7 @@ class PresetLibrary {
       await this.loadMods();
     } catch (error) {
       this.modNote = t("Could not re-encode @{handle} — {error}",
-                       { handle: member.handle || "", error: error.message ?? error });
+                       { handle: member.handle || "", error: localizeDiagnostic(error) });
     }
     this.encoding = null;
     this.renderSheet();
@@ -1809,61 +1836,91 @@ class PresetLibrary {
       for (const one of family) await this.keepAsMod(member, mode, one);
       return;
     }
-    const stack = mode === "stack";
     const space = family?.space ?? DEFAULT_SPACE;
-    const sources = this.modSources(member, mode, space);
-    if (!sources.length) return;
-    this.encoding = { count: sources.length, mode, progress: 0, family };
+    // The same steps a card runs (`refmod.keepSteps`): the clips first, each
+    // its own file, then the stills — every step's files read up front.
+    const steps = keepSteps(mode, family)
+      .map((step) => ({ ...step, sources: this.modSources(member, step.mode, space) }))
+      .filter((step) => step.sources.length);
+    const total = steps.reduce((sum, step) => sum + step.sources.length, 0);
+    if (!total) return;
+    this.encoding = { count: total, mode, progress: 0, family };
     this.modNote = null;
     this.say(null);
     this.renderSheet();
     try {
-      // A stack's header carries the words that were on its files — see
-      // `refmod.keepAsMod`, which does the same on a card.
-      const noted = stack ? sources.map((file) => file.note).filter(Boolean) : [];
-      const answer = await makeRefMod({
-        name: member.handle || "subject",
-        subfolder: MOD_FOLDER,
-        sources: sources.map((file) => file.filename),
-        mode: stack ? "stack" : mode === "clip" ? "clip" : mode === "full" ? "full" : "compressed",
-        description: [member.description ?? "", ...noted].filter(Boolean).join("; "),
-        concept: { person: "identity", object: "generic", scene: "background", style: "style" }[member.takes ?? "person"] ?? "generic",
-        vae: family?.vae ?? this.target?.vae?.() ?? "",
-        ...(family?.id ? { family: family.id } : {}),
-      }, { onProgress: (fraction) => {
-        if (!this.encoding) return;
-        this.encoding.progress = fraction;
-        const bar = this.sheet.querySelector(".mmc-wears-bar i");
-        if (bar) bar.style.width = `${Math.round(fraction * 100)}%`;
-      } });
-      const rows = answer?.mods ?? [];
-      if (!rows.length) throw new Error(t("the server saved nothing"));
-      if (stack) {
-        // One file in the place of all of them, at the first one's position.
-        const [first] = sources;
-        const rest = new Set(sources.slice(1));
-        member.files = member.files
-          .filter((file) => !rest.has(file))
-          .map((file) => (file === first
-            ? { slot: "from", filename: rows[0].path, kind: rows[0].kind === "video" ? "video" : "image",
-                ...(file.takes ? { takes: file.takes } : {}) }
-            : file));
-      } else {
-        // One mod per file, hung on the file it was made of: the picture
-        // stays theirs and carries its rendition for that family.
-        sources.forEach((file, index) => {
-          const row = rows[index];
-          if (row) file.mods = { ...(file.mods ?? {}), [row.space ?? space]: row.path };
+      let done = 0;
+      for (const step of steps) {
+        await this.keepStep(member, step, family, (fraction) => {
+          if (!this.encoding) return;
+          this.encoding.progress = (done + fraction * step.sources.length) / total;
+          const bar = this.sheet.querySelector(".mmc-wears-bar i");
+          if (bar) bar.style.width = `${Math.round(this.encoding.progress * 100)}%`;
         });
+        await this.flushSave();
+        done += step.sources.length;
       }
-      await this.flushSave();
       await this.loadMods();
     } catch (error) {
       this.modNote = t("Could not save @{handle} — {error}",
-                       { handle: member.handle || "", error: error.message ?? error });
+                       { handle: member.handle || "", error: localizeDiagnostic(error) });
     }
     this.encoding = null;
     this.renderSheet();
+  }
+
+  /** One job of `keepAsMod`: a step's files encoded, and filed on the member. */
+  async keepStep(member, step, family, onProgress) {
+    const stack = step.mode === "stack";
+    const space = family?.space ?? DEFAULT_SPACE;
+    const sources = step.sources;
+    const keyOf = (file) => JSON.stringify([member.handle, member.files.indexOf(file),
+      file.source_handle ?? null, file.filename, file.crop ?? null, space]);
+    const keys = sources.map(keyOf);
+    const previous = sources.map((file) => file.mods?.[space]);
+    // A stack's header carries the words that were on its files — see
+    // `refmod.keepAsMod`, which does the same on a card.
+    const noted = stack ? sources.map((file) => file.note).filter(Boolean) : [];
+    const answer = await makeRefMod({
+      name: member.handle || "subject",
+      subfolder: MOD_FOLDER,
+      sources: sources.map((file) => file.filename),
+      source_keys: keys,
+      crops: sources.map((file) => file.crop ?? null),
+      ...step.body,
+      description: [member.description ?? "", ...noted].filter(Boolean).join("; "),
+      concept: { person: "identity", object: "generic", scene: "background", style: "style" }[member.takes ?? "person"] ?? "generic",
+      vae: family?.vae ?? this.target?.vae?.() ?? "",
+      ...(family?.id ? { family: family.id } : {}),
+    }, { onProgress });
+    const rows = answer?.mods ?? [];
+    if (!rows.length) throw new Error(t("the server saved nothing"));
+    const byKey = new Map(rows.map((row) => [row.source_key, row]));
+    const matched = stack ? rows.length === 1 && JSON.stringify(rows[0].source_keys) === JSON.stringify(keys)
+      : rows.length === keys.length && byKey.size === keys.length
+        && sources.every((file, index) => byKey.get(keys[index])?.source === file.filename);
+    if (!matched || rows.some((row) => !row.path || row.space !== space)
+        || sources.some((file, index) => keyOf(file) !== keys[index] || file.mods?.[space] !== previous[index])) {
+      throw new Error(t("Saved references did not match their source files."));
+    }
+    if (stack) {
+      // One file in the place of all of them, at the first one's position.
+      const [first] = sources;
+      const rest = new Set(sources.slice(1));
+      member.files = member.files
+        .filter((file) => !rest.has(file))
+        .map((file) => (file === first
+          ? { slot: "from", filename: rows[0].path, kind: rows[0].kind === "video" ? "video" : "image",
+              ...(file.takes ? { takes: file.takes } : {}) }
+          : file));
+    } else {
+      // One mod per file, hung on the file it was made of: the picture
+      // stays theirs and carries its rendition for that family.
+      sources.forEach((file, index) => {
+        const row = byKey.get(keys[index]);
+        file.mods = { ...(file.mods ?? {}), [space]: row.path };
+      });
+    }
   }
 
   /** Attach a file, or — `mods` — a RefMod already on the machine. */
@@ -1875,16 +1932,26 @@ class PresetLibrary {
       kinds: mods ? ["refmods"] : ["image", "video", "audio", "renders", "refmods"],
       kind: mods ? "refmods" : "image",
       referenceOptions: { allowedTakes: CAST_REFERENCE_TAKES },
-      capacity: (kind) => ({ used: 0, max: kind === "audio" ? 1 : 8, filesLeft: 8 }),
+      capacity: (kind) => kind === "audio"
+        ? { used: (member.files ?? []).filter(file => file.slot === "voice").length,
+            max: CAST_VOICE_LIMIT, filesLeft: Math.max(0, CAST_VOICE_LIMIT - (member.files ?? []).filter(file => file.slot === "voice").length) }
+        : { used: 0, max: 8, filesLeft: 8 },
       plate: spec ? { ...spec, panels: [] } : null,
     });
     if (!chosen?.length) return;
+    const voiceCount = (member.files ?? []).filter(file => file.slot === "voice").length
+      + chosen.filter(asset => referenceRole({ ...asset, kind: asset.kind ?? "image" }) === "voice").length;
+    if (voiceCount > CAST_VOICE_LIMIT) {
+      this.modNote = t("Up to {max} voice references can be registered for one cast member.", { max: CAST_VOICE_LIMIT });
+      this.renderSheet();
+      return;
+    }
     for (const asset of chosen) {
       const kind = asset.kind ?? "image";
       const slot = referenceRole({ ...asset, kind });
-      if (slot === "voice") member.files = (member.files ?? []).filter((file) => file.slot !== "voice");
       member.files = [...(member.files ?? []), {
         slot, filename: asset.path, kind,
+        ...(referenceRetentionMode(asset) ? { retention_mode: referenceRetentionMode(asset) } : {}),
         ...(asset.takes ? { takes: asset.takes } : {}),
         ...(asset.ref_size ? { ref_size: asset.ref_size } : {}),
         ...(asset.track ? { track: asset.track } : {}),
@@ -1924,6 +1991,7 @@ class PresetLibrary {
       sizes,
       lead: (close) => el("div", { class: "mmc-cast-menu-words" }, [
         noteField({
+          modelText: true, available: () => !this.closed && member.files.includes(file),
           value: file.note ?? "",
           write: (text) => wordsOn("note", text),
           done: () => { close(); this.flushSave().then(() => this.renderSheet()); },
@@ -1970,13 +2038,12 @@ class PresetLibrary {
     });
   }
 
-  /** Move a file into a slot. Their voice holds one file, so one moving into
-   *  it sends the sitting tenant back to `from` — the shelf's own rule, and the
-   *  alternative is a silently dropped picture. The other three are lists. */
+  /** Move one file without replacing the other recordings for this speaker. */
   setSlot(member, index, slot) {
-    if (slot === "voice") {
-      member.files = member.files.map((file, at) =>
-        (at !== index && file.slot === slot ? { ...file, slot: "from" } : file));
+    if (slot === "voice" && member.files.filter((file, at) => at !== index && file.slot === "voice").length >= CAST_VOICE_LIMIT) {
+      this.modNote = t("Up to {max} voice references can be registered for one cast member.", { max: CAST_VOICE_LIMIT });
+      this.renderSheet();
+      return;
     }
     member.files = member.files.map((file, at) =>
       (at === index ? { ...file, slot } : file));
@@ -2321,7 +2388,7 @@ class PresetLibrary {
       this.target.apply({ cast: styleCastMember(row, index) }, ["cast"], "cast");
       this.close();
     } catch (error) {
-      this.say(t("Could not cast that frame — {error}", { error: error.message }));
+      this.say(t("Could not cast that frame — {error}", { error: localizeDiagnostic(error) }));
       this.renderInspector();
     }
   }
@@ -2364,6 +2431,7 @@ class PresetLibrary {
         title: cross.ok ? "" : t(cross.why, cross.params),
         onclick: () => {
           if (on) this.keys.delete(key); else this.keys.add(key);
+          P.rememberSection(key, !on);
           this.renderInspector();
         },
       }, [
@@ -2404,7 +2472,9 @@ class PresetLibrary {
       }
       case "prompt": {
         const text = (body.prompt?.prompt ?? "").trim();
-        return text ? text.slice(0, 90) : t("empty");
+        const shown = text ? text.slice(0, 90) : t("empty");
+        // The rewrite is part of what lands, so the row says it is there.
+        return body.prompt?.refined?.body ? `${shown} · ${t("refined")}` : shown;
       }
       case "loras": {
         const count = (body.loras ?? []).length;
@@ -2456,7 +2526,7 @@ class PresetLibrary {
       this.close();
     } catch (error) {
       this.busy = false;
-      this.say(t("Could not apply it — {error}", { error: error.message }));
+      this.say(t("Could not apply it — {error}", { error: localizeDiagnostic(error) }));
       this.renderInspector();
     }
   }
@@ -2492,25 +2562,23 @@ class PresetLibrary {
    * in the library with that render already on the card.
    */
   async saveFromRender() {
+    const request = this.renderSourceRequest = Symbol();
+    const current = () => !this.closed && this.renderSourceRequest === request;
     const chosen = await openPicker({
       selectionPurpose: "preset-from-render",
       kinds: ["renders"],
       kind: "renders",
       capacity: () => ({ used: 0, max: 1, filesLeft: 1 }),
     });
-    if (!chosen?.length) return;
+    if (!chosen?.length || !current()) return;
     const asset = chosen[0];
     try {
-      const captured = P.captureFromRender(await renderMeta(asset.path), asset);
-      const saved = await this.commit(captured, captured.scope);
-      // Said after the save rather than instead of it: the preset is a real one
-      // off a real node, it may simply be off the other one of two.
-      if (saved && captured.ambiguous) {
-        this.say(t("That workflow holds {count} nodes this could have come from — this is node {node}.",
-                   { count: captured.ambiguous, node: captured.node }));
-      }
+      const meta = await renderMeta(asset.path);
+      if (!current()) return;
+      const captured = await chooseRenderCapture(meta, asset, this.overlay);
+      if (captured && current()) await this.commit(captured, captured.scope);
     } catch (error) {
-      this.say(error.message);
+      if (current()) this.say(error.message);
     }
   }
 
@@ -2676,7 +2744,7 @@ class PresetLibrary {
       this.renderGrid();
       await this.edit(arrived[arrived.length - 1].row);
     } catch (error) {
-      this.say(t("Could not import — {error}", { error: error.message }));
+      this.say(t("Could not import — {error}", { error: localizeDiagnostic(error) }));
     }
   }
 }

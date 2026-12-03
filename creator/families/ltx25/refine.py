@@ -161,14 +161,6 @@ Never pick one, never merge them into a single description, and never write \
 the group twice. Groups may nest; keep the nesting as it is.
 """
 
-_LANGUAGE_RULE = """\
-LANGUAGE
-Write all descriptive prose, dialogue and lyrics in {language}, translating the \
-request where needed. Keep the camera and shot vocabulary in English as these \
-instructions specify. Where a spoken line is not in English, say which language \
-it is in beside the quotation, as the craft section shows.
-"""
-
 # What each mode's frames are, said once. The guide configurations the segment
 # node builds are the same statement to the model however the frames got there
 # — a keyframe the user attached, or a seam inherited from the shot before.
@@ -279,7 +271,7 @@ def reply_shape(shots, shown=(), piece=False, sheet=False):
     return "\n".join(lines)
 
 
-def system_prompt(mode, language="English", shape=None, extra=""):
+def system_prompt(mode, language="English", shape=None, extra="", still=False):
     """The whole instruction: rules, craft, cuts, the mode's template, the contract.
 
     Recency does the heavy lifting on a small model — whatever it read last is
@@ -290,13 +282,15 @@ def system_prompt(mode, language="English", shape=None, extra=""):
     it must take is the strongest anti-chat pairing the prompt has.
     """
     parts = [_RULES]
-    parts.append(_LANGUAGE_RULE.format(language=language or "English"))
     parts.append(f"MODE\nThis request is {mode}. {MODE_NOTES[mode]}")
     parts.append(CRAFT)
     parts.append(MULTISHOT)
     parts.append(MODE_TEMPLATE[mode])
+    if still:
+        parts.append(harness.STILL_RULE)
     if (extra or "").strip():
         parts.append(harness.EXTRA_RULE.format(extra=extra.strip()))
+    parts.append(harness.language_rule(language))
     if shape:
         parts.append("OUTPUT\n" + shape)
     return "\n\n".join(parts)
@@ -601,8 +595,8 @@ class LTX25Prompting(harness.Prompting):
                            sheet=mode == self.modes_reference())
 
     def system_prompt(self, mode, language="English", shape=None, cuts=0, extra="",
-                      cast=()):
-        return system_prompt(mode, language, shape=shape, extra=extra)
+                      cast=(), still=False, attached=True):
+        return system_prompt(mode, language, shape=shape, extra=extra, still=still)
 
     def user_message(self, shots, seconds=None, shown=(), mode=None, piece=None,
                      pool=None, footage=(), cast=()):

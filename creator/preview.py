@@ -25,7 +25,8 @@ import os
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-import folder_paths
+from . import storage
+from .file_identity import FileChangedError, version_for_file
 
 # The grid draws at ~140 px and the editor is not a viewer, so the long side of a
 # thumbnail never needs to be larger than a retina version of that cell.
@@ -63,32 +64,32 @@ def _semaphore():
 
 
 def _cache_dir():
-    directory = os.path.join(folder_paths.get_user_directory(), "continuity", "previews")
-    os.makedirs(directory, exist_ok=True)
-    return directory
+    return storage.cache_directory("previews")
 
 
 def _cache_path(path, kind, suffix):
-    """Cache file for `path`, invalidated by the source's mtime and size.
+    """Cache file for this source and version.
 
     Keyed by identity rather than name so replacing a file in the input folder
     re-decodes it, and so two clips of the same name in different subfolders do
     not share a thumbnail.
     """
-    stat = os.stat(path)
-    key = hashlib.sha1(
-        f"{path}|{stat.st_mtime_ns}|{stat.st_size}|{kind}".encode("utf-8", "surrogateescape")
-    ).hexdigest()
+    identity = version_for_file(path)
+    key = hashlib.sha1(f"{path}|{identity}|{kind}".encode("utf-8", "surrogateescape")).hexdigest()
     return os.path.join(_cache_dir(), f"{key}.{suffix}")
 
 
+@storage.serialized
 def _write_atomically(target, write):
     """Write through a temp file so a half-decoded thumbnail is never served —
     two picker cells can ask for the same clip at the same moment."""
+    # A root switch may have completed while the decode waited for a worker.
+    target = os.path.join(_cache_dir(), os.path.basename(target))
     temporary = f"{target}.{os.getpid()}.part"
     try:
         write(temporary)
         os.replace(temporary, target)
+        return target
     finally:
         if os.path.exists(temporary):
             os.remove(temporary)
@@ -100,8 +101,9 @@ async def _produce(path, kind, suffix, render):
     The decode runs on a thread: PyAV blocks, and blocking here would stall the
     whole ComfyUI server, queue and websocket included.
     """
+    loop = asyncio.get_running_loop()
     try:
-        target = _cache_path(path, kind, suffix)
+        target = await loop.run_in_executor(None, _cache_path, path, kind, suffix)
     except OSError:
         return None
     if os.path.exists(target):
@@ -109,13 +111,23 @@ async def _produce(path, kind, suffix, render):
     if target in _FAILED:
         return None
 
+    def render_current(temporary):
+        try:
+            render(path, temporary)
+        finally:
+            # The album may be moved while the worker is waiting or decoding.
+            # Only publish (or remember a decoder failure) for this version.
+            if os.path.basename(_cache_path(path, kind, suffix)) != os.path.basename(target):
+                raise FileChangedError("The preview source changed during decoding.")
+
     async with _semaphore():
         # Another request may have finished this one while we waited for a slot.
         if os.path.exists(target):
             return target
-        loop = asyncio.get_running_loop()
         try:
-            await loop.run_in_executor(None, _write_atomically, target, lambda tmp: render(path, tmp))
+            target = await loop.run_in_executor(None, _write_atomically, target, render_current)
+        except (FileNotFoundError, PermissionError, FileChangedError):
+            return None
         except Exception:  # noqa: BLE001 — an undecodable file is a missing preview, not an error
             _FAILED.add(target)
             return None
@@ -145,7 +157,7 @@ def _seek_past_the_leader(container, stream):
         pass
 
 
-def _render_thumb(path, out, crop=None, full=False):
+def _picture(path, crop=None, at=None):
     """A thumbnail of a picture or a clip, as its player shows it.
 
     A still goes through PIL with its orientation tag applied — a phone stores
@@ -155,11 +167,9 @@ def _render_thumb(path, out, crop=None, full=False):
     container's display matrix for the same reason; PyAV hands the storage
     picture back and puts the turn on the frame as `rotation`.
 
-    webp rather than JPEG so a still with transparency keeps it.
-
     `crop` is a framing (`crop.Crop`) applied to the upright picture — the
     same call `media.load_image` makes, so what the chip shows is what the
-    render reads. `full` skips the downscale.
+    render reads. `at` samples a fraction of a clip's optional trimmed range.
     """
     from . import crop as framing
 
@@ -168,8 +178,12 @@ def _render_thumb(path, out, crop=None, full=False):
             image = ImageOps.exif_transpose(picture)
             image.load()
     except UnidentifiedImageError:
-        image = _clip_still(path)
-    image = framing.pil(image, crop)
+        image = _clip_still(path, at=at)
+    return framing.pil(image, crop)
+
+
+def _render_thumb(path, out, crop=None, full=False):
+    image = _picture(path, crop)
     if not full:
         image.thumbnail((THUMB_LONG_EDGE, THUMB_LONG_EDGE), Image.LANCZOS)
     if image.mode not in ("RGB", "RGBA"):
@@ -177,14 +191,57 @@ def _render_thumb(path, out, crop=None, full=False):
     image.save(out, "WEBP", quality=THUMB_QUALITY, method=4)
 
 
-def _clip_still(path):
+def _sample_frame(container, stream, at):
+    import av
+
+    fraction, start, end = at
+    base = float(stream.time_base)
+    origin = float(stream.start_time or 0) * base
+    length = (float(stream.duration) * base if stream.duration else
+              float(container.duration) / av.time_base if container.duration else None)
+    start = start if start is not None else 0.0
+    if length is not None and start >= length:
+        raise ValueError("the clip trim starts after its last video frame")
+    end = min(end, length) if end is not None and length is not None else (end if end is not None else length)
+    if end is None:
+        end = start
+    wanted = origin + start + fraction * (end - start)
+    try:
+        container.seek(int(wanted / base), stream=stream, backward=True)
+    except av.FFmpegError:
+        pass
+    showing = None
+    for frame in container.decode(stream):
+        if frame.time is None:
+            if start == 0:
+                return frame
+            continue
+        if frame.time <= wanted:
+            showing = frame
+            continue
+        # A trim can start or end between presentation timestamps. The
+        # preceding frame is still on screen until the next one arrives.
+        if showing is not None:
+            return showing
+        if end <= start or frame.time < origin + end:
+            return frame
+        break
+    if showing is None:
+        raise ValueError("no video frame is inside the requested trim")
+    return showing
+
+
+def _clip_still(path, at=None):
     import av
 
     with av.open(path) as container:
         stream = container.streams.video[0]
         stream.thread_type = "AUTO"
-        _seek_past_the_leader(container, stream)
-        frame = next(container.decode(stream), None)
+        if at is None:
+            _seek_past_the_leader(container, stream)
+            frame = next(container.decode(stream), None)
+        else:
+            frame = _sample_frame(container, stream, at)
         if frame is None:
             # The seek landed past the last usable keyframe: take it from the top.
             container.seek(0)

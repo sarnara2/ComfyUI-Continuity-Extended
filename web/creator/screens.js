@@ -17,8 +17,9 @@
 import { el, icon, dismissable, placeNear } from "./dom.js";
 import { t } from "./i18n.js";
 import { uiSetting, viewUrl } from "./api.js";
+import { projectReferenceBadge } from "./project-reference-status.js";
 import { stepperPill } from "./pills.js";
-import { HANDLE_RE, renameSubjectCitations, tagIndex } from "./state.js";
+import { citedHandles, renameSubjectCitations, tagIndex } from "./state.js";
 import { DEVICES, DEFAULT_DEVICE, DEFAULT_STYLE, FITS, WHEN_SHORT, CUTS, MAX_SCREENS,
          MAX_OFFSET_S, deviceOf, colourOf, cleanStyle, assignColours, trackerSize,
          screenProblem, trackerShapes, nextScreenHandle } from "./screenspec.js";
@@ -95,10 +96,7 @@ export function uncitedScreens(state) {
   const refined = state.refined && state.refined.enabled !== false ? state.refined : null;
   const texts = [refined?.body || state.prompt, state.soundscape, state.music,
                  ...Object.values(refined?.sections ?? {})];
-  const cited = new Set();
-  for (const text of texts) {
-    for (const match of String(text ?? "").matchAll(HANDLE_RE)) cited.add(match[1]);
-  }
+  const cited = citedHandles(texts);
   const missing = screens.filter((screen) => !cited.has(screen.handle));
   if (!missing.length) return null;
   return t(missing.length === 1
@@ -164,6 +162,7 @@ export function screenChips({ state, commit, pick }) {
         el("span", { class: `mmc-screen-handle mmc-tag-${tagIndex(screen.handle)}`,
                      text: `@${screen.handle}` }),
         el("span", { class: "mmc-screen-file", text: content ? fileStem(content) : t("nothing picked") }),
+        projectReferenceBadge(content),
       ]),
     ]);
   }));

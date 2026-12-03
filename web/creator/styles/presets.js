@@ -1,6 +1,42 @@
 // The preset library: the card grid, its three-state hero, and the inspector.
 // No backticks or ${} anywhere in the CSS: each chunk is one template literal.
 export const css = `
+/* Resource libraries use the available canvas without shrinking their cards.
+   Scope both rules to this owner so settings and single-file dialogs keep
+   their existing dimensions. */
+.mmc-overlay:has(> .mmc-preset-library) {
+  padding: 16px; box-sizing: border-box;
+}
+.mmc-modal.mmc-preset-library {
+  width: min(1680px, 100%); height: min(960px, 100%);
+  max-width: 100%; max-height: 100%; min-width: 0; min-height: 0;
+  box-sizing: border-box;
+}
+.mmc-preset-library .mmc-preset-split,
+.mmc-preset-library .mmc-preset-grid { min-width: 0; }
+.mmc-preset-library .mmc-preset-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(272px, 100%), 1fr));
+}
+@media (max-width: 760px) {
+  .mmc-preset-library .mmc-modal-head {
+    position: relative; flex: none; flex-wrap: wrap; gap: 8px 16px;
+    padding: 14px 16px; padding-right: calc(58px * var(--mmc-type));
+  }
+  .mmc-preset-library .mmc-modal-head .mmc-tab { white-space: nowrap; }
+  .mmc-preset-library .mmc-modal-head .mmc-close { position: absolute; top: 12px; right: 12px; }
+  .mmc-preset-library .mmc-modal-bar {
+    flex: none; flex-wrap: wrap; padding: 12px 16px;
+    max-height: 24vh; overflow-y: auto;
+  }
+  .mmc-preset-library .mmc-search { flex-basis: 100%; min-width: 0; box-sizing: border-box; }
+  .mmc-preset-library .mmc-preset-split { flex-direction: column; }
+  .mmc-preset-library .mmc-preset-grid { min-height: 0; padding: 2px 16px 22px; }
+  .mmc-preset-library .mmc-preset-insp {
+    flex: none; width: 100%; max-height: 30%; min-height: 0; box-sizing: border-box;
+    padding: 12px 16px; border-left: 0; border-top: 1px solid var(--mmc-line);
+  }
+}
+
 /* The library reuses .mmc-modal, .mmc-tab, .mmc-search and .mmc-shelves from the
    picker — a user who has opened the asset picker once has already learned this
    window. What is new below is the card, which is a different kind of thing from

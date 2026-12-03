@@ -24,8 +24,11 @@
 //
 // Nothing here talks to the model or the queue. It is the shelf.
 
-import { api } from "../../../scripts/api.js";
+import { userData } from "./userdata.js";
 import { t } from "./i18n.js";
+import { captureTranslationData, restoreTranslationData } from "./translation-state.js";
+import { localizeDiagnostic } from "./server-messages.js";
+import { speechRangeData } from "./speech-ranges.js";
 
 const INDEX_FILE = "continuity.chats.json";
 const BODY_FILE = (id) => `continuity.chat.${id}.json`;
@@ -33,8 +36,16 @@ const INDEX_KEY = "continuity-chats";
 const BODY_KEY = (id) => `continuity-chat-${id}`;
 // A render may finish after its conversation was deleted. Keep that old home
 // from writing again, and let any save already in flight finish before removal.
-const deleted = new Set();
-const writing = new Map();
+const deleted = new Map();
+
+// One shelf has one index, even when several rooms/cards save at once.
+// Keep the read/modify/write together; a failed write must not block the next.
+let indexWriting = Promise.resolve();
+function changeIndex(operation) {
+  const pending = indexWriting.then(operation, operation);
+  indexWriting = pending.catch(() => {});
+  return pending;
+}
 
 /** How long a title may run. About what a sidebar row shows before the
  *  ellipsis, so the automatic title is never cut mid-word by the row. */
@@ -42,13 +53,17 @@ export const TITLE_LENGTH = 48;
 
 // ---- files ------------------------------------------------------------------
 
-async function readUserData(file, key) {
+async function readUserData(file, key, authoritative = false) {
   try {
-    const response = await api.getUserData(file);
+    const response = await userData.getUserData(file);
     if (response.status === 200) return await response.json();
+    if (response.status === 404) return null;
     // 404 is a shelf nobody has written to yet; anything else is the API
     // being away, and the mirror is the next place to look either way.
-  } catch { /* no userdata API, or offline */ }
+    if (authoritative) throw new Error(t("the server refused it ({status})", { status: response.status }));
+  } catch (error) {
+    if (authoritative) throw error;
+  }
   try {
     return JSON.parse(localStorage.getItem(key) ?? "null");
   } catch { return null; }
@@ -56,31 +71,38 @@ async function readUserData(file, key) {
 
 async function writeUserData(file, key, value) {
   const body = JSON.stringify(value);
-  try { localStorage.setItem(key, body); } catch { /* quota; userdata still tries */ }
+  const mirror = () => { try { localStorage.setItem(key, body); } catch { /* storage may be unavailable */ } };
+  // Retain an unsaved conversation for recovery. The shelf, however, must
+  // describe acknowledged saves and deletions even when it is read offline.
+  if (key !== INDEX_KEY) mirror();
   try {
-    const response = await api.storeUserData(file, value, { stringify: true });
+    const response = await userData.storeUserData(file, value, { stringify: true });
     if (response && response.status >= 400) {
       throw new Error(t("the server refused it ({status})", { status: response.status }));
     }
+    if (key === INDEX_KEY) mirror();
   } catch (error) {
     // Reported rather than swallowed: a chat that looked saved and was not is
     // a conversation the user believes they still have. The mirror above is
     // why this is a warning and not a loss.
-    throw new Error(t("Could not save the chat — {error}", { error: error.message ?? error }));
+    throw new Error(t("Could not save the chat — {error}", { error: localizeDiagnostic(error.message ?? error) }));
   }
 }
 
 async function removeUserData(file, key) {
+  await userData.deleteUserData(file);
   try { localStorage.removeItem(key); } catch { /* denied */ }
-  try { await api.deleteUserData?.(file); } catch { /* already gone, or no API */ }
 }
 
 // ---- the index --------------------------------------------------------------
 
 /** Every saved conversation, newest first. -> `[{id, title, created, updated,
  *  renders, cover, coverKind}]`. An empty shelf is an empty list. */
-export async function listChats() {
-  const index = await readUserData(INDEX_FILE, INDEX_KEY);
+export async function listChats(authoritative = false) {
+  const index = await readUserData(INDEX_FILE, INDEX_KEY, authoritative);
+  if (authoritative && index !== null && !Array.isArray(index?.chats)) {
+    throw new Error(t("The saved data operation failed. Check the folder and try again."));
+  }
   const entries = Array.isArray(index?.chats) ? index.chats : [];
   return entries
     .filter((entry) => entry && typeof entry.id === "string")
@@ -136,6 +158,15 @@ function packCard(card) {
     seed: card.seed ?? null,
     took: card.took ?? null,
     landedAt: card.landedAt ?? null,
+    // A Director prep render: the plan row it is for, the fingerprint it
+    // lands under and its ticket (`chat.js filePrep`), so a sheet left
+    // rendering when the room closed is still filed on the plan.
+    ...(card.prep ? { prep: card.prep } : {}),
+    // A clip a Director run made: its row, fingerprint, ticket (the prompt
+    // id), reserved handle and the plan it was run from, so a chat reopened
+    // later lands it from the run file rather than from the queue's history
+    // (`chat.js catchUp`).
+    ...(card.run ? { run: card.run } : {}),
   };
 }
 
@@ -144,7 +175,8 @@ function packMessage(message) {
     // The turn it was said on, so a reopened chat can be cut back to it —
     // the ledger's lines carry the same number.
     return { role: "user", text: message.text ?? "", attached: message.attached ?? [],
-             ...(message.turn ? { turn: message.turn } : {}) };
+             ...(message.turn ? { turn: message.turn } : {}),
+             ...(message.brief ? { brief: true } : {}) };
   }
   return {
     role: "assistant",
@@ -152,11 +184,67 @@ function packMessage(message) {
     ...(message.bad ? { bad: true } : {}),
     ...(message.action ? { action: message.action } : {}),
     ...(message.card ? { card: packCard(message.card) } : {}),
+    ...(message.plan?.doc ? { plan: packPlan(message.plan) } : {}),
+    ...(message.planAsk ? { planAsk: { brief: String(message.planAsk.brief ?? "") } } : {}),
+    ...(message.prep ? { prep: message.prep } : {}),
+    ...(message.runRow ? { runRow: message.runRow } : {}),
+    ...(message.runDone ? { runDone: true } : {}),
   };
 }
 
+/** A plan card's fields worth keeping: the document and the doubts planning
+ *  left on it. An edit on its way to the server is the moment's, and the
+ *  sentence a refused one was said in is about a change that never landed. */
+function packPlan(plan) {
+  return { doc: plan.doc, warnings: Array.isArray(plan.warnings) ? plan.warnings : [] };
+}
+
+/** A split, with every version it keeps (`chat.js`, "versions"). The one on
+ *  screen is the live conversation and is written there; its slot stays null. */
+function packFork(fork) {
+  return {
+    index: fork.index,
+    at: fork.at,
+    versions: fork.versions.map((version) => version && {
+      messages: version.messages.filter((message) => !message.local).map(packMessage),
+      ledger: version.ledger ?? [],
+      strip: version.strip ?? [],
+      turn: version.turn ?? 0,
+      ...(version.piece ? { piece: packPiece(version.piece) } : {}),
+      forks: (version.forks ?? []).map(packFork),
+    }),
+  };
+}
+
+/** A split back into the room's shape. A file that has a split in it has
+ *  nothing odd about it otherwise: a fork that does not parse is dropped,
+ *  which loses its other versions and nothing on screen. */
+function unpackForks(forks) {
+  return (Array.isArray(forks) ? forks : [])
+    .filter((fork) => Number.isInteger(fork?.index) && Array.isArray(fork.versions)
+                      && Number.isInteger(fork.at) && fork.versions[fork.at] === null)
+    .map((fork) => ({
+      index: fork.index,
+      at: fork.at,
+      versions: fork.versions.map((version) => version && {
+        messages: unpackMessages(version.messages),
+        ledger: Array.isArray(version.ledger) ? version.ledger : [],
+        strip: Array.isArray(version.strip) ? version.strip : [],
+        turn: Number.isFinite(version.turn) ? version.turn : 0,
+        ...(version.piece ? { piece: unpackPiece(version.piece) } : {}),
+        forks: unpackForks(version.forks),
+      }),
+    }));
+}
+
+function unpackMessages(messages) {
+  return (Array.isArray(messages) ? messages : [])
+    .map((message) => ({ ...message, card: message.card ? { ...message.card } : undefined,
+                         plan: message.plan?.doc ? packPlan(message.plan) : undefined }));
+}
+
 /**
- * The conversation as a file. -> `{version, messages, ledger, counts, turn}`.
+ * The conversation as a file. -> `{version, messages, ledger, counts, turn, forks}`.
  *
  * The room's own bubbles — the first run's three questions — are marked
  * `local` and left out: they were the room's, not the conversation's, and
@@ -176,23 +264,33 @@ export function pack(state) {
     // Nothing else of a piece is the conversation's — the family, the row and
     // the stack are assembled at render time from the rail and the pins.
     piece: packPiece(state.piece),
+    forks: (state.forks ?? []).map(packFork),
   };
 }
 
 /** The two things a chat's piece keeps. */
 export function packPiece(piece) {
+  const translations = captureTranslationData(piece) ?? piece?.translation_ui;
   return {
+    ...speechRangeData(piece),
     subjects: Array.isArray(piece?.subjects) ? piece.subjects : [],
     assets: Array.isArray(piece?.assets) ? piece.assets : [],
+    ...(translations ? { translation_ui: JSON.parse(JSON.stringify(translations)) } : {}),
   };
+}
+
+export function unpackPiece(saved) {
+  const piece = packPiece(saved);
+  restoreTranslationData(piece, piece.translation_ui);
+  return piece;
 }
 
 /** A file back into the room's shape. Cards come back without their
  *  listeners; `chat.js` settles any that were left mid-render. */
 export function unpack(body) {
-  const messages = (Array.isArray(body?.messages) ? body.messages : [])
-    .map((message) => ({ ...message, card: message.card ? { ...message.card } : undefined }));
+  const messages = unpackMessages(body?.messages);
   const ledger = Array.isArray(body?.ledger) ? body.ledger : [];
+  const piece = unpackPiece(body?.piece);
   return {
     messages,
     ledger,
@@ -203,7 +301,8 @@ export function unpack(body) {
     turn: Math.max(Number.isFinite(body?.turn) ? body.turn : 0,
       ...messages.map((message) => Number.isFinite(message.turn) ? message.turn : 0),
       ...ledger.map((entry) => Number.isFinite(entry.turn) ? entry.turn : 0)),
-    piece: packPiece(body?.piece),
+    piece,
+    forks: unpackForks(body?.forks),
   };
 }
 
@@ -237,17 +336,11 @@ export async function loadChat(id) {
  */
 export async function saveChat(meta, state, now = Date.now()) {
   if (deleted.has(meta.id)) return null;
-  const pending = (writing.get(meta.id) ?? Promise.resolve()).catch(() => {}).then(async () => {
+  const line = await changeIndex(async () => {
     if (deleted.has(meta.id)) return null;
     return writeChat(meta, state, now);
   });
-  writing.set(meta.id, pending);
-  try {
-    const line = await pending;
-    return deleted.has(meta.id) ? null : line;
-  } finally {
-    if (writing.get(meta.id) === pending) writing.delete(meta.id);
-  }
+  return deleted.has(meta.id) ? null : line;
 }
 
 async function writeChat(meta, state, now) {
@@ -259,18 +352,22 @@ async function writeChat(meta, state, now) {
     renders: rendersIn(state),
     ...coverOf(state),
   };
+  const entries = (await listChats(true)).filter((entry) => entry.id !== meta.id);
   await writeUserData(BODY_FILE(meta.id), BODY_KEY(meta.id), pack(state));
-  const entries = (await listChats()).filter((entry) => entry.id !== meta.id);
   await writeIndex([line, ...entries]);
   return line;
 }
 
 /** A new name for a chat. The body is untouched: the title lives in the index
  *  alone, so renaming a forty-render conversation writes a few hundred bytes. */
-export async function renameChat(id, title) {
+export function renameChat(id, title) {
+  return changeIndex(() => renameChatNow(id, title));
+}
+
+async function renameChatNow(id, title) {
   const clean = String(title ?? "").replace(/\s+/g, " ").trim();
   if (!clean) return null;
-  const entries = await listChats();
+  const entries = await listChats(true);
   const line = entries.find((entry) => entry.id === id);
   if (!line) return null;
   line.title = clean;
@@ -280,12 +377,27 @@ export async function renameChat(id, title) {
 
 /** Gone from the shelf and the index. The renders stay: they are files in the
  *  output folder, and deleting a conversation about them is not deleting them. */
-export async function deleteChat(id) {
-  deleted.add(id);
-  await writing.get(id)?.catch(() => {});
-  await removeUserData(BODY_FILE(id), BODY_KEY(id));
-  const entries = (await listChats()).filter((entry) => entry.id !== id);
-  await writeIndex(entries);
+export function deleteChat(id) {
+  if (deleted.has(id)) return deleted.get(id) ?? Promise.resolve();
+  const removal = changeIndex(async () => {
+    try {
+      const entries = await listChats(true);
+      const remaining = entries.filter(entry => entry.id !== id);
+      if (remaining.length !== entries.length) await writeIndex(remaining);
+      try {
+        await removeUserData(BODY_FILE(id), BODY_KEY(id));
+      } catch (error) {
+        if (remaining.length !== entries.length) await writeIndex(entries);
+        throw error;
+      }
+      deleted.set(id, null);
+    } catch (error) {
+      deleted.delete(id);
+      throw error;
+    }
+  });
+  deleted.set(id, removal);
+  return removal;
 }
 
 // ---- the list's shape -------------------------------------------------------

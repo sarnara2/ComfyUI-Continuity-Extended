@@ -1,6 +1,19 @@
 // Tokens and the pre-stage root body.
 // No backticks or ${} anywhere in the CSS: each chunk is one template literal.
 export const css = `
+.mmc-diagnostic-trigger {
+  display: inline-grid; place-items: center; box-sizing: border-box; vertical-align: middle;
+  margin-inline-start: 6px; width: 22px; height: 22px; padding: 0;
+  border: 1px solid var(--mmc-line); border-radius: 50%; color: inherit;
+  background: var(--mmc-surface-2); cursor: pointer;
+}
+.mmc-diagnostic-trigger:hover { border-color: var(--mmc-accent); }
+.mmc-modal.mmc-diagnostic-dialog { box-sizing: border-box; width: min(640px, 95vw); height: auto; }
+.mmc-diagnostic-dialog pre {
+  margin: 0; padding: 12px 18px; max-height: min(50vh, 320px); overflow: auto;
+  white-space: pre-wrap; overflow-wrap: anywhere; font-size: calc(12px * var(--mmc-type));
+}
+.mmc-project-save:has(.mmc-diagnostic-trigger) { white-space: normal; overflow-wrap: anywhere; }
 /* Tokens live on :root, not .mmc-root: popovers and the picker portal to
    document.body, so anything scoped to the node body would leave them
    resolving to nothing.
@@ -345,4 +358,14 @@ export const css = `
   .mmc-spin { animation-duration: 0s; border-top-color: currentColor; opacity: .45; }
 }
 
+/* Copy buttons under a text on the back of a card, in the chat and on a
+   take alike. Quiet until wanted: the words are what the back is for. */
+.mmc-copy-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+.mmc-copy-door {
+  font: inherit; font-size: calc(11px * var(--mmc-type)); cursor: pointer;
+  padding: 3px 9px; border-radius: 999px; background: none;
+  color: var(--mmc-dim); border: 1px solid var(--mmc-line);
+}
+.mmc-copy-door:hover { color: var(--mmc-accent); border-color: var(--mmc-accent); }
+.mmc-copy-door:focus-visible { outline: 2px solid var(--mmc-accent); outline-offset: 2px; }
 `;

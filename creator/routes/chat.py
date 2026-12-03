@@ -47,10 +47,11 @@ import json
 import logging
 
 from aiohttp import web
+from PIL import Image, ImageOps
 
 from server import PromptServer
 
-from .. import chat, jobs, media, models as core_models, refine_local, refine_remote, refmod
+from .. import chat, director, jobs, media, models as core_models, refine_local, refine_remote, refmod
 from .. import refine_routes, refine_skill, server_routes, settings
 from ..families import manifest, refine, registry
 from ..guard import same_origin
@@ -66,6 +67,18 @@ log = logging.getLogger(__name__)
 
 _CARDS = {}
 _CARDS_KEEP = 4
+
+
+def _loras():
+    """The `loras` folder's listing — what `chat.edit_adapters` reads to know
+    whether a still family that reads pictures through an edit LoRA (Krea 2)
+    has one on this disk. Core's listing is cached by `folder_paths`."""
+    import folder_paths
+
+    try:
+        return folder_paths.get_filename_list("loras")
+    except Exception:  # noqa: BLE001 — an unconfigured folder is an empty one
+        return []
 
 
 def machine(still_family, video_family, weights, turbo=False, edit=None):
@@ -86,11 +99,12 @@ def machine(still_family, video_family, weights, turbo=False, edit=None):
     facts the card is made of, so anything that changes one of them changes the
     key. `turbo` is one of them: with the switch thrown the render loads the
     Turbo checkpoint instead of the ordinary one, so which files are missing is
-    a different answer. The listing is not in the key: a walk of the model
-    folders on every turn is the cost this cache exists to avoid, and
-    `settings.weights` moving is what a *picked* file changing looks like here.
+    a different answer. The LoRA listing is in the key because adding an edit
+    adapter changes what the room can do without moving a weight selection;
+    core caches that listing. The full checkpoint scan stays on cache misses.
     """
-    key = json.dumps([still_family, video_family, weights, bool(turbo), edit],
+    loras = _loras()
+    key = json.dumps([still_family, video_family, weights, bool(turbo), edit, loras],
                      sort_keys=True, default=str)
     held = _CARDS.get(key)
     if held is None:
@@ -100,10 +114,11 @@ def machine(still_family, video_family, weights, turbo=False, edit=None):
         held = {
             "card": chat.machine_card(still_family, video_family, catalog, available,
                                       weights, turbo=bool(turbo),
-                                      edit_family=picked["id"] if picked else None),
+                                      edit_family=picked["id"] if picked else None,
+                                      loras=loras),
             "edit_family": picked["id"] if picked else None,
             "still_pictures": chat.still_pictures(
-                manifest.describe(still_family), catalog),
+                manifest.describe(still_family), catalog, loras),
         }
         while len(_CARDS) >= _CARDS_KEEP:
             _CARDS.pop(next(iter(_CARDS)))
@@ -117,7 +132,7 @@ def machine(still_family, video_family, weights, turbo=False, edit=None):
 def _arch_of(family):
     """The pre-stage pill's name for a family, or None where it makes no stills.
 
-    "minimax" is H3's and is frozen in every saved blob, which is why the pill's
+    "minimax" is MiniMax H3 Image's and is frozen in every saved blob, which is why the pill's
     vocabulary and the registry's ids are not the same words — see
     `registry.STILL_ARCHES`. The rail arrives naming families, because that is
     what the machine card and the settings block are keyed by, so the mapping
@@ -143,13 +158,11 @@ def _rail(raw):
     can make. The room reads both families off the nodes on the canvas (the
     piece's family, the pre-stage's arch) and sends them here by name.
 
-    The still side is the *image* families and not every family that makes a
-    still. H3's still branch is a video generation with one latent frame decoded
-    as a picture, and its pre-stage blob is the Creator's own request under a
-    `minimax` block rather than the shared image shape — a second blob for this
-    room to patch, for a picture the video family can already be asked for
-    directly. So the rail offers the families that draw a picture outright, and
-    the room's own pill offers the same set.
+    The still side is the *image* families — every family that makes a still,
+    now that MiniMax's is MiniMax H3 Image's rather than a video generation
+    with one latent frame decoded under a blob of its own. The rail checks
+    against `IMAGE_FAMILIES` all the same, so a family that ever answers for
+    stills off a video render again stays out of a room that cannot patch it.
 
     `edit_family` is the room's *Edits* choice: the image family a cited
     picture is changed on when the still family cannot read one, or nothing
@@ -206,16 +219,16 @@ def _families_of(piece, still):
     for the node that was sent and not for whatever the rail last said.
 
     A pre-stage names an arch, and the room can only draw a picture through
-    an image arch: H3's still branch is a video generation under its own blob
-    (`_rail` says why), so a pre-stage left on it is refused here, in the
-    room's words, rather than built into the wrong compiler.
+    an image arch (`_rail` says why), so an arch that is not one is refused
+    here, in the room's words, rather than built into the wrong compiler.
+    "minimax" is MiniMax H3 Image's, and an image arch like the rest.
     """
     if not still:
         return {"video_family": piece.get("family")}
     family = registry.STILL_ARCHES.get(piece.get("arch"))
     if family not in registry.IMAGE_FAMILIES:
         raise chat.ActionError(
-            "the pre-stage is on MiniMax H3, whose still the room cannot ask "
+            "the pre-stage is on a model whose still the room cannot ask "
             "for. Pick an image model on it and ask again.")
     return {"still_family": family}
 
@@ -318,7 +331,7 @@ def _nodes():
             "MiniMaxH3Creator": creator_node.MiniMaxH3Creator}
 
 
-def _build(action, ledger, rail, stored, base, strip=None, cast=None):
+def _build(action, ledger, rail, stored, base, strip=None, cast=None, more=(), first=None):
     """The blocking half of a render: patch, fill, dry run, build the prompt.
 
     -> `{"piece": blob, "prompt": one-node prompt}`, or `{"problem": sentence}`.
@@ -339,6 +352,9 @@ def _build(action, ledger, rail, stored, base, strip=None, cast=None):
     canvas, and nothing here re-derives any of them. The room's gear is the
     node's own row over the same blob, so there is no second place they could
     have been set.
+
+    `more` and `first` are a Director run's: the shots rendered in the same
+    piece behind this one, and this shot's own handle (`chat.video_piece`).
 
     The patched blob goes back with the prompt id so the browser can hold it
     without patching a second copy of its own. Two implementations of the same
@@ -365,8 +381,10 @@ def _build(action, ledger, rail, stored, base, strip=None, cast=None):
     # clip every handle is a reference or the first frame, and the video
     # families read both.
     if still:
-        rail = {**rail, "still_pictures": chat.still_pictures(family, manifest.catalog())}
-    node_id, field, piece = chat.piece_of(action, ledger, rail, piece_in, strip, cast)
+        rail = {**rail, "still_pictures": chat.still_pictures(family, manifest.catalog(),
+                                                              _loras())}
+    node_id, field, piece = chat.piece_of(action, ledger, rail, piece_in, strip, cast,
+                                          more, first)
 
     if still:
         # Per-arch sub-blocks with one shared precision, which is the shape
@@ -377,6 +395,13 @@ def _build(action, ledger, rail, stored, base, strip=None, cast=None):
                            "dtype": (piece.get("models") or {}).get("dtype")
                                     or ((stored or {}).get(family["id"]) or {}).get("dtype")
                                     or "default"}
+        # The side's device pins, merged slot by slot over the machine's the way
+        # the video branch below merges them: `_picked` keeps filenames only.
+        # `own` is the node's side as it arrived, before `picked` replaced it.
+        devices = {**(((stored or {}).get(family["id"]) or {}).get("devices") or {}),
+                   **((own or {}).get("devices") or {})}
+        if devices:
+            piece["models"][piece["arch"]] = {**picked, "devices": devices}
     else:
         # Flat, and the whole block rather than the filenames alone:
         # `models.Weights.from_blob` reads the precision, the route and the
@@ -444,7 +469,7 @@ def _with_caption(action, caption, piece, still):
                                "would render on does not read one.")
     tidied = module.tidy(caption) if isinstance(caption, str) else None
     if tidied is None:
-        raise chat.ActionError("that action's caption is not a JSON object.")
+        raise chat.ActionError("that action's caption is not one its family reads.")
     return {**action, "caption": tidied}
 
 
@@ -491,6 +516,8 @@ async def chat_render(request):
         base = _base(body.get("base"), still)
         rail = _rail({**(body.get("rail") or {}), **_families_of(base[0], still)})
         action = _with_caption(action, (body.get("action") or {}).get("caption"), base[0], still)
+        # A run clip made again from its card keeps its hard cut.
+        action = chat.with_seam(action, body.get("action"))
     except chat.ActionError as problem:
         return web.json_response({"error": str(problem)}, status=400)
 
@@ -545,8 +572,13 @@ def _skill(block):
     return refine_skill.instructions(skill)
 
 
-def _ask(block, system, message):
+def _ask(block, system, message, schema=None, on_text=None, *, images=(), before_dispatch=None):
     """One generation on whichever backend the room is pointed at.
+
+    `schema` is a JSON Schema the reply should be an object of — Director's
+    planning calls send one (`routes/director.py`). Only the remote backend
+    can constrain decoding to it (`refine_remote.chat`); the in-process one
+    is never handed it, and the reader downstream is the same either way.
 
     The one place a reply is produced, which is where a native tool call will
     land when the runtime reports it: the same schema as the one tool, with
@@ -559,10 +591,25 @@ def _ask(block, system, message):
     reply is a line of plan *and then* an object, so a prefilled `{` would cut
     the plan off before it was written. `json_object` finds the brace either way.
     """
-    ask, _look = refine_routes._backend(block)
+    ask, look = refine_routes._backend(block)
+    device = str(block.get("device") or "").strip()
+    options = {}
+    if block.get("backend") != "remote" and device:
+        if device not in core_models.device_options():
+            raise refine.RefineError(
+                f"the selected local LLM device '{device}' is no longer available"
+            )
+        options["device"] = device
+    if schema and block.get("backend") == "remote":
+        options["schema"] = schema
+    if on_text is not None and block.get("backend") == "remote":
+        options["on_text"] = on_text
+    encoded = [look(image) for image in images]
+    if before_dispatch is not None:
+        before_dispatch()
     return ask(
         block.get("model") or "",
-        system, message, [],
+        system, message, encoded,
         # Choosing an action is a decision, not ideation: the default leans cold
         # so that "another one, bluer" stays a render rather than becoming a
         # conversation about one. The dial is still the user's.
@@ -573,6 +620,7 @@ def _ask(block, system, message):
         # reserves a KV cache of the prompt plus this.
         max_tokens=chat.reply_tokens(block.get("reply_tokens")),
         prefill="",
+        **options,
     )
 
 
@@ -602,25 +650,32 @@ def _magic(block, action, ledger, rail, cast):
     A second failure refuses the turn in that sentence rather than rendering
     the plain wrap the switch was thrown to replace.
 
-    The rail is the turn's own. A family with a magic prompt is sent no
-    picture and is never an edit family, so a still drawn on one is drawn on
-    the rail's still family and the rail already describes it.
+    The still's pictures go with it, in the order the render cites them —
+    on Ideogram there never are any; on Flux 3 Klein the caption is written
+    against them, as BFL's upsampler is.
     """
     module = _magic_module(action.get("arch"))
     if module is None:
         return None
     try:
         prose = chat.still_prose(action, ledger, rail, cast)
+        refs = chat.still_piece(action, ledger, rail, None, cast)["refs"]
     except chat.ActionError:
         # The render refuses this still in these same words, under the
         # model's own line; there is no caption to write for it.
         return None
-    ask, _look = refine_routes._backend(block)
+    ask, look = refine_routes._backend(block)
     keep = bool(block.get("magic_bboxes"))
-    message = module.user_message(prose, chat.still_aspect(action, rail))
+    pictures = tuple(ref["handle"] for ref in refs)
+    images = []
+    for ref in refs:
+        with Image.open(media.resolve(ref["filename"])) as image:
+            images.append(look(ImageOps.exif_transpose(image)))
+    system = module.system_prompt(pictures)
+    message = module.user_message(prose, chat.still_aspect(action, rail), pictures)
 
     def once(text):
-        return ask(block.get("model") or "", module.system_prompt(), text, [],
+        return ask(block.get("model") or "", system, text, images,
                    temperature=module.TEMPERATURE, seed=block.get("seed", -1),
                    max_tokens=refine.reply_tokens(block.get("max_tokens")))
 
@@ -712,7 +767,8 @@ def _run(body):
     edits = chat.changes_pictures(rail)
     system = chat.system_prompt(_skill(block), verbosity=block.get("verbosity"),
                                 edits=edits)
-    message = chat.context(messages, ledger, card, strip=strip, cast=cast, edits=edits)
+    message = chat.context(messages, ledger, card, strip=strip, cast=cast,
+                           edits=edits, aspect=rail.get("aspect"))
     asked = _last_user(messages)
 
     raw = _ask(block, system, message)
@@ -730,12 +786,56 @@ def _run(body):
         if verdict["act"] != chat.ACT_RENDER:
             log.debug("chat turn re-ask did not render; shown as prose")
 
+    # A structurally valid answer can still ignore rich verbosity by echoing a
+    # short user request. Give it one focused correction, but never do this for
+    # image edits: an edit prompt is intentionally a compact delta.
+    if quoted is None and verdict["act"] == chat.ACT_RENDER \
+            and chat.needs_rich_expansion(verdict["action"], asked,
+                                          block.get("verbosity"), edits, ledger):
+        quoted = chat.RICH_EXPANSION
+        log.debug("chat turn re-asked for rich expansion")
+        raw = _ask(block, system, chat.reask(message, raw, quoted))
+        verdict = chat.judge(raw, ledger, asked, second=True, strip=on_strip, cast=names)
+
     out = {"say": verdict.get("say") or "", "raw": raw}
     if quoted:
         out["reask"] = quoted
     if verdict["act"] == chat.ACT_RENDER:
         out["action"] = _stamp(block, verdict["action"], ledger, rail, cast)
+        # A fresh clip longer than one shot holds well, or a request for
+        # several shots, is *offered* as a piece (§5.1 of the spec): the clip
+        # renders as asked, and the turn says why a plan might serve better.
+        # It used to be planned instead, by itself, and that made the plain
+        # chat — the refiner, with the Plan switch off — start a project when
+        # the person only wanted their prompt written and rendered. The Plan
+        # switch is the way in; this is a door beside the clip, not a turn
+        # taken for them. Code decides, on the model's own reading of the
+        # request, so "make it 20 seconds" about a clip stays that clip.
+        ceiling = _ceiling(rail)
+        why = director.wants_plan(out["action"], asked, ceiling)
+        # A fresh clip is as long as the person said, where they said, over
+        # what the model wrote — the same rule a brief's length follows. A
+        # small model asked for "one continuous 40 second shot" writes ten.
+        said = director.asked_seconds(asked)
+        fresh = not (out["action"].get("after") or out["action"].get("replaces"))
+        if out["action"]["kind"] == chat.KIND_VIDEO and fresh and said:
+            out["action"] = {**out["action"], "seconds": said}
+        # Past what the family renders, the clip is as long as it can be, and
+        # the offer says so.
+        seconds = out["action"].get("seconds")
+        if out["action"]["kind"] == chat.KIND_VIDEO and ceiling and seconds and seconds > ceiling:
+            out["action"] = {**out["action"], "seconds": ceiling}
+        if why:
+            out["plan"] = why
+            if ceiling:
+                out["ceiling"] = ceiling
     return out
+
+
+def _ceiling(rail):
+    """The longest clip the rail's video family renders, in seconds, or None."""
+    described = manifest.describe(rail.get("video_family")) or {}
+    return ((described.get("canvas") or {}).get("frames") or {}).get("max_seconds")
 
 
 def _stamp_rail(block):

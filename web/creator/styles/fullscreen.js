@@ -17,7 +17,7 @@ export const css = `
 }
 
 /* Everything ComfyUI's menu used to hold that this still needs, which is less
-   than it sounds: the piece's name, which view you are in, and the way back.
+   than it sounds: the piece's name, the project chooser, and the way back.
    Gallery and Settings are already in the body's rail and are not repeated. */
 .mmc-fs-bar {
   flex: none; min-height: 54px; display: flex; align-items: center; gap: 12px;
@@ -61,27 +61,24 @@ export const css = `
 .mmc-fs-piece { font-size: calc(13px * var(--mmc-type)); color: var(--mmc-dim); }
 .mmc-fs-gap { flex: 1; }
 
-/* Simple or Full, as one control rather than two: they are two answers to one
-   question, and a pair of loose buttons would have read as two features. */
-.mmc-fs-views {
-  display: flex; padding: 2px; gap: 2px; border-radius: 14px;
-  background: var(--mmc-surface); border: 1px solid var(--mmc-line);
-}
-.mmc-fs-view {
-  height: calc(24px * var(--mmc-type)); padding: 0 13px; border-radius: 12px; border: 0; background: none;
-  color: var(--mmc-dim); font-family: inherit; font-size: calc(12px * var(--mmc-type)); cursor: pointer;
-}
-.mmc-fs-view:hover { color: var(--mmc-text); }
-.mmc-fs-view[aria-pressed="true"] { background: var(--mmc-surface-3); color: var(--mmc-text); }
-.mmc-fs-view:focus-visible { outline: 2px solid var(--mmc-accent); outline-offset: -2px; }
-
-.mmc-fs-exit {
+:is(.mmc-fs-exit, .mmc-fs-project-back, .mmc-fs-project-select) {
   display: flex; align-items: center; gap: 7px; height: calc(30px * var(--mmc-type)); padding: 0 11px;
   border-radius: 15px; background: none; border: 1px solid transparent;
   color: var(--mmc-dim); font-size: calc(12px * var(--mmc-type)); font-family: inherit; cursor: pointer;
 }
-.mmc-fs-exit:hover { background: var(--mmc-surface-2); border-color: var(--mmc-line); color: var(--mmc-text); }
-.mmc-fs-exit svg { stroke: currentColor; fill: none; stroke-width: 1.6; }
+:is(.mmc-fs-exit, .mmc-fs-project-back, .mmc-fs-project-select):hover { background: var(--mmc-surface-2); border-color: var(--mmc-line); color: var(--mmc-text); }
+:is(.mmc-fs-exit, .mmc-fs-project-select) svg { stroke: currentColor; fill: none; stroke-width: 1.6; }
+.mmc-fs-project-back[hidden], .mmc-fs-project-select[hidden] { display: none; }
+.mmc-fs-project-select:disabled { opacity: .5; cursor: wait; }
+.mmc-fs-project-select { white-space: nowrap; }
+.mmc-fs-project-select:focus-visible { outline: 1px solid var(--mmc-accent); }
+.mmc-fs-video-busy .mmc-fs-video-action { display: none; }
+.mmc-fs-video-action {
+  cursor: pointer; color: var(--mmc-text);
+  border-color: color-mix(in srgb, var(--mmc-accent) 34%, var(--mmc-line));
+}
+.mmc-fs-video-action:hover, .mmc-fs-video-action:focus-visible { border-color: var(--mmc-accent); color: var(--mmc-accent); }
+.mmc-fs-project-back .mmc-fs-back-arrow { display: inline; font-size: 15px; }
 
 /* --- the desk ------------------------------------------------------------- */
 /*
@@ -96,8 +93,7 @@ export const css = `
   min-height: 0; gap: 14px; padding: 14px;
   /* Panned rather than clipped once even the floors do not fit. */
   overflow: auto hidden;
-  /* Cards on a ground, centred on it — the same thing the simple view does with
-     one card, done with three regions. Stretched to the window they were three
+  /* The panels stay centred instead of stretching into three
      columns of controls with a few hundred pixels of nothing distributed
      somewhere inside each: into the writing well, which made it a black box the
      height of the screen, or under the last row, which made it a hole above
@@ -129,7 +125,7 @@ export const css = `
    one thing that runs them, so on a shared bottom edge the two buttons are a
    line — slack left under the shorter one would have hung its Render still in
    the middle of a card with a hole beneath it. */
-.mmc-fs:not(.simple) .mmc-fs-runrow { margin-top: auto; }
+.mmc-fs .mmc-fs-runrow { margin-top: auto; }
 
 /* The column the body lives in. A measure rather than a share of the window: a
    prompt line that runs the full width of a 32-inch screen is a prompt nobody
@@ -137,13 +133,21 @@ export const css = `
    a row of pills were being wrapped into three rows to leave room for a dock
    that, before the first render, has one rectangle in it. */
 .mmc-fs-col {
-  width: clamp(600px, 40vw, 820px); display: flex; flex-direction: column;
+  --mmc-fs-col-measure: clamp(600px, 40vw, 820px);
+  width: var(--mmc-fs-col-measure); display: flex; flex-direction: column;
   /* Shrinkable, down to a floor. The measure is what the column wants; on a
      window with no room for all three regions at once it is the picture that was
      paying for it, squeezed to a thumbnail beside two cards at full size. */
   flex: 0 1 auto; min-width: 500px;
   min-height: 0; max-height: 100%; border-radius: 22px;
   background: var(--mmc-surface); border: 1px solid var(--mmc-line);
+}
+/* Use spare desktop width once the reel has reached its cap. The reserve
+   covers the 860px reel, its padding, the body gutters and the desk gap. */
+@media (min-width: 1161px) {
+  .mmc-fs .mmc-fs-desk:not(:has(> .mmc-fs-pre.on)) > .mmc-fs-col {
+    width: max(var(--mmc-fs-col-measure), min(900px, calc(100vw - 940px)));
+  }
 }
 /* The wrapper between the card and the body it is showing. It exists so the
    step change has something stable to turn — the body itself is replaced by the
@@ -174,9 +178,71 @@ export const css = `
   flex: 0 1 auto; min-width: 340px;
   min-height: 0; max-height: 100%; border-radius: 22px;
   background: var(--mmc-tint); border: 1px solid var(--mmc-line);
+  overflow: hidden auto; scrollbar-width: thin;
 }
 .mmc-fs-pre.on { display: flex; }
-.mmc-fs-pre > .mmc-prestage-host, .mmc-fs-pre > .mmc-root { flex: 0 1 auto; min-height: 0; }
+.mmc-fs-desk-split { display: none; }
+@media (min-width: 901px) {
+  .mmc-fs:not(.mmc-fs-project-home) .mmc-fs-desk.paired {
+    --mmc-fs-pre-default: clamp(360px, 24vw, 460px);
+    --mmc-fs-strip-default: clamp(600px, 40vw, 820px);
+    --mmc-fs-strip-min: 500px;
+    --mmc-fs-split-hit: 24px;
+    width: min(100%, calc(var(--mmc-fs-pre-default) + var(--mmc-fs-strip-default) + var(--mmc-fs-split-hit)));
+    min-width: calc(340px + var(--mmc-fs-strip-min) + var(--mmc-fs-split-hit));
+    column-gap: 0;
+  }
+  .mmc-fs:not(.mmc-fs-project-home) .mmc-fs-desk.paired > .mmc-fs-pre {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: clamp(340px, var(--mmc-fs-pre-width, var(--mmc-fs-pre-default)),
+      calc(100% - var(--mmc-fs-strip-min) - var(--mmc-fs-split-hit)));
+  }
+  .mmc-fs:not(.mmc-fs-project-home) .mmc-fs-desk.paired > .mmc-fs-col {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-width: var(--mmc-fs-strip-min);
+    width: auto;
+  }
+  .mmc-fs:not(.mmc-fs-project-home) .mmc-fs-desk.paired > .mmc-fs-desk-split {
+    display: block;
+    flex: 0 0 var(--mmc-fs-split-hit);
+    position: relative;
+    cursor: col-resize;
+    touch-action: none;
+    border-radius: 5px;
+  }
+  .mmc-fs-desk-split::before {
+    content: "";
+    position: absolute;
+    inset-block: 10px;
+    inset-inline-start: calc(50% - .5px);
+    width: 1px;
+    background: var(--mmc-line-2);
+  }
+  .mmc-fs-desk-split:is(:hover, :focus-visible, .dragging)::before {
+    background: var(--mmc-accent);
+    box-shadow: 0 0 7px color-mix(in srgb, var(--mmc-accent) 40%, transparent);
+  }
+  .mmc-fs-desk-split:focus-visible {
+    outline: 1px solid var(--mmc-accent);
+    outline-offset: -4px;
+  }
+}
+.mmc-fs-pre > .mmc-prestage-host,
+.mmc-fs .mmc-fs-pre > .mmc-prestage-host > .mmc-prestage {
+  flex: 1 0 auto; height: auto; overflow: visible;
+}
+/* The paired shot can be taller than the still. Give that extra height to
+   the editable field; long text scrolls within the field as usual. */
+.mmc-fs .mmc-fs-pre .mmc-prestage > .mmc-panel,
+.mmc-fs .mmc-fs-pre .mmc-prestage .mmc-well > .mmc-refined,
+.mmc-fs .mmc-fs-pre .mmc-prestage .mmc-refined > .mmc-refined-result {
+  flex: 1 0 auto;
+}
+.mmc-fs .mmc-fs-pre .mmc-prestage .mmc-well .mmc-prompt {
+  contain: size; max-height: none;
+}
 
 /* --- what each column is -------------------------------------------------- */
 /*
@@ -195,8 +261,8 @@ export const css = `
   font-size: calc(11px * var(--mmc-type)); font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
   color: var(--mmc-off);
 }
-/* The simple view has one column and the step switch says what is in it. */
-.mmc-fs.simple .mmc-fs-head { display: none; }
+.mmc-fs-col:has(> .mmc-fs-face > .mmc-root > .mmc-project-strip) > .mmc-fs-head { display: none; }
+.mmc-fs .mmc-root.hosting > .mmc-project-strip { padding: 16px 16px 0; }
 /* Quieter than the shot beside it, in the two ways a column can be quieter:
    smaller tools and less contrast. Nothing is hidden — this is still the node's
    whole face — it just stops competing for the eye. */
@@ -206,75 +272,6 @@ export const css = `
 .mmc-fs-pre .mmc-tool svg { width: 18px; height: 18px; }
 .mmc-fs-pre .mmc-root { opacity: .82; transition: opacity .15s ease; }
 .mmc-fs-pre:hover .mmc-root, .mmc-fs-pre:focus-within .mmc-root { opacity: 1; }
-
-/* --- which half of the pair the card is showing --------------------------- */
-/*
- * Tabs at the top of the card, and only in the simple view, where the pre-stage
- * is a step rather than a column. The bar's Simple/Full switch is about the
- * window; this is about the work, so it lives on the thing the work is in.
- *
- * The same segmented shape as that switch, deliberately: both answer "which of
- * two", and giving them two different shapes would have made the reader learn
- * the control twice. Wider, because it is the card's own heading rather than a
- * corner of the chrome.
- */
-.mmc-fs-stepbar {
-  flex: none; display: flex; gap: 2px; padding: 2px; align-self: center;
-  border-radius: 15px; background: var(--mmc-bg); border: 1px solid var(--mmc-line);
-  position: relative;
-}
-.mmc-fs-step {
-  height: calc(26px * var(--mmc-type)); padding: 0 18px; border-radius: 13px; border: 0; background: none;
-  color: var(--mmc-dim); font-family: inherit; font-size: calc(12px * var(--mmc-type)); cursor: pointer;
-  position: relative;   /* over the ink, which is painted behind the words */
-}
-.mmc-fs-step:hover { color: var(--mmc-text); }
-.mmc-fs-step[aria-pressed="true"] { color: var(--mmc-text); }
-/*
- * The lit segment, travelling. It used to be a background on whichever button
- * was pressed, which meant the switch had no motion of its own: the card was
- * replaced and the highlight was somewhere else, two changes in the same frame
- * with nothing joining them. One element that slides is the join — and it is
- * the only thing on the card that survives the switch, so it is what the eye
- * holds on to while everything under it is dealt back in.
- *
- * Sized and placed from fullscreen.js rather than in fractions: the segments
- * are the width of their own words, and those words are translated.
- */
-.mmc-fs-step-ink {
-  position: absolute; top: 2px; bottom: 2px; left: 0; width: 0;
-  border-radius: 13px; background: var(--mmc-surface-3); pointer-events: none;
-}
-/* Only once it has been placed. A pill that slid in from the left edge on open
-   would announce a switch nobody made. */
-.mmc-fs-step-ink.travels {
-  transition: transform .3s cubic-bezier(.32, .72, 0, 1),
-              width .3s cubic-bezier(.32, .72, 0, 1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .mmc-fs-step-ink.travels { transition: none; }
-}
-.mmc-fs-step:focus-visible { outline: 2px solid var(--mmc-accent); outline-offset: -2px; }
-/* A segment holds its name and nothing else. It carried an × that took the
-   pre-stage back out of the graph, on the grounds that the step you are standing
-   on is the safe place for it; the safer reading is that a switch switches. In
-   this view you are on one step or the other, and removing the node is the
-   desk's — the toggle in the shot's own row, which the desk still draws. */
-.mmc-fs-step { display: flex; align-items: center; }
-
-/* The way in, inside. Both faces grow a control that opens the shell — the rail
-   tile on a shot, the pill on a strip — and in here the same door is already in
-   the corner, saying "Back to the graph" from the other side. */
-.mmc-fs .mmc-tool-expand, .mmc-fs .mmc-fs-enter { display: none; }
-
-/* The pill that used to spawn and remove the pre-stage, in the shot's own row.
-   The switch above does both now, and a second control over one node was a
-   second place to look for it. Still drawn on the desk, which has no switch. */
-.mmc-fs.simple .mmc-prestage-toggle { display: none; }
-/* The desk shows both halves at once and has no step to be on, so the switch is
-   hidden there by fullscreen.js rather than by a rule here — but the card still
-   has to close the gap it left. */
-.mmc-fs.simple .mmc-fs-col > .mmc-fs-stepbar { margin-bottom: 14px; }
 
 /* --- the writing well ----------------------------------------------------- */
 /*
@@ -301,12 +298,12 @@ export const css = `
    empty box with a placeholder in one corner of it. This is a writing surface
    with room for a paragraph; it grows with what is typed into it, up to the cap
    at the foot of this file, and the card grows with it. */
-.mmc-fs:not(.simple) .mmc-panel { flex: none; }
-.mmc-fs:not(.simple) .mmc-prompt { min-height: 220px; }
+.mmc-fs .mmc-panel { flex: none; }
+.mmc-fs .mmc-prompt { min-height: 220px; }
 /* And once the card outgrows the window — a cast, a shelf of references and a
    long prompt will — the body scrolls inside it rather than being cut off by the
    overflow the node face needs. Render is outside the body, so it stays put. */
-.mmc-fs:not(.simple) .mmc-root:not(.hosting) { overflow-y: auto; }
+.mmc-fs .mmc-root:not(.hosting) { overflow-y: auto; }
 
 /* Smaller tiles than the node face draws. On a node the rail is most of the
    width and 56px is the only size that reads; in a column with a picture beside
@@ -342,6 +339,15 @@ export const css = `
 }
 .mmc-fs .mmc-rail-group { display: contents; margin-left: 0; }
 .mmc-fs .mmc-tool { width: 100%; line-height: 1.25; text-align: center; }
+.mmc-fs .mmc-rail.mmc-project-rail { display: flex; gap: 10px 0; container-type: inline-size; }
+.mmc-fs .mmc-project-rail > .mmc-project-tools { display: flex; margin-inline-start: auto; }
+.mmc-fs .mmc-project-rail .mmc-tool {
+  width: 76px; word-break: keep-all; overflow-wrap: anywhere;
+}
+.mmc-fs .mmc-project-tools { gap: 0; }
+@container (max-width: 607px) {
+  .mmc-fs .mmc-project-rail .mmc-tool { width: 70px; font-size: 11px; }
+}
 
 /* And the same is true of the row under the prompt. A pill row on a node face
    ends with the route badge held against the far edge, because a face is wide,
@@ -349,8 +355,7 @@ export const css = `
    neither: every row in here wraps, and an auto margin on a wrapped line pushes
    whatever landed on it to the right — which is a card with a tidy left edge, a
    hole in the middle of its last row, and one lit readout out on its own against
-   the right-hand rule. Flowing left, the row reads as one paragraph of controls.
-   The simple view centres the same row instead; see its own section. */
+   the right-hand rule. Flowing left, the row reads as one paragraph of controls. */
 .mmc-fs .mmc-pills-tail { margin-left: 0; }
 
 /* The sampler's numbers, ruled off from the shot's. Same pills, same colours;
@@ -396,7 +401,7 @@ export const css = `
 .mmc-fs-reel {
   /* A floor, so the picture is never the region that gives everything up: the
      cards shrink to their own floors first. Below the width where all three
-     floors fit, the desk pans — a window that narrow wants the simple view. */
+     floors fit, the desk and preview stack vertically. */
   flex: 1 1 0; min-width: 260px; min-height: 0; max-width: 860px;
   /* The one region that still takes the whole height: the cards are as tall as
      their controls, a picture is as tall as there is room for. */
@@ -521,84 +526,47 @@ export const css = `
   container-type: size;
 }
 .mmc-fs-still { display: none; }
-.mmc-fs-still.showing { display: flex; flex: none; padding: 14px 14px 0; }
-/* Docked, the stage is sized by its column rather than scaled with the canvas.
-   The card's own rules size the media off its *height* alone — right on a
-   satellite, whose height is the node's and whose width the picture decides,
-   and wrong in a column, where a landscape render scaled to the full height is
-   wider than the column and the card's overflow:hidden cuts its sides off.
-   Here the media is contained by both edges and the card takes its *shape* from
-   what is inside it — its shape, and no longer its size. It used to take both,
-   which is a different rule that agreed with this one for as long as every
-   picture was bigger than the dock: width auto against a contained image is the
-   image's own pixels, and a latent2rgb preview is the latent, 30x17 on an LTX
-   canvas. The full-size frame the dock holds until a picture lands would hand
-   over to a postage stamp adrift in the middle of the column.
-
-   Both maxima carry the plate scale, which is what the corner grip sets: one
-   number, applied to the box rather than to the element, so the picture keeps
-   its aspect and stays centred while it changes size. */
-/* One room, one elevation. The plate carried "0 8px 30px" — a shadow written for
-   a card floating over the canvas at graph scale — while the writing card beside
-   it carries "0 24px 64px", so the two objects in the window sat at two
-   different heights above the same ground. Matched, and a radius to go with it:
-   the picture and the card are the pair this view is made of. */
-.mmc-fs-dock .mmc-stage {
-  max-width: calc(100% * var(--mmc-plate-scale, 1));
-  max-height: calc(100% * var(--mmc-plate-scale, 1));
-  width: auto; height: auto;
-  /* The shape of what is in it, measured off the media and handed over by
-     Stage.setAspect — see there for why CSS cannot work this out for itself.
-     Without it a portrait render sat in the middle of a card as wide as the
-     file, letterboxed by its own frame. "auto" until the media has loaded,
-     which is the same thing as no constraint. */
-  aspect-ratio: var(--mmc-media-ar, auto);
-  /* The 240px floor is the card's answer to having no media at all — the
-     slate, which sizes itself — and it is the wrong answer for a narrow
-     portrait render, which has media and a shape of its own. */
-  min-width: 0;
+.mmc-fs-still.showing {
+  --mmc-pre-media-cap: min(240px, 32vh);
+  display: flex; flex: none; justify-content: center;
+  margin: 0 14px 14px; padding-top: 12px; border-top: 1px solid var(--mmc-line);
+}
+/* Set width from the media and the dock alone. The footer's wrapped height
+   only affects the height budget, so wrapping cannot feed back into width. */
+.mmc-fs-dock > .mmc-stage {
+  --mmc-dock-ratio: var(--mmc-media-arn, var(--mmc-fs-frame-arn, 1.777778));
+  --mmc-dock-width: min(calc(100cqw * var(--mmc-plate-scale, 1)),
+    calc(100cqh * var(--mmc-plate-scale, 1) * var(--mmc-dock-ratio) + 2px));
+  box-sizing: border-box; min-width: 0; max-width: 100%; max-height: 100%;
   border-radius: 18px; box-shadow: 0 24px 64px var(--mmc-shadow-soft);
 }
-/* Once the media has been measured, the card is the largest box of that shape
-   the dock will hold: the width it wants is the column's, unless the height that
-   implies is taller than the column, in which case the height decides and the
-   width follows it. That is the arithmetic the ratio alone cannot do, which is
-   why Stage.setAspect hands over the number as well. Both bounds carry the plate
-   scale — the grip's one number — and the maxima above stay as the guard for the
-   moment between the picture arriving and being measured. */
-.mmc-fs-dock .mmc-stage[data-sized] {
-  width: min(calc(100cqw * var(--mmc-plate-scale, 1)),
-             calc(100cqh * var(--mmc-plate-scale, 1) * var(--mmc-media-arn, 1)));
-  height: auto;
-}
-/* The slate in the column: as tall as its reading, not the column, so the
-   lead line sits with its reasons rather than a screen's height above them. */
-.mmc-fs-dock .mmc-stage[data-state="failed"] {
-  min-width: 300px; max-width: min(460px, 100%); height: auto; max-height: 100%;
-}
-.mmc-fs-still .mmc-stage { max-width: 100%; max-height: 66vh; }
-/* A finished clip's width must not depend on its wrapping footer height.
-   Subtracting the footer before deriving width creates a feedback loop on a
-   short portrait plate: narrower card, taller footer, narrower card again.
-   Pick a stable width from the room and picture, with a readable text-scaled
-   floor capped by the room. Only then spend the remaining height on media.
-   The whole picture remains visible through contain; narrow portrait clips
-   may gain side letterboxing so their clocks and transport remain usable. */
-.mmc-fs-dock .mmc-stage[data-state="done"][data-media="video"][data-sized] {
-  --mmc-finished-width: min(calc(100cqw * var(--mmc-plate-scale, 1)),
-    max(calc(240px * var(--mmc-type)), calc(100cqh * var(--mmc-plate-scale, 1) * var(--mmc-media-arn, 1))));
-  width: var(--mmc-finished-width);
-  height: min(calc(100cqh * var(--mmc-plate-scale, 1)),
-    calc((var(--mmc-finished-width) - 2px) / var(--mmc-media-arn, 1) + var(--mmc-stage-footer-height, 0px) + 2px));
+.mmc-fs-dock > .mmc-stage:not([data-state="failed"]) {
+  width: var(--mmc-dock-width);
+  height: min(100cqh, calc(max(0px, var(--mmc-dock-width) - 2px) / var(--mmc-dock-ratio)
+    + var(--mmc-stage-footer-height, 0px) + 2px));
   aspect-ratio: auto;
 }
-.mmc-fs-still .mmc-stage[data-state="done"][data-media="video"][data-sized] {
-  width: min(100%, max(calc(240px * var(--mmc-type)), calc(66vh * var(--mmc-media-arn, 1))));
-  height: 66vh; aspect-ratio: auto;
+.mmc-fs-dock > .mmc-stage > .mmc-stage-readout {
+  max-height: max(0px, calc(100cqh - 40px)); overflow-y: auto;
 }
-.mmc-fs-dock .mmc-stage[data-state="done"][data-media="video"] > .mmc-stage-media,
-.mmc-fs-still .mmc-stage[data-state="done"][data-media="video"] > .mmc-stage-media {
-  flex: 1 1 0; height: 0; min-height: 0; aspect-ratio: auto;
+.mmc-fs-dock > .mmc-stage:not([data-state="failed"]) > .mmc-stage-media {
+  flex: 1 1 0; height: 0;
+}
+.mmc-fs-dock > .mmc-stage[data-state="failed"] {
+  width: min(460px, 100%); min-width: 0; height: auto;
+}
+.mmc-fs-still > .mmc-stage { min-width: 0; max-width: 100%; height: auto; }
+.mmc-fs-still > .mmc-stage[data-sized]:not([data-state="failed"]) {
+  width: min(100%, calc(var(--mmc-pre-media-cap) * var(--mmc-media-arn, 1)));
+}
+.mmc-fs-still .mmc-stage:not([data-state="failed"]) > .mmc-stage-media {
+  flex: none; min-height: 0; max-height: var(--mmc-pre-media-cap); overflow: hidden;
+}
+.mmc-fs-still .mmc-stage[data-sized]:not([data-state="failed"]) > .mmc-stage-media {
+  position: relative; width: 100%; aspect-ratio: var(--mmc-media-ar);
+}
+.mmc-fs-still .mmc-stage[data-sized] > .mmc-stage-media > :is(.mmc-stage-img, .mmc-stage-video) {
+  position: absolute; inset: 0;
 }
 
 /* --- an earlier take, on the picture --------------------------------------- */
@@ -689,6 +657,57 @@ export const css = `
 .mmc-fs-review-back:hover { background: var(--mmc-scrim-3); }
 .mmc-fs-review-back:focus-visible { outline: 2px solid var(--mmc-accent); outline-offset: 2px; }
 
+/* The one control on a take: top right, on a scrim, turns the card over to
+   what made it. The chat's own button, drawn here because the take is this
+   window's card rather than the room's. */
+.mmc-fs-flip {
+  position: absolute; top: 10px; right: 10px; z-index: 3;
+  width: 30px; height: 30px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--mmc-scrim-2); border: 1px solid var(--mmc-edge); color: var(--mmc-text);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.mmc-fs-flip:hover { color: var(--mmc-accent); border-color: var(--mmc-accent); }
+.mmc-fs-flip:focus-visible { outline: 2px solid var(--mmc-accent); outline-offset: 2px; }
+.mmc-fs-flip svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* The back: the whole card, readout and all, so a turned take is one surface.
+   Laid out by the chat's slate rules; only where it sits is said here. */
+.mmc-fs-slate { position: absolute; inset: 0; z-index: 2; display: none; height: auto; }
+.mmc-overlay.mmc-render-source-overlay {
+  padding: 8px; overflow: auto; align-items: safe center; overscroll-behavior: contain;
+}
+.mmc-modal.mmc-render-source-dialog {
+  width: min(440px, calc(100% - 24px)); box-sizing: border-box; height: auto;
+  flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; color: var(--mmc-text);
+}
+.mmc-render-source-dialog h2, .mmc-render-source-dialog p { margin: 0; overflow-wrap: anywhere; }
+.mmc-render-source-dialog h2 { font-size: 1.2em; }
+.mmc-render-source-dialog select { width: 100%; min-width: 0; }
+.mmc-render-source-sample { color: var(--mmc-dim); }
+.mmc-render-source-dialog footer { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+.mmc-turned > .mmc-fs-slate { display: flex; }
+/* A still's readout floats over its picture, and would float over the back
+   as well. The turn button is the way round again, so nothing is stranded. */
+.mmc-turned > .mmc-stage-readout { visibility: hidden; }
+/* A piece has more numbers than a small plate has room for. */
+.mmc-fs-slate .mmc-ch-facts { max-height: 45%; overflow: auto; overscroll-behavior: contain; }
+.mmc-fs-slate-doors {
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  padding: 10px 16px 12px; border-top: 1px solid var(--mmc-line);
+}
+.mmc-fs-slate-door {
+  font: inherit; font-size: calc(12px * var(--mmc-type)); cursor: pointer;
+  padding: 5px 11px; border-radius: 999px;
+  background: none; color: var(--mmc-accent);
+  border: 1px solid color-mix(in srgb, var(--mmc-accent) 45%, transparent);
+}
+.mmc-fs-slate-door:hover { background: var(--mmc-scrim-3); border-color: var(--mmc-accent); }
+.mmc-fs-slate-door:focus-visible { outline: 2px solid var(--mmc-accent); outline-offset: 2px; }
+.mmc-fs-slate-note {
+  min-width: 0; color: var(--mmc-off); font-size: calc(11px * var(--mmc-type));
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mmc-fs-review, .mmc-fs-review-media { transition: none; }
 }
@@ -714,8 +733,9 @@ export const css = `
 /* The card is now the picture's own shape, so the media fills it exactly.
    "contain" is the guard for the moment before the aspect has been measured and
    for the odd file that reports one size and decodes at another. */
-.mmc-fs-dock .mmc-stage-img, .mmc-fs-dock .mmc-stage-video {
-  width: 100%; height: 100%; min-width: 0; object-fit: contain;
+.mmc-fs-dock .mmc-stage-img, .mmc-fs-dock .mmc-stage-video,
+.mmc-fs-still .mmc-stage-img, .mmc-fs-still .mmc-stage-video {
+  width: 100%; height: 100%; min-width: 0; max-width: none; object-fit: contain;
 }
 
 /* --- the grip ------------------------------------------------------------- */
@@ -773,30 +793,11 @@ export const css = `
  * stands where the picture will stand, the first render does not move the room
  * around it.
  */
-.mmc-fs-frame {
-  flex: 1; min-width: 0; min-height: 0; align-self: stretch;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 14px; padding: 8px;
-}
 .mmc-fs-dock.showing .mmc-fs-frame { display: none; }
-/* An <svg> because it is the one box CSS will not contain: an element given
-   both a width and a height ignores its aspect-ratio, while preserveAspectRatio
-   letterboxes exactly as the media that replaces it does. */
-/* Sized the way an <img> is: the width and height attributes give it an
-   intrinsic size, and the two maxima shrink it to the dock keeping the ratio.
-   Without them the element would take the whole column and letterbox *inside*
-   itself, which puts the caption a long way from the frame it captions. */
-/* Filled, faintly, and not only stroked: a 1px hairline at a faint alpha
-   across a third of a large screen is a line you have to go looking for, and a
-   dock that reads as empty is the thing this element exists to prevent. The
-   fill is what carries the shape at any size; the stroke only edges it. */
-/* Carrying the plate scale too: the frame's whole job is to stand where the
-   picture will stand, and an outline at full size in front of a plate set to
-   60% would be promising a render twice the size of the one that lands. */
+.mmc-fs-dock > .mmc-fs-frame[data-no-frame] { width: min(320px, 100cqw); height: auto; }
+.mmc-fs-frame[data-no-frame] > .mmc-stage-media { display: none; }
 .mmc-fs-frame-box {
-  flex: 0 1 auto; min-height: 0; width: auto; height: auto;
-  max-width: calc(100% * var(--mmc-plate-scale, 1));
-  max-height: calc(100% * var(--mmc-plate-scale, 1));
+  display: block; width: 100%; height: 100%;
   fill: var(--mmc-tint); stroke: var(--mmc-line-2); stroke-width: 1;
 }
 .mmc-fs-frame-note {
@@ -811,7 +812,7 @@ export const css = `
 
 /* --- the still's own press ------------------------------------------------ */
 /*
- * The second run row, at the foot of the pre-stage's column, and the whole of
+ * The second run row, below the pre-stage's controls, and the whole of
  * why the desk now has two: a still and a shot are two renders, and one button
  * that ran both meant you could not remake the still without also remaking the
  * clip built on it, or touch the still's prompt without the next Render quietly
@@ -822,7 +823,7 @@ export const css = `
  * before, and a second amber bar would have made the two look like a choice
  * between equals rather than a sequence.
  */
-.mmc-fs-prerun { padding: 8px 16px 16px; }
+.mmc-fs-prerun { padding: 8px 16px 16px; flex-wrap: wrap; }
 .mmc-fs-run.ghost {
   height: calc(38px * var(--mmc-type)); font-size: calc(13px * var(--mmc-type)); font-weight: 500;
   background: none; border: 1px solid var(--mmc-line); color: var(--mmc-dim);
@@ -843,6 +844,11 @@ export const css = `
   flex: none; display: flex; align-items: center; gap: 12px;
   padding: 12px 16px 16px; min-height: 0;
 }
+.mmc-fs-runbuttons {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  flex: 0 1 calc(380px * var(--mmc-type));
+}
+.mmc-fs-runbuttons:has(> .mmc-fs-cancel:not([hidden])) { flex-basis: calc(380px * var(--mmc-type) + 80px); }
 .mmc-fs-run {
   display: flex; align-items: center; justify-content: center;
   /* Fills the foot of a narrow column and stops there on a wide one. Uncapped it
@@ -872,416 +878,12 @@ export const css = `
   background: none; border: 1px solid var(--mmc-line);
   color: var(--mmc-dim); font-family: inherit; font-size: calc(13px * var(--mmc-type)); cursor: pointer;
 }
-.mmc-fs-cancel:hover { border-color: color-mix(in srgb, var(--mmc-warn) 55%, transparent); color: var(--mmc-warn); }
+.mmc-fs-cancel[hidden], .mmc-fs-note[hidden] { display: none; }
+.mmc-fs-cancel:disabled { opacity: .6; cursor: default; }
+.mmc-fs-cancel:hover:not(:disabled) { border-color: color-mix(in srgb, var(--mmc-warn) 55%, transparent); color: var(--mmc-warn); }
+.mmc-fs-prerun .mmc-fs-run { flex-basis: 132px; min-width: 0; padding-inline: 12px; }
+.mmc-fs-prerun .mmc-fs-cancel { height: calc(44px * var(--mmc-type)); border-radius: 22px; }
 .mmc-fs-note { font-size: calc(11px * var(--mmc-type)); color: var(--mmc-off); }
-
-/* The simple view's way to the sampler row it folded away. Only that view draws
-   it — see the display:none directly below, which the .simple rule undoes. */
-.mmc-fs-more {
-  display: none; align-items: center; gap: 7px; flex: none;
-  height: var(--mmc-pill-h); padding: 0 14px; border-radius: 19px;
-  background: none; border: 1px solid var(--mmc-line);
-  color: var(--mmc-dim); font-family: inherit; font-size: calc(13px * var(--mmc-type)); cursor: pointer;
-}
-.mmc-fs-more svg { stroke: currentColor; fill: none; stroke-width: 1.6; }
-.mmc-fs-more:hover { color: var(--mmc-text); border-color: var(--mmc-line-2); }
-.mmc-fs-more[aria-pressed="true"] { color: var(--mmc-text); background: var(--mmc-surface-2); }
-
-/* --- the simple view ------------------------------------------------------ */
-/*
- * One piece, one column, in the middle of the screen: the frame above, the
- * writing below, Render under that. Nothing is removed that the render reads —
- * the rail, the references, the cast and the shot's own pills are all still
- * here — the sampler row is folded because it is the one row you set once and
- * then stop looking at, and it comes back on a press.
- *
- * The order is the reason this is a class and not a second layout: the dock is
- * written *after* the column in the DOM, because on the desk the picture is to
- * the right of the writing. Here it is above it, and the order property
- * says so without anything having to be moved.
- */
-/* One number for how wide the middle of the screen is, because the dock, the
-   card and the picture inside the dock all have to agree about it — and every
-   one of them has to be told in a length rather than a percentage. A percentage
-   resolves against a parent that is itself sized by its content here, which is
-   the loop that let a render hang over the right-hand edge. */
-/* A measure, not a fraction: 720 is what one card wants, and it holds from a
-   laptop down to the point where the window itself is narrower than that. The
-   middle term is the only concession to a very wide screen — past about 1560 the
-   card is a stamp in the middle of an acre, so it takes a little of the room
-   back, and stops at 820 because prose and a pill row both stop reading as one
-   column somewhere above that. */
-.mmc-fs.simple {
-  --mmc-fs-measure: min(860px, max(760px, 48vw), calc(100vw - 48px));
-}
-/*
- * The same two regions the desk has, in the same places — the writing on the
- * left, the picture on the right — with one difference that is the whole point:
- * the right-hand one is not there until there is something in it.
- *
- * So the card sits in the middle of an empty window while you write, and the
- * moment you press Render the reel opens beside it and the card slides left to
- * make room. Nothing appears at a new address: the card is on rails between two
- * positions that both exist in the same row, and the row is centred, so opening
- * the reel *is* the movement. There is no second layout and no swap.
- */
-.mmc-fs.simple .mmc-fs-body {
-  flex-direction: row; align-items: center; justify-content: center;
-  gap: 0; padding: 24px; overflow: hidden;
-}
-.mmc-fs.simple .mmc-fs-pre { display: none; }
-/* No row to make here — one card and the reel, laid out by the body itself. */
-.mmc-fs.simple .mmc-fs-desk { display: contents; }
-/* Closed, and taking part in the row the whole time: a max-width of zero is a
-   column that is there, has no width, and can be given one over a third of a
-   second. Animating the reel rather than moving the card is what makes the card
-   move — the row is centred, so the card's position is a consequence of how
-   wide its neighbour is, and a consequence can be smooth where a repositioning
-   would have been a jump. */
-.mmc-fs.simple .mmc-fs-reel {
-  flex: 1 1 auto; min-width: 0; max-width: 0; align-self: stretch;
-  /* The card sits a shade above true centre (its 6vh margin-bottom, below);
-     the picture beside it has to be lifted by the same amount or the two are
-     level only on paper. Set here rather than on .working so opening the reel
-     animates width alone. */
-  padding: 0 0 6vh; opacity: 0; gap: 12px;
-  transition: max-width .32s cubic-bezier(.4, 0, .2, 1),
-              padding-left .32s cubic-bezier(.4, 0, .2, 1),
-              opacity .22s ease .06s;
-}
-.mmc-fs.simple.working .mmc-fs-reel {
-  max-width: min(880px, 46vw); padding-left: 24px; opacity: 1;
-}
-/* And on a window with no room for both at full size, the card gives first. It
-   is a fixed measure while it is alone in the middle of the screen; once there
-   is a picture beside it the picture is the point, and a card that refused to
-   yield left a 4K render showing at the size of a playing card. 520 is the floor
-   — below that the pill row starts breaking into rows of one. */
-.mmc-fs.simple.working .mmc-fs-col { flex: 0 1 auto; min-width: min(520px, 100%); }
-/* A window that has never rendered shows the card and nothing else — an outline
-   of a frame beside an empty column would be two kinds of nothing. It comes
-   back with the reel, so the first press opens onto the shape the picture is
-   about to take and the picture lands in the box that was already there. */
-.mmc-fs.simple:not(.working) .mmc-fs-frame { display: none; }
-/* A taller lip here than on the desk: the simple view gives the picture region
-   most of the window, so a strip of takes at desk size would read as a footnote
-   under it. */
-.mmc-fs.simple { --mmc-fs-lip: 124px; }
-/* The reduced-motion answer is the same two positions with nothing between
-   them: the reel is open or it is not. */
-@media (prefers-reduced-motion: reduce) {
-  .mmc-fs.simple .mmc-fs-reel { transition: none; }
-}
-/* One card in the middle of a dark room, and the well cut into it. Elevation is
-   relative, so the shell keeps its one rule in both views: everything is raised
-   off the ground except the box you write in. Dropping the card here would have
-   left the well recessed into nothing, which on this background is a panel you
-   cannot see at all. */
-.mmc-fs.simple .mmc-fs-col {
-  width: var(--mmc-fs-measure); flex: none;
-  /* The measure is the card, edge to edge. Nothing in this pack sets box-sizing
-     globally, so content-box would have made the number the width of the inside
-     and quietly added 38px of padding and border to it — which is 38px the
-     window's own padding had not been asked for at the width where the two meet. */
-  box-sizing: border-box;
-  /* One height, whatever step you are standing on and whatever you have
-     written. The card used to be as tall as its contents, which made the size
-     of the room a function of the length of your sentence — and made the step
-     switch a jump, because a pre-stage has one pill row where a shot has two.
-     A measure in both axes instead: the card is the same rectangle on both
-     steps, so switching moves what is *in* it and nothing else. The writing
-     inside gives and takes the room (see .mmc-well below); the card does not.
-     Capped by the window first, so a short screen still gets a whole card. */
-  height: min(calc(620px * var(--mmc-type)), 100%);
-  max-height: 100%; min-height: 0; overflow-y: auto;
-  /* Positioned, and only for the paint order. The stage is position:relative,
-     so an unpositioned card below it in the DOM is painted *under* it — which
-     is what put a finished video over the tool rail the moment anything let the
-     picture out of the reel. The reel's own scroll is the real containment;
-     this is the guarantee that a leak is visible rather than obscuring. */
-  position: relative;
-  border-radius: 26px; padding: 18px;
-  background: var(--mmc-surface); border: 1px solid var(--mmc-line);
-  box-shadow: 0 24px 64px var(--mmc-shadow-soft);
-}
-/* The body fills the card and gives room back to it, both. It used to only give
-   — the card was as tall as its contents, so growing was the card's business —
-   and now the card is a fixed rectangle, so the room between the rail and Render
-   belongs to the body and the well inside it. Both roots, wrapper and shot
-   alike, or the wrapper caps the body it was only ever holding. */
-.mmc-fs.simple .mmc-fs-face,
-.mmc-fs.simple .mmc-fs-col .mmc-root { flex: 1 1 auto; min-height: 0; }
-/* The turn's axis, and nothing more. Down the middle of the face, so it pivots
-   about the line the switch sits on rather than about an edge; the perspective
-   is written into the animation's own transform (see turnTo() in fullscreen.js)
-   because it belongs to the gesture and not to the layout. No will-change: a
-   layer held for the whole session to serve a third of a second of motion is
-   the trade the wrong way round, and a promoted layer softens the type in it. */
-.mmc-fs.simple .mmc-fs-face { transform-origin: 50% 50%; }
-/* The panel fills what the card has left, and the writing inside it is what
-   scrolls. This used to be a floor in pixels — 210, hand-counted from the box's
-   own minimum plus the rails that share the panel with it — and a floor is a
-   number that can be wrong. A rewrite puts a second description of the shot in
-   here, which is far taller than any floor written for a panel holding only the
-   box; the flex chain above went on shrinking the panel to that number anyway,
-   and the rewrite was painted straight over the pill row and Render. That was
-   the broken layout: not a scrollbar in the wrong place, a panel smaller than
-   the thing inside it.
-   Now the card owns the height, the panel takes it, and .mmc-well takes what is
-   left of the panel once the pill row has had its line. Nothing is ever asked
-   to be shorter than what it holds. */
-.mmc-fs.simple .mmc-panel { flex: 1; min-height: 0; }
-/* And the scroll is here, on the writing alone, so the pills and Render stay
-   where they are however long the rewrite runs. */
-.mmc-fs.simple .mmc-well { overflow-y: auto; }
-.mmc-fs.simple .mmc-root { height: auto; overflow: visible; }
-.mmc-fs.simple .mmc-root:not(.hosting) { padding: 0; gap: 12px; }
-
-/* Centred, and smaller: on the desk the rail is a shelf of tools down one side
-   of the work, and here it is a line of them across the top of one card.
-   Columns rather than tiles-plus-gap for the reason the shell's rail gives, but
-   held by the tools themselves and not by a grid: the card is wide enough that
-   this rail is one line, and a grid would put the cluster's hairline in a whole
-   track of its own — far more room than a seam wants. */
-.mmc-fs.simple { --mmc-tool-tile: 44px; }
-.mmc-fs.simple .mmc-rail { display: flex; justify-content: space-between; gap: 14px 0; }
-.mmc-fs.simple .mmc-rail-group {
-  display: flex; align-items: flex-start; gap: 14px 0; margin-left: 0;
-}
-.mmc-fs.simple .mmc-tool { width: 68px; font-size: 11px; gap: 6px; }
-.mmc-fs.simple .mmc-tool-icon { border-radius: 12px; }
-.mmc-fs.simple .mmc-tool svg { width: 19px; height: 19px; }
-/* The split the node face makes with the whole width of the node — this
-   generation's tools at one end, the machine's at the other — is the split this
-   card makes too, and it makes it the same way: the two groups go to the two
-   ends and the room between them is the seam. Centred, they were one line of
-   nine identical squares that said nothing about it, and the hairline drawn
-   between them said it in a mark where the card had a whole edge to say it
-   with. */
-.mmc-fs.simple .mmc-assets, .mmc-fs.simple .mmc-lora-block { justify-content: center; }
-/* The well is the whole composition here, so it gets the room to be one. */
-.mmc-fs.simple .mmc-panel { border-radius: 24px; padding: 18px; }
-/* And no share-of-the-window cap on it here, unlike the desk (see the foot of
-   this file): the card is already bounded by the window, so the well is bounded
-   by whatever is left of the card once the rail, the references and the rows
-   under the sentence have taken theirs. A cap on top of that is a second,
-   smaller bound, and on a tall screen it is a hole under the box. */
-.mmc-fs.simple .mmc-prompt {
-  font-size: calc(17px * var(--mmc-type)); min-height: calc(84px * var(--mmc-type)); max-height: none;
-}
-
-/* Every row on this card is centred on the column — the rail, the step switch,
-   the references — and the pill row is the one that was not.
- *
- * On a node face the row is a left-aligned toolbar with the route badge held
- * against the far end by an auto margin, and that is right there: the row is
- * one line, so the margin puts the readout at the end of it. Here the row is
- * always two lines, because the card is a measure rather than a node's width —
- * and an auto margin on a wrapped line pushes whatever landed on it to the right
- * edge. That is what stranded the badge and the Timeline pill out on their own,
- * with a hole between them and everything above.
- *
- * Centred, the second line reads as the rest of the first rather than as a
- * separate right-hand thing, and the margin has to go with it: an auto margin
- * beats justify-content, so leaving it in would have centred nothing. */
-.mmc-fs.simple .mmc-pills { justify-content: center; gap: 8px 10px; }
-.mmc-fs.simple .mmc-pills-tail { justify-content: center; }
-/* Folded away until the press. Nothing about the render changes with it — the
-   row is drawing widget values that are set whether or not it is on screen. */
-.mmc-fs.simple:not(.advanced) .mmc-sampling-host { display: none; }
-/* And the seed comes up onto the shot row in its place — a die and the seed's
-   mark, with the last render's seed as a ghost beside it (styles/timeline.js).
-   Only while the row is folded: opened, the row has the full seed group and
-   the pill would be the same control twice. */
-.mmc-fs.simple:not(.advanced) .mmc-seed-pill { display: flex; padding: 0; }
-/* The ghost keeps its dashed outline and no fill under the chip rule above —
-   it is an offer, not a setting. */
-.mmc-fs.simple:not(.advanced) .mmc-seed-ghost {
-  display: flex; padding: 0; background: none; border: 1px dashed var(--mmc-line-2);
-}
-.mmc-fs.simple:not(.advanced) .mmc-seed-ghost:hover { border-style: solid; }
-/* Both halves' hairlines on this surface, where a border is otherwise flattened
-   to transparent — the pill's divider in the chip's own line, the ghost's dashed. */
-.mmc-fs.simple .mmc-seed-pill .mmc-seed-cell + .mmc-seed-cell { border-left-color: var(--mmc-line); }
-/* Render is the one action on the card, not the width of it. Stretched to the
-   column it was the largest object in the room — louder than the picture it
-   makes, and wide enough that the words sat alone in the middle of a bar — and
-   it dragged the row off centre under a card whose every other row is centred.
-   Sized to the press and centred with the control beside it: still the only
-   filled thing on screen, which is all the emphasis it ever needed. */
-.mmc-fs.simple .mmc-fs-runrow {
-  padding: 14px 0 0; justify-content: center; flex-wrap: wrap; gap: 10px 12px;
-}
-.mmc-fs.simple .mmc-fs-run { flex: 0 1 300px; }
-.mmc-fs.simple .mmc-fs-more { display: flex; }
-
-/* --- the simple view, tightened ------------------------------------------ */
-/*
- * One surface, and everything that belongs to the shot is on it. The step
- * switch at its top, the tools under that, the sentence, the rows that describe
- * the shot, and Render on the last line — rather than a card with a toolbar
- * hovering over it and a button hanging under it.
- *
- * The body's wrappers are flattened (display: contents) so that every row is a
- * direct child of the card and takes the same left edge and the same rhythm;
- * the grid has no row gap, so rhythm is margins on the items.
- */
-.mmc-fs.simple { --mmc-fs-measure: min(820px, calc(100vw - 48px)); }
-.mmc-fs.simple .mmc-fs-col {
-  display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0;
-  height: auto; box-shadow: none;
-  border-radius: 24px; padding: 18px 20px;
-  background: var(--mmc-surface); border: 1px solid var(--mmc-line);
-  transform-origin: 50% 50%;
-  /* A shade above true centre, where a single object on a field wants to sit. */
-  margin-bottom: 6vh;
-  /* As tall as what is on it, until the window is shorter than that — then the
-     card is the thing that scrolls. It used to keep the 100% cap from the rule
-     above while showing its overflow: the card's surface stopped at the window
-     and the cast, the pills and Render hung out under it, with the body's
-     overflow:hidden cutting them off and no scrollbar anywhere. The cap counts
-     the margin: a 100% card plus 6vh of margin is centred by overflowing the
-     top, which put the tabs under the title bar. */
-  max-height: calc(100% - 6vh); min-height: 0; overflow-y: auto;
-}
-
-.mmc-fs.simple .mmc-fs-face,
-.mmc-fs.simple .mmc-fs-col .mmc-root,
-.mmc-fs.simple .mmc-root > div:has(> .mmc-rail) { display: contents; }
-.mmc-fs.simple .mmc-fs-col > *, .mmc-fs.simple .mmc-root > * { grid-column: 1 / -1; min-width: 0; }
-.mmc-fs.simple .mmc-fs-col > .mmc-fs-stepbar { justify-self: start; margin-bottom: 14px; }
-.mmc-fs.simple .mmc-fs-step { height: calc(28px * var(--mmc-type)); padding: 0 16px; font-size: calc(13px * var(--mmc-type)); }
-.mmc-fs.simple .mmc-fs-stepbar { border-radius: 16px; }
-.mmc-fs.simple .mmc-fs-step-ink { border-radius: 14px; }
-.mmc-fs.simple .mmc-fs-col .mmc-rail { margin-bottom: 10px; }
-.mmc-fs.simple .mmc-root > * { margin-bottom: 12px; }
-
-
-/* The tools are glyphs, and their names are in the tooltip. Nine words under
-   nine pictures was a second sentence above the one you came to write. The
-   machine's three are ruled off from the shot's, because they are a different
-   kind of thing and the row used to say nothing about it. */
-/* Scaled with the text: here the glyph is the label — the word under it is
-   hidden — so a text size that left the glyphs alone left the row unreadable
-   to the person who had just asked for bigger. */
-.mmc-fs.simple { --mmc-tool-tile: calc(36px * var(--mmc-type)); }
-.mmc-fs.simple .mmc-rail { display: flex; justify-content: space-between; gap: 0; padding: 0; margin: 0 -8px; }
-.mmc-fs.simple .mmc-rail-group { gap: 2px; }
-.mmc-fs.simple .mmc-tool { width: auto; gap: 0; color: var(--mmc-dim); }
-.mmc-fs.simple .mmc-tool > span:not(.mmc-tool-icon):not(.mmc-tool-count) { display: none; }
-.mmc-fs.simple .mmc-tool-icon { border-radius: 50%; background: none; border-color: transparent; }
-.mmc-fs.simple .mmc-tool:hover:not(:disabled) .mmc-tool-icon { background: var(--mmc-surface-3); }
-.mmc-fs.simple .mmc-tool:hover:not(:disabled) { color: var(--mmc-strong); }
-.mmc-fs.simple .mmc-tool svg { width: calc(20px * var(--mmc-type)); height: calc(20px * var(--mmc-type)); }
-.mmc-fs.simple .mmc-tool:disabled { opacity: .4; }
-.mmc-fs.simple .mmc-tool:disabled .mmc-tool-icon { opacity: 1; }
-
-/* The field is a field: cut into the card, six lines deep, with the rows that
-   describe the shot under it on the card itself. */
-.mmc-fs.simple .mmc-panel {
-  flex: none; border: 0; padding: 0; box-shadow: none; background: none; border-radius: 0;
-}
-.mmc-fs.simple .mmc-well {
-  overflow: visible; border-radius: 18px; padding: 14px 18px 12px;
-  background: var(--mmc-bg); border: 1px solid var(--mmc-line);
-}
-.mmc-fs.simple .mmc-well:focus-within { border-color: var(--mmc-line-3); }
-.mmc-fs.simple .mmc-prompt {
-  font-size: calc(17px * var(--mmc-type)); line-height: 1.55; padding: 0;
-  min-height: calc(160px * var(--mmc-type)); max-height: 46vh; color: var(--mmc-strong);
-}
-/* The ask, then the two openings as a helper line under it. On the node face
-   they are one placeholder because a face has one line to say it in. */
-.mmc-fs.simple .mmc-prompt:empty::before {
-  content: attr(data-ask); color: color-mix(in oklab, var(--mmc-text) 72%, var(--mmc-ground));
-}
-.mmc-fs.simple .mmc-prompt:empty::after {
-  content: attr(data-openings); display: block; margin-top: 6px; pointer-events: none;
-  font-size: calc(13px * var(--mmc-type)); color: var(--mmc-off);
-}
-/* The pre-stage writes straight onto the card. Its own editor has no well;
-   the H3 branch mounts the shot's body, and that well loses its box here so
-   the two branches are one surface. The ghost gets the room the well's
-   padding gave the shot's. */
-.mmc-fs.simple .mmc-prestage-host .mmc-well { background: none; border: 0; border-radius: 0; padding: 0; }
-.mmc-fs.simple .mmc-prestage-host .mmc-prompt { padding-top: 8px; }
-.mmc-fs.simple .mmc-compiled-rail {
-  border-top: 0; padding: 0; margin: 0; font-size: calc(13px * var(--mmc-type));
-}
-
-/* Chips are one shape and one fill, and none of them is bold: on this surface a
-   tinted rectangle is enough of a shape, and weight is kept for what you are
-   writing. The glyphs inside them go — a clock beside "6 s" and a rectangle
-   beside "16:9" say nothing the number did not — and so does the second
-   spelling of the resolution; the tooltip has it. */
-.mmc-fs.simple .mmc-pills { justify-content: flex-start; gap: 7px; margin-top: 14px; }
-.mmc-fs.simple .mmc-pills-tail { justify-content: flex-start; }
-.mmc-fs.simple .mmc-pill > svg, .mmc-fs.simple .mmc-pill-seg > svg,
-.mmc-fs.simple .mmc-pill-sub { display: none; }
-/* Except the aspect's: the rectangle is the shape itself, and "16:9" alone is
-   a fraction you have to work out. */
-.mmc-fs.simple .mmc-pill-seg > .mmc-aspect-glyph { display: flex; }
-.mmc-fs.simple .mmc-pill, .mmc-fs.simple .mmc-mode {
-  height: calc(34px * var(--mmc-type)); border-radius: 17px; font-size: calc(13.5px * var(--mmc-type));
-  background: var(--mmc-surface-3); border-color: transparent; padding: 0 14px; font-weight: 400;
-  color: var(--mmc-text); letter-spacing: 0;
-}
-.mmc-fs.simple .mmc-pill-seg, .mmc-fs.simple .mmc-turbo-opt { padding: 0 12px; font-size: calc(13.5px * var(--mmc-type)); }
-/* A set is still one pill here — the two ends of the shot, the canvas and its
-   short edge, the sampler and its scheduler, the turbo stops. Splitting them
-   into loose chips read as six unrelated settings, and left "beta" standing on
-   its own beside turbo. The chip's own padding is reset so the hairlines run
-   edge to edge, as they do on the node face. */
-.mmc-fs.simple .mmc-pill-set, .mmc-fs.simple .mmc-turbo-seg { padding: 0; gap: 0; overflow: hidden; }
-.mmc-fs.simple .mmc-pill b, .mmc-fs.simple .mmc-pill-seg,
-.mmc-fs.simple .mmc-pill-model .mmc-model-name { font-weight: 400; color: var(--mmc-text); }
-/* A state that is on keeps its colour: the chip rule above flattens every
-   border and every colour to the one surface, and an accelerator that is on
-   was the one chip that must not read like the rest. Text and a tint of the
-   fill — the border is transparent on this surface, so the border alone
-   would say nothing. */
-.mmc-fs.simple .mmc-pill.accel-on, .mmc-fs.simple .mmc-pill-seg.accel-on,
-.mmc-fs.simple .mmc-pill-seg[aria-pressed="true"], .mmc-fs.simple .mmc-turbo-opt[aria-pressed="true"] {
-  color: var(--mmc-role-motion); background: color-mix(in srgb, var(--mmc-role-motion) 14%, var(--mmc-surface-3));
-}
-/* The turbo pill lights its switch half, not the stops behind it: a tint
-   under all four and the pressed stop's own tint would disappear into it. */
-.mmc-fs.simple .mmc-turbo-seg.accel-on { background: var(--mmc-surface-3); }
-.mmc-fs.simple .mmc-turbo-seg.accel-on > .mmc-turbo-main, .mmc-fs.simple .mmc-turbo-seg.accel-on > .mmc-turbo-pick {
-  background: color-mix(in srgb, var(--mmc-role-motion) 14%, var(--mmc-surface-3));
-}
-.mmc-fs.simple .mmc-step { height: calc(34px * var(--mmc-type)); width: calc(26px * var(--mmc-type)); font-size: 15px; color: var(--mmc-text); }
-.mmc-fs.simple .mmc-pill-group { padding: 0 4px; }
-.mmc-fs.simple .mmc-pill-group > span { padding: 0 6px; }
-/* The second line is not values: a readout of the route, a way to grow the
-   piece, a way to its other view. Words, not chips, so that a filled rectangle
-   keeps meaning "a setting of this shot". */
-.mmc-fs.simple .mmc-pills-tail { gap: 16px; margin-top: 4px; }
-.mmc-fs.simple .mmc-pills-tail > .mmc-pill, .mmc-fs.simple .mmc-mode, .mmc-fs.simple .mmc-mode.pinned {
-  background: none; border-color: transparent; padding: 0; height: calc(26px * var(--mmc-type));
-  color: var(--mmc-dim); font-size: calc(13px * var(--mmc-type));
-}
-.mmc-fs.simple .mmc-pills-tail > .mmc-pill:hover { color: var(--mmc-strong); background: none; }
-/* The route keeps its amber — the mode and the pin are the one readout on this
-   line that changes what runs, and the badge is how it has always said so. */
-
-/* The end of the last line: the sampler's fold as plain words, then the press. */
-.mmc-fs.simple .mmc-fs-runrow { padding: 4px 0 0; justify-content: flex-end; gap: 4px; }
-.mmc-fs.simple .mmc-fs-note { order: -1; margin-right: auto; }
-.mmc-fs.simple .mmc-fs-more {
-  border-color: transparent; background: none; color: var(--mmc-dim);
-  padding: 0 12px; height: calc(34px * var(--mmc-type)); border-radius: 17px; font-size: calc(13.5px * var(--mmc-type));
-}
-.mmc-fs.simple .mmc-fs-more svg { display: none; }
-.mmc-fs.simple .mmc-fs-more:hover, .mmc-fs.simple .mmc-fs-more[aria-pressed="true"] { background: var(--mmc-surface-3); color: var(--mmc-strong); }
-.mmc-fs.simple .mmc-fs-cancel { height: calc(34px * var(--mmc-type)); border-radius: 17px; }
-/* The one filled control in colour, on the line every other control shares. */
-.mmc-fs.simple .mmc-fs-run {
-  flex: none; order: 1; margin-left: 6px;
-  height: calc(38px * var(--mmc-type)); padding: 0 28px; border-radius: 19px;
-  font-size: calc(14px * var(--mmc-type));
-}
-.mmc-fs.simple .mmc-fs-run svg { width: 14px; height: 14px; }
 
 /* --- a window too narrow for the desk ------------------------------------- */
 /*
@@ -1302,25 +904,32 @@ export const css = `
  * break in it. Nothing is hidden and nothing is folded away.
  */
 @media (max-width: 1160px) {
-  .mmc-fs:not(.simple) .mmc-fs-body {
-    flex-direction: column; align-items: center;
-    /* The other axis, for the same reason it was the other axis before: this is
-       where the room now runs out. */
+  .mmc-fs .mmc-fs-body {
+    flex-direction: column; align-items: center; justify-content: flex-start;
+    /* Scroll the stacked desk and reel together, starting at the first tool. */
     overflow: hidden auto;
   }
   /* Both cards were capped at the height of the body so the row could hold them
      side by side. Stacked, that cap is the thing stopping the column from being
      as long as its contents, and what scrolls is the window. */
-  .mmc-fs:not(.simple) .mmc-fs-desk,
-  .mmc-fs:not(.simple) .mmc-fs-col,
-  .mmc-fs:not(.simple) .mmc-fs-pre { max-height: none; }
-  .mmc-fs:not(.simple) .mmc-fs-desk { width: 100%; justify-content: center; }
+  .mmc-fs .mmc-fs-desk,
+  .mmc-fs .mmc-fs-col,
+  .mmc-fs .mmc-fs-pre { max-height: none; }
+  .mmc-fs .mmc-fs-desk {
+    flex: none; width: 100%; justify-content: center;
+  }
+  /* The graph widget gives these wrappers a fixed height. On the stacked
+     desk they follow the controls so the reel starts below the Render row. */
+  .mmc-fs .mmc-fs-desk .mmc-root,
+  .mmc-fs .mmc-fs-desk .mmc-prestage-host {
+    height: auto; overflow: visible;
+  }
   /* A definite height rather than the slack in a row, because the plate's own
      maxima are percentages of the region and a percentage of an auto height
      resolves to nothing — the same trap the dock's comment names. Half the
      window is what a picture under a desk can have without the writing above it
      going off the top. */
-  .mmc-fs:not(.simple) .mmc-fs-reel {
+  .mmc-fs .mmc-fs-reel {
     flex: none; align-self: stretch; width: 100%; max-width: 100%;
     height: 52vh; min-height: 240px;
   }
@@ -1333,89 +942,44 @@ export const css = `
  * order the row read in, turned through ninety degrees and nothing else.
  */
 @media (max-width: 900px) {
-  .mmc-fs:not(.simple) .mmc-fs-desk { flex-direction: column; width: 100%; }
-  .mmc-fs:not(.simple) .mmc-fs-col,
-  .mmc-fs:not(.simple) .mmc-fs-pre {
-    width: 100%; min-width: 0;
+  .mmc-fs .mmc-fs-desk { flex-direction: column; align-items: center; }
+  .mmc-fs .mmc-fs-col,
+  .mmc-fs .mmc-fs-pre {
+    box-sizing: border-box; width: 100%; min-width: 0;
   }
   /* The measure was a cap on a card sharing a line with two others. Alone on
      one, it is the line. */
-  .mmc-fs:not(.simple) .mmc-fs-col { max-width: 820px; }
-  .mmc-fs:not(.simple) .mmc-fs-pre { max-width: 820px; }
+  .mmc-fs .mmc-fs-col { max-width: 820px; }
+  .mmc-fs .mmc-fs-pre { max-width: 820px; }
   /* Both cards end in their own Render, and the rule that pushed it to the foot
      was there to line the two buttons up along a shared bottom edge. Stacked
      there is no shared edge, and an auto margin is then a hole between the
      sampler row and the button under it. */
-  .mmc-fs:not(.simple) .mmc-fs-runrow { margin-top: 0; }
-}
-
-/* --- a window too narrow for the card beside the picture ------------------ */
-/*
- * The simple view's own break, and it comes later because it has less to fit:
- * one card of about 760 and the reel it opens beside it. Below roughly 1080 the
- * two of them do not make a line, and this view clips where the desk panned —
- * hiding the overflow is what makes the reel able to open from nothing.
- *
- * The picture goes above the card here rather than below it, which is the
- * difference between the two views said out loud: the desk is a sequence read
- * left to right and keeps that order when it folds, while this view is one piece
- * with its picture over it. It is also what the view was always described as.
- *
- * The opening animation goes with the axis. Widening a column from nothing is
- * not the same gesture — the card above it would jump down the page rather than
- * slide across it — so the reel simply is or is not there, which is the answer
- * this file already gives to reduced motion.
- */
-@media (max-width: 1080px) {
-  .mmc-fs.simple .mmc-fs-body {
-    flex-direction: column; align-items: center;
-    overflow: hidden auto; padding: 16px; gap: 16px;
-  }
-  .mmc-fs.simple .mmc-fs-col {
-    width: 100%; max-width: var(--mmc-fs-measure);
-    max-height: none; overflow: visible;
-  }
-  /* Closed is gone, not zero-width: a column has no width to animate and an
-     empty region above the card is the outline of nothing. */
-  .mmc-fs.simple:not(.working) .mmc-fs-reel { display: none; }
-  .mmc-fs.simple.working .mmc-fs-reel {
-    order: -1; flex: none; align-self: stretch;
-    width: 100%; max-width: 100%; height: 52vh; min-height: 240px;
-    padding: 0; opacity: 1; transition: none;
-  }
+  .mmc-fs .mmc-fs-runrow { margin-top: 0; }
 }
 
 /* --- a window too narrow for the card ------------------------------------- */
 /*
- * The measure already gives way to the window (see --mmc-fs-measure), so this is
- * only about what is left once it has: below roughly a tablet's width the card
+ * Below roughly a tablet's width the card
  * is the window, and the room around it — the shell's padding, the card's, the
  * well's — is room the controls need more than the composition does. Nothing is
  * hidden and nothing moves; the insets come in and the rows go on wrapping the
  * way they already do.
  */
 @media (max-width: 720px) {
-  /* Written once per view rather than once for the shell, because the two
-     blocks above each set this at a specificity a bare ".mmc-fs" cannot reach —
-     and a rule that loses is worse than one that was never written. */
-  .mmc-fs.simple .mmc-fs-body,
-  .mmc-fs:not(.simple) .mmc-fs-body { padding: 12px; gap: 12px; }
-  .mmc-fs.simple .mmc-fs-col { padding: 14px; border-radius: 20px; }
+  .mmc-fs .mmc-fs-body { padding: 12px; gap: 12px; }
   /* The desk's cards keep their inset on the body inside them, so it is that
      rule the shell has to narrow rather than the card's own padding. */
-  .mmc-fs:not(.simple) .mmc-root:not(.hosting) { padding: 12px 12px 4px; }
-  .mmc-fs:not(.simple) .mmc-fs-col,
-  .mmc-fs:not(.simple) .mmc-fs-pre { border-radius: 18px; }
-  .mmc-fs.simple .mmc-panel { padding: 14px; border-radius: 18px; }
-  .mmc-fs.simple .mmc-prompt { font-size: calc(16px * var(--mmc-type)); }
+  .mmc-fs .mmc-root:not(.hosting) { padding: 12px 12px 4px; }
+  .mmc-fs .mmc-fs-col,
+  .mmc-fs .mmc-fs-pre { border-radius: 18px; }
   /* The reel gave the picture half the window while there was a card beside or
      under it worth reading at the same time. At this width the two take turns,
      and a picture worth judging is worth more than half. */
-  .mmc-fs.simple.working .mmc-fs-reel,
-  .mmc-fs:not(.simple) .mmc-fs-reel { height: 44vh; }
+  .mmc-fs .mmc-fs-reel { height: 44vh; }
   /* The strip is a lip, and a lip that is a fifth of a phone-shaped window is a
      second region. */
-  .mmc-fs, .mmc-fs.simple { --mmc-fs-lip: 84px; }
+  .mmc-fs { --mmc-fs-lip: 84px; }
   /* The title bar is one line of chrome and it must stay one line. What goes is
      only what is said twice or said elsewhere: the node's name is on the card,
      and the way out keeps its arrow and its tooltip. The family stays — it is
@@ -1423,49 +987,11 @@ export const css = `
   .mmc-fs-bar { gap: 8px; padding: 0 12px; }
   .mmc-fs-mark, .mmc-fs-family { white-space: nowrap; }
   .mmc-fs-piece-group, .mmc-fs-piece-group.on { display: none; }
-  .mmc-fs-exit span { display: none; }
-  .mmc-fs-exit { padding: 0 8px; }
+  :is(.mmc-fs-exit, .mmc-fs-project-back, .mmc-fs-project-select) span { display: none; }
+  .mmc-fs-project-back .mmc-fs-back-arrow { display: inline; }
+  :is(.mmc-fs-exit, .mmc-fs-project-back, .mmc-fs-project-select) { padding: 0 8px; }
 }
 
-/* --- what the simple view leaves out -------------------------------------- */
-/*
- * Cast somebody, attach a clip, narrow a reference, and the card that was one
- * prompt in the middle of a window becomes four rows of chips over a paragraph
- * of explanation. Every one of those is right on a node face, where it is the
- * only place the thing can be said — and wrong here, where the point of the view
- * is that there is one thing on screen.
- *
- * One rule decides what goes, and it is not "hide the hard parts":
- * **explanation goes; state stays.** The scopes band, the shelf's standing
- * sentence and the empty shelf's note all describe what the controls beside
- * them already say. Nothing here is the only place a fact is written.
- *
- * There used to be a second rule — "a setting nobody changed is not a setting"
- * — which hid a reference chip's narrowings while they held their default. It
- * was wrong in the one case that mattered: the default is exactly the answer
- * you are trying to leave, so a picture attached here could not be made a style
- * reference at all. The chip now says what was set and its *name* opens the
- * rest -- openReferenceSheet in editor.js -- which is the same card in both
- * views and needs no rule here.
- *
- * Everything dropped is one press away in the full view, and none of it is
- * dropped from the render: these are display rules over the same bodies, and
- * the blob they are drawing has not moved.
- */
-/* The cast is the same shelf in both views, and the Cast tool is on both
-   rails. The simple view starts with it folded (fullscreen.js sets the body's
-   castDefaultOpen) rather than hidden: a member is in the piece whether or
-   not the sentence still writes them (#52 keeps them), and a view with no
-   shelf had no way to say so — the @ menu stopped offering the library's copy
-   because the piece already held one, and nothing on screen explained why.
-   Folded, the tool wears the head count; one press and it is the shelf. */
-/* The reference row is the same row in both views. It used to hide the cast's
-   own pictures here, on the grounds that a chip for @vera's photo says what the
-   @vera in the sentence already says — which was true until a file could be
-   muted. A muted picture is a thing you go and look for, and a row that draws
-   only some of what is attached is a row you cannot trust to be the answer. So
-   both views show everything on the shot, and the chip that is out of the run
-   says so where the file is rather than only in the sentence. */
 /* --- the face's caps, lifted ---------------------------------------------- */
 /*
  * Two rows of chips then scroll; ten lines of prompt then scroll. Both bounds
@@ -1588,14 +1114,13 @@ export const css = `
               var(--rule) 66.66% 0 / 2px 100% no-repeat;
 }
 
-/* The comparison plates — the tracing and the upscale.
+/* The comparison plate — the tracing.
  *
- * One picture and what the tool makes of it, with a seam across it: on the left
- * the tool's own output — a depth pass, a low-resolution copy — and on the right
- * the frame it was handed. The pointer moves the seam, and
- * it moves in the direction of the tool — the tracing takes the frame over, the
- * upscale gives it back sharp — so hovering a card is the card demonstrating
- * itself rather than a card lighting up.
+ * One figure and what the bench reads out of it, with a seam across it: on the
+ * left the bench's own output, the figure's edges, and on the right the figure
+ * it was handed. The pointer moves the seam, and it moves in the direction of
+ * the tool — the tracing takes the figure over — so hovering the card is the
+ * card demonstrating itself rather than a card lighting up.
  */
 /* Registered, because a bare custom property is a string and a string does not
    tween: without this the seam jumps to its hover position instead of sliding. */
@@ -1607,112 +1132,174 @@ export const css = `
 /* The layer the seam cuts. Clipped rather than sized, so both copies stay the
    same picture in the same place and only how much of one you see changes. */
 .mmc-dash-wipe { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--wipe)) 0 0); }
-.mmc-dash-wipe-right { clip-path: inset(0 0 0 var(--wipe)); }
 /* The cut itself. A hairline of light, because a seam that is a border reads as
    two pictures side by side and this is one picture in two states. */
 .mmc-dash-seam {
   position: absolute; top: 0; bottom: 0; left: var(--wipe); width: 1px;
   background: rgba(255, 255, 255, .62); box-shadow: 0 0 6px rgba(0, 0, 0, .55);
 }
-/* And the small copy, blown up. The canvas is thirty-two pixels wide and the
-   browser is told not to smooth it, so what the seam is comparing is resolution
-   and not sharpening. */
-.mmc-dash-blocks { image-rendering: pixelated; }
 /* Under the pointer the seam is dragged rather than animated — see follows() in
    navigate.js, which writes the property inline and so wins over everything
    here. While it is being held the tween is off, or the seam trails the hand.
    The keyboard has no x to read, so a card reached by tabbing plays the move
-   the pointer would have made: the tracing takes the frame over, the upscale
-   hands it back sharp. */
+   the pointer would have made: the tracing takes the figure over. */
 .mmc-dash-split-held { transition: none; }
-.mmc-dash-card:focus-visible .mmc-dash-split { --wipe: 78%; }
-.mmc-dash-card:focus-visible .mmc-dash-split-out { --wipe: 22%; }
+.mmc-dash-card:focus-visible .mmc-dash-split { --wipe: 72%; }
 
-/* The deck: the same frame three times, because a preset is a setup you can put
-   back. The copies behind are dimmed and tilted rather than blurred — they are
-   the same picture at another moment, not an out-of-focus one — and the deck
-   spreads under the pointer. */
-/* The deck needs a table under it. The plate's own tint is a hair off the card
-   and the backs of these cards are nearly black, so the stack merged into the
-   ground and read as one picture with a smudge beside it. A lighter ground with
-   a pool of light where the deck sits: the cards are objects on a surface, which
-   is the only reason the treatment says anything. */
-.mmc-dash-deck {
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(120% 95% at 46% 42%,
-                    color-mix(in srgb, var(--mmc-ink) 13%, transparent), transparent 74%),
-    var(--mmc-surface-3);
-}
-.mmc-dash-deck .mmc-dash-shot {
-  border-radius: 6px; transform-origin: 50% 100%;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .62);
-  transition: transform 320ms cubic-bezier(.2, .7, .3, 1), opacity 220ms ease;
-}
-.mmc-dash-deck-3 { transform: scale(.8) rotate(-9deg) translate(-13%, -5%); opacity: .38; }
-.mmc-dash-deck-2 { transform: scale(.8) rotate(-4.5deg) translate(-6%, -2%); opacity: .62; }
-.mmc-dash-deck-1 { transform: scale(.8) rotate(1.5deg) translate(3%, 1%); }
-.mmc-dash-card:hover .mmc-dash-deck-3 { transform: scale(.8) rotate(-15deg) translate(-22%, -8%); opacity: .5; }
-.mmc-dash-card:hover .mmc-dash-deck-2 { transform: scale(.8) rotate(-7.5deg) translate(-11%, -4%); opacity: .76; }
-.mmc-dash-card:hover .mmc-dash-deck-1 { transform: scale(.8) rotate(3.5deg) translate(6%, 2%); }
-
-/* The chat card, drawn rather than photographed — see DRAWN in navigate.js. Two
-   said lines and the frame that came of them, on the same lit ground the deck
-   stands on. Everything is a bar or a box: at two hundred and thirty pixels
-   wide nothing smaller than that reads, and letters least of all. The frame
-   arrives under the pointer, which is what the room does. */
-.mmc-dash-chat {
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(120% 95% at 50% 38%,
-                    color-mix(in srgb, var(--mmc-ink) 13%, transparent), transparent 74%),
-    var(--mmc-surface-3);
-}
-.mmc-dash-ask, .mmc-dash-back, .mmc-dash-made { position: absolute; display: block; }
-/* The asking line: short, to the right, in the ink the user's own bubble wears. */
-.mmc-dash-ask {
-  right: 13%; top: 15%; width: 40%; height: 11%;
-  border-radius: 999px; background: color-mix(in srgb, var(--mmc-ink) 42%, transparent);
-}
-/* And the answer: shorter, flush left, quieter — the room's own asymmetry. */
-.mmc-dash-back {
-  left: 13%; top: 33%; width: 28%; height: 9%;
-  border-radius: 999px; background: color-mix(in srgb, var(--mmc-ink) 22%, transparent);
-}
-/* What it made. Landed a little low and lifting into place on hover, which is
-   the one motion on this card and the one thing the tool actually does. */
-.mmc-dash-made {
-  left: 13%; right: 13%; top: 52%; height: 34%;
-  border-radius: 7px; background: var(--mmc-media-bg);
-  border: 1px solid color-mix(in srgb, var(--mmc-ink) 30%, transparent);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .55);
-  transform: translateY(8%); opacity: .72;
-  transition: transform 320ms cubic-bezier(.2, .7, .3, 1), opacity 220ms ease;
-}
-.mmc-dash-card:hover .mmc-dash-made { transform: translateY(0); opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .mmc-dash-made { transition: none; }
-}
-
-/* The image-to-3D card, drawn: a picture on the lit ground, the rays from its
-   camera through it, and the wire cube they lift out. Amber is the rays only,
-   as on the tool's own stage; they brighten and the cube turns under the
-   pointer. */
-.mmc-dash-lift {
+/* The drawn plates — see DRAWN in navigate.js.
+ *
+ * One ground for all of them: the plate's own surface with a pool of light
+ * where the drawing sits, so the shapes are objects on a table rather than
+ * marks on a card. The drawing is the plate's ink at a handful of fixed
+ * strengths, and amber is spent on exactly one thing per card — the thing
+ * that moves. Strokes are in the drawing's own units and scale with it, so
+ * a hairline here is a hairline on a 236px card and two pixels on a wide one.
+ */
+.mmc-dash-drawn {
   position: absolute; inset: 0;
   background:
     radial-gradient(120% 95% at 60% 45%,
                     color-mix(in srgb, var(--mmc-ink) 13%, transparent), transparent 74%),
     var(--mmc-surface-3);
 }
-.mmc-dash-lift svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mmc-dash-drawn svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* The shared vocabulary: a frame where a picture goes, the stand-in landscape
+   inside it, amber rays, and a baseline. */
+.mmc-dash-pic {
+  fill: var(--mmc-media-bg); stroke: color-mix(in srgb, var(--mmc-ink) 45%, transparent); stroke-width: .6;
+}
+.mmc-dash-sun { fill: color-mix(in srgb, var(--mmc-ink) 40%, transparent); }
+.mmc-dash-hills { fill: color-mix(in srgb, var(--mmc-ink) 22%, transparent); }
 .mmc-dash-rays line {
   stroke: var(--mmc-accent); stroke-width: .6; opacity: .45;
   transition: opacity 220ms ease;
 }
-.mmc-dash-pic {
-  fill: var(--mmc-media-bg); stroke: color-mix(in srgb, var(--mmc-ink) 45%, transparent); stroke-width: .6;
+.mmc-dash-card:hover .mmc-dash-rays line, .mmc-dash-card:focus-visible .mmc-dash-rays line { opacity: .95; }
+.mmc-dash-ground { stroke: color-mix(in srgb, var(--mmc-ink) 22%, transparent); stroke-width: .5; shape-rendering: crispEdges; }
+/* One flat silhouette at the group's opacity, so overlapping limbs do not
+   darken at the joints; the far side is a step quieter, as on the sprite. */
+.mmc-dash-soft { opacity: .38; }
+.mmc-dash-soft line { stroke: var(--mmc-ink); stroke-linecap: round; }
+.mmc-dash-soft .mmc-dash-far { stroke: color-mix(in srgb, var(--mmc-ink) 55%, var(--mmc-surface-3)); }
+.mmc-dash-soft circle { fill: var(--mmc-ink); }
+.mmc-dash-px { fill: color-mix(in srgb, var(--mmc-ink) 72%, transparent); shape-rendering: crispEdges; }
+.mmc-dash-px-far { fill: color-mix(in srgb, var(--mmc-ink) 42%, transparent); shape-rendering: crispEdges; }
+
+/* The pre-stage, before there is a still: a frame with registration marks,
+   which step outward under the pointer — the screen clearing around it. */
+.mmc-dash-marks path {
+  fill: none; stroke: var(--mmc-accent); stroke-width: .8; opacity: .55;
+  transition: transform 320ms cubic-bezier(.2, .7, .3, 1), opacity 220ms ease;
 }
+.mmc-dash-scene { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 320ms cubic-bezier(.2, .7, .3, 1); }
+.mmc-dash-card:hover .mmc-dash-marks path, .mmc-dash-card:focus-visible .mmc-dash-marks path { opacity: 1; }
+.mmc-dash-card:hover .mmc-dash-m1, .mmc-dash-card:focus-visible .mmc-dash-m1 { transform: translate(-3px, -3px); }
+.mmc-dash-card:hover .mmc-dash-m2, .mmc-dash-card:focus-visible .mmc-dash-m2 { transform: translate(3px, -3px); }
+.mmc-dash-card:hover .mmc-dash-m3, .mmc-dash-card:focus-visible .mmc-dash-m3 { transform: translate(-3px, 3px); }
+.mmc-dash-card:hover .mmc-dash-m4, .mmc-dash-card:focus-visible .mmc-dash-m4 { transform: translate(3px, 3px); }
+.mmc-dash-card:hover .mmc-dash-scene, .mmc-dash-card:focus-visible .mmc-dash-scene { transform: scale(1.03); }
+
+/* The shot, before there is a still: a strip whose three cells pan one view,
+   and a playhead that steps a cell a beat under the pointer. Steps, not a
+   slide — a strip is read frame by frame. Its travel is three cells of the
+   drawing's 46.67 units; px inside an SVG transform are user units. */
+.mmc-dash-strip { fill: none; stroke: color-mix(in srgb, var(--mmc-ink) 30%, transparent); stroke-width: .6; }
+.mmc-dash-holes { fill: color-mix(in srgb, var(--mmc-ink) 22%, transparent); }
+.mmc-dash-cut { stroke: color-mix(in srgb, var(--mmc-ink) 30%, transparent); stroke-width: .6; }
+.mmc-dash-playhead { fill: none; stroke: var(--mmc-accent); stroke-width: .9; opacity: 0; shape-rendering: crispEdges; }
+.mmc-dash-card:hover .mmc-dash-playhead, .mmc-dash-card:focus-visible .mmc-dash-playhead {
+  opacity: 1; animation: mmc-dash-reel 1.2s steps(3) infinite;
+}
+@keyframes mmc-dash-reel { to { transform: translateX(140px); } }
+
+/* The chat card: four word-length bars, an amber caret, and under them a
+   frame only part drawn. The pointer finishes the stroke and the picture
+   fades in — the room's one gesture, said once. The dash is in pathLength
+   units, so 42 of 100 is the stroke still to go. */
+.mmc-dash-ask line { stroke: color-mix(in srgb, var(--mmc-ink) 50%, transparent); stroke-width: 3; stroke-linecap: round; }
+.mmc-dash-caret { fill: var(--mmc-accent); }
+.mmc-dash-frame {
+  fill: color-mix(in srgb, var(--mmc-media-bg) 35%, transparent);
+  stroke: color-mix(in srgb, var(--mmc-ink) 55%, transparent); stroke-width: .7;
+  stroke-dasharray: 100; stroke-dashoffset: 42;
+  transition: stroke-dashoffset 520ms cubic-bezier(.2, .7, .3, 1);
+}
+.mmc-dash-made { opacity: .25; transition: opacity 320ms ease; }
+.mmc-dash-card:hover .mmc-dash-frame, .mmc-dash-card:focus-visible .mmc-dash-frame { stroke-dashoffset: 0; }
+.mmc-dash-card:hover .mmc-dash-made, .mmc-dash-card:focus-visible .mmc-dash-made { opacity: 1; }
+.mmc-dash-card:hover .mmc-dash-caret { animation: mmc-dash-blink 1s steps(2) infinite; }
+@keyframes mmc-dash-blink { to { opacity: 0; } }
+
+/* The presets card: a sheet of three sliders, two more behind it, and amber
+   ticks where the saved setup put the knobs. Under the pointer the knobs go
+   there — a preset being put back — and the deck spreads a little. */
+.mmc-dash-back {
+  fill: none; stroke: color-mix(in srgb, var(--mmc-ink) 14%, transparent); stroke-width: .6;
+  transition: transform 320ms cubic-bezier(.2, .7, .3, 1);
+}
+.mmc-dash-sheet {
+  fill: color-mix(in srgb, var(--mmc-media-bg) 35%, transparent);
+  stroke: color-mix(in srgb, var(--mmc-ink) 40%, transparent); stroke-width: .6;
+}
+.mmc-dash-track line { stroke: color-mix(in srgb, var(--mmc-ink) 22%, transparent); stroke-width: .8; stroke-linecap: round; }
+.mmc-dash-tick { opacity: .6; transition: opacity 220ms ease; }
+.mmc-dash-tick line { stroke: var(--mmc-accent); stroke-width: .8; }
+.mmc-dash-knob {
+  fill: color-mix(in srgb, var(--mmc-ink) 75%, transparent);
+  transition: transform 420ms cubic-bezier(.2, .7, .3, 1);
+}
+.mmc-dash-card:hover .mmc-dash-tick, .mmc-dash-card:focus-visible .mmc-dash-tick { opacity: 1; }
+.mmc-dash-card:hover .mmc-dash-k1, .mmc-dash-card:focus-visible .mmc-dash-k1 { transform: translateX(28px); }
+.mmc-dash-card:hover .mmc-dash-k2, .mmc-dash-card:focus-visible .mmc-dash-k2 { transform: translateX(-40px); }
+.mmc-dash-card:hover .mmc-dash-k3, .mmc-dash-card:focus-visible .mmc-dash-k3 { transform: translateX(28px); }
+.mmc-dash-card:hover .mmc-dash-b1, .mmc-dash-card:focus-visible .mmc-dash-b1 { transform: translate(-3px, -3px); }
+.mmc-dash-card:hover .mmc-dash-b2, .mmc-dash-card:focus-visible .mmc-dash-b2 { transform: translate(-6px, -6px); }
+
+/* The tracing: the figure whole on the right of the seam, its edges alone on
+   the left. The contour is amber; the mask that hollows it is black on
+   white, which is what an SVG mask reads. The far limbs' edge is a step
+   quieter, as the far limbs are. The wipe layer carries the drawn ground so
+   the figure under it does not show through. */
+.mmc-dash-edges line { stroke: var(--mmc-accent); stroke-linecap: round; }
+.mmc-dash-edges .mmc-dash-far { opacity: .55; }
+.mmc-dash-edges circle { fill: var(--mmc-accent); }
+.mmc-dash-edges .mmc-dash-body line { stroke: #000; stroke-linecap: round; }
+.mmc-dash-edges .mmc-dash-body circle { fill: #000; }
+
+/* The blockout: three wire boxes on an isometric floor, a dashed amber path
+   across it, and a camera that dollies along the path under the pointer.
+   The path is the same curve the dolly follows. */
+.mmc-dash-floor { fill: none; stroke: color-mix(in srgb, var(--mmc-ink) 13%, transparent); stroke-width: .4; }
+.mmc-dash-box {
+  fill: color-mix(in srgb, var(--mmc-media-bg) 28%, transparent);
+  stroke: color-mix(in srgb, var(--mmc-ink) 62%, transparent); stroke-width: .7; stroke-linejoin: round;
+}
+.mmc-dash-dolly {
+  fill: none; stroke: var(--mmc-accent); stroke-width: .6; stroke-dasharray: 2 2; opacity: .5;
+  transition: opacity 220ms ease;
+}
+.mmc-dash-cam {
+  offset-path: path("M17.63 50 C55.75 56 90.39 48 135.44 54"); offset-rotate: auto; offset-distance: 0%;
+  transition: offset-distance 600ms cubic-bezier(.2, .7, .3, 1);
+}
+.mmc-dash-cam rect { fill: var(--mmc-accent); }
+.mmc-dash-cam path { fill: none; stroke: var(--mmc-accent); stroke-width: .6; stroke-linejoin: round; }
+.mmc-dash-card:hover .mmc-dash-dolly, .mmc-dash-card:focus-visible .mmc-dash-dolly { opacity: .95; }
+.mmc-dash-card:hover .mmc-dash-cam { animation: mmc-dash-dolly 2.6s ease-in-out infinite alternate; }
+.mmc-dash-card:focus-visible .mmc-dash-cam { offset-distance: 62%; }
+@keyframes mmc-dash-dolly { to { offset-distance: 100%; } }
+
+/* The upscale: a bust in pixels in a small frame, rays to a large frame where
+   it is a smooth silhouette. The large copy sharpens and takes amber corner
+   brackets under the pointer. */
+.mmc-dash-smooth { fill: color-mix(in srgb, var(--mmc-ink) 72%, transparent); opacity: .3; transition: opacity 320ms ease; }
+.mmc-dash-corners path { fill: none; stroke: var(--mmc-accent); stroke-width: .9; opacity: 0; transition: opacity 220ms ease; }
+.mmc-dash-card:hover .mmc-dash-smooth, .mmc-dash-card:focus-visible .mmc-dash-smooth { opacity: 1; }
+.mmc-dash-card:hover .mmc-dash-corners path, .mmc-dash-card:focus-visible .mmc-dash-corners path { opacity: 1; }
+
+/* The image-to-3D card: a picture on the lit ground, the rays from its camera
+   through it, and the wire cube they lift out. Amber is the rays only, as on
+   the tool's own stage; they brighten and the cube turns under the pointer. */
 .mmc-dash-subject { fill: color-mix(in srgb, var(--mmc-ink) 38%, transparent); }
 .mmc-dash-cube path {
   fill: none; stroke: color-mix(in srgb, var(--mmc-ink) 70%, transparent); stroke-width: .9;
@@ -1722,10 +1309,26 @@ export const css = `
   transform-box: fill-box; transform-origin: 50% 50%;
   transition: transform 420ms cubic-bezier(.2, .7, .3, 1);
 }
-.mmc-dash-card:hover .mmc-dash-rays line, .mmc-dash-card:focus-visible .mmc-dash-rays line { opacity: .95; }
 .mmc-dash-card:hover .mmc-dash-cube, .mmc-dash-card:focus-visible .mmc-dash-cube { transform: rotate(-8deg) scale(1.06); }
+
+/* The forge card: a walk in four cells on one ground, mannequin into sprite.
+   The amber is the playhead only, and only under the pointer, where it steps
+   a cell a beat. Its travel is four cells of the drawing's 34 units. */
+.mmc-dash-cell {
+  fill: none; stroke: color-mix(in srgb, var(--mmc-ink) 14%, transparent); stroke-width: .5;
+  shape-rendering: crispEdges;
+}
+.mmc-dash-play {
+  fill: none; stroke: var(--mmc-accent); stroke-width: .8; opacity: 0; shape-rendering: crispEdges;
+}
+.mmc-dash-card:hover .mmc-dash-play, .mmc-dash-card:focus-visible .mmc-dash-play {
+  opacity: 1; animation: mmc-dash-walk 1s steps(4) infinite;
+}
+@keyframes mmc-dash-walk { to { transform: translateX(136px); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .mmc-dash-cube, .mmc-dash-rays line { transition: none; }
+  .mmc-dash-drawn * { transition: none !important; animation: none !important; }
+  .mmc-dash-card:hover .mmc-dash-cam { offset-distance: 62%; }
 }
 
 /* The first day, and the fallback everywhere else: no picture on the piece, so
@@ -1764,16 +1367,12 @@ export const css = `
 .mmc-dash-card.soon .mmc-dash-name { color: var(--mmc-off); font-weight: 500; }
 .mmc-dash-card.soon .mmc-dash-sub { color: var(--mmc-off); }
 
-/* The arrival. One sweep across the grid rather than a scatter of effects: the
-   surface is new, so it comes in, and then it is still. The stagger is capped
-   so a grid of twenty does not spend two seconds assembling itself. */
-.mmc-dash-card {
-  animation: mmc-dash-in 180ms ease both;
-  animation-delay: calc(min(var(--i, 0), 8) * 28ms);
-}
+/* The whole dashboard starts on the same frame. Translate the entrance
+   separately so hover and press can move the card while it fades in. */
+.mmc-dash-card { animation: mmc-dash-in 180ms ease; }
 @keyframes mmc-dash-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
 }
 /* The caret is the standing hint that the name is pressable; which way it
    points is which side of the door you are on. */
@@ -1784,11 +1383,33 @@ export const css = `
   .mmc-dash-card { animation: none; }
   .mmc-dash-card:hover { transform: none; }
   .mmc-dash-glyph, .mmc-fs-caret, .mmc-dash-split,
-  .mmc-dash-deck .mmc-dash-shot, .mmc-dash-plate > .mmc-dash-shot { transition: none; }
+  .mmc-dash-plate > .mmc-dash-shot { transition: none; }
 }
 @media (max-width: 720px) {
   .mmc-dash-sheet { padding: 24px 18px 32px; }
   .mmc-dash-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+}
+
+.mmc-fs.mmc-fs-project-home :is(.mmc-fs-head, .mmc-fs-pre,
+  .mmc-fs-reel, .mmc-fs-runrow, .mmc-fs-strip, .mmc-fs-caret,
+  .mmc-fs-bar > .mmc-fs-slash, .mmc-fs-family, .mmc-fs-piece-group,
+  .mmc-project-fullscreen) { display: none !important; }
+.mmc-fs.mmc-fs-project-home .mmc-fs-room > .mmc-fs-body {
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch;
+  padding: clamp(12px, 3vw, 40px); overflow: auto; min-width: 0;
+}
+.mmc-fs.mmc-fs-project-home .mmc-fs-desk,
+.mmc-fs.mmc-fs-project-home .mmc-fs-desk > .mmc-fs-col,
+.mmc-fs.mmc-fs-project-home .mmc-fs-col > .mmc-fs-face,
+.mmc-fs.mmc-fs-project-home .mmc-fs-face > .mmc-project-home {
+  display: block; width: 100%; min-width: 0; max-width: 100%; height: auto; max-height: none;
+  margin: 0; padding: 0; overflow: visible; background: transparent; border: 0; box-shadow: none;
+}
+.mmc-fs.mmc-fs-project-home .mmc-fs-body > .mmc-fs-desk {
+  width: min(100%, 1360px); align-self: center;
+}
+.mmc-fs.mmc-fs-project-home .mmc-fs-body > .mmc-fs-desk > .mmc-fs-col:has(.mmc-project-home) {
+  width: 100%;
 }
 
 `;

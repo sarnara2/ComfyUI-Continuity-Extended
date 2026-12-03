@@ -40,7 +40,7 @@ payloads out of named keys, so a blob field it does not read cannot land in
 every reference, and `tests/test_golden_graph.py` is what holds it to it.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from . import accel
 from .families import row
@@ -70,6 +70,15 @@ class Sampling:
     scheduler: str = "simple"
     shift_video: float = SHIFT_DEFAULTS[0]
     shift_audio: float = SHIFT_DEFAULTS[1]
+    custom_sigmas: str = ""
+    pika_name: str = ""
+    pika_task: str = ""
+    pika_saved: tuple = ()
+    pika_vdn: bool = False
+    pika_profile: bool = False
+    sampler_explicit: bool = False
+    pika_sampler_manual: bool = False
+    pika_merged: bool = False
 
     def shifted(self):
         return (self.shift_video, self.shift_audio) != SHIFT_DEFAULTS
@@ -157,7 +166,7 @@ def machine(raw):
             if name in MACHINE and value is not None}
 
 
-def resolve(data, widgets):
+def resolve(data, widgets, *, video_sigmas=True):
     """-> `(Sampling, accel.Settings)` for this queue.
 
     `widgets` is what the node was actually called with, and is the fallback for
@@ -166,6 +175,12 @@ def resolve(data, widgets):
     them would be describing the two dataclasses rather than the control.
     """
     stored = block(data)
+    from . import pika, settings, sigma_schedule
+    preferences = settings.load()
+    custom = (preferences["h3_manual_sigmas"]
+              if video_sigmas and preferences["h3_manual_sigmas_enabled"] else "")
+    turbo = (data or {}).get("turbo") or {}
+    identity = pika.identify(turbo.get("lora")) if turbo.get("on") and turbo.get("lora") else None
 
     def pick(name):
         if name in stored:
@@ -175,12 +190,25 @@ def resolve(data, widgets):
         # is still usable from a test that passes a partial row.
         return widgets.get(name, DEFAULTS[name])
 
+    saved = turbo.get("saved") or {}
     return (
         Sampling(
             seed=int(widgets.get("seed", 0)),
-            steps=pick("steps"), cfg=pick("cfg"),
+            steps=len(sigma_schedule.parse(custom)) - 1 if custom else pick("steps"), cfg=pick("cfg"),
             sampler_name=pick("sampler_name"), scheduler=pick("scheduler"),
             shift_video=pick("shift_video"), shift_audio=pick("shift_audio"),
+            custom_sigmas=custom,
+            pika_name=str(turbo.get("lora")) if identity else "",
+            pika_task=(identity.get("task") or "") if identity else "",
+            pika_vdn=pick("vdn") != accel.VDN_OFF,
+            pika_profile=bool(identity or turbo.get("profile") in ("pika", "pika_merged")),
+            sampler_explicit="sampler_name" in stored,
+            pika_sampler_manual=turbo.get("pika_sampler_manual") is True,
+            pika_saved=tuple((key, saved[source]) for key, source in (
+                ("steps", "steps"), ("cfg", "pika_cfg"),
+                ("sampler_name", "pika_sampler"),
+                ("shift_video", "shift_video"), ("shift_audio", "shift_audio"))
+                if source in saved) if identity or turbo.get("profile") in ("pika", "pika_merged") else (),
         ),
         accel.Settings(
             block_cache=pick("block_cache"),
@@ -193,12 +221,70 @@ def resolve(data, widgets):
             chunk_ffn=pick("chunk_ffn"),
             fp16_accumulation=pick("fp16_accumulation"),
             vdn=pick("vdn"),
+            vsa=dict(preferences["h3_vsa"]),
             # The row's turbo switch, as the stage reads it. Off the blob's
             # turbo block rather than off the row, because that block is the
             # switch — see `accel.Settings.vdn_turbo`.
             vdn_turbo=bool(((data or {}).get("turbo") or {}).get("on")),
         ),
     )
+
+
+def for_payload(value, payload, compiled, weights=None):
+    """Resolve Pika from this pass's checkpoint or its active selected adapter."""
+    from . import compile as compiler, pika, sigma_schedule
+    is_merged = weights is not None and pika.merged(weights.get(compiled.checkpoint))
+    active = (compiler.active_loras(payload.get("request", {}).get("loras"), compiled.checkpoint)
+              if (value.pika_name or value.pika_profile) and not is_merged else ())
+    identity = ({"task": value.pika_task}
+                if any(entry["name"] == value.pika_name for entry in active) else None)
+    # A mixed-route piece can keep a separate Pika adapter on its ordinary
+    # checkpoint after the UI deselects the merged route's duplicate.
+    if not is_merged and identity is None and value.pika_profile:
+        identity = next((found for entry in active
+                         if (found := pika.identify(entry["name"]))), None)
+    if not is_merged and identity is None:
+        if not value.pika_name and not value.pika_profile:
+            return value
+        # A card can disable the shared turbo or route to a different task.
+        # Restore its non-Pika row, while keeping an explicit manual schedule.
+        if value.pika_vdn:
+            return value
+        saved = dict(value.pika_saved)
+        # A user's sampler choice stays global. Only the automatically seeded
+        # LCM is unwound on an ordinary checkpoint in a mixed-route piece.
+        if value.pika_sampler_manual or (value.sampler_explicit and value.sampler_name != "lcm"):
+            saved.pop("sampler_name", None)
+        restored = replace(value, **saved) if saved else value
+        return replace(restored, steps=len(sigma_schedule.parse(value.custom_sigmas)) - 1) if value.custom_sigmas else restored
+    if value.pika_vdn:
+        raise SamplingError("Pika turbo cannot be combined with VDN. Turn VDN off or choose another turbo LoRA.")
+    if not is_merged and identity.get("task") and identity["task"] != compiled.checkpoint:
+        raise SamplingError("The selected Pika LoRA does not match this card's H3 checkpoint. Select the matching FL2VA or Ref2VA file.")
+    custom = value.custom_sigmas or sigma_schedule.PIKA_TEXT
+    return replace(value, steps=len(sigma_schedule.parse(custom)) - 1,
+                   cfg=1.0, sampler_name=value.sampler_name if value.sampler_explicit else "lcm", shift_video=12.0,
+                   shift_audio=3.0, custom_sigmas=custom, pika_merged=is_merged)
+
+
+def hunter_steps(value, steps, denoise=1.0):
+    """Apply a Hunter reservation after resolving the active H3 profile."""
+    custom = value.custom_sigmas
+    if custom:
+        from . import sigma_schedule
+
+        sigmas = sigma_schedule.tail(sigma_schedule.parse(custom), denoise)
+        custom = sigma_schedule.encode(sigma_schedule.resample(sigmas, steps))
+    return replace(value, steps=steps, custom_sigmas=custom)
+
+
+def partial(value, denoise):
+    """Tell accelerators the actual length of an explicit schedule's tail."""
+    if not value.custom_sigmas:
+        return value
+    from . import sigma_schedule
+    count = len(sigma_schedule.tail(sigma_schedule.parse(value.custom_sigmas), denoise)) - 1
+    return replace(value, steps=count)
 
 
 def _attention(attention, sage, named):

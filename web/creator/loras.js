@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // The LoRA manager: the full-screen modal behind the rail's third tool.
 //
 // Unlike the asset picker this edits in place rather than returning a selection.
@@ -18,9 +19,8 @@
 // Three things outlive the window, in `api.loadLoraPrefs`. The scope it was last
 // left in, so it opens where you were. Which files are starred, which is the
 // only way back to a LoRA in a folder too large to list. And what you last had
-// each LoRA set to — the strength you settled on and the trigger words you kept
-// — because that is the part that took the trying, and it used to be thrown away
-// the moment the LoRA left the stack.
+// each LoRA set to by model family — the strength and trigger words that
+// return when the same file is added again for that model.
 //
 // A saved *stack* is a preset and lives in the preset store, under the Stacks
 // tab here. `presets.js` already knows how to name, file, cross-apply and export
@@ -33,11 +33,18 @@ import { listLoras, listLorasNamed, loraPreviewUrl, loadLoraPrefs, loraPrefsNow,
          primeSettings, uiSetting } from "./api.js";
 import { openLoraDetail } from "./loradetail.js";
 import { LoraThumbnails } from "./lora-thumbnails.js";
+import { LoopingLabels } from "./looping-labels.js";
 import { forgetLoraNames } from "./turbo.js";
 import { listPresets, loadBody, savePreset, deletePreset } from "./presets.js";
 import { t } from "./i18n.js";
 import { family as familyOf } from "./manifest.js";
 import * as S from "./state.js";
+
+const CARD_SIZES = [
+  { value: "compact", label: "Small" },
+  { value: "medium", label: "Medium" },
+  { value: "large", label: "Large" },
+];
 
 // Cards added per pass, and how far below the fold to keep filling. One card is
 // a handful of elements and, once active, four controls — a thousand of them at
@@ -284,16 +291,20 @@ let prefsLanding = null;
 /** The pins a family holds, from the loaded prefs. */
 const wornBy = (family) => loraPrefsNow()?.wears?.[family] ?? [];
 
+/** A pin as the stack entry it puts on a stack: the record's settings, the
+ *  record's mute. */
+const pinEntry = (pin, family) => ({
+  ...pin, enabled: pin.enabled !== false, triggers: [...(pin.triggers ?? [])],
+  modes: pin.modes ? [...pin.modes] : [...S.checkpointsOf(family)],
+});
+
 /** The pins a family wears, as the stack entries `settlePins` would put on
- *  an empty stack. The chat room builds its own piece's stack from these
- *  and from nothing else the LoRA manager holds. Empty until the prefs have
- *  loaded — see `loadLoraPrefs`. */
+ *  an empty stack — muted where the pin is muted. The chat room builds its
+ *  own piece's stack from these and from nothing else the LoRA manager
+ *  holds. Empty until the prefs have loaded — see `loadLoraPrefs`. */
 export function pinsFor(family) {
   if (!family) return [];
-  return wornBy(family).map((pin) => ({
-    ...pin, enabled: true, triggers: [...(pin.triggers ?? [])],
-    modes: pin.modes ? [...pin.modes] : [...S.checkpointsOf(family)],
-  }));
+  return wornBy(family).map((pin) => pinEntry(pin, family));
 }
 
 /** Whether this file is pinned to this family. */
@@ -306,11 +317,63 @@ function pinnedTo(name) {
   return Object.keys(wears).find((family) => wears[family].some((entry) => entry.name === name)) ?? null;
 }
 
-/** The record a pin keeps: the entry as the blob writes it, minus the mute —
- *  a pin muted today is not a pin muted forever. */
+/** The record a pin keeps: the entry as the blob writes it, mute and all.
+ *  A pin is one decision about a family, and whether it is in the run is
+ *  part of that decision: a mute that came undone on every trip to another
+ *  family and back was a mute nobody could keep. */
 function pinRecord(entry, family) {
-  const { enabled: _mute, ...record } = S.serializeLoras([entry], family)[0];
-  return record;
+  return S.serializeLoras([entry], family)[0];
+}
+
+/** A record as a string that does not care about key order. */
+const recordKey = (record) => JSON.stringify(Object.keys(record).sort()
+  .map((key) => [key, record[key]]));
+
+// ---- keeping every face on the record -----------------------------------------
+//
+// More than one stack can hold the same pin at once: two PreStages on Krea,
+// the Creator and the timeline on the same video family, the chat beside
+// them. The record is the one truth, so each stack has to know, when it is
+// settled, whether its copy of a pin is the one that changed (a mute clicked
+// on it, a strength dialled: the record follows) or the one left behind (a
+// mute clicked somewhere else: the copy follows). `seen` is what each copy
+// looked like the last time it agreed with the record. A copy never seen —
+// a fresh stack, a reloaded workflow — takes the record.
+
+const seen = new WeakMap();
+
+/** The faces to tell when a record changes, held weakly: a node taken off the
+ *  canvas is not kept alive by having once worn a pin. */
+const watchers = new Set();
+let telling = false;
+
+/**
+ * Ask to hear when a pin's record changes — a mute or a strength set on some
+ * other face, or in the chat. `owner[method]()` is called once per change,
+ * after the face that made it has finished drawing; it should settle its
+ * stack and commit if that changed anything.
+ */
+export function watchPins(owner, method) {
+  watchers.add({ ref: new WeakRef(owner), method });
+}
+
+function tellWatchers() {
+  if (telling) return;
+  telling = true;
+  queueMicrotask(() => {
+    telling = false;
+    for (const watcher of [...watchers]) {
+      const owner = watcher.ref.deref();
+      if (!owner) { watchers.delete(watcher); continue; }
+      try { owner[watcher.method]?.(); } catch (error) { console.warn("[continuity] pin refresh failed", error); }
+    }
+  });
+}
+
+/** Write the family's records, and tell every face. */
+function saveWears(prefs, wears) {
+  saveLoraPrefs({ ...prefs, wears });
+  tellWatchers();
 }
 
 /** Pin this entry to this family, moving it off any other. */
@@ -322,8 +385,10 @@ function pinLora(entry, family) {
     const kept = list.filter((held) => held.name !== entry.name);
     if (kept.length) wears[id] = kept;
   }
-  wears[family] = [...(wears[family] ?? []), pinRecord(entry, family)];
-  saveLoraPrefs({ ...prefs, wears });
+  const record = pinRecord(entry, family);
+  wears[family] = [...(wears[family] ?? []), record];
+  seen.set(entry, recordKey(record));
+  saveWears(prefs, wears);
 }
 
 /** Take the pin off; the chip stays in the stack as an ordinary one. */
@@ -333,7 +398,36 @@ function unpinLora(name, family) {
   const wears = { ...prefs.wears };
   const kept = (wears[family] ?? []).filter((held) => held.name !== name);
   if (kept.length) wears[family] = kept; else delete wears[family];
-  saveLoraPrefs({ ...prefs, wears });
+  saveWears(prefs, wears);
+}
+
+/**
+ * Mute or bring back a pin, on the record itself — for a face that shows the
+ * family's pins without holding a stack of them (the chat's model popovers).
+ * Every stack that holds the pin takes it at its next settle, and the faces
+ * watching are told now.
+ *
+ * @returns {boolean} whether there was such a pin
+ */
+export function setPinEnabled(name, family, enabled) {
+  const prefs = loraPrefsNow();
+  const list = prefs?.wears?.[family];
+  if (!list?.some((pin) => pin.name === name)) return false;
+  const next = list.map((pin) => {
+    if (pin.name !== name) return pin;
+    const { enabled: _was, ...rest } = pin;
+    return enabled ? rest : { ...rest, enabled: false };
+  });
+  saveWears(prefs, { ...prefs.wears, [family]: next });
+  return true;
+}
+
+/** Put a record's settings on the entry holding it, keeping what the record
+ *  does not speak for. */
+function adoptPin(entry, pin, family) {
+  const fresh = pinEntry(pin, family);
+  for (const key of ["audio", "uncond"]) if (!(key in pin)) delete entry[key];
+  Object.assign(entry, fresh);
 }
 
 /**
@@ -341,27 +435,28 @@ function unpinLora(name, family) {
  * it draws its row, and again by each edit it commits.
  *
  * Adds each of the family's pins the stack does not hold, as the pin recorded
- * it. Drops any file pinned to a *different* family — the one place the row
- * removes something on its own, and it is the family's own file coming off a
- * family it was never meant for. And writes back the pins the stack does
- * hold: a strength dialled on a pinned chip is the pin's new strength, so the
- * record follows the entry rather than the entry snapping back to the record.
+ * it — muted, if it was muted. Drops any file pinned to a *different* family
+ * — the one place the row removes something on its own, and it is the
+ * family's own file coming off a family it was never meant for. And keeps the
+ * pins the stack does hold in step with the record, whichever way the change
+ * went: a strength dialled or a mute clicked on a pinned chip is the pin's
+ * new setting, and one made anywhere else is this chip's (see `seen`).
  *
- * Synchronous on a warm cache, which is every call but the first. Cold, it
- * starts the load and hands `onLoaded` the moment there is something to
- * settle against; the face commits then, and that commit settles.
+ * A cold cache loads once and notifies the mounted faces just like a pin
+ * change. Each face rechecks its current stack and only commits a change.
  *
  * @returns {boolean} whether the stack changed
  */
-export function settlePins(state, family, onLoaded) {
+export function settlePins(state, family) {
   if (!family) return false;
   const prefs = loraPrefsNow();
   if (!prefs) {
-    // One load for every face that asks before it lands; each gets its call.
-    prefsLanding ??= loadLoraPrefs().catch(() => null);
-    prefsLanding.then(() => onLoaded?.());
+    prefsLanding ??= loadLoraPrefs().then(tellWatchers).catch(() => null).finally(() => {
+      prefsLanding = null;
+    });
     return false;
   }
+  state.loras ??= [];
   let changed = false;
   const before = state.loras.length;
   state.loras = state.loras.filter((entry) => {
@@ -372,21 +467,35 @@ export function settlePins(state, family, onLoaded) {
   const held = new Set(state.loras.map((entry) => entry.name));
   const worn = wornBy(family);
   // Pins lead the row, in the order they were made.
-  const missing = worn.filter((pin) => !held.has(pin.name))
-    .map((pin) => ({ ...pin, enabled: true, triggers: [...(pin.triggers ?? [])],
-                     modes: pin.modes ? [...pin.modes] : [...S.checkpointsOf(family)] }));
+  const missing = worn.filter((pin) => !held.has(pin.name)).map((pin) => pinEntry(pin, family));
   if (missing.length) {
     state.loras.unshift(...missing);
     changed = true;
   }
-  // The record follows the entry.
+  let wrote = false;
   const next = worn.map((pin) => {
-    const entry = state.loras.find((held) => held.name === pin.name);
-    return entry ? pinRecord(entry, family) : pin;
+    const entry = state.loras.find((one) => one.name === pin.name);
+    if (!entry) return pin;
+    const mine = pinRecord(entry, family);
+    const was = seen.get(entry);
+    // The record as a copy of it would write it back, so that a record
+    // carrying something the blob does not keep is not a difference forever.
+    const theirs = recordKey(pinRecord(pinEntry(pin, family), family));
+    if (was !== undefined && recordKey(mine) !== was) {
+      // This copy is the one that changed: the record follows it.
+      seen.set(entry, recordKey(mine));
+      if (recordKey(mine) !== theirs) wrote = true;
+      return mine;
+    }
+    if (recordKey(mine) !== theirs) {
+      // Changed elsewhere, or never seen: the copy follows the record.
+      adoptPin(entry, pin, family);
+      changed = true;
+    }
+    seen.set(entry, recordKey(pinRecord(entry, family)));
+    return pin;
   });
-  if (JSON.stringify(next) !== JSON.stringify(worn)) {
-    saveLoraPrefs({ ...prefs, wears: { ...prefs.wears, [family]: next } });
-  }
+  if (wrote) saveWears(prefs, { ...prefs.wears, [family]: next });
   return changed;
 }
 
@@ -530,7 +639,7 @@ function loraTack(entry, { family = S.DEFAULT_VIDEO_FAMILY, targets = null, pinT
   const routes = Boolean(targets?.length) && S.routing(family);
   const idle = routes ? !modes.some((mode) => targets.includes(mode)) : false;
   const home = familyLabel(pinTo);
-  return el("div", { class: `mmc-tack${off ? " off" : ""}${idle ? " idle" : ""}` }, [
+  const tack = el("div", { class: `mmc-tack${off ? " off" : ""}${idle ? " idle" : ""}` }, [
     el("button", {
       class: "mmc-tack-stub",
       "aria-label": t("{name} — pinned to {family}", { name: baseName(entry.name), family: home }),
@@ -561,6 +670,39 @@ function loraTack(entry, { family = S.DEFAULT_VIDEO_FAMILY, targets = null, pinT
       }, [svg(ICONS.pin, 13)]),
     ]),
   ]);
+  // Unfolded from its own left edge, a tack near the end of a long row ran
+  // past the node's edge and its last buttons — the unpin among them — were
+  // clipped where nobody could click them. Slid back inside on every unfold.
+  const open = tack.lastChild;
+  const fit = () => requestAnimationFrame(() => fitInside(open, tack));
+  tack.addEventListener("pointerenter", fit);
+  tack.addEventListener("focusin", fit);
+  return tack;
+}
+
+/** The box an unfolded tack has to stay inside: the nearest ancestor that
+ *  clips, else the window. */
+function clipBox(node) {
+  for (let at = node.parentElement; at && at !== document.body; at = at.parentElement) {
+    const style = getComputedStyle(at);
+    if (/(auto|scroll|hidden|clip)/.test(`${style.overflowX}${style.overflow}`)) return at.getBoundingClientRect();
+  }
+  return { left: 0, right: window.innerWidth };
+}
+
+/** Shift `open` sideways so it sits inside its clip box, as far as it fits. */
+function fitInside(open, tack) {
+  open.style.transform = "";
+  if (!open.isConnected) return;
+  const box = clipBox(tack);
+  const rect = open.getBoundingClientRect();
+  // Folded again before the frame came round: nothing to fit.
+  if (!rect.width) return;
+  const pad = 4;
+  let shift = 0;
+  if (rect.right > box.right - pad) shift = box.right - pad - rect.right;
+  if (rect.left + shift < box.left + pad) shift = box.left + pad - rect.left;
+  if (shift) open.style.transform = `translateX(${Math.round(shift)}px)`;
 }
 
 /** Three letters of the filename, for the tile: the first three that are
@@ -615,11 +757,15 @@ function swapLoraButton(entry, onclick) {
  * @param {string} [options.scope]     which kind of node this stack belongs to,
  *                                     for a stack saved from here: "piece",
  *                                     "shot" or "prestage".
- * @param {boolean} [options.unified] timeline-only view: separate attached LoRAs
- *                                     and the library into tabs. Not serialized.
+ * @param {boolean} [options.unified] separate attached LoRAs and the library into tabs.
+ * @param {boolean} [options.familyPins] allow persistent family-wide pins in the attached tab.
+ * @param {string} [options.viewContext] browser preference context for the normal manager.
+ * @param {AbortSignal} [options.signal] closes the manager with its owning editor.
+ * @param {object} [options.selection] an editor's file and count limits.
  */
 export function openLoras(options) {
   return new Promise((resolve, reject) => {
+    if (options.signal?.aborted) { resolve(); return; }
     let manager;
     try {
       manager = new LoraManager(options, resolve);
@@ -649,7 +795,9 @@ class LoraManager {
    *  checkpoint does this LoRA claim" is not a question there. */
   constructor({ state, onChange, targets, family = S.DEFAULT_VIDEO_FAMILY,
                 checkpointModes = true, swapping = null, reveal = null,
-                scope = "piece", unified = false, turbo = null, contextLabel = "" }, resolve) {
+                scope = "piece", unified = false, turbo = null, contextLabel = "",
+                selection = null, signal = null, familyPins = true,
+                viewContext = "loras:normal" }, resolve) {
     this.state = state;
     this.family = family;
     this.presetScope = scope;
@@ -663,8 +811,9 @@ class LoraManager {
     // chunking, previews and sidecar reading.
     this.swapping = swapping;
     this.unified = unified && !swapping;
+    this.familyPins = this.unified && familyPins;
     this.turbo = turbo;
-    this.contextLabel = contextLabel;
+    this.contextLabel = contextLabel || (this.unified ? familyLabel(family) : "");
     this.attachedRows = new Map();
     this.attachedMissing = new Set();
     this.attachedPending = new Set();
@@ -673,28 +822,7 @@ class LoraManager {
     this.addedCards = new Map();
     this.refreshingAdded = new Set();
     this.thumbnails = new LoraThumbnails();
-    this.heldLabels = new Set();
-    this.draggedLabel = null;
-    this.labelFit = new ResizeObserver((entries) => {
-      for (const { target } of entries) {
-        const label = target.classList.contains("mmc-lora-label-track") ? target.parentElement : target;
-        if (!label?.isConnected) continue;
-        const width = label.firstElementChild.getBoundingClientRect().width;
-        label.classList.toggle("scrolling", width > label.clientWidth + 1);
-        label.style.setProperty("--mmc-lora-label-distance", `${width + 48}px`);
-        label.style.setProperty("--mmc-lora-label-duration", `${Math.max(10, (width + 48) / 28)}s`);
-      }
-    });
-    this.onLabelSelection = () => {
-      if (this.draggedLabel) return;
-      const selection = window.getSelection();
-      for (const label of this.heldLabels) {
-      if (selection && !selection.isCollapsed && selection.containsNode(label, true)) continue;
-        label.classList.remove("held");
-        this.heldLabels.delete(label);
-      }
-    };
-    this.onLabelEnd = () => { this.draggedLabel = null; this.onLabelSelection(); };
+    this.labels = new LoopingLabels();
     // Which card to scroll to once the grid has one. Cleared the moment it is
     // spent, so that typing in the search box does not keep jumping back.
     this.reveal = swapping ? null : reveal;
@@ -708,8 +836,12 @@ class LoraManager {
       ? S.checkpointsFor(state, family) : [...S.checkpointsOf(family)]);
     this.onChange = onChange;
     this.resolve = resolve;
-    this.viewContext = swapping ? "loras:swap" : "loras:normal";
+    this.selection = selection;
+    this.signal = signal;
+    this.closeOnAbort = () => this.close();
+    this.viewContext = swapping ? "loras:swap" : viewContext;
     this.viewPrefs = readViewPrefs(this.viewContext);
+    this.cardSize = Math.max(0, CARD_SIZES.findIndex((size) => size.value === this.viewPrefs.cardSize));
     // A reveal is a navigation request, not a new ordinary landing preference.
     this.viewQuery = this.reveal ? "" : (this.viewPrefs.query ?? "");
     this.query = this.viewQuery.toLowerCase();
@@ -728,6 +860,7 @@ class LoraManager {
     this.scales = new Map();  // file name -> index into SCALES
     this.shown = 0;
     this.loaded = false;
+    this.listingSequence = 0;
     this.closed = false;
     // Which LoRAs on screen were set up from memory rather than from their
     // sidecar, so the card can say so — a slider sitting somewhere the file's
@@ -739,14 +872,12 @@ class LoraManager {
       : tabs.includes(this.viewPrefs.tab) ? this.viewPrefs.tab : "loras";
     // Until the prefs land: no favorites, nothing remembered, browsing
     // everything. The grid says "Loading…" over all of it anyway.
-    this.prefs = { folder: "", favorites: [], used: {}, pinned: {} };
+    this.prefs = { folder: "", favorites: [], usedByFamily: {}, pinned: {} };
     this.scope = "";
   }
 
   mount() {
-    document.addEventListener("selectionchange", this.onLabelSelection);
-    document.addEventListener("pointerup", this.onLabelEnd);
-    document.addEventListener("pointercancel", this.onLabelEnd);
+    this.labels.mount();
     this.grid = el("div", {
       class: "mmc-grid mmc-lora-grid",
       onscroll: () => this.fill(),
@@ -770,7 +901,7 @@ class LoraManager {
       },
     });
     this.foot = el("div", { class: "mmc-modal-foot" }, [
-      this.slots = el("span", { class: "mmc-slots" }),
+      this.slots = el("span", { class: "mmc-slots", role: "status" }),
       el("button", {
         class: "mmc-add",
         // Nothing has changed yet in a swap, so the way out of one is Cancel.
@@ -821,13 +952,13 @@ class LoraManager {
     // it gets the title it always had and none of the tabs. Applying a whole
     // stack is not an answer to it.
     this.tabs = this.swapping
-      ? [el("button", {
-          class: "mmc-tab", "aria-selected": true,
+      ? [el("span", {
+          class: "mmc-tab mmc-lora-swap-title", title: this.swapping,
           text: t("Replace {name}", { name: baseName(this.swapping) }),
         })]
       : [
           this.loraTab = el("button", {
-            class: "mmc-tab", "aria-selected": true, text: t("LoRAs"),
+            class: "mmc-tab", "aria-selected": true, text: t("LoRA active status"),
             onclick: () => this.setTab("loras"),
           }),
           ...(this.unified ? [this.libraryTab = el("button", {
@@ -841,10 +972,20 @@ class LoraManager {
           }),
         ];
 
-    this.modal = el("div", { class: `mmc-modal${this.unified ? " mmc-lora-unified" : ""}` }, [
+    this.cardSizeRead = el("span", { class: "mmc-lora-size-read", "aria-live": "polite" });
+    this.cardSizeDown = el("button", { type: "button", text: "−", title: t("Smaller LoRA cards"),
+      "aria-label": t("Smaller LoRA cards"), onclick: () => this.setCardSize(this.cardSize - 1) });
+    this.cardSizeUp = el("button", { type: "button", text: "+", title: t("Larger LoRA cards"),
+      "aria-label": t("Larger LoRA cards"), onclick: () => this.setCardSize(this.cardSize + 1) });
+    this.cardSizeControl = el("div", { class: "mmc-lora-card-size", role: "group",
+      "aria-label": t("LoRA card size"), title: t("LoRA card size") }, [
+      this.cardSizeDown, this.cardSizeRead, this.cardSizeUp,
+    ]);
+    this.modal = el("div", { class: `mmc-modal mmc-lora-manager${this.unified ? " mmc-lora-unified" : ""}` }, [
       el("div", { class: "mmc-modal-head" }, [
         ...this.tabs,
         ...(this.contextLabel ? [el("span", { class: "mmc-pill", text: this.contextLabel })] : []),
+        this.cardSizeControl,
         el("button", { class: "mmc-close", text: "✕", onclick: () => this.close() }),
       ]),
       ...(this.unified ? [this.addedPane] : []),
@@ -855,6 +996,7 @@ class LoraManager {
       ...(this.unified ? [this.pinNotice] : []),
     ]);
     this.modal.style.position = "relative";
+    this.setCardSize(this.cardSize, { remember: false });
 
     this.overlay = el("div", {
       class: "mmc-overlay",
@@ -862,13 +1004,15 @@ class LoraManager {
     }, [this.modal]);
 
     this.unmount = mountOverlay(this.overlay, () => this.close());
+    this.signal?.addEventListener("abort", this.closeOnAbort, { once: true });
 
     this.renderFoot();
     if (this.unified) this.renderAdded();
     this.setTab(this.tab, { remember: false });
     this.start();
+    const openingFocus = document.activeElement;
     setTimeout(() => {
-      if (!this.closed) (this.tab === "stacks" ? this.stackTab
+      if (!this.closed && document.activeElement === openingFocus) (this.tab === "stacks" ? this.stackTab
         : this.unified && this.tab === "loras" ? this.loraTab : this.search)?.focus();
     }, 30);
   }
@@ -899,21 +1043,23 @@ class LoraManager {
     // for the life of the page, and "look again" includes them.
     if (force) forgetLoraNames();
     const scope = this.scope;
+    const sequence = ++this.listingSequence;
     this.loaded = false;
     this.renderGrid();
     let body;
+    let loadError = null;
     try {
       body = isShelf(scope)
         ? await listLorasNamed(this.shelved(scope))
         : await listLoras({ folder: scope, force });
-      this.loadError = null;
     } catch (error) {
       body = { loras: [], folders: this.folders };
-      this.loadError = error.message;
+      loadError = error.message;
     }
-    // A slow folder answering after you have already moved on would otherwise
-    // repaint the grid with the wrong folder's cards.
-    if (this.closed || scope !== this.scope) return;
+    // Returning to a folder gives the new lookup ownership, even if the old
+    // lookup for that same folder has yet to settle.
+    if (this.closed || sequence !== this.listingSequence || scope !== this.scope) return;
+    this.loadError = loadError;
     // Validate only a successful, current real-folder inventory. Virtual
     // shelves are meaningful even when empty; a failed scan is not deletion.
     if (!this.loadError && Array.isArray(body.folders)) {
@@ -954,7 +1100,7 @@ class LoraManager {
    *  list of recents can be in. */
   shelved(scope) {
     if (scope === FAVORITES) return [...this.prefs.favorites];
-    return Object.entries(this.prefs.used)
+    return Object.entries(this.familyMemory())
       .sort((a, b) => (b[1].at ?? 0) - (a[1].at ?? 0))
       .slice(0, RECENT_SHOWN)
       .map(([name]) => name);
@@ -984,7 +1130,7 @@ class LoraManager {
     // groups are what keep "Favorites" from reading as a directory.
     const shelves = el("optgroup", { label: t("Shelves") }, [
       option(FAVORITES, `★ ${t("Favorites")} (${this.prefs.favorites.length})`),
-      option(RECENT, `${t("Recently used")} (${Object.keys(this.prefs.used).length})`),
+      option(RECENT, `${t("Recently used")} (${Object.keys(this.familyMemory()).length})`),
     ]);
     const places = el("optgroup", { label: t("Folders") }, folders.map(
       (entry) => option(entry.path, `${entry.path || t("All folders")} (${entry.count})`)));
@@ -1005,6 +1151,7 @@ class LoraManager {
   // ---- edits ---------------------------------------------------------------
 
   changed() {
+    if (this.closed) return;
     this.rememberAll();
     this.onChange?.();
     this.renderFoot();
@@ -1012,6 +1159,16 @@ class LoraManager {
       this.renderAdded();
       this.loadAttached();
     }
+  }
+
+  acceptSelection(names, count) {
+    if (this.closed) return false;
+    if (!this.selection) return true;
+    const reason = names.map(name => this.selection.fileError?.(name)).find(Boolean)
+      || (count > this.selection.max ? this.selection.limitError : "");
+    if (!reason) return true;
+    this.slots.textContent = reason;
+    return false;
   }
 
   /** Read only the files already attached, even when the library browses a
@@ -1117,9 +1274,9 @@ class LoraManager {
   }
 
   addedCard(entry, row, status) {
-    const pinned = isPinned(entry.name, this.family);
+    const pinned = this.familyPins && isPinned(entry.name, this.family);
     const actions = [];
-    if (loraPrefsNow() && entry.name !== this.turbo) {
+    if (this.familyPins && loraPrefsNow() && entry.name !== this.turbo) {
       actions.push(el("button", {
         class: `mmc-lora-added-action${pinned ? " on" : ""}`,
         "aria-pressed": pinned,
@@ -1149,7 +1306,8 @@ class LoraManager {
             this.prefs = { ...loraPrefsNow() }; this.changed();
           },
             targets: this.targets, family: this.family, checkpointModes: this.checkpointModes,
-            swapping: entry.name, scope: this.presetScope });
+            swapping: entry.name, scope: this.presetScope,
+            selection: this.selection, signal: this.signal });
         } finally {
           this.thumbnails.setSuspended(false);
         }
@@ -1170,7 +1328,7 @@ class LoraManager {
       el("div", { class: "mmc-cell-fallback" }, [svg(ICONS.effect, 24)]),
     ]);
     if (row.preview === "image" || row.preview === "video") {
-      thumb.appendChild(this.thumbnails.create(row.preview, loraPreviewUrl(row.name)));
+      thumb.appendChild(this.thumbnails.create(row.preview, loraPreviewUrl(row.name), { root: this.addedGrid }));
     }
     const card = el("article", { class: "mmc-lora-added-card", "data-lora-name": entry.name,
       onfocusout: () => setTimeout(() => { if (!this.closed) this.renderAdded(); }, 0) }, [
@@ -1252,8 +1410,12 @@ class LoraManager {
   // rather than where its sidecar guessed. The sidecar is still the fallback,
   // and still the only thing a LoRA nobody has used yet has.
 
+  familyMemory(prefs = this.prefs) {
+    return prefs.usedByFamily?.[this.family] ?? {};
+  }
+
   memoryOf(name) {
-    return this.prefs.used[name] ?? null;
+    return this.familyMemory()[name] ?? null;
   }
 
   /**
@@ -1268,9 +1430,15 @@ class LoraManager {
    * than guessed at from a sidecar we cannot read.
    */
   rememberAll() {
+    const entries = this.state.loras ?? [];
+    if (!entries.length) return;
+    // Another editor may have updated its own family while this manager was open.
+    const prefs = loraPrefsNow() ?? this.prefs;
+    const memory = { ...this.familyMemory(prefs) };
+    const count = Object.keys(memory).length;
     const now = Date.now();
-    for (const entry of this.state.loras ?? []) {
-      const previous = this.memoryOf(entry.name);
+    for (const entry of entries) {
+      const previous = memory[entry.name];
       const row = this.rows.find((candidate) => candidate.name === entry.name)
         ?? (this.unified ? this.attachedRows.get(entry.name) : null);
       const custom = [...(previous?.custom ?? [])];
@@ -1281,7 +1449,7 @@ class LoraManager {
           custom.push(word);
         }
       }
-      this.prefs.used[entry.name] = {
+      memory[entry.name] = {
         strength: Number.isFinite(entry.strength) ? entry.strength : null,
         // The span the card was left on, not just the one you clicked to: a
         // slider LoRA recognised by its name should still open wide next week,
@@ -1303,7 +1471,9 @@ class LoraManager {
         at: now,
       };
     }
+    this.prefs = { ...prefs, usedByFamily: { ...prefs.usedByFamily, [this.family]: memory } };
     this.writePrefs();
+    if (Object.keys(this.familyMemory()).length !== count) this.renderPicker();
   }
 
   toggle(row) {
@@ -1311,7 +1481,7 @@ class LoraManager {
     if (S.findLora(this.state, row.name)) {
       // A family pin is deliberately absent from the attached card's X actions.
       // Library deselection must not quietly undo that persistent preference.
-      if (this.unified && isPinned(row.name, this.family)) {
+      if (this.familyPins && isPinned(row.name, this.family)) {
         this.pinRequiredNotice();
         return;
       }
@@ -1321,6 +1491,7 @@ class LoraManager {
       S.removeLora(this.state, row.name);
       this.restored.delete(row.name);
     } else {
+      if (!this.acceptSelection([row.name], this.state.loras.length + 1)) return;
       this.add(row);
     }
     this.refreshCard(row);
@@ -1352,6 +1523,7 @@ class LoraManager {
    *  one pick is the whole errand, and staying open would ask a question — which
    *  of these two is the swap — that the grid can no longer answer. */
   swapTo(row) {
+    if (!this.acceptSelection([row.name], this.state.loras.length)) return;
     S.replaceLora(this.state, this.swapping, row.name, row.trained_words || [],
                   row.strength, this.family);
     this.changed();
@@ -1414,8 +1586,10 @@ class LoraManager {
    * nothing else a version click could mean.
    */
   pick(group, name) {
-    this.picked.set(group.key, name);
     const active = group.members.find((row) => S.findLora(this.state, row.name));
+    if (!this.unified && active && active.name !== name
+        && !this.acceptSelection([name], this.state.loras.length)) return false;
+    this.picked.set(group.key, name);
     if (!this.unified && active && active.name !== name) this.switchTo(active.name, name);
     this.refreshCard(group.members[0]);
   }
@@ -1523,7 +1697,7 @@ class LoraManager {
       isActive: (name) => Boolean(S.findLora(this.state, name)),
       onPick: (name) => this.pick(group, name),
       onPin: (name) => this.togglePin(group, name),
-    }).finally(() => this.thumbnails.setSuspended(false));
+    }, this.signal).finally(() => this.thumbnails.setSuspended(false));
   }
 
   /** Neither of these re-renders the grid: the trigger row owns a text input,
@@ -1607,7 +1781,7 @@ class LoraManager {
 
   renderGrid() {
     if (!this.loaded) return this.message(t("Loading…"));
-    if (this.loadError) return this.message(t("Could not read models/loras: {error}", { error: this.loadError }));
+    if (this.loadError) return this.message(t("Could not read models/loras: {error}", { error: localizeDiagnostic(this.loadError) }));
 
     const rows = this.visible();
     if (!rows.length) {
@@ -1739,29 +1913,13 @@ class LoraManager {
   }
 
   loopingLabel(className, text, title = text) {
-    const track = el("span", { class: "mmc-lora-label-track", text,
-      "aria-hidden": true, "data-mmc-loop-label": text });
-    const label = el("div", { class: `${className} mmc-lora-label-loop`, title,
-      "aria-label": text,
-      onpointerdown: (event) => {
-        if (event.button !== 0) return;
-        this.draggedLabel = label;
-        this.heldLabels.add(label);
-        label.classList.add("held");
-      },
-    }, [track]);
-    this.labelFit.observe(label);
-    this.labelFit.observe(track);
-    return label;
+    return this.labels.create(className, text, title);
   }
 
   disposeCard(card) {
     this.thumbnails.release(card);
     for (const label of card.querySelectorAll(".mmc-lora-label-loop")) {
-      this.labelFit.unobserve(label);
-      this.labelFit.unobserve(label.firstElementChild);
-      this.heldLabels.delete(label);
-      if (this.draggedLabel === label) this.draggedLabel = null;
+      this.labels.release(label);
     }
   }
 
@@ -1777,7 +1935,7 @@ class LoraManager {
       tabindex: "0",
       title: this.swapping
         ? t("Use {name} instead", { name: row.name })
-        : this.unified && entry && isPinned(row.name, this.family) ? t("Unpin this LoRA first.")
+        : this.familyPins && entry && isPinned(row.name, this.family) ? t("Unpin this LoRA first.")
         : this.unified && entry ? t("{name} — click to remove; double-click for details", { name: row.name })
         : t("{name} — double-click for details", { name: row.name }),
       // Double-clicks are detected by hand, same as the picker's cells: the
@@ -1798,10 +1956,10 @@ class LoraManager {
         if (double) this.openDetail(group, row);
       },
       onkeydown: (event) => {
+        if (event.target !== art || event.repeat) return;
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           if (this.unified) {
-            if (event.repeat) return;
             clearTimeout(this.libraryClickTimer);
             // A keyboard gesture supersedes a pending click on this file, but
             // should not discard a deliberate earlier click on another file.
@@ -1815,7 +1973,7 @@ class LoraManager {
     });
     art.appendChild(el("div", { class: "mmc-cell-fallback" }, [svg(ICONS.effect, 26)]));
     if (row.preview === "image" || row.preview === "video") {
-      art.appendChild(this.thumbnails.create(row.preview, loraPreviewUrl(row.name)));
+      art.appendChild(this.thumbnails.create(row.preview, loraPreviewUrl(row.name), { root: this.grid }));
     }
     const check = el("div", { class: "mmc-check" });
     art.appendChild(check);
@@ -1825,10 +1983,23 @@ class LoraManager {
       const starred = this.isFavorite(row.name);
       art.appendChild(el("button", {
         class: `mmc-lora-star${starred ? " on" : ""}`,
+        "aria-pressed": starred,
         title: starred ? t("Remove from favorites") : t("Add to favorites"),
         // The art is itself a button that adds the LoRA, and a star is a
         // different errand entirely.
-        onclick: (event) => { event.stopPropagation(); this.toggleFavorite(row); },
+        onclick: (event) => {
+          event.stopPropagation();
+          const keyboard = event.detail === 0;
+          this.toggleFavorite(row);
+          if (keyboard) {
+            if (this.scope === FAVORITES) this.search.focus();
+            else {
+              const newArt = this.cards.get(group.key)?.querySelector(".mmc-lora-art");
+              newArt?.focus({ preventScroll: true });
+              newArt?.querySelector(".mmc-lora-star")?.focus({ preventScroll: true });
+            }
+          }
+        },
       }, [svg(ICONS.star, 13)]));
     }
     card.appendChild(art);
@@ -1946,7 +2117,7 @@ class LoraManager {
       type: "text",
       placeholder: suggested.length ? t("add a word") : t("no sidecar words — add your own"),
       onkeydown: (event) => {
-        if (event.key !== "Enter") return;
+        if (event.key !== "Enter" || event.isComposing || event.keyCode === 229 || event.repeat) return;
         event.preventDefault();
         const word = event.target.value.trim();
         if (this.addTrigger(entry, word)) {
@@ -2152,7 +2323,10 @@ class LoraManager {
         ? t("Muted — kept with its strength, its checkpoint and its triggers, and out of the run. Click to bring it back.")
         : t("Mute: out of the run, but kept exactly as you set it up."),
       text: entry.enabled === false ? t("muted") : t("mute"),
-      onclick: () => { S.toggleLora(this.state, entry.name); this.refreshCard(row); this.changed(); },
+      onclick: () => {
+        if (entry.enabled === false && !this.acceptSelection([entry.name], this.state.loras.length)) return;
+        S.toggleLora(this.state, entry.name); this.refreshCard(row); this.changed();
+      },
     });
     const current = S.claimsBoth(entry, this.family)
       ? "both" : S.loraModes(entry, this.family)[0];
@@ -2210,7 +2384,7 @@ class LoraManager {
   routesTo() {
     const label = S.checkpointLabels(this.family);
     return this.targets.map((name) => label[name]).join(" + ")
-      || t(S.FAMILY_LABEL[this.family]);
+      || familyLabel(this.family);
   }
 
   // ---- stacks --------------------------------------------------------------
@@ -2222,6 +2396,18 @@ class LoraManager {
   // the library is only a question of where you are standing when you want one:
   // you build a stack in this window, and this is where you reach for one.
 
+  setCardSize(index, { remember = true } = {}) {
+    this.cardSize = Math.max(0, Math.min(CARD_SIZES.length - 1, index));
+    const size = CARD_SIZES[this.cardSize];
+    this.modal.dataset.cardSize = size.value;
+    this.cardSizeRead.textContent = t(size.label);
+    this.cardSizeDown.disabled = this.cardSize === 0;
+    this.cardSizeUp.disabled = this.cardSize === CARD_SIZES.length - 1;
+    if (remember) patchViewPrefs(this.viewContext, { cardSize: size.value });
+    this.fill();
+    this.thumbnails.sync();
+  }
+
   setTab(tab, { remember = true } = {}) {
     const tabs = this.unified ? ["loras", "library", "stacks"] : ["loras", "stacks"];
     if (!tabs.includes(tab) || (this.swapping && tab !== "loras")) return;
@@ -2231,6 +2417,7 @@ class LoraManager {
     this.libraryTab?.setAttribute("aria-selected", String(tab === "library"));
     this.stackTab?.setAttribute("aria-selected", String(tab === "stacks"));
     const stacks = tab === "stacks";
+    this.cardSizeControl.hidden = stacks;
     const library = this.unified ? tab === "library" : !stacks;
     this.bar.style.display = library ? "" : "none";
     this.grid.style.display = library ? "" : "none";
@@ -2256,11 +2443,12 @@ class LoraManager {
     } catch (error) {
       this.stacksPane.replaceChildren(el("div", {
         class: "mmc-empty",
-        text: t("Could not read your presets: {error}", { error: error.message }),
+        text: t("Could not read your presets: {error}", { error: localizeDiagnostic(error) }),
       }));
       return;
     }
-    const stacks = rows.filter((row) => !row.builtin
+    // Scope describes where the preset was saved, not the model its LoRAs patch.
+    const stacks = rows.filter((row) => !row.builtin && row.loraFamily === this.family
       && Array.isArray(row.sections) && row.sections.length === 1 && row.sections[0] === "loras");
     // The bodies hold the filenames, which is what a stack is worth showing: a
     // count tells you nothing about which stack this is. Few enough to read at
@@ -2275,8 +2463,7 @@ class LoraManager {
     if (!this.stacks.length) {
       parts.push(el("div", {
         class: "mmc-empty",
-        text: t("No saved stacks yet. Set a stack up on the LoRAs tab, then keep it here — "
-              + "it lands with your presets, and applies to a piece, a card or a pre-stage alike."),
+        text: t("No saved LoRA stacks for this model."),
       }));
     }
     parts.push(...this.stacks.map((stack) => this.stackRow(stack)));
@@ -2291,7 +2478,11 @@ class LoraManager {
     const name = el("input", {
       class: "mmc-stack-name", type: "text",
       placeholder: t("name this stack"),
-      onkeydown: (event) => { if (event.key === "Enter") save(); },
+      onkeydown: (event) => {
+        if (event.key !== "Enter" || event.isComposing || event.keyCode === 229 || event.repeat) return;
+        event.preventDefault();
+        save();
+      },
       onkeyup: (event) => event.stopPropagation(),   // the graph canvas reads keys
     });
     const save = () => this.saveStack(name.value);
@@ -2320,6 +2511,7 @@ class LoraManager {
     await savePreset({
       name: typed.trim() || t("LoRA stack"),
       scope: this.presetScope,
+      loraFamily: this.family,
       // Through the same serializer every other capture goes through, so a
       // stack kept here and a stack kept by the preset library are the same
       // bytes — see the note over `presets.capturePiece`.
@@ -2386,6 +2578,12 @@ class LoraManager {
    * the one you were just working on.
    */
   applyStack(entries, { replace }) {
+    if (this.selection) {
+      const existing = replace ? [] : this.state.loras;
+      const attached = new Set(existing.map((entry) => entry.name));
+      const additions = [...new Set(entries.map((entry) => entry.name))].filter((name) => !attached.has(name));
+      if (!this.acceptSelection(additions, existing.length + additions.length)) return;
+    }
     if (replace) this.state.loras = [];
     for (const entry of entries) {
       if (S.findLora(this.state, entry.name)) continue;
@@ -2408,9 +2606,9 @@ class LoraManager {
       return;
     }
     const entries = this.state.loras;
-    // Muted counts with idle rather than with active: both mean the same thing
-    // to the next queue, which is that this file is not in it.
-    const active = entries.filter((entry) => entry.enabled !== false && this.applies(entry)).length;
+    // Match the compilers: mute and a zero strength both leave a file out of the next run.
+    const active = entries.filter((entry) => entry.enabled !== false && Number(entry.strength ?? 1) !== 0
+      && this.applies(entry)).length;
     const extra = entries.length > active
       ? " " + t("({count} idle)", { count: entries.length - active })
       : "";
@@ -2421,17 +2619,13 @@ class LoraManager {
   dispose() {
     if (this.closed) return;
     clearTimeout(this.libraryClickTimer);
-    this.pendingLibraryToggle?.();
+    if (!this.signal?.aborted) this.pendingLibraryToggle?.();
     this.pendingLibraryToggle = null;
     clearTimeout(this.pinNoticeTimer);
     this.closed = true;
+    this.signal?.removeEventListener("abort", this.closeOnAbort);
     this.thumbnails.close();
-    this.labelFit.disconnect();
-    this.heldLabels.clear();
-    this.draggedLabel = null;
-    document.removeEventListener("selectionchange", this.onLabelSelection);
-    document.removeEventListener("pointerup", this.onLabelEnd);
-    document.removeEventListener("pointercancel", this.onLabelEnd);
+    this.labels.destroy();
     this.cards.clear();
     this.addedCards.clear();
     this.unmount?.();

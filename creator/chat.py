@@ -155,16 +155,17 @@ def system_prompt(extra="", verbosity=0, edits=False):
     it for the same reason `families/refine.EXTRA_RULE` places it late: it is
     about how to write, and the shape of the reply is not its to move. That
     rule is the one the route quotes when it refuses a `replace` skill here.
-    It goes after the dial's block too, so where a skill says how long to
-    write, the skill wins — the rule says as much.
+    It goes before the dial's block. A selected verbosity is an explicit
+    request for the amount of prose in this turn, so it has the final word on
+    length even when a skill also gives writing advice.
     """
     parts = [_prompt_file("system.txt"),
              _prompt_file("edit.txt" if edits else "redraw.txt")]
     tier = verbosity_tier(verbosity)
-    if tier:
-        parts.append(_prompt_file(f"detail-{tier}.txt"))
     if (extra or "").strip():
         parts.append(refine.EXTRA_RULE.format(extra=extra.strip()))
+    if tier:
+        parts.append(_prompt_file(f"detail-{tier}.txt"))
     return "\n\n".join(parts)
 
 
@@ -243,6 +244,42 @@ def reply_tokens(value):
         return max(MIN_REPLY_TOKENS, min(MAX_REPLY_TOKENS, int(value)))
     except (TypeError, ValueError):
         return REPLY_TOKENS
+
+
+# A rich setting is a request, not merely permission, to expand a new prompt.
+# The structured-action validator cannot otherwise distinguish a prompt the
+# model faithfully elaborated from one that simply repeated the user's line.
+# Direct image edits are deliberately excluded: their model sees the picture
+# and must receive the concise delta rather than a fresh description.
+RICH_MIN_WORDS = 80
+RICH_EXPANSION = ("Rich verbosity requires a materially expanded prompt for a new render. "
+                  "Write the requested two short paragraphs with concrete subject, setting, "
+                  "light, framing, texture and atmosphere details. Make sensible choices for "
+                  "unspecified details; do not merely repeat the user's wording.")
+
+
+def needs_rich_expansion(action, user_text, verbosity=0, edits=False, ledger=()):
+    """Whether a valid render action still failed the rich-writing request."""
+    if verbosity_tier(verbosity) != TIERS or action.get("act") != ACT_RENDER:
+        return False
+    # `edits` says the selected rail *can* edit a picture; it does not say this
+    # turn does. A plain cited image is the actual edit signal. New renders on
+    # an edit-capable rail must still honour rich verbosity.
+    entries = {str(entry.get("handle")): _entry_kind(entry) for entry in ledger or []
+               if isinstance(entry, dict) and entry.get("handle")}
+    direct_edit = edits and any(
+        scope is None and entries.get(handle) == "image"
+        for handle, scope in (split_handle(item) for item in action.get("from") or [])
+    )
+    if direct_edit:
+        return False
+    prompt_words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’-]*", action.get("prompt") or "")
+    user_words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’-]*", user_text or "")
+    # A person who already supplied a long production prompt need not have it
+    # padded. For short requests, require enough room for the rich block to do
+    # its job; for longer ones, require a meaningful expansion over their text.
+    required = RICH_MIN_WORDS if len(user_words) < RICH_MIN_WORDS else int(len(user_words) * 1.25)
+    return len(prompt_words) < required
 
 
 class ActionError(ValueError):
@@ -352,11 +389,18 @@ def _handles(raw, known):
                 f'"from" must hold handles from the ledger, like "img-1" or '
                 f'"img-1:style"; it holds {_shown(item)}.')
         handle, scope = match.group(1), match.group(2)
+        if not known:
+            # Nothing has been made, so nothing can be cited, and a handle
+            # here is the worked examples' `pic-1` copied, not a picture
+            # meant. The 2B floor model does it on most first turns, and as
+            # often again on the re-ask; refusing it turned the opening
+            # request of a chat into prose. With a ledger to cite from, an
+            # unknown handle may be a slip for a real one, and is refused.
+            continue
         if handle not in known:
-            where = ", ".join(known) if known else "nothing has been made yet"
             raise ActionError(
                 f'"from" names @{handle}, which is not in the ledger. The '
-                f"handles you may cite are: {where}.")
+                f"handles you may cite are: {', '.join(known)}.")
         if scope:
             media = known.get(handle) or _media_kind(handle)
             allowed = scopes_for(media)
@@ -521,6 +565,16 @@ def validate(raw, ledger, strip=(), cast=()):
                 f"the prompt cites @{word}, who is not in the cast. The cast is: "
                 f"{where}. Write only names the cast block lists, or write the "
                 f"person out in words.")
+    # A name is accepted in any case, so it must also leave here in the
+    # cast's own spelling: the compiler's `subjects.citation_re` matches the
+    # declared handle exactly, and `@george` against a member called George
+    # reaches the model as the bare word, with no picture behind it. Director
+    # writes every name it plans in lower case (`director.name_of`), so every
+    # clip it ran with a capitalised cast member lost them this way.
+    spelled = {str(n).lower(): str(n) for n in cast or ()}
+    prompt = CITE_RE.sub(
+        lambda m: "@" + spelled.get(m.group(1).lower(), m.group(1))
+        if "-" not in m.group(1) else m.group(0), prompt)
 
     after = _on_strip(raw, "after", strip)
     replaces = _on_strip(raw, "replaces", strip)
@@ -575,6 +629,47 @@ def bind(action, user_text, known):
             continue
         out.append(f"{handle}:{scope}" if scope else handle)
     return {**action, "from": out}
+
+
+# The words that say which kind was asked for, when only one kind is named.
+# "Shot" is in neither: a shot of a fox is as often a photograph as a clip.
+VIDEO_WORDS = ("clip", "video", "film", "footage", "animation", "animate")
+STILL_WORDS = ("picture", "image", "photo", "photograph", "still", "portrait", "poster",
+               "drawing", "illustration", "painting", "frame")
+
+
+def _names_any(text, words):
+    return any(re.search(rf"(?<![a-z]){re.escape(w)}s?(?![a-z])", text) for w in words)
+
+
+def said_kind(action, user_text, ledger=(), strip=(), cast=()):
+    """A render of the other kind than the person plainly asked for -> the
+    kind they asked for.
+
+    "A clip of rain on a window" came back as a still from the 2B floor model
+    on one seed in two. When the message names one kind and not the other,
+    that is the person's decision, as a handle they typed is (`bind`), so it
+    is written in rather than re-asked. A message naming both ("a picture
+    for the clip") or neither is left to the model, and so is a render on the
+    strip, which is a clip by what it is. The changed action must validate as
+    the new kind, or the model's stands.
+    """
+    if action.get("act") != ACT_RENDER or action.get("after") or action.get("replaces"):
+        return action
+    text = (user_text or "").lower()
+    video, still = _names_any(text, VIDEO_WORDS), _names_any(text, STILL_WORDS)
+    if video == still:
+        return action
+    kind = KIND_VIDEO if video else KIND_STILL
+    if action["kind"] == kind:
+        return action
+    changed = {**action, "kind": kind}
+    if kind == KIND_STILL:
+        changed["seconds"] = None
+    try:
+        return validate(changed, ledger, strip, cast)
+    except ActionError:
+        return action
 
 
 def known_handles(ledger):
@@ -656,6 +751,7 @@ def judge(reply, ledger, user_text, second=False, strip=(), cast=()):
             return {"act": ACT_SAY, "say": spoken(reply)}
         return {"act": "reask", "sentence": str(problem)}
     action = bind(action, user_text, known_handles(ledger))
+    action = said_kind(action, user_text, ledger, strip, cast)
 
     if action["act"] == ACT_SAY:
         if not second and asks_for_render(user_text):
@@ -827,11 +923,42 @@ def ref_limit(family):
 def needs_adapter(family):
     """Whether this family reads references only through a LoRA in its stack.
 
-    `capabilities.refs.needs_lora` — Krea 2's arrangement, and the one thing in
-    the pre-stage blob this room cannot fill: the adapter is an entry in the
-    LoRA stack, and the chat has no stack and no way to offer one.
+    `capabilities.refs.needs_lora` — Krea 2's arrangement. The room has no stack
+    of its own to put one on, so it puts on the one the turn needs itself, off
+    the disk (`edit_adapters`), and where none is there the picture goes to the
+    edit family or is refused.
     """
     return bool(((family.get("capabilities") or {}).get("refs") or {}).get("needs_lora"))
+
+
+def edit_adapters(family, loras):
+    """`{kind: filename}` — the LoRAs on this disk that read this family's
+    pictures, by which of them each is. `{}` on a family that names none.
+
+    `capabilities.refs.edit` is Krea 2's: the filename needles that say which
+    of the Krea 2 Edit V2 pair a file is, and the pattern of the older weights
+    no render reads. `loras` is the `loras` folder's listing. Where a kind has
+    several files the full-rank V2 file is preferred, then its rank-reduced
+    cuts, then v1.2 — the same weights, smaller, then older.
+    """
+    edit = ((family.get("capabilities") or {}).get("refs") or {}).get("edit") or {}
+    kinds = edit.get("kinds") or []
+    legacy = re.compile(edit["legacy"]) if edit.get("legacy") else None
+    found = {}
+    for name in loras or []:
+        lowered = str(name).lower()
+        if legacy is not None and legacy.search(lowered):
+            continue
+        for needle, kind in kinds:
+            if needle in lowered:
+                found.setdefault(kind, []).append(str(name))
+                break
+
+    def rank(name):
+        lowered = name.lower()
+        return ("_v2" not in lowered, "_r128" in lowered, "_r64" in lowered, lowered)
+
+    return {kind: sorted(names, key=rank)[0] for kind, names in found.items()}
 
 
 def reads_refs(family):
@@ -915,8 +1042,9 @@ def refs_refusal(family, instead=()):
     """
     label = family.get("label") or "this family"
     if needs_adapter(family):
-        why = ("reads an attached picture only through an adapter in the "
-               "pre-stage's LoRA stack, and this room has no stack to put one in")
+        why = ("reads an attached picture only through a Krea 2 Edit LoRA, and "
+               "there is none in models/loras — download krea2_identity_edit_v2 "
+               "or krea2_general_edit_v2 from conradlocke/krea2-identity-edit")
     else:
         why = "reads no attached picture at all"
     where = (f" {listed(list(instead))} do read pictures — switch the still "
@@ -936,7 +1064,7 @@ def refs_families(catalog):
             if list(family.get("produces") or ()) == ["still"] and takes_refs(family)]
 
 
-def still_pictures(family, catalog):
+def still_pictures(family, catalog, loras=()):
     """What the rail tells the blob patch about this still family's pictures.
 
     The whole of the catalog's answer, reduced to the two things `still_piece`
@@ -946,7 +1074,19 @@ def still_pictures(family, catalog):
     against a machine nobody has. See `DEFAULT_STILL_PICTURES`. `edits` is
     `edits_pictures` of the family: whether the first picture cited plain is
     the one being changed, which moves what `still_piece` writes.
+
+    `loras` is the disk's `loras` listing. On a family that reads pictures
+    through an edit LoRA (Krea 2) it decides the answer: with General Edit on
+    disk a picture cited plain is changed here, in place, and with Identity
+    Edit a person's picture is restaged here — `adapters` is which files, and
+    `still_piece` puts the one the turn needs on the stack.
     """
+    adapters = edit_adapters(family, loras)
+    if adapters and reads_refs(family):
+        general = "general" in adapters
+        kinds = (((family.get("capabilities") or {}).get("refs") or {}).get("edit") or {}).get("kinds")
+        return {"takes": True, "native": general, "refusal": "", "edits": general,
+                "adapters": adapters, "adapter_kinds": [list(pair) for pair in kinds or []]}
     native = takes_refs(family)
     if reads_refs(family):
         return {"takes": True, "native": native, "refusal": "", "edits": edits_pictures(family)}
@@ -989,7 +1129,7 @@ def _durations(family):
 
 
 def machine_card(still_family, video_family, catalog, available, weights,
-                 turbo=False, edit_family=None):
+                 turbo=False, edit_family=None, loras=()):
     """What this machine can make, in about a hundred and fifty tokens.
 
     The join nothing in the pack did before: the families route says what each
@@ -1018,6 +1158,10 @@ def machine_card(still_family, video_family, catalog, available, weights,
     Its turbo switch is not counted here — the card knows the still family's
     alone — and a Turbo checkpoint nobody picked is refused by the render's
     own check, in the same words, one turn later.
+
+    `loras` is the disk's `loras` listing, which decides what a still family
+    reading pictures through an edit LoRA (Krea 2) can do with one: change it
+    with General Edit on disk, restage the person in it with Identity Edit.
     """
     still = _find(catalog, still_family)
     video = _find(catalog, video_family)
@@ -1028,7 +1172,9 @@ def machine_card(still_family, video_family, catalog, available, weights,
     # family itself where it reads pictures, else the edit family, if it is
     # ready. What it is missing is said below, with the other readiness lines.
     edit_gone = []
-    if still and not takes_refs(still) and edit and edit["id"] != still["id"]:
+    adapters = edit_adapters(still, loras) if still else {}
+    native = bool(still) and (takes_refs(still) or GENERAL in adapters)
+    if still and not native and edit and edit["id"] != still["id"]:
         picked = {**guess_weights(edit, available),
                   **((weights or {}).get(edit["id"]) or {})}
         edit_gone = missing_weights(edit, picked, available)
@@ -1037,7 +1183,7 @@ def machine_card(still_family, video_family, catalog, available, weights,
 
     if still:
         lines.append(_sentences(f'"still" is {still["label"]}: one picture.',
-                                _attaches(still, None if edit_gone else edit)))
+                                _attaches(still, None if edit_gone else edit, adapters)))
     if video:
         sound = " with its own sound" if (video.get("capabilities") or {}).get("audio") else ""
         lines.append(_sentences(
@@ -1085,7 +1231,7 @@ def _sentences(*parts):
     return " ".join(part for part in parts if part)
 
 
-def _attaches(family, edit=None):
+def _attaches(family, edit=None, adapters=None):
     """What this family does with the handles cited in `from`, in one sentence.
 
     A count where it reads pictures, a plain refusal where it cannot be given
@@ -1097,17 +1243,31 @@ def _attaches(family, edit=None):
     `edit` is the ready edit family standing behind a still family that reads
     no picture: a picture cited then is changed on it, so the count and the
     rule are its — said as what a still *does*, never as a family's name.
+
+    `adapters` is the edit LoRAs on disk for a family that reads pictures
+    through one (`edit_adapters`): General Edit makes it change a picture in
+    place like an edit family, and Identity Edit restages a person — which
+    gets a sentence of its own, since the citation is what picks it.
     """
     limit = ref_limit(family)
     if limit is None:
         return ""
-    if not takes_refs(family):
+    adapters = adapters or {}
+    person = (' A person\'s picture cited :person, or a cast member named, is put '
+              'somewhere new — into the other picture cited, if there is one.'
+              if IDENTITY in adapters else "")
+    changes = edits_pictures(family) or GENERAL in adapters
+    if not takes_refs(family) and GENERAL not in adapters:
         if edit is None or not ref_limit(edit):
+            if person:
+                return (f'Up to {limit} pictures may be cited in "from", but it '
+                        "cannot change a picture — say so if you are asked to." + person)
             return ('It cannot be given the pictures in "from" — cite nothing '
                     "there, and say so if you are asked to change a picture.")
         family, limit = edit, ref_limit(edit)
+        changes = edits_pictures(family)
     said = f'Up to {limit} picture{"s" if limit != 1 else ""} may be cited in "from".'
-    if edits_pictures(family):
+    if changes:
         # `compile_prestage` starts the render from the first reference on these
         # families, so citing the thing being changed first is the difference
         # between changing a picture and drawing a new one beside it — and
@@ -1119,7 +1279,7 @@ def _attaches(family, edit=None):
         said += (" The first is the picture being changed and keeps its own "
                  'shape, so leave "aspect" out; one cited :style, :person, '
                  ":scene or :object is only drawn from.")
-    return said
+    return said + person
 
 
 def listed(items):
@@ -1320,7 +1480,7 @@ CLOSING_EDITS = (CLOSING + " If it asks for a change to a picture, \"prompt\" is
 
 
 def context(messages, ledger, card, exchanges=MAX_EXCHANGES, strip=(), cast=(),
-            edits=False):
+            edits=False, aspect=None):
     """The one user message: the machine, the ledger, then the conversation.
 
     `edits` is `changes_pictures` of the rail, and picks the closing line.
@@ -1338,7 +1498,12 @@ def context(messages, ledger, card, exchanges=MAX_EXCHANGES, strip=(), cast=(),
     one thing the research says it cannot.
     """
     kept = trim(messages, exchanges=exchanges)
-    blocks = [card, ledger_block(ledger), strip_block(strip), cast_block(cast)]
+    blocks = [card]
+    if aspect:
+        blocks.append(f"SELECTED OUTPUT SHAPE\nUse {aspect} for new stills and videos. "
+                      "A picture being changed keeps its own shape. Leave the action's "
+                      "aspect field out.")
+    blocks.extend((ledger_block(ledger), strip_block(strip), cast_block(cast)))
     if kept:
         blocks.append("\n".join(["THE CONVERSATION"] + [_rendered(m) for m in kept]))
     blocks.append(CLOSING_EDITS if edits else CLOSING)
@@ -1375,7 +1540,12 @@ DEFAULT_SECONDS = 6
 # what a rail that says nothing means. `takes` is `takes_refs` of that family and
 # `refusal` is `refs_refusal` of it with the alternatives already named — both
 # are the catalog's answers, and the catalog is the route's.
-DEFAULT_STILL_PICTURES = {"takes": True, "native": True, "refusal": "", "edits": False}
+DEFAULT_STILL_PICTURES = {"takes": True, "native": True, "refusal": "", "edits": False,
+                          "adapters": {}}
+
+# Which Krea 2 Edit LoRA a turn's pictures want: the person in one restaged,
+# or a picture changed. `still_piece` picks between the files `adapters` names.
+IDENTITY, GENERAL = "identity", "general"
 
 # The blob field that makes an edit family's first picture the thing changed —
 # `compile_image.EDIT_FIRST_FIELD`, spelled here because that module imports
@@ -1462,10 +1632,22 @@ def cites_plain_picture(action, ledger):
 
 def cites_member_picture(action, ledger, cast=()):
     """A cast member named in the prompt who has a picture: who they are."""
-    known = known_handles(ledger)
-    return any(known.get(str(handle)) == "image"
+    return any(kind == "image"
                for member in _cited_members(action.get("prompt") or "", cast)
-               for handle in member.get("from") or [])
+               for _handle, kind, _filename, _scope in _member_files(member, ledger))
+
+
+def _member_files(member, ledger):
+    """A member's sources -> `_cited`'s tuples: off the ledger where the room
+    holds the handle, else off the piece's shelf, which `cast_entries` read
+    onto the member as `files`. Refuses, as `_cited` does, a handle neither
+    holds."""
+    files = member.get("files") or {}
+    shelf = [{"handle": h, "kind": f.get("kind"), "filename": f.get("filename")}
+             for h, f in files.items() if isinstance(f, dict)]
+    known = {str(e.get("handle")) for e in ledger or [] if isinstance(e, dict)}
+    return _cited(None, [*(ledger or []), *(e for e in shelf if e["handle"] not in known)],
+                  member.get("from") or [])
 
 
 def still_arch_for(action, ledger, rail, cast=()):
@@ -1519,7 +1701,10 @@ def _canvas(action, rail, kind):
     """
     canvas = {}
     rail = rail or {}
-    aspect = action.get("aspect") or rail.get("aspect")
+    # The room's selector is a standing choice for every mode. The model's
+    # action may repeat a stale example or a ratio from earlier conversation;
+    # only use that field when no shape was selected in the room.
+    aspect = rail.get("aspect") or action.get("aspect")
     if aspect:
         canvas["aspect"] = aspect
     edge = rail.get(f"{kind}_edge")
@@ -1531,11 +1716,11 @@ def _canvas(action, rail, kind):
 
 
 def still_aspect(action, rail):
-    """The shape a still is drawn at, as a label: the action's, the rail's, or
+    """The shape a still is drawn at, as a label: the rail's, the action's, or
     the image families' default — the order `_canvas` writes them and the
     compiler falls back in. Asked for where the words have to know the shape
     before there is a blob: the magic prompt places its elements on it."""
-    return (action.get("aspect") or (rail or {}).get("aspect")
+    return ((rail or {}).get("aspect") or action.get("aspect")
             or compile_image.DEFAULT_ASPECT)
 
 
@@ -1577,7 +1762,7 @@ def _cast_still(action, ledger, rail, base=None, cast=None):
         spaces = member.get("spaces") or {}
         mods = member.get("mods") or {}
         sources = []
-        for handle, kind, filename, _ in _cited(None, ledger, member.get("from") or []):
+        for handle, kind, filename, _ in _member_files(member, ledger):
             if kind != "image":
                 continue
             sources.append(handle)
@@ -1690,11 +1875,41 @@ def still_piece(action, ledger, rail, base=None, cast=None):
                         scope))
 
     canvas = _canvas(action, rail, "still")
+    edits = pictures.get("edits")
+    adapter = {}
+    if entries and pictures.get("adapters"):
+        # The LoRA the turn's pictures want, put on the stack here because the
+        # room has no stack of its own (`edit_adapters`). Its pictures decide:
+        # a person in them — a cast member, or a picture cited :person — is
+        # restaged, and a picture cited plain is changed.
+        plain = {handle for handle, *_ in _cited(action, ledger)}
+        # One already on the stack — a pin, or what a cited member wears — is
+        # somebody's choice and is the one read; two on at once render noise.
+        kinds = pictures.get("adapter_kinds") or []
+        named = str(base.get("ref_lora") or "").strip() if isinstance(base, dict) else ""
+        worn = _worn_kind(stack, kinds)
+        # A named adapter is an explicit selection, including when missing or
+        # disabled. Keep it for the compiler's normal refusal instead of
+        # silently replacing it with an automatically chosen file.
+        kind = _worn_kind([{"name": named}], kinds) if named else (
+            worn or _edit_kind(pictures["adapters"], entries, plain))
+        if named:
+            adapter = {"ref_lora": named}
+        edits = kind == GENERAL
+        if kind == IDENTITY:
+            # The scene first and the person last: the order the LoRA was
+            # trained to read a scene and a subject in.
+            person = [e for e, scope in entries if _is_person(e, scope, plain)]
+            entries = ([(e, scope) for e, scope in entries if e not in person]
+                       + [(e, scope) for e, scope in entries if e in person])
+        if not named and not worn:
+            stack = [*stack, {"name": pictures["adapters"][kind], "strength": 1.0}]
+            adapter = {"ref_lora": pictures["adapters"][kind]}
     changed = [entry for entry, scope in entries if scope is None]
     drawn_from = [entry for entry, scope in entries if scope is not None]
-    refs = changed + drawn_from if pictures.get("edits") else [e for e, _ in entries]
+    refs = changed + drawn_from if edits else [e for e, _ in entries]
     edit = {}
-    if pictures.get("edits"):
+    if edits:
         if changed:
             edit[EDIT_FIRST_FIELD] = True
             canvas.pop("aspect", None)
@@ -1721,9 +1936,44 @@ def still_piece(action, ledger, rail, base=None, cast=None):
         "turbo": piece.get("turbo") or {},
         "models": piece.get("models") or {},
         **edit,
+        **adapter,
         **canvas,
     })
     return piece
+
+
+def _is_person(entry, scope, plain):
+    """Whether a still's picture is of somebody to restage: a cast member's,
+    or one cited :person."""
+    return scope == "person" or entry["handle"] not in plain
+
+
+def _edit_kind(adapters, entries, plain):
+    """Which edit LoRA a still's pictures want, of the ones on disk.
+
+    Identity Edit where there is a person to restage and it is there; else
+    General Edit; else whichever there is — a turn the edit family did not
+    take (`still_arch_for`) is drawn on what this disk has.
+    """
+    if IDENTITY in adapters and any(_is_person(e, scope, plain) for e, scope in entries):
+        return IDENTITY
+    if GENERAL in adapters:
+        return GENERAL
+    return IDENTITY
+
+
+def _worn_kind(stack, kinds):
+    """Which edit LoRA the stack already wears, by the manifest's filename
+    needles (`kinds`, `[needle, kind]` pairs), or None."""
+    for entry in stack or []:
+        if not isinstance(entry, dict) or entry.get("enabled", True) is False \
+                or entry.get("strength", 1.0) == 0:
+            continue
+        lowered = str(entry.get("name") or "").lower()
+        for needle, kind in kinds:
+            if needle in lowered:
+                return kind
+    return None
 
 
 def default_feather(family):
@@ -1741,6 +1991,32 @@ def default_feather(family):
 # kept beside `card_id` and `stamp` on the segment: the compiler reads none of
 # the three, and it is what lets "after vid-2" find the card.
 STRIP_KEY = "chat_handle"
+
+# A clip put on the strip after another *without* carrying on from it: a hard
+# cut, the kept shots in front and this one sampled fresh, opening on its own
+# picture or on nothing. Never the model's — a turn's `after` always carries on,
+# which is what "the next shot" means in a conversation — but Director's: a
+# planned `cut` or `new` shot belongs to the piece's strip and must not open on
+# the last frame of the shot before (`director.action_for`). Carried beside the
+# action the way a caption is, and read back on by `with_seam`.
+SEAM_KEY, SEAM_CUT = "seam", "cut"
+
+# A still made from a frame of a clip rather than from a picture: Director's
+# again (`director.rows`, the angle rows), for the picture a planned `cut`
+# opens on. The action cites the clip's handle plain, as a change to a picture
+# cites the picture, and this key beside it says which frame of the clip that
+# is. The run cuts the frame out of the clip's take and stands it in for the
+# handle before the action is read (`routes/director._grabbed`), so everything
+# from `validate` down sees a picture changed in place.
+GRAB_KEY, GRAB_LAST = "grab", "last"
+
+
+def with_seam(action, raw):
+    """The validated `action` with the harness's hard cut from `raw` put back
+    on it, where it has a shot to cut from."""
+    if isinstance(raw, dict) and raw.get(SEAM_KEY) == SEAM_CUT and action.get("after"):
+        return {**action, SEAM_KEY: SEAM_CUT}
+    return action
 
 
 def _kept(strip, action):
@@ -1795,22 +2071,29 @@ def cast_entries(piece):
     # handle, off the pool and every card: what a still family reads a
     # member's picture from when it has one in the family's own space.
     renditions = {}
+    # And the files themselves, by handle: a member's pictures sit on the
+    # piece's shelf (`ref-N`), which is not the room's ledger — the model is
+    # never told the shelf — so a still that names them resolves them here
+    # (`_member_files`).
+    shelf = {}
     for owner in [piece or {}, *((piece or {}).get("segments") or [])]:
         for asset in (owner.get("assets") or []) if isinstance(owner, dict) else []:
             if isinstance(asset, dict) and asset.get("handle") and isinstance(asset.get("mods"), dict):
                 renditions[str(asset["handle"])] = dict(asset["mods"])
+            if isinstance(asset, dict) and asset.get("handle") and asset.get("filename"):
+                shelf.setdefault(str(asset["handle"]), {"kind": str(asset.get("kind") or "image"),
+                                                        "filename": str(asset["filename"])})
     out = []
     for subject in (piece or {}).get("subjects") or []:
         if not isinstance(subject, dict) or not subject.get("handle"):
             continue
         files = list(subject.get("from") or [])
-        for key in ("motion", "replaces"):
+        for key in ("motion", "replaces", "voice"):
             value = subject.get(key)
             files += [value] if isinstance(value, str) else list(value or [])
-        if subject.get("voice"):
-            files.append(subject["voice"])
         handles = [str(h) for h in files if h]
         mods = {h: renditions[h] for h in handles if renditions.get(h)}
+        files = {h: shelf[h] for h in handles if h in shelf}
         # What they wear and what each family is sent, by family id
         # (`subjects.Subject.wears`). A blob written before the rows existed
         # carries a flat `loras` list, which was the piece's family's.
@@ -1824,11 +2107,12 @@ def cast_entries(piece):
                     "from": handles,
                     "description": subject.get("description") or "",
                     **({"mods": mods} if mods else {}),
+                    **({"files": files} if files else {}),
                     **({"wears": wears} if wears else {})})
     return out
 
 
-def video_piece(action, ledger, rail, base=None, strip=None):
+def video_piece(action, ledger, rail, base=None, strip=None, more=(), first=None):
     """A `render` of a clip -> the `creator_data` piece the Creator node runs.
 
     Over `base`, the chat's own piece: its cast and the pool their files are
@@ -1853,6 +2137,14 @@ def video_piece(action, ledger, rail, base=None, strip=None):
     every scope (`:style`, `:person`, …) make a reference; a picture cited
     plain opens the shot if nothing else does, and rides as a reference
     otherwise. A clip or a sound is a reference whatever it wears.
+
+    `more` is Director's: the shots that carry straight on from this one and
+    are rendered with it, `[(action, handle, seed)]`, each the next card of
+    the same piece with a live seam in front of it — a strip of several shots
+    sampled in one render, which is what the node's timeline is. `first` is
+    this shot's own handle then: every card of such a piece is stamped with
+    the handle it will land as (`STRIP_KEY`), since each lands as its own
+    shot on the strip and the ones behind it are found by that name.
     """
     rail = rail or {}
     family = rail.get("video_family")
@@ -1860,6 +2152,54 @@ def video_piece(action, ledger, rail, base=None, strip=None):
         raise ActionError("this room has no video model set up yet.")
 
     piece = json.loads(json.dumps(base)) if isinstance(base, dict) else {}
+    kept = _kept(strip, action)
+    card = _card(action, ledger, rail)
+    if kept and action.get(SEAM_KEY) != SEAM_CUT:
+        card.update(_seam(family))
+    cards = [card]
+    # The shots that carry straight on from this one, sampled in the same
+    # render: each opens on a live seam off the card in front of it, which
+    # here is a pass of this render and not a held take.
+    for follower, handle, seed in more or ():
+        behind = {**_card(follower, ledger, rail), **_seam(family), STRIP_KEY: handle}
+        if seed is not None:
+            behind["seed"] = int(seed)
+        cards.append(behind)
+    if more and first:
+        cards[0][STRIP_KEY] = first
+
+    piece.update({
+        "version": piece.get("version") or 2,
+        # The piece's standing description is the node's and stays; a bare
+        # piece has nothing to put in it, since everything written is on the card.
+        "prompt": piece.get("prompt") or "",
+        "family": family,
+        "models": piece.get("models") or {},
+        "loras": piece.get("loras") or [],
+        "turbo": piece.get("turbo") or {"on": False, "lora": None},
+        "subjects": [s for s in piece.get("subjects") or [] if isinstance(s, dict)],
+        "assets": _pool(piece),
+        # The room's aspect pill is the fallback for a fresh clip. Its input
+        # is the geometry anchor, though: a first or last frame, or footage
+        # carried forward by `after`, must keep its own canvas just as it does
+        # on the Creator node. Do not inherit a node blob's explicit pin (for
+        # example, "pill"), which would suppress that automatic selection.
+        "aspect_source": "auto",
+        **_canvas(action, rail, "video"),
+        "segments": kept + cards,
+    })
+    return piece
+
+
+def _seam(family):
+    """A live seam as a card added on the node opens one: both tracks, the
+    family's medium blend."""
+    return {"continue": True, "continue_audio": True, "feather": default_feather(family)}
+
+
+def _card(action, ledger, rail):
+    """One shot's card: its prompt as written, and what it cites, each in the
+    role its handle says or the one rule gives it (`video_piece`)."""
     assets, opened, closed = [], False, False
     for handle, kind, filename, scope in _cited(action, ledger):
         role, takes = "reference", None
@@ -1887,37 +2227,16 @@ def video_piece(action, ledger, rail, base=None, strip=None):
         if takes:
             asset["takes"] = takes
         assets.append(asset)
-
-    kept = _kept(strip, action)
-    card = {
+    return {
         "prompt": action["prompt"],
         "assets": assets,
         "loras": [],
         "duration_s": action.get("seconds") or rail.get("seconds") or DEFAULT_SECONDS,
         "checkpoint": "auto",
     }
-    if kept:
-        card.update({"continue": True, "continue_audio": True,
-                     "feather": default_feather(family)})
-
-    piece.update({
-        "version": piece.get("version") or 2,
-        # The piece's standing description is the node's and stays; a bare
-        # piece has nothing to put in it, since everything written is on the card.
-        "prompt": piece.get("prompt") or "",
-        "family": family,
-        "models": piece.get("models") or {},
-        "loras": piece.get("loras") or [],
-        "turbo": piece.get("turbo") or {"on": False, "lora": None},
-        "subjects": [s for s in piece.get("subjects") or [] if isinstance(s, dict)],
-        "assets": _pool(piece),
-        **_canvas(action, rail, "video"),
-        "segments": kept + [card],
-    })
-    return piece
 
 
-def piece_of(action, ledger, rail, base=None, strip=None, cast=None):
+def piece_of(action, ledger, rail, base=None, strip=None, cast=None, more=(), first=None):
     """The blob for whichever kind the action asked for, with its node's name.
 
     `(node id, the blob's widget name, the blob)` — the three things the route
@@ -1928,7 +2247,7 @@ def piece_of(action, ledger, rail, base=None, strip=None, cast=None):
         return ("MiniMaxH3PreStage", "prestage_data",
                 still_piece(action, ledger, rail, base, cast))
     return ("MiniMaxH3Creator", "creator_data",
-            video_piece(action, ledger, rail, base, strip))
+            video_piece(action, ledger, rail, base, strip, more, first))
 
 
 def still_turbo_checkpoint(piece):

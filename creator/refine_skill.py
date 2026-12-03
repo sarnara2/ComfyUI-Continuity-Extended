@@ -4,11 +4,12 @@ The built-in refiner is a harness: a family's own `refine.py` writes the rules,
 strips the guides and dictates a JSON reply, and the family assembles the prompt
 around the model's prose. A skill is the opposite bet — a `.skill` package
 written for an agentic model (SKILL.md plus reference files) handed over
-verbatim, so that the skill's own instructions are the only prompting there is
+verbatim, so that the skill owns the writing instructions
 and the model writes the *finished* prompt document itself, instruction line,
 shot markers, timestamps and all. Whether a locally-run Qwen3-VL can carry that without the
 harness is exactly what this mode exists to find out, so none of a family's
-rules and no reply contract may leak into it.
+rules and no reply contract may leak into it. The editor's selected prose language
+and literal-content preservation policy still apply after the skill's defaults.
 
 Skills are written against H3's document form, which is what makes this an H3
 mode in practice however family-neutral the transport is: the loader hands the
@@ -20,8 +21,8 @@ SKILL.md's frontmatter, then the body, then opens each reference file the body
 points at — progressive disclosure over a file system, plus a user it can ask
 questions of. A single `CLIP.generate` call has neither: no tools, no second
 turn. So the disclosure is flattened — every bundled file rides along in full,
-in place of the read the skill asks for — and a short runtime note (the one
-piece of text here that is not the skill's) says so, and says that questions
+in place of the read the skill asks for — and a short runtime note
+says so, and says that questions
 cannot be asked. That note is the loader shim, not a prompt: it describes the
 runtime, never the task.
 
@@ -279,10 +280,10 @@ def instructions(skill):
     return "\n\n".join(parts)
 
 
-def system_prompt(skill):
-    """The runtime note, then the instruction, whole. `replace` mode's whole prompt."""
+def system_prompt(skill, language="English"):
+    """Keep the whole skill, with the user's language choice taking precedence."""
     note = RUNTIME_NOTE if skill["files"] else PROMPT_NOTE
-    return f"{note}\n\n{instructions(skill)}"
+    return f"{note}\n\n{instructions(skill)}\n\n{refine.language_rule(language)}"
 
 
 def user_message(shot, seconds=None, images=0, mode=None, language=None):
@@ -320,31 +321,31 @@ def user_message(shot, seconds=None, images=0, mode=None, language=None):
                      f"what is actually in them.")
     if shot.get("continues"):
         lines.append(refine.CONTINUES_NOTE)
-    lines.append(f"Write descriptive prose in {language or 'English'}, translating the request where needed. "
-                 "Preserve exact quoted dialogue, on-screen text, handles and structural tags.")
-
     lines.append("")
     text = str(shot.get("text") or "").strip()
     lines.append(text if text else "(no request text was written)")
+    lines.extend(["", refine.language_rule(language)])
     return "\n".join(lines).strip()
 
 
 _FENCED_RE = re.compile(r"```(?:\w+)?\n(.*?)```", re.DOTALL)
 
 
-def parse_reply(content):
+def parse_reply(content, *, allow_empty=False):
     """The model's reply -> the document, as written.
 
     Transport noise only: a leaked `<think>` block goes, and a reply wrapped in
     (or containing) a markdown fence is unwrapped, because a chat model fences
     a deliverable however firmly it is asked not to. Everything inside is the
     skill's output and is not judged here — the panel is an editor and
-    `refine.check` reports what points at nothing.
+    `refine.check` reports what points at nothing. Only a scoped field caller
+    may pass a cleaned empty result to its source-owned recovery path; legacy
+    whole-document callers keep the strict default.
     """
     text = refine.THINK_RE.sub("", content or "").strip()
     fenced = _FENCED_RE.search(text)
     if fenced:
         text = fenced.group(1).strip()
-    if not text:
+    if not text and not allow_empty:
         raise refine.RefineError("the model returned nothing the skill's output could be read from")
     return text

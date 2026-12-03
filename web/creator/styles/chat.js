@@ -78,6 +78,47 @@ export const css = `
 .mmc-ch-act:hover:not(:disabled) { background: var(--mmc-surface-2); color: var(--mmc-text); }
 .mmc-ch-act:disabled { opacity: .35; cursor: default; }
 .mmc-ch-act:focus-visible { outline: 2px solid var(--mmc-accent); outline-offset: 1px; }
+
+/* The versions of the conversation from one split, under the message that
+   changed. Always shown once there are two: unlike the verbs above it, this
+   says something about the transcript — that there is more of it. The strip
+   is the last picture each version made, so a version is found by what it
+   looks like; the one on screen wears the accent. Pushed down past the verbs'
+   margin so the two never sit on each other. */
+.mmc-ch-versions { margin-top: 6px; }
+.mmc-ch-vbar {
+  display: flex; align-items: center; gap: 3px;
+  font-size: calc(12px * var(--mmc-type)); color: var(--mmc-dim);
+  font-variant-numeric: tabular-nums;
+}
+.mmc-ch-vstep {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 6px; border: 0; padding: 0;
+  background: none; color: var(--mmc-dim); cursor: pointer;
+}
+.mmc-ch-vstep svg { transform: rotate(-90deg); stroke: currentColor; fill: none; stroke-width: 2; }
+.mmc-ch-vstep.back svg { transform: rotate(90deg); }
+.mmc-ch-vstep:hover:not(:disabled) { background: var(--mmc-surface-2); color: var(--mmc-text); }
+.mmc-ch-vstep:disabled { opacity: .3; cursor: default; }
+.mmc-ch-vcount { min-width: 34px; text-align: center; }
+.mmc-ch-vtakes { display: flex; gap: 4px; margin-left: 4px; }
+.mmc-ch-vtake {
+  width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; overflow: hidden;
+  line-height: 0; cursor: pointer; background: var(--mmc-media-bg);
+  box-shadow: 0 0 0 1px var(--mmc-line); opacity: .55; transition: opacity .12s ease;
+}
+.mmc-ch-vtake img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mmc-ch-vtake.words {
+  display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+  background: var(--mmc-surface-2); color: var(--mmc-dim); font-size: calc(11px * var(--mmc-type));
+}
+.mmc-ch-vtake:hover:not(:disabled) { opacity: .9; }
+.mmc-ch-vtake.on { opacity: 1; box-shadow: 0 0 0 2px var(--mmc-accent); }
+.mmc-ch-vtake:disabled { cursor: default; }
+.mmc-ch-vtake:focus-visible, .mmc-ch-vstep:focus-visible { outline: 2px solid var(--mmc-accent); outline-offset: 2px; }
+/* From the message being edited on: still the conversation until the edit is
+   sent, so dimmed rather than gone. */
+.mmc-ch-revised { opacity: .4; }
 .mmc-ch-flip { max-width: 78%; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .mmc-ch-user .mmc-ch-said {
   padding: 10px 15px; border-radius: 18px 18px 6px 18px;
@@ -86,7 +127,7 @@ export const css = `
 .mmc-ch-bot .mmc-ch-said { max-width: 100%; color: var(--mmc-text); }
 .mmc-ch-said {
   font-size: calc(14px * var(--mmc-type)); line-height: 1.55;
-  white-space: pre-wrap; word-break: break-word;
+  white-space: pre-wrap; word-break: break-word; user-select: text;
 }
 .mmc-ch-bad .mmc-ch-said, .mmc-ch-note.mmc-ch-bad { color: var(--mmc-bad); }
 .mmc-ch-thinking { display: flex; align-items: center; gap: 10px; color: var(--mmc-faint); }
@@ -269,6 +310,8 @@ export const css = `
 }
 .mmc-ch-door:hover:not(:disabled) { background: var(--mmc-lift); }
 .mmc-ch-door:disabled { opacity: .45; cursor: default; }
+/* The download door is an icon, not a word: square-ish, the glyph centred. */
+.mmc-ch-save { display: inline-flex; align-items: center; padding: 4px 8px; }
 /* The two that send a still on, in the pre-stage chip's own colours; and the
    one that stops a render, in the colour of stopping. */
 .mmc-ch-sendon:hover:not(:disabled) { background: none; border-color: var(--mmc-accent); color: var(--mmc-accent); }
@@ -305,6 +348,12 @@ export const css = `
 .mmc-ch-compose .mmc-prompt.mmc-ch-box:empty::before { color: var(--mmc-faint); }
 .mmc-ch-compose .mmc-prompt.mmc-ch-off { opacity: .55; }
 .mmc-ch-foot { display: flex; align-items: center; gap: 6px; }
+/* Over the box while a message is being edited: what sending does, and Cancel. */
+.mmc-ch-revising {
+  display: flex; align-items: center; gap: 10px; padding: 0 6px 4px;
+  font-size: calc(12px * var(--mmc-type)); color: var(--mmc-dim);
+}
+.mmc-ch-revising[hidden] { display: none; }
 .mmc-ch-tool, .mmc-ch-send {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 0;
@@ -312,6 +361,24 @@ export const css = `
 .mmc-ch-tool { background: none; color: var(--mmc-dim); }
 .mmc-ch-tool:hover { background: var(--mmc-surface-2); color: var(--mmc-text); }
 .mmc-ch-tool svg { stroke: currentColor; fill: none; stroke-width: 2; }
+/* Director's switch: a tool that says its name, lit while the next message
+   is a brief. */
+.mmc-ch-tool.mmc-ch-plan {
+  width: auto; gap: 5px; padding: 0 10px 0 8px; border-radius: 16px;
+  font-family: inherit; font-size: calc(12.5px * var(--mmc-type));
+}
+.mmc-ch-tool.mmc-ch-plan[aria-pressed="true"] {
+  color: var(--mmc-accent); background: color-mix(in srgb, var(--mmc-accent) 14%, transparent);
+}
+.mmc-ch-tool.mmc-ch-plan:disabled { opacity: .45; cursor: default; }
+/* ...and the mark on a message that was sent with it on. */
+.mmc-ch-briefmark {
+  align-self: flex-end; display: inline-flex; align-items: center; gap: 4px;
+  font-size: calc(11px * var(--mmc-type)); color: var(--mmc-faint);
+}
+.mmc-ch-briefmark svg { stroke: currentColor; fill: none; stroke-width: 2; }
+/* The way out of a plan the room made by itself: one clip after all. */
+.mmc-ch-oneclip { display: flex; justify-content: flex-start; }
 .mmc-ch-send { background: var(--mmc-accent); color: var(--mmc-on-accent); }
 .mmc-ch-send svg { stroke: currentColor; fill: none; stroke-width: 2.2; }
 .mmc-ch-send:disabled { background: var(--mmc-surface-2); color: var(--mmc-off); cursor: default; }
@@ -339,6 +406,25 @@ export const css = `
    group is a line below; here there is no line below. */
 .mmc-ch-pills .mmc-seed-pill { display: flex; padding: 0; height: 30px; margin-left: 4px; }
 .mmc-ch-pills .mmc-seed-cell { width: 30px; }
+/* A model pill's pinned LoRAs, counted: dim, and fainter still when every
+   one of them is muted. */
+.mmc-ch-pill .mmc-ch-pincount { color: var(--mmc-faint); font-variant-numeric: tabular-nums; }
+.mmc-ch-pill .mmc-ch-pincount::before { content: "· "; }
+.mmc-ch-pill .mmc-ch-pincount.off { text-decoration: line-through; }
+/* ...and listed under the model popover: one switch per pin. */
+.mmc-ch-pins-title { padding: 4px 10px 2px; }
+.mmc-ch-pin.off .mmc-opt-label > span:first-child { color: var(--mmc-dim); text-decoration: line-through; }
+.mmc-ch-switch {
+  flex: none; position: relative; width: 26px; height: 15px; border-radius: 8px;
+  background: var(--mmc-surface-3); border: 1px solid var(--mmc-line); margin-left: 12px;
+  transition: background .12s;
+}
+.mmc-ch-switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--mmc-dim); transition: transform .12s, background .12s;
+}
+.mmc-ch-pin[aria-checked="true"] .mmc-ch-switch { background: color-mix(in srgb, var(--mmc-blue) 40%, transparent); }
+.mmc-ch-pin[aria-checked="true"] .mmc-ch-switch::after { transform: translateX(11px); background: var(--mmc-text); }
 
 /* Files waiting to go. Square, small, with an × in the corner; they get their
    handle when they are sent, not before. */
@@ -450,6 +536,10 @@ export const css = `
 .mmc-ch-makes { width: 540px; max-width: calc(100vw - 24px); max-height: calc(100vh - 80px); overflow-y: auto; padding: 10px 14px 12px; }
 .mmc-ch-thinker { width: 400px; max-width: calc(100vw - 24px); max-height: calc(100vh - 80px); overflow-y: auto; padding: 10px 12px 12px; }
 .mmc-ch-thinker-lead { padding: 0 8px 8px; }
+.mmc-ch-device-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px; border-top: 1px solid var(--mmc-line); }
+.mmc-ch-token-control { display: flex; align-items: center; gap: 9px; width: 100%; }
+.mmc-ch-token-slider { flex: 1; min-width: 90px; accent-color: var(--mmc-blue); }
+.mmc-ch-token-count { min-width: 68px; text-align: right; color: var(--mmc-text); font-variant-numeric: tabular-nums; }
 .mmc-ch-writes .mmc-ch-line:first-child { border-top: 0; }
 .mmc-ch-gearhead {
   display: flex; align-items: center; gap: 8px; min-height: var(--mmc-pill-h);

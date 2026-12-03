@@ -81,7 +81,7 @@ def list_models():
 
 # ---- the model --------------------------------------------------------------
 
-_loaded = {"name": None, "clip": None}
+_loaded = {"name": None, "device": None, "clip": None}
 
 
 def _check(clip, name):
@@ -115,7 +115,7 @@ def _check(clip, name):
     return clip
 
 
-def load(name):
+def load(name, device=""):
     """The chosen text encoder, loaded once and kept.
 
     Kept because the alternative is reading several gigabytes off disk every
@@ -126,7 +126,10 @@ def load(name):
     """
     if not (name or "").strip():
         raise refine.RefineError("no text encoder chosen")
-    if _loaded["name"] == name and _loaded["clip"] is not None:
+    device = str(device or "").strip()
+    if device == "default":
+        device = ""
+    if _loaded["name"] == name and _loaded["device"] == device and _loaded["clip"] is not None:
         return _loaded["clip"]
 
     import comfy.sd
@@ -138,9 +141,15 @@ def load(name):
 
     path = folder_paths.get_full_path_or_raise("text_encoders", name)
     try:
+        model_options = {}
+        if device:
+            import torch
+
+            model_options["load_device"] = torch.device(device)
         clip = comfy.sd.load_clip(
             ckpt_paths=[path],
             embedding_directory=folder_paths.get_folder_paths("embeddings"),
+            model_options=model_options,
         )
     except refine.RefineError:
         raise
@@ -148,7 +157,7 @@ def load(name):
         raise refine.RefineError(f"'{name}' could not be loaded as a text encoder: {exc}") from exc
 
     _check(clip, name)
-    _loaded.update(name=name, clip=clip)
+    _loaded.update(name=name, device=device, clip=clip)
     return clip
 
 
@@ -182,7 +191,7 @@ def unload():
         mm.unload_model_and_clones(_loaded["clip"].patcher)
     except Exception:  # noqa: BLE001 — best effort; the reference below is what matters
         pass
-    _loaded.update(name=None, clip=None)
+    _loaded.update(name=None, device=None, clip=None)
     gc.collect()
 
 
@@ -245,7 +254,7 @@ def _progress_context():
 
 
 def chat(name, system, message, images=(), temperature=0.7, seed=-1, max_tokens=None,
-         prefill=refine.PREFILL):
+         prefill=refine.PREFILL, device="", reasoning=None):
     """One generation -> the assistant's raw content string.
 
     The returned string carries the prefill back, because that is what the
@@ -258,11 +267,22 @@ def chat(name, system, message, images=(), temperature=0.7, seed=-1, max_tokens=
     `refine.reply_tokens`. It is the output budget alone — the prompt is never
     truncated to fit anything, and `BaseGenerate.generate` reserves a KV cache of
     the prompt's length plus this.
-    """
-    clip = load(name)
-    max_tokens = refine.reply_tokens(max_tokens) if max_tokens is not None else MAX_TOKENS
 
-    prompt = refine.chatml(system, message, images=len(images), prefill=prefill)
+    `reasoning` is whether the model may think — the refiner setting when not
+    given (`refine.reasoning`). On, the turn is left open with no empty
+    `<think>` block and no prefill (a reply begun with `{` has skipped the
+    trace), the budget grows by `refine.REASONING_ALLOWANCE`, and what comes
+    back is the answer with the trace taken off. Readers find the brace
+    themselves (`refine.json_object`), as they do on the remote path.
+    """
+    clip = load(name, device=device)
+    max_tokens = refine.reply_tokens(max_tokens) if max_tokens is not None else MAX_TOKENS
+    think = refine.reasoning(reasoning)
+    if think:
+        max_tokens += refine.REASONING_ALLOWANCE
+        prefill = ""
+
+    prompt = refine.chatml(system, message, images=len(images), prefill=prefill, think=think)
     tokens = clip.tokenize(prompt, images=list(images))
 
     # Its own clause below, not an `isinstance` inside one: ComfyUI's interrupt
@@ -311,6 +331,14 @@ def chat(name, system, message, images=(), temperature=0.7, seed=-1, max_tokens=
         release()
 
     content = prefill + clip.decode(generated)
+    if think:
+        content = refine.answer(content)
+        if not content and len(generated) >= max_tokens:
+            raise refine.RefineError(
+                f"'{name}' was still thinking when its {max_tokens} tokens ran out "
+                f"and never reached the answer. Raise the reply length in the "
+                f"refiner's settings."
+            )
     if not content[len(prefill):].strip():
         raise refine.RefineError(
             f"'{name}' returned nothing. It may have hit the token limit before "

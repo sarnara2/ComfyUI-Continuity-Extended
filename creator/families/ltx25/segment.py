@@ -45,7 +45,8 @@ import logging
 import torch
 from comfy_api.latest import io
 
-from ... import audiolatent, canvas, compile as compiler, lora, media, plate as plates
+from ... import audiolatent, canvas, compile as compiler, lora, media, model_loading, plate as plates
+from ...prompt_text import terminal_period
 from . import models as slots
 from . import declare
 
@@ -375,7 +376,7 @@ class MiniMaxLTX25Segment(io.ComfyNode):
 
         override = payload.get("prompt_override")
         if override:
-            compiled.prompt = override
+            compiled.prompt = terminal_period(override)
 
         # Through core's loader, which is what `registry.LORA_STACK` says this
         # family's adapters take — and what makes LTX 2.3's LoRAs work here,
@@ -500,7 +501,7 @@ class MiniMaxLTX25Segment(io.ComfyNode):
         positive, negative = _core("LTXVConditioning").execute(
             positive, negative, float(rules.fps))[:2]
 
-        return io.NodeOutput(model, positive, latent, negative)
+        return io.NodeOutput(model_loading.observe_sampling_model(model), positive, latent, negative)
 
 
 NODES = [MiniMaxLTX25Segment]

@@ -1,9 +1,16 @@
 import * as P from "./presets.js";
 import * as S from "./state.js";
 import { st } from "./sheet-locales.js";
+import { parseMediaPath } from "./output-path.js";
 
 export function sheetCastChoices(timeline) {
-  return (timeline?.subjects ?? []).map(({ handle }) => ({ handle, label: `@${handle}` }));
+  if (!timeline) return [];
+  const thumbnails = new Map(S.castAssets(timeline).filter(asset =>
+    asset.kind === "image" && asset.enabled !== false && asset.filename).map(asset => [asset.handle, asset]));
+  return (timeline.subjects ?? []).map(({ handle, from }) => {
+    const image = (from ?? []).map(key => thumbnails.get(key)).find(Boolean);
+    return { handle, label: `@${handle}`, ...(image ? { path: image.filename, crop: image.crop } : {}) };
+  });
 }
 
 export function sheetCastFiles(files) {
@@ -11,9 +18,12 @@ export function sheetCastFiles(files) {
   const seen = new Set();
   return files.map((file) => {
     const filename = String(file?.filename ?? "").replaceAll("\\", "/");
-    const path = filename.endsWith(" [output]") ? filename.slice(0, -9) : "";
+    const locator = parseMediaPath(filename);
+    const path = locator.type === "output" ? locator.path : "";
     const parts = path.split("/");
-    if (parts[0] !== "minimax_sheets" || parts.length < 3 || !/\.png$/i.test(path)
+    const isSheet = parts[0] === "minimax_sheets" ? parts.length >= 3
+      : parts[0] === "minimax_h3" && parts[1] === "sheets_image" && (parts.length >= 4 || parts.length === 3 && locator.managed);
+    if (!isSheet || !/\.png$/i.test(path)
       || parts.some((part) => !part || part === "." || part === ".." || /[:\x00-\x1f]/.test(part))) {
       throw new Error(st("Only generated sheet images can be added here."));
     }

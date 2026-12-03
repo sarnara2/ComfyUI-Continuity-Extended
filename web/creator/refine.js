@@ -1,3 +1,4 @@
+import { personalPromptControl, personalPromptField } from "./personal-prompt-field.js";
 // The refine button, its settings, and the panel the rewrite lands in.
 //
 // No video model reads a one-line request the way its own guide says a prompt
@@ -25,11 +26,18 @@
 
 import { el, icon, spinner, dismissable, keepScroll, placeNear } from "./dom.js";
 import { stepperPill } from "./pills.js";
-import { t } from "./i18n.js";
+import { clearButton } from "./clear.js";
+import { LoopingLabels } from "./looping-labels.js";
+import { t, uiLocale, watchUiLocale } from "./i18n.js";
+import { localizeDiagnostic } from "./server-messages.js";
 import { DEFAULT_VIDEO_FAMILY, pieceFamily, templatesOf } from "./state.js";
 import { api } from "../../../scripts/api.js";
 import { uiSetting, patchSettings, primeSettings, settingsPrimed } from "./api.js";
 import { busy as queueBusy, run as runJob } from "./queue.js";
+import { mergeSpeechRangeResults, normalizeSpeechRangeRecord, sourceSpeechRangeRecord } from "./speech-ranges.js";
+import { originalTranslationSource } from "./translation-state.js";
+import { automaticSpeechRanges } from "./dialogue.js";
+import { mountChatgptSignIn } from "./chatgpt-signin.js";
 
 // Machine-level, not workflow-level. Which text encoder is on this disk is a
 // fact about this computer; putting it in `creator_data` would ship it to
@@ -61,15 +69,31 @@ const DEFAULTS = {
   // key live server-side (see `refine_remote.py`), so neither this store nor
   // the workflow blob ever holds an address or a credential.
   backend: "local",
+  // Local chat generation may be pinned to a device exposed by
+  // ComfyUI-MultiGPU. Empty means ComfyUI's normal text-encoder placement.
+  chatDevice: "",
   // The server's model, kept apart from the text encoder's name so switching
   // backends and back loses neither choice.
   remoteModel: "",
+  // Agent model choices are independent of the refiner. An empty value
+  // starts with that installation's existing refiner choice.
+  promptBackend: "",
+  promptLocalModel: "",
+  promptRemoteModel: "",
+  promptReplyTokens: 6144,
+  chatgptModel: "",
   // Ask the server to drop the model once the rewrite is in. A server the user
   // keeps warm for other work should stay warm, which is why this is off; a
   // server that only ever answers this button is holding VRAM the sampler is
   // about to want, which is why it is here. Remote only — the in-process
   // backend already hands its weights back after every generation.
   eject: false,
+  // Experimental: let the model think. Off, every call suppresses reasoning —
+  // what the small models need, or they spend the reply on a trace. On, the
+  // suppression lifts on every LLM call this pack makes (refine, stills, the
+  // chat room, Director), for the large models that write better for it. Read
+  // server-side off the settings file, so it rides in no request.
+  reasoning: false,
   // Cold by default: refining is a fidelity task, and at 0.7 a small model
   // paraphrases the very words it was told to keep. Raise it for variety.
   temperature: 0.3,
@@ -108,7 +132,7 @@ const DEFAULTS = {
 
 // What the reply-length pill may be moved between. Mirrors `refine.MIN_PREDICT`
 // and `refine.MAX_PREDICT`, which clamp it again server-side.
-const TOKENS = { min: 1024, max: 32768, step: 1024 };
+export const TOKENS = { min: 1024, max: 32768, step: 1024 };
 
 // The eleven the guide's `<d>[Language]` tag is documented against.
 export const LANGUAGES = [
@@ -156,7 +180,8 @@ export function settings() {
  *  after, the deal every `patchSettings` caller has — the return is what the
  *  next `settings()` reads. */
 export function saveSettings(patch) {
-  const next = { ...settings(), ...patch };
+  const merged = current => ({ ...current, ...(typeof patch === "function" ? patch(current) : patch) });
+  const next = merged(settings());
   // The whole block is written, so it must be written over the file's copy
   // and not over the browser's: a save that beat the settings fetch to the
   // wire waits for it, then merges the patch onto what actually landed.
@@ -166,7 +191,9 @@ export function saveSettings(patch) {
   // defer that one too — so the chip repainted off the old answer and the
   // first pin looked as if it had not taken.
   if (settingsPrimed()) patchSettings({ [SETTING]: next });
-  else primeSettings(() => patchSettings({ [SETTING]: { ...settings(), ...patch } }));
+  else primeSettings(() => {
+    if (settingsPrimed()) patchSettings({ [SETTING]: merged(settings()) });
+  });
   return next;
 }
 
@@ -195,7 +222,36 @@ export function settingsStored() {
  *  the panel stores as the rewrite's author, and both should say the model
  *  that actually wrote it. */
 export function chosenModel(current = settings()) {
+  if (current.backend === "chatgpt") return current.chatgptModel || "";
   return (current.backend === "remote" ? current.remoteModel : current.model) || "";
+}
+
+export function promptEditorSettings(current = settings()) {
+  return current.promptBackend === "chatgpt"
+    ? { ...current, backend: "chatgpt", reference_images: false } : current;
+}
+
+export function agentSettings(current = settings()) {
+  const backend = ["local", "remote", "chatgpt"].includes(current.promptBackend)
+    ? current.promptBackend : current.backend;
+  const requested = current.promptReplyTokens;
+  const replyTokens = Number.isInteger(requested) && requested >= 256 && requested <= 8192 ? requested : DEFAULTS.promptReplyTokens;
+  return { backend, model: current.promptLocalModel || current.model, replyTokens,
+    remoteModel: current.promptRemoteModel || current.remoteModel, chatgptModel: current.chatgptModel };
+}
+
+export function agentRequest() {
+  const current = agentSettings();
+  return { backend: current.backend, model: chosenModel(current), reply_tokens: current.replyTokens };
+}
+
+/** Preserve the effective Agent model choices, including an inherited choice. */
+export function resetRefinerChoices() {
+  const current = settings();
+  const agent = agentSettings(current);
+  return patchSettings({ [SETTING]: { promptBackend: agent.backend, promptLocalModel: agent.model,
+    promptRemoteModel: agent.remoteModel, chatgptModel: agent.chatgptModel, promptReplyTokens: agent.replyTokens,
+    reasoning: current.reasoning === true } });
 }
 
 /**
@@ -215,7 +271,7 @@ export function chosenTemplate(family, current = settings()) {
 
 /** Pin a template for one family, leaving the other families' pins alone. */
 export function saveTemplate(family, name) {
-  return saveSettings({ templates: { ...settings().templates, [family]: name } });
+  return saveSettings(current => ({ templates: { ...current.templates, [family]: name } }));
 }
 
 // ---- the server -------------------------------------------------------------
@@ -229,6 +285,7 @@ export function saveTemplate(family, name) {
 export const PROVIDERS = [
   ["LM Studio", "http://localhost:1234/v1"],
   ["Ollama", "http://localhost:11434/v1"],
+  ["llama-swap", "http://localhost:8080/v1"],
   ["Anthropic", "https://api.anthropic.com/v1"],
   ["OpenAI", "https://api.openai.com/v1"],
   ["OpenRouter", "https://openrouter.ai/api/v1"],
@@ -245,6 +302,7 @@ const SEEDLESS = ["api.anthropic.com"];
  *  in-process one always takes it; a server by its host, as `remoteStatus`
  *  last read it — before that is known, it is assumed to. */
 export function takesSeed(current = settings()) {
+  if (current.backend === "chatgpt") return false;
   if (current.backend !== "remote" || !remoteCache?.url) return true;
   try {
     return !SEEDLESS.includes(new URL(remoteCache.url).hostname);
@@ -260,23 +318,23 @@ export function takesSeed(current = settings()) {
  * `titles` is what the number's tooltip says in each state, in the words of
  * whatever the seed is steering.
  */
-export function seedControl(changed, titles) {
-  const random = settings().seed < 0;
+export function seedControl(changed, titles, { read = settings, write = saveSettings } = {}) {
+  const random = read().seed < 0;
   return el("div", { class: "mmc-pill mmc-pill-group" }, [
     el("button", {
       class: "mmc-step mmc-seed-dice",
       title: random ? t("Fix the seed at a number") : t("Roll a new seed now"),
       onclick: () => {
-        saveSettings({ seed: Math.floor(Math.random() * 0x7fffffff) });
+        write({ seed: Math.floor(Math.random() * 0x7fffffff) });
         changed();
       },
     }, [icon("dice", 15)]),
     el("button", {
       class: "mmc-ghost mmc-refine-seed",
-      text: random ? t("new every time") : String(settings().seed),
+      text: random ? t("new every time") : String(read().seed),
       title: random ? titles.random : titles.fixed,
       onclick: () => {
-        saveSettings({ seed: random ? Math.floor(Math.random() * 0x7fffffff) : -1 });
+        write({ seed: random ? Math.floor(Math.random() * 0x7fffffff) : -1 });
         changed();
       },
     }),
@@ -284,6 +342,7 @@ export function seedControl(changed, titles) {
 }
 
 let modelCache = { at: 0, names: [] };
+let deviceCache = [];
 
 /** The text encoders on disk. Empty means the folder is bare — which the
  *  settings popover says, rather than showing a blank list. */
@@ -293,10 +352,19 @@ export async function listModels({ force = false } = {}) {
     const response = await api.fetchApi("/continuity/refine/models");
     const body = await response.json();
     modelCache = { at: Date.now(), names: body.models ?? [] };
+    deviceCache = body.devices ?? [];
   } catch {
     modelCache = { at: Date.now(), names: [] };
+    deviceCache = [];
   }
   return modelCache.names;
+}
+
+/** Devices exposed by the installed ComfyUI-MultiGPU CLIP loader. */
+export async function listDevices({ force = false } = {}) {
+  if (!force && Date.now() - modelCache.at < 20000) return deviceCache;
+  await listModels({ force });
+  return deviceCache;
 }
 
 // What the browser may know about the remote endpoint: the URL, and *whether*
@@ -406,40 +474,83 @@ export function refineRequest(current = settings()) {
   // One word says which half of the server holds the model; the model is the
   // active backend's. The URL and the key are already there — nothing about
   // the endpoint rides in the request.
-  const backend = current.backend === "remote" ? "remote" : "local";
+  const backend = ["remote", "chatgpt"].includes(current.backend) ? current.backend : "local";
   return {
     model: chosenModel(current), backend, temperature, seed, language,
     max_tokens: maxTokens, skill, skill_mode: skillMode,
-    reference_images: current.reference_images !== false,
+    reference_images: backend !== "chatgpt" && current.reference_images !== false,
     // Meaningless to the in-process backend, which frees its weights after
     // every generation regardless.
     eject: backend === "remote" && current.eject === true,
   };
 }
 
-export async function refine(payload, options) {
-  const current = settings();
+function validateRefineSpeechRanges(payload, result) {
+  if (result?.unchanged === true) return;
+  const check = (owner, field, value, records) => {
+    if (!owner || typeof value !== "string") return;
+    const text = originalTranslationSource(owner, field);
+    const selected = sourceSpeechRangeRecord(owner, field, text, "original", automaticSpeechRanges);
+    if (selected && !normalizeSpeechRangeRecord(records?.[field], value)) {
+      throw new Error(t("the refiner returned an invalid result for this field"));
+    }
+  };
+  const data = payload.data;
+  if (payload.kind === "field" && payload.field !== "all") {
+    const owner = payload.scope === "segment" && Array.isArray(data?.segments) ? data.segments[payload.index] : data;
+    for (const field of payload.field === "segment" ? ["prompt", "summary", "retention_analysis"] : [payload.field]) {
+      check(owner, field, payload.field === "segment" && field !== "prompt" ? result?.sections?.[field] : result?.body, result?.speech_ranges);
+    }
+    return;
+  }
+  for (const [field, key] of [["prompt", "piece"], ["soundscape", "soundscape"], ["music", "music"]]) {
+    check(data, field, result?.[key], result?.speech_ranges);
+  }
+  for (const shot of result?.shots ?? []) {
+    const owner = Array.isArray(data?.segments) ? data.segments[shot.index] : data;
+    check(owner, "prompt", shot.body, shot.speech_ranges);
+    for (const field of ["summary", "retention_analysis"]) check(owner, field, shot.sections?.[field], shot.speech_ranges);
+  }
+}
+
+export async function refine({ family = null, ...payload }, options) {
+  const current = options?.current ?? settings();
   // Read off the blob being sent rather than passed in, because it is a fact
   // about that blob: the server resolves the same field to decide which
   // family's refiner writes the rewrite, and a template pinned for another
-  // one must not ride along with it.
-  const template = chosenTemplate(pieceFamily(payload.data), current);
+  // one must not ride along with it. A pre-stage names an image arch rather
+  // than a video family, so its owner provides the family explicitly.
+  const template = chosenTemplate(family ?? pieceFamily(payload.data), current);
+  const checkCancelled = () => {
+    if (!options?.signal?.aborted) return;
+    const error = new Error(t("Refinement stopped. No fields were changed."));
+    error.name = "AbortError"; error.cancelled = true;
+    if (current.backend !== "local") error.waitStopped = true;
+    throw error;
+  };
   try {
-    if (current.reference_images === false) {
+    checkCancelled();
+    const chatgpt = current.backend === "chatgpt";
+    if (!chatgpt && current.reference_images === false) {
       // An older live Python process ignores unknown request fields. Never
       // silently send images when this browser explicitly asked not to.
       let supported = false;
       try {
-        const response = await api.fetchApi("/continuity/refine/capabilities");
+        const response = await api.fetchApi("/continuity/refine/capabilities", { signal: options?.signal });
         supported = response.ok && (await response.json()).reference_images === true;
-      } catch { /* A failed probe cannot establish text-only support. */ }
+      } catch { checkCancelled(); /* A failed probe cannot establish text-only support. */ }
+      checkCancelled();
       if (!supported) throw new Error(t("Restart ComfyUI to enable text-only refining. No fields were changed."));
     }
-    return await runJob("/continuity/refine", {
+    const url = chatgpt ? "/continuity/refine/subscription/chatgpt/rewrite" : "/continuity/refine";
+    const result = await runJob(url, {
       ...payload, ...refineRequest(current), template,
     }, options);
+    checkCancelled();
+    validateRefineSpeechRanges(payload, result);
+    return result;
   } catch (error) {
-    if (error instanceof Error) error.message = t(payload.kind === "field" && payload.field === "all"
+    if (error instanceof Error) error.message = localizeDiagnostic(payload.kind === "field" && payload.field === "all"
       && /unknown refine field target/.test(error.message)
       ? "Restart ComfyUI to enable field-only refining. No fields were changed." : error.message);
     throw error;
@@ -512,22 +623,30 @@ export async function withRefineOwner(owner, run) {
 
 // File inventories stay one continuous vertical list. Only the list may scroll;
 // the containing popover and the non-file settings stay fully visible.
-function choiceList(choices, className = "", maxHeight = 210) {
+export function choiceList(choices, className = "", maxHeight = 210) {
   const root = el("div", { class: "mmc-refine-choice-list " + className });
   const rows = el("div", { class: "mmc-refine-choice-rows" }, choices);
   const selected = choices.find(row => row.getAttribute("aria-checked") === "true");
-  let limit = maxHeight, pendingReveal = true;
+  // A model page uses the whole viewport budget; the containing popover then
+  // subtracts its actual header, footer and neighbouring sections by shrinking.
+  // Numeric limits retain the compact inventory used by skills and shared cards.
+  const preferred = () => maxHeight === null ? Math.max(48, window.innerHeight - 24) : maxHeight;
+  let limit = preferred(), pendingReveal = true;
   rows.style.maxHeight = `${limit}px`;
   root.mmcRefineList = {
     shrink() {
       if (limit <= 48) return false;
-      limit = Math.max(48, limit - 24); rows.style.maxHeight = `${limit}px`; return true;
+      limit = Math.max(48, limit - 24); rows.style.maxHeight = `${limit}px`; pendingReveal = true; return true;
     },
-    reset() { limit = maxHeight; rows.style.maxHeight = `${limit}px`; pendingReveal = true; },
+    reset() { limit = preferred(); rows.style.maxHeight = `${limit}px`; pendingReveal = true; },
     reveal() {
       if (!pendingReveal || !rows.clientHeight) return;
       pendingReveal = false;
-      if (selected) rows.scrollTop += selected.getBoundingClientRect().top - rows.getBoundingClientRect().top;
+      if (selected) {
+        const item = selected.getBoundingClientRect(), view = rows.getBoundingClientRect();
+        if (item.top < view.top) rows.scrollTop += item.top - view.top;
+        else if (item.bottom > view.bottom) rows.scrollTop += item.bottom - view.bottom;
+      }
     },
   };
   root.append(rows);
@@ -549,8 +668,10 @@ function choiceList(choices, className = "", maxHeight = 210) {
  * @param {HTMLElement} modelHost  where the card and the model list go
  * @param {() => void} changed  a setting moved; the caller repaints its own
  */
-export async function drawRemoteCard(modelHost, changed, force = false) {
+export async function drawRemoteCard(modelHost, changed, force = false, options = {}) {
+  const { maxHeight = 420, current = () => true, agent = false } = options;
   const status = await remoteStatus({ force });
+  if (!current()) return;
 
   // One line owns the card's condition: config errors, transport errors and
   // "connected — N models" all land here, so the eye has one place to check.
@@ -561,7 +682,7 @@ export async function drawRemoteCard(modelHost, changed, force = false) {
   ]);
   const say = (kind, text) => {
     state.className = "mmc-refine-status " + kind;
-    stateText.textContent = text;
+    stateText.textContent = localizeDiagnostic(text);
   };
   const urlBox = el("input", {
     class: "mmc-shelf-input mmc-refine-field", type: "text",
@@ -596,7 +717,7 @@ export async function drawRemoteCard(modelHost, changed, force = false) {
     try {
       await saveRemote(urlBox.value, key);
       await listRemoteModels({ force: true });
-      drawRemoteCard(modelHost, changed);
+      if (current()) drawRemoteCard(modelHost, changed, false, options);
     } catch (error) {
       say("bad", String(error.message || error));
     }
@@ -626,7 +747,7 @@ export async function drawRemoteCard(modelHost, changed, force = false) {
       // Under the card because it is a fact about this server, not about the
       // model: whether the refiner is allowed to hand the memory back when
       // it is done with it.
-      el("div", { class: "mmc-chips mmc-refine-eject" }, [
+      !agent && el("div", { class: "mmc-chips mmc-refine-eject" }, [
         el("button", {
           class: "mmc-chip", "aria-checked": settings().eject === true,
           text: t("eject when done"),
@@ -653,6 +774,7 @@ export async function drawRemoteCard(modelHost, changed, force = false) {
   }
   say("", t("Looking for models…"));
   const { names, error } = await listRemoteModels({ force });
+  if (!current()) return;
   if (error) {
     say("bad", error);
     rows.replaceChildren();
@@ -664,17 +786,20 @@ export async function drawRemoteCard(modelHost, changed, force = false) {
     return;
   }
   say("ok", t("Connected — {n} models", { n: names.length }));
-  const chosen = settings().remoteModel;
+  const chosen = (agent ? agentSettings() : settings()).remoteModel;
   rows.replaceChildren(choiceList(names.map((name) => el("button", {
     type: "button",
     class: "mmc-opt",
     "aria-checked": name === chosen,
     title: name,
-    onclick: () => { saveSettings({ remoteModel: name }); changed(); drawRemoteCard(modelHost, changed); },
+    onclick: () => {
+      saveSettings(agent ? { promptBackend: "remote", promptRemoteModel: name } : { remoteModel: name }); changed();
+      drawRemoteCard(modelHost, changed, false, options);
+    },
   }, [
     el("span", { class: "mmc-opt-label mmc-refine-name", text: name }),
     el("span", { class: "mmc-radio" }),
-  ])), "", 420));
+  ])), "", maxHeight));
 }
 
 // ---- settings popover -------------------------------------------------------
@@ -691,18 +816,25 @@ let settingsSequence = 0;
  * form — a `<select>` and two number inputs would be the only browser chrome in
  * the entire node.
  */
-export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, onClose = null) {
+export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, onClose = null, { promptEditor = false } = {}) {
   const pageId = `mmc-refiner-${++settingsSequence}`;
-  const pop = el("div", { class: "mmc-pop mmc-refine-pop", role: "dialog", "aria-label": t("Refiner") });
-  const backendHost = el("div", { class: "mmc-refine-seg" });
+  const title = promptEditor ? t("Model settings") : t("Refiner");
+  const pop = el("div", { class: `mmc-pop mmc-refine-pop${promptEditor ? " agent-settings" : ""}`,
+    role: "dialog", "aria-label": title });
+  const backendHost = el("div", { class: promptEditor ? "mmc-refine-seg mmc-refine-provider-choices" : "mmc-refine-seg" });
   const modelHost = el("div", { class: "mmc-refine-models" });
   const noteHost = el("div", { class: "mmc-refine-hint mmc-refine-note" });
   const referenceHost = el("div", { class: "mmc-refine-section mmc-refine-visual" });
   const skillHost = el("div", { class: "mmc-refine-section" });
   const templateHost = el("div", { class: "mmc-refine-section" });
   const moreHost = el("div", { class: "mmc-refine-more-body" });
+  const read = promptEditor ? agentSettings : settings;
+  let stopSignIn;
+  let modelSequence = 0;
   const pages = [
-    el("section", { class: "mmc-refine-settings-page mmc-refine-model-page" }, [modelHost, noteHost]),
+    el("section", { class: "mmc-refine-settings-page mmc-refine-model-page" }, [
+      modelHost, promptEditor ? null : reasoningRow(() => changed()), noteHost,
+    ]),
     el("section", { class: "mmc-refine-settings-page mmc-refine-prompt-page" }, [referenceHost, skillHost, templateHost]),
     el("section", { class: "mmc-refine-settings-page mmc-refine-sampling-page" }, [
       el("span", { class: "mmc-note-key", text: t("Language and sampling") }), moreHost,
@@ -713,13 +845,13 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
   const tabs = el("div", { class: "mmc-refine-settings-tabs", role: "tablist", "aria-label": t("Refiner") });
   const showPage = index => {
     currentPage = index;
+    pages.forEach((page, n) => page.classList.toggle("active", n === index));
     [...tabs.children].forEach((button, n) => {
       button.setAttribute("aria-selected", String(n === index));
       button.tabIndex = n === index ? 0 : -1;
-      pages[n].classList.toggle("active", n === index);
     });
   };
-  tabLabels.forEach((label, index) => {
+  if (!promptEditor) tabLabels.forEach((label, index) => {
     pages[index].id = `${pageId}-page-${index}`;
     pages[index].setAttribute("role", "tabpanel");
     pages[index].setAttribute("aria-labelledby", `${pageId}-tab-${index}`);
@@ -738,37 +870,46 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
   });
   showPage(0);
 
-  const changed = () => { onChange?.(); drawTemplate(); drawMore(); };
+  const changed = () => {
+    onChange?.();
+    if (!promptEditor) { drawTemplate(); drawMore(); }
+  };
 
   /** In-process, or a server the user already runs. A segmented switch in the
    *  header, because it is the popover's first decision and everything drawn
    *  below it is that word's consequence. */
   function drawBackend() {
-    const chosen = settings().backend === "remote" ? "remote" : "local";
+    const chosen = read().backend;
     const half = (label, value, help) => el("button", {
-      class: "mmc-refine-seg-btn",
+      type: "button", class: "mmc-refine-seg-btn",
       "aria-checked": value === chosen,
       text: t(label),
-      title: t(help),
+      title: help ? t(help) : t(label),
       onclick: () => {
-        if (value === chosen) return;
-        saveSettings({ backend: value });
+        if (value === chosen && (!promptEditor || settings().promptBackend === value)) return;
+        saveSettings(promptEditor ? { promptBackend: value } : { backend: value });
         changed(); drawBackend(); drawNote(); drawModels();
+        backendHost.querySelector('.mmc-refine-seg-btn[aria-checked="true"]')?.focus();
       },
     });
     backendHost.replaceChildren(
-      half("this ComfyUI", "local",
+      half(promptEditor ? "Local LLM" : "this ComfyUI", "local",
            "A text encoder in ComfyUI's own process, loaded and evicted like any other model."),
       half("a server", "remote",
            "An OpenAI-compatible endpoint you already run — LM Studio, Ollama, "
            + "llama.cpp, vLLM — or a hosted API."),
+      ...(promptEditor ? [half("Sign in with ChatGPT", "chatgpt")] : []),
     );
   }
 
   function drawNote() {
     // The remote face carries its facts inside the server card; a second
     // paragraph under it would be the old wall of text coming back.
-    noteHost.textContent = settings().backend === "remote"
+    if (promptEditor) {
+      noteHost.textContent = read().backend === "chatgpt" ? t("ChatGPT sign-in sends text and reference tags only.") : "";
+      return;
+    }
+    noteHost.textContent = read().backend !== "local"
       ? ""
       : settings().reference_images !== false
         ? t("A Qwen3-VL text encoder, loaded and evicted like any other model. "
@@ -856,7 +997,7 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
       const chip = (label, value, help) => el("button", {
         class: "mmc-chip", "aria-checked": value === mode, text: t(label), title: t(help),
         onclick: () => {
-          saveSettings({ skillModes: { ...settings().skillModes, [chosen]: value } });
+          saveSettings(current => ({ skillModes: { ...current.skillModes, [chosen]: value } }));
           changed(); drawSkills();
         },
       });
@@ -921,12 +1062,37 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
     drawTemplate();
   }
 
-  const drawRemote = (force = false) => drawRemoteCard(modelHost, changed, force);
-
   async function drawModels(force = false) {
-    if (settings().backend === "remote") return drawRemote(force);
+    const now = ++modelSequence;
+    const backend = read().backend;
+    const current = () => pop.isConnected && now === modelSequence && read().backend === backend;
+    stopSignIn?.();
+    stopSignIn = null;
+    if (backend === "remote") return drawRemoteCard(modelHost, changed, force, { maxHeight: null, current, agent: promptEditor });
+    if (backend === "chatgpt") {
+      stopSignIn = mountChatgptSignIn(modelHost, {
+        current,
+        model: () => chosenModel(read()),
+        selectModel: name => { saveSettings({ chatgptModel: name }); changed(); },
+        showModels: (models, chosen) => choiceList(models.map(({ id, name }) => el("button", {
+          type: "button", class: "mmc-opt", "aria-checked": id === chosen,
+          title: name,
+          onclick: (event) => {
+            saveSettings({ chatgptModel: id }); changed();
+            for (const row of event.currentTarget.parentElement.children) {
+              row.setAttribute("aria-checked", String(row === event.currentTarget));
+            }
+          },
+        }, [
+          el("span", { class: "mmc-opt-label mmc-refine-name", text: name }),
+          el("span", { class: "mmc-radio" }),
+        ])), "mmc-refine-list", null),
+      });
+      return;
+    }
     modelHost.replaceChildren(el("div", { class: "mmc-refine-hint", text: t("Looking for models…") }));
     const names = await listModels({ force });
+    if (!current()) return;
     if (!names.length) {
       // An empty list is a state with an action in it, not a blank panel: where
       // to put a model is the whole of the answer.
@@ -937,7 +1103,7 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
       ]));
       return;
     }
-    const chosen = settings().model;
+    const chosen = read().model;
     modelHost.replaceChildren(choiceList(names.map((name) => el("button", {
       type: "button",
       class: "mmc-opt",
@@ -946,17 +1112,20 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
       // `qwen3vl/qwen3vl_4b_instruct_fp8.safetensors` is not a width any
       // popover should be.
       title: name,
-      onclick: () => { saveSettings({ model: name }); changed(); drawModels(); },
+      onclick: () => {
+        saveSettings(promptEditor ? { promptBackend: "local", promptLocalModel: name } : { model: name });
+        changed(); drawModels();
+      },
     }, [
       el("span", { class: "mmc-opt-label mmc-refine-name", text: name }),
       el("span", { class: "mmc-radio" }),
-    ])), "mmc-refine-list", 420));
+    ])), "mmc-refine-list", null));
   }
 
   /** The language chips and the two sampling pills. Redrawn whole on every
    *  change — it is a dozen elements and none of them holds a caret. */
   function drawMore() {
-    const current = settings();
+    const current = read();
     const chip = (name) => el("button", {
       class: "mmc-chip",
       "aria-checked": name === current.language,
@@ -975,7 +1144,7 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
         el("span", { class: "mmc-note-key", text: t("language") }),
         el("div", { class: "mmc-chips" }, LANGUAGES.map(chip)),
         el("div", { class: "mmc-refine-hint",
-                    text: t("The prose and the dialogue. Field names, labels and camera terms stay English.") }),
+                    text: t("Only surrounding descriptions use this language. Dialogue and nonverbal chips keep their speaker, delivery and content unchanged; tags stay unchanged.") }),
       ]),
       el("div", { class: "mmc-refine-dials" }, [
         dial(t("reply length"), stepperPill({
@@ -1002,20 +1171,21 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
     );
   }
 
+  const grid = el("div", { class: "mmc-refine-settings-grid" }, promptEditor ? [pages[0]] : pages);
   pop.append(
     // The first decision shares the header: the title names the tool, the
     // switch says where it runs, and everything under the line follows from
     // that word.
     el("div", { class: "mmc-refine-head" }, [
-      el("span", { class: "mmc-pop-title", text: t("Refiner") }),
+      el("span", { class: "mmc-pop-title", text: title }),
       backendHost,
     ]),
-    tabs,
-    el("div", { class: "mmc-refine-settings-grid" }, pages),
+    ...(promptEditor ? [] : [tabs]),
+    grid,
   );
 
   document.body.appendChild(pop);
-  placeNear(pop, anchor);
+  placeNear(pop, anchor, { avoidAnchor: true });
   let frame = 0;
   const fit = () => {
     frame = 0;
@@ -1025,10 +1195,21 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
     // Prefer the ordinary two-column view. Reduce file-list height first; only a
     // screen that cannot fit all sections uses labelled section pages.
     while (pop.getBoundingClientRect().height > available) {
-      const lists = [...pop.querySelectorAll(".mmc-refine-choice-list")]
-        .filter(node => node.getClientRects().length);
-      if (lists.map(node => node.mmcRefineList.shrink()).some(Boolean)) continue;
-      if (!pop.classList.contains("paged")) { pop.classList.add("paged"); continue; }
+      const paged = pop.classList.contains("paged");
+      let column = grid;
+      if (!promptEditor && !paged) {
+        const gap = Number.parseFloat(getComputedStyle(grid).rowGap) || 0;
+        column = pages[0].offsetHeight >= pages[1].offsetHeight + pages[2].offsetHeight + gap ? pages[0] : pages[1];
+      }
+      // Only the taller column can pull the popover's bottom edge upward.
+      // A long model list should not squeeze the adjacent skills to one row.
+      if ([...column.querySelectorAll(".mmc-refine-choice-list")]
+        .some(node => node.getClientRects().length && node.mmcRefineList.shrink())) continue;
+      if (!paged && !promptEditor) {
+        pop.classList.add("paged");
+        grid.querySelectorAll(".mmc-refine-choice-list").forEach(node => node.mmcRefineList.reset());
+        continue;
+      }
       break;
     }
     pop.querySelectorAll(".mmc-refine-choice-list").forEach(node => node.mmcRefineList.reveal());
@@ -1054,6 +1235,7 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
   document.addEventListener("pointerup", endAnchorGesture, true);
   document.addEventListener("pointercancel", endAnchorGesture, true);
   const close = dismissable(pop, () => {
+    stopSignIn?.();
     observer.disconnect(); window.removeEventListener("resize", resize);
     document.removeEventListener("pointerdown", anchorGesture, true);
     document.removeEventListener("pointerup", endAnchorGesture, true);
@@ -1063,13 +1245,36 @@ export function openSettings(anchor, onChange, family = DEFAULT_VIDEO_FAMILY, on
   }, { suspended: () => anchorPointer });
   drawBackend();
   drawNote();
-  drawReferenceInputs();
   drawModels();
-  drawSkills();
-  drawTemplate();
-  drawMore();
+  if (!promptEditor) {
+    drawReferenceInputs();
+    drawSkills();
+    drawTemplate();
+    drawMore();
+  }
   pop.querySelector('.mmc-refine-seg-btn[aria-checked="true"]')?.focus();
   return close;
+}
+
+/** The experimental thinking switch. For both backends, so it sits under the
+ *  model list rather than inside the server's card, and toggles in place for
+ *  the same reason the eject chip does. */
+function reasoningRow(changed) {
+  return el("div", { class: "mmc-chips mmc-refine-eject" }, [
+    el("button", {
+      class: "mmc-chip", "aria-checked": settings().reasoning === true,
+      text: t("let it think (experimental)"),
+      title: t("Lift the reasoning suppression on every call — refine, stills, chat and "
+             + "Director — and give the reply 8k more tokens to think in. For large "
+             + "reasoning models; a small one will spend the reply thinking."),
+      onclick: (event) => {
+        const on = !(settings().reasoning === true);
+        saveSettings({ reasoning: on });
+        event.currentTarget.setAttribute("aria-checked", String(on));
+        changed();
+      },
+    }),
+  ]);
 }
 
 // ---- the panel --------------------------------------------------------------
@@ -1131,6 +1336,9 @@ export class RefinePanel {
 
   setFieldHosts(hosts) {
     this.fieldHosts = hosts;
+    for (const host of Object.values(hosts)) {
+      host.addEventListener("focusout", () => queueMicrotask(() => this.render()));
+    }
     this.shape = null;
     this.render();
   }
@@ -1151,15 +1359,47 @@ export class RefinePanel {
     else if (refined.sections) delete refined.sections[field];
     refined.fields = fields;
     if (refined.sources) delete refined.sources[field];
+    if (refined.speech_ranges) delete refined.speech_ranges[field];
     if (!fields.length) delete this.getState().refined;
     this.onCommit?.();
     this.render();
+  }
+
+  clearControl(field = null) {
+    const button = clearButton({ written: true, compact: true,
+      labelText: "Clear refinement", confirmText: "Confirm clear refinement",
+      what: () => field ? t("Discard only this field's refined result and use the original text.")
+        : t("Discard these refined results and use your original text."),
+      getOwner: () => this.getState(), getValue: () => this.refined,
+      run: () => field ? this.clearField(field) : this.clear(),
+    });
+    button.classList.add("mmc-refined-revert");
+    button.querySelector(".mmc-clear-icon")?.remove();
+    return button;
+  }
+
+  useRefinedPromptControl() {
+    return el("button", {
+      type: "button", class: "mmc-pill", "data-technique-use-refined": "",
+      text: t("Use refined prompt"),
+      title: t("Use the saved refined description for this field. Other fields stay as they are."),
+      onclick: event => {
+        event.preventDefault(); event.stopPropagation();
+        const current = this.refined;
+        if (current?.technique_source_prompt !== true) return;
+        delete current.technique_source_prompt;
+        this.onCommit?.();
+        this.render();
+      },
+    });
   }
 
   /** Take a reply for one prompt. Legacy whole-request panels may also apply
    *  audio, but a promptOnly panel never touches another input. */
   apply(result, shot) {
     const state = this.getState();
+    const keepOriginalPrompt = this.refined?.technique_source_prompt === true
+      && Array.isArray(shot.fields) && !shot.fields.includes("prompt");
     // What the rewrite is about to overwrite, so `clear` can put the state back
     // exactly as it was rather than leaving generated prose behind in two fields
     // the user never typed in. Carried across a second refine rather than
@@ -1173,6 +1413,8 @@ export class RefinePanel {
     ])].filter((field) => ["prompt", "summary", "retention_analysis"].includes(field)) : [];
 
     state.refined = {
+      speech_ranges: mergeSpeechRangeResults(this.refined?.speech_ranges,
+        shot.speech_ranges ?? result.speech_ranges, shot.fields ?? ["prompt", "summary", "retention_analysis"]),
       ...(typeof shot.body === "string" ? { body: shot.body } : {}),
       // Present on a timeline segment's rewrite: the body is the shot alone,
       // and compile joins the global prompt in front of it as it does for
@@ -1200,6 +1442,7 @@ export class RefinePanel {
       source: state.prompt ?? "",
       model: chosenModel(),
       enabled: true,
+      ...(keepOriginalPrompt ? { technique_source_prompt: true } : {}),
       ...(this.audioFields && !this.promptOnly ? { replaced } : {}),
     };
     // Only what the reply actually carries. An empty field means the model had
@@ -1274,6 +1517,7 @@ export class RefinePanel {
     if (!this.boxes.has(key)) {
       if (this.createPromptBox) {
         const prompt = this.createPromptBox({
+          techniqueField: key === "body" ? "prompt" : key.startsWith("section:") ? key.slice(8) : key,
           getState: () => ({ ...this.getState(), prompt: this.boxValue(key) }),
           onInput: (text) => { set(text); this.onCommit?.(); },
           compiled: null, onOverflow: null,
@@ -1286,16 +1530,17 @@ export class RefinePanel {
         this.boxes.set(key, prompt.frame ?? prompt.root);
         return this.fill(key, value);
       }
-      const made = el("textarea", {
-        class: className, rows: String(rows), placeholder,
-        oninput: (event) => { set(event.target.value); this.onCommit?.(); },
-      });
+      const made = personalPromptField(value, text => { set(text); this.onCommit?.(); },
+        { className, rows, placeholder, ariaLabel: key });
       made.addEventListener("pointerdown", (event) => event.stopPropagation());
       // A rewrite is longer than the rows it is given, and this box lives in a
       // node body where the wheel is the canvas's zoom — see `keepScroll`.
       keepScroll(made);
       this.boxes.set(key, made);
     }
+    const prompt = this.promptBoxes.get(key);
+    if (prompt) prompt.root.setAttribute("data-placeholder", placeholder);
+    else this.boxes.get(key).placeholder = placeholder;
     return this.fill(key, value);
   }
 
@@ -1315,12 +1560,18 @@ export class RefinePanel {
       if (prompt.getValue() !== next) prompt.setValue(next);
       prompt.refresh();
     } else if (box && box.value !== next) box.value = next;
+    if (box?.libraryButton) {
+      box.promptControl ??= personalPromptControl(box);
+      return box.promptControl;
+    }
     return box;
   }
 
   destroy() {
+    this.modelLabels?.destroy();
+    this.modelLabels = null;
     for (const prompt of this.promptBoxes.values()) {
-      prompt.setCompiledOpen(false); prompt.closeMenu(); prompt.paintWhenShown?.disconnect();
+      prompt.setCompiledOpen(false); prompt.dispose();
     }
     this.promptBoxes.clear(); this.boxes.clear();
   }
@@ -1344,11 +1595,18 @@ export class RefinePanel {
   render() {
     const state = this.getState();
     const refined = this.refined;
+    const fields = this.ownedFields().filter((field) => {
+      if (!this.fieldHosts) return true;
+      const key = field === "prompt" ? "body" : `section:${field}`;
+      return String(this.boxValue(key) ?? "").trim() || String(this.readSource(field) ?? "").trim()
+        || this.fieldHosts?.[field]?.contains(document.activeElement);
+    });
     // The audio fields keep the panel open on their own once they hold
     // something: they are queued whether or not a rewrite exists, so a pair the
     // user typed themselves must not lose the only place they can be edited.
     const audio = !!(this.audioFields && (state.soundscape?.trim() || state.music?.trim()));
-    const empty = !refined && !audio && !this.problems.length;
+    const visibleRewrite = !!refined && (!this.fieldHosts || fields.length > 0);
+    const empty = !visibleRewrite && !audio && !this.problems.length;
 
     // What the panel is made of, as against what is written in it. Typing moves
     // the second and never the first, so a shape that has not moved is a panel
@@ -1356,16 +1614,21 @@ export class RefinePanel {
     // part of the arrangement is in here: what the head says, whether the two
     // folds exist, and the warnings under them.
     const shape = JSON.stringify([
-      empty, !!refined, refined?.enabled !== false, refined?.model ?? null,
+      uiLocale(),
+      empty, !!refined, refined?.enabled !== false, refined?.technique_source_prompt === true, refined?.model ?? null,
       refined?.template ?? null, !!refined?.forced, refined?.skill ?? null,
-      this.stale, this.seen, Object.keys(refined?.sections ?? {}).sort(), this.ownedFields(), audio, this.problems,
+      this.stale, this.seen, Object.keys(refined?.sections ?? {}).sort(), this.ownedFields(), fields, audio, this.problems,
     ]);
     if (shape === this.shape) {
       this.syncBoxes();
       return;
     }
     this.shape = shape;
-    for (const host of Object.values(this.fieldHosts ?? {})) host.replaceChildren();
+    this.modelLabels?.destroy();
+    this.modelLabels = null;
+    for (const [field, host] of Object.entries(this.fieldHosts ?? {})) {
+      if (!fields.includes(field) || !host.contains(document.activeElement)) host.replaceChildren();
+    }
 
     if (empty) {
       this.root.replaceChildren();
@@ -1374,7 +1637,7 @@ export class RefinePanel {
     }
 
     const parts = [];
-    if (refined) {
+    if (visibleRewrite) {
       const on = refined.enabled !== false;
       parts.push(el("div", { class: "mmc-refined-head" }, [
         el("button", {
@@ -1385,11 +1648,20 @@ export class RefinePanel {
             : t("Your own prompt is what the model will read. Click to use the rewrite again."),
           onclick: () => {
             refined.enabled = !on;
+            if (!on) delete refined.technique_source_prompt;
             this.onCommit?.();
             this.render();
           },
         }, [el("span", { class: "mmc-dot" }), el("span", { text: on ? t("refined") : t("refined (off)") })]),
-        ...(refined.model ? [el("span", { class: "mmc-refined-model", text: refined.model })] : []),
+        // Structured cards already have a card-wide clear in the main rail.
+        // Keep this control for standalone panels and the controls per field.
+        ...(!this.fieldHosts ? [this.clearControl(),
+          ...(refined.technique_source_prompt === true ? [this.useRefinedPromptControl()] : [])] : []),
+        ...(refined.model ? [(() => {
+          this.modelLabels = new LoopingLabels();
+          this.modelLabels.mount();
+          return this.modelLabels.create("mmc-refined-model mmc-refined-model-file", refined.model);
+        })()] : []),
         // Which template this prose is in — the same answer the weights pill
         // gives about the checkpoint. A pin is marked, because a rewrite in a
         // style the attachments do not imply should say it was asked for.
@@ -1422,20 +1694,13 @@ export class RefinePanel {
           title: t("Your prompt has changed since this was written. It still queues as it stands — "
                + "refine again to fold the change in."),
         })] : []),
-        el("span", { style: { flex: "1" } }),
-        el("button", {
-          class: "mmc-ghost", text: t("Revert"),
-          title: t("Throw the rewrite away and go back to your own prompt. The soundscape "
-               + "and score it wrote go with it."),
-          onclick: () => this.clear(),
-        }),
       ]));
 
       // The one thing the panel never said, and the thing that decides what is
       // generated: the rewrite stands in for the prompt rather than joining it.
       if (!this.fieldHosts) parts.push(el("div", {
         class: "mmc-refined-lede",
-        text: on
+        text: on && refined.technique_source_prompt !== true
           ? t("Queued instead of the prompt above, not alongside it.")
           : t("Off — the prompt above is queued as you wrote it."),
       }));
@@ -1453,16 +1718,27 @@ export class RefinePanel {
       }
 
       if (this.fieldHosts) {
-        for (const field of this.ownedFields()) {
+        for (const field of fields) {
           const host = this.fieldHosts[field];
           if (!host) continue;
           const key = field === "prompt" ? "body" : `section:${field}`;
+          const writtenPrompt = field === "prompt" && refined.technique_source_prompt === true;
+          const fieldOn = on && !writtenPrompt;
+          if (host.childElementCount) {
+            const status = host.querySelector(".mmc-refined-toggle");
+            status.classList.toggle("on", fieldOn);
+            status.textContent = t(fieldOn ? "refined" : "refined (off)");
+            const restore = host.querySelector("[data-technique-use-refined]");
+            if (writtenPrompt && !restore) status.parentElement.append(this.useRefinedPromptControl());
+            else if (!writtenPrompt) restore?.remove();
+            this.fill(key, this.boxValue(key));
+            continue;
+          }
           host.append(el("div", { class: "mmc-refined-head" }, [
-            el("span", { class: "mmc-refined-toggle" + (on ? " on" : ""),
-              text: t(on ? "refined" : "refined (off)") }),
-            el("span", { style: { flex: "1" } }),
-            el("button", { class: "mmc-ghost", text: t("Revert"),
-              onclick: () => this.clearField(field) }),
+            el("span", { class: "mmc-refined-toggle" + (fieldOn ? " on" : ""),
+              text: t(fieldOn ? "refined" : "refined (off)") }),
+            this.clearControl(field),
+            ...(writtenPrompt ? [this.useRefinedPromptControl()] : []),
           ]), this.box(key, this.boxValue(key), (value) => {
             const current = this.refined;
             if (!current) return;
@@ -1499,6 +1775,12 @@ export class RefinePanel {
 
     }
 
+    // Group only generated prompt results. Manual audio inputs and the shared
+    // structured-editor status remain at the original field level.
+    if (visibleRewrite && !this.fieldHosts) {
+      parts.splice(0, parts.length, el("div", { class: "mmc-refined-result" }, [...parts]));
+    }
+
     if (this.audioFields && (refined || audio)) {
       parts.push(el("div", { class: "mmc-tl-audio" }, [
         el("label", { class: "mmc-tl-field" }, [
@@ -1521,7 +1803,7 @@ export class RefinePanel {
     }
 
     for (const problem of this.problems) {
-      parts.push(el("div", { class: "mmc-warn", text: problem }));
+      parts.push(el("div", { class: "mmc-warn", text: localizeDiagnostic(problem) }));
     }
     this.root.replaceChildren(...parts);
   }
@@ -1551,16 +1833,21 @@ export function refineButton({ run, family = null, label = "Refine", title,
                                className = "mmc-tool", variant = null, contextLabel = null, activity = null }) {
   const state = activity ?? { busy: false, waiting: false, progress: null, views: new Set() };
   let busy = false;
-  let wrapper, armed = false, observer = null, armedParent = null, minWidth = "", settingsClose = null;
+  let wrapper, armed = false, armedMode = null, observer = null, armedParent = null, settingsClose = null;
   const pill = variant === "pill" || (variant === null && className.includes("mmc-pill"));
-  const text = el("span", { text: t(label) });
+  const idleLabel = () => typeof label === "function" ? label() : t(label);
+  const idleTitle = () => (typeof title === "function" ? title() : title)
+    || t("Rewrite this prompt into the description this piece's model was trained to read, keeping everything you wrote and expanding it.");
+  const text = el("span", { text: idleLabel() });
+  const labelBox = el("span", { class: "mmc-refine-button-label" }, [text]);
   const setLabel = (value) => {
     text.textContent = value;
+    if (!armed) labelBox.dataset.reserve = t(state.busy ? "Confirm stop" : "Confirm");
     if (contextLabel) button.setAttribute("aria-label", `${contextLabel}: ${value}`);
   };
   const cancel = () => {
     if (!armed) return;
-    armed = false;
+    armed = false; armedMode = null;
     observer?.disconnect();
     observer = null;
     armedParent = null;
@@ -1568,8 +1855,7 @@ export function refineButton({ run, family = null, label = "Refine", title,
     document.removeEventListener("keydown", escape, true);
     if (armedRefine === cancel) armedRefine = null;
     button.classList.remove("mmc-refine-confirm");
-    button.style.minWidth = minWidth;
-    setLabel(t(label));
+    publish();
   };
   const outside = (event) => { if (!wrapper.contains(event.target)) cancel(); };
   // Do not consume Escape: the containing overlay retains its own close rule.
@@ -1592,14 +1878,14 @@ export function refineButton({ run, family = null, label = "Refine", title,
   };
   const arm = () => {
     armedRefine?.();
-    armed = true;
+    armed = true; armedMode = state.busy ? "stop" : "start";
     armedRefine = cancel;
     armedParent = wrapper.parentNode;
-    minWidth = button.style.minWidth;
-    const width = button.offsetWidth;
+    // The two labels occupy the same grid cell. Keep their combined intrinsic
+    // width when they swap, including at fractional zoom and translated widths.
+    labelBox.dataset.reserve = text.textContent;
     button.classList.add("mmc-refine-confirm");
-    button.style.minWidth = `${width}px`;
-    setLabel(t("Confirm"));
+    setLabel(t(armedMode === "stop" ? "Confirm stop" : "Confirm"));
     document.addEventListener("pointerdown", outside, true);
     document.addEventListener("keydown", escape, true);
     observer = new MutationObserver(records => { if (armed) fresh(records); });
@@ -1627,25 +1913,35 @@ export function refineButton({ run, family = null, label = "Refine", title,
   // the label just stays "Refining…".
   const onProgress = (fraction, step, total) => {
     state.waiting = false;
+    state.started = true;
     state.progress = total ? { step, total } : null;
     publish();
   };
   const button = el("button", {
     type: "button",
     class: className,
-    "aria-label": contextLabel ? `${contextLabel}: ${t(label)}` : null,
-    title: title || t("Rewrite this prompt into the description this piece's model was trained "
-                  + "to read, keeping everything you wrote and expanding it."),
+    "aria-label": contextLabel ? `${contextLabel}: ${idleLabel()}` : null,
+    title: idleTitle(),
     onblur: cancel,
     onkeydown: (event) => {
       if (event.repeat && ["Enter", " "].includes(event.key)) event.preventDefault();
     },
     onclick: async () => {
-      if (state.busy) return;
+      if (state.stopping) return;
       if (!live()) { cancel(); return; }
       if (!armed) { arm(); return; }
       if (!fresh(observer?.takeRecords())) return;
+      const stopping = armedMode === "stop";
       cancel();
+      if (stopping) {
+        if (!state.busy || !state.controller) return;
+        state.stopping = true; publish();
+        state.controller.abort();
+        return;
+      }
+      const controller = new AbortController();
+      state.controller = controller;
+      state.ticket = null; state.notice = null; state.stopping = false; state.started = false;
       state.busy = true;
       // Waiting and working are different things and the pill says which. A
       // local refine is a queued job now, so it can sit behind a render — and a
@@ -1656,15 +1952,44 @@ export function refineButton({ run, family = null, label = "Refine", title,
       state.progress = null;
       publish();
       try {
-        await run({ onProgress });
+        await run({ onProgress: (...progress) => {
+          if (state.controller === controller && state.busy) onProgress(...progress);
+        }, signal: controller.signal,
+          onQueued: (id) => {
+            if (state.controller !== controller || !state.busy) return;
+            state.ticket = { kind: "local", id };
+            if (!state.started) state.waiting = true;
+            publish();
+          },
+          onTicket: (ticket) => {
+            if (state.controller !== controller || !state.busy) return;
+            state.ticket = ticket;
+            if (ticket.kind === "remote") state.waiting = false;
+            publish();
+          },
+        });
+      } catch (error) {
+        if (error?.cancelled === true) {
+          const remote = error.waitStopped === true || (error.ticket ?? state.ticket)?.kind === "remote";
+          state.notice = error.cancelPending === true ? { label: "Stop requested",
+            title: "Stop requested. A delayed server receipt will be cancelled for this refinement only." }
+            : { label: remote ? "Stopped waiting" : "Stopped", title: remote
+              ? "Stopped waiting for refinement. The external server may continue processing."
+              : "Refinement stopped. No fields were changed." };
+        } else if (error?.cancelFailed === true) {
+          state.notice = { label: "Could not stop", title: "Could not stop this refinement. It may still be running." };
+        } else throw error;
       } finally {
         state.busy = false;
         state.waiting = false;
         state.progress = null;
+        state.stopping = false;
+        state.started = false;
+        state.controller = null;
         publish();
       }
     },
-  }, [el("span", { class: "mmc-tool-icon" }, [icon("brain")]), text]);
+  }, [el("span", { class: "mmc-tool-icon" }, [icon("brain")]), labelBox]);
 
   const more = el("button", {
     type: "button",
@@ -1701,23 +2026,37 @@ export function refineButton({ run, family = null, label = "Refine", title,
     class: `mmc-refine-split${pill ? " pill" : ""}`,
     onpointerleave: cancel,
   }, [button, more]);
-  const view = { paint() {
+  const view = { refreshLocale() { this.paint(); }, paint() {
     busy = state.busy;
+    // A completed run cannot leave a stop confirmation armed for a new run.
+    if (armed && (armedMode === "stop" && !busy || state.stopping)) cancel();
+    button.disabled = state.stopping === true;
     button.classList.toggle("busy", busy);
     button.setAttribute("aria-busy", String(busy));
+    button.title = busy ? t(state.ticket?.kind === "remote"
+      ? "Stop waiting for this refinement. The external server may continue processing."
+      : "Stop this refinement. Other jobs are not affected.") : state.notice ? t(state.notice.title)
+      : idleTitle();
+    more.setAttribute("aria-label", contextLabel ? `${contextLabel}: ${t("Refiner")}` : t("Refiner"));
+    more.title = chosenModel()
+      ? t("{model} — click to change the model, template, language or sampling", { model: chosenModel() })
+      : t("Choose a model");
     if (busy) {
       const progress = state.progress;
-      setLabel(progress ? `${t("Refining…")} ${progress.step}/${progress.total}`
+      if (armed && armedMode === "stop") setLabel(t("Confirm stop"));
+      else setLabel(state.stopping ? t("Stopping…") : progress ? `${t("Refining…")} ${progress.step}/${progress.total}`
         : state.waiting ? t("Waiting for the render…") : t("Refining…"));
-      button.insertBefore(ring, text);
+      button.insertBefore(ring, labelBox);
     } else {
       ring.remove();
-      if (!armed) setLabel(t(label));
+      if (!armed) setLabel(state.notice?.label ? t(state.notice.label) : idleLabel());
+      else setLabel(t("Confirm"));
     }
   } };
   // The activity holds only weak view references. Replacing a toolbar can
   // collect its old controls while the replacement reads the same activity.
   wrapper.mmcRefineActivityView = view;
+  watchUiLocale(view);
   state.views.add(new WeakRef(view));
   view.paint();
   return wrapper;

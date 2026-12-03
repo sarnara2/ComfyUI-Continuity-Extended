@@ -49,12 +49,12 @@ pass left it.
 import torch
 
 import comfy.nested_tensor
-import comfy.sample
 import comfy.samplers
 import comfy.utils
 import latent_preview
 from comfy_api.latest import io
 
+from ... import sigma_node
 from . import latentup
 
 
@@ -103,6 +103,9 @@ class MiniMaxH3RefinePass(io.ComfyNode):
                 io.String.Input("upscaler", default="", optional=True,
                     tooltip="A trained H3 latent upscaler under models/latent_upscale_models "
                             "to draw the picture up with. Empty is bicubic."),
+                io.String.Input("custom_sigmas", default="", optional=True),
+                io.Latent.Input("resample_audio_from", optional=True,
+                    tooltip="Seed Hunter final audio. The target conditioning provides supplied-sound locks."),
             ],
             outputs=[io.Latent.Output()],
         )
@@ -110,34 +113,42 @@ class MiniMaxH3RefinePass(io.ComfyNode):
     @classmethod
     def execute(cls, model, positive, negative, latent, width, height,
                 seed, steps, cfg, sampler_name, scheduler, denoise,
-                upscaler="") -> io.NodeOutput:
+                upscaler="", custom_sigmas="", resample_audio_from=None) -> io.NodeOutput:
         samples = latent["samples"]
         if not samples.is_nested:
             raise ValueError("expected MiniMax H3's AV latent — a (video, audio) pair")
         video, audio = samples.unbind()
         video = upscale_video_latent(video, width, height, upscaler)
 
-        # Noise for the picture, none for the sound. The zeros are not what
-        # preserves the audio — the mask below is — but noising a stream the
-        # sampler is about to overwrite would only waste the draw.
+        generator = torch.manual_seed(seed)
         noise_video = torch.randn(
             video.size(), dtype=torch.float32, layout=video.layout,
-            generator=torch.manual_seed(seed), device="cpu").to(video.dtype)
-        noise = comfy.nested_tensor.NestedTensor(
-            (noise_video, torch.zeros_like(audio, device="cpu")))
-
-        # One mask, two statements: redraw the picture (ones), hold the sound
-        # exactly (zeros). Built fresh rather than carried through from the
-        # first pass — a supplied-sound mask is at the first pass's canvas, and
-        # the whole soundtrack is held here regardless of which of it was given.
+            generator=generator, device="cpu").to(video.dtype)
+        if resample_audio_from is None:
+            noise_audio = torch.zeros_like(audio, device="cpu")
+            audio_mask = torch.zeros_like(audio, dtype=torch.float32)
+        else:
+            noise_audio = torch.randn(audio.size(), dtype=torch.float32, device="cpu",
+                                      generator=generator).to(audio.dtype)
+            supplied = resample_audio_from.get("noise_mask")
+            if supplied is None:
+                audio_mask = torch.ones_like(audio, dtype=torch.float32)
+            else:
+                target_audio = resample_audio_from["samples"].unbind()[1].to(audio)
+                audio_mask = supplied.unbind()[1].to(device=audio.device, dtype=torch.float32)
+                if target_audio.shape != audio.shape or audio_mask.shape != audio.shape:
+                    raise ValueError("Seed Hunter final audio does not match the selected candidate duration.")
+                # Noise/denoise only the free part. Restore the original source at
+                # pinned positions even when its protection spans only part of a clip.
+                audio = torch.where(audio_mask == 0, target_audio, audio)
+        noise = comfy.nested_tensor.NestedTensor((noise_video, noise_audio))
         mask = comfy.nested_tensor.NestedTensor(
-            (torch.ones_like(video, dtype=torch.float32),
-             torch.zeros_like(audio, dtype=torch.float32)))
+            (torch.ones_like(video, dtype=torch.float32), audio_mask))
 
-        refined = comfy.sample.sample(
+        refined = sigma_node.sample(
             model, noise, steps, cfg, sampler_name, scheduler,
             positive, negative, comfy.nested_tensor.NestedTensor((video, audio)),
-            denoise=denoise, noise_mask=mask, seed=seed,
+            custom_sigmas=custom_sigmas, denoise=denoise, noise_mask=mask, seed=seed,
             callback=latent_preview.prepare_callback(model, steps),
             disable_pbar=not comfy.utils.PROGRESS_BAR_ENABLED)
 

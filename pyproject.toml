@@ -6,6 +6,9 @@ license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+chatgpt-login = ["PyJWT[crypto]>=2.8,<3"]
+
 [project.urls]
 Repository = "https://github.com/sarnara2/ComfyUI-Continuity-Extended"
 "Bug Tracker" = "https://github.com/sarnara2/ComfyUI-Continuity-Extended/issues"

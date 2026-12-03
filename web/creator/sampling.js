@@ -21,10 +21,16 @@ import { t } from "./i18n.js";
 import { openChoicePopover, stepperPill, pillSet, pillClass, accelClass } from "./pills.js";
 import { DEFAULT_VIDEO_FAMILY, widgetsOf as S_widgetsOf } from "./state.js";
 import { listVdnStages, uiSetting, patchSettings } from "./api.js";
-import { syncVdn } from "./turbo.js";
+import { syncVdn, isPika, mergedPika, manualSigmaSteps } from "./turbo.js";
 import { lastSeed } from "./seedmemory.js";
+import { vsaPill } from "./vsa-controls.js";
 
 export const SEED_CONTROL = ["fixed", "increment", "decrement", "randomize"];
+
+function typedSeed(text) {
+  const seed = Number(text);
+  return /^\d+$/.test(text) && Number.isSafeInteger(seed) ? seed : null;
+}
 
 // The VDN stage the switch was last thrown off, so throwing it back on is one
 // press. Per page rather than per piece: the blob holds only the live value,
@@ -264,42 +270,132 @@ export function adopted(raw, widgets, parse, serialize) {
  *   named in the tooltip because "which seed made this" is the whole reason
  *   the number is on screen at all
  */
-export function segmentSeedPill({ own, piece, onChange, taken = null }) {
+export function segmentSeedPill({
+  own, piece, onChange, taken = null, effective = own ?? piece,
+  locked = false, confirm = taken !== null,
+}) {
   const inherited = own === null || own === undefined;
-  const shown = String(inherited ? piece : own);
-  return el("div", { class: `mmc-pill mmc-pill-group${inherited ? "" : " on"}` }, [
-    el("button", {
-      class: "mmc-step mmc-seed-dice",
-      title: t("Roll a seed for this card alone. The rest of the piece keeps the "
-             + "number on the node."),
-      onclick: () => onChange(Math.floor(Math.random() * 0xffffffff)),
-    }, [icon("dice", 15)]),
-    el("button", {
-      class: "mmc-step mmc-seed-last",
-      disabled: inherited,
-      title: inherited
-        ? t("This card runs on the piece's seed, which is what every card does "
-          + "until you roll one here.")
-        : t("Back to the piece's seed, {seed}.", { seed: piece }),
-      onclick: () => { if (!inherited) onChange(null); },
-    }, [icon("rewind", 15)]),
-    el("input", {
+  const shown = String(effective);
+  const lockedTitle = t("This card is locked. Unlock it to change its seed or remove it.");
+  const question = t("Change the seed?");
+  let armed = null;
+  const ignoreRepeat = event => {
+    if (event.repeat && ["Enter", " "].includes(event.key)) event.preventDefault();
+  };
+  const disarm = () => {
+    armed?.restore();
+    armed = null;
+  };
+  const action = (className, glyph, title, getSeed, disabled = false) => {
+    const button = el("button", {
+      class: `mmc-step ${className}`, type: "button", disabled: locked || disabled,
+      title: locked ? lockedTitle : title, "aria-label": locked ? lockedTitle : title,
+      onkeydown: ignoreRepeat,
+      onblur: () => { if (armed?.button === button) disarm(); },
+      onclick: () => {
+        if (locked || disabled) return;
+        if (confirm && armed?.button !== button) {
+          disarm();
+          const restore = () => {
+            button.classList.remove("mmc-card-action-confirm");
+            button.replaceChildren(icon(glyph, 15));
+            button.title = title;
+            button.setAttribute("aria-label", title);
+          };
+          armed = { button, restore };
+          button.classList.add("mmc-card-action-confirm");
+          button.replaceChildren(el("span", { class: "mmc-seed-confirm", text: question, "aria-hidden": "true" }));
+          button.title = question;
+          button.setAttribute("aria-label", question);
+          return;
+        }
+        disarm();
+        onChange(getSeed());
+      },
+    }, [icon(glyph, 15)]);
+    return button;
+  };
+  const dice = action("mmc-seed-dice", "dice",
+    t("Roll a seed for this card alone. The rest of the piece keeps the number on the node."),
+    () => {
+      const seed = Math.floor(Math.random() * 0xffffffff);
+      return seed === effective ? seed + 1 : seed;
+    });
+  const rewind = action("mmc-seed-last", "rewind",
+    t("Back to the piece's seed, {seed}.", { seed: piece }), () => null,
+    inherited && effective === piece);
+  let pendingSeed;
+  const applyTitle = t("Apply");
+  const apply = el("button", {
+    type: "button", class: "mmc-step mmc-seed-apply", hidden: true, text: applyTitle,
+    onkeydown: ignoreRepeat,
+    onclick: () => {
+      if (locked || apply.hidden) return;
+      if (armed?.button !== apply) {
+        disarm();
+        armed = { button: apply, restore: () => {
+          apply.classList.remove("mmc-card-action-confirm");
+          apply.textContent = applyTitle;
+          apply.setAttribute("aria-label", applyTitle);
+          apply.hidden = true;
+          input.value = shown;
+        } };
+        apply.classList.add("mmc-card-action-confirm");
+        apply.replaceChildren(
+          el("span", { class: "mmc-seed-apply-label", text: applyTitle, "aria-hidden": "true" }),
+          el("span", { class: "mmc-seed-confirm", text: question, "aria-hidden": "true" }),
+        );
+        apply.setAttribute("aria-label", question);
+        return;
+      }
+      const seed = pendingSeed;
+      disarm();
+      onChange(seed);
+    },
+    onblur: () => { if (armed?.button === apply) disarm(); },
+  });
+  const input = el("input", {
       class: "mmc-seed-input",
       type: "text",
       value: shown,
+      disabled: locked,
       style: { width: `${Math.min(21, Math.max(5, shown.length + 1))}ch` },
-      title: [
+      title: locked ? lockedTitle : [
         inherited
           ? t("The piece's seed. Type a number to give this card one of its own.")
           : t("This card's own seed. The rest of the piece runs on {seed}.", { seed: piece }),
         taken === null ? null : t("Its take was made on {seed}.", { seed: taken }),
       ].filter(Boolean).join(" "),
       onchange: (event) => {
-        const text = String(event.target.value).replace(/[^\d]/g, "");
-        onChange(text === "" ? null : Number(text) || 0);
+        if (locked) return;
+        const text = event.target.value.trim();
+        const seed = typedSeed(text);
+        if (seed === effective || (text && seed === null)) {
+          disarm();
+          pendingSeed = undefined;
+          apply.hidden = true;
+          input.value = shown;
+          return;
+        }
+        if (!confirm) { onChange(seed); return; }
+        disarm();
+        pendingSeed = seed;
+        apply.hidden = false;
+      },
+      onkeydown: (event) => {
+        if (event.key === "Enter" && confirm && !locked) {
+          event.preventDefault();
+          input.blur();
+          if (!apply.hidden) apply.focus();
+        }
       },
       onpointerdown: (event) => event.stopPropagation(),
-    }),
+  });
+  return el("div", {
+    class: `mmc-pill mmc-pill-group mmc-segment-seed${inherited ? "" : " on"}`,
+    onpointerleave: () => { if (armed?.button !== apply) disarm(); },
+  }, [
+    dice, rewind, input, apply,
     // Which of the two numbers is in force. A readout, not a control — the
     // rewind beside it is how you go back — so it is a span and wears the
     // "fixed" seed mode's own quiet.
@@ -418,14 +514,22 @@ function openSeedPopover(anchor, { seed, fresh, set }) {
     class: "mmc-seed-input mmc-seed-field", type: "text", inputmode: "numeric",
     spellcheck: "false", autocomplete: "off", value: String(seed),
     oninput: (event) => {
-      const digits = String(event.target.value).replace(/[^\d]/g, "");
-      if (!digits) return;
-      const next = seedMark(Number(digits), 16);
+      const parsed = typedSeed(event.target.value.trim());
+      if (parsed === null) return;
+      const next = seedMark(parsed, 16);
       mark.replaceWith(next); mark = next;
     },
     onchange: (event) => {
-      const parsed = Number(String(event.target.value).replace(/[^\d]/g, "")) || 0;
-      set("seed", parsed);
+      const text = event.target.value.trim();
+      const parsed = text ? typedSeed(text) : 0;
+      if (parsed === null) {
+        event.target.value = String(seed);
+        const next = seedMark(seed, 16);
+        mark.replaceWith(next); mark = next;
+      } else {
+        seed = parsed;
+        set("seed", parsed);
+      }
     },
     onpointerdown: (event) => event.stopPropagation(),
   });
@@ -489,8 +593,10 @@ function seedPills({ widgets, value, set, perSegment }) {
           + "one of its own, which is set on the card.")
         : t("The seed of the one generation."),
       onchange: (event) => {
-        const parsed = Number(String(event.target.value).replace(/[^\d]/g, "")) || 0;
-        set("seed", parsed);
+        const text = event.target.value.trim();
+        const parsed = text ? typedSeed(text) : 0;
+        if (parsed === null) event.target.value = String(value("seed", 0));
+        else set("seed", parsed);
       },
       onpointerdown: (event) => event.stopPropagation(),
     }),
@@ -726,10 +832,43 @@ function declaredPill(w, widgets, value, set, seg = false, lit = false) {
 }
 
 
+function openStepPresets(anchor, presets, current, onPick, sigmaToggle) {
+  const label = t("Denoising steps");
+  const entry = el("input", {
+    type: "number", min: 1, max: 200, step: 1, required: true,
+    value: current, "aria-label": label,
+  });
+  const pick = (steps) => { close(); onPick(steps); };
+  const pop = el("div", { class: "mmc-pop mmc-step-presets" }, [
+    el("div", { class: "mmc-pop-title", text: label }),
+    el("div", { class: "mmc-step-preset-controls" }, presets.map((steps) => el("button", {
+      type: "button", class: `mmc-pill${steps === current ? " on" : ""}`,
+      text: t("{n} steps", { n: steps }), "aria-pressed": steps === current,
+      onclick: () => pick(steps),
+    }))),
+    el("form", { class: "mmc-step-preset-controls", onsubmit: (event) => {
+      event.preventDefault();
+      if (entry.checkValidity()) pick(entry.valueAsNumber);
+    } }, [el("span", { text: t("Custom") }), entry,
+      el("button", { type: "submit", class: "mmc-pill", text: t("Apply") })]),
+    ...(sigmaToggle ? [el("div", { class: "mmc-step-preset-controls" }, [el("button", {
+      type: "button", class: "mmc-pill", role: "switch", "aria-checked": sigmaToggle.enabled,
+      "aria-label": t("Use official image sigmas"),
+      title: t("Official sigmas apply at 6 steps and full denoise."),
+      text: `${t("Use official image sigmas")} · ${t(sigmaToggle.enabled ? "Enabled" : "Disabled")}`,
+      onclick: () => { close(); sigmaToggle.set(!sigmaToggle.enabled); },
+    })])] : []),
+  ]);
+  document.body.appendChild(pop);
+  placeNear(pop, anchor);
+  const close = dismissable(pop);
+}
+
 export function samplingBar({ widgets, value, set, perSegment = false,
                               guide = [], turbo = [], trailing = [],
                               family = DEFAULT_VIDEO_FAMILY, container = null,
-                              accel = true }) {
+                              accel = true, videoSigmas = true, stepPresets = null,
+                              sigmaToggle = null }) {
   const pills = [];
 
   // A family the frontend has never seen draws its row from its own manifest —
@@ -755,19 +894,31 @@ export function samplingBar({ widgets, value, set, perSegment = false,
   }
 
   pills.push(...seedPills({ widgets, value, set, perSegment }));
+  const pika = container?.turbo?.on && isPika(container);
+  const manual = videoSigmas && uiSetting("h3_manual_sigmas_enabled", false) === true;
+  const fixedSteps = (videoSigmas ? manualSigmaSteps() : null) ?? (pika ? 6 : null);
+  const scheduleNote = t(mergedPika(container)
+    ? "The Pika checkpoint uses fixed sigmas unless Manual sigmas is enabled. To use a scheduler again, select a non-Pika checkpoint and disable Manual sigmas. The sampler remains editable."
+    : "The active sigma list sets the step count. Disable Manual sigmas or Pika turbo to use the scheduler again.");
 
   if (widgets.steps) {
-    pills.push(stepperPill({
-      value: Number(value("steps", 20)), min: 1, max: 200, step: 1,
+    const steps = Number(value("steps", 20));
+    const changeSteps = (next) => set("steps", next);
+    pills.push(fixedSteps !== null ? el("span", { class: "mmc-pill", title: scheduleNote,
+      text: t("{n} steps", { n: fixedSteps }) }) : stepperPill({
+      value: steps, min: 1, max: 200, step: 1,
       iconName: "steps", width: "42px",
       title: perSegment ? t("Denoising steps, per segment") : t("Denoising steps"),
       format: (n) => t("{n} steps", { n }),
-      onChange: (next) => set("steps", next),
+      onChange: changeSteps,
+      onValueClick: stepPresets
+        ? (event) => openStepPresets(event.currentTarget, stepPresets, steps, changeSteps, sigmaToggle)
+        : undefined,
     }));
   }
 
   if (widgets.cfg) {
-    pills.push(stepperPill({
+    pills.push(pika ? el("span", { class: "mmc-pill", title: t("Pika uses CFG 1.0."), text: t("cfg {n}", { n: "1.0" }) }) : stepperPill({
       value: Number(value("cfg", 1)), min: 0, max: 30, step: 0.5, width: "52px",
       title: t("Classifier-free guidance. The distilled H3 checkpoints want 1.0, "
            + "and at 1.0 the negative is skipped entirely."),
@@ -790,15 +941,32 @@ export function samplingBar({ widgets, value, set, perSegment = false,
       // so picking a sampler on any face changed the render and left the pill
       // showing the old name — which reads as a control that does nothing.
       const options = widget.options?.values || [];
-      const current = String(value(name, widget.value));
+      const saved = String(value(name, widget.value));
+      const exactSampler = name === "sampler_name" && sigmaToggle?.active;
+      const current = exactSampler ? sigmaToggle.sampler : saved;
+      if (name === "scheduler" && sigmaToggle?.active) return el("span", {
+        class: `${pillClass(seg)} mmc-official-sigmas`, text: t("Official sigmas applied"),
+        title: t(sigmaToggle.sampler === "lcm"
+          ? "LCM with the official image sigmas is experimental."
+          : "Uses the MiniMax H3 Image 6-step sigma grid."),
+      });
+      const fixed = name === "scheduler" && (pika || manual);
+      if (fixed) return el("span", { class: pillClass(seg), title: scheduleNote,
+        text: t(manual ? "Manual sigmas" : "Fixed sigmas · Pika") });
       return el("button", {
         class: pillClass(seg),
-        title: t(label),
+        title: exactSampler && current !== saved
+          ? t("{sampler} is used for official sigmas. Saved sampler: {saved}.", { sampler: current, saved })
+          : t(label),
         onclick: (event) => openChoicePopover(event.currentTarget, {
           title: t(label),
-          options: typeof options === "function" ? options(widget) : options,
+          options: exactSampler ? sigmaToggle.samplers : typeof options === "function" ? options(widget) : options,
           value: current,
-          onPick: (picked) => set(name, picked),
+          onPick: (picked) => {
+            if (exactSampler && picked === current) return;
+            if (name === "sampler_name" && pika && container?.turbo) container.turbo.pika_sampler_manual = true;
+            set(name, picked);
+          },
         }),
       }, [el("span", { text: current })]);
     }));
@@ -824,7 +992,7 @@ export function samplingBar({ widgets, value, set, perSegment = false,
   // screen alone, off its schedule while the other is at its default, which is
   // why they are drawn rather than listed.
   const shifts = pillSet([
-    widgets.shift_video && (showShifts || Number(value("shift_video", 12)) !== 12)
+    widgets.shift_video && !pika && (showShifts || Number(value("shift_video", 12)) !== 12)
       ? (seg) => stepperPill({
           seg,
           value: Number(value("shift_video", 12)), min: 0.01, max: 100, step: 0.5, width: "48px",
@@ -833,7 +1001,7 @@ export function samplingBar({ widgets, value, set, perSegment = false,
           onChange: (next) => set("shift_video", next),
         })
       : null,
-    widgets.shift_audio && (showShifts || Number(value("shift_audio", 3)) !== 3)
+    widgets.shift_audio && !pika && (showShifts || Number(value("shift_audio", 3)) !== 3)
       ? (seg) => stepperPill({
           seg,
           value: Number(value("shift_audio", 3)), min: 0.01, max: 100, step: 0.5, width: "48px",
@@ -883,37 +1051,42 @@ export function samplingBar({ widgets, value, set, perSegment = false,
     // trip through the picker each time.
     const known = on ? stage : lastVdnStage;
     // The stage goes on with the turbo switch in step: its 8-step adapter is
-    // the distillation, so throwing the pill throws turbo and sets the row to
-    // the stage's numbers, and off gives the file's row (or the saved one)
-    // back. `container` is the body's, the same one its turbo pills work on;
+    // the distillation, so throwing the pill sets turbo's steps and shifts.
+    // Sampler and scheduler stay unchanged. `container` is the body's;
     // a row drawn without one — none today — would only write the stage.
     const throwStage = (next) => {
       set("vdn", next);
       if (container?.turbo) syncVdn(container, { value, set }, next !== vdnControl.off);
     };
-    const pick = (anchor) => listVdnStages().then((stages) => openChoicePopover(anchor, {
-      title: t("VDN-H3 stage"),
-      options: stages,
-      value: on ? stage : "",
-      find: true,
-      extra: stages.length ? null : () => el("div", { class: "mmc-pop-note",
-        text: t("No stage under models/vdn yet. A stage is a directory — model_spec.json, linear_branch/ and adapters/ — see the models page in the docs.") }),
-      onPick: (picked) => { lastVdnStage = picked; throwStage(picked); },
-    }));
-    pills.push(el("div", { class: `mmc-pill mmc-pill-group${on ? " accel-on" : ""}` }, [
+    const pick = async (anchor, stages = null) => {
+      stages ??= await listVdnStages();
+      if (!anchor?.isConnected) return;
+      return openChoicePopover(anchor, {
+        title: t("VDN-H3 stage"),
+        options: stages,
+        value: on ? stage : "",
+        find: true,
+        extra: stages.length ? null : () => el("div", { class: "mmc-pop-note",
+          text: t("No stage under models/vdn yet. A stage is a directory — model_spec.json, linear_branch/ and adapters/ — see the models page in the docs.") }),
+        onPick: (picked) => { lastVdnStage = picked; throwStage(picked); },
+      });
+    };
+    pills.push(el("div", { class: `mmc-pill mmc-pill-group mmc-vdn${on ? " accel-on" : ""}` }, [
       el("button", {
         class: "mmc-turbo-main",
         title: on
-          ? t("VDN-H3 — running on {stage}. Nearby frames keep exact attention and the rest of the shot goes through the linear branch, so the cost grows with length instead of squaring. With turbo on, the stage's own 8-step adapter runs at 8 steps, er_sde + beta, and the turbo file is left off the run. Switching off puts the plain attention back and gives the row back to turbo.", { stage })
-          : t("VDN-H3 off. On, the shot samples through Video Delta Net — a linear-attention branch over the same H3 weights, from a stage directory under models/vdn — and throws turbo with it: the stage's own 8-step adapter, at 8 steps, er_sde + beta. For long shots: under about fifteen latent frames it falls back to plain attention and only costs."),
+          ? t("VDN-H3 — running on {stage}. Nearby frames keep exact attention and the rest of the shot goes through the linear branch. With turbo on, the stage's own 8-step adapter runs and the turbo file stays off the run. The selected sampler and scheduler stay unchanged.", { stage })
+          : t("VDN-H3 off. On, the shot uses the Video Delta Net stage under models/vdn and enables its own adapter at 8 steps through turbo. The selected sampler and scheduler stay unchanged. Under about fifteen latent frames it falls back to plain attention."),
         onclick: async (event) => {
+          const anchor = event.currentTarget;
           if (on) { lastVdnStage = stage; throwStage(vdnControl.off); return; }
           if (lastVdnStage) { throwStage(lastVdnStage); return; }
           // No stage known yet: the first press is the picking, like turbo's.
           // One stage on disk is the common case and needs no list.
           const stages = await listVdnStages();
+          if (!anchor.isConnected) return;
           if (stages.length === 1) { lastVdnStage = stages[0]; throwStage(stages[0]); return; }
-          pick(event.currentTarget);
+          pick(anchor, stages);
         },
       // The link: the branch carries state from frame to frame across the
       // whole shot, which is the one thing about VDN a glyph can say. Not the
@@ -926,6 +1099,8 @@ export function samplingBar({ widgets, value, set, perSegment = false,
       }, [icon("chevron", 14)])] : []),
     ]));
   }
+
+  pills.push(vsaPill());
 
   if (widgets.block_cache) {
     const options = widgets.block_cache.options?.values || [];

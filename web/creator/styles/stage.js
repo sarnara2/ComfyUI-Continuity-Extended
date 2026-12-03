@@ -3,8 +3,7 @@
 export const css = `
 /* --- the satellite and its stage ------------------------------------------ */
 /*
- * The picture: the preview while it samples, the finished video after, the error
- * if there was one — and nothing whatsoever before any of that. It floats in a
+ * The live preview, finished media or error, with a persistent footer. It floats in a
  * satellite card beside the node (satellite.js), which sets translate+scale from
  * the node's graph position every frame — so inside here one CSS px is one graph
  * unit, and the card's height is the node's. Width comes from the picture: the
@@ -14,6 +13,7 @@ export const css = `
 .mmc-satellite {
   position: fixed; left: 0; top: 0; z-index: 100;
   transform-origin: 0 0; display: none;
+  pointer-events: none;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   color: var(--mmc-text);
 }
@@ -45,16 +45,27 @@ export const css = `
    its edge, so this wants the colour behind the card rather than a colour of its
    own. It was a literal black for as long as that ground was black. */
 .mmc-stage[data-state="sampling"] { outline: 3px solid var(--mmc-bg); outline-offset: 4.5px; }
-/* The card's *width* is the picture's shape at the node's height. Shrink-to-fit
-   cannot work it out — a parent's max-content width comes from the image's
-   intrinsic width and ignores any cap on its height — so the one fact CSS cannot
-   derive is measured off the media by Stage.setAspect and handed back here.
-   Without it the card sat at its 240px floor whatever it held and letterboxed
-   the picture inside, which is invisible while the preview decodes at roughly
-   the render's own shape and glaring the moment it decodes a 30x17 latent. The
-   dock states this for itself, on its own terms — this one is the satellite's. */
-.mmc-satellite .mmc-stage { aspect-ratio: var(--mmc-media-ar, auto); }
-.mmc-stage-media { flex: 1; min-height: 0; display: flex; }
+/* Limit the measured picture's box, not the media inside it. A wide card
+   capped only at the image left an oversized black frame; a portrait card's
+   old minimum width did the same on both sides. The measured media ratio also
+   handles previews whose decoded dimensions differ from the canvas label. */
+/* The positioning wrapper can be taller than the picture. Only the visible
+   stage should intercept pointer input on the graph. */
+.mmc-stage[data-idle] { display: none; }
+.mmc-satellite .mmc-stage { aspect-ratio: var(--mmc-media-ar, auto); pointer-events: auto; }
+.mmc-satellite .mmc-stage[data-sized]:not([data-state="failed"]) {
+  width: min(1200px, calc(var(--mmc-stage-height, 360px) * var(--mmc-media-arn, 1)));
+  min-width: 0; height: auto; aspect-ratio: auto;
+}
+.mmc-satellite .mmc-stage[data-sized]:not([data-state="failed"]) > .mmc-stage-media {
+  position: relative; flex: none; width: 100%; height: auto;
+  aspect-ratio: var(--mmc-media-ar);
+}
+.mmc-satellite .mmc-stage[data-sized]:not([data-state="failed"]) > .mmc-stage-media > :is(.mmc-stage-img, .mmc-stage-video) {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  min-width: 0; max-width: none; object-fit: contain;
+}
+.mmc-stage-media { flex: 1; min-width: 0; min-height: 0; display: flex; }
 
 /* --- the slate ------------------------------------------------------------- */
 /*
@@ -65,13 +76,13 @@ export const css = `
  * The one place the card holds *reading* rather than a picture, so it takes the
  * width of a comfortable line rather than the picture's shape: on the satellite
  * the height is the node's, and the block sits at its vertical centre the way a
- * slate's line does. Bottom padding clears the readout row overlaid there.
+ * slate's line does. The footer is a separate row below it.
  */
 .mmc-stage[data-state="failed"] { width: max-content; max-width: 460px; min-width: 300px; }
 .mmc-stage-slate {
   flex: 1; min-height: 0; overflow: auto; pointer-events: auto;
   display: flex; flex-direction: column; justify-content: center; gap: 14px;
-  padding: 22px 22px 48px;
+  padding: 22px;
   font-size: calc(13px * var(--mmc-type)); line-height: 1.45;
   color: var(--mmc-text); user-select: text; cursor: text;
 }
@@ -94,30 +105,15 @@ export const css = `
   display: block; background: var(--mmc-media-bg);
 }
 
-/* Progress, as a rule along the bottom edge of the picture rather than a bar of
-   its own. The step count is already overlaid; a second reading of the same
-   number in a different shape would be decoration. */
+/* Progress follows the seam between the picture and its footer. */
 .mmc-stage-rule {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  position: absolute; left: 0; right: 0; bottom: var(--mmc-stage-footer-height, 0px); height: 2px;
   background: var(--mmc-accent);
   transform-origin: left center; transform: scaleX(0);
   opacity: 0; transition: transform .3s linear, opacity .2s ease;
   pointer-events: none;
 }
-/*
- * Over the picture, not under it: a caption row would be height the picture
- * could have had.
- *
- * **One kind of object across the whole row.** It used to hold two: the Gallery
- * was a pill and everything beside it was bare text on a gradient scrim, so a
- * finished render carried a dark band across its bottom third to make three
- * words legible. Every chip now brings its own small ground, which is what let
- * the scrim go — the picture ends where the picture ends.
- *
- * Two sides, laid out by the row rather than by what happens to be in it: the
- * left says what this is, the right is the clock. See renderReadout — the point
- * is that the clock does not move when it stops.
- */
+/* Historical stills retain their overlay. The live stage has a footer below. */
 .mmc-stage-readout {
   position: absolute; left: 0; right: 0; bottom: 0;
   display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
@@ -149,64 +145,29 @@ export const css = `
 /* Which segment the steps belong to — first in the row, before the count it is
    the context for. */
 .mmc-stage-segment { font-weight: 500; }
-/* The readout swallows the pointer so the finished video's controls stay
-   reachable under it; its real buttons (Gallery, Restyle) opt back in. */
+/* Buttons in a readout remain clickable. */
 .mmc-stage-gallery {
   pointer-events: auto; cursor: pointer; font: inherit;
 }
 .mmc-stage-gallery:hover { border-color: var(--mmc-edge-2); background: var(--mmc-scrim-3); }
 
-/* A finished clip owns a native transport along its lower edge. Its actions
-   and clocks therefore live below the media, never over that transport. Live
-   sampling, failed slates and finished stills retain their overlay readout. */
-.mmc-stage[data-state="done"][data-media="video"] {
-  height: auto; aspect-ratio: auto; box-sizing: border-box;
-}
-.mmc-stage[data-state="done"][data-media="video"] .mmc-stage-media {
-  flex: none; min-width: 0; width: 100%; height: auto;
-  aspect-ratio: var(--mmc-media-ar, auto);
-}
-.mmc-stage[data-state="done"][data-media="video"] .mmc-stage-video {
-  width: 100%; height: 100%; min-width: 0; max-width: none;
-}
-/* The satellite keeps the picture at the node's height; the footer extends
-   below it. Do not spend part of the old picture height on the new readout.
-   Satellite.follow supplies this length in graph units, before its transform. */
-.mmc-satellite .mmc-stage[data-state="done"][data-media="video"] {
-  width: clamp(240px, calc(var(--mmc-stage-height, 360px) * var(--mmc-media-arn, 1)), 1200px);
-}
-.mmc-satellite .mmc-stage[data-state="done"][data-media="video"] .mmc-stage-media {
-  height: var(--mmc-stage-height, 360px); aspect-ratio: auto;
-}
-:is(.mmc-stage[data-state="done"][data-media="video"],
-    .mmc-fs-review-card[data-media="video"]) > .mmc-stage-readout {
+/* The footer shares the media frame, but leaves the picture and its controls clear. */
+:is(.mmc-stage, .mmc-fs-review-card[data-media="video"]) > .mmc-stage-readout {
   position: static; flex: none; box-sizing: border-box; width: 100%; min-width: 0;
   display: flex; flex-direction: column; align-items: stretch;
-  justify-content: flex-start; gap: 8px; padding: 10px;
+  justify-content: flex-start; gap: 7px; padding: 8px 10px;
   background: var(--mmc-media-bg); border-top: 1px solid var(--mmc-line);
   pointer-events: auto;
 }
-:is(.mmc-stage[data-state="done"][data-media="video"],
-    .mmc-fs-review-card[data-media="video"]) > .mmc-stage-readout:empty { display: none; }
-:is(.mmc-stage[data-state="done"][data-media="video"],
-    .mmc-fs-review-card[data-media="video"]) .mmc-stage-actions {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start;
-  min-width: 0; gap: 6px;
+.mmc-fs-review-card[data-media="video"] > .mmc-stage-readout:empty { display: none; }
+:is(.mmc-stage, .mmc-fs-review-card[data-media="video"]) .mmc-stage-side {
+  flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 5px 7px;
 }
-:is(.mmc-stage[data-state="done"][data-media="video"],
-    .mmc-fs-review-card[data-media="video"]) .mmc-stage-actions > .mmc-stage-chip {
+:is(.mmc-stage, .mmc-fs-review-card[data-media="video"]) .mmc-stage-side > .mmc-stage-chip {
   max-width: 100%; box-sizing: border-box; white-space: normal; overflow-wrap: anywhere;
 }
-:is(.mmc-stage[data-state="done"][data-media="video"],
-    .mmc-fs-review-card[data-media="video"]) .mmc-stage-times {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-  min-width: 0; gap: 6px 12px;
-}
-:is(.mmc-stage[data-state="done"][data-media="video"],
-    .mmc-fs-review-card[data-media="video"]) .mmc-stage-times .mmc-stage-clock {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px;
-  min-width: 0; max-width: 100%; box-sizing: border-box;
-  white-space: normal; border-radius: 8px;
+:is(.mmc-stage, .mmc-fs-review-card[data-media="video"]) .mmc-stage-actions + .mmc-stage-times {
+  padding-top: 7px; border-top: 1px solid var(--mmc-line);
 }
 /* Labelled clocks also appear on a live picture or a finished still. Give
    those the same readable separator, without touching legacy text-only chips. */
@@ -218,6 +179,35 @@ export const css = `
 .mmc-stage-clock-value {
   flex: none; white-space: nowrap; font-variant-numeric: tabular-nums;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+/* Fixed foregrounds keep the clocks readable against the dark media footer
+   in both the graph and fullscreen. Only the running clock gets a glow. */
+.mmc-stage-readout .mmc-stage-chip.mmc-stage-clock-live {
+  color: #ffe0e7;
+  background: #4d1724;
+  border-color: #ea687c;
+  box-shadow: 0 0 8px rgb(255 75 107 / 38%);
+}
+.mmc-stage-readout .mmc-stage-chip.mmc-stage-clock-done {
+  color: #d5ebff;
+  background: #142b42;
+  border-color: #528ec5;
+}
+.mmc-stage-readout .mmc-stage-chip.mmc-stage-feature {
+  color: #d5ebff;
+  background: #142b42;
+  border-color: #528ec5;
+  font-weight: 600;
+}
+.mmc-stage-readout :is(.mmc-stage-clock-live, .mmc-stage-clock-done) .mmc-stage-clock-label {
+  color: inherit;
+}
+.mmc-task-preview .mmc-task-preview-readout.mmc-stage-readout {
+  position: static; justify-content: flex-start; pointer-events: auto; gap: 5px 8px;
+}
+.mmc-task-preview-progress:empty { display: none; }
+.mmc-task-preview-times {
+  display: flex; flex: 1 1 100%; min-width: 0; flex-wrap: wrap; align-items: center; gap: 5px 7px;
 }
 
 /* --- the weights control -------------------------------------------------- */

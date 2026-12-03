@@ -48,7 +48,7 @@ import comfy.utils
 import latent_preview
 from comfy_api.latest import io
 
-from . import models as core, redetail, spill
+from . import model_loading, models as core, redetail, spill
 from .families.ltx25.segment import _empty_video_latent
 from .timeline import REEL_TYPE
 
@@ -173,6 +173,7 @@ class MiniMaxReDetailPass(io.ComfyNode):
         patched = nodes.LoraLoaderModelOnly().load_lora_model_only(
             model, ic_lora, 1.0)[0]
         parameters = _core_node("GetICLoRAParameters").execute(patched)[0]
+        patched = model_loading.observe_sampling_model(patched)
 
         # Empty prompts, both of them. The IC-LoRA's guide is the whole of what
         # this pass is told to draw, and a description of the shot would be a
@@ -299,12 +300,13 @@ class MiniMaxReDetailPass(io.ComfyNode):
             latent.get("downscale_ratio_spacial"),
             latent.get("downscale_ratio_temporal"))
         noise = comfy.sample.prepare_noise(samples, seed)
-        sampled = guider.sample(
-            noise, samples, comfy.samplers.sampler_object(redetail.SAMPLER),
-            sigmas, denoise_mask=latent.get("noise_mask"),
-            callback=latent_preview.prepare_callback(
-                guider.model_patcher, sigmas.shape[-1] - 1),
-            disable_pbar=not comfy.utils.PROGRESS_BAR_ENABLED, seed=seed)
+        with model_loading.sampling_phase():
+            sampled = guider.sample(
+                noise, samples, comfy.samplers.sampler_object(redetail.SAMPLER),
+                sigmas, denoise_mask=latent.get("noise_mask"),
+                callback=latent_preview.prepare_callback(
+                    guider.model_patcher, sigmas.shape[-1] - 1),
+                disable_pbar=not comfy.utils.PROGRESS_BAR_ENABLED, seed=seed)
         out = {key: value for key, value in latent.items()
                if key not in ("downscale_ratio_spacial", "downscale_ratio_temporal")}
         out["samples"] = sampled.to(comfy.model_management.intermediate_device())

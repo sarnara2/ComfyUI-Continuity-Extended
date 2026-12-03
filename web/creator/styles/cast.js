@@ -391,6 +391,12 @@ export const css = `
 .mmc-cast-description > .mmc-cast-desc {
   flex: 1 1 10em; min-width: 0; width: auto;
 }
+.mmc-reference-prompt-row { display:flex; align-items:flex-start; gap:5px; min-width:0; }
+.mmc-reference-prompt-row > .mmc-personal-prompt-field { min-width:0; width:auto; flex:1 1 auto; }
+.mmc-reference-prompt-row > .mmc-personal-prompt-launch { flex:0 0 auto; }
+.mmc-cast-description > .mmc-reference-prompt-row { flex:1 1 12em; }
+.mmc-cast-feature > .mmc-reference-prompt-row { flex:1 1 8em; }
+.mmc-cast-sheet-line > .mmc-reference-prompt-row { flex:1 1 8em; }
 .mmc-cast-field-destination {
   flex: 1 0 100%; min-width: 0; font-size: calc(10px * var(--mmc-type));
   color: var(--mmc-off); line-height: 1.4; overflow-wrap: anywhere;

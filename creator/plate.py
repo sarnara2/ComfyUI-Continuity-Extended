@@ -278,26 +278,24 @@ def compose(images, width, height, backdrop, rects=None):
     return sheet
 
 
-def key(panels, backdrop, width, height, models=None):
+def key(panels, backdrop, width, height, models=None, *, force_canvas=False):
     """The plate's identity: everything that changes what the file looks like.
 
-    The panels' *stamps* rather than their names (`media.stamp` — path, mtime,
-    size), so replacing a source picture in place under the same filename builds
-    a new plate instead of finding the old one still sitting there. Same
-    argument as the latent cache's, said about a composite.
+    A source revision includes its file identity and change time, or a digest
+    when these are unavailable. Replacing the source produces a new sheet
+    even if its name, size and modification time are preserved. Existing sheet
+    paths stored in a workflow continue to address the original image.
 
     `models` is the matte weights (`build`'s), part of the name only where a
     panel is cut: the matte is what those pixels are, so a sheet accepted
     under model A and re-accepted under model B is two plates, not one file
-    found by the first (issue #47). An uncut sheet keeps the name it had.
+    found by the first (issue #47). Matte settings do not affect uncut sheets.
     """
     material = []
     for panel in panels:
-        path, mtime, size = media.stamp(panel["path"])
-        entry = [os.path.basename(path), mtime, size, bool(panel.get("cut"))]
-        # Layout and clicks change the pixels, so they are the name's business
-        # too — appended only when present, so every plate hashed before they
-        # existed keeps the name it was written under.
+        path, version = media.stamp(panel["path"])
+        entry = [os.path.basename(path), version, bool(panel.get("cut"))]
+        # Layout and clicks affect the pixels only when supplied.
         if panel.get("rect"):
             entry.append([round(float(v), 4) for v in panel["rect"]])
         crop = panel_crop(panel)
@@ -308,6 +306,9 @@ def key(panels, backdrop, width, height, models=None):
                            bool(p.get("include", True))] for p in panel["points"]])
         material.append(entry)
     material.append([round(float(backdrop), 4), int(width), int(height)])
+    # A lone unarranged cutout ordinarily retains the source dimensions.
+    if force_canvas and len(panels) == 1 and not panels[0].get("rect"):
+        material.append("fit-single-to-canvas")
     if models and any(panel.get("cut") for panel in panels):
         material.append([str(models.get("cutout") or ""), str(models.get("segment") or "")])
     blob = json.dumps(material, separators=(",", ":")).encode("utf-8")
@@ -335,7 +336,7 @@ def _write(image, relative, panels):
     return path
 
 
-def build(panels, models, backdrop, width, height):
+def build(panels, models, backdrop, width, height, *, force_canvas=False):
     """The plate for `panels`. -> `{"path", "width", "height", "cols", "rows"}`.
 
     `panels` is `[{"path": str, "cut": bool, "rect"?: [x,y,w,h],
@@ -352,7 +353,10 @@ def build(panels, models, backdrop, width, height):
     if not panels:
         raise ValueError("a plate needs at least one picture")
 
-    name = f"plate-{key(panels, backdrop, width, height, models)}.png"
+    if force_canvas and not (1 <= width <= 4096 and 1 <= height <= 4096):
+        raise ValueError("sheet dimensions must be between 1 and 4096 pixels")
+    identity = key(panels, backdrop, width, height, models, force_canvas=force_canvas)
+    name = f"plate-{identity}.png"
     relative = f"{PLATE_DIR}/{name}"
     existing = os.path.join(folder_paths.get_input_directory(), relative)
     if os.path.isfile(existing):
@@ -376,7 +380,7 @@ def build(panels, models, backdrop, width, height):
     # One picture, unarranged, is a cutout and keeps its own resolution;
     # several — or one somebody placed — are a sheet and are fitted to the
     # canvas. See the module docstring.
-    if len(images) == 1 and not panels[0].get("rect"):
+    if len(images) == 1 and not force_canvas and not panels[0].get("rect"):
         composed, cols, rows = images[0], 1, 1
     else:
         composed = compose(images, int(width), int(height), float(backdrop),

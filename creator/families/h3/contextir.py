@@ -31,6 +31,9 @@ user writes can be silently rewritten out from under them.
 
 import re
 
+from ...prompt_text import terminal_period
+from ...prompt_techniques import technique_spans, mask_techniques, unwrap_techniques
+
 # The three base-mode fields, in the order the guide emits them.
 BODY_FIELD = "integrated_multimodal_description"
 SOUNDSCAPE_FIELD = "overall_soundscape"
@@ -278,6 +281,40 @@ def storyboard_becomes(asset):
     return asset.carries or STORYBOARD_BECOMES[storyboard_hold(asset)]
 
 
+# Only ordinary visual references offer this preference. Cast identity,
+# replacement targets, keyframes and the storyboard/screen protocols own their
+# retention rules; an old saved preference must never override those rules.
+_REFERENCE_FOCUS = {
+    "full": ("visible content", ""),
+    "person": ("the person's identity and appearance", "background, lighting, pose and action"),
+    "object": ("the object's appearance", "surroundings, lighting and arrangement"),
+    "scene": ("environment, surfaces and lighting", "people, passing objects and framing"),
+    "style": ("medium, palette, lighting and rendering style", "subjects, layout and content"),
+    "camera": ("camera movement, framing and pacing", "subjects and scene content"),
+}
+_REFERENCE_RETENTION = {
+    "fully_preserved": "closely retain {focus}",
+    "partially_preserved": "the main traits of {focus} are retained while the target description may change selected details",
+    "weak_reference": "only broad cues from {focus} are used; the target description determines the details",
+}
+
+
+def configurable_reference_retention(asset):
+    """Whether a stored mode may govern this unclaimed H3 reference."""
+    return (asset.role == "reference" and asset.kind in ("image", "video")
+            and asset.track != "sound" and asset.reference_owner != "cast"
+            and not asset.replacement_origin and asset.takes in _REFERENCE_FOCUS
+            and (asset.takes != "camera" or asset.kind == "video"))
+
+
+def _reference_retains(asset, mode):
+    focus, excluded = _REFERENCE_FOCUS[asset.takes]
+    text = _REFERENCE_RETENTION[mode].format(focus=focus)
+    if excluded:
+        text += f"; its {excluded} are not carried over from this reference"
+    return text
+
+
 def reference_lines(plan, skip=(), replaced=None, annotations=()):
     """`compile.plan_references`'s walk -> the lines that define its labels.
 
@@ -299,6 +336,8 @@ def reference_lines(plan, skip=(), replaced=None, annotations=()):
     ruled = {row["handle"] for row in annotations if row.get("usage_rules")}
     ruled.update(step["asset"].handle for step in plan
                  if any(panel.handle in ruled for panel in step["asset"].panels))
+    modes = {row["handle"] for row in annotations
+             if row.get("retention_mode") in _REFERENCE_RETENTION}
     lines = []
     for step in plan:
         asset, label = step["asset"], step["label"]
@@ -328,6 +367,15 @@ def reference_lines(plan, skip=(), replaced=None, annotations=()):
         if asset.handle in ruled and asset.role == "reference":
             noun = {"image": "picture", "video": "video", "audio": "audio clip"}[_kind(asset)]
             lines.append(f"{label} is a reference {noun}.")
+            continue
+        if asset.handle in modes and configurable_reference_retention(asset):
+            # A merged pass can use the same tensor at different strengths in
+            # different shots. Keep its definition neutral; the scoped lines
+            # below say precisely what survives in each target interval.
+            noun = "picture" if asset.kind == "image" else "video"
+            focus = _REFERENCE_FOCUS[asset.takes][0]
+            lines.append(f"{label} is a reference {noun} for {focus}. "
+                         "Its retention is specified in retention_analysis.")
             continue
         line = _define(asset, label)
         if line:
@@ -640,6 +688,39 @@ def retention_lines(plan, skip=(), body="", replaced=None, scopes=None, target_s
             if not remaining:
                 continue
             prefix = target_scope(remaining) + ":\n"
+        if configurable_reference_retention(asset):
+            preferences = [row for row in annotations if row["handle"] == asset.handle
+                           and row.get("retention_mode") in _REFERENCE_RETENTION]
+            if preferences:
+                available = remaining if rules else (windows or ())
+                used = []
+                covers_all = False
+                for row in preferences:
+                    intervals = row.get("intervals") or ()
+                    if available:
+                        intervals = [(max(a, c), min(b, d))
+                                     for a, b in available for c, d in (intervals or available)
+                                     if max(a, c) < min(b, d)]
+                        if not intervals:
+                            continue
+                    elif rules:
+                        # Direct requests normally supply an unscoped rule;
+                        # scoped explicit rules still outrank this preference.
+                        intervals = _without_windows(intervals, rules)
+                        if not intervals:
+                            continue
+                    mode = row["retention_mode"]
+                    scope = target_scope(intervals)
+                    lines.append((scope + ":\n" if scope else "")
+                                 + f"{label}: {mode} - {_reference_retains(asset, mode)}.")
+                    used.extend(intervals)
+                    covers_all |= not intervals
+                leftovers = _without_windows(available, used)
+                if covers_all or not leftovers:
+                    continue
+                # An unconfigured shot sharing this file keeps the existing
+                # automatic rule, rather than inheriting another shot's mode.
+                prefix = target_scope(leftovers) + ":\n"
         if asset.takes == "storyboard":
             marker, becomes = storyboard_hold(asset), storyboard_becomes(asset)
         else:
@@ -835,7 +916,7 @@ def _english(items):
 
 def count_shots(body):
     """How many shots a description holds — what `instruction`'s `Shot N` is."""
-    return len(SHOT_RE.findall(body or ""))
+    return len(SHOT_RE.findall(mask_techniques(body or "")))
 
 
 # `[Shot 3]` with its number, for `appears_in`.
@@ -859,18 +940,20 @@ def appears_in(label, body):
         return ""
     shots = []
     current = 1
-    for piece in re.split(r"(\[Shot\s+\d+\])", body):
-        match = _SHOT_NUMBER_RE.fullmatch(piece)
+    previous = 0
+    for match in list(_SHOT_NUMBER_RE.finditer(mask_techniques(body))) + [None]:
+        end = match.start() if match else len(body)
+        if label in body[previous:end] and current not in shots:
+            shots.append(current)
         if match:
             current = int(match.group(1))
-        elif label in piece and current not in shots:
-            shots.append(current)
+            previous = match.end()
     return ", ".join(f"[Shot {n}]" for n in sorted(shots))
 
 
 def has_field(text, name):
     """Whether `text` already carries a `name:` section, at the start of a line."""
-    return re.search(rf"^[ \t]*{re.escape(name)}[ \t]*:", text or "", re.MULTILINE) is not None
+    return re.search(rf"^[ \t]*{re.escape(name)}[ \t]*:", mask_techniques(text or "", preserve_lines=True), re.MULTILINE) is not None
 
 
 def join_paragraphs(*texts):
@@ -1051,9 +1134,18 @@ def _quoted_parts(text, quote=""):
 
 
 def _protocol_lines(text):
+    text = str(text or "")
+    spans = technique_spans(text)
+    visible_lines = mask_techniques(text, preserve_lines=True).splitlines(keepends=True)
     fence, quote = None, ""
-    for line in str(text or "").splitlines(keepends=True):
-        marker = re.match(r"[ \t]*(`{3,}|~{3,})(.*)", line.rstrip("\r\n"))
+    offset = 0
+    for line, visible in zip(text.splitlines(keepends=True), visible_lines):
+        # Structural decisions see only surrounding prose.  Yield original
+        # lines so the chip survives joins/repeated compilation losslessly.
+        first = offset + len(line) - len(line.lstrip(" \t"))
+        inside = any(span["start"] <= first < span["end"] for span in spans)
+        offset += len(line)
+        marker = re.match(r"[ \t]*(`{3,}|~{3,})(.*)", visible.rstrip("\r\n"))
         if marker and not quote:
             token, tail = marker.groups()
             if fence is None:
@@ -1062,15 +1154,25 @@ def _protocol_lines(text):
                 fence = None
             yield line, True
             continue
-        literal = fence is not None or bool(quote)
+        literal = fence is not None or bool(quote) or inside
         yield line, literal
         if fence is None:
-            _, quote = _quoted_parts(line, quote)
+            _, quote = _quoted_parts(visible, quote)
 
 
 def model_prose(text):
-    """Keep supplied prose intact; automatic metadata is omitted at its source."""
-    return str(text or "").strip()
+    """Keep supplied prose intact, completing only the outer field's ending."""
+    return terminal_period(str(text or "").strip())
+
+
+def native_speech_tokens(text):
+    """The public guide's cutoff spelling maps to the released H3 token.
+
+    Only complete dialogue bodies are affected; authoring state, prose and
+    incomplete tags remain literal. Repeated compilation is idempotent.
+    """
+    return re.sub(r"<d>(?:(?!</?d>)[\s\S])*</d>",
+                  lambda match: match[0].replace("<cutoff>", "<|cutoff|>"), text)
 
 
 def consolidate_references(text):
@@ -1163,7 +1265,7 @@ def normalize_model_prompt(text):
             text = normalize_summary(text)
         text = consolidate_references(model_prose(text))
         out.append(text if name is None else name + ":\n" + text)
-    return join_paragraphs(*out)
+    return native_speech_tokens(unwrap_techniques(join_paragraphs(*out)))
 
 
 def compose(mode, body, soundscape="", music="", seconds=0.0, preamble="", shots=1,
@@ -1270,4 +1372,4 @@ def compose(mode, body, soundscape="", music="", seconds=0.0, preamble="", shots
         # still that line.
         out.append(f"{MUSIC_FIELD}:\n{consolidate_references(model_prose(music or NO_MUSIC))}")
 
-    return "\n\n".join(out)
+    return native_speech_tokens("\n\n".join(out))

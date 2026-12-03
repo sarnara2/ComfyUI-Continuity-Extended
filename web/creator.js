@@ -4,20 +4,30 @@
 
 import { app } from "../../scripts/app.js";
 import { installStyles } from "./creator/styles.js";
+import { ProjectEditor, openHybridOptions } from "./creator/project-editor.js";
+import { projectUuid } from "./creator/project-session.js";
+import { showProjectVideo } from "./creator/project-video.js";
+import { setProjectOwner } from "./creator/project-scope.js";
+import { clearRuntimePrompts } from "./creator/prompt-overrides.js";
 import { TimelineBody } from "./creator/timeline.js";
 import { PreStageBody } from "./creator/prestage.js";
 import { Satellite } from "./creator/satellite.js";
 import { adopted, SAMPLING_WIDGETS } from "./creator/sampling.js";
 import { rememberQueuedSeeds } from "./creator/seedmemory.js";
-import { primeSettings } from "./creator/api.js";
+import { watchSubmittedPrompts } from "./creator/queue.js";
+import { primeSettings, settingsPrimed } from "./creator/api.js";
 import { close as closeFullscreen, fullscreenNode, openFullscreen, openFullscreenTools, remount as remountFullscreen,
-         stepToShot, toggleFullscreen } from "./creator/fullscreen.js";
+         pendingPreStageSubmit, revealVideoWorkspace, toggleFullscreen } from "./creator/fullscreen.js";
 import { openPresetLibrary } from "./creator/presetlib.js";
 import { el } from "./creator/dom.js";
 import * as S from "./creator/state.js";
 import { t } from "./creator/i18n.js";
 import { addSheetToCast, sheetCastChoices } from "./creator/sheet-cast.js";
 import { st } from "./creator/sheet-locales.js";
+import { captureTranslationData, restoreTranslationData, TRANSLATION_PROPERTY } from "./creator/translation-state.js";
+import { capturePreStageSnapshot, freshPreStageState, restorePreStageSnapshot } from "./creator/prestage-snapshot.js";
+import { hasProjectWork, captureSeedWidgets, restoreSeedWidgets, freshSeedWidgets } from "./creator/project-snapshot.js";
+import { listenForPoseJobs } from "./creator/forge/pose.js";
 
 const CREATOR = "MiniMaxH3Creator";
 // The retired Timeline id. One shot and twenty are the same node now, and this
@@ -25,12 +35,19 @@ const CREATOR = "MiniMaxH3Creator";
 // same piece-shaped blob and behaves identically. See `creator_node.py`.
 const TIMELINE = "MiniMaxH3Timeline";
 const PRESTAGE = "MiniMaxH3PreStage";
+// These are still registered node types. The catalog uses the same dev-only
+// flag as Continuity's other internal graph nodes.
+const CATALOG_HELPERS = new Set([
+  PRESTAGE, "ContinuityNeuralRefine", "ContinuityScreenStill", "ContinuityRefModReference",
+  "ContinuityRefModLatent", "ContinuityRefModH3ImageAnchor", "MiniMaxH3LoraBasis",
+]);
 // Both ids drive one body, so the pair of them is worth naming once rather than
 // spelling out at every branch below.
 const PIECE = [CREATOR, TIMELINE];
 // Unchanged by the stage: the picture floats in a satellite card beside the
 // node, so a node with a render is the same size as one without.
-const MIN_SIZE = { [CREATOR]: [620, 520], [TIMELINE]: [620, 520], [PRESTAGE]: [460, 420] };
+const MIN_SIZE = { [CREATOR]: [620, 520], [TIMELINE]: [620, 520], [PRESTAGE]: [520, 720] };
+const NEW_CREATOR_SIZE = [1140, 870];
 const WIDGET = { [CREATOR]: "creator_data", [TIMELINE]: "timeline_data", [PRESTAGE]: "prestage_data" };
 // Which edge of the node the satellite result card hangs off. The PreStage sits
 // to the *left* of its Creator, so its result goes further left — the desk
@@ -39,15 +56,11 @@ const SIDE = { [PRESTAGE]: "left" };
 
 // ---- the pre-stage pairing --------------------------------------------------
 //
-// The PreStage is spawned by a pill on the Creator/Timeline and sits at its
-// left edge. The pairing is *derived by scan*, never trusted from a stored id:
-// the blob's `peer` field is the primary key, but ids renumber on paste, so a
-// PreStage whose peer no longer exists is adopted by the nearest node it was
-// visibly beside. The pill's on/off state falls out of the same scan, which is
-// why deleting a PreStage by hand needs no bookkeeping at all.
-
-/** Gap between the spawned PreStage's right edge and its peer, in graph units. */
-const SPAWN_GAP = 28;
+// The paired PreStage is a graph output only while open in fullscreen.
+// Keep its live Stage parked between visits, including for a job already
+// accepted by the queue. The existing workflow stash persists its settings.
+const parkedPreStages = new WeakMap();
+const parkingPreStages = new WeakSet();
 
 // Where a closed PreStage's blob waits: a property on the mother node, because
 // node.properties ride the workflow JSON for free while the creator/timeline
@@ -67,6 +80,8 @@ const STASH = "mmc_prestage_stash";
 const FACE_PIN = "mmc_face_piece";
 
 const SECTION_STATE = "mmc_timeline_sections";
+const PROJECT_BINDING = "mmc_project";
+const PROJECT_DIRECTOR = "mmc_project_director_job";
 const RUNTIME_KEY = "mmc_runtime_key";
 const RUNTIME_SCOPE = "mmc_runtime_scope";
 const runtimeScopes = new WeakMap();
@@ -116,24 +131,26 @@ const sectionControls = (node) => ({
 
 /** What the body's piece-view toggle writes through. */
 const faceControls = (node) => ({
-  pinned: () => node.properties?.[FACE_PIN] === true,
+  pinned: () => node.properties?.[FACE_PIN] !== false,
   pin: (on) => {
     node.properties = node.properties || {};
-    if (on) node.properties[FACE_PIN] = true;
-    // Deleted rather than set false, so a node that never left its shot saves
-    // exactly the JSON it always did.
-    else delete node.properties[FACE_PIN];
+    node.properties[FACE_PIN] = Boolean(on);
     node.graph?.setDirtyCanvas(true, true);
   },
 });
 
 const nodeById = (graph, id) =>
   (graph?._nodes ?? []).find((n) => String(n.id) === String(id)) ?? null;
+const hasPreStageLinks = (node) => node.inputs?.some(input => input.link != null);
 
 function findPreStage(node) {
-  return (node.graph?._nodes ?? []).find((n) =>
-    n.comfyClass === PRESTAGE && n.mmcBody
-    && String(n.mmcBody.state?.peer) === String(node.id)) ?? null;
+  return (node.graph?._nodes ?? []).find((n) => {
+    if (n.comfyClass !== PRESTAGE) return false;
+    if (n.mmcBody) return String(n.mmcBody.state?.peer) === String(node.id);
+    const widget = n.widgets?.find((w) => w.name === WIDGET[PRESTAGE]);
+    try { return String(JSON.parse(widget?.value)?.peer) === String(node.id); }
+    catch { return false; }
+  }) ?? null;
 }
 
 /** A PreStage whose peer id resolves to nothing — pasted, or its peer deleted —
@@ -162,84 +179,133 @@ function adoptOrphan(node) {
  *  genuinely still a widget, and because a stash written by an older build has
  *  the row only on that side. */
 function stashPreStage(mother, pre) {
-  const state = pre?.mmcBody?.state;
-  if (!mother || !state) return;
-  const sampling = {};
-  for (const widget of pre.widgets ?? []) {
-    if (widget.name === WIDGET[PRESTAGE]) continue;
-    if (["string", "number", "boolean"].includes(typeof widget.value)) sampling[widget.name] = widget.value;
-  }
+  const snapshot = capturePreStageSnapshot(pre);
+  if (!mother || !snapshot) return;
   mother.properties = mother.properties || {};
-  mother.properties[STASH] = JSON.stringify({ blob: S.serializePreStage(state), sampling,
-    ...(pre.properties?.continuity_sheet ? { sheet: pre.properties.continuity_sheet } : {}) });
+  mother.properties[STASH] = snapshot;
+}
+
+function discardParkedPreStage(node) {
+  const parked = parkedPreStages.get(node);
+  if (!parked) return;
+  parkedPreStages.delete(node);
+  parked.node.mmcBody?.destroy();
+  parked.node.mmcBody?.satellite?.destroy();
+}
+
+function parkPreStage(node, pre = findPreStage(node)) {
+  // A legacy node with graph inputs explicitly wired by the user must keep
+  // its connections. The fullscreen-only stage has no graph links.
+  if (!pre || hasPreStageLinks(pre)) return;
+  const graph = node.graph;
+  if (!graph || pre.graph !== graph) return;
+  pre.mmcBody?.closeSheetRoom?.();
+  stashPreStage(node, pre);
+  discardParkedPreStage(node);
+  parkedPreStages.set(node, { node: pre, project: node.mmcBody?.project?.session.current?.id });
+  parkingPreStages.add(pre);
+  try { graph.remove(pre); }
+  finally { parkingPreStages.delete(pre); }
+  pre.mmcHost?.remove();
+  graph.setDirtyCanvas(true, true);
+}
+
+function parkLandingPreStages(nodes) {
+  for (const node of [...(nodes ?? [])]) {
+    if (PIECE.includes(node.comfyClass) && node.mmcBody?.projectLanding) parkPreStage(node);
+  }
 }
 
 function togglePreStage(node) {
-  const existing = findPreStage(node) ?? adoptOrphan(node);
+  const graph = node.graph;
+  if (!graph || fullscreenNode() !== node || node.mmcBody?.projectLanding) return;
+  const existing = findPreStage(node);
   if (existing) {
-    // Not a discard: the settings move into the mother's stash, and the next
-    // toggle puts them back exactly. Configure once, close freely.
-    stashPreStage(node, existing);
-    node.graph.remove(existing);
-    node.graph.setDirtyCanvas(true, true);
+    if (hasPreStageLinks(existing)) return;
+    const close = () => {
+      if (fullscreenNode() !== node || findPreStage(node) !== existing) return;
+      parkPreStage(node, existing);
+      remountFullscreen(node);
+    };
+    const pending = pendingPreStageSubmit(node);
+    if (pending) void pending.then(close);
+    else close();
     return;
   }
-  const spawned = globalThis.LiteGraph?.createNode?.(PRESTAGE);
+  let parked = parkedPreStages.get(node);
+  if (parked && parked.project !== node.mmcBody?.project?.session.current?.id) {
+    discardParkedPreStage(node);
+    parked = null;
+  }
+  const orphan = !parked && adoptOrphan(node);
+  const fresh = !parked && !orphan && !node.properties?.[STASH];
+  const deferredDefault = fresh && !settingsPrimed();
+  const project = node.mmcBody?.project;
+  const navigation = project?.navigation;
+  let applyDefault;
+  if (deferredDefault) primeSettings(() => applyDefault?.());
+  const spawned = parked?.node ?? orphan ?? globalThis.LiteGraph?.createNode?.(PRESTAGE);
   if (!spawned) {
     // The class is not registered — the backend half of the package did not
     // load. Nothing to place; the console already carries the import error.
     return;
   }
-  node.graph.add(spawned);
-  spawned.pos = [node.pos[0] - spawned.size[0] - SPAWN_GAP, node.pos[1]];
+  keepPreStageSize(spawned);
+  // A render or another toggle can happen before the body mounts. Serialize
+  // the pairing with the new node so neither path treats it as a second output.
+  const initial = fresh && !node.properties?.[STASH] ? freshPreStageState() : null;
+  if (spawned.mmcBody) {
+    if (initial && initial.arch !== spawned.mmcBody.state.arch) spawned.mmcBody.setState({ ...initial, peer: node.id });
+    else spawned.mmcBody.state.peer = node.id;
+    spawned.mmcBody.commit();
+  } else {
+    const widget = spawned.widgets?.find((w) => w.name === WIDGET[PRESTAGE]);
+    if (widget) {
+      const state = initial ?? S.parsePreStage(widget.value);
+      state.peer = node.id;
+      widget.value = S.serializePreStage(state);
+    }
+  }
+  if (spawned.mmcHost && !hasPreStageLinks(spawned)) spawned.mmcHost.hidden = true;
+  if (!orphan) graph.add(spawned);
+  if (parked) parkedPreStages.delete(node);
   // The body is built by `nodeCreated`, which the frontend runs while the node
   // is constructed — but a frame late on some builds, so the claim waits for it.
   const claim = () => {
+    if (node.graph !== graph || spawned.graph !== graph) return;
     const body = spawned.mmcBody;
     if (!body) { requestAnimationFrame(claim); return; }
-    // Waited for the body on purpose: `attach` has enforced MIN_SIZE by now,
-    // so matching the mother's height here cannot be clamped back down.
-    spawned.size = [spawned.size[0], Math.max(spawned.size[1], node.size[1])];
     const stashed = node.properties?.[STASH];
-    if (stashed) {
-      try {
-        const { blob, sampling, sheet } = JSON.parse(stashed);
-        body.setState(S.parsePreStage(blob));
-        if (sheet) {
-          spawned.properties = spawned.properties || {};
-          spawned.properties.continuity_sheet = structuredClone(sheet);
-        }
-        for (const [name, value] of Object.entries(sampling ?? {})) {
-          const widget = spawned.widgets?.find((w) => w.name === name);
-          if (!widget) continue;
-          widget.value = value;
-          widget.callback?.(value);
-        }
-      } catch {
-        // An unreadable stash costs nothing but the restore — the node opens
-        // fresh, same as before there was a stash.
-      }
-    }
+    if (stashed) restorePreStageSnapshot(spawned, stashed, node.id);
     body.state.peer = node.id;
     // commit serializes `body.state` back into the blob widget, so the restored
     // settings (peer id included) land there in one move.
     body.commit();
+    if (deferredDefault && !stashed) {
+      const pristine = capturePreStageSnapshot(spawned);
+      applyDefault = () => {
+        if (fullscreenNode() !== node || node.mmcBody?.projectLanding || node.mmcBody?.project !== project
+            || project?.navigation !== navigation || node.graph !== graph || findPreStage(node) !== spawned
+            || spawned.mmcBody !== body || pendingPreStageSubmit(node) || capturePreStageSnapshot(spawned) !== pristine) return;
+        const preferred = freshPreStageState();
+        if (preferred.arch === body.state.arch) return;
+        body.setState({ ...preferred, peer: node.id });
+        body.commit();
+      };
+      if (settingsPrimed()) applyDefault();
+    }
+    graph.setDirtyCanvas(true, true);
+    remountFullscreen(node);
   };
   claim();
-  node.graph.setDirtyCanvas(true, true);
+  graph.setDirtyCanvas(true, true);
 }
 
 /** What the two host editors hand their pre-stage pill. */
 const preStageControls = (node) => ({
   active: () => !!findPreStage(node),
-  toggle: () => {
-    togglePreStage(node);
-    // The pill spawns or removes a whole node, and fullscreen hosts the pair in
-    // two columns — so the editor has to be told the second one arrived. A frame
-    // later: the new node is not in the graph yet, and the scan that finds it
-    // reads the graph.
-    requestAnimationFrame(() => remountFullscreen(node));
-  },
+  toggle: () => togglePreStage(node),
+  park: () => parkPreStage(node),
 });
 
 /** What the PreStage's result chips resolve at click time: the peer body and
@@ -253,6 +319,14 @@ const peerOf = (node) => () => {
   return {
     label: peer.title || peer.comfyClass,
     sheetCast: () => sheetCastChoices(body.timeline),
+    sheetReferences: () => {
+      const assets = new Map(S.castAssets(body.timeline).filter(asset => asset.kind === "image"
+        && asset.enabled !== false && asset.filename).map(asset => [asset.handle, asset]));
+      return (body.timeline.subjects ?? []).flatMap(subject => (subject.from ?? []).flatMap(handle => {
+        const asset = assets.get(handle);
+        return asset ? [{ path: asset.filename, crop: asset.crop, label: `@${subject.handle} · ${handle}` }] : [];
+      }));
+    },
     attachSheet: (request) => {
       const current = nodeById(node.graph, node.mmcBody?.state?.peer);
       if (current !== peer || current?.mmcBody !== body || !body.timeline) {
@@ -264,10 +338,7 @@ const peerOf = (node) => () => {
     },
     attach: (role, filename) => {
       body.attachFromPreStage({ role, filename });
-      // The hand-off is the reason the pair exists, so it is also where the
-      // simple view's card should go: the still is made, and what it was made
-      // for now has it. Ignored by the desk, which shows both at once.
-      stepToShot();
+      revealVideoWorkspace(peer);
     },
   };
 };
@@ -355,6 +426,130 @@ function collectSampling(node) {
 }
 
 /** Shared setup: hide the blob, mount a DOM body, give the node room. */
+function saveNodeTranslations(node, body) {
+  if (!body?.timeline) return;
+  const saved = captureTranslationData(body.timeline);
+  node.properties ??= {};
+  if (saved) node.properties[TRANSLATION_PROPERTY] = saved;
+  else delete node.properties[TRANSLATION_PROPERTY];
+}
+
+function restoreNodeTranslations(node, body) {
+  if (!body?.timeline) return;
+  restoreTranslationData(body.timeline, node.properties?.[TRANSLATION_PROPERTY]);
+}
+
+function keepPreStageSize(node, size = node.size) {
+  const [minWidth, minHeight] = MIN_SIZE[PRESTAGE];
+  const width = Math.max(size?.[0] ?? 0, minWidth);
+  const height = Math.max(size?.[1] ?? 0, minHeight);
+  if (node.size?.[0] !== width || node.size?.[1] !== height) node.size = [width, height];
+}
+
+function watchProjectPickerSize(node, body, host, minWidth, minHeight) {
+  const landing = body.project.landing;
+  const inGraphPicker = () => body.projectLanding && body.root.parentElement === host
+    && landing.parentElement === body.root;
+  let widgetHeight = 200;
+  let frame = null;
+  let vueNode = null;
+  let restoreVueWidth;
+  let disposed = false;
+  const computeSize = node.computeSize;
+  if (computeSize) node.computeSize = function (...args) {
+    const size = computeSize.apply(this, args);
+    if (inGraphPicker()) {
+      size[0] = Math.max(size[0], minWidth);
+      size[1] = Math.max(size[1], minHeight, widgetHeight);
+    }
+    return size;
+  };
+  const minimum = () => node.computeSize?.() ?? [minWidth, Math.max(minHeight, widgetHeight)];
+  const clamped = size => {
+    const [width, height] = minimum();
+    return [Math.max(size[0], width), Math.max(size[1], height)];
+  };
+  const changed = size => size[0] !== node.size[0] || size[1] !== node.size[1];
+  const resizeNode = size => {
+    if (node.setSize) node.setSize(size);
+    else node.size = size;
+    node.graph.setDirtyCanvas(true, true);
+  };
+
+  function syncVueWidth(active) {
+    const element = active ? host.closest(".lg-node[data-node-id]") : null;
+    if (element === vueNode) return;
+    restoreVueWidth?.();
+    restoreVueWidth = null;
+    vueNode = element;
+    if (!element) return;
+    // Vue drag reads the node's inline minimum rather than computeSize().
+    const previous = element.style.getPropertyValue("min-width");
+    const priority = element.style.getPropertyPriority("min-width");
+    const value = `${Math.max(minWidth, parseFloat(getComputedStyle(element).minWidth) || 0)}px`;
+    element.style.setProperty("min-width", value, priority);
+    restoreVueWidth = () => {
+      if (element.style.getPropertyValue("min-width") === value
+          && element.style.getPropertyPriority("min-width") === priority) {
+        if (previous) element.style.setProperty("min-width", previous, priority);
+        else element.style.removeProperty("min-width");
+      }
+    };
+  }
+
+  function schedule() {
+    if (disposed || frame !== null) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      const active = inGraphPicker() && node.graph && host.isConnected && !node.flags?.collapsed;
+      syncVueWidth(active);
+      if (!active || !landing.offsetWidth) return;
+      // Loading can restore a width below the floor. Let the grid wrap at the
+      // corrected width before its height can grow the node.
+      const sizeAtOldWidth = clamped(node.size);
+      if (sizeAtOldWidth[0] !== node.size[0]) {
+        resizeNode(sizeAtOldWidth);
+        schedule();
+        return;
+      }
+      // The landing has its own height at this width, independent of the space
+      // the node was given. Read unscaled CSS pixels even when the canvas zooms.
+      const style = getComputedStyle(body.root);
+      widgetHeight = Math.max(200, Math.ceil(landing.offsetHeight
+        + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)));
+      const size = clamped(node.size);
+      if (changed(size)) resizeNode(size);
+    });
+  }
+  const resized = node.onResize;
+  node.onResize = function (size) {
+    if (inGraphPicker() && !node.flags?.collapsed) {
+      const valid = clamped(size);
+      if (valid[0] !== size[0] || valid[1] !== size[1]) this.size = valid;
+    }
+    resized?.call(this, this.size);
+    schedule();
+  };
+  const observer = typeof ResizeObserver === "function" ? new ResizeObserver(schedule) : null;
+  observer?.observe(host);
+  observer?.observe(landing);
+  const mounts = typeof MutationObserver === "function" ? new MutationObserver(schedule) : null;
+  mounts?.observe(host, { childList: true });
+  mounts?.observe(body.root, { childList: true });
+  schedule();
+  return {
+    schedule,
+    widgetHeight: () => inGraphPicker() ? widgetHeight : 200,
+    dispose() {
+      disposed = true;
+      observer?.disconnect();
+      mounts?.disconnect();
+      if (frame !== null) cancelAnimationFrame(frame);
+      syncVueWidth(false);
+    },
+  };
+}
+
 function attach(node, build) {
   installStyles();
   const widget = node.widgets?.find((w) => w.name === WIDGET[node.comfyClass]);
@@ -366,6 +561,225 @@ function attach(node, build) {
   requestAnimationFrame(() => hideWidget(widget));
 
   const body = build(widget, PIECE.includes(node.comfyClass) ? () => runtimeKey(node) : null);
+  let projectPickerSize;
+  if (PIECE.includes(node.comfyClass)) {
+    restoreNodeTranslations(node, body);
+    const restoreDirector = () => {
+      const job = node.properties?.[PROJECT_DIRECTOR];
+      body.hybridDirectorJob = job?.id && job.signature && job.project_id && job.project_id === node.properties?.[PROJECT_BINDING]?.id
+        ? { ...job } : null;
+    };
+    restoreDirector();
+    // Core's graphToPrompt reads serializeValue. The workflow serializer also
+    // calls it, so onSerialize below restores authored values in saved graphs.
+    const captureRender = () => ({
+      piece: JSON.parse(widget.serializeValue()),
+      widgets: Object.fromEntries(Object.entries(body.widgets).map(([key, value]) => [key, value.value])),
+    });
+    const captureProject = () => ({
+      director_job: body.hybridDirectorJob ?? null,
+      sampling_widgets: captureSeedWidgets(body.widgets),
+      timeline: JSON.parse(S.serializeTimeline(body.timeline, { runtime: false })),
+      translations: captureTranslationData(body.timeline),
+      prestage: capturePreStageSnapshot(findPreStage(node)) ?? node.properties?.[STASH] ?? null,
+    });
+    const hasSavedWork = () => !!node.properties?.[PROJECT_BINDING] || hasProjectWork(captureProject());
+    body.project = new ProjectEditor({
+      openTimeline: () => body.open(),
+      beforeHome: () => pendingPreStageSubmit(node),
+      onHome: ({ leaveFullscreen = false } = {}) => {
+        body.timelineView?.close();
+        body.timelineView = null;
+        body.preStage?.park();
+        body.projectLanding = true;
+        showProjectVideo(body.stage, body.project.session.current?.id, false);
+        body.render();
+        if (leaveFullscreen && fullscreenNode() === node) closeFullscreen();
+        else remountFullscreen(node);
+        projectPickerSize?.schedule();
+        return body.project.showLanding();
+      },
+      onEnter: ({ newProject = false } = {}) => {
+        if (newProject) body.face?.pin(true);
+        showProjectVideo(body.stage, body.project.session.current?.id, true);
+        const entering = openFullscreen(node, { enterProject: true });
+        if (entering) return entering.then(() => body.adoptWeights());
+        body.adoptWeights();
+      },
+      capture: captureProject,
+      apply: (snapshot, { history = false } = {}) => {
+        const parked = parkedPreStages.get(node);
+        if (parked && parked.project !== body.project.session.current?.id) discardParkedPreStage(node);
+        const restoreScroll = history && body.timelineView?.overlay?.isConnected
+          ? body.timelineView.stripHost?.scrollLeft : null;
+        const restorePromptWorkbench = history && body.timelineView?.promptWorkbench?.isOpen();
+        const restoreReel = history && body.timelineView?.overlay?.isConnected
+          ? body.timelineView.snapshotReelView?.() : null;
+        body.timelineView?.close();
+        body.timelineView = null;
+        body.dropFaceEditor();
+        clearRuntimePrompts(body.timeline);
+        body.timeline = S.parseTimeline(JSON.stringify(snapshot.timeline));
+        body.hybridDirectorJob = snapshot.director_job ?? null;
+        restoreSeedWidgets(body.widgets, snapshot.sampling_widgets);
+        S.ensureCardIds(body.timeline);
+        restoreTranslationData(body.timeline, snapshot.translations);
+        node.properties ??= {};
+        if (snapshot.prestage) node.properties[STASH] = snapshot.prestage;
+        else delete node.properties[STASH];
+        const pre = findPreStage(node);
+        if (pre?.mmcBody) {
+          if (!snapshot.prestage) restoreSeedWidgets(pre.mmcBody.samplingWidgets, freshSeedWidgets());
+          restorePreStageSnapshot(pre, snapshot.prestage, node.id);
+          pre.mmcBody.commit();
+        }
+        body.write(S.serializeTimeline(body.timeline));
+        body.render();
+        if (Number.isFinite(restoreScroll)) body.open({ restoreScroll, restorePromptWorkbench, restoreReel });
+      },
+      readBinding: () => node.properties?.[PROJECT_BINDING],
+      writeBinding: binding => {
+        node.properties ??= {};
+        node.properties[PROJECT_BINDING] = binding;
+        if (!body.projectLanding && body.stage?.projectVideoScope?.id !== (binding?.id ?? null)) {
+          showProjectVideo(body.stage, binding?.id, true);
+        }
+        node.graph?.setDirtyCanvas(true, true);
+      },
+      empty: () => !hasSavedWork(),
+      hybrid: () => openHybridOptions({
+        owner: () => body.project.disposed ? null : body.timeline,
+        read: () => body.timeline.hybrid_windows,
+        write: mode => {
+          if (mode) body.timeline.hybrid_windows = mode;
+          else delete body.timeline.hybrid_windows;
+          body.commit();
+        },
+        capture: captureRender,
+        prepareDirector: async () => {
+          if (body.widgets.control_after_generate?.value && body.widgets.control_after_generate.value !== "fixed") {
+            throw new Error(t("Use a fixed seed for Window Director"));
+          }
+          const id = await body.project.ensureProjectForMedia();
+          if (!id) throw new Error(t("Save the current work as a project to use Window Director"));
+          return id;
+        },
+        director: async (plan, action, window, id, check) => {
+          if (action === "rewind" && (!Number.isInteger(window) || window < 1 || window > plan.windows.length)) {
+            throw new Error(t("Choose a valid window number"));
+          }
+          if (id !== body.project.session.current?.id) throw new Error(t("The timeline changed. Try this action again."));
+          if (body.hybridSubmission) throw new Error(t("Window Director is already submitting an action"));
+          check();
+          const submission = body.hybridSubmission = { owner: body.timeline };
+          let unwatch;
+          try {
+            let job = body.hybridDirectorJob;
+            if (job?.project_id !== id || job.signature !== plan.signature) {
+              if (action !== "reroll") throw new Error(t("Render the first window before continuing"));
+              job = body.hybridDirectorJob = { project_id: id, id: projectUuid(), signature: plan.signature, submitted: false };
+              body.project.observe({ system: true });
+            }
+            // Older workflows saved a job without this flag. Only a known,
+            // prepared first window needs a receipt before Approve or Blend.
+            if (job.submitted === false && action !== "reroll") throw new Error(t("Render the first window before continuing"));
+            const session = body.project.session;
+            if (session.draft && ["failed", "local"].includes(session.status)) await session.flush();
+            await body.project.settle();
+            check();
+            if (body.hybridDirectorJob !== job || session.current?.id !== id) throw new Error(t("The timeline changed. Try this action again."));
+            if (session.status !== "saved") throw new Error(t("Could not save edits"));
+            const request = { job_id: job.id, signature: job.signature, action, request_id: projectUuid(),
+              ...(action === "rewind" ? { window } : {}) };
+            submission.job = job;
+            submission.request = request;
+            let accepted = false;
+            unwatch = watchSubmittedPrompts((output, targets) => Object.entries(output ?? {}).some(([key, entry]) => {
+              if ((targets.length && !targets.includes(key)) || !PIECE.includes(entry?.class_type)) return false;
+              const raw = entry.inputs?.[WIDGET[entry.class_type]];
+              if (typeof raw !== "string") return false;
+              try { return JSON.parse(raw).hybrid_director_action?.request_id === request.request_id; }
+              catch { return false; }
+            }), () => {
+              accepted = true;
+              if (job.submitted === false && body.timeline === submission.owner && body.hybridDirectorJob === job
+                  && !body.project.disposed && session.current?.id === id) {
+                body.hybridDirectorJob = { ...job, submitted: true };
+                body.project.observe({ system: true });
+              }
+            });
+            await app.queuePrompt(0, 1, [String(node.id)]);
+            if (!accepted) throw new Error(t("the render was refused"));
+            if (!body.project.disposed && body.timeline === submission.owner && session.current?.id === id) {
+              try {
+                await body.project.settle();
+                if (session.current?.id === id && session.status !== "saved") throw new Error();
+              } catch {
+                throw new Error("Render queued. Retry saving the project to keep the job record.");
+              }
+            }
+          } finally {
+            unwatch?.();
+            if (body.hybridSubmission === submission) body.hybridSubmission = null;
+          }
+        },
+      }),
+    });
+    showProjectVideo(body.stage, null, false);
+    setProjectOwner(body.root, body.project);
+    body.project.legacy = !node.properties?.[PROJECT_BINDING] && hasSavedWork();
+    body.render();
+    requestAnimationFrame(() => {
+      if (body.projectLanding && !body.destroyed) body.project.showLanding();
+    });
+    body.root.addEventListener("keydown", event => body.project.replay(event));
+    widget.serializeValue = () => {
+      const raw = S.serializeTimelineForGeneration(body.timeline);
+      const id = body.project.session.current?.id;
+      const submission = body.hybridSubmission;
+      const request = submission && submission.owner === body.timeline && submission.job === body.hybridDirectorJob
+        && submission.job?.project_id === id ? submission.request : null;
+      return id ? JSON.stringify({ ...JSON.parse(raw), project_id: id,
+        ...(request ? { hybrid_director_action: request } : {}),
+      }) : raw;
+    };
+    const serialize = node.onSerialize;
+    node.onSerialize = function (saved) {
+      serialize?.apply(this, arguments);
+      saveNodeTranslations(node, body);
+      saved.properties ??= {};
+      const director = body.hybridDirectorJob;
+      if (director && director.project_id === body.project.session.current?.id) {
+        saved.properties[PROJECT_DIRECTOR] = { ...director };
+      } else delete saved.properties[PROJECT_DIRECTOR];
+      const sidecar = node.properties?.[TRANSLATION_PROPERTY];
+      if (sidecar) saved.properties[TRANSLATION_PROPERTY] = JSON.parse(JSON.stringify(sidecar));
+      else delete saved.properties[TRANSLATION_PROPERTY];
+      const index = node.widgets?.indexOf(widget);
+      const source = S.serializeTimeline(body.timeline);
+      if (index >= 0 && Array.isArray(saved.widgets_values)) {
+        saved.widgets_values[index] = source;
+      }
+      if (saved.widgets_values_named && typeof saved.widgets_values_named === "object") {
+        saved.widgets_values_named[widget.name] = source;
+      }
+    };
+    const reload = body.reload;
+    if (reload) body.reload = function () {
+      const saved = node.properties?.[TRANSLATION_PROPERTY];
+      const sidecar = saved ? JSON.parse(JSON.stringify(saved)) : null;
+      const result = reload.apply(this, arguments);
+      restoreDirector();
+      restoreTranslationData(body.timeline, sidecar);
+      saveNodeTranslations(node, body);
+      body.project.legacy = !node.properties?.[PROJECT_BINDING] && hasSavedWork();
+      body.project.reset();
+      body.render?.();
+      if (body.projectLanding) body.project.showLanding();
+      projectPickerSize?.schedule();
+      return result;
+    };
+  }
   // The DOM widget writes left/top/width/height straight onto the element it is
   // handed, every frame. The body has to be able to leave the node — the
   // fullscreen editor hosts this very element (fullscreen.js) — so what the
@@ -379,26 +793,44 @@ function attach(node, build) {
   // it, the wheel is ours whenever the focus is somewhere in the body (the
   // same deal the stock textarea widget gets), which is what lets the well
   // scroll a rewrite that outgrew the face.
+  const preStage = node.comfyClass === PRESTAGE;
   const host = el("div", { class: "mmc-widget-host", "data-capture-wheel": "true" }, [body.root]);
+  // The saved widget is populated after creation. Keep the graph host out of
+  // sight until loadedGraphNode knows whether this stage belongs to a project.
+  if (preStage && (app.configuringGraph || body.state?.peer != null)) host.hidden = true;
   node.mmcHost = host;
   // The sampler row reads UI preferences (the shift pills' visibility) from the
   // settings cache, which is empty until the server first answers. Prime it —
   // fetched once, ever — and repaint this body when the answer lands, so a node
   // drawn before the reply shows the row the settings actually ask for.
   primeSettings(() => body.render?.());
-  node.addDOMWidget("mmc_ui", "MMC_CREATOR", host, {
+  const [minWidth, minHeight] = MIN_SIZE[node.comfyClass];
+  const domWidget = node.addDOMWidget("mmc_ui", "MMC_CREATOR", host, {
     serialize: false,
     hideOnZoom: false,
-    getMinHeight: () => 200,
+    getMinHeight: () => preStage ? minHeight : projectPickerSize?.widgetHeight() ?? 200,
   });
-  const [minWidth, minHeight] = MIN_SIZE[node.comfyClass];
   node.size = [Math.max(node.size?.[0] ?? 0, minWidth), Math.max(node.size?.[1] ?? 0, minHeight)];
+  if (body.project) projectPickerSize = watchProjectPickerSize(node, body, host, minWidth, minHeight);
+  if (preStage) {
+    const layoutSize = domWidget?.computeLayoutSize;
+    if (layoutSize) domWidget.computeLayoutSize = function () {
+      const size = layoutSize.apply(this, arguments);
+      return this.type === "hidden" ? size : { ...size, minWidth };
+    };
+    const resized = node.onResize;
+    node.onResize = function (size) {
+      keepPreStageSize(this, size);
+      resized?.call(this, this.size);
+    };
+  }
 
   // The picture lives beside the node, not in it: the body builds the stage
   // (it owns the gallery), and the satellite floats it at the node's right
   // edge, absent until a render gives it something to be.
   const satellite = body.stage
-    ? new Satellite({ node, stage: body.stage, side: SIDE[node.comfyClass] ?? "right" })
+    ? new Satellite({ node, stage: body.stage, side: SIDE[node.comfyClass] ?? "right",
+      graphPreview: preStage ? () => body.state?.peer == null || hasPreStageLinks(node) : undefined })
     : null;
   // On the body rather than local: the fullscreen editor has to dock it, and
   // the body is what it is given.
@@ -411,10 +843,16 @@ function attach(node, build) {
   const removed = node.onRemoved;
   node.onRemoved = function () {
     removed?.apply(this, arguments);
+    if (parkingPreStages.has(this)) return;
+    projectPickerSize?.dispose();
     // Deleting the piece the editor is showing closes it: there is no node left
     // to put the body back into, and a shell around a destroyed body is a blank
     // screen with no way out but the keybinding.
-    if (fullscreenNode() === node) closeFullscreen();
+    if (fullscreenNode() === node) {
+      body.preStage?.park();
+      closeFullscreen({ restoreChooser: false });
+    }
+    if (!preStage) discardParkedPreStage(node);
     body.destroy?.();
     satellite?.destroy();
   };
@@ -474,6 +912,9 @@ app.registerExtension({
     // One hook for the whole canvas, installed once — every node's seed row
     // reads out of the same memory.
     rememberQueuedSeeds();
+    // Any tab draws the forge's mannequins, so the CLI can pose without the
+    // bench open (creator/forge/pose.py).
+    listenForPoseJobs();
   },
 
   beforeLoadGraph() { pendingRuntimeScopes.clear(); },
@@ -485,10 +926,14 @@ app.registerExtension({
         read: () => widget.value,
         write: (raw) => {
           widget.value = raw;
+          saveNodeTranslations(node, node.mmcBody);
           node.graph?.setDirtyCanvas(true, true);
         },
         widgets: collectSampling(node),
-        onWidgetChange: () => node.graph?.setDirtyCanvas(true, true),
+        onWidgetChange: () => {
+          node.graph?.setDirtyCanvas(true, true);
+          node.mmcBody?.project?.observe();
+        },
         // Read late rather than captured: a node pasted from the clipboard is
         // renumbered after it is built, and the stage matches previews by id.
         nodeId: () => node.id,
@@ -496,12 +941,18 @@ app.registerExtension({
         preStage: preStageControls(node),
         face: faceControls(node),
         sections: sectionControls(node),
-        // Deferred a frame for the same reason the setting's path is: this runs
-        // before the node is in the graph, and the editor scans the graph for
-        // the piece and its PreStage.
-        fullscreen: () => requestAnimationFrame(() => openFullscreen(node)),
-        tools: () => requestAnimationFrame(() => openFullscreenTools(node)),
+        projectLanding: true,
+        tools: (options) => {
+          const owner = node.mmcBody;
+          requestAnimationFrame(() => {
+            if (owner && !owner.destroyed && node.mmcBody === owner) openFullscreenTools(node, options);
+            else options?.onClose?.();
+          });
+        },
       }));
+      if (node.mmcBody && node.comfyClass === CREATOR && !app.configuringGraph) {
+        node.size = [...NEW_CREATOR_SIZE];
+      }
       // Deferred a frame: `nodeCreated` runs before the node is in the graph
       // and before a pasted one is renumbered, and the editor scans the graph
       // for the piece and its PreStage.
@@ -520,21 +971,35 @@ app.registerExtension({
           onCommit: () => {
             widget.value = S.serializePreStage(body?.state ?? state);
             node.graph?.setDirtyCanvas(true, true);
+            const peer = nodeById(node.graph, (body?.state ?? state).peer);
+            peer?.mmcBody?.project?.observe();
+          },
+          onSheetCommit: group => {
+            const peer = nodeById(node.graph, (body?.state ?? state).peer);
+            if (peer) stashPreStage(peer, node);
+            node.graph?.setDirtyCanvas(true, true);
+            peer?.mmcBody?.project?.observe({ group });
           },
           samplingWidgets: collectSampling(node),
-          onWidgetChange: () => node.graph?.setDirtyCanvas(true, true),
+          onWidgetChange: () => {
+            node.graph?.setDirtyCanvas(true, true);
+            const peer = nodeById(node.graph, (body?.state ?? state).peer);
+            peer?.mmcBody?.project?.observe();
+          },
           nodeId: () => node.id,
           peer: peerOf(node),
         });
         return body;
       });
+      if (node.mmcBody) setProjectOwner(node.mmcBody.root,
+        () => nodeById(node.graph, node.mmcBody?.state?.peer)?.mmcBody?.project ?? null);
       // Deleting the node by hand is closing it too: mirror the blob into the
       // mother's stash on the way out, same as the pill. Guarded — during a
       // whole-graph teardown the peer may already be gone, and then there is
       // nothing to stash onto (the saved workflow keeps its own copy anyway).
       const removed = node.onRemoved;
       node.onRemoved = function () {
-        stashPreStage(nodeById(node.graph, node.mmcBody?.state?.peer), node);
+        if (!parkingPreStages.has(node)) stashPreStage(nodeById(node.graph, node.mmcBody?.state?.peer), node);
         removed?.apply(this, arguments);
       };
     }
@@ -555,35 +1020,58 @@ app.registerExtension({
       }
     }
     if (node.comfyClass === PRESTAGE) {
+      keepPreStageSize(node);
       const widget = node.widgets?.find((w) => w.name === WIDGET[PRESTAGE]);
       // The sampler row moved off the widgets into the blob; this is where a
       // pre-stage saved before that crosses over. Here rather than in
       // `nodeCreated` because widget values are assigned after it, which is the
       // same reason this hook exists at all. See `sampling.adopted`.
-      const carried = adopted(widget.value, collectSampling(node),
-                              S.parsePreStage, S.serializePreStage);
-      if (carried) widget.value = carried;
-      const state = S.parsePreStage(widget.value);
-      body.onCommit = () => {
-        widget.value = S.serializePreStage(state);
-        node.graph?.setDirtyCanvas(true, true);
-      };
+      let state = S.parsePreStage(widget.value);
+      // Families with a dedicated PreStage row never read the old video still
+      // or static Krea widgets. Saved values in the blob are already parsed.
+      if (!S.preStageSampling(state.arch)) {
+        const carried = adopted(widget.value, body.samplingWidgets,
+                                S.parsePreStage, S.serializePreStage);
+        if (carried) {
+          widget.value = carried;
+          state = S.parsePreStage(carried);
+        }
+      }
       body.setState(state);
+      const paired = state.peer != null && PIECE.includes(nodeById(node.graph, state.peer)?.comfyClass);
+      if (node.mmcHost) node.mmcHost.hidden = paired && !hasPreStageLinks(node);
     } else {
       body.reload();
     }
+  },
+
+  afterConfigureGraph() {
+    // Normalize before ComfyUI serializes the just-loaded graph for the tab.
+    parkLandingPreStages((app.rootGraph ?? app.graph)?._nodes);
   },
 
   afterLoadGraph() {
     const scope = activeRuntimeScope();
     const nodes = new Set([...pendingRuntimeScopes, ...((app.rootGraph ?? app.graph)?._nodes ?? [])]);
     pendingRuntimeScopes.clear();
+    parkLandingPreStages(nodes);
     for (const node of nodes) {
       if (!PIECE.includes(node.comfyClass)) continue;
       runtimeScopes.set(node, scope);
       runtimeKey(node);
       const stage = node.mmcBody?.stage;
       if (!stage || node.mmcBody.destroyed) continue;
+      // Rebase after both nodes were configured, including a bound project
+      // whose history was captured before the PreStage widget was loaded.
+      const project = node.mmcBody.project;
+      if (project && (node.mmcBody.projectLanding || !project.session.current)) {
+        project.history.reset(project.capture());
+        if (!project.session.current) {
+          project.legacy = !project.empty();
+          project.render();
+          if (node.mmcBody.projectLanding) project.showLanding();
+        }
+      }
       stage.restoreRuntimeState({ onlyIfIdle: true });
       stage.replayRuntimeEvents();
       stage.render();
@@ -593,15 +1081,15 @@ app.registerExtension({
   },
 
   beforeRegisterNodeDef(nodeType, nodeData) {
+    if (CATALOG_HELPERS.has(nodeData.name)) nodeData.dev_only = true;
     const name = WIDGET[nodeData.name];
     if (!name) return;
     const original = nodeType.prototype.getExtraMenuOptions;
     nodeType.prototype.getExtraMenuOptions = function (canvas, options) {
       original?.apply(this, arguments);
       // The second way into the shell, and the idiomatic one: a node action
-      // belongs on the node's own menu. The face carries the first — a rail tile
-      // on a shot, a pill on a strip — and Ctrl+Shift+M has always been the
-      // third. Only the pieces: the shell opens on a Creator or a Timeline, and
+      // belongs on the node's own menu, alongside the Ctrl+Shift+M shortcut.
+      // Only the pieces: the shell opens on a Creator or a Timeline, and
       // a PreStage is drawn beside one rather than instead of it.
       if (PIECE.includes(nodeData.name)) {
         options.push({

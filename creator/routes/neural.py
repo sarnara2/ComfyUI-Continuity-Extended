@@ -121,7 +121,7 @@ async def neural_of(request):
     error. It is an ordinary file that simply has no other version, and the
     surface that asked has something else to offer it.
     """
-    path = assets.input_path(request)
+    path = await asyncio.to_thread(assets.input_path, request)
     if path is None:
         return web.json_response({"error": "not in the input or output folder"}, status=404)
     loop = asyncio.get_running_loop()

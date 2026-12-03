@@ -1,4 +1,5 @@
 import { el, icon, mountOverlay } from "./dom.js";
+import { personalPromptControl, personalPromptField } from "./personal-prompt-field.js";
 import { t } from "./i18n.js";
 import { BUILTIN_CAST_PRESETS, BUILTIN_PIECE_REFERENCE_PRESETS, CAST_PRESET_CATEGORIES, matchesCastPreset } from "./cast-preset-data.js";
 import { loadCastPresetPrefs, saveCastPresetPrefs } from "./cast-preset-store.js";
@@ -6,7 +7,7 @@ import { loadCastPresetPrefs, saveCastPresetPrefs } from "./cast-preset-store.js
 function trapTab(event, dialog) {
   if (event.key !== "Tab") return;
   const controls = [...dialog.querySelectorAll(
-    'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex="0"]',
+    'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [contenteditable="true"], [tabindex="0"]',
   )].filter((node) => node.getClientRects().length);
   const first = controls[0], last = controls.at(-1);
   if (!first) { event.preventDefault(); dialog.focus(); return; }
@@ -268,7 +269,8 @@ export function openCastPresets({ field, title, getValue, onApply, onAction, ret
       (editRow?.querySelector(".mmc-cp-edit") ?? addButton).focus();
     };
     const label = el("input", { name: "label", class: "mmc-cp-form-input", required: true, autocomplete: "off" });
-    const text = el("textarea", { name: "text", class: "mmc-cp-form-input mmc-cp-form-text", rows: 5, required: true });
+    const text = personalPromptField(existing?.text, null, { className: "mmc-cp-form-input mmc-cp-form-text",
+      rows: 3, plainValue: true, ariaLabel: t("English text to append") });
     const keywords = el("input", {
       name: "keywords", class: "mmc-cp-form-input", placeholder: t("Optional: Korean or English keywords"), autocomplete: "off",
     });
@@ -277,7 +279,6 @@ export function openCastPresets({ field, title, getValue, onApply, onAction, ret
       (value) => el("option", { value, text: categoryOf(value) }),
     ));
     label.value = existing?.label ?? "";
-    text.value = existing?.text ?? "";
     keywords.value = Array.isArray(existing?.keywords) ? existing.keywords.join(", ") : existing?.keywords ?? "";
     categoryInput.value = existing?.category ?? "custom";
     const message = el("div", { class: "mmc-cp-custom-status", role: "status", "aria-live": "polite" });
@@ -321,7 +322,7 @@ export function openCastPresets({ field, title, getValue, onApply, onAction, ret
     } }, [
       el("div", { class: "mmc-cp-form-group" }, [
         el("label", { class: "mmc-cp-form-row" }, [el("span", { text: t("Display name") }), label]),
-        el("label", { class: "mmc-cp-form-row" }, [el("span", { text: t("English text to append") }), text]),
+        el("div", { class: "mmc-cp-form-row" }, [el("span", { text: t("English text to append") }), personalPromptControl(text)]),
       ]),
       el("p", { class: "mmc-cp-note", text: t("English text is inserted as written; it is not automatically translated.") }),
       el("div", { class: "mmc-cp-form-group" }, [

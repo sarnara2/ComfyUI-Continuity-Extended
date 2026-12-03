@@ -209,6 +209,8 @@ class Trim {
         root: this.root,
         media: this.media,
         at: () => this.media.currentTime || 0,
+        duration: () => this.duration,
+        value: () => this.value(),
         destroy: () => this.close(null),
       };
     }
@@ -318,6 +320,7 @@ class Trim {
     // playhead and the seeks are actually addressing.
     this.setDuration(Number.isFinite(this.media.duration) ? this.media.duration : 0);
     this.status = null;
+    if (this.options.initialSeek && this.start > 0) this.seek(this.start, { pause: true });
     this.changed();
   }
 

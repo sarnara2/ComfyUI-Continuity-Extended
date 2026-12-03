@@ -47,11 +47,12 @@ no LoRA at all.
 """
 
 import logging
-import os
+from threading import Lock
 
 import folder_paths
 
-from .compile import active_loras
+from .compile import active_loras, lora_strength
+from . import file_identity, lora_diagnostics
 from .families import registry
 
 LOG = logging.getLogger("continuity")
@@ -60,7 +61,8 @@ LOG = logging.getLogger("continuity")
 # is only so re-queueing the same graph does not re-read from disk.
 MAX_CACHED = 2
 
-_CACHE = {}   # (path, mtime) -> state dict
+_CACHE = {}   # path -> (file version, state dict)
+_CACHE_LOCK = Lock()
 
 
 def resolve(name):
@@ -73,13 +75,21 @@ def resolve(name):
 def _load(path):
     import comfy.utils
 
-    key = (path, os.path.getmtime(path))
-    weights = _CACHE.get(key)
-    if weights is None:
-        while len(_CACHE) >= MAX_CACHED:
+    with _CACHE_LOCK:
+        with open(path, "rb") as stream:
+            version = file_identity.weight_cache_stamp(stream)
+        cached = _CACHE.get(path)
+        if version is not None and cached is not None and cached[0] == version:
+            return cached[1]
+        _CACHE.pop(path, None)
+        if len(_CACHE) >= MAX_CACHED:
             _CACHE.pop(next(iter(_CACHE)))
         weights = comfy.utils.load_torch_file(path, safe_load=True)
-        _CACHE[key] = weights
+        if version is not None:
+            with open(path, "rb") as stream:
+                if file_identity.weight_cache_stamp(stream) != version:
+                    raise file_identity.FileChangedError(f"LoRA changed while loading: {path}")
+            _CACHE[path] = (version, weights)
     return weights
 
 
@@ -102,10 +112,10 @@ def stack(entries, target, without="", family=registry.DEFAULT_VIDEO):
         if without and entry["name"] == without:
             continue
         path = resolve(entry["name"])
+        scales = modality(entry)
         row = {"name": entry["name"], "path": path,
                "strength": float(entry.get("strength", 1.0)),
                "weights": _load(path), "row": len(rows) + 1}
-        scales = modality(entry)
         if scales:
             row["modality"] = scales
         rows.append(row)
@@ -132,10 +142,7 @@ def modality(entry):
     them. `video` and `text` stay at 1.0: what is being turned down is the
     LoRA's hold on the soundtrack, not its hold on the picture.
     """
-    try:
-        audio = float(entry.get("audio", 1.0))
-    except (TypeError, ValueError):
-        raise ValueError(f"LoRA {entry.get('name')}: audio must be a number")
+    audio = lora_strength(entry, "audio")
     if audio == 1.0:
         return None
     return {"video": 1.0, "text": 1.0, "audio": max(0.0, min(1.0, audio))}
@@ -159,27 +166,25 @@ def apply(model, entries, target, without="", family=registry.DEFAULT_VIDEO, loa
     if not rows:
         return model
     if (loader or registry.LORA_STACK.get(family)) == "h3lora":
-        return _apply_h3(model, rows)
-    return _apply_core(model, rows)
+        return _apply_h3(model, rows, target)
+    return _apply_core(model, rows, target)
 
 
-def _apply_h3(model, rows):
+def _apply_h3(model, rows, target=""):
     """The vendored stack, in one call.
 
-    The report goes to the log rather than to the user: it is per-layer
-    accounting — what merged, what ran as a live branch, what the adaLN port
-    did, how far each file's real perturbation is from the strength it was given
-    — and the place to read that is the console, beside the load lines it
-    explains. What a *user* has to be told is said by raising.
+    The full report remains in the log. A bounded, tensor-free summary of the
+    actual accepted targets is available from the file's detail sheet.
     """
     from .h3lora import apply as h3lora
 
     patched, report = h3lora.apply_stack(model, rows)
+    lora_diagnostics.record(rows, report.rows, target, "h3lora", report.base)
     LOG.info("Continuity LoRAs:\n%s", report.text())
     return patched
 
 
-def _apply_core(model, rows):
+def _apply_core(model, rows, target="", *, adapt_keys=None):
     """ComfyUI's own loader, one file at a time — `LoraLoaderModelOnly` written
     out, so the already-loaded file is reused instead of read again.
 
@@ -197,13 +202,21 @@ def _apply_core(model, rows):
     import comfy.lora_convert
 
     patched = model
+    results = []
     for row in rows:
         key_map = comfy.lora.model_lora_keys_unet(patched.model, {})
-        loaded = comfy.lora.load_lora(comfy.lora_convert.convert_lora(row["weights"]),
-                                      key_map)
+        weights = comfy.lora_convert.convert_lora(row["weights"])
+        if adapt_keys is not None:
+            weights = adapt_keys(patched, key_map, weights)
+        loaded = comfy.lora.load_lora(weights, key_map)
         patched = patched.clone()
         placed = patched.add_patches(loaded, row["strength"])
+        if row.get("metadata"):
+            patched.set_attachments("lora_metadata", row["metadata"])
         if not placed:
+            lora_diagnostics.record([row], [{"name": row["name"], "status": "unmatched",
+                                            "merged": 0, "branched": 0, "configured": 0,
+                                            "rejected": len(loaded), "skipped": 0, "unmatched": 0}], target, "core")
             raise ValueError(
                 f"{row['name']} patched nothing: none of its keys belong to "
                 f"the transformer this piece renders with. It is a LoRA for "
@@ -211,4 +224,10 @@ def _apply_core(model, rows):
                 f"piece back to the family it was trained against.")
         LOG.info("Continuity LoRA: %s at %.2f — %d keys patched",
                  row["name"], row["strength"], len(set(placed)))
+        accepted = set(placed)
+        configs = sum(isinstance(loaded[key], tuple) and loaded[key][0] == "config" for key in accepted)
+        results.append({"name": row["name"], "status": "partial" if len(accepted) < len(loaded) else "applied",
+                        "merged": len(accepted) - configs, "configured": configs, "branched": 0,
+                        "rejected": len(loaded) - len(accepted), "skipped": 0, "unmatched": 0})
+    lora_diagnostics.record(rows, results, target, "core")
     return patched

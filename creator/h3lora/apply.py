@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import math
 from collections import OrderedDict
 
 import comfy.lora
@@ -18,6 +19,7 @@ from . import keymap
 from . import modality as modality_mod
 from . import pdd as pdd_mod
 from . import schedule as schedule_mod
+from . import sidecars as sidecar_mod
 
 LOG = logging.getLogger("h3.powerlorastack")
 
@@ -34,6 +36,9 @@ class StackReport:
         self.merged = 0
         self.branched = 0
         self.skipped = 0
+        self.rejected = 0
+        self.configured = 0
+        self.rows = []
         self.bank_bytes = 0
 
     def add(self, line: str):
@@ -49,6 +54,52 @@ def _module_weight(model_patcher, module_path: str):
     except Exception:
         return None
     return getattr(module, "weight", None)
+
+
+def _positive_int(value):
+    try:
+        return max(0, int(value))
+    except (TypeError, ValueError, OverflowError):
+        return 0
+
+
+def _head_geometry(patcher, diffusion_model, model_sd):
+    """Read H3's native head sizes without requiring Linear.out_features.
+
+    Quantized/custom heads and earlier object patches may expose only weights.
+    Read through the patcher first, then the unchanged state-dict paths; the
+    architecture's latent dimensions identify one head in a native PDD bank.
+    """
+    try:
+        final = patcher.get_model_object("diffusion_model.final_layer")
+    except (AttributeError, KeyError):
+        final = getattr(diffusion_model, "final_layer", None)
+
+    shapes = []
+    for name in ("video_out", "audio_out"):
+        path = f"diffusion_model.final_layer.{name}"
+        weight = _module_weight(patcher, path)
+        if weight is None:
+            weight = model_sd.get(path + ".weight")
+        shapes.append(tuple(getattr(weight, "shape", ())))
+    video, audio = shapes
+    video_rows = _positive_int(video[0]) if video else 0
+    video_dim = _positive_int(getattr(final, "video_dim", None))
+    if not video_dim:
+        latent_dim = _positive_int(getattr(diffusion_model, "latents_dim", None))
+        patch = getattr(diffusion_model, "patch_size", ())
+        if isinstance(patch, (tuple, list)) and patch:
+            video_dim = latent_dim * math.prod(_positive_int(value) for value in patch)
+    video_dim = video_dim or video_rows
+    native_intervals = (video_rows // video_dim
+                        if video_dim and video_rows and video_rows % video_dim == 0 else 1)
+    audio_dim = _positive_int(getattr(diffusion_model, "audio_latents_dim", None))
+    if not audio_dim and audio:
+        audio_dim = _positive_int(audio[0]) // native_intervals
+    hidden = _positive_int(getattr(diffusion_model, "hidden_size", None))
+    if not hidden and len(video) > 1:
+        hidden = _positive_int(video[-1])
+    return video_dim, audio_dim, hidden, native_intervals
 
 
 def _is_plain_lora(adapter) -> bool:
@@ -124,12 +175,14 @@ def apply_stack(model, entries, mode="auto", adaln_mode="auto", grid_path="",
     except Exception as exc:
         raise ValueError("H3 Power LoRA Stack requires a MiniMax H3 model") from exc
     target_dim, table = adaln_mod.read_target(diffusion_model)
+    video_dim, audio_dim, hidden, native_intervals = _head_geometry(patcher, diffusion_model, model_sd)
     if adaln_mode == "off":
         adaln_ctx = None
     else:
         if not grid_path:
             grid_path = adaln_mod.find_silu_grid()
-        adaln_ctx = adaln_mod.AdalnContext(target_dim, table, grid_path)
+        adaln_ctx = adaln_mod.AdalnContext(target_dim, table, grid_path,
+                                          sidecars=sidecar_mod.collect(model))
 
     mod_values = modality_mod.normalize_scales(modality)
     # MMC: an entry may carry its own `modality`, which overrides the stack's.
@@ -143,7 +196,8 @@ def apply_stack(model, entries, mode="auto", adaln_mode="auto", grid_path="",
     wanted = [v for v in [mod_values, *row_modality] if not modality_mod.is_identity(v)]
     mod_geom = modality_mod.geometry(diffusion_model) if wanted else None
 
-    report.add(f"base: {detect_quantization(patcher)}")
+    report.base = detect_quantization(patcher)
+    report.add(f"base: {report.base}")
     report.add(f"adaLN: {'curve' if table is not None else 'dense'} (input dim {target_dim})")
     if wanted and mod_geom is None:
         report.add("  ! adaLN modality control requested but this model's adaLN "
@@ -165,6 +219,8 @@ def apply_stack(model, entries, mode="auto", adaln_mode="auto", grid_path="",
         row_index = int(entry.get("row", fallback_row))
         name = entry.get("name") or entry["path"]
         strength = float(entry.get("strength", 1.0))
+        skipped_keys = []
+        pdd_ignored = False
         row_schedule = schedule_mod.resolve(schedule, row_index)
         # MMC: a caller that already holds the file hands it over rather than
         # naming it. `lora.py` keeps a small cache of these — they are ~700 MB
@@ -180,18 +236,30 @@ def apply_stack(model, entries, mode="auto", adaln_mode="auto", grid_path="",
         # Copied first because the caller's dict is the one it caches — the next
         # queue of the same graph would otherwise get a file with no bank in it.
         lora_sd = dict(lora_sd)
-        banks = pdd_mod.take_heads(lora_sd)
+        native_set_bank = native_intervals > 1 and any(
+            key.endswith(("final_layer.video_out.set_weight", "final_layer.audio_out.set_weight"))
+            for key in lora_sd)
+        # An already-banked checkpoint uses core's native head implementation.
+        # Leave its same-shaped .set_weight patches on that established path.
+        banks = None if native_set_bank else pdd_mod.take_heads(lora_sd, video_dim, audio_dim, hidden)
         if banks is not None:
             if pdd_mod.is_diffusers(lora_sd):
                 lora_sd = pdd_mod.convert_trunk(lora_sd)
-            if pdd_banks is None:
+            if native_intervals > 1:
+                report.add(f"  ! {name}'s parallel decoder is ignored: the checkpoint already contains PDD heads")
+                banks = None
+                pdd_ignored = True
+            elif pdd_banks is None:
                 pdd_banks, pdd_name = banks, name
             else:
                 report.add(f"  ! {name}'s parallel decoder is ignored: "
                            f"{pdd_name} already holds the output heads")
                 banks = None
+                pdd_ignored = True
 
         normalized, unmatched = keymap.normalize(lora_sd, index)
+        unmatched.extend(key for key in normalized if keymap.split_suffix(key)[1] is None
+                         and not key.endswith((".config", "adaln_t_table")))
         # MMC: cached on the file — see `gain.measure_state_dict`.
         measured = gain.measure_state_dict(normalized, name, path=entry.get("path", ""))
 
@@ -203,6 +271,7 @@ def apply_stack(model, entries, mode="auto", adaln_mode="auto", grid_path="",
             normalized, entry_modality, mod_geom)
         mod_note = modality_mod.describe(entry_modality, mod_stats)
         adaln_note = ""
+        stats = {"ported": 0, "rebased": 0, "skipped": 0, "ok": 0, "residual": None}
         if adaln_ctx is not None and target_dim:
             source_table = normalized.pop("adaln_t_table", None)
             normalized, stats = adaln_mod.port_adaln_pairs(
@@ -220,6 +289,22 @@ def apply_stack(model, entries, mode="auto", adaln_mode="auto", grid_path="",
 
         merge: dict = dict(loaded)
         branched_here = 0
+        # Full replacements must match the native target; PDD banks have
+        # already been separated above. Config patches are deliberately kept.
+        for key, patch in loaded.items():
+            if not isinstance(patch, tuple) or len(patch) < 2 or patch[0] not in {"set", "diff"} or not patch[1]:
+                continue
+            if not key.endswith((".weight", ".bias")):
+                continue
+            candidate = patch[1][0]
+            module = key.rsplit(".", 1)[0]
+            weight = _module_weight(patcher, module)
+            expected = tuple(weight.shape) if weight is not None else None
+            if key.endswith(".bias") and expected:
+                expected = (expected[0],)
+            if expected is None or not hasattr(candidate, "shape") or tuple(candidate.shape) != expected:
+                merge.pop(key, None)
+                skipped_keys.append(key)
         for weight_key, adapter in loaded.items():
             if not weight_key.endswith(".weight"):
                 continue
@@ -227,14 +312,15 @@ def apply_stack(model, entries, mode="auto", adaln_mode="auto", grid_path="",
             if module_path is None or not _is_plain_lora(adapter):
                 continue
             weight = _module_weight(patcher, module_path)
+            up, down = adapter.weights[0], adapter.weights[1]
+            if (weight is None or weight.ndim != 2 or down.ndim != 2 or up.shape[1] != down.shape[0]
+                    or up.shape[0] != weight.shape[0] or down.shape[1] != weight.shape[1]):
+                LOG.warning("H3 PowerLoraStack: shape mismatch on %s, skipped", weight_key)
+                merge.pop(weight_key, None)
+                skipped_keys.append(weight_key)
+                continue
             effective_mode = "branch" if row_schedule is not None else mode
             if not _branchable(weight, module_path, effective_mode):
-                continue
-            up, down = adapter.weights[0], adapter.weights[1]
-            if up.shape[0] != weight.shape[0] or down.shape[1] != weight.shape[1]:
-                LOG.warning("H3 PowerLoraStack: shape mismatch on %s, skipped", weight_key)
-                report.skipped += 1
-                merge.pop(weight_key, None)
                 continue
             alpha = adapter.weights[2]
             alpha_scale = float(alpha) / down.shape[0] if alpha is not None else 1.0
@@ -257,12 +343,22 @@ def apply_stack(model, entries, mode="auto", adaln_mode="auto", grid_path="",
             merge.pop(weight_key, None)
             branched_here += 1
 
-        if merge:
-            patcher.add_patches(merge, strength)
-        report.merged += len(merge)
+        accepted = set(patcher.add_patches(merge, strength)) if merge else set()
+        rejected_keys = [key for key in merge if key not in accepted]
+        config_keys = [key for key in accepted if isinstance(merge[key], tuple)
+                       and len(merge[key]) > 1 and merge[key][0] == "config"]
+        merged_keys = [key for key in accepted if key not in config_keys]
+        quantized_merge = [key for key in merged_keys if key.endswith(".weight")
+                           and isinstance(_module_weight(patcher, key[:-len(".weight")]), QuantizedTensor)]
+        report.merged += len(merged_keys)
+        report.configured += len(config_keys)
+        report.rejected += len(rejected_keys)
+        report.skipped += len(skipped_keys)
         report.branched += branched_here
 
-        detail = f"{len(merge)} merged, {branched_here} branched"
+        detail = f"{len(merged_keys)} merged, {branched_here} branched, {len(config_keys)} configured"
+        if rejected_keys or skipped_keys:
+            detail += f", {len(rejected_keys)} rejected, {len(skipped_keys)} shape mismatches"
         if unmatched:
             detail += f", {len(unmatched)} unmatched"
         report.add(f"{name} @ {strength:g}: {detail}{adaln_note}{mod_note}")
@@ -293,8 +389,23 @@ def apply_stack(model, entries, mode="auto", adaln_mode="auto", grid_path="",
             if abs(strength - suggested) > 0.1 * max(suggested, 1e-6):
                 note += f" (auto-balance would use {suggested:.2f})"
             report.add(note)
-        if not merge and not branched_here:
+        if not accepted and not branched_here and banks is None:
             report.add(f"  ! {name} matched no layers on this model")
+        applied = len(accepted) + branched_here + (len(banks) if banks else 0)
+        incomplete = bool(unmatched or skipped_keys or rejected_keys or stats["skipped"] or pdd_ignored)
+        report.rows.append({
+            "name": name, "merged": len(merged_keys), "branched": branched_here,
+            "configured": len(config_keys), "rejected": len(rejected_keys),
+            "skipped": len(skipped_keys), "unmatched": len(unmatched),
+            "unmatched_keys": unmatched[:8], "rejected_keys": rejected_keys[:8],
+            "skipped_keys": skipped_keys[:8], "quantized_merged": len(quantized_merge),
+            "adaln": {**stats, "source": "LoRA timestep table" if stats["rebased"] else
+                      adaln_ctx.source if adaln_ctx and stats["ported"] else ""},
+            "pdd_intervals": pdd_mod.num_steps(banks) if banks else 0,
+            "pdd_heads": len(banks) if banks else 0,
+            "pdd_ignored": pdd_ignored,
+            "status": "partial" if applied and incomplete else "applied" if applied else "unmatched",
+        })
 
     if per_module:
         report.bank_bytes = branch_mod.bank_bytes(per_module, compute_dtype)

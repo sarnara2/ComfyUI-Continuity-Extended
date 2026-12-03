@@ -289,7 +289,9 @@ def _write_pass(av, target, spec, at_frame, at_sample):
     # with no soundtrack at all in a reel that has one is silence of exactly its
     # own length, which is the only thing that keeps the parts after it where
     # they belong.
-    wanted = int(round(count / float(target.frame_rate) * target.rate))
+    wanted = spec.get("timeline_audio_samples")
+    if wanted is None:
+        wanted = int(round(count / float(target.frame_rate) * target.rate))
     if "audio_path" in spec:
         # Copied off the map rather than aliased: `_fit` may pad it, and the
         # chunks handed to the encoder outlive this line. Sound is three orders

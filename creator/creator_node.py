@@ -54,13 +54,15 @@ import json
 
 from comfy_api.latest import ComfyExtension, io
 
-from . import (accel, canvas, compile as compiler, guide as guides, job_node, liftnode,
-               media, models, neural, neuralpass, outputs, prestage, redetail,
-               redetailpass, refmodnode, sampling, settings, timeline, vdn)
+from . import (accel, canvas, compile as compiler, guide as guides, hybrid_conditioning, hybrid_windows, job_node, joint_upscale, liftnode,
+               keystone_nodes, livepreview, media, models, neural, neuralpass, outputs, prestage, redetail, sheet_image_output,
+               redetailpass, refmodnode, sampling, settings, sheet_node, sigma_node, timeline, vdn, voice_clone_nodes, vsa)
 from .core import emit as loop
 from .screens import node as screen_node, spec as screen_spec
 from .families import registry
-from .families.h3 import declare as h3, facepass, guidepass, hires, motionfix, seamrestore
+from .families.h3 import declare as h3, facepass, guidepass, hires, motionfix, seamrestore, seam_quality_node, lora_basis
+from .families.h3still import nodes as h3still_nodes
+from .families.krea2 import edit as krea2edit
 
 DEFAULT_DATA = json.dumps({
     "version": 2,
@@ -69,6 +71,7 @@ DEFAULT_DATA = json.dumps({
     # writing happens on the card.
     "prompt": "",
     "aspect": "16:9",
+    "aspect_source": "pill",
     "short_edge": h3.RULES.native_short_edge,
     # Which files to load. Empty here rather than guessed: a fresh node has no
     # idea what is on this machine, and the UI fills it from the listing route.
@@ -172,7 +175,7 @@ def _schema(node_id, display_name, blob, deprecated=False):
         # Nothing comes out either: the render is saved and shown in the node
         # body, so there is no socket for a graph to hang off.
         outputs=[],
-        hidden=[io.Hidden.unique_id],
+        hidden=[io.Hidden.unique_id, io.Hidden.prompt, io.Hidden.dynprompt],
     )
 
 
@@ -186,18 +189,35 @@ def _fingerprint(blob):
     piece keeps its reference pool.
 
     The settings are the ones `_render` reads off the file when it builds
-    the graph — the seam handoff, the turbo lead-in, the LoRA loader and the
-    screen tracker. They are not node inputs,
+    the graph — the seam handoff, the turbo lead-in, the LoRA loader, the
+    screen tracker, and H3's manual schedule/VSA options. They are not node inputs,
     so without this a changed setting left the node's inputs identical, the
     expansion was a cache hit, and the switch on the settings page did nothing
     until something else about the render moved.
     """
+    try:
+        parsed = json.loads(blob)
+    except (TypeError, ValueError):
+        parsed = None
+    if isinstance(parsed, dict) and "seed_hunter_action" in parsed:
+        # A retry must revalidate the server's reservation and the selected media,
+        # even if a previous queue with these graph inputs was cached.
+        return float("nan")
+    sampling_settings = settings.load()
+    vsa_settings = sampling_settings["h3_vsa"]
+    gate_stamp = (vsa.ContinuityVSA.fingerprint_inputs(gate=vsa_settings["gate"])
+                  if vsa_settings["enabled"] else None)
     graph_settings = (settings.seam_handoff(), settings.turbo_lead_in(),
                       settings.lora_loader(),
                       tuple(sorted(settings.screen_tracker().items())),
-                      settings.screen_debug())
+                      settings.screen_debug(),
+                      sampling_settings["joint_capture"],
+                      tuple(sorted(sampling_settings["joint_upscale"].items())),
+                      sampling_settings["h3_manual_sigmas_enabled"],
+                      sampling_settings["h3_manual_sigmas"],
+                      tuple(sorted(vsa_settings.items())), gate_stamp)
     try:
-        return (blob, timeline.stamps(compiler.as_piece(json.loads(blob))), graph_settings)
+        return (blob, timeline.stamps(compiler.as_piece(parsed)), graph_settings)
     except Exception:
         return (blob, (), graph_settings)
 
@@ -239,12 +259,51 @@ def _render(blob, seed, steps, cfg, sampler_name, scheduler,
             shift_video=sampling.SHIFT_DEFAULTS[0],
             shift_audio=sampling.SHIFT_DEFAULTS[1],
             sage=False, attention="default", chunk_ffn=False,
-            fp16_accumulation=False):
-    """The whole of what either node id does. See the module docstring."""
+            fp16_accumulation=False, *, director_plan=False):
+    """Prepare a queued render or calculate the signature for a Window Director action."""
     try:
-        data = compiler.as_piece(json.loads(blob))
+        authored = json.loads(blob)
+        data = compiler.as_piece(authored)
     except json.JSONDecodeError as exc:
         raise ValueError(f"the node's data is not valid JSON: {exc}") from exc
+    from . import projects
+    if data.get("project_id") and not director_plan and compiler.piece_family(data) == "h3":
+        outputs.project_video_outputs.store().path_for_id(data["project_id"])
+    hunter = None
+    if "seed_hunter_action" in data:
+        from . import seed_hunter_graph
+        if director_plan or "joint_upscale_action" in data:
+            raise ValueError("A Seed Hunter job cannot contain another render action.")
+        action = data["seed_hunter_action"]
+        authored = {key: value for key, value in authored.items() if key != "seed_hunter_action"}
+        data, hunter = seed_hunter_graph.prepare(compiler.as_piece(authored), action, authored)
+        if hunter["status"] == "ready":
+            from comfy_execution.graph_utils import GraphBuilder
+            graph = GraphBuilder()
+            receipt = graph.node("ContinuitySeedHunterReady", project_id=hunter["project_id"],
+                                 run_id=hunter["run_id"], slot=hunter["slot"], stage=hunter["stage"])
+            receipt.set_override_display_id(unique_id)
+            return loop.expanded(graph)
+    data = projects.without_deleted_references(data, store=outputs.project_video_outputs.store)
+
+    if (joint_action := data.pop("joint_upscale_action", None)) is not None:
+        from comfy_execution.graph_utils import GraphBuilder
+
+        if director_plan or not isinstance(joint_action, dict):
+            raise ValueError("Invalid joint upscale request.")
+        graph = GraphBuilder()
+        options = settings.load()["joint_upscale"]
+        options = {key: joint_action.get(key, value) for key, value in options.items()}
+        prefix = outputs.default_video("h3", "Joint")
+        if project_id := data.get("project_id"):
+            prefix = f"{outputs.project_video_outputs.shelf_prefix(project_id, 'upscale')}/Joint"
+        joint_upscale.emit(graph, data, unique_id, prefix, **options)
+        return loop.expanded(graph)
+
+    hybrid_options = data.get("hybrid_windows")
+    if director_plan and (not isinstance(hybrid_options, dict) or hybrid_options.get("mode") != "director"
+                          or data.get("hybrid_director_action")):
+        raise ValueError("Window Director is unavailable for this timeline.")
 
     # Which family renders this piece — the blob's own field, defaulting to H3
     # for every workflow saved before there was a second answer. Resolved first
@@ -264,15 +323,20 @@ def _render(blob, seed, steps, cfg, sampler_name, scheduler,
         "spectrum_blend": spectrum_blend, "sage": sage, "attention": attention,
         "chunk_ffn": chunk_ffn, "fp16_accumulation": fp16_accumulation,
     })
+    if hunter is not None:
+        seed_hunter_graph.bind_settings(hunter, data, family, sampler, acceleration)
 
     # The piece as this queue will make it, which is not always the piece on the
     # strip: a card held back is not sampled, and a card playing a kept take is
     # spliced from the file it already has. `rendered_piece` hands back the blob
     # itself when neither is in play, so a strip that never touched any of this
     # compiles to exactly what it always did.
-    piece = compiler.rendered_piece(data)
-    _footage_on_disk(piece, data)
-    piece = compiler.varied_piece(piece, seed)
+    selected_render = data.get("selected_render") is True
+    selected_clips = data.get("selected_render_clips") if selected_render else None
+    piece = compiler.rendered_piece(data, selected_clips=selected_clips)
+    if hunter is None:
+        _footage_on_disk(piece, data)
+    piece = compiler.varied_piece(piece, hunter["comparison_seed"] if hunter else seed)
     # The run's context is read off `data` below, for the reason given there;
     # it is read once more here because the piece it describes may have to
     # change for it — H3 under VDN-H3 leaves the turbo file out of every stack.
@@ -289,7 +353,8 @@ def _render(blob, seed, steps, cfg, sampler_name, scheduler,
     # built from the result is the same loop either way. The loop wires each
     # payload to the one before it, and a pass holding several segments simply
     # has no seam inside it to wire.
-    payloads = compiler.timeline_payloads(piece, image_size_lookup=media.image_size)
+    payloads = compiler.timeline_payloads(piece, image_size_lookup=media.image_size,
+                                          authored=data if selected_render else None)
     segments = compiler.timeline_segments(piece)
     runs = compiler.timeline_runs(piece)
     # Whether this render is the strip the user is looking at, or part of one.
@@ -297,8 +362,11 @@ def _render(blob, seed, steps, cfg, sampler_name, scheduler,
     # render of part of a strip — which is a different thing from a piece that
     # happens to be short, and everything that used to read "one payload" as
     # "one lone generation" needs to be told which it has.
-    whole_piece = len(segments) == len(compiler.timeline_segments(data))
+    whole_piece = not selected_render and len(segments) == len(compiler.timeline_segments(data))
     labels = timeline.labels(runs, segments, whole_piece)
+    window_stamps = (timeline.stamps(data) if isinstance(hybrid_options, dict)
+                     and hybrid_options.get("mode") == "director" else ())
+    window_request = hybrid_windows.request(data, asset_stamps=window_stamps)
 
     graph = loop.emit(
         family,
@@ -311,7 +379,8 @@ def _render(blob, seed, steps, cfg, sampler_name, scheduler,
         # used should stop the queue before anything is sampled, not after —
         # `get_save_image_path` raising at the end of a render costs the user the
         # render.
-        filename_prefix=outputs.video(data, settings.video_prefix(family.id)),
+        filename_prefix=None if director_plan or hunter else outputs.video(
+            data, settings.video_prefix(family.id), family=family.id),
         # Which card each pass is, and what seed it runs on. Both are read off
         # the run's first segment because both are properties of the generation
         # rather than of a card: a pass holding three shots is one sampler call
@@ -347,7 +416,12 @@ def _render(blob, seed, steps, cfg, sampler_name, scheduler,
         # The family's own finishing pass — H3's guide-LoRA pass — read off
         # `data` beside the run it belongs to, since under VDN the run decides
         # which files a stack may wear.
-        finish=family.finish_request(data, run))
+        finish=family.finish_request(data, run),
+        hybrid=window_request, authored_cards=len(compiler.timeline_segments(data)),
+        director_plan=director_plan, joint_capture=data.get("joint_capture", settings.load()["joint_capture"]) is True,
+        **({"seed_hunter": hunter} if hunter else {}))
+    if director_plan:
+        return {"signature": graph["signature"], "windows": graph["windows"]}
     return loop.expanded(graph)
 
 
@@ -358,7 +432,9 @@ class MiniMaxH3Creator(io.ComfyNode):
 
     @classmethod
     def fingerprint_inputs(cls, creator_data, **kwargs):
-        return _fingerprint(creator_data)
+        owner = outputs.project_video_outputs.worker_scope()
+        key = _fingerprint(creator_data)
+        return (owner, key) if owner else key
 
     @classmethod
     def execute(cls, creator_data, seed, steps, cfg, sampler_name, scheduler,
@@ -367,6 +443,7 @@ class MiniMaxH3Creator(io.ComfyNode):
                 shift_audio=sampling.SHIFT_DEFAULTS[1],
                 sage=False, attention="default", chunk_ffn=False,
                 fp16_accumulation=False) -> io.NodeOutput:
+        outputs.project_video_outputs.bind_worker(cls.hidden)
         return _render(creator_data, seed, steps, cfg, sampler_name, scheduler,
                        block_cache, spectrum, spectrum_blend, cls.hidden.unique_id,
                        shift_video=shift_video, shift_audio=shift_audio, sage=sage,
@@ -401,7 +478,9 @@ class MiniMaxH3Timeline(io.ComfyNode):
 
     @classmethod
     def fingerprint_inputs(cls, timeline_data, **kwargs):
-        return _fingerprint(timeline_data)
+        owner = outputs.project_video_outputs.worker_scope()
+        key = _fingerprint(timeline_data)
+        return (owner, key) if owner else key
 
     @classmethod
     def execute(cls, timeline_data, seed, steps, cfg, sampler_name, scheduler,
@@ -410,6 +489,7 @@ class MiniMaxH3Timeline(io.ComfyNode):
                 shift_audio=sampling.SHIFT_DEFAULTS[1],
                 sage=False, attention="default", chunk_ffn=False,
                 fp16_accumulation=False) -> io.NodeOutput:
+        outputs.project_video_outputs.bind_worker(cls.hidden)
         return _render(timeline_data, seed, steps, cfg, sampler_name, scheduler,
                        block_cache, spectrum, spectrum_blend, cls.hidden.unique_id,
                        shift_video=shift_video, shift_audio=shift_audio, sage=sage,
@@ -419,16 +499,25 @@ class MiniMaxH3Timeline(io.ComfyNode):
 
 class MiniMaxCreatorExtension(ComfyExtension):
     async def get_node_list(self):
+        from . import seed_hunter_nodes
+        from .families.h3image.lora_node import ContinuityH3ImageLoRA
         # The families' segment nodes are asked of the registry rather than
         # imported here: a family registers its own node by being a family, and
         # this list stops being a place anyone has to remember to edit.
-        return [MiniMaxH3Creator, MiniMaxH3Timeline, job_node.ContinuityJob,
-                *timeline.NODES, *registry.segment_nodes(),
+        return [MiniMaxH3Creator, MiniMaxH3Timeline, job_node.ContinuityJob, sheet_node.ContinuitySheetPublish,
+                sheet_image_output.ContinuityH3ImageSheetSave, sheet_node.ContinuityH3ImageSheetLCM, ContinuityH3ImageLoRA,
+                *timeline.NODES, *hybrid_windows.NODES, *hybrid_conditioning.NODES, *keystone_nodes.NODES, *joint_upscale.NODES, *seed_hunter_nodes.NODES,
+                *registry.segment_nodes(),
                 *prestage.NODES, *hires.NODES, *facepass.NODES, *seamrestore.NODES,
-                *motionfix.NODES, *guidepass.NODES,
+                *motionfix.NODES, *guidepass.NODES, *seam_quality_node.NODES, *lora_basis.NODES,
                 *redetailpass.NODES, *neuralpass.NODES, *screen_node.NODES, *vdn.NODES,
-                *refmodnode.NODES, *liftnode.NODES]
+                *refmodnode.NODES, *liftnode.NODES, *krea2edit.NODES, *h3still_nodes.NODES,
+                *sigma_node.NODES, *vsa.NODES, *livepreview.NODES, *voice_clone_nodes.NODES]
 
 
 async def comfy_entrypoint() -> MiniMaxCreatorExtension:
+    import asyncio
+    from . import project_video_migration
+
+    await asyncio.to_thread(project_video_migration.retire_legacy_bridges)
     return MiniMaxCreatorExtension()

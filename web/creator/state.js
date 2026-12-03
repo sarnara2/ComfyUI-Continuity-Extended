@@ -6,10 +6,20 @@ import { VIDEO_RULES, featherGrid, framesForSeconds, secondsForFrames,
          matchSeconds, resolveCanvas, rulesFor } from "./canvas.js";
 import { resolve as resolveVariations } from "./variations.js";
 import { DEFAULT_STILL_ARCH, DEFAULT_VIDEO_FAMILY, STILL_ARCHES,
-         UPSCALERS, VIDEO_FAMILIES, family as anyFamily, stillFamily, upscaler, videoFamily } from "./manifest.js";
+         UPSCALERS, VIDEO_FAMILIES, cardCitationSections, castFamily, family as anyFamily, stillFamily,
+         stillPreStageSampling, upscaler, videoFamily } from "./manifest.js";
 import { t } from "./i18n.js";
-import { parseScreens, serializeScreens } from "./screenspec.js";
+import { DEVICES, parseScreens, serializeScreens } from "./screenspec.js";
 import { withRuntimePrompts } from "./prompt-overrides.js";
+import { normalizeTranslations, projectTranslationFields, translationFresh } from "./translation-state.js";
+import { parseTechniques, serializeTechnique, withoutExpressionTechniques } from "./technique-syntax.js";
+import { parseDialogue } from "./dialogue.js";
+import { outputReference } from "./output-path.js";
+import { splitExplicitPrompt } from "./prompt-source.js";
+import { cleanBlockoutScene } from "./blockout-scene.js";
+import { speechRangeData, normalizeSpeechRangeMap, transformSpeechRangeMap } from "./speech-ranges.js";
+import { CARD_GLOBAL_FIELDS, cardGlobalSpeechRanges, cardGlobalRefinements,
+  effectiveCardGlobalLayer, rewriteCardGlobalLayers } from "./card-global-result-state.js";
 // Where files land is not in the blob any more — it is a preference of this
 // machine, in `settings.js`, so a shared workflow does not carry one person's
 // folder names onto another person's disk.
@@ -17,6 +27,182 @@ import { withRuntimePrompts } from "./prompt-overrides.js";
 // What a fresh card is worth. Mirrors `compile._duration_seconds`' default, and
 // is what `addSegmentRefusal` weighs against the frame budget.
 export const DEFAULT_DURATION_S = 6;
+export const CLOWN_PREVIOUS = "@previous";
+
+/** Clown remains a saved-card handoff, never a default for new cards. */
+export function defaultSeamHandoff(profile, fallback = "latent") {
+  const handoff = profile?.video_handoff ?? fallback;
+  return ["frames", "latent", "levelled", "masked"].includes(handoff) ? handoff : "latent";
+}
+
+const SEAM_PREFERENCE_KEYS = {
+  video_handoff: "seam_handoff",
+  clown_source: "seam_clown_source",
+  audio_handoff: "seam_audio_handoff", audio_frames: "seam_audio_frames",
+  join_match: "seam_join_match", diagnostics: "seam_diagnostics",
+};
+
+function cleanSeamPreferences(raw = {}) {
+  return {
+    video_handoff: ["frames", "latent", "levelled", "masked", "clown"].includes(raw?.video_handoff)
+      ? raw.video_handoff : null,
+    clown_source: typeof raw?.clown_source === "string" ? raw.clown_source : "",
+    audio_handoff: raw?.audio_handoff === "latent" ? "latent" : "pcm",
+    audio_frames: Number.isInteger(raw?.audio_frames) && raw.audio_frames >= 0 && raw.audio_frames <= 96
+      ? raw.audio_frames : 0,
+    join_match: raw?.join_match === true, diagnostics: raw?.diagnostics === true,
+  };
+}
+
+/** A card owns this snapshot. Machine preferences are read only by its creator. */
+export function seamPreferences(segment) {
+  return cleanSeamPreferences(segment?.seam_preferences ?? {
+    video_handoff: segment?.seam_handoff,
+    clown_source: segment?.seam_clown_source,
+    audio_handoff: segment?.seam_audio_handoff, audio_frames: segment?.seam_audio_frames,
+    join_match: segment?.seam_join_match, diagnostics: segment?.seam_diagnostics,
+  });
+}
+
+function writeSeamPreference(segment, key, value) {
+  const field = SEAM_PREFERENCE_KEYS[key];
+  if (value === null || value === false || value === 0 || value === "" || value === "pcm") delete segment[field];
+  else segment[field] = value;
+}
+
+export function applySeamDefaults(segment, profile) {
+  if (isClip(segment)) return segment;
+  segment.seam_preferences = cleanSeamPreferences({
+    video_handoff: seamPreferences(segment).video_handoff,
+    clown_source: seamPreferences(segment).clown_source, ...profile,
+  });
+  for (const [key, value] of Object.entries(segment.seam_preferences)) writeSeamPreference(segment, key, value);
+  return segment;
+}
+
+export function setSeamPreference(segment, key, value) {
+  if (!Object.hasOwn(SEAM_PREFERENCE_KEYS, key)) return segment;
+  const profile = cleanSeamPreferences({ ...seamPreferences(segment), [key]: value });
+  segment.seam_preferences = profile;
+  writeSeamPreference(segment, key, profile[key]);
+  return segment;
+}
+
+// Text fields that may contain a reference or cast citation.
+export const CITING_FIELDS = CARD_GLOBAL_FIELDS;
+
+export function cardGlobalOverrides(segment) {
+  const values = segment?.global_overrides;
+  return {
+    enabled: values?.enabled === true,
+    prompt: typeof values?.prompt === "string" ? values.prompt : "",
+    soundscape: typeof values?.soundscape === "string" ? values.soundscape : "",
+    music: typeof values?.music === "string" ? values.music : "",
+  };
+}
+
+export function setCardGlobalOverrides(segment, patch) {
+  const prior = segment.global_overrides;
+  const owner = prior && typeof prior === "object" && !Array.isArray(prior) ? prior : {};
+  const next = { ...owner, ...patch };
+  Object.assign(owner, cardGlobalOverrides({ global_overrides: next }));
+  const ranges = cardGlobalSpeechRanges(next, owner);
+  if (Object.keys(ranges).length) owner.speech_ranges = ranges;
+  else delete owner.speech_ranges;
+  if (prior !== owner || Object.hasOwn(patch, "refined")) {
+    const refined = cardGlobalRefinements(next);
+    if (Object.keys(refined).length) owner.refined = refined;
+    else delete owner.refined;
+  }
+  if (Object.hasOwn(patch, "translations")) {
+    const translated = normalizeTranslations(patch.translations);
+    if (Object.keys(translated).length) owner.translations = translated;
+    else delete owner.translations;
+  }
+  if (owner.enabled || CITING_FIELDS.some(field => owner[field])
+      || owner.refined || owner.speech_ranges || Object.keys(owner.translations ?? {}).length) {
+    segment.global_overrides = owner;
+  } else delete segment.global_overrides;
+  return owner;
+}
+
+function savedCardGlobals(segment) {
+  const owner = segment.global_overrides;
+  const values = cardGlobalOverrides(segment);
+  const speech = cardGlobalSpeechRanges(owner, values), refined = cardGlobalRefinements(owner);
+  if (values.enabled || CITING_FIELDS.some(field => values[field])
+      || Object.keys(speech).length || Object.keys(refined).length) {
+    return { ...values, ...(Object.keys(speech).length ? { speech_ranges: speech } : {}),
+      ...(Object.keys(refined).length ? { refined } : {}) };
+  }
+}
+
+function generationTimeline(data, timeline) {
+  for (const [index, card] of (data.segments ?? []).entries()) {
+    delete card.seam_preferences;
+    if (card.global_overrides?.enabled !== true) { delete card.global_overrides; continue; }
+    const owner = timeline.segments[index]?.global_overrides, speech = {};
+    for (const field of CITING_FIELDS) {
+      const layer = effectiveCardGlobalLayer(owner, field);
+      card.global_overrides[field] = layer.text;
+      const range = cardGlobalSpeechRanges(layer.owner, { [field]: layer.text })[field];
+      if (range) speech[field] = range;
+    }
+    delete card.global_overrides.refined;
+    if (Object.keys(speech).length) card.global_overrides.speech_ranges = speech;
+    else delete card.global_overrides.speech_ranges;
+  }
+  return data;
+}
+
+const projectedPromptState = (state, out) => ({ ...state, prompt: out.prompt ?? "",
+  soundscape: out.soundscape ?? "", music: out.music ?? "", refined: out.refined ?? null,
+  speech_ranges: normalizeSpeechRangeMap(out.speech_ranges) });
+const hasTranslationProjection = (state) => Object.values(state?.translations ?? {})
+  .some((record) => record?.enabled === true);
+const translatedPasses = timeline => new Set(passes(timeline).filter(pass => pass.segments.length > 1)
+  .flatMap(pass => pass.segments));
+const translationScope = (timeline, card, joined) => ({
+  joined: joined.has(card),
+  retentionLayout: Array.isArray(timeline.retention_blocks) || Array.isArray(card.retention_blocks)
+    || Boolean(timeline.prompt_sections?.retention_analysis),
+});
+
+/** Source serializers stay independent of translation review data. Only model
+ * consumers opt into this disposable projection of explicitly enabled results. */
+export function serializeStateForGeneration(state) {
+  if (!hasTranslationProjection(state)) return serializeState(state);
+  const out = projectTranslationFields(state, JSON.parse(serializeState(state)));
+  return serializeState(projectedPromptState(state, out));
+}
+
+function projectTimelineTranslations(timeline, out) {
+  if (!hasTranslationProjection(timeline) && !(timeline.segments ?? []).some(hasTranslationProjection)) return out;
+  projectTranslationFields(timeline, out);
+  const joined = translatedPasses(timeline);
+  for (let index = 0; index < (timeline.segments ?? []).length; index++) {
+    const card = timeline.segments[index];
+    if (out.segments?.[index] && !isClip(card)) {
+      projectTranslationFields(card, out.segments[index], translationScope(timeline, card, joined));
+    }
+  }
+  // Use the existing serializer's key order as well as its value contract:
+  // queuedCards hashes the serialized shape, and must match history reloads.
+  const projected = projectedPromptState(timeline, out);
+  projected.segments = (timeline.segments ?? []).map((card, index) =>
+    isClip(card) ? card : projectedPromptState(card, out.segments[index]));
+  return JSON.parse(serializeTimeline(projected, { runtime: false }));
+}
+
+export function serializeTimelineForGeneration(timeline) {
+  if (!hasTranslationProjection(timeline) && !(timeline.segments ?? []).some(hasTranslationProjection)) {
+    const text = serializeTimeline(timeline, { blockout: false });
+    return (timeline.segments ?? []).some(card => card.seam_preferences || card.global_overrides)
+      ? JSON.stringify(generationTimeline(JSON.parse(text), timeline), null, 2) : text;
+  }
+  const out = projectTimelineTranslations(timeline, JSON.parse(serializeTimeline(timeline, { runtime: false, blockout: false })));
+  return JSON.stringify(withRuntimePrompts(timeline, generationTimeline(out, timeline)), null, 2);
+}
 
 // ---- which family renders the piece -----------------------------------------
 //
@@ -102,7 +288,6 @@ export const raylightOf = (id) => videoFamily(id).capabilities.raylight === true
  *  the family's apply node — see the manifest — so the pill is not drawn rather
  *  than drawn over a render that would fail at queue time. */
 export const controlOf = (id) => videoFamily(id).capabilities.control;
-export const stillOf = (id) => videoFamily(id).still;
 
 /** What a family lets a LoRA entry carry beyond its strength — the manifest's
  *  `capabilities.lora`. Looked up on the family itself, image families
@@ -139,7 +324,16 @@ export const refineOf = (id) => videoFamily(id).capabilities?.refine;
  *  form. What a rewrite looks like is a statement about what a checkpoint was
  *  trained to read, so the names and the copy travel in the manifest and the
  *  server resolves a pin against the same list. */
-export const templatesOf = (id) => videoFamily(id).prompt?.templates ?? [];
+export const templatesOf = (id) => templateFamily(id).prompt?.templates ?? [];
+
+/** Whose manifest a template pill reads. A pre-stage on an image family asks
+ *  by that family's own id, and the still prompting's templates are served on
+ *  it (`manifest.with_still_templates`) — forgiving it to the default video
+ *  family, as `videoFamily` would, put H3's five modes on a Krea still. An id
+ *  nobody declares still gets the video default, for `videoFamily`'s reason. */
+const templateFamily = (id) => {
+  try { return anyFamily(id); } catch { return videoFamily(id); }
+};
 export const widgetsOf = (id) => videoFamily(id).widgets;
 
 /** Whether a family declares a capability at all. Bidirectional by design: a
@@ -216,6 +410,16 @@ function nextIn(taken, prefix) {
   }
 }
 
+export const REFERENCE_RETENTION_MODES = Object.freeze([
+  "fully_preserved", "partially_preserved", "weak_reference",
+]);
+
+/** Optional authored retention, not a default. Eligibility is checked by the
+ * compiler/UI; preserve a valid choice while a file's role is changed. */
+export function referenceRetentionMode(asset) {
+  return REFERENCE_RETENTION_MODES.includes(asset?.retention_mode) ? asset.retention_mode : null;
+}
+
 /**
  * A plate answer from the picker -> the entry a card or a pool carries.
  *
@@ -229,7 +433,7 @@ function nextIn(taken, prefix) {
  * *mutated*: the plate and its panels are numbered against one another as they
  * are issued, so no two of them can be handed the same name. The prefixes are
  * the caller's because the two hosts number differently — a card's references
- * are `img-N`, a pool's are all `ref-N`.
+ * are `img-N`. The pool separates project rows from their panels and cast files.
  *
  * `kept` is `filename -> panel` from a plate being re-picked. A picture that
  * comes back keeps its handle and its chip, so a prompt citing `@img-2` still
@@ -244,16 +448,25 @@ export function plateEntry(picked, taken, {
     handle: handle ?? nextIn(taken, plate),
     kind: "image",
     role: "reference",
+    reference_owner: picked.reference_owner === "cast" ? "cast" : "project",
     filename: picked.path,
     ref_size: picked.ref_size === "match" ? "match" : "max",
+    ...(referenceRetentionMode(picked) ? { retention_mode: referenceRetentionMode(picked) } : {}),
     panels: [],
   };
   if (takeOptions(entry).includes(picked.takes)) entry.takes = picked.takes;
   taken.add(entry.handle);
+  // Reserve returning panels before numbering any newly added panel.
+  const retained = new Set();
+  for (const source of picked.panels ?? []) {
+    const before = kept.get(source.path);
+    if (before && !taken.has(before.handle)) retained.add(before.handle);
+  }
+  for (const handle of retained) taken.add(handle);
   for (const source of picked.panels ?? []) {
     const before = kept.get(source.path);
     const made = {
-      handle: before && !taken.has(before.handle) ? before.handle : nextIn(taken, panel),
+      handle: before && retained.delete(before.handle) ? before.handle : nextIn(taken, panel),
       filename: source.path,
       ...(source.cut ? { cut: true } : {}),
     };
@@ -269,6 +482,8 @@ export function plateEntry(picked, taken, {
     // image becoming the sheet keeps its owner prose on the sheet, not twice
     // (once there and again on its newly allocated panel).
     if (before?.handle !== entry.handle) {
+      const retention = referenceRetentionMode(source) ?? referenceRetentionMode(before);
+      if (retention) made.retention_mode = retention;
       for (const key of ["description", "usage_rules"]) {
         if (typeof before?.[key] === "string") made[key] = before[key];
       }
@@ -537,7 +752,7 @@ export function inheritTakes(subject, assets, { over = null } = {}) {
   for (const handle of motionOf(subject)) {
     moved = inheritTake(subject, "motion", find(handle)) || moved;
   }
-  if (subject.voice) moved = inheritTake(subject, "voice", find(subject.voice)) || moved;
+  for (const handle of voiceOf(subject)) moved = inheritTake(subject, "voice", find(handle)) || moved;
   for (const handle of replacesOf(subject)) {
     moved = inheritTake(subject, "replaces", find(handle)) || moved;
   }
@@ -603,7 +818,6 @@ export const MAX_GPUS = 8;
  * auto. A route survives that, and applies to every segment of a timeline.
  */
 export const routeOptions = (id) => routesOf(id).options;
-const DEFAULT_ROUTE = routesOf(DEFAULT_VIDEO_FAMILY).default;
 
 /** The next route in the cycle — the *family's* cycle, since what a route may
  *  name is its routed slots. Here rather than in the badge that cycles it, so
@@ -910,11 +1124,8 @@ export const TURBO_RESET = TURBO.reset;
  *  table; the manager's slider and the shift pills override it like any
  *  other value.
  *
- *  A preset may also own the sampler row and the step counts. Most distills do
- *  not care past "euler and few steps", but a parallel-decoded one is trained
- *  against fixed places on the flow grid and only lands on them at certain step
- *  counts under one scheduler — so where a file says which, the switch sets
- *  what it says instead of the family's own. */
+ *  Sampler/scheduler metadata remains available to explicit presets. The
+ *  turbo switch uses its strength, step counts and flow shifts only. */
 export function turboPreset(name, family = DEFAULT_VIDEO_FAMILY, vdn = false) {
   const TURBO = turboOf(family) ?? turboOf(DEFAULT_VIDEO_FAMILY);
   // Under VDN-H3 the file is left off the run and the stage's own adapter is
@@ -980,8 +1191,13 @@ export function emptyTurbo(family = DEFAULT_VIDEO_FAMILY) {
     // Thrown by the VDN-H3 pill with no file and no merged claim — on for the
     // stage's adapter alone, so the pill going off releases it too.
     byVdn: false,
-    // The sampler row as it stood when the switch was thrown: {steps,
-    // sampler_name, scheduler}. Null when off.
+    // Pika is the explicit sampler exception. The server rechecks the file.
+    profile: "",
+    pika_task: "",
+    pika_checkpoint: "",
+    pika_route_key: "",
+    pika_sampler_manual: false,
+    // Step and flow-shift settings from before turbo. Null when off.
     saved: null,
   };
 }
@@ -994,17 +1210,21 @@ export function parseTurbo(raw) {
   if (TURBO_QUALITIES.includes(raw.quality)) out.quality = raw.quality;
   out.on = raw.on === true;
   out.byVdn = out.on && raw.byVdn === true;
+  out.profile = raw.profile === "pika_merged" ? "pika_merged"
+    : raw.profile === "pika" && out.lora ? "pika" : "";
+  out.pika_task = out.profile && ["ref2va", "fl2va"].includes(raw.pika_task) ? raw.pika_task : "";
+  out.pika_checkpoint = out.profile === "pika_merged" && typeof raw.pika_checkpoint === "string" ? raw.pika_checkpoint : "";
+  out.pika_route_key = out.profile === "pika_merged" && typeof raw.pika_route_key === "string" ? raw.pika_route_key : "";
+  out.pika_sampler_manual = Boolean(out.profile && raw.pika_sampler_manual === true);
   if (raw.saved && typeof raw.saved === "object") {
     out.saved = {
       steps: Number(raw.saved.steps) || TURBO_RESET.steps,
-      sampler_name: typeof raw.saved.sampler_name === "string"
-        ? raw.saved.sampler_name : TURBO_RESET.sampler_name,
-      scheduler: typeof raw.saved.scheduler === "string"
-        ? raw.saved.scheduler : TURBO_RESET.scheduler,
       // Rows saved before the shifts existed restore the defaults, which is
       // exactly what those rows were running at.
       shift_video: Number(raw.saved.shift_video) || TURBO_RESET.shift_video,
       shift_audio: Number(raw.saved.shift_audio) || TURBO_RESET.shift_audio,
+      ...(typeof raw.saved.pika_sampler === "string" ? { pika_sampler: raw.saved.pika_sampler } : {}),
+      ...(Number.isFinite(raw.saved.pika_cfg) ? { pika_cfg: raw.saved.pika_cfg } : {}),
     };
   }
   return out;
@@ -1020,6 +1240,11 @@ export function serializeTurbo(turbo) {
   if (picked.quality !== "medium") out.quality = picked.quality;
   if (picked.on) out.on = true;
   if (picked.byVdn) out.byVdn = true;
+  if (picked.profile) out.profile = picked.profile;
+  if (picked.pika_task) out.pika_task = picked.pika_task;
+  if (picked.pika_checkpoint) out.pika_checkpoint = picked.pika_checkpoint;
+  if (picked.pika_route_key) out.pika_route_key = picked.pika_route_key;
+  if (picked.pika_sampler_manual) out.pika_sampler_manual = true;
   if (picked.saved) out.saved = { ...picked.saved };
   return { turbo: out };
 }
@@ -1230,6 +1455,16 @@ const SAMPLING_FIELD_CACHE = new Map();
  *  what a field is, and says nothing about what it should be. */
 export function samplingFields(family = DEFAULT_VIDEO_FAMILY) {
   return rowFields(videoFamily(family));
+}
+
+export function samplerChoices(row) {
+  return Object.fromEntries(["sampler_name", "scheduler"]
+    .filter((key) => typeof row?.[key] === "string").map((key) => [key, row[key]]));
+}
+
+export function withoutSamplerChoices(row) {
+  return Object.fromEntries(Object.entries(row ?? {})
+    .filter(([key]) => key !== "sampler_name" && key !== "scheduler"));
 }
 
 /** The same, for a pre-stage's architecture. Its row is a family's row too —
@@ -1767,7 +2002,9 @@ function parseSubjects(raw, family = DEFAULT_VIDEO_FAMILY) {
       // true, so a piece nobody has opened since is byte-identical.
       ...(s.seeded ? { seeded: true } : {}),
       ...(motionOf(s).length ? { motion: motionOf(s) } : {}),
-      ...(s.voice ? { voice: String(s.voice) } : {}),
+      ...(voiceOf(s).length ? { voice: voiceValue(voiceOf(s)) } : {}),
+      ...(Array.isArray(s.voice_candidates) && s.voice_candidates.length
+        ? { voice_candidates: voiceCandidates(s.voice_candidates) } : {}),
       ...(replacesOf(s).length ? { replaces: replacesOf(s) } : {}),
       ...(s.replaces_what ? { replaces_what: String(s.replaces_what) } : {}),
       ...(s.replacement_reference_only === true ? { replacement_reference_only: true } : {}),
@@ -1782,6 +2019,7 @@ function parseSubjects(raw, family = DEFAULT_VIDEO_FAMILY) {
  *  existed carries — which was the piece's family's all along, and is read as
  *  that family's row. Mirrors `subjects.parse`. */
 function parseWears(s, family) {
+  family = castFamily(family);
   const wears = { ...subjectWears(s) };
   const legacy = Array.isArray(s.loras) ? s.loras.filter((e) => e && typeof e.name === "string" && e.name.trim()) : [];
   if (legacy.length && !wears[family]) wears[family] = { loras: legacy };
@@ -1874,6 +2112,7 @@ export function parseState(raw) {
         if (!TRACKS.includes(asset.track)) asset.track = asset.with_audio ? "picture+sound" : DEFAULT_TRACK;
         delete asset.with_audio;
       }
+      if (state.subjects.length) normalizeReferenceOwners(state);
       return state;
     }
   } catch {
@@ -1918,8 +2157,9 @@ export function serializeLoras(entries, family = DEFAULT_VIDEO_FAMILY) {
  *
  *  An empty body is nothing at all rather than an empty rewrite: reverting
  *  should leave a blob that looks like one the refiner was never run on. */
-function serializeRefined(refined) {
-  const body = (refined?.body ?? "").trim();
+function serializeRefined(refined, { preserveBody = false } = {}) {
+  const draft = refined?.body ?? "";
+  const body = preserveBody ? draft : draft.trim();
   const sections = refined?.sections;
   // A timeline's own `refined` may hold nothing but `replaced` — a chained
   // refine-all writes the rewritten global prompt and audio into the visible
@@ -1928,6 +2168,7 @@ function serializeRefined(refined) {
   if (!body && !sections && !refined?.replaced) return {};
   return {
     refined: {
+      ...speechRangeData(refined, typeof refined.body === "string" ? { prompt: body } : null),
       ...(body ? { body } : {}),
       // The rewrite is the shot alone, and compile joins the global prompt in
       // front of it as it does for typed text. Absent means it absorbed the
@@ -1958,6 +2199,9 @@ function serializeRefined(refined) {
       ...(refined.replaced ? { replaced: { ...refined.replaced } } : {}),
       // Absent means on, so the common case adds nothing.
       ...(refined.enabled === false ? { enabled: false } : {}),
+      // Technique insertion can select only the written description while
+      // retaining every existing refined field and its restore information.
+      ...(refined.technique_source_prompt === true ? { technique_source_prompt: true } : {}),
     },
   };
 }
@@ -1967,6 +2211,12 @@ function serializeRefined(refined) {
 function serializeAssets(assets) {
   return assets.map((asset) => {
     const out = { handle: asset.handle, kind: asset.kind, role: asset.role, filename: asset.filename };
+    const source = asset.frame_source;
+    if (["first_frame", "last_frame"].includes(asset.role) && source?.handle && source.filename) {
+      out.frame_source = { handle: source.handle, filename: source.filename };
+    }
+    out.reference_owner = castOnly(asset) ? "cast" : "project";
+    if (referenceRetentionMode(asset)) out.retention_mode = referenceRetentionMode(asset);
     for (const key of ["description", "usage_rules"]) {
       if (typeof asset[key] === "string" && asset[key].trim()) out[key] = asset[key];
     }
@@ -2007,6 +2257,7 @@ function serializeAssets(assets) {
     if (isPlate(asset)) {
       out.panels = asset.panels.map((panel) => ({
         handle: panel.handle, filename: panel.filename,
+        ...(referenceRetentionMode(panel) ? { retention_mode: referenceRetentionMode(panel) } : {}),
         ...(panel.cut ? { cut: true } : {}),
         ...(panel.takes && panel.takes !== "full" ? { takes: panel.takes } : {}),
         ...(panel.rect ? { rect: [...panel.rect] } : {}),
@@ -2025,6 +2276,7 @@ function serializeAssets(assets) {
  *  decides what a LoRA's checkpoint claim is worth. */
 function serializeCommon(state, family = DEFAULT_VIDEO_FAMILY) {
   return {
+    ...speechRangeData(state),
     prompt: state.prompt ?? "",
     ...serializePromptSections(state),
     ...serializeRefined(state.refined),
@@ -2057,7 +2309,7 @@ export function serializePromptSections(state) {
   }
   if (Array.isArray(state.retention_blocks)) {
     out.retention_blocks = state.retention_blocks.flatMap((block) =>
-      block?.type === "text" && typeof block.text === "string" ? [{ type: "text", text: block.text }]
+      block?.type === "text" && typeof block.text === "string" ? [{ type: "text", text: block.text, ...speechRangeData(block) }]
       : block?.type === "subject" && typeof block.handle === "string" ? [{ type: "subject", handle: block.handle }]
       : []);
   }
@@ -2068,6 +2320,14 @@ export function serializePromptSections(state) {
 }
 
 function normalizePromptSections(state) {
+  const ranges = normalizeSpeechRangeMap(state.speech_ranges);
+  if (Object.keys(ranges).length) state.speech_ranges = ranges;
+  else delete state.speech_ranges;
+  if (state.refined && typeof state.refined === "object") {
+    const refinedRanges = normalizeSpeechRangeMap(state.refined.speech_ranges);
+    if (Object.keys(refinedRanges).length) state.refined.speech_ranges = refinedRanges;
+    else delete state.refined.speech_ranges;
+  }
   const stored = serializePromptSections(state);
   for (const key of ["prompt_sections", "retention_blocks", "retention_overrides"]) delete state[key];
   Object.assign(state, stored);
@@ -2085,17 +2345,15 @@ export function promptSectionTexts(state) {
 }
 
 function renameSectionCitations(state, rename) {
+  const rewrite = value => renameCitations(value, rename);
+  transformSpeechRangeMap(state, rewrite);
+  transformSpeechRangeMap(state.refined, rewrite);
+  rewriteCardGlobalLayers(state.global_overrides, rewrite);
   for (const [name, text] of Object.entries(state.prompt_sections ?? {})) {
     if (typeof text === "string") state.prompt_sections[name] = renameCitations(text, rename);
   }
   for (const block of state.retention_blocks ?? []) {
-    if (block?.type === "text") block.text = renameCitations(block.text, rename);
-  }
-  for (const asset of state.assets ?? []) {
-    const origin = asset.replacement_origin;
-    if (origin && rename.has(origin.handle)) {
-      asset.replacement_origin = { ...origin, handle: rename.get(origin.handle) };
-    }
+    if (block?.type === "text") { block.text = rewrite(block.text); transformSpeechRangeMap(block, rewrite); }
   }
 }
 
@@ -2306,10 +2564,104 @@ export const passShot = (pass) => !isClip(pass.segments[0]) && !isHeld(pass.segm
  * take. Mirrors `compile.segment_seed`.
  */
 export function segmentSeed(segment) {
-  const raw = segment?.seed;
-  if (raw === null || raw === undefined || raw === "") return null;
+  return seedNumber(segment?.seed);
+}
+
+function seedNumber(raw) {
+  if (typeof raw !== "number" && !(typeof raw === "string" && raw.trim())) return null;
   const seed = Number(raw);
   return Number.isInteger(seed) && seed >= 0 ? seed : null;
+}
+
+function pinnedSegmentSeed(segment) {
+  const take = takeOn(segment);
+  if (!isHeld(segment) && !take) return null;
+  return seedNumber(segment.inherited_seed) ?? seedNumber(take?.seed);
+}
+
+export function effectiveSegmentSeed(segment, pieceSeed) {
+  return segmentSeed(segment) ?? pinnedSegmentSeed(segment) ?? pieceSeed;
+}
+
+export function setSegmentSeed(segment, seed, pieceSeed) {
+  if (!segment || isClip(segment) || isHeld(segment)) return false;
+  if (seed === null) {
+    delete segment.seed;
+    if (takeOn(segment)) segment.inherited_seed = pieceSeed;
+    else delete segment.inherited_seed;
+  } else {
+    segment.seed = seed;
+    delete segment.inherited_seed;
+  }
+  return true;
+}
+
+export function takeSeed(segment) {
+  const seed = takeOn(segment)?.seed;
+  return Number.isSafeInteger(seed) && seed >= 0 ? seed : null;
+}
+
+export const TAKE_SETTING_FIELDS = [
+  "prompt", "prompt_sections", "retention_blocks", "retention_overrides", "speech_ranges",
+  "refined", "translations", "soundscape", "music", "assets", "loras", "duration_s",
+  "auto_duration", "checkpoint", "screens", "face", "global_overrides", "continue", "continue_audio",
+  "continue_from", "feather", "feather_pin", "seam_restore", "seam_handoff", "seam_clown_source",
+  "seam_audio_handoff", "seam_audio_frames", "seam_join_match", "seam_diagnostics", "seam_preferences",
+  "geiru_keystone", "motion_fix", "storyboard", "storyboard_hold", "storyboard_carries",
+];
+
+/** Only card-owned settings, with stable identities for positional seam sources. */
+export function takeSettingsSnapshot(timeline, index) {
+  const card = timeline?.segments?.[index];
+  if (!card || isClip(card)) return null;
+  return parseTakeSettings({ version: 1, family: pieceFamily(timeline), source_index: index,
+    card_ids: timeline.segments.map(item => item.card_id ?? null),
+    previous_pass: index > 0 ? passOf(timeline, index - 1)?.segments[0]?.card_id ?? null : null,
+    shared_asset_handles: timeline.segments.length === 1
+      ? (timeline.subjects ?? []).flatMap(subject => [...subjectFiles(subject), ...replacesOf(subject)]) : [],
+    card: { ...Object.fromEntries(TAKE_SETTING_FIELDS.filter(key => Object.hasOwn(card, key)).map(key => [key, card[key]])),
+      geiru_keystone: card.geiru_keystone === true } });
+}
+
+export function parseTakeSettings(settings) {
+  const card = settings?.card;
+  if (settings?.version !== 1 || typeof settings.family !== "string"
+      || !Array.isArray(settings.card_ids) || !Number.isInteger(settings.source_index)
+      || settings.source_index < 0 || settings.source_index >= settings.card_ids.length
+      || !card || typeof card !== "object" || Array.isArray(card)
+      || typeof card.prompt !== "string" || !Number.isFinite(card.duration_s) || card.duration_s <= 0
+      || !Array.isArray(card.assets) || !Array.isArray(card.loras)) return null;
+  return JSON.parse(JSON.stringify({ version: 1, family: settings.family, source_index: settings.source_index,
+    card_ids: settings.card_ids.map(id => typeof id === "string" && id ? id : null),
+    previous_pass: typeof settings.previous_pass === "string" ? settings.previous_pass : null,
+    shared_asset_handles: Array.isArray(settings.shared_asset_handles)
+      ? [...new Set(settings.shared_asset_handles.filter(handle => typeof handle === "string"))] : [],
+    card: Object.fromEntries(TAKE_SETTING_FIELDS.filter(key => Object.hasOwn(card, key)).map(key => [key, card[key]])) }));
+}
+
+// Recovery can restore a locked card's recorded seed without unlocking its take.
+// Ordinary seed edits still go through setSegmentSeed and its hold guard.
+export function restoreTakeSeed(segment, expectedTake, pieceSeed) {
+  if (!segment || isClip(segment) || takeOn(segment) !== expectedTake) return false;
+  const seed = takeSeed(segment);
+  if (seed === null || effectiveSegmentSeed(segment, pieceSeed) === seed) return false;
+  segment.seed = seed;
+  delete segment.inherited_seed;
+  return true;
+}
+
+export function setSegmentHold(segment, held, pieceSeed = null) {
+  if (!segment || isClip(segment) || isHeld(segment) === held) return false;
+  if (held) {
+    if (segmentSeed(segment) === null && pinnedSegmentSeed(segment) === null && seedNumber(pieceSeed) !== null) {
+      segment.inherited_seed = pieceSeed;
+    }
+    segment.hold = true;
+  } else {
+    delete segment.hold;
+    if (!takeOn(segment)) delete segment.inherited_seed;
+  }
+  return true;
 }
 
 /**
@@ -2340,10 +2692,51 @@ export function attachTakes(timeline, reports, queued = null) {
     if (!segment || isClip(segment)) continue;
     // Stamped as the card was when it was queued where that is known, so an
     // edit made while its own render ran is marked rather than shipped.
-    segment.take = takeFrom(report, queued?.stamps[number - 1] ?? stamps[index]);
+    const previous = segment.take;
+    const take = takeFrom(report, queued?.stamps[number - 1] ?? stamps[index]);
+    if (take.filename === previous?.filename
+        && (!take.take_id || !previous.take_id || take.take_id === previous.take_id)) {
+      // Replay enriches the same file. Keep its original provenance, user
+      // framing and the object a still-open trim/crop editor is editing.
+      if (previous.stamp) take.stamp = previous.stamp;
+      if (take.duration_s <= 0) delete take.duration_s;
+      if (report.has_audio == null) delete take.has_audio;
+      if (take.sampling_step_ms) {
+        delete previous.sampling_step_partial;
+        delete previous.sampling_step_passes;
+      }
+      Object.assign(previous, take);
+    } else {
+      const settings = parseTakeSettings(queued?.settings?.[number - 1]);
+      if (settings) take.settings = settings;
+      const submitted = queued?.submittedStamps?.[number - 1];
+      if (submitted) take.submitted_stamp = submitted;
+      segment.take = take;
+    }
     landed = true;
   }
   return landed;
+}
+
+/** Metadata-only update: a completed run must not re-adopt a take the user
+ * removed or replaced while it was running. Resolve stable queued card ids. */
+export function attachTakeTiming(timeline, reports, queued = null) {
+  const stamps = stampsOf(timeline);
+  let changed = false;
+  for (const report of reports ?? []) {
+    const number = Number(report.segment);
+    const index = queued ? queuedIndex(timeline, queued, number, stamps) : number - 1;
+    const card = timeline.segments[index];
+    if (!card?.take || isClip(card)) continue;
+    const filename = outputReference(report);
+    if (card.take.filename !== filename) continue;
+    const values = takeDiagnostics(report);
+    for (const [key, value] of Object.entries(values)) {
+      if (JSON.stringify(card.take[key]) === JSON.stringify(value)) continue;
+      card.take[key] = value; changed = true;
+    }
+  }
+  return changed;
 }
 
 /**
@@ -2354,7 +2747,7 @@ export function attachTakes(timeline, reports, queued = null) {
 export function queuedCards(timeline, { legacy = false } = {}) {
   ensureCardIds(timeline);
   return { ids: timeline.segments.map((card) => card.card_id),
-           stamps: stampsOf(timeline), legacy };
+           stamps: stampsOf(timeline), settings: timeline.segments.map((_, index) => takeSettingsSnapshot(timeline, index)), legacy };
 }
 
 /**
@@ -2398,18 +2791,65 @@ export function ensureCardIds(timeline) {
   return changed;
 }
 
+function takeSampling(take) {
+  if (take?.sampling_step_scope !== "observed_card_sampling_intervals"
+      || !Number.isFinite(take.sampling_step_ms) || take.sampling_step_ms <= 0
+      || !Number.isInteger(take.sampling_step_intervals) || take.sampling_step_intervals < 1) return {};
+  return {
+    sampling_step_scope: take.sampling_step_scope,
+    sampling_step_ms: take.sampling_step_ms,
+    sampling_step_intervals: take.sampling_step_intervals,
+    ...(Number.isInteger(take.sampling_step_passes) && take.sampling_step_passes > 0
+      ? { sampling_step_passes: take.sampling_step_passes } : {}),
+    ...(take.sampling_step_partial === true ? { sampling_step_partial: true } : {}),
+  };
+}
+
+function takeDiagnostics(take) {
+  const out = {};
+  if (take?.applied_passes && typeof take.applied_passes === "object"
+      && !Array.isArray(take.applied_passes)) {
+    out.applied_passes = Object.fromEntries(["motion_fix", "face"]
+      .filter((key) => take.applied_passes[key] === true).map((key) => [key, true]));
+  }
+  if (take?.sampling_scope === "observed_card_sampling_windows"
+      && Number.isFinite(take.sampling_ms) && take.sampling_ms >= 0) {
+    out.sampling_ms = take.sampling_ms;
+    out.sampling_scope = take.sampling_scope;
+    out.sampling_partial = take.sampling_partial === true;
+  }
+  if (take?.run_total_scope === "execution_run" && Number.isFinite(take.run_total_ms)
+      && take.run_total_ms >= 0) {
+    out.run_total_ms = take.run_total_ms;
+    out.run_total_scope = take.run_total_scope;
+  }
+  return out;
+}
+
+function takeIdentity(take) {
+  return {
+    ...(typeof take?.take_id === "string" && /^[a-f0-9]{32}$/.test(take.take_id) ? { take_id: take.take_id } : {}),
+    ...(Number.isInteger(take?.generated_card_number) && take.generated_card_number >= 1 && take.generated_card_number <= 9999
+      ? { generated_card_number: take.generated_card_number } : {}),
+  };
+}
+
 function takeFrom(report, stamp) {
   return {
-    // Annotated the way the picker annotates a file from the gallery, because
-    // that is what this is: a video under output/, named so that
-    // `folder_paths.get_annotated_filepath` finds it. Without the tag it would
-    // be looked for in the input folder and the take would simply not exist.
-    filename: `${[report.subfolder, report.filename].filter(Boolean).join("/")} [output]`,
+    // The annotation keeps an accepted take tied to its own storage root
+    // even when the two output roots contain files with the same name.
+    filename: outputReference(report),
     duration_s: Number(report.duration_s) || 0,
     ...(report.width && report.height
       ? { width: Number(report.width), height: Number(report.height) } : {}),
     has_audio: report.has_audio !== false,
     ...(Number.isInteger(report.seed) ? { seed: report.seed } : {}),
+    ...(Number.isFinite(report.generation_ms) && report.generation_ms > 0
+      ? { generation_ms: report.generation_ms } : {}),
+    ...takeSampling(report),
+    ...takeDiagnostics(report),
+    ...takeIdentity(report),
+    ...(report.pin_lineage && typeof report.pin_lineage === "object" ? { pin_lineage: structuredClone(report.pin_lineage) } : {}),
     stamp,
   };
 }
@@ -2425,24 +2865,107 @@ function takeFrom(report, stamp) {
  * render to, so every take goes stale together, which is the truth.
  */
 export function editedSince(timeline) {
-  const stamps = stampsOf(timeline);
+  const source = serializeTimelineForGeneration(timeline);
+  const stamps = submittedCardStamps(source);
   const edited = new Set();
+  let submitted, joined, pieceOrders;
   timeline.segments.forEach((segment, index) => {
     const take = takeOn(segment);
-    if (take && take.stamp && take.stamp !== stamps[index]) edited.add(index);
+    // Parsing a submission can migrate shared cast/reference defaults. Its
+    // exact submitted stamp still proves the current inputs match that take.
+    if (!take?.stamp || take.stamp === stamps[index] || take.submitted_stamp === stamps[index]) return;
+    const translated = activeTranslationFields(segment, ["prompt", "summary", "retention_analysis"]);
+    const standing = activeTranslationFields(timeline, CITING_FIELDS);
+    if (translated.length > 1 || standing.length > 1) {
+      submitted ??= JSON.parse(source);
+      joined ??= translatedPasses(timeline);
+      pieceOrders ??= legacyPieceSpeechOrder(timeline, submitted, standing);
+      const card = submitted.segments[index];
+      const cardOrders = legacyCardRefinementOrder(card, segment, translated, pieceFamily(submitted),
+        translationScope(timeline, segment, joined));
+      if (pieceOrders.some(speech_ranges => cardOrders.some(variant =>
+        submittedCardStamps({ ...submitted, speech_ranges, segments: [variant] })[0] === take.stamp))) return;
+    }
+    edited.add(index);
   });
   return edited;
+}
+
+const orderedKeys = value => value && Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]]));
+
+function activeTranslationFields(owner, fields) {
+  return fields.filter(field => {
+    const row = owner.translations?.[field];
+    return row?.enabled === true && row.text?.trim() && translationFresh(owner, field, row);
+  });
+}
+
+/** At most three fields share a storage layer, so at most six old orders. */
+function formerOrders(fields) {
+  return fields.length < 2 ? [fields] : fields.flatMap(field =>
+    formerOrders(fields.filter(other => other !== field)).map(rest => [field, ...rest]));
+}
+
+/** Older translations used edit order to write speech/refinement metadata.
+ * Consider only old projections whose current values match, ignoring order. */
+function legacyPieceSpeechOrder(timeline, submitted, translated) {
+  if (translated.length < 2 || !submitted.speech_ranges) return [submitted.speech_ranges];
+  const current = JSON.stringify(orderedKeys(submitted.speech_ranges));
+  const source = speechRangeData(timeline);
+  return formerOrders(translated).flatMap(fieldOrder => {
+    const projected = projectTranslationFields(timeline, { ...source }, { fieldOrder });
+    const alternate = speechRangeData(projected).speech_ranges;
+    return JSON.stringify(orderedKeys(alternate)) === current ? [alternate] : [];
+  });
+}
+
+function legacyCardRefinementOrder(current, segment, translated, family, scope) {
+  const draft = current.refined;
+  if (translated.length < 2 || !Array.isArray(draft?.fields)) return [current];
+  const refinementValues = value => JSON.stringify({ ...value, fields: [...value.fields].sort(),
+    sections: orderedKeys(value.sections), speech_ranges: orderedKeys(value.speech_ranges) });
+  const target = refinementValues(draft);
+  return formerOrders(translated).flatMap(fieldOrder => {
+    const projected = serializeCommon(segment, family);
+    projectTranslationFields(segment, projected, { ...scope, fieldOrder });
+    const alternate = serializeCommon(projectedPromptState(segment, projected), family).refined;
+    return Array.isArray(alternate?.fields) && refinementValues(alternate) === target
+      ? [{ ...current, refined: alternate }] : [];
+  });
 }
 
 /** One stamp per card, off a single serialization of the piece. Per card rather
  *  than per call because a strip of twenty would otherwise serialize the piece
  *  twenty times to answer one question about it. */
 function stampsOf(timeline) {
-  const blob = JSON.parse(serializeTimeline(timeline));
-  const { segments, extended_ui, ...piece } = blob;
+  return submittedCardStamps(serializeTimelineForGeneration(timeline));
+}
+
+/** Read a saved submission without reinterpreting it through today's parser.
+ *  Property order is part of the original stamp; the snapshot stays untouched. */
+export function submittedCardStamps(data) {
+  const blob = JSON.parse(typeof data === "string" ? data : JSON.stringify(data));
+  const stripOwner = (rows) => {
+    for (const asset of rows ?? []) {
+      delete asset.reference_owner;
+      stripOwner(asset.panels);
+    }
+  };
+  stripOwner(blob.assets);
+  for (const card of blob.segments ?? []) stripOwner(card.assets);
+  const { segments, extended_ui, project_id, hybrid_director_action,
+    selected_render, selected_render_clips, retain_adopted_takes, ...piece } = blob;
   const head = JSON.stringify(piece);
+  const { prompt, soundscape, music, ...shared } = piece;
+  const headWithoutGlobals = JSON.stringify(shared);
   return (segments ?? []).map((card) => {
     const { hold, take, card_id, ...rest } = card;
+    if (rest.global_overrides?.enabled === true) {
+      delete rest.soundscape;
+      delete rest.music;
+      return hash(headWithoutGlobals + JSON.stringify(rest));
+    }
+    delete rest.global_overrides;
     return hash(head + JSON.stringify(rest));
   });
 }
@@ -2484,6 +3007,14 @@ export function continuingSegment(piece) {
   return state;
 }
 
+/** Copy a machine default at creation while preserving explicit seam choices. */
+export function applyLevelLockDefault(piece, segment, profile) {
+  if (profile?.level_lock === "off" && piece.segments.indexOf(segment) > 0
+      && canDo(piece, "seam_options") && !isClip(segment) && !Object.hasOwn(segment, "level_lock")) {
+    segment.level_lock = false;
+  }
+}
+
 export function emptyTimeline() {
   return {
     version: 2,
@@ -2504,6 +3035,7 @@ export function emptyTimeline() {
     // analysis describes the whole clip. Chained, each segment keeps its own.
     refined: null,
     aspect: "16:9",
+    aspect_source: "pill",
     short_edge: VIDEO_RULES.nativeShortEdge,
     // The two-pass choice rides with the canvas, which is the timeline's.
     upscale: UPSCALE_MODES[0],
@@ -2612,6 +3144,7 @@ const segmentWritten = (segment) =>
     || promptSectionTexts(segment).some((text) => text.trim())
     || (segment.soundscape || "").trim()
     || (segment.music || "").trim()
+    || segment.global_overrides
     || segment.refined
     || segment.assets?.length
     || segment.loras?.length
@@ -2638,8 +3171,10 @@ export function pieceWritten(timeline) {
 /** Empty the piece, in place — the body holds this object and everything else
  *  in the node mutates it rather than replacing it. */
 export function clearPiece(timeline) {
+  if ((timeline.segments ?? []).some(isHeld)) return false;
   const blank = emptyTimeline();
   for (const key of CLEARED_KEYS) timeline[key] = blank[key];
+  return true;
 }
 
 /**
@@ -2677,6 +3212,13 @@ export function setFamily(timeline, id, remembered = null) {
   const family = VIDEO_FAMILIES.includes(id) ? id : DEFAULT_VIDEO_FAMILY;
   const was = pieceFamily(timeline);
   if (family === was) return false;
+  const choices = samplerChoices(timeline.sampling);
+  const pikaSaved = timeline.turbo?.on ? timeline.turbo.saved : null;
+  if (pikaSaved && timeline.turbo.pika_sampler_manual !== true && typeof pikaSaved.pika_sampler === "string") {
+    // Automatic LCM is a Pika entry default, not a manual choice to carry
+    // into another model family. Deliberate sampler choices still carry.
+    choices.sampler_name = pikaSaved.pika_sampler;
+  }
   timeline.family = family;
 
   // Set aside under the family it belongs to, so coming back is free. Only
@@ -2693,17 +3235,13 @@ export function setFamily(timeline, id, remembered = null) {
   timeline.models_spare = spare;
 
   timeline.models = parseModels(incoming, family);
-  // The sampler row, on the same terms and for a sharper reason: `steps` and
-  // `sampler_name` are spelled the same on both families and mean different
-  // things, so a row left in place is H3's 20 res_multistep steps quietly in
-  // force on a transformer distilled to want 8 euler ones.
-  //
-  // The turbo switch is released into it first. Switching off *is* putting the
-  // row back — that is the whole bargain the switch strikes — and a switch
-  // reset without it would set aside a row that is a distillation's step count
-  // rather than the one the user dialled.
+  // Other sampling settings stay per family. Explicit sampler/scheduler
+  // choices carry across when the arriving family exposes the same controls.
+  // Old turbo snapshots cannot take ownership of those choices again.
   if (timeline.turbo?.on && timeline.turbo.saved) {
-    timeline.sampling = { ...(timeline.sampling ?? {}), ...timeline.turbo.saved };
+    timeline.sampling = { ...(timeline.sampling ?? {}), ...withoutSamplerChoices(timeline.turbo.saved),
+      ...(typeof pikaSaved?.pika_sampler === "string" ? { sampler_name: choices.sampler_name } : {}),
+      ...(Number.isFinite(pikaSaved?.pika_cfg) ? { cfg: pikaSaved.pika_cfg } : {}) };
   }
   const rows = parseSamplingSpare(timeline.sampling_spare);
   const row = rows[family];
@@ -2712,7 +3250,7 @@ export function setFamily(timeline, id, remembered = null) {
   else delete rows[was];
   delete rows[family];
   timeline.sampling_spare = rows;
-  timeline.sampling = row ?? {};
+  timeline.sampling = { ...(row ?? {}), ...parseSampling(choices, family) };
 
   // The switch's own entry goes with the switch. Every other LoRA stays: it is
   // the user's file and theirs to keep or remove, and the chip is where that is
@@ -2801,6 +3339,147 @@ export function castAssets(timeline) {
   return [...(timeline.assets ?? []), ...lone];
 }
 
+// The catalog still serves every compiler. Ownership controls where a file is
+// managed, never whether a cited file is sent to the model.
+export const castOnly = (asset) => asset?.reference_owner === "cast"
+  && (!asset.role || asset.role === "reference");
+export const projectAssets = (assets) => (assets ?? []).filter((asset) => !castOnly(asset));
+
+function referenceTexts(host) {
+  const refined = host?.refined;
+  return [host?.prompt, host?.soundscape, host?.music, ...promptSectionTexts(host ?? {}),
+    ...CITING_FIELDS.map((field) => host?.global_overrides?.[field]),
+    ...CITING_FIELDS.map((field) => effectiveCardGlobalLayer(host?.global_overrides, field).text),
+    refined?.body, refined?.soundscape, refined?.music,
+    ...Object.values(refined?.sections ?? {}), host?.prompt_override?.text];
+}
+
+function referenceUses(piece, host) {
+  const used = citedHandles(referenceTexts(host));
+  const rowUses = (holder) => {
+    const found = new Set();
+    const visit = (asset) => {
+      for (const handle of citedHandles([asset.description, asset.usage_rules])) found.add(handle);
+      if (asset.replacement_origin?.handle) found.add(asset.replacement_origin.handle);
+      for (const panel of asset.panels ?? []) visit(panel);
+    };
+    for (const asset of holder.assets ?? holder.refs ?? []) visit(asset);
+    return found;
+  };
+  if (host === piece && Array.isArray(piece.segments)) {
+    for (const segment of piece.segments) {
+      const local = takenHandles(segment);
+      for (const handle of [...citedHandles(referenceTexts(segment)), ...rowUses(segment)]) {
+        if (!local.has(handle)) used.add(handle);
+      }
+    }
+  } else if (host !== piece) {
+    for (const handle of citedHandles(referenceTexts(piece))) used.add(handle);
+  }
+  for (const handle of rowUses(host)) used.add(handle);
+  const source = piece.aspect_source;
+  if (source && typeof source === "object" && source.handle) {
+    const card = Number(source.card) || 0;
+    if (host === piece ? !card : card === (piece.segments ?? []).indexOf(host) + 1) {
+      used.add(source.handle);
+    }
+  } else if (typeof source === "string" && !["auto", "pill"].includes(source)) {
+    // Timeline shorthand is card 1; a standalone state's source is its own.
+    if (!Array.isArray(piece.segments) || host === piece.segments[0]) used.add(source);
+  }
+  const cast = host === piece || (piece.segments?.length ?? 0) === 1
+    ? piece.subjects ?? piece.cast ?? [] : host.subjects ?? [];
+  for (const subject of cast) {
+    for (const handle of citedHandles([subject.description, subject.usage_rules,
+      ...Object.values(subject.notes ?? {})])) used.add(handle);
+  }
+  return used;
+}
+
+function assetHandles(asset) {
+  return [asset.handle, ...(asset.panels ?? []).flatMap(assetHandles)];
+}
+
+/** Classify old catalogs once, before saving the explicit registration origin.
+ * Direct file citations and replacement sources remain project references. */
+export function normalizeReferenceOwners(piece) {
+  const segments = piece.segments ?? [];
+  const globalCast = piece.subjects ?? piece.cast ?? [];
+  const hosts = [piece, ...segments];
+  for (const host of hosts) {
+    const cast = host === piece || segments.length === 1
+      ? globalCast : host.subjects ?? [];
+    const claimed = new Set(cast.flatMap(subjectFiles));
+    const independent = new Set(cast.flatMap(replacesOf));
+    const used = referenceUses(piece, host);
+    for (const asset of host.assets ?? host.refs ?? []) {
+      if (asset.reference_owner === "cast" || asset.reference_owner === "project") continue;
+      const handles = assetHandles(asset);
+      const owned = claimed.has(asset.handle) || (asset.panels?.length
+        && asset.panels.every((panel) => claimed.has(panel.handle)));
+      asset.reference_owner = (!asset.role || asset.role === "reference") && owned
+        && !handles.some((handle) => independent.has(handle) || used.has(handle))
+        ? "cast" : "project";
+    }
+  }
+  return piece;
+}
+
+/** Removing a cast member cannot remove an explicitly registered project file.
+ * A cast file cited directly stays available as an independent reference. */
+export function dropCastAssets(piece, handles, cast = piece.subjects ?? piece.cast ?? []) {
+  const requested = new Set(handles);
+  const claimed = new Set(cast.flatMap((subject) => [...subjectFiles(subject), ...replacesOf(subject)]));
+  const hosts = [piece, ...(piece.segments?.length === 1 ? piece.segments : [])];
+  for (const host of hosts) {
+    const key = Array.isArray(host.assets) ? "assets" : "refs";
+    const used = referenceUses(piece, host);
+    host[key] = (host[key] ?? []).filter((asset) => {
+      const names = assetHandles(asset);
+      if (!castOnly(asset) || !names.some((name) => requested.has(name))) return true;
+      if (names.some((name) => claimed.has(name))) return true;
+      if (names.some((name) => used.has(name))) {
+        asset.reference_owner = "project";
+        return true;
+      }
+      return false;
+    });
+  }
+}
+
+/** A project's removal never detaches a file still used to define its cast.
+ * Card-local handles belong to that card, so they cannot release a different
+ * file with the same spelling on the pool or another card. */
+export function removeProjectAsset(piece, host, asset, cast = piece.subjects ?? piece.cast ?? []) {
+  const key = Array.isArray(host.assets) ? "assets" : "refs";
+  if (!(host[key] ?? []).includes(asset)) return false;
+  const local = host !== piece && (piece.segments?.length ?? 0) > 1;
+  const scopedCast = local ? host.subjects ?? [] : cast;
+  const names = new Set(assetHandles(asset));
+  if ((!asset.role || asset.role === "reference")
+      && scopedCast.some((subject) => subjectFiles(subject).some((handle) => names.has(handle)))) {
+    if (asset.reference_owner === "cast") return false;
+    asset.reference_owner = "cast";
+    return true;
+  }
+  host[key] = host[key].filter((entry) => entry !== asset);
+  const remaining = local ? host[key]
+    : [...(piece.assets ?? piece.refs ?? []), ...(piece.segments?.length === 1
+      ? piece.segments[0].assets ?? [] : [])];
+  const present = new Set(remaining.flatMap(assetHandles));
+  for (const subject of scopedCast) {
+    const claims = [...subjectFiles(subject), ...replacesOf(subject)];
+    const removed = claims.filter((handle) => names.has(handle) && !present.has(handle));
+    if (!removed.length) continue;
+    // Preserve the existing missing-file warning for a member with no other
+    // definition, rather than turning them into an invalid empty cast row.
+    if (!claims.some((handle) => !removed.includes(handle))
+        && !subject.description && !subjectFeatures(subject).length) continue;
+    for (const handle of removed) releaseClaim(subject, handle);
+  }
+  return true;
+}
+
 export function staleReplacementReferences(assets) {
   const sources = new Map(assets.map(asset => [asset.handle, asset]));
   return assets.filter(asset => {
@@ -2810,28 +3489,62 @@ export function staleReplacementReferences(assets) {
   });
 }
 
-/** `text` with `@old` rewritten to `@new` for each entry of `renamed`. The
- *  word boundary is what keeps `@img-1` off the front of `@img-10`. */
+export function screenTextPromptFields(recipe) {
+  return recipe?.kind === "screen-text" ? Object.keys(recipe).filter(
+    key => key !== "kind" && key !== "literal" && typeof recipe[key] === "string") : [];
+}
+
+/** Keep typed speakers and references attached after a rename. Exact spoken
+ * words and the quoted inscription in a screen-text instruction are literals. */
+function citationRewriter(renamed) {
+  if (!renamed.size) return text => text;
+  const names = [...renamed.keys()].map(handle => handle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  const pattern = new RegExp(String.raw`(On-screen text:[ \t]*"(?:\\.|[^"\\])*")|(?:(?<![\w@])|(?<=\(S))@(${names})(?![\w-])`, "g");
+  const renameText = text => text.replace(pattern, (match, literal, handle) =>
+    literal ? match : renamed.get(handle) == null ? handle : `@${renamed.get(handle)}`);
+  const rewrite = prose => {
+    for (const span of parseTechniques(prose).reverse()) {
+      const recipe = { ...span.recipe };
+      if (recipe.kind === "expression" && renamed.has(recipe.actor)) recipe.actor = renamed.get(recipe.actor);
+      for (const key of screenTextPromptFields(recipe)) recipe[key] = renameText(recipe[key]);
+      if (span.recipe && JSON.stringify(recipe) !== JSON.stringify(span.recipe)) {
+        prose = prose.slice(0, span.start) + serializeTechnique({ ...span, recipe }) + prose.slice(span.end);
+      }
+    }
+    return renameText(prose);
+  };
+  return text => {
+    if (!text.includes("<d>")) return rewrite(text);
+    let at = 0, out = "";
+    for (const span of parseDialogue(text)) {
+      if (!span.complete) continue;
+      out += rewrite(text.slice(at, span.start)) + span.raw;
+      at = span.end;
+    }
+    return out + rewrite(text.slice(at));
+  };
+}
+
 function renameCitations(text, renamed) {
-  let out = String(text ?? "");
-  for (const [from, to] of renamed) {
-    out = out.replace(new RegExp(`@${from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "g"), `@${to}`);
-  }
-  return out;
+  return citationRewriter(renamed)(String(text ?? ""));
 }
 
 function renameAssetAnnotations(assets, renamed, seen = new Set()) {
   if (!renamed.size) return false;
   let changed = false;
-  const escape = (handle) => handle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp(`(?<![\\w@])@(${[...renamed.keys()].map(escape).join("|")})(?![\\w-])`, "g");
+  const rewrite = citationRewriter(renamed);
   for (const asset of assets ?? []) {
     if (seen.has(asset)) continue;
     seen.add(asset);
     for (const key of ["description", "usage_rules"]) {
       if (typeof asset[key] !== "string") continue;
-      const written = asset[key].replace(pattern, (_, handle) => `@${renamed.get(handle)}`);
+      const written = rewrite(asset[key]);
       if (written !== asset[key]) { asset[key] = written; changed = true; }
+    }
+    const origin = asset.replacement_origin;
+    if (origin && renamed.has(origin.handle)) {
+      asset.replacement_origin = { ...origin, handle: renamed.get(origin.handle) };
+      changed = true;
     }
     if (renameAssetAnnotations(asset.panels, renamed, seen)) changed = true;
   }
@@ -2849,7 +3562,8 @@ function renameAssetAnnotations(assets, renamed, seen = new Set()) {
  * the shelf can see, and a second reference the model is billed for at queue
  * time. It is the copy of a file that has moved, so it follows it.
  *
- * Handle *and* filename, which is exactly the clone's signature. A handle is
+ * The whole saved asset, including ownership and conditioning settings, is
+ * the clone's signature. A handle is
  * one card's own vocabulary — `img-1` on card 5 is not the file `img-1` on card
  * 1 was — and the same picture attached to another card by hand under a handle
  * of its own is a second reference somebody meant, which `poolDoubles` reports
@@ -2863,8 +3577,8 @@ function followPromoted(timeline, moved, renamed) {
     if (!index || isClip(segment)) return;
     const dropped = new Map();
     for (const asset of [...(segment.assets ?? [])]) {
-      if (asset.role !== "reference" || moved.get(asset.handle) !== asset.filename) continue;
-      dropped.set(asset.handle, renamed.get(asset.handle));
+      if (asset.role !== "reference" || moved.get(asset.handle) !== promotionSignature(asset)) continue;
+      for (const handle of assetHandles(asset)) dropped.set(handle, renamed.get(handle) ?? handle);
       segment.assets = segment.assets.filter((entry) => entry !== asset);
     }
     if (!dropped.size) return;
@@ -2873,6 +3587,7 @@ function followPromoted(timeline, moved, renamed) {
     }
     renameSectionCitations(segment, dropped);
     renameAssetAnnotations(segment.assets, dropped);
+    for (const subject of segment.subjects ?? []) followRenamed(subject, dropped);
     const refined = segment.refined;
     if (refined?.body) refined.body = renameCitations(refined.body, dropped);
     for (const [name, text] of Object.entries(refined?.sections ?? {})) {
@@ -2887,6 +3602,13 @@ function followPromoted(timeline, moved, renamed) {
       timeline.aspect_source = { handle: dropped.get(source.handle) };
     }
   });
+}
+
+function promotionSignature(asset) {
+  // JSON clones may have different property insertion order; all metadata still
+  // matters. A matching filename with another crop, role or owner is not a clone.
+  return JSON.stringify(asset, (_, value) => value && typeof value === "object" && !Array.isArray(value)
+    ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, value[key]])) : value);
 }
 
 /**
@@ -2955,7 +3677,7 @@ function followRenamed(subject, renamed) {
   if (Array.isArray(subject.from)) subject.from = subject.from.map(rename);
   const motion = motionOf(subject);
   if (motion.length) subject.motion = motion.map(rename);
-  if (renamed.has(subject.voice)) subject.voice = renamed.get(subject.voice);
+  if (voiceOf(subject).length) subject.voice = voiceValue(voiceOf(subject).map(rename));
   for (const key of ["notes", "triggers"]) {
     if (!subject[key]) continue;
     subject[key] = Object.fromEntries(Object.entries(subject[key])
@@ -2966,7 +3688,7 @@ function followRenamed(subject, renamed) {
   if (subject.usage_rules) subject.usage_rules = renameCitations(subject.usage_rules, renamed);
 }
 
-function moveCastFilesToPool(timeline, segment) {
+export function moveCastFilesToPool(timeline, segment) {
   const cast = timeline.subjects ?? [];
   if (!cast.length) return;
   const claimed = new Set();
@@ -2974,21 +3696,43 @@ function moveCastFilesToPool(timeline, segment) {
     for (const handle of subjectFiles(subject)) claimed.add(handle);
     for (const handle of replacesOf(subject)) claimed.add(handle);
   }
+  // Keep frame assignments in their original roles, even if a cast member claims one.
+  const local = (segment.assets ?? []).filter(asset => asset.role === "reference"
+    && assetHandles(asset).some(handle => claimed.has(handle)));
+  if (!local.length) return;
   if (!Array.isArray(timeline.assets)) timeline.assets = [];
+  const beforePool = [...timeline.assets];
+  const poolNames = takenHandles(timeline);
+  const texts = [timeline, ...timeline.segments].flatMap(host => [
+    ...referenceTexts(host), ...Object.values(host.translations ?? {}).flatMap(row => [row?.text, row?.source]),
+    ...Object.values(host.global_overrides?.translations ?? {}).flatMap(row => [row?.text, row?.source]),
+  ]);
+  const recipeTexts = texts.flatMap(text => typeof text === "string" && text.includes("<mmc-technique")
+    ? parseTechniques(text).flatMap(({ recipe }) => recipe?.kind === "camera"
+      ? [...Object.values(recipe.values ?? {}), recipe.opening, recipe.previewText, recipe.generatedText]
+      : screenTextPromptFields(recipe).map(key => recipe[key])) : []);
+  const written = citedHandles([...texts, ...recipeTexts]);
+  // A newly promoted cast file cannot take an existing disconnected tag.
+  const nextUnwritten = (taken, prefix) => nextIn(new Set([...taken, ...written]), prefix);
+  const promoted = [];
   const renamed = new Map();
   // What each promoted handle was a picture of, for the copies below.
   const moved = new Map();
-  for (const asset of [...(segment.assets ?? [])]) {
-    // References only. A keyframe a subject claims is refused by
-    // `subjectProblem` and by `subjects.check`, and moving it would turn a
-    // refusal the user can still act on into a picture that quietly changed
-    // card.
-    if (!claimed.has(asset.handle) || asset.role !== "reference") continue;
+  for (const asset of local) {
     const was = asset.handle;
-    asset.handle = nextPoolHandle(timeline);
+    moved.set(was, promotionSignature(asset));
+    const taken = poolHandles(timeline, asset);
+    const castOwned = castOnly(asset);
+    asset.handle = nextUnwritten(taken, castOwned ? "castref" : "ref");
     renamed.set(was, asset.handle);
-    moved.set(was, asset.filename);
+    for (const panel of asset.panels ?? []) {
+      const old = panel.handle;
+      if (taken.has(old)) panel.handle = nextUnwritten(taken, castOwned ? "castref" : "refpanel");
+      taken.add(panel.handle);
+      if (old !== panel.handle) renamed.set(old, panel.handle);
+    }
     timeline.assets.push(asset);
+    promoted.push(asset);
     segment.assets = segment.assets.filter((entry) => entry !== asset);
   }
   if (!renamed.size) return;
@@ -2997,9 +3741,13 @@ function moveCastFilesToPool(timeline, segment) {
     if (segment[key]) segment[key] = renameCitations(segment[key], renamed);
   }
   renameSectionCitations(segment, renamed);
-  renameSectionCitations(timeline, renamed);
-  renameAssetAnnotations([...(segment.assets ?? []),
-    ...timeline.assets.filter((asset) => [...renamed.values()].includes(asset.handle))], renamed);
+  const globalRenamed = new Map([...renamed].filter(([handle]) => !poolNames.has(handle)));
+  for (const key of ["prompt", "soundscape", "music"]) {
+    if (timeline[key]) timeline[key] = renameCitations(timeline[key], globalRenamed);
+  }
+  renameSectionCitations(timeline, globalRenamed);
+  renameAssetAnnotations(beforePool, globalRenamed);
+  renameAssetAnnotations([...(segment.assets ?? []), ...promoted], renamed);
   const refined = segment.refined;
   if (refined?.body) refined.body = renameCitations(refined.body, renamed);
   for (const [name, text] of Object.entries(refined?.sections ?? {})) {
@@ -3008,8 +3756,11 @@ function moveCastFilesToPool(timeline, segment) {
   // The piece's aspect source, where it named one of these on card 1. Card 0 is
   // the pool, which is where the file is now.
   const source = timeline.aspect_source;
-  if (source && typeof source === "object" && renamed.has(source.handle)) {
+  const card = timeline.segments.indexOf(segment) + 1;
+  if (source && typeof source === "object" && Number(source.card) === card && renamed.has(source.handle)) {
     timeline.aspect_source = { handle: renamed.get(source.handle) };
+  } else if (card === 1 && typeof source === "string" && renamed.has(source)) {
+    timeline.aspect_source = { handle: renamed.get(source) };
   }
   followPromoted(timeline, moved, renamed);
 }
@@ -3046,21 +3797,34 @@ function collapsePool(timeline) {
   const cast = timeline.subjects ?? [];
   if (segments.length !== 1 || isClip(segment) || !cast.length) return;
   if (!(timeline.assets ?? []).length) return;
+  normalizeReferenceOwners(timeline);
   const claimed = new Set();
   for (const subject of cast) {
     for (const handle of subjectFiles(subject)) claimed.add(handle);
     for (const handle of replacesOf(subject)) claimed.add(handle);
   }
   if (!Array.isArray(segment.assets)) segment.assets = [];
+  const localNames = takenHandles(segment);
+  const existingLocal = [...segment.assets];
+  const collapsed = [];
   const renamed = new Map();
   for (const asset of [...timeline.assets]) {
-    if (!claimed.has(asset.handle) || asset.role !== "reference") continue;
+    if (!castOnly(asset) || !assetHandles(asset).some((handle) => claimed.has(handle))) continue;
     const was = asset.handle;
     // The shot's vocabulary: img-1, vid-2, aud-1. `ref-N` says "the piece's",
     // and there is no piece left to say it about.
     asset.handle = nextHandle(segment, asset.kind);
     if (was !== asset.handle) renamed.set(was, asset.handle);
+    const taken = takenHandles(segment);
+    taken.add(asset.handle);
+    for (const panel of asset.panels ?? []) {
+      const old = panel.handle;
+      if (taken.has(old)) panel.handle = nextIn(taken, /^([A-Za-z]+)-\d+$/.exec(old)?.[1] ?? "img");
+      taken.add(panel.handle);
+      if (old !== panel.handle) renamed.set(old, panel.handle);
+    }
     segment.assets.push(asset);
+    collapsed.push(asset);
     timeline.assets = timeline.assets.filter((entry) => entry !== asset);
   }
   if (!renamed.size) return;
@@ -3069,24 +3833,47 @@ function collapsePool(timeline) {
   // still holds the strip open on its own — but a citation left pointing at a
   // handle nothing answers to would survive being emptied, which is worse than
   // the rewrite being redundant here.
+  const localRenamed = new Map([...renamed].filter(([handle]) => !localNames.has(handle)));
   for (const key of ["prompt", "soundscape", "music"]) {
     if (timeline[key]) timeline[key] = renameCitations(timeline[key], renamed);
-    if (segment[key]) segment[key] = renameCitations(segment[key], renamed);
+    if (segment[key]) segment[key] = renameCitations(segment[key], localRenamed);
   }
   renameSectionCitations(timeline, renamed);
-  renameSectionCitations(segment, renamed);
-  renameAssetAnnotations([...(timeline.assets ?? []), ...(segment.assets ?? [])], renamed);
-  for (const holder of [timeline.refined, segment.refined]) {
-    if (holder?.body) holder.body = renameCitations(holder.body, renamed);
+  renameSectionCitations(segment, localRenamed);
+  renameAssetAnnotations([...(timeline.assets ?? []), ...collapsed], renamed);
+  renameAssetAnnotations(existingLocal, localRenamed);
+  for (const [holder, mapping] of [[timeline.refined, renamed], [segment.refined, localRenamed]]) {
+    if (holder?.body) holder.body = renameCitations(holder.body, mapping);
     for (const [name, text] of Object.entries(holder?.sections ?? {})) {
-      holder.sections[name] = renameCitations(text, renamed);
+      holder.sections[name] = renameCitations(text, mapping);
     }
   }
   // The piece's aspect source, in the shape a card's file takes: the pool is
   // card 0, and the file is on card 1 now.
   const src = timeline.aspect_source;
-  if (src && typeof src === "object" && renamed.has(src.handle)) {
+  if (src && typeof src === "object" && !src.card && renamed.has(src.handle)) {
     timeline.aspect_source = { handle: renamed.get(src.handle), card: 1 };
+  }
+}
+
+/** Refresh live citation sources without changing a card's own editing state. */
+export function syncTimelineReferenceContext(timeline) {
+  const pool = timeline.assets ?? [];
+  const cast = timeline.subjects ?? [];
+  const referenceFamily = pieceFamily(timeline);
+  const scoped = cardCitationSections(referenceFamily).length > 0;
+  const standing = scoped ? referenceTranslationProjection(timeline) : timeline;
+  const globalTexts = {
+    prompt: standing.prompt ?? "",
+    soundscape: standing.soundscape ?? "",
+    music: standing.music ?? "",
+    ...serializePromptSections(timeline),
+  };
+  const joined = scoped ? translatedPasses(timeline) : null;
+  for (const segment of timeline.segments) {
+    if (isClip(segment)) continue;
+    Object.assign(segment, { pool, cast, referenceFamily, globalTexts,
+      referenceTranslationScope: joined ? translationScope(timeline, segment, joined) : undefined });
   }
 }
 
@@ -3095,7 +3882,7 @@ function collapsePool(timeline) {
  * `resolved()` and `mode()` on its own and the editor needs no special case.
  * Stripped again by `serializeTimeline` — the segments do not own it.
  */
-function syncCanvas(timeline) {
+function syncCanvas(timeline, { collapseCast = true } = {}) {
   // A clip is not generated, so it cannot share a generation — neither by
   // being merged into the pass in front of it nor by having a card merged into
   // it. Cleared here rather than guarded at every read, the same way the seam
@@ -3124,10 +3911,10 @@ function syncCanvas(timeline) {
   }
   // Before the aspect source is pruned, because a promoted or demoted file is
   // one of the things it can name and it must be renamed rather than dropped.
-  // The two are exclusive by segment count and neither is a toggle: each is
-  // asked on every load and answers about the strip as it stands.
+  // Import can inspect the project pool before applying the lone-card layout.
   promoteCastFiles(timeline);
-  collapsePool(timeline);
+  if (collapseCast) collapsePool(timeline);
+  normalizeReferenceOwners(timeline);
   // The piece's aspect source, pruned before it is mirrored: a card that was
   // deleted or an asset that was detached leaves a name pointing at nothing,
   // and compile would refuse the strip over it. Cleared here once, like every
@@ -3156,25 +3943,8 @@ function syncCanvas(timeline) {
     segment.refine_upscaler = timeline.refine_upscaler;
     segment.refine_steps = timeline.refine_steps;
     // Face settings are owned by this shot, never mirrored from the piece.
-    // The piece's reference pool, mirrored like the canvas so a segment state
-    // answers `mode()`, `checkpoint()` and the prompt box's chips on its own:
-    // a segment citing @ref-1 is a reference generation and every accessor has
-    // to say so. The global texts ride along because a citation in them is a
-    // citation here too — the join and the audio inheritance are compile's,
-    // and `citedPool` mirrors both. Never serialized — all of it is the
-    // timeline's.
-    segment.pool = timeline.assets ?? [];
-    // The cast rides down with the pool and for the same reason: a segment
-    // citing @anna is a reference generation, and every accessor that reads the
-    // prompt — `citedPool`, the chips, `mode()` — has to be able to tell.
-    segment.cast = timeline.subjects ?? [];
-    segment.globalTexts = {
-      prompt: timeline.prompt ?? "",
-      soundscape: timeline.soundscape ?? "",
-      music: timeline.music ?? "",
-      ...serializePromptSections(timeline),
-    };
   });
+  syncTimelineReferenceContext(timeline);
   // Segment 1 has nothing in front of it. Kept in step here rather than guarded
   // at every read, so reordering cannot leave a stale flag behind. `merge` goes
   // with the seam flags because it is one of them — the statement that there is
@@ -3216,23 +3986,15 @@ function syncCanvas(timeline) {
     if (!predicts) segment.auto_duration = false;
     const from = segment.continue_from;
     if (!Number.isInteger(from) || from < 1 || from >= index) delete segment.continue_from;
-    // A feather the duration can no longer afford — the overlap is trimmed
-    // off after decode, so it must stay under half the clip — is dropped the
-    // same way, rather than left to fail at queue time.
-    // A blend the segment it is generated in can no longer afford — the
-    // overlap is trimmed off after decode, so it must stay under half the
-    // clip — is dropped the same way, rather than left to fail at queue time.
-    // For a clip card the blend is spent by the card *before* it, since that
-    // is the generation re-making those frames.
     // A width off this family's own grid goes with it: the run a seam inherits
     // has to be one its video VAE can encode standalone, and a strip switched
     // between families carries the old family's numbers until something drops
     // them. `compile_request` refuses them, so this is what keeps the pill and
     // the queue saying the same thing.
-    if (segment.feather) {
+    if (segment.feather && !grid.includes(segment.feather)) delete segment.feather;
+    if (segment.feather && !segment.continue) {
       const paying = isClip(segment) ? timeline.segments[index - 1] : segment;
       if (!paying || isClip(paying)
-          || !grid.includes(segment.feather)
           || 2 * segment.feather > framesForSeconds(paying.duration_s, rules)) {
         delete segment.feather;
       }
@@ -3248,12 +4010,39 @@ function syncCanvas(timeline) {
     // inherited *from* a clip has lost nothing to restore. `emit.is_clip_source`
     // reads it the same way, so dropping it here is what keeps the pill and the
     // graph saying the same thing.
-    const donor = timeline.segments[Number.isInteger(segment.continue_from)
-      ? segment.continue_from : index - 1];
+    const donor = timeline.segments[continueSource(segment, index) - 1];
     if (segment.seam_restore !== undefined
         && (!segment.continue || !restores || !(Number(segment.seam_restore) > 0)
             || isClip(segment) || !donor || isClip(donor))) {
       delete segment.seam_restore;
+    }
+    // These optional seam controls are H3's. Defaults remain absent so old
+    // works keep their original render inputs and take identities.
+    const seamOptions = canDo(timeline, "seam_options") && !isClip(segment) && index > 0;
+    if (!isClip(segment) && segment.seam_preferences) {
+      segment.seam_preferences = cleanSeamPreferences(segment.seam_preferences);
+      for (const [key, value] of Object.entries(segment.seam_preferences)) writeSeamPreference(segment, key, value);
+    }
+    if (!seamOptions || !segment.continue || !["frames", "latent", "levelled", "masked", "clown"].includes(segment.seam_handoff)) {
+      delete segment.seam_handoff;
+    }
+    if (segment.seam_handoff !== "clown" || typeof segment.seam_clown_source !== "string" || !segment.seam_clown_source) {
+      delete segment.seam_clown_source;
+    }
+    if (!seamOptions || !segment.continue_audio || segment.seam_audio_handoff !== "latent") {
+      delete segment.seam_audio_handoff;
+    }
+    const audioFrames = Number(segment.seam_audio_frames);
+    if (!seamOptions || !segment.continue_audio || !segment.continue || feather(segment, timeline) <= 1
+        || !Number.isInteger(audioFrames) || audioFrames < 1 || audioFrames > 96) {
+      delete segment.seam_audio_frames;
+    } else segment.seam_audio_frames = audioFrames;
+    if (!seamOptions || !segment.continue || feather(segment, timeline) <= 1
+        || !donor || isClip(donor) || segment.seam_join_match !== true) {
+      delete segment.seam_join_match;
+    }
+    if (!seamOptions || (!segment.continue && !segment.continue_audio) || segment.seam_diagnostics !== true) {
+      delete segment.seam_diagnostics;
     }
     // The motion fix is a fact about a generated pass: not on footage, and
     // not where the family has no such pass.
@@ -3277,6 +4066,20 @@ function syncCanvas(timeline) {
         (card) => Number.isInteger(card) && card >= 1 && card <= index);
     }
   });
+  // Check complete passes after their seam flags have been normalized. Both
+  // ends spend the same frame budget, and a donor has already lost its trims.
+  const seamRuns = seamPasses(timeline);
+  for (const [position, pass] of seamRuns.entries()) {
+    const segment = pass.segments[0];
+    if (!continues(segment) || isHeld(segment) || !segment.feather) continue;
+    if (isClip(segment) && (!position || seamRuns[position - 1].clip)) continue;
+    const max = isClip(segment)
+      ? maxClipFeather(timeline, pass.start) : maxFeather(segment, timeline);
+    if (segment.feather > max) {
+      delete segment.feather;
+      delete segment.feather_pin;
+    }
+  }
   // The sheet each card is shown, mirrored onto it the way the pool is and for
   // the same reason: a card shown one is a reference generation, and `mode()`,
   // `checkpoint()` and the picker's slot count have to be able to tell from
@@ -3387,7 +4190,7 @@ export const PIECE_FIELDS = ["family", "aspect", "aspect_source", "short_edge",
                              "refine_upscaler", "refine_steps", "face_schema",
                              "models", "models_spare", "upscale_models", "turbo",
                              "output_prefix", "subjects", "sampling",
-                             "sampling_spare"];
+                             "sampling_spare", "hybrid_windows", "hybrid_director_action"];
 
 /** What only a lone generation ever carried at the top level. Tells a version-1
  *  `creator_data` blob from a fresh node's "{}" — which is an empty piece and
@@ -3469,11 +4272,14 @@ function serializeCardViews(timeline) {
   return Object.keys(ui).length ? { extended_ui: ui } : {};
 }
 
-export function parseTimeline(raw) {
+export function parseTimeline(raw, { collapseCast = true } = {}) {
   try {
     const parsed = asPiece(JSON.parse(raw));
     if (parsed && typeof parsed === "object") {
       const timeline = { ...emptyTimeline(), ...parsed };
+      // Before manual framing became the default, saved strips could omit their source.
+      if (!Object.hasOwn(parsed, "aspect_source") && Array.isArray(parsed.segments)) delete timeline.aspect_source;
+      if (typeof timeline.joint_capture !== "boolean") delete timeline.joint_capture;
       normalizePromptSections(timeline);
       // Workflows saved before either existed have no key at all, and a
       // hand-edited blob can have the wrong type in it.
@@ -3584,6 +4390,8 @@ export function parseTimeline(raw) {
           const width = Number(raw.feather);
           if (featherGridOf(timeline).includes(width) && width > 1) segment.feather = width;
           if (raw.feather_pin === true) segment.feather_pin = true;
+          if (raw.level_lock === true || raw.level_lock === "on") segment.level_lock = true;
+          else if (raw.level_lock === false || raw.level_lock === "off") segment.level_lock = false;
           if (typeof raw.card_id === "string") segment.card_id = raw.card_id;
           return segment;
         }
@@ -3594,6 +4402,10 @@ export function parseTimeline(raw) {
         }));
         delete segment.version;
         delete segment.face_schema;
+        delete segment.global_overrides;
+        if (raw?.global_overrides) setCardGlobalOverrides(segment, raw.global_overrides);
+        const blockout = cleanBlockoutScene(raw?.blockout_scene);
+        if (blockout) segment.blockout_scene = blockout;
         // The weights are the timeline's. A segment carrying its own would be a
         // second answer to a question that has one. The turbo switch likewise.
         delete segment.models;
@@ -3621,6 +4433,14 @@ export function parseTimeline(raw) {
         else if (Array.isArray(raw?.storyboard)) {
           segment.storyboard = raw.storyboard.map(Number).filter(Number.isInteger);
         }
+        delete segment.storyboard_hold;
+        delete segment.storyboard_carries;
+        if (STORYBOARD_HOLDS.includes(raw?.storyboard_hold)) {
+          segment.storyboard_hold = raw.storyboard_hold;
+          if (typeof raw.storyboard_carries === "string" && raw.storyboard_carries.trim()) {
+            segment.storyboard_carries = raw.storyboard_carries;
+          }
+        }
         // The seam's width. Off the grid means the classic single frame,
         // which is also what absence means.
         delete segment.feather;
@@ -3628,6 +4448,21 @@ export function parseTimeline(raw) {
         const width = Number(raw?.feather);
         if (featherGridOf(timeline).includes(width) && width > 1) segment.feather = width;
         if (raw?.feather_pin === true) segment.feather_pin = true;
+        for (const key of ["seam_handoff", "seam_clown_source", "seam_audio_handoff", "seam_audio_frames", "seam_join_match", "seam_diagnostics"]) {
+          delete segment[key];
+          if (raw?.[key] !== undefined) segment[key] = raw[key];
+        }
+        if (raw?.geiru_keystone === true) segment.geiru_keystone = true;
+        else delete segment.geiru_keystone;
+        const seamPin = cleanSeamPin(raw?.seam_pin);
+        if (seamPin) segment.seam_pin = seamPin;
+        if (raw?.level_lock === true || raw?.level_lock === "on") segment.level_lock = true;
+        else if (raw?.level_lock === false || raw?.level_lock === "off") segment.level_lock = false;
+        else delete segment.level_lock;
+        delete segment.seam_preferences;
+        if (raw?.seam_preferences && typeof raw.seam_preferences === "object" && !Array.isArray(raw.seam_preferences)) {
+          segment.seam_preferences = cleanSeamPreferences(raw.seam_preferences);
+        }
         // Whether this card is in the next render, and the render it already
         // has. Both survive a reload for the same reason the prompt does: a
         // piece shot a pass at a time is shot over days, and a strip that
@@ -3637,6 +4472,7 @@ export function parseTimeline(raw) {
         delete segment.take;
         const take = raw?.take;
         if (take && typeof take === "object" && String(take.filename || "").trim()) {
+          const settings = parseTakeSettings(take.settings);
           segment.take = {
             filename: String(take.filename),
             duration_s: Number(take.duration_s) || 0,
@@ -3644,7 +4480,16 @@ export function parseTimeline(raw) {
               ? { width: Number(take.width), height: Number(take.height) } : {}),
             has_audio: take.has_audio !== false,
             ...(Number.isInteger(take.seed) ? { seed: take.seed } : {}),
+            ...(Number.isFinite(take.generation_ms) && take.generation_ms > 0
+              ? { generation_ms: take.generation_ms } : {}),
+            ...takeSampling(take),
+            ...takeDiagnostics(take),
+            ...takeIdentity(take),
+            ...(take.pin_lineage && typeof take.pin_lineage === "object" ? { pin_lineage: structuredClone(take.pin_lineage) } : {}),
             ...(take.stamp ? { stamp: String(take.stamp) } : {}),
+            ...(typeof take.submitted_stamp === "string" && take.submitted_stamp
+              ? { submitted_stamp: take.submitted_stamp } : {}),
+            ...(settings ? { settings } : {}),
           };
           // The window and framing set on the take, read the way a clip card's
           // are: a take is spliced as a clip, and these are its clip settings.
@@ -3658,8 +4503,10 @@ export function parseTimeline(raw) {
         // The card's own seed. Absent — which is every card until somebody
         // rolls one here — means the number on the node.
         delete segment.seed;
-        const seed = Number(raw?.seed);
-        if (Number.isInteger(seed) && seed >= 0) segment.seed = seed;
+        const seed = seedNumber(raw?.seed);
+        if (seed !== null) segment.seed = seed;
+        const inheritedSeed = seedNumber(raw?.inherited_seed);
+        if (inheritedSeed !== null) segment.inherited_seed = inheritedSeed;
         return segment;
       });
       // Names live outside the segment model input, and only a matching stable
@@ -3693,11 +4540,12 @@ export function parseTimeline(raw) {
       // cast's files rather than on the one after. `syncCanvas` runs it again
       // below and has nothing left to do.
       promoteCastFiles(timeline);
-      collapsePool(timeline);
+      if (collapseCast) collapsePool(timeline);
+      normalizeReferenceOwners(timeline);
       for (const subject of timeline.subjects) {
         inheritTakes(subject, castAssets(timeline));
       }
-      return syncCanvas(timeline);
+      return syncCanvas(timeline, { collapseCast });
     }
   } catch {
     // Same reasoning as parseState: an unreadable blob leaves the node usable.
@@ -3705,8 +4553,9 @@ export function parseTimeline(raw) {
   return emptyTimeline();
 }
 
-export function serializeTimeline(timeline) {
-  return JSON.stringify(withRuntimePrompts(timeline, {
+export function serializeTimeline(timeline, { runtime = true, blockout = true } = {}) {
+  const data = {
+    ...speechRangeData(timeline),
     version: 2,
     face_schema: FACE_SCHEMA,
     ...serializePromptSections(timeline),
@@ -3716,6 +4565,9 @@ export function serializeTimeline(timeline) {
     // and `aspect_source` follow, and the one `compile.piece_family` reads.
     ...(pieceFamily(timeline) !== DEFAULT_VIDEO_FAMILY ? { family: timeline.family } : {}),
     render: timeline.render === "single" ? "single" : "chained",
+    ...(typeof timeline.joint_capture === "boolean" ? { joint_capture: timeline.joint_capture } : {}),
+    ...(["hybrid", "director"].includes(timeline.hybrid_windows?.mode)
+      ? { hybrid_windows: { ...timeline.hybrid_windows } } : {}),
     prompt: timeline.prompt ?? "",
     // Absent means the field is not emitted at all, which is not the same as
     // "N/A" — see contextir.compose — so an empty box writes nothing.
@@ -3785,6 +4637,7 @@ export function serializeTimeline(timeline) {
           ...(segment.trim ? { trim: { start: round2(segment.trim.start),
                                        end: round2(segment.trim.end) } } : {}),
           ...(segment.crop ? { crop: { ...segment.crop } } : {}),
+          ...(index > 0 && typeof segment.level_lock === "boolean" ? { level_lock: segment.level_lock } : {}),
           // Only the deliberate choice is written: sound on is what a clip
           // comes with, so an absent key reads as it always would.
           ...(clipSound(segment) ? {} : { sound: false }),
@@ -3800,7 +4653,15 @@ export function serializeTimeline(timeline) {
         };
       }
       const out = serializeCommon(segment, pieceFamily(timeline));
+      const stagedScene = blockout ? cleanBlockoutScene(segment.blockout_scene) : null;
+      if (stagedScene) out.blockout_scene = stagedScene;
+      const overrides = savedCardGlobals(segment);
+      if (overrides) out.global_overrides = overrides;
+      if (segment.seam_preferences) out.seam_preferences = cleanSeamPreferences(segment.seam_preferences);
       if (segment.card_id) out.card_id = segment.card_id;
+      if (typeof segment.level_lock === "boolean" && index > 0) out.level_lock = segment.level_lock;
+      const seamPin = cleanSeamPin(segment.seam_pin);
+      if (seamPin) out.seam_pin = seamPin;
       // Which pass this segment belongs to, said as "the same one as the
       // segment before me" — so a pass survives inserting, moving and deleting
       // with no numbers to keep in step. Never on the first segment, which is
@@ -3832,6 +4693,21 @@ export function serializeTimeline(timeline) {
       // first member by `emit`. Absent is off, which is the default and what
       // every blob written before the pass existed says.
       if (seamRestore(segment, timeline)) out.seam_restore = seamRestore(segment, timeline);
+      if (canDo(timeline, "seam_options") && index > 0) {
+        if (segment.geiru_keystone === true) out.geiru_keystone = true;
+        if (out.continue && ["frames", "latent", "levelled", "masked", "clown"].includes(segment.seam_handoff)) {
+          out.seam_handoff = segment.seam_handoff;
+          if (segment.seam_handoff === "clown" && typeof segment.seam_clown_source === "string" && segment.seam_clown_source) {
+            out.seam_clown_source = segment.seam_clown_source;
+          }
+        }
+        if (out.continue_audio && segment.seam_audio_handoff === "latent") out.seam_audio_handoff = "latent";
+        if (out.continue_audio && out.feather && seamAudioFrames(segment, timeline)) {
+          out.seam_audio_frames = seamAudioFrames(segment, timeline);
+        }
+        if (out.feather && segment.seam_join_match === true) out.seam_join_match = true;
+        if ((out.continue || out.continue_audio) && segment.seam_diagnostics === true) out.seam_diagnostics = true;
+      }
       // The card's motion fix, only when it is on: absent is off, which is the
       // default and what every blob written before the pass existed says.
       if (motionFix(segment, timeline)) out.motion_fix = true;
@@ -3842,15 +4718,48 @@ export function serializeTimeline(timeline) {
         out.storyboard = storyboardCards(segment, index).map((card) => card + 1);
         if (!out.storyboard.length) out.storyboard = false;
       }
+      // A local hold owns its wording too; absent means both follow the piece.
+      if (STORYBOARD_HOLDS.includes(segment.storyboard_hold)) {
+        out.storyboard_hold = segment.storyboard_hold;
+        if (typeof segment.storyboard_carries === "string" && segment.storyboard_carries.trim()) {
+          out.storyboard_carries = segment.storyboard_carries;
+        }
+      }
       // Out of the next render, and the render it already has. Only the
       // deliberate states are written: a card nobody has held and nothing has
       // rendered writes exactly what it always did.
       if (segment.hold === true) out.hold = true;
       if (takeOn(segment)) out.take = { ...segment.take };
       if (segmentSeed(segment) !== null) out.seed = segmentSeed(segment);
+      else if (pinnedSegmentSeed(segment) !== null && seedNumber(segment.inherited_seed) !== null) {
+        out.inherited_seed = seedNumber(segment.inherited_seed);
+      }
       return out;
     }),
-  }), null, 2);
+  };
+  return JSON.stringify(runtime ? withRuntimePrompts(timeline, data, () =>
+    generationTimeline(projectTimelineTranslations(timeline, JSON.parse(JSON.stringify(data))), timeline)) : data, null, 2);
+}
+
+export function cleanSeamPin(pin) {
+  if (!pin || !["prepend", "bridge", "loop"].includes(pin.mode)) return null;
+  const result = { mode: pin.mode };
+  if (pin.mode === "loop" && pin.loop_target === "previous") result.loop_target = "previous";
+  for (const side of pin.mode === "prepend" ? ["right"] : ["left", "right"]) {
+    const source = pin[side];
+    if (typeof source?.card_id !== "string" || !source.card_id || typeof source.filename !== "string"
+        || !source.filename.trim() || !Number.isFinite(source.duration_s) || source.duration_s <= 0) return null;
+    result[side] = {
+      card_id: source.card_id, filename: source.filename, duration_s: source.duration_s,
+      ...(source.trim ? { trim: { start: source.trim.start, end: source.trim.end } } : {}),
+      ...(source.crop ? { crop: { ...source.crop } } : {}),
+      ...(/^[0-9a-f]{64}$/.test(source.sha256 ?? "") ? { sha256: source.sha256 } : {}),
+    };
+    const frames = pin[`${side}_frames`];
+    if (Number.isInteger(frames) && frames > 1) result[`${side}_frames`] = frames;
+    if (pin[`${side}_audio`] === true) result[`${side}_audio`] = true;
+  }
+  return result;
 }
 
 /** A copy that shares nothing with the original — for "duplicate segment". */
@@ -3858,6 +4767,7 @@ export function cloneSegment(segment) {
   const copy = JSON.parse(JSON.stringify(segment));
   // A clone may look identical, but it never owns the original's in-flight take.
   copy.card_id = newCardId();
+  delete copy.seam_pin;
   if (!isClip(copy)) copy.face = { ...parseFace(copy.face), on: false };
   return copy;
 }
@@ -3946,12 +4856,13 @@ export function passWindows(timeline) {
     // Never on a clip: its seam flags describe the blend running *backwards*
     // into it, which is paid for by the pass in front and is subtracted there.
     // Read here as well, they would take it off the strip twice.
-    const lead = index > 0 && continues(head) && feather(head, timeline) > 1
-      ? feather(head, timeline) : 0;
+    const pin = cleanSeamPin(head.seam_pin);
+    const lead = pin ? pin.left_frames ?? 0
+      : index > 0 && continues(head) && feather(head, timeline) > 1 ? feather(head, timeline) : 0;
     // ...and the same at the far end, where a clip in front of the next pass
     // owns the blend: those frames are re-generated at *this* pass's tail.
     const after = all[index + 1]?.segments[0];
-    const tail = after && isClip(after) && continues(after) && feather(after, timeline) > 1
+    const tail = pin ? pin.right_frames ?? 0 : after && isClip(after) && continues(after) && feather(after, timeline) > 1
       ? feather(after, timeline) : 0;
     const sampled = framesForSeconds(seconds, rules);
     windows.push({ at, frames: sampled - lead - tail,
@@ -4009,10 +4920,11 @@ export function sampledFrames(timeline) {
   return all.reduce((total, pass, index) => {
     if (!passShot(pass)) return total;
     const head = pass.segments[0];
-    const overlap = index > 0 && continues(head) && feather(head, timeline) > 1
-      ? feather(head, timeline) : 0;
+    const pin = cleanSeamPin(head.seam_pin);
+    const overlap = pin ? pin.left_frames ?? 0
+      : index > 0 && continues(head) && feather(head, timeline) > 1 ? feather(head, timeline) : 0;
     const after = all[index + 1]?.segments[0];
-    const runs = after && isClip(after) && continues(after) && feather(after, timeline) > 1
+    const runs = pin ? pin.right_frames ?? 0 : after && isClip(after) && continues(after) && feather(after, timeline) > 1
       ? feather(after, timeline) : 0;
     return total + framesForSeconds(cutTimes(pass.segments).total, rules) - overlap - runs;
   }, 0);
@@ -4062,13 +4974,10 @@ export function soloPass(timeline, index) {
  * the takes it already has, unlock everything to put the whole strip back in
  * the pot. Neither is reachable by soloing, which always leaves one card out.
  */
-export function holdAll(timeline, held) {
+export function holdAll(timeline, held, pieceSeed = null) {
   let changed = false;
   for (const segment of timeline.segments) {
-    if (isClip(segment)) continue;
-    if (held === (segment.hold === true)) continue;
-    if (held) segment.hold = true; else delete segment.hold;
-    changed = true;
+    if (setSegmentHold(segment, held, pieceSeed)) changed = true;
   }
   return changed;
 }
@@ -4092,23 +5001,6 @@ export function dropTake(timeline, index) {
   if (!segment || !takeOn(segment)) return false;
   delete segment.take;
   return true;
-}
-
-/**
- * Forget every take whose file is gone. -> how many were dropped.
- *
- * `gone` is the set of filenames the strip has found missing on disk — the
- * strip's knowledge, not the piece's, which is why it is handed in rather than
- * read here. A strip reopened after `takes/` was cleared out is fourteen dead
- * takes, and the ✕ on each chip is fourteen clicks (issue #42).
- */
-export function dropMissingTakes(timeline, gone) {
-  let dropped = 0;
-  for (const pass of passes(timeline)) {
-    const take = takeOn(pass.segments[0]);
-    if (take && gone.has(take.filename)) { delete pass.segments[0].take; dropped += 1; }
-  }
-  return dropped;
 }
 
 /** Whether the strip is holding anything back — which is what decides whether
@@ -4154,114 +5046,19 @@ export const PRESTAGE_ARCHES = Object.keys(STILL_ARCHES);
 export const PRESTAGE_ARCH_LABEL = Object.fromEntries(
   PRESTAGE_ARCHES.map((arch) => [arch, stillFamily(arch).label]));
 
-// The video family's arch is not an image model, and almost nothing below
-// applies to it. Its still is a *video generation* whose first latent frame is
-// decoded as a picture, so its request is an ordinary creator state — same
-// assets, same LoRAs, same weights block, same routing — and every rule for it
-// is the one already written for the video nodes. It lives in its own
-// sub-block (`state[PRESTAGE_STILL_ARCH].request`) and is driven by
-// CreatorEditor.
+/** Every arch is an image family. MiniMax's used to be the exception — a
+ *  video generation one latent frame of which was decoded, with a Creator
+ *  request of its own — until MiniMax H3 Image replaced it; `migratePreStage`
+ *  is where a blob from then is read. The name stays because the readers of
+ *  it mean "the arches with weights of their own", which is now every one. */
+export const PRESTAGE_IMAGE_ARCHES = PRESTAGE_ARCHES;
 
-export const PRESTAGE_STILL_ARCH = stillOf(DEFAULT_VIDEO_FAMILY).arch;
-export const isStill = (state) => state?.arch === PRESTAGE_STILL_ARCH;
-
-/** The canvas rules a still on this branch is counted on. A still made by the
- *  video model is a video generation one latent frame of which is decoded, so
- *  its frame counts land on that family's own grid and nowhere else. */
-const STILL_RULES = rulesFor(STILL_ARCHES[PRESTAGE_STILL_ARCH]);
-
-/** What the length pill offers, and what a fresh still samples: the family's
- *  declaration, from the cheapest legal clip up to the bottom of its trained
- *  range. */
-export const PRESTAGE_STILL_LENGTHS = stillOf(DEFAULT_VIDEO_FAMILY).lengths;
-export const PRESTAGE_STILL_FRAMES = stillOf(DEFAULT_VIDEO_FAMILY).default_frames;
-export const PRESTAGE_STILL_INDEX = stillOf(DEFAULT_VIDEO_FAMILY).default_index;
-export const PRESTAGE_PROMPT_MODES = stillOf(DEFAULT_VIDEO_FAMILY).prompt_modes;
-
-/** Frames -> latent frames, on the manifest's grid. Mirrors the family
- *  still.py's latent_frames, which mirrors core's causal VAE packing. */
-export const stillLatentFrames = (frames, grid = stillOf(DEFAULT_VIDEO_FAMILY).latent) =>
-  (frames <= grid.base_frames ? grid.base_latent
-    : Math.floor((frames - grid.base_frames) / grid.frame_step)
-      * grid.latent_step + grid.base_latent);
-
-/** Which moment of the sampled clip a latent index is, in seconds.
- *
- *  Latent 0 is pixel frame 0 exactly — the causal frame. The rest of the
- *  clip's pixels are spread evenly over the rest of its latent frames, so the
- *  nth one lands n/(latents-1) of the way through: on the 5-frame clip that is
- *  frame 4, and on every longer one it is the same 3.4-frame step the VAE
- *  packs at. Approximate on purpose — it is a label on a pill, and what it is
- *  there to say is "a moment later, and how much later". A negative index is
- *  resolved from the end first, the way the compiler resolves it. */
-export const stillLatentSeconds = (index, frames) => {
-  const latents = stillLatentFrames(frames);
-  const at = index < 0 ? latents + index : index;
-  if (!(at > 0) || latents < 2) return 0;
-  return Math.round(at * (frames - 1) / (latents - 1)) / STILL_RULES.fps;
-};
-
-/** What a length costs against the cheapest one. Sampling is per latent frame,
- *  so the ratio of latent frames is the ratio of the pass — which is the thing
- *  the length pill is actually choosing, the picture it yields being one frame
- *  either way. */
-export const stillCostFactor = (frames) => {
-  const base = stillLatentFrames(PRESTAGE_STILL_LENGTHS[0]);
-  return Math.round(stillLatentFrames(frames) / base * 2) / 2;
-};
-
-/** What the still branch writes into the sampler row: the Creator node's own
- *  defaults — the family's sampler widgets — because it is the Creator's
- *  sampler. */
-export const PRESTAGE_STILL_ROW = Object.fromEntries(
-  widgetsOf(DEFAULT_VIDEO_FAMILY).filter((w) => ["steps", "cfg", "sampler_name", "scheduler"].includes(w.id))
-               .map((w) => [w.id, w.default]));
-
-export function emptyStill() {
-  return {
-    frames: PRESTAGE_STILL_FRAMES,
-    latent_index: PRESTAGE_STILL_INDEX,
-    prompt_mode: "context-ir",
-    // The generation, in the Creator's own shape — because it is one.
-    request: emptyState(),
-  };
-}
-
-export function parseStill(raw) {
-  const out = emptyStill();
-  if (!raw || typeof raw !== "object") return out;
-  const frames = Number(raw.frames);
-  if (Number.isFinite(frames)) {
-    out.frames = framesForSeconds(Math.max(1, frames) / STILL_RULES.fps, STILL_RULES);
-  }
-  const index = Number(raw.latent_index);
-  if (Number.isFinite(index)) out.latent_index = Math.round(index);
-  if (PRESTAGE_PROMPT_MODES.includes(raw.prompt_mode)) out.prompt_mode = raw.prompt_mode;
-  out.request = parseState(JSON.stringify(raw.request ?? {}));
-  return out;
-}
-
-function serializeStill(still) {
-  const out = {
-    frames: still.frames,
-    latent_index: still.latent_index,
-    request: JSON.parse(serializeState(still.request)),
-  };
-  if (still.prompt_mode !== "context-ir") out.prompt_mode = still.prompt_mode;
-  return out;
-}
-
-/** The two image architectures. The video family's branch keeps its weights
- *  inside its own request, in `models.Weights`' shape, so it is not one of
- *  these. */
-export const PRESTAGE_IMAGE_ARCHES =
-  Object.keys(STILL_ARCHES).filter((arch) => arch !== PRESTAGE_STILL_ARCH);
-
-// The image families' shared canvas — every image family serves the same
-// block, built from compile_image.py, and compile_image stays authoritative
-// at queue time. Wider than the video envelope on purpose: a style sheet is a
-// legitimate still. The aspects are [label, ratio] pairs in the popover's
-// order, the declaration's own.
+// The image families' shared canvas — the block most families serve, built
+// from compile_image.py, which stays authoritative at queue time. Wider than
+// the video envelope on purpose: a style sheet is a legitimate still. The
+// aspects are [label, ratio] pairs in the popover's order, the declaration's
+// own. These constants are the default arch's; a family that declares its own
+// canvas (MiniMax H3 Image, at 4-20 MP) is read through `preStageCanvas`.
 const IMAGE_CANVAS = stillFamily(DEFAULT_STILL_ARCH).canvas;
 export const PRESTAGE_CANVAS_MULTIPLE = IMAGE_CANVAS.multiple;
 export const PRESTAGE_MIN_EDGE = IMAGE_CANVAS.min_short_edge;
@@ -4272,6 +5069,24 @@ export const PRESTAGE_MIN_RATIO = IMAGE_CANVAS.min_ratio;
 export const PRESTAGE_MAX_RATIO = IMAGE_CANVAS.max_ratio;
 export const PRESTAGE_ASPECTS = Object.entries(IMAGE_CANVAS.aspects);
 const PRESTAGE_DEFAULT_ASPECT = IMAGE_CANVAS.default_aspect;
+
+/** The canvas block `arch` renders on — `compile_image.canvas_of` as its
+ *  manifest serves it, with the per-axis ceiling falling back to the short
+ *  edge's on a manifest written before the two were separate. */
+export function preStageCanvas(arch) {
+  const canvas = (STILL_ARCHES[arch] ? stillFamily(arch) : stillFamily(DEFAULT_STILL_ARCH)).canvas;
+  return { ...canvas, max_long_edge: canvas.max_long_edge ?? canvas.max_short_edge };
+}
+
+/** `edge` held inside `arch`'s slider, or its default where it is outside —
+ *  what the arch pill writes on arrival, so MiniMax H3 Image's 4096 is not
+ *  silently read as Krea's 2048 ceiling. */
+export function preStageEdgeFor(arch, edge) {
+  const canvas = preStageCanvas(arch);
+  const value = Number(edge);
+  return Number.isFinite(value) && value >= canvas.min_short_edge && value <= canvas.max_short_edge
+    ? value : canvas.default_short_edge;
+}
 
 const IMAGE_FAMILY = Object.fromEntries(
   PRESTAGE_IMAGE_ARCHES.map((arch) => [arch, stillFamily(arch)]));
@@ -4285,9 +5100,10 @@ const widgetDefaults = (family, ids) => Object.fromEntries(
  *  null on the families that keep the shared /16 canvas. */
 export const PRESTAGE_ENCODER_FIT = Object.fromEntries(
   PRESTAGE_IMAGE_ARCHES.map((arch) => [arch, IMAGE_FAMILY[arch].canvas?.encoder_fit ?? null]));
-/** How many style references Krea 2 takes — its encoder's own slot count,
- *  and what an arch that declares no cap of its own falls back to. */
-export const PRESTAGE_MAX_REFS = KREA.prompt.max_refs;
+/** What an arch that declares no reference cap of its own falls back to: the
+ *  Qwen-edit encoder's three image slots, `compile_image.MAX_STYLE_REFS`. Not
+ *  Krea 2's any more — its edit LoRAs read a scene and a subject. */
+export const PRESTAGE_MAX_REFS = 3;
 
 /** The sampler row each image arch runs with nothing distilled on it — the
  *  family's own widget defaults, which is what the arch pill writes into the
@@ -4301,6 +5117,26 @@ export const PRESTAGE_MAX_REFS = KREA.prompt.max_refs;
 export const PRESTAGE_BASE_ROW = Object.fromEntries(
   PRESTAGE_IMAGE_ARCHES.map((arch) => [arch,
     widgetDefaults(IMAGE_FAMILY[arch], ["steps", "cfg", "sampler_name", "scheduler"])]));
+
+export const preStageSampling = stillPreStageSampling;
+
+/** One-time migration of the exact video-still default. A newer authored row
+ * can deliberately use those same values. Keep the marker on that row when
+ * saving it, including when it is set aside for another image architecture. */
+export function upgradePreStageSampling(arch, row) {
+  const policy = preStageSampling(arch);
+  if (!policy?.row_upgrade || !row) return row;
+  const { previous, version: target } = policy.row_upgrade;
+  const version = row.prestage_row_version;
+  if (Number.isInteger(version) && version >= target) return row;
+  return Object.entries(previous).every(([key, value]) => row[key] === value)
+    ? { ...row, ...policy.row } : row;
+}
+
+export function versionPreStageSampling(arch, row) {
+  const version = preStageSampling(arch)?.row_upgrade?.version;
+  return version && Object.keys(row).length ? { ...row, prestage_row_version: version } : row;
+}
 
 /** Krea 2's turbo row and step table — its turbo capability's own. */
 export const PRESTAGE_KREA_TURBO = KREA.capabilities.turbo.row;
@@ -4318,11 +5154,12 @@ export const PRESTAGE_TURBO = Object.fromEntries(
     .map((arch) => [arch, IMAGE_FAMILY[arch].capabilities.turbo]));
 export const turboOfArch = (arch) => PRESTAGE_TURBO[arch] ?? null;
 
-/** How Krea 2 lays reference tokens into the sequence — the adapter's choice,
- *  because the published reference LoRAs disagree and neither layout errors.
- *  The blob's `ref_method` is that one family's field and stays Krea's. */
-export const PRESTAGE_REF_METHODS = KREA.capabilities.refs.methods;
-export const PRESTAGE_DEFAULT_REF_METHOD = KREA.capabilities.refs.default_method;
+/** Krea 2's reference dials: which of the two Krea 2 Edit V2 LoRAs a file is,
+ *  and what each wants by default for one picture or two — where the last one
+ *  sits (`place`) and how hard it is held to (`boost`). The blob's `ref_place`
+ *  and `ref_boost` are that one family's fields; absent is the LoRA's default.
+ *  Mirrors `families/krea2/still.EDIT_DEFAULTS`. */
+export const PRESTAGE_REF_EDIT = KREA.capabilities.refs.edit;
 
 /** What an attached picture *means* on each image arch. Four different answers
  *  across three families, none of them guessable from the file: Ideogram reads
@@ -4358,6 +5195,9 @@ export const PRESTAGE_REFS = Object.fromEntries(
       // one has to, and the filename needles the picker pre-selects from.
       adapter: refs?.adapter ?? null,
       adapterHints: refs?.adapter_hints ?? [],
+      // Krea 2's: which edit LoRA the adapter is and the dials that follow
+      // from it — see `PRESTAGE_REF_EDIT`.
+      edit: refs?.edit ?? null,
       // How many pictures each release of these weights was post-trained on,
       // where that is not one number for every file the family loads.
       editions: refs?.editions ?? null,
@@ -4399,28 +5239,45 @@ export function preStageEditionGuess(filename) {
   return null;
 }
 
-/** How far a reference's shape may sit from the canvas before it is worth
- *  saying so.
- *
- *  A reference whose aspect does not match the output's is out of distribution
- *  for the edit adapters — they were trained on pairs that agreed — and it
- *  shows up as preservation quietly getting worse rather than as anything
- *  failing. 6% lets 16:9 against 1.85:1 pass and catches 3:2 against 16:9,
- *  which is the gap that actually happens when a still is dropped onto a
- *  canvas somebody set for something else. A warning and not a refusal: it is a
- *  worse render, not an impossible one.
- *
- *  The families whose first reference *is* the canvas cannot disagree with it,
- *  so this is Krea 2's alone. */
-export const PRESTAGE_REF_RATIO_TOLERANCE = 0.06;
+/** Which Krea 2 edit LoRA reads this node's references — the named adapter,
+ *  else the first stack entry that names itself one — as `"identity"`,
+ *  `"general"` or null. Mirrors `families/krea2/still.adapter_of` / `kind_of`. */
+export function preStageRefKind(state) {
+  const edit = PRESTAGE_REFS[state?.arch]?.edit;
+  if (!edit) return null;
+  const kindOf = (name) => {
+    const lowered = (name ?? "").toLowerCase();
+    return edit.kinds.find(([needle]) => lowered.includes(needle))?.[1] ?? null;
+  };
+  if (state.ref_lora) return kindOf(state.ref_lora);
+  const stack = (state.loras ?? []).filter((entry) => entry?.name && entry.enabled !== false);
+  return stack.map((entry) => kindOf(entry.name)).find(Boolean) ?? null;
+}
 
-/** Is this reference's shape far enough from the canvas to warn about? */
-export function preStageRefOffShape(state, size, canvasRatio) {
+/** The last picture's dials as this render will use them: what the blob set,
+ *  else the LoRA's default for this many pictures. -> `{boost, place}`, or null
+ *  where there is no edit LoRA to default from. Mirrors `still.edit_dials`. */
+export function preStageRefDials(state) {
+  const edit = PRESTAGE_REFS[state?.arch]?.edit;
+  const kind = preStageRefKind(state);
+  if (!edit || !kind) return null;
+  const count = Math.min(Math.max(preStageCountedRefs(state).length, 1), 2);
+  const row = edit.defaults[kind][String(count)];
+  return {
+    boost: state.ref_boost ?? row.boost,
+    place: state.ref_place ?? row.place,
+  };
+}
+
+/** Does this arch change its first picture in place, when asked? An edit
+ *  family always can; Krea 2 can while General Edit is what reads its pictures
+ *  — Identity Edit restages a person rather than editing a picture, and with no
+ *  edit LoRA a picture sent back in would be one nothing reads. */
+export function preStageEditable(state) {
   const refs = PRESTAGE_REFS[state?.arch];
-  if (!refs?.reads || refs.editsFirst) return false;
-  if (!size?.width || !size?.height || !canvasRatio) return false;
-  const ratio = size.width / size.height;
-  return Math.abs(ratio - canvasRatio) / canvasRatio > PRESTAGE_REF_RATIO_TOLERANCE;
+  if (!refs) return false;
+  if (refs.editsFirst) return true;
+  return Boolean(refs.edit?.edits_first_kinds?.includes(preStageRefKind(state)));
 }
 
 /** Fill in the reference adapter and the Qwen edition where the blob can say
@@ -4480,6 +5337,13 @@ export const PRESTAGE_MIN_DENOISE = KREA.capabilities.init_image.min_denoise;
  *  popover order — and what the popover calls each one. */
 export const PRESTAGE_FIELDS = Object.fromEntries(
   PRESTAGE_IMAGE_ARCHES.map((arch) => [arch, IMAGE_FAMILY[arch].weights.map((w) => w.id)]));
+/** Which of each architecture's fields a device can be pinned for — the
+ *  manifest's `device` flag, which `render_image.manifest_weight` derives from
+ *  the field's loader exactly as the video families derive theirs from a slot.
+ *  `deviceFields` for a still. */
+export const PRESTAGE_DEVICE_FIELDS = Object.fromEntries(
+  PRESTAGE_IMAGE_ARCHES.map((arch) => [arch,
+    IMAGE_FAMILY[arch].weights.filter((w) => w.device).map((w) => w.id)]));
 export const PRESTAGE_FIELD_LABEL = Object.fromEntries(
   PRESTAGE_IMAGE_ARCHES.flatMap((arch) =>
     IMAGE_FAMILY[arch].weights.map((w) => [w.id, w.title])));
@@ -4514,6 +5378,10 @@ export function emptyPreStage() {
     version: 1,
     arch: DEFAULT_STILL_ARCH,
     prompt: "",
+    // The refiner's rewrite of `prompt`, in the shape a shot keeps one (see
+    // `emptyState`). Read by `compile_image.with_refined`, which stands it in
+    // for the sentence.
+    refined: null,
     aspect: PRESTAGE_DEFAULT_ASPECT,
     short_edge: PRESTAGE_DEFAULT_EDGE,
     // {"filename", "denoise"} for img2img, or null.
@@ -4532,9 +5400,10 @@ export function emptyPreStage() {
     // exactly on release — and `lora` is the entry in the ordinary stack the
     // switch owns, which is H3's arrangement too.
     turbo: emptyPreStageTurbo(),
-    // Which reference layout Krea 2's adapter was trained on. See
-    // `PRESTAGE_REF_METHODS`.
-    ref_method: PRESTAGE_DEFAULT_REF_METHOD,
+    // Krea 2's last-picture dials, null for the edit LoRA's own default. See
+    // `PRESTAGE_REF_EDIT`.
+    ref_place: null,
+    ref_boost: null,
     // Which entry in the stack is that adapter. Named rather than counted: the
     // compile checks this field, because "the stack is not empty" would pass a
     // render whose only LoRA is a style and whose pictures go nowhere. Krea 2's
@@ -4558,13 +5427,10 @@ export function emptyPreStage() {
     // The rows dialled for the arches this node is not on — `{arch: row}`,
     // the piece's `sampling_spare` on the still side. See `PreStageRow.setArch`.
     sampling_spare: {},
-    // The video family's branch: its own settings, and its generation in the
-    // Creator's shape. Nothing above it applies to that branch — see
-    // `emptyStill`. The key is the arch's frozen blob name.
-    [PRESTAGE_STILL_ARCH]: emptyStill(),
     // See the piece's: empty until a pill writes one, and an absent field falls
     // back to the widget it always used.
     sampling: {},
+    exact_image_sigmas: true,
     models: emptyPreStageModels(),
     // The DLSS 5 refiner over the finished still, off until asked for.
     neural: emptyNeural(),
@@ -4574,32 +5440,20 @@ export function emptyPreStage() {
   };
 }
 
-/** What Clear takes off a pre-stage: the writing on either branch. The image
- *  branch writes a prompt, an init and its references; the H3 branch writes
- *  a Creator request, cleared by the same keys as a shot. The machine — arch,
- *  canvas, LoRAs, turbo, the checkpoints — stays, the line the piece's Clear
- *  draws. `ref_lora` names a LoRA in the stack, so it is machine and stays;
- *  with no references it reads nothing. */
-const PRESTAGE_CLEARED_KEYS = ["prompt", "init", "refs", "subjects"];
-const STILL_CLEARED_KEYS = ["prompt", "soundscape", "music", "refined", "assets"];
+/** What Clear takes off a pre-stage: a prompt, an init and its references.
+ *  The machine — arch, canvas, LoRAs, turbo, the checkpoints — stays, the line
+ *  the piece's Clear draws. `ref_lora` names a LoRA in the stack, so it is
+ *  machine and stays; with no references it reads nothing. */
+const PRESTAGE_CLEARED_KEYS = ["prompt", "refined", "init", "refs", "subjects"];
 
 export function preStageWritten(state) {
-  if ((state.prompt || "").trim() || state.init || state.refs?.length) return true;
-  const request = state[PRESTAGE_STILL_ARCH]?.request;
-  return Boolean(request && ((request.prompt || "").trim()
-    || (request.soundscape || "").trim() || (request.music || "").trim()
-    || request.refined || request.assets?.length));
+  return Boolean((state.prompt || "").trim() || state.refined || state.init || state.refs?.length);
 }
 
 /** Empty the pre-stage's writing in place — the body holds this object. */
 export function clearPreStage(state) {
   const blank = emptyPreStage();
   for (const key of PRESTAGE_CLEARED_KEYS) state[key] = blank[key];
-  const request = state[PRESTAGE_STILL_ARCH]?.request;
-  if (request) {
-    const empty = emptyState();
-    for (const key of STILL_CLEARED_KEYS) request[key] = empty[key];
-  }
 }
 
 export function emptyPreStageTurbo() {
@@ -4624,20 +5478,38 @@ export function parsePreStageTurbo(raw) {
     if (!side || typeof side !== "object") continue;
     empty.on = side.on === true;
     if (Object.keys(PRESTAGE_TURBO[arch].steps).includes(side.quality)) empty.quality = side.quality;
-    if (side.saved && typeof side.saved === "object") empty.saved = { ...side.saved };
+    if (side.saved && typeof side.saved === "object") empty.saved = withoutSamplerChoices(side.saved);
     if (typeof side.lora === "string" && side.lora.trim()) empty.lora = side.lora.trim();
+    else if (side.merged === true && PRESTAGE_TURBO[arch].merged) empty.merged = true;
     // A LoRA-only arch cannot be on without one: Ideogram ships no distilled
     // checkpoint, so an `on` with no file is a compile refusal waiting to
     // happen. Read as off, which is what it will render as either way.
-    if (empty.on && !empty.lora && !PRESTAGE_TURBO[arch].checkpoint) empty.on = false;
+    if (empty.on && !empty.lora && !empty.merged && !PRESTAGE_TURBO[arch].checkpoint) empty.on = false;
   }
   return out;
 }
 
 export function emptyPreStageModels() {
   const empty = { dtype: "default" };
-  for (const arch of PRESTAGE_IMAGE_ARCHES) empty[arch] = {};
+  // Each side carries its own `devices` — `{field: "cuda:1"}`, through
+  // ComfyUI-MultiGPU — for the reason its files are per side: a pin names a
+  // field, and `model` on Krea 2 is not the file it is on Ideogram.
+  for (const arch of PRESTAGE_IMAGE_ARCHES) empty[arch] = { devices: {} };
   return empty;
+}
+
+/** A side's device pins, as `parseModels` reads the video block's: only the
+ *  fields that can be pinned, and not checked against this machine's device
+ *  list, so a blob saved on a two-card box keeps its pin on a one-card one and
+ *  the render names the missing pack (`models.loader_for`). Mirrors
+ *  `models.pinned_devices`. */
+export function parsePreStageDevices(raw, arch) {
+  const out = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const field of PRESTAGE_DEVICE_FIELDS[arch] ?? []) {
+    if (typeof raw[field] === "string" && raw[field].trim()) out[field] = raw[field].trim();
+  }
+  return out;
 }
 
 /** The rows this node dialled for the arches it is not on — `{arch: row}`.
@@ -4645,13 +5517,61 @@ export function emptyPreStageModels() {
  *  on Krea and Ideogram and means numbers an order apart, so a row carried
  *  across the arch pill is one model's guidance quietly in force on another's
  *  weights. `PreStageRow.setArch` sets it aside and hands it back instead. */
-export function parsePreStageSamplingSpare(raw) {
+export function parsePreStageSamplingSpare(raw, { upgrade = false } = {}) {
   const out = {};
   if (!raw || typeof raw !== "object") return out;
   for (const arch of PRESTAGE_ARCHES) {
-    const row = parseSampling(raw[arch]);
+    const row = parseSampling(upgrade ? upgradePreStageSampling(arch, raw[arch]) : raw[arch]);
     if (Object.keys(row).length) out[arch] = row;
   }
+  return out;
+}
+
+/** `[arch, blob key]` of the family that took over an old video-branch still
+ *  — the manifest's `legacy_still_block` — or null where none did. */
+const LEGACY_STILL = PRESTAGE_ARCHES
+  .map((arch) => [arch, stillFamily(arch).legacy_still_block])
+  .find(([, key]) => key) ?? null;
+
+/** A pre-stage blob from before MiniMax H3 Image -> one every family reads.
+ *  Mirrors `h3image.still.migrate`, which is authoritative: the old branch's
+ *  Creator-shaped request (`<block>.request`, the block named by the
+ *  manifest) is lifted into the shared fields where the arch is still the
+ *  family's — its sentence, its pictures, its
+ *  LoRAs, its aspect, its screens — and the block is dropped either way. The
+ *  clip length and the latent frame it decoded mean nothing to an image model
+ *  and go with it. */
+export function migratePreStage(data) {
+  if (!LEGACY_STILL) return data;
+  const [arch, key] = LEGACY_STILL;
+  const block = data?.[key];
+  const request = block && typeof block === "object" ? block.request : null;
+  if (!request || typeof request !== "object" || Array.isArray(request)) return data;
+  const out = { ...data };
+  delete out[key];
+  if (data.arch !== arch) return out;
+  out.prompt = request.prompt || "";
+  if (request.refined && typeof request.refined === "object") out.refined = request.refined;
+  else delete out.refined;
+  const assets = [...(Array.isArray(request.assets) ? request.assets : []),
+    ...(Array.isArray(request.cast_assets) ? request.cast_assets : [])];
+  const seen = new Set();
+  out.refs = assets
+    .filter((asset) => asset && typeof asset === "object" && (asset.kind ?? "image") === "image"
+      && asset.enabled !== false && asset.role !== "guide" && asset.filename)
+    .map((asset) => {
+      return { ...asset, role: "reference" };
+    }).filter((ref) => {
+      if (!ref.handle) return true;
+      if (seen.has(ref.handle)) return false;
+      seen.add(ref.handle); return true;
+    });
+  out.loras = Array.isArray(request.loras) ? [...request.loras] : [];
+  for (const key of ["subjects", "speech_ranges", "prompt_sections", "retention_blocks", "retention_overrides"]) {
+    if (Object.hasOwn(request, key)) out[key] = structuredClone(request[key]);
+  }
+  if (request.aspect) out.aspect = request.aspect;
+  if (request.screens) out.screens = request.screens;
   return out;
 }
 
@@ -4659,10 +5579,13 @@ export function parsePreStage(raw) {
   try {
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === "object") {
-      const state = { ...emptyPreStage(), ...parsed };
+      const state = { ...emptyPreStage(), ...migratePreStage(parsed) };
+      normalizePromptSections(state);
+      state.exact_image_sigmas = state.exact_image_sigmas !== false;
       if (!PRESTAGE_ARCHES.includes(state.arch)) state.arch = DEFAULT_STILL_ARCH;
       // Blank is empty — see `parseState`.
       if (typeof state.prompt !== "string" || !state.prompt.trim()) state.prompt = "";
+      if (!state.refined || typeof state.refined !== "object") state.refined = null;
       if (!Array.isArray(state.refs)) state.refs = [];
       // Not truncated to the cap. The compile refuses a render carrying more
       // references than its weights read, and a blob quietly losing the fourth
@@ -4703,7 +5626,10 @@ export function parsePreStage(raw) {
           ? Math.min(1, Math.max(PRESTAGE_MIN_DENOISE, denoise)) : PRESTAGE_DEFAULT_DENOISE;
       }
       if (!PRESTAGE_IDEOGRAM_QUALITIES.includes(state.quality)) state.quality = PRESTAGE_DEFAULT_QUALITY;
-      state[PRESTAGE_STILL_ARCH] = parseStill(state[PRESTAGE_STILL_ARCH]);
+      // The canvas slider is per arch: an edge outside this one's range
+      // (a blob saved before the arch had a canvas of its own) lands on its
+      // default rather than being clamped to an end of it.
+      state.short_edge = preStageEdgeFor(state.arch, state.short_edge);
       // The sampler row, on the same terms as the piece's — absent in every
       // blob saved before it moved off the widgets. See `sampling.py`.
       //
@@ -4711,11 +5637,17 @@ export function parsePreStage(raw) {
       // samples stills, and every one of its five widgets is named in that
       // list. A still architecture that wants a row of its own would ask for it
       // here, the way `parseTimeline` asks for the piece's family's.
-      state.sampling = parseSampling(state.sampling);
-      state.sampling_spare = parsePreStageSamplingSpare(state.sampling_spare);
-      if (!PRESTAGE_REF_METHODS.includes(state.ref_method)) {
-        state.ref_method = PRESTAGE_DEFAULT_REF_METHOD;
-      }
+      state.sampling = parseSampling(upgradePreStageSampling(state.arch, state.sampling));
+      state.sampling_spare = parsePreStageSamplingSpare(state.sampling_spare, { upgrade: true });
+      // `ref_method` was the layout pill core's Qwen-edit path needed; the
+      // edit LoRAs have one layout, so a blob that carried it is read without.
+      delete state.ref_method;
+      const boost = Number(state.ref_boost);
+      state.ref_boost = state.ref_boost != null && Number.isFinite(boost)
+        && boost >= PRESTAGE_REF_EDIT.boost.min && boost <= PRESTAGE_REF_EDIT.boost.max
+        ? boost : null;
+      state.ref_place = PRESTAGE_REF_EDIT.placements.includes(state.ref_place)
+        ? state.ref_place : null;
       state.ref_lora = typeof state.ref_lora === "string" && state.ref_lora.trim()
         ? state.ref_lora.trim() : null;
       // The old `start_blank` field, the same switch upside down, is not read:
@@ -4726,8 +5658,6 @@ export function parsePreStage(raw) {
       }
       state.turbo = parsePreStageTurbo(state.turbo);
       state.neural = parseNeural(state.neural);
-      // The image arches keep a still's screens on the blob; the H3 branch
-      // keeps them in its request, which `parseState` reads.
       state.screens = parseScreens(state.screens);
       if (!state.screens.length) delete state.screens;
       // The branch's strength, clamped as `guide.Guide.of` clamps it.
@@ -4744,6 +5674,7 @@ export function parsePreStage(raw) {
             state.models[arch][field] = side[field].trim();
           }
         }
+        state.models[arch].devices = parsePreStageDevices(side.devices, arch);
       }
       if (MODEL_DTYPES.includes(models.dtype)) state.models.dtype = models.dtype;
       // Last, because both guesses read fields filled above — the LoRA stack
@@ -4763,11 +5694,24 @@ export function parsePreStage(raw) {
  *  the same window the chip shows. Applies to init, references and guides. */
 function preStageFraming(asset) {
   return {
+    ...(referenceRetentionMode(asset) ? { retention_mode: referenceRetentionMode(asset) } : {}),
+    ...(["cast", "project"].includes(asset.reference_owner)
+      ? { reference_owner: asset.reference_owner } : {}),
+    ...(typeof asset.takes === "string" && asset.takes ? { takes: asset.takes } : {}),
+    ...(typeof asset.ref_size === "string" && asset.ref_size ? { ref_size: asset.ref_size } : {}),
+    ...(typeof asset.description === "string" ? { description: asset.description } : {}),
+    ...(typeof asset.usage_rules === "string" ? { usage_rules: asset.usage_rules } : {}),
     ...(asset.crop ? { crop: { ...asset.crop } } : {}),
     ...(Array.isArray(asset.panels) && asset.panels.length ? {
       panels: asset.panels.map((panel) => ({
         filename: panel.filename,
+        ...(typeof panel.handle === "string" && panel.handle ? { handle: panel.handle } : {}),
+        ...(referenceRetentionMode(panel) ? { retention_mode: referenceRetentionMode(panel) } : {}),
+        ...(typeof panel.takes === "string" && panel.takes ? { takes: panel.takes } : {}),
+        ...(typeof panel.description === "string" ? { description: panel.description } : {}),
+        ...(typeof panel.usage_rules === "string" ? { usage_rules: panel.usage_rules } : {}),
         ...(panel.cut ? { cut: true } : {}),
+        ...(Array.isArray(panel.rect) ? { rect: [...panel.rect] } : {}),
         ...(panel.points?.length ? { points: panel.points.map((p) => ({ ...p })) } : {}),
         ...(panel.crop ? { crop: { ...panel.crop } } : {}),
       })),
@@ -4782,13 +5726,21 @@ export function serializePreStage(state) {
     for (const field of PRESTAGE_FIELDS[arch]) {
       if (state.models?.[arch]?.[field]) side[field] = state.models[arch][field];
     }
+    const devices = parsePreStageDevices(state.models?.[arch]?.devices, arch);
+    if (Object.keys(devices).length) side.devices = devices;
     if (Object.keys(side).length) models[arch] = side;
   }
   if (state.models?.dtype && state.models.dtype !== "default") models.dtype = state.models.dtype;
+  const row = versionPreStageSampling(state.arch, parseSampling(state.sampling));
+  const spare = Object.fromEntries(Object.entries(parsePreStageSamplingSpare(state.sampling_spare))
+    .map(([arch, saved]) => [arch, versionPreStageSampling(arch, saved)]));
   return JSON.stringify({
     version: 1,
     arch: state.arch,
+    ...speechRangeData(state),
+    ...serializePromptSections(state),
     prompt: state.prompt ?? "",
+    ...serializeRefined(state.refined, { preserveBody: true }),
     aspect: state.aspect,
     short_edge: state.short_edge,
     ...(state.init ? { init: { filename: state.init.filename, denoise: round2(state.init.denoise),
@@ -4808,16 +5760,18 @@ export function serializePreStage(state) {
     // "default" names a 20-step preset, not the family's current default.
     // Store the selection explicitly so a changed default cannot change it.
     quality: state.quality,
-    ...(state.ref_method !== PRESTAGE_DEFAULT_REF_METHOD ? { ref_method: state.ref_method } : {}),
     ...(state.ref_lora ? { ref_lora: state.ref_lora } : {}),
-    ...(state.edit_first ? { edit_first: true } : {}),
+    ...(state.ref_place ? { ref_place: state.ref_place } : {}),
+    ...(state.ref_boost != null ? { ref_boost: state.ref_boost } : {}),
+    // Only where the arch can do it now: Krea 2's switch stays set across an
+    // adapter change, and the compile would honour it on Identity Edit.
+    ...(state.edit_first && preStageEditable(state) ? { edit_first: true } : {}),
     ...(state.guide && state.guide.strength !== PRESTAGE_GUIDE_STRENGTH
       ? { guide: { strength: state.guide.strength } } : {}),
     ...(state.edition !== PRESTAGE_DEFAULT_EDITION ? { edition: state.edition } : {}),
-    [PRESTAGE_STILL_ARCH]: serializeStill(state[PRESTAGE_STILL_ARCH]),
-    ...serializeSampling(state.sampling),
-    ...(Object.keys(parsePreStageSamplingSpare(state.sampling_spare)).length
-      ? { sampling_spare: parsePreStageSamplingSpare(state.sampling_spare) } : {}),
+    ...(Object.keys(row).length ? { sampling: row } : {}),
+    ...(state.exact_image_sigmas === false ? { exact_image_sigmas: false } : {}),
+    ...(Object.keys(spare).length ? { sampling_spare: spare } : {}),
     ...(Object.keys(models).length ? { models } : {}),
     ...(state.peer != null ? { peer: state.peer } : {}),
   }, null, 2);
@@ -4828,11 +5782,12 @@ export function serializePreStage(state) {
 function serializePreStageTurbo(turbo) {
   const out = {};
   for (const [arch, side] of Object.entries(turbo ?? {})) {
-    if (!side?.on && !side?.saved) continue;
+    if (!side?.on && !side?.saved && !side?.merged) continue;
     out[arch] = {
       on: side.on, quality: side.quality,
       ...(side.lora ? { lora: side.lora } : {}),
-      ...(side.saved ? { saved: { ...side.saved } } : {}),
+      ...(side.merged ? { merged: true } : {}),
+      ...(side.saved ? { saved: withoutSamplerChoices(side.saved) } : {}),
     };
   }
   return Object.keys(out).length ? { turbo: out } : {};
@@ -4865,10 +5820,8 @@ export function adoptRememberedPreStage(models, remembered) {
   return changed;
 }
 
-/** The family an arch's picks are remembered under. Every arch, not only the
- *  image ones: the video family's own still is filed under that family, which
- *  `IMAGE_FAMILY` leaves out by construction — reading it there threw on
- *  every H3 still and took the whole extension down with it. */
+/** The family an arch's picks are remembered under — "minimax" is filed under
+ *  MiniMax H3 Image's id, not its own. */
 export const preStageFamilyId = (arch) => stillFamily(arch).id;
 
 export function guessPreStageModels(models, byFolder) {
@@ -4938,27 +5891,39 @@ export function preStageReadsGuides(state) {
 /** Whether this pre-stage aims its still through a *loaded* ControlNet branch,
  *  as against reading a tracing natively out of a picture slot.
  *
- *  The two are not interchangeable and the difference is a file on disk. H3's
- *  still branch is a one-frame video generation, so it takes the same Fun
- *  ControlNet the video path does — a drawing attaches as a guide and the pill
- *  loads the branch. Qwen-Image-Edit 2509 and 2511 were post-trained to follow
- *  a tracing that simply arrives as `Picture 1`, so there is nothing to load.
- *  Qwen Image 2.1 is the first kind again on an image arch: its Fun ControlNet
- *  is a file the guide loads (`capabilities.control`), there only on a core
- *  that can load it. Everywhere else a drawing has no reader at all and belongs in the init slot,
- *  the way every guide went before either of these existed. */
+ *  The two are not interchangeable and the difference is a file on disk.
+ *  Qwen-Image-Edit 2509 and 2511 were post-trained to follow a tracing that
+ *  simply arrives as `Picture 1`, so there is nothing to load. Qwen Image 2.1
+ *  is the other kind: its Fun ControlNet is a file the guide loads
+ *  (`capabilities.control`), there only on a core that can load it. Everywhere
+ *  else a drawing has no reader at all and belongs in the init slot, the way
+ *  every guide went before either of these existed — except on MiniMax H3
+ *  Image, where it is a mask (`preStageMasks`). */
 export function preStageLoadsBranch(state) {
-  if (state?.arch !== PRESTAGE_STILL_ARCH) return PRESTAGE_REFS[state?.arch]?.control?.method === "branch";
-  return Boolean(controlOf(pieceFamily(state?.[PRESTAGE_STILL_ARCH]?.request)));
+  return PRESTAGE_REFS[state?.arch]?.control?.method === "branch";
+}
+
+/** Whether this pre-stage reads a guide as an inpaint mask: the bench's matte
+ *  over Picture 1, white where the picture is repainted. MiniMax H3 Image's
+ *  (`capabilities.control.method` "mask") — nothing to load and no strength,
+ *  because the sampler's noise mask is the whole control. */
+export function preStageMasks(state) {
+  return PRESTAGE_REFS[state?.arch]?.control?.method === "mask";
+}
+
+/** The guide the compile lifts off the pictures, or null: a branch's drawing
+ *  or a mask. Either way it never reaches the encoder, takes no `Picture N`
+ *  and counts against no cap — `compile_image._take_guide`. */
+export function preStageLiftedGuide(state) {
+  if (!preStageLoadsBranch(state) && !preStageMasks(state)) return null;
+  return (state.refs ?? []).find((ref) => ref.role === "guide") ?? null;
 }
 
 /** The attached pictures that are pictures to the render: every one, less a
- *  guide a loaded branch reads. On Qwen Image 2.1 the drawing goes to the
- *  ControlNet and never to the encoder, so it takes no `<imageN>` and counts
- *  against no cap — `compile_image._take_guide`. */
+ *  guide the compile lifts off them. */
 export function preStageCountedRefs(state) {
   const refs = state?.refs ?? [];
-  return preStageBranchGuide(state) ? refs.filter((ref) => ref.role !== "guide") : refs;
+  return preStageLiftedGuide(state) ? refs.filter((ref) => ref.role !== "guide") : refs;
 }
 
 /** The bench's tracing ids — `control.TRACINGS`, less "as_shot", which
@@ -4979,7 +5944,7 @@ export function tracingOf(path) {
 
 /** The guide a loaded branch reads on an image arch, or null. */
 export function preStageBranchGuide(state) {
-  if (state?.arch === PRESTAGE_STILL_ARCH || !preStageLoadsBranch(state)) return null;
+  if (!preStageLoadsBranch(state)) return null;
   return (state.refs ?? []).find((ref) => ref.role === "guide") ?? null;
 }
 
@@ -4991,47 +5956,54 @@ export function preStageBranchGuide(state) {
  *  the attached pictures are references beside a new picture on the aspect
  *  pill's canvas, which is what a render with no init already does. */
 export function preStageEditsFirst(state) {
-  const refs = PRESTAGE_REFS[state?.arch];
-  if (!refs?.editsFirst || !state?.edit_first || state.init) return false;
+  // A mask is drawn over Picture 1, so with one on the still Picture 1 is the
+  // picture edited whether or not the switch is — `h3image.still.compile_still`.
+  const masked = preStageMasks(state) && preStageLiftedGuide(state);
+  if (!preStageEditable(state) || !(state?.edit_first || masked) || state.init) return false;
   return preStagePlainRefs(state).length > 0;
 }
 
-/** The resolved image canvas, mirroring compile_image.resolve_canvas: /16 grid,
- *  2048² area cap, and the aspect taken from the source picture when the caller
- *  measured one — `preStageSource` is which picture that is — then refitted to
- *  the encoder on a family that asks (`PRESTAGE_ENCODER_FIT`). */
+/** The resolved image canvas, mirroring compile_image.resolve_canvas on the
+ *  arch's own canvas block (`preStageCanvas`) — the shared /16 grid and 2048²
+ *  cap on most, MiniMax H3 Image's /32 and 20 MP on that one — with the aspect
+ *  taken from the source picture when the caller measured one
+ *  (`preStageSource` is which picture that is), then refitted to the encoder
+ *  on a family that asks (`PRESTAGE_ENCODER_FIT`). */
 export function resolvedPreStage(state, initSize = null) {
+  const canvas = preStageCanvas(state?.arch);
+  const step16 = canvas.multiple;
+  const maxPixels = canvas.max_pixels;
   let ratio = PRESTAGE_ASPECTS.find(([label]) => label === state.aspect)?.[1] ?? 16 / 9;
   let fromImage = false;
   if (initSize?.width && initSize?.height) {
     ratio = initSize.width / initSize.height;
     fromImage = true;
   }
-  ratio = Math.min(PRESTAGE_MAX_RATIO, Math.max(PRESTAGE_MIN_RATIO, ratio));
-  const edge = Math.max(PRESTAGE_MIN_EDGE, Math.min(PRESTAGE_MAX_EDGE, Math.round(state.short_edge)));
+  ratio = Math.min(canvas.max_ratio, Math.max(canvas.min_ratio, ratio));
+  const edge = Math.max(canvas.min_short_edge, Math.min(canvas.max_short_edge, Math.round(state.short_edge)));
 
   let width, height;
   if (ratio >= 1) { width = edge * ratio; height = edge; }
   else { width = edge; height = edge / ratio; }
-  if (width * height > PRESTAGE_MAX_PIXELS) {
-    const scale = Math.sqrt(PRESTAGE_MAX_PIXELS / (width * height));
+  if (width * height > maxPixels) {
+    const scale = Math.sqrt(maxPixels / (width * height));
     width *= scale;
     height *= scale;
   }
-  // The long side is capped too — 2048 is the models' per-axis ceiling, and a
-  // 3:1 sheet at a big short edge would sail past it inside the area cap.
-  if (Math.max(width, height) > PRESTAGE_MAX_EDGE) {
-    const scale = PRESTAGE_MAX_EDGE / Math.max(width, height);
+  // The long side is capped too — 2048 is the shared models' per-axis
+  // ceiling, and a 3:1 sheet at a big short edge would sail past it inside the
+  // area cap.
+  if (Math.max(width, height) > canvas.max_long_edge) {
+    const scale = canvas.max_long_edge / Math.max(width, height);
     width *= scale;
     height *= scale;
   }
-  const snap16 = (v) => Math.max(PRESTAGE_CANVAS_MULTIPLE,
-    Math.floor(v / PRESTAGE_CANVAS_MULTIPLE + 0.5) * PRESTAGE_CANVAS_MULTIPLE);
+  const snap16 = (v) => Math.max(step16, Math.floor(v / step16 + 0.5) * step16);
   width = snap16(width);
   height = snap16(height);
-  while (width * height > PRESTAGE_MAX_PIXELS && Math.max(width, height) > PRESTAGE_CANVAS_MULTIPLE) {
-    if (width >= height) width -= PRESTAGE_CANVAS_MULTIPLE;
-    else height -= PRESTAGE_CANVAS_MULTIPLE;
+  while (width * height > maxPixels && Math.max(width, height) > step16) {
+    if (width >= height) width -= step16;
+    else height -= step16;
   }
   // On a family that fits the canvas to its encoder, a canvas taken off a
   // picture is that encoder's resize of the picture at the canvas's own pixel
@@ -5043,7 +6015,7 @@ export function resolvedPreStage(state, initSize = null) {
     for (;;) {
       const fitW = Math.max(step, Math.round(Math.sqrt(resolution * resolution * ratio) / step) * step);
       const fitH = Math.max(step, Math.round(Math.sqrt(resolution * resolution / ratio) / step) * step);
-      if (Math.max(fitW, fitH) <= PRESTAGE_MAX_EDGE || resolution <= step) {
+      if (Math.max(fitW, fitH) <= canvas.max_long_edge || resolution <= step) {
         width = fitW;
         height = fitH;
         break;
@@ -5071,7 +6043,7 @@ export function missingPreStageModels(state) {
   // Per arch, and only the checkpoint route loads the Turbo file: with a LoRA
   // picked the DiT stays RAW (`krea2/still.py`).
   const turbo = state.turbo[state.arch];
-  const dit = IMAGE_FAMILY[state.arch]?.capabilities.turbo && turbo?.on && !turbo.lora
+  const dit = IMAGE_FAMILY[state.arch]?.capabilities.turbo?.checkpoint && turbo?.on && !turbo.lora
     ? "turbo_model" : "model";
   // The branch only where a guide will load it — `render_image.check`.
   const control = preStageBranchGuide(state) ? ["control"] : [];
@@ -5222,7 +6194,7 @@ export function normalizeCheckpoint(state, family = DEFAULT_VIDEO_FAMILY) {
  *  `compile.refined_body` — same field, same meaning for `enabled`. */
 export function refinedBody(state) {
   const refined = state?.refined;
-  if (!refined || refined.enabled === false) return "";
+  if (!refined || refined.enabled === false || refined.technique_source_prompt === true) return "";
   if (Array.isArray(refined.fields) && !refined.fields.includes("prompt")) return "";
   return (refined.body || "").trim();
 }
@@ -5415,14 +6387,18 @@ export function passMode(segments, piece) {
  */
 export function stripProblem(timeline) {
   if (!timeline.segments.length) return null;
+  const stripPasses = passes(timeline);
   // A strip where every card plays a take is not a problem — it is the last
   // step of shooting a piece a pass at a time, and what it queues is the piece
   // written out of the film it already has, at no sampling cost at all. What
   // there is nothing to do about is a strip with no film and no generation.
-  if (!passes(timeline).some((pass) => passShot(pass) || isKept(pass.segments[0])
-                                       || isClip(pass.segments[0]))) {
+  if (!stripPasses.some((pass) => passShot(pass) || isKept(pass.segments[0])
+                                    || isClip(pass.segments[0]))) {
     return t("Every card is held with nothing to play, so the next render has "
            + "nothing to make. Put one back in the render to shoot it.");
+  }
+  if (stripPasses.some((pass) => passShot(pass) && cardGlobalOverrideConflict(pass))) {
+    return t("Card prompt overrides require a separate generation pass for each card.");
   }
   return seamProblem(timeline);
 }
@@ -5471,9 +6447,16 @@ export function seamProblem(timeline) {
   return null;
 }
 
+function cardGlobalOverrideConflict(pass) {
+  return pass.segments.length > 1 && pass.segments.some((shot) => cardGlobalOverrides(shot).enabled);
+}
+
 export function passProblem(timeline, pass) {
   const shots = pass.segments;
   if (shots.length < 2) return null;
+  if (cardGlobalOverrideConflict(pass)) {
+    return t("Card prompt overrides require a separate generation pass for each card.");
+  }
   const globalPrompt = (timeline.prompt || "").trim();
   const number = (index) => pass.start + index + 1;
 
@@ -5515,12 +6498,25 @@ export function passProblem(timeline, pass) {
  *  reading `activeLoras` gives. */
 export function activeGlobalLoras(timeline) {
   const family = pieceFamily(timeline);
-  if (!passes(timeline).some((pass) => !pass.segments.some(isClip))) return [];
-  const targets = timelineCheckpoints(timeline);
-  return (timeline.loras ?? []).filter((entry) =>
-    entry.enabled !== false && round2(entry.strength) !== 0
-    && (!routing(family)
-        || loraModes(entry, family).some((mode) => targets.includes(mode))));
+  const enabled = (timeline.loras ?? []).filter(entry => entry.enabled !== false && round2(entry.strength) !== 0);
+  if (!enabled.length) return [];
+  const active = new Set();
+  const route = standingCheckpoint(timeline);
+  for (const { segments } of passes(timeline)) {
+    if (segments.some(isClip)) continue;
+    const target = passCheckpoint(segments, family, route);
+    // A cast or card entry owns the whole merged pass for that filename,
+    // including when the override mutes the global LoRA.
+    const overrides = new Set(segments.flatMap(card =>
+      [...castLoras(card, family), ...(card.loras ?? [])].map(entry => entry.name)));
+    for (const entry of enabled) {
+      if (!overrides.has(entry.name) && (!routing(family) || loraModes(entry, family).includes(target))) {
+        active.add(entry);
+      }
+    }
+    if (active.size === enabled.length) break;
+  }
+  return enabled.filter(entry => active.has(entry));
 }
 
 export function removeLora(state, name) {
@@ -5582,13 +6578,94 @@ export function replaceLora(state, name, next, triggers = [], strength = null,
  *  compile.HANDLE_RE — the one shape a handle may take. */
 export const HANDLE_RE = /@([A-Za-z]+-\d+)/g;
 
-/** The handles the given texts cite, as a Set. */
-function citedHandles(texts) {
+/** Inspect each prose span independently so literal dialogue cannot cite a tag. */
+function* proseMatches(text, pattern) {
+  const value = String(text ?? "");
+  let start = 0;
+  for (const span of parseDialogue(value)) {
+    if (!span.complete) continue;
+    yield* value.slice(start, span.start).matchAll(pattern);
+    start = span.end;
+  }
+  yield* value.slice(start).matchAll(pattern);
+}
+
+/** The file and screen handles the given texts cite, as a Set. */
+export function citedHandles(texts) {
   const found = new Set();
   for (const text of texts) {
-    for (const match of String(text ?? "").matchAll(HANDLE_RE)) found.add(match[1]);
+    for (const match of proseMatches(text, HANDLE_RE)) found.add(match[1]);
   }
   return found;
+}
+
+/** H3 cards resolve attachments from the prompt that is active on this card. */
+export const usesCitedCardReferences = state => Array.isArray(state.pool)
+  && cardCitationSections(state.referenceFamily).length > 0;
+
+function referenceTranslationProjection(state, scope) {
+  return hasTranslationProjection(state) ? projectTranslationFields(state, { ...state }, scope) : state;
+}
+
+function citationBody(parsed, suppressAudio) {
+  if (!suppressAudio) return parsed.body;
+  let body = parsed.body;
+  for (const key of ["overall_soundscape", "non_diegetic_music"]) {
+    if (!parsed.sections[key]) continue;
+    const section = `${key}:\n${parsed.sections[key]}`;
+    const at = body.lastIndexOf(section);
+    if (at >= 0) body = body.slice(0, at) + body.slice(at + section.length);
+  }
+  return body;
+}
+
+function cardCitationTexts(state, global_, overrides, local, piece) {
+  const citationSections = cardCitationSections(state.referenceFamily);
+  state = referenceTranslationProjection(state, state.referenceTranslationScope);
+  const authored = splitExplicitPrompt(state.prompt);
+  const candidate = state.refined;
+  const fields = Array.isArray(candidate?.fields) ? candidate.fields : null;
+  const refined = candidate?.enabled !== false && (!overrides.enabled || candidate?.scope === "shot" || fields)
+    ? candidate : null;
+  const useBody = Boolean(refined?.body?.trim()) && refined.technique_source_prompt !== true
+    && (!fields || fields.includes("prompt")) && (!overrides.enabled || refined.scope === "shot");
+  const body = useBody ? splitExplicitPrompt(refined.body) : authored;
+  const standing = overrides.enabled ? effectiveCardGlobalLayer(state.global_overrides, "prompt").text : global_.prompt;
+  const texts = [local(citationBody(body, overrides.enabled))];
+  const readStanding = overrides.enabled ? local : piece;
+  const parsedStanding = splitExplicitPrompt(withoutExpressionTechniques(standing));
+  if (!useBody || refined.scope === "shot") {
+    texts.push(readStanding(citationBody(parsedStanding, overrides.enabled)));
+  }
+  for (const name of citationSections) texts.push(readStanding(parsedStanding.sections[name]));
+  if (useBody) {
+    texts.push(local(authored.sections.subject_definitions));
+    if (!overrides.enabled) {
+      texts.push(local(authored.sections.overall_soundscape), local(authored.sections.non_diegetic_music),
+        readStanding(parsedStanding.sections.overall_soundscape), readStanding(parsedStanding.sections.non_diegetic_music));
+    }
+  }
+  const sectionOverwritten = name => fields?.includes(name) && Object.hasOwn(refined?.sections ?? {}, name);
+  for (const name of ["summary", "retention_analysis"]) {
+    if (sectionOverwritten(name)) texts.push(local(refined.sections[name]));
+    else {
+      texts.push(local(authored.sections[name]));
+      if (name === "retention_analysis" && Array.isArray(state.retention_blocks)) {
+        for (const block of state.retention_blocks) if (block?.type === "text") texts.push(local(block.text));
+      } else texts.push(local(state.prompt_sections?.[name]));
+    }
+    if (useBody) texts.push(local(body.sections[name]));
+  }
+  for (const [name, text] of Object.entries(refined?.sections ?? {})) {
+    if (fields && ["summary", "retention_analysis"].includes(name)) continue;
+    if (citationSections.includes(name)) texts.push(local(text));
+  }
+  texts.push(...promptSectionTexts(global_).map(piece));
+  for (const field of ["soundscape", "music"]) {
+    texts.push(overrides.enabled ? local(effectiveCardGlobalLayer(state.global_overrides, field).text)
+      : state[field] ? local(state[field]) : piece(global_[field]));
+  }
+  return texts;
 }
 
 /** The texts of `state` that compile will substitute, global joins included:
@@ -5598,16 +6675,24 @@ function citedHandles(texts) {
  *  global prompt put there. */
 function poolTexts(state, { own = false, pick = null, usage = true } = {}) {
   const global_ = (own ? null : state.globalTexts) ?? {};
+  const overrides = cardGlobalOverrides(state);
   const local = (text) => pick ? resolveVariations(text ?? "", pick.seed, pick.card) : text ?? "";
   const piece = (text) => pick ? resolveVariations(text ?? "", pick.seed, "piece") : text ?? "";
-  const texts = [local(state.prompt), piece(global_.prompt),
-                 state.soundscape ? local(state.soundscape) : piece(global_.soundscape),
-                 state.music ? local(state.music) : piece(global_.music),
-                 ...promptSectionTexts(global_).map(piece),
-                 ...promptSectionTexts(state).map(local)];
-  if (state.refined && state.refined.enabled !== false) {
-    texts.push(local(state.refined.body));
-    for (const text of Object.values(state.refined.sections ?? {})) texts.push(local(text));
+  const globals = overrides.enabled ? CITING_FIELDS.map(field => {
+    const text = effectiveCardGlobalLayer(state.global_overrides, field).text;
+    return local(field === "prompt" ? withoutExpressionTechniques(text) : text);
+  })
+    : [piece(withoutExpressionTechniques(global_.prompt)), state.soundscape ? local(state.soundscape) : piece(global_.soundscape),
+      state.music ? local(state.music) : piece(global_.music)];
+  const scoped = usesCitedCardReferences(state);
+  const texts = scoped ? cardCitationTexts(state, global_, overrides, local, piece)
+    : [local(state.prompt), ...globals, ...promptSectionTexts(global_).map(piece),
+       ...promptSectionTexts(state).map(local)];
+  const refined = state.refined;
+  if (!scoped && refined && refined.enabled !== false
+      && (!overrides.enabled || refined.scope === "shot" || Array.isArray(refined.fields))) {
+    if (!overrides.enabled || refined.scope === "shot") texts.push(local(refined.body));
+    for (const text of Object.values(refined.sections ?? {})) texts.push(local(text));
   }
   const cast = state.cast ?? state.subjects ?? [];
   const named = citedSubjects(texts, cast);
@@ -5724,6 +6809,52 @@ export function motionOf(subject) {
   return (Array.isArray(raw) ? raw : [raw]).map(String).filter(Boolean);
 }
 
+/** Several recordings can guide the same speaker. Legacy one-file strings
+ * remain valid; never turn a list into a comma-containing asset handle. */
+export function voiceOf(subject) {
+  const raw = subject?.voice;
+  return [...new Set((Array.isArray(raw) ? raw : [raw])
+    .filter((handle) => typeof handle === "string")
+    .map((handle) => handle.trim()).filter(Boolean))];
+}
+
+export function voiceValue(handles) {
+  const list = voiceOf({ voice: handles });
+  return list.length === 1 ? list[0] : list;
+}
+
+export const CAST_VOICE_LIMIT = 3;
+
+// Candidates are reusable file locators, independent of active Cast handles.
+// Only subject.voice contributes to reference claims and generation limits.
+export function voiceCandidates(files) {
+  const rows = new Map();
+  for (const file of files ?? []) {
+    const filename = file?.filename ?? file?.path;
+    if (typeof filename !== "string" || !filename.trim()
+        || !["audio", "video"].includes(file.kind)) continue;
+    const trim = file.trim;
+    const row = { filename, kind: file.kind,
+      ...(file.kind === "video" ? { track: "sound" } : {}),
+      ...(Number.isFinite(trim?.start) && Number.isFinite(trim?.end) && trim.end > trim.start
+        ? { trim: { start: trim.start, end: trim.end } } : {}),
+      ...(file.ref_size ? { ref_size: file.ref_size } : {}),
+    };
+    rows.set(filename, row);
+  }
+  return [...rows.values()];
+}
+
+/** The cast may keep recordings for different cards; only the member being
+ * edited consumes this quota. A segment picker also obeys its actual slots. */
+export function voiceCapacity(subject, slots = null) {
+  const used = voiceOf(subject).length;
+  const left = Math.max(0, CAST_VOICE_LIMIT - used);
+  const filesLeft = slots
+    ? Math.max(0, Math.min(left, slots.max - slots.used, slots.filesLeft)) : left;
+  return { used, max: used + filesLeft, filesLeft };
+}
+
 /**
  * What the reference shows about a subject, one phrase per feature.
  *
@@ -5797,7 +6928,7 @@ export function subjectNotes(subject) {
 
 export function subjectFiles(subject) {
   const out = [...(subject.from ?? [])];
-  for (const extra of [...motionOf(subject), subject.voice]) {
+  for (const extra of [...motionOf(subject), ...voiceOf(subject)]) {
     if (extra && !out.includes(extra)) out.push(extra);
   }
   return out;
@@ -5865,6 +6996,7 @@ function tidyLoraEntries(list) {
 /** The subject's row for `family`, made where there is none — what the LoRA
  *  manager is handed as its `state`, so it pushes onto the row's own list. */
 export function wearOn(subject, family) {
+  family = castFamily(family);
   const wears = subjectWears(subject);
   if (!subject.wears) subject.wears = wears;
   const row = (subject.wears[family] ??= {});
@@ -5886,7 +7018,7 @@ export function tidyWears(subject) {
 /** The LoRAs a subject wears *on this family*, as the live stack entries the
  *  manager edits in place and `compile.merge_loras` reads. */
 export function subjectLoras(subject, family = DEFAULT_VIDEO_FAMILY) {
-  const row = subjectWears(subject)[family];
+  const row = subjectWears(subject)[castFamily(family)];
   return Array.isArray(row?.loras) ? row.loras : [];
 }
 
@@ -5897,7 +7029,7 @@ export function allSubjectLoras(subject) {
 }
 
 /** What this family is sent for their looks, or null to decide. */
-export const sendFor = (subject, family) => subjectWears(subject)[family]?.send ?? null;
+export const sendFor = (subject, family) => subjectWears(subject)[castFamily(family)]?.send ?? null;
 
 /** The LoRAs the members `state` cites wear, in cast order — what rides into
  *  this shot's stack beside its own. Mirrors `compile.cast_loras`. */
@@ -6049,7 +7181,9 @@ export function handleWritten(texts, handle) {
 export function allTexts(timeline) {
   const texts = [timeline.prompt, timeline.soundscape, timeline.music, ...promptSectionTexts(timeline)];
   for (const segment of timeline.segments ?? []) {
-    texts.push(segment.prompt, segment.soundscape, segment.music, ...promptSectionTexts(segment));
+    texts.push(segment.prompt, segment.soundscape, segment.music, ...promptSectionTexts(segment),
+      ...CITING_FIELDS.map((field) => segment.global_overrides?.[field]),
+      ...CITING_FIELDS.map((field) => effectiveCardGlobalLayer(segment.global_overrides, field).text));
   }
   return texts;
 }
@@ -6066,7 +7200,7 @@ export function missingPromptHandles(texts, assets, cast = [], screens = []) {
   const missing = new Set();
   const pattern = /(?:(?<![\w@])|(?<=\(S))@([A-Za-z]+-\d+|[A-Za-z][A-Za-z0-9_]*)(?![A-Za-z0-9_-])/g;
   for (const text of texts) {
-    for (const match of String(text ?? "").matchAll(pattern)) {
+    for (const match of proseMatches(text, pattern)) {
       if (!known.has(match[1])) missing.add(match[1]);
     }
   }
@@ -6079,15 +7213,8 @@ export function subjectCitationRe(cast) {
   const names = (cast ?? []).map((s) => s.handle).filter(Boolean)
     .sort((a, b) => b.length - a.length)
     .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  return names.length ? new RegExp(`@(${names.join("|")})\\b`, "g") : null;
+  return names.length ? new RegExp(`@(${names.join("|")})(?![\\w-])`, "g") : null;
 }
-
-/**
- * Every field of a piece or a card a subject's name can be written into. The
- * same three `allTexts` reads — named here because renaming has to *write* them
- * back, and a list of strings cannot be written through.
- */
-export const CITING_FIELDS = ["prompt", "soundscape", "music"];
 
 /**
  * Rewrite `@from` as `@to` everywhere in `hosts`, in place.
@@ -6108,19 +7235,24 @@ export function renameSubjectCitations(hosts, from, to) {
   const name = String(from ?? "").trim();
   const next = String(to ?? "").trim();
   if (!name || !next || name === next) return false;
-  const pattern = new RegExp(`@(${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\b`, "g");
+  const renamed = new Map([[name, next]]);
+  const rewriteRange = citationRewriter(renamed);
   let moved = false;
   const write = (owner, field) => {
     const text = owner?.[field];
     if (typeof text !== "string" || !text) return;
-    const written = text.replace(pattern, `@${next}`);
+    const written = rewriteRange(text);
     if (written !== text) { owner[field] = written; moved = true; }
   };
   for (const host of hosts ?? []) {
     if (!host) continue;
+    transformSpeechRangeMap(host, rewriteRange);
+    transformSpeechRangeMap(host.refined, rewriteRange);
     for (const field of CITING_FIELDS) write(host, field);
+    if (rewriteCardGlobalLayers(host.global_overrides, rewriteRange)) moved = true;
     for (const key of Object.keys(host.prompt_sections ?? {})) write(host.prompt_sections, key);
     for (const block of host.retention_blocks ?? []) {
+      transformSpeechRangeMap(block, rewriteRange);
       if (block?.type === "text") write(block, "text");
       if (block?.type === "subject" && block.handle === name) { block.handle = next; moved = true; }
     }
@@ -6129,15 +7261,22 @@ export function renameSubjectCitations(hosts, from, to) {
       moved = true;
     }
     for (const member of host.subjects ?? []) write(member, "usage_rules");
-    if (renameAssetAnnotations(host.assets, new Map([[name, next]]))) moved = true;
+    if (renameAssetAnnotations(host.assets, renamed)) moved = true;
+    for (const record of Object.values(host.translations ?? {})) {
+      transformSpeechRangeMap(record, rewriteRange);
+      write(record, "source");
+      write(record, "text");
+    }
     // The rewrite as well. A refined body is the prompt that is actually
     // queued while it is enabled, and a rename that moved the sentence under it
     // and not the sentence itself would put the departed name back into the
     // one text compile reads.
     const refined = host.refined;
     if (!refined) continue;
-    write(refined, "body");
-    for (const key of Object.keys(refined.sections ?? {})) write(refined.sections, key);
+    for (const field of ["body", "soundscape", "music", "source"]) write(refined, field);
+    for (const row of [refined.sections, refined.sources, refined.replaced]) {
+      for (const key of Object.keys(row ?? {})) write(row, key);
+    }
   }
   return moved;
 }
@@ -6235,25 +7374,28 @@ export function citedSubjects(texts, cast) {
   const found = new Set();
   if (!pattern) return found;
   for (const text of texts) {
-    for (const match of String(text ?? "").matchAll(pattern)) found.add(match[1]);
+    for (const match of proseMatches(text, pattern)) found.add(match[1]);
   }
   return found;
 }
 
 /** The subjects a segment's text casts into it, in cast order. */
-export function citedCast(state) {
+export function citedCast(state, pick = null) {
   // The piece's cast on a segment, the node's own on a lone shot — the same
   // pair `asleepHere` reads, so the two cannot disagree about who is here.
   const cast = state.cast ?? state.subjects ?? [];
   if (!cast.length) return [];
-  const found = citedSubjects(poolTexts(state, { usage: false }), cast);
+  const found = citedSubjects(poolTexts(state, { usage: false, pick }), cast);
   return cast.filter((subject) => found.has(subject.handle));
 }
 
 /** Whether the timeline's own texts cite a subject — "in every segment". */
 export function subjectCitedGlobally(timeline, subject) {
-  return citedSubjects([timeline.prompt, timeline.soundscape, timeline.music, ...promptSectionTexts(timeline)],
-                       timeline.subjects ?? []).has(subject.handle);
+  const texts = promptSectionTexts(timeline);
+  if (!(timeline.segments ?? []).some((card) => cardGlobalOverrides(card).enabled)) {
+    texts.push(timeline.prompt, timeline.soundscape, timeline.music);
+  }
+  return citedSubjects(texts, timeline.subjects ?? []).has(subject.handle);
 }
 
 /** Which segments cast a subject, as 1-based card numbers. */
@@ -6324,9 +7466,13 @@ export function subjectProblem(scope, subject) {
  *  generation at queue time. The pool rides on the segment as `state.pool`,
  *  mirrored by `syncTimeline` the way the canvas is; a lone Creator state has
  *  none. */
-export function citedPool(state) {
+export function citedPool(state, pick = null) {
   const pool = state.pool ?? [];
   if (!pool.length) return [];
+  if (usesCitedCardReferences(state)) {
+    const selected = citedCardReferences(state, pick);
+    return pool.filter(asset => selected.has(asset) && !state.assets.includes(asset));
+  }
   const found = citedHandles(poolTexts(state));
   // Casting a subject cites every file behind them, plus the clip they stand in
   // the place of — writing `@anna` is the whole gesture, and it would be a
@@ -6343,9 +7489,56 @@ export function citedPool(state) {
   return pool.filter((asset) => found.has(asset.handle) && !own.has(asset.handle));
 }
 
+function citedCardReferences(state, pick) {
+  const texts = poolTexts(state, { pick });
+  const wanted = citedHandles(texts);
+  for (const subject of citedCast(state, pick)) {
+    const asleep = subjectAsleep(subject, texts);
+    for (const handle of subjectFiles(subject)) if (!asleep.has(handle)) wanted.add(handle);
+    for (const handle of replacesOf(subject)) wanted.add(handle);
+  }
+
+  const selected = new Set();
+  const remember = (asset) => {
+    if (selected.has(asset) || muted(asset)) return;
+    selected.add(asset);
+    for (const part of [asset, ...(asset.panels ?? [])]) {
+      for (const handle of citedHandles([part.description, part.usage_rules])) wanted.add(handle);
+      if (part.replacement_origin?.handle) wanted.add(part.replacement_origin.handle);
+    }
+  };
+  const byHandle = new Map();
+  for (const asset of [...state.assets, ...state.pool]) {
+    for (const handle of assetHandles(asset)) {
+      if (!byHandle.has(handle)) byHandle.set(handle, asset);
+    }
+  }
+  // A camera/edit/continuation clip or a soundtrack explicitly set to copy has
+  // a timeline operation of its own, even when there is no prose about it.
+  for (const asset of state.assets) {
+    const use = takes(asset);
+    if (asset.role !== "reference" || (scopeKind(asset) === "video" && ["camera", "edit", "continue"].includes(use))
+        || (scopeKind(asset) === "audio" && use === "copy")) remember(asset);
+  }
+  for (const handle of wanted) {
+    const asset = byHandle.get(handle);
+    if (asset) remember(asset);
+  }
+  return selected;
+}
+
+/** Active reference attachments, in their original catalog order. */
+export function activeReferenceAssets(state, pick = null) {
+  if (!usesCitedCardReferences(state)) return [...references(state), ...citedPool(state)];
+  const selected = citedCardReferences(state, pick);
+  return [...new Set([...state.assets, ...state.pool])]
+    .filter(asset => asset.role === "reference" && selected.has(asset));
+}
+
 /** Whether the timeline's own texts cite a pool asset — the "applies to every
  *  segment" state the shelf reports as such. */
-export function poolCitedGlobally(timeline, asset) {
+export function poolCitedGlobally(timeline, asset, { authored = false } = {}) {
+  if (!authored && (timeline.segments ?? []).some((card) => cardGlobalOverrides(card).enabled)) return false;
   return citedHandles([timeline.prompt, timeline.soundscape, timeline.music])
     .has(asset.handle);
 }
@@ -6398,19 +7591,265 @@ export function poolDoubles(timeline, asset) {
  * and the clips they stand in for.
  */
 export function assetOwners(timeline, asset) {
+  const handles = new Set(assetHandles(asset));
   return (timeline.subjects ?? []).filter((subject) =>
-    subjectFiles(subject).includes(asset.handle)
-    || replacesOf(subject).includes(asset.handle));
+    [...subjectFiles(subject), ...replacesOf(subject)].some((handle) => handles.has(handle)));
 }
 
-/** Next free pool handle: ref-1, ref-2, ... One counter across kinds — the
- *  prefix says "the piece's", not what the file is; the glossary says that. */
-export function nextPoolHandle(timeline) {
-  const taken = new Set((timeline.assets ?? []).map((a) => a.handle));
-  for (let n = 1; ; n += 1) {
-    const handle = `ref-${n}`;
-    if (!taken.has(handle)) return handle;
+/** A visible or card-local collision needs a distinct tag. A unique old
+ * cast file or sheet panel can move with all its bindings on Apply. */
+export function planProjectReferenceRename(timeline, asset, next) {
+  if (!(timeline.assets ?? []).includes(asset) || castOnly(asset)) return { problem: "stale" };
+  if (!/^[A-Za-z]+-\d+$/.test(next)) return { problem: "format" };
+  if (next === asset.handle) return { problem: null };
+  const prefix = next.split("-")[0].toLowerCase();
+  if (["plate", "castref", "refpanel"].includes(prefix) || Object.values(PREFIX).includes(prefix)
+      || DEVICES.some(device => device.word === prefix)) return { problem: "reserved" };
+
+  const local = (timeline.segments ?? []).map(segment => hostHandles(segment));
+  const occupied = [];
+  let oldShadow = (timeline.screens ?? []).some(screen => screen.handle === asset.handle);
+  const scan = (files, internal = null) => {
+    for (const file of files ?? []) {
+      const cast = castOnly(file) || internal === "cast";
+      const role = cast ? "cast" : internal;
+      if (file !== asset) {
+        if (file.handle === asset.handle) oldShadow = true;
+        if (file.handle === next) occupied.push({ file, role });
+      }
+      scan(file.panels, cast ? "cast" : "panel");
+    }
+  };
+  scan(timeline.assets);
+  if (oldShadow || local.some(names => names.has(asset.handle))) return { problem: "shadowed" };
+  const card = local.findIndex(names => names.has(next)) + 1;
+  if (card) return { problem: "taken", card };
+  if ((timeline.screens ?? []).some(screen => screen.handle === next)) return { problem: "taken" };
+  if (!occupied.length) return { problem: null };
+  if (occupied.length !== 1 || !occupied[0].role || !/^ref-\d+$/.test(next)) return { problem: "taken" };
+  return { problem: null, relocation: occupied[0] };
+}
+
+export function projectReferenceRenameProblem(timeline, asset, next) {
+  return planProjectReferenceRename(timeline, asset, next).problem;
+}
+
+/** Avoid binding a newly allocated internal tag to a missing old citation. */
+function nextRelocatedHandle(timeline, role) {
+  const taken = poolHandles(timeline);
+  for (const host of [timeline, ...(timeline.segments ?? [])]) {
+    for (const handle of referenceUses(timeline, host)) taken.add(handle);
+    for (const handle of citedHandles([
+      host.refined?.source, ...Object.values(host.refined?.sources ?? {}),
+      ...Object.values(host.refined?.replaced ?? {}),
+      ...Object.values(host.translations ?? {}).flatMap(record => [record?.text, record?.source]),
+    ])) taken.add(handle);
+    for (const subject of host.subjects ?? host.cast ?? []) {
+      for (const handle of [...subjectFiles(subject), ...replacesOf(subject),
+        ...Object.keys(subject.notes ?? {}), ...Object.keys(subject.triggers ?? {})]) taken.add(handle);
+      for (const handle of citedHandles([subject.replaces_what])) taken.add(handle);
+    }
   }
+  return nextIn(taken, role === "cast" ? "castref" : "refpanel");
+}
+
+/** Rename the project tag and, when needed, relocate the legacy internal tag
+ * in one pass so an original citation is never rewritten twice. */
+export function renameProjectReference(timeline, asset, next) {
+  if (next === asset.handle) return null;
+  const { problem, relocation } = planProjectReferenceRename(timeline, asset, next);
+  if (problem) return null;
+  const names = new Map([[asset.handle, next]]);
+  if (relocation) names.set(relocation.file.handle, nextRelocatedHandle(timeline, relocation.role));
+  const touched = rewriteReferenceBindings(timeline, names);
+  if (relocation) relocation.file.handle = names.get(relocation.file.handle);
+  asset.handle = next;
+  return touched;
+}
+
+/** Rewrite authored tags and typed links together, without chaining replacements. */
+export function rewriteReferenceBindings(timeline, names, { newOwner = false, citations = names } = {}) {
+  if (!names.size && !newOwner) return new Set();
+  const cite = citationRewriter(citations);
+  const rewrite = text => {
+    let output = text;
+    for (const span of parseTechniques(text).reverse()) {
+      const recipe = span.recipe;
+      if (recipe?.kind !== "camera") continue;
+      const values = Object.fromEntries(Object.entries(recipe.values ?? {}).map(
+        ([key, value]) => [key, typeof value === "string" ? cite(value) : value]));
+      // Picker IDs belong to a live prompt editor (a WeakMap identity). Imported
+      // prompts keep their remapped recipe values; reopening resolves those tags in their new editor.
+      const bindingSelections = newOwner ? {} : Object.fromEntries(Object.entries(recipe.bindingSelections ?? {}).map(
+        ([key, selections]) => [key, Array.isArray(selections) ? selections.flatMap(binding => {
+          const from = binding?.handle;
+          if (!names.has(from)) return [binding];
+          const to = names.get(from);
+          if (!to) return [];
+          const id = binding.id?.endsWith?.(`:${from}`) ? binding.id.slice(0, -from.length) + to : binding.id;
+          return [{ ...binding, id, handle: to }];
+        }) : selections]));
+      const updated = { ...recipe, values, bindingSelections };
+      for (const key of ["opening", "previewText", "generatedText"]) {
+        if (typeof updated[key] === "string") updated[key] = cite(updated[key]);
+      }
+      if (JSON.stringify(updated) === JSON.stringify(recipe)) continue;
+      output = output.slice(0, span.start) + serializeTechnique({ ...span, recipe: updated }) + output.slice(span.end);
+    }
+    return cite(output);
+  };
+  // Prepare every text and range update before changing the live piece. A
+  // longer tag may exceed the size limit of an already large technique chip.
+  const updates = [];
+  const update = (owner, key, value) => updates.push(() => { owner[key] = value; });
+  const ranges = (owner) => {
+    if (!owner?.speech_ranges) return;
+    const copy = { speech_ranges: owner.speech_ranges };
+    transformSpeechRangeMap(copy, rewrite);
+    if (copy.speech_ranges) update(owner, "speech_ranges", copy.speech_ranges);
+    else updates.push(() => { delete owner.speech_ranges; });
+  };
+  const write = (owner, keys = Object.keys(owner ?? {})) => {
+    let changed = false;
+    for (const key of keys) {
+      const value = owner?.[key];
+      if (typeof value !== "string") continue;
+      const text = rewrite(value);
+      if (text !== value) { update(owner, key, text); changed = true; }
+    }
+    return changed;
+  };
+  const seenAssets = new Set(), seenSubjects = new Set();
+  const annotations = assets => {
+    let changed = false;
+    for (const file of assets ?? []) {
+      if (seenAssets.has(file)) continue;
+      seenAssets.add(file);
+      if (write(file, ["description", "usage_rules"])) changed = true;
+      const origin = file.replacement_origin, to = names.get(origin?.handle);
+      if (origin && names.has(origin.handle)) {
+        if (to) update(file, "replacement_origin", { ...origin, handle: to });
+        else updates.push(() => { delete file.replacement_origin; });
+        changed = true;
+      }
+      const frameSource = file.frame_source;
+      if (names.has(frameSource?.handle)) {
+        const handle = names.get(frameSource.handle);
+        if (handle) update(file, "frame_source", { ...frameSource, handle });
+        else updates.push(() => { delete file.frame_source; });
+        changed = true;
+      }
+      if (annotations(file.panels)) changed = true;
+    }
+    return changed;
+  };
+  const touched = new Set();
+  for (const host of [timeline, ...(timeline.segments ?? [])]) {
+    let changed = write(host, CITING_FIELDS);
+    const local = host.global_overrides;
+    if (write(local, CITING_FIELDS)) { ranges(local); changed = true; }
+    for (const field of CITING_FIELDS) {
+      for (const [row, keys] of [[local?.refined?.[field], ["text"]],
+        [local?.translations?.[field], ["text", "source"]]]) {
+        if (write(row, keys)) { ranges(row); changed = true; }
+      }
+    }
+    if (host.retention_blocks?.some(block => block?.type === "subject" && names.has(block.handle))) {
+      update(host, "retention_blocks", host.retention_blocks.flatMap(block => {
+        if (block?.type !== "subject" || !names.has(block.handle)) return [block];
+        const handle = names.get(block.handle);
+        return handle ? [{ ...block, handle }] : [];
+      }));
+      changed = true;
+    }
+    if (host.retention_overrides?.some(handle => names.has(handle))) {
+      update(host, "retention_overrides", host.retention_overrides
+        .map(handle => names.has(handle) ? names.get(handle) : handle).filter(Boolean));
+      changed = true;
+    }
+    if (write(host.prompt_sections)) changed = true;
+    if (changed) ranges(host);
+    for (const block of host.retention_blocks ?? []) {
+      if (block?.type === "text" && write(block, ["text"])) {
+        ranges(block);
+        changed = true;
+      }
+    }
+    const refined = host.refined;
+    if (refined) {
+      let refinedChanged = write(refined, ["body", "soundscape", "music", "source"]);
+      if (write(refined.sections)) refinedChanged = true;
+      if (write(refined.sources)) refinedChanged = true;
+      if (write(refined.replaced)) refinedChanged = true;
+      if (refinedChanged) { ranges(refined); changed = true; }
+    }
+    for (const record of Object.values(host.translations ?? {})) {
+      if (write(record, ["text", "source"])) {
+        ranges(record);
+        changed = true;
+      }
+    }
+    if (annotations(host.assets)) changed = true;
+    for (const subject of host.subjects ?? host.cast ?? []) {
+      if (seenSubjects.has(subject)) continue;
+      seenSubjects.add(subject);
+      const updated = { ...subject };
+      followRenamed(updated, citations);
+      // followRenamed handles typed links; the text below needs exactly one
+      // rewrite against the original, including legacy speaker markers.
+      if (typeof subject.usage_rules === "string") updated.usage_rules = subject.usage_rules;
+      write(updated, ["description", "usage_rules", "replaces_what"]);
+      write(updated.notes);
+      for (const feature of updated.features ?? []) write(feature, ["is", "instead"]);
+      updates.push(() => Object.assign(subject, updated));
+    }
+    if (changed) touched.add(host);
+  }
+  for (const apply of updates) apply();
+  const aspect = timeline.aspect_source;
+  const aspectHandle = names.get(aspect?.handle);
+  if (aspectHandle && !Number(aspect.card)) timeline.aspect_source = { ...aspect, handle: aspectHandle };
+  return touched;
+}
+
+/** Pool handles must not shadow local assets or screens in any card. Existing
+ * panel/cast handles are still reserved, including those from older workflows. */
+function hostHandles(host, ignore = null) {
+  const taken = new Set((host.screens ?? []).map(screen => screen.handle));
+  for (const asset of host.assets ?? []) {
+    if (asset !== ignore) for (const handle of assetHandles(asset)) taken.add(handle);
+  }
+  return taken;
+}
+
+function poolHandles(timeline, ignore = null) {
+  const taken = hostHandles(timeline, ignore);
+  for (const segment of timeline.segments ?? []) {
+    for (const handle of hostHandles(segment, ignore)) taken.add(handle);
+  }
+  return taken;
+}
+
+/** Keep the ref-N sequence for entries on the project shelf. */
+export function nextPoolHandle(timeline, owner = "project") {
+  return nextIn(poolHandles(timeline), owner === "cast" ? "castref" : "ref");
+}
+
+export function poolPlateEntry(picked, timeline, { handle = null, kept = new Map() } = {}) {
+  const castOwned = picked.reference_owner === "cast";
+  const taken = poolHandles(timeline);
+  if (handle && kept.size) {
+    // A legacy panel may already share a local spelling. Keep that existing
+    // panel's identity when editing its sheet, while new tags avoid locals.
+    const otherPoolNames = new Set((timeline.assets ?? []).flatMap(assetHandles));
+    for (const source of picked.panels ?? []) {
+      const panel = kept.get(source.path);
+      if (panel && !otherPoolNames.has(panel.handle)) taken.delete(panel.handle);
+    }
+  }
+  return plateEntry(picked, taken, {
+    plate: castOwned ? "castref" : "ref", panel: castOwned ? "castref" : "refpanel", handle, kept,
+  });
 }
 
 /**
@@ -6450,6 +7889,10 @@ export const muted = (asset) => asset.enabled === false;
  *  on its word is out the same way (`asleepHere`) — that is what lets thirty
  *  of them hang on one member under a nine-picture cap. */
 export const references = (state) => {
+  if (usesCitedCardReferences(state)) {
+    const selected = citedCardReferences(state, null);
+    return state.assets.filter(asset => asset.role === "reference" && selected.has(asset));
+  }
   const sleeping = asleepHere(state);
   return state.assets.filter((a) => a.role === "reference" && !muted(a) && !sleeping.has(a.handle));
 };
@@ -6525,8 +7968,8 @@ export const showSeconds = (seconds) => {
 /** Every reference this card is generated against whose length means something,
  *  with the length — the card's own and the pool ones its text cites, because
  *  both ride into this one generation. */
-export function timedAssets(state) {
-  const found = [...references(state), ...citedPool(state)].filter(timed);
+export function timedAssets(state, pick = null) {
+  const found = activeReferenceAssets(state, pick).filter(timed);
   // The guide as well, and it was the one file on the card this list had never
   // held. A guide is not a reference — it is never cited, takes no ordinal and
   // enters no reference plan — but it has a length and the card is cut by it
@@ -6538,9 +7981,9 @@ export function timedAssets(state) {
   return found;
 }
 
-export function timedRefs(state, lengthOf) {
+export function timedRefs(state, lengthOf, pick = null) {
   const found = [];
-  for (const asset of timedAssets(state)) {
+  for (const asset of timedAssets(state, pick)) {
     const seconds = refSeconds(asset, lengthOf);
     if (seconds !== null) found.push({ asset, seconds });
   }
@@ -6572,13 +8015,13 @@ const lengthClaim = (asset) =>
  * a rounded second — and `matched` is whether the card already lands on the same
  * frame count, which is the only sense in which two lengths can agree here.
  */
-export function lengthMatch(state, lengthOf, piece) {
+export function lengthMatch(state, lengthOf, piece, pick = null) {
   // The grid the offer lands on is the piece's family's: `matchSeconds` answers
   // in the model's own units precisely because whole seconds do not cover the
   // frame grid evenly, and which grid that is differs by family.
   const rules = rulesFor(pieceFamily(piece));
   let longest = null;
-  for (const entry of timedRefs(state, lengthOf)) {
+  for (const entry of timedRefs(state, lengthOf, pick)) {
     const claim = lengthClaim(entry.asset);
     const held = longest ? lengthClaim(longest.asset) : -1;
     if (claim > held || (claim === held && entry.seconds > longest.seconds)) longest = entry;
@@ -6663,6 +8106,12 @@ export function seamRestore(segment, piece) {
   return value;
 }
 
+/** Audio alone may use a shorter or longer window than the video blend. */
+export function seamAudioFrames(segment, piece) {
+  const frames = Number(segment.seam_audio_frames);
+  return canDo(piece, "seam_options") && Number.isInteger(frames) && frames > 0 && frames <= 96 ? frames : 0;
+}
+
 /** Whether this card's fast motion is slowed, re-drawn and put back on the
  *  clock after it renders. Only on a generated shot, and only where the family
  *  has the pass (`motion_fix`). Mirrors `compile.Compiled.motion_fix`. */
@@ -6676,12 +8125,44 @@ export function feather(segment, piece) {
   return grid.includes(segment.feather) && segment.feather > 1 ? segment.feather : 1;
 }
 
-/** The widest feather this segment's duration allows. Mirrors compile: the
- *  overlap is trimmed off after decode, so it must stay under half the clip. */
+/** Passes available to a seam, with the frames left after both trims. Kept
+ *  takes are footage; their old generation's duration and seams no longer pay. */
+function seamPasses(piece) {
+  const rules = rulesFor(pieceFamily(piece));
+  const all = passes(piece).filter((pass) => !isHeld(pass.segments[0]) || isKept(pass.segments[0]));
+  return all.map((pass, position) => {
+    const head = pass.segments[0];
+    const clip = isClip(head) ? head : isKept(head) ? takeOn(head) : null;
+    const after = all[position + 1]?.segments[0];
+    const lead = !clip && position > 0 && continues(head) && feather(head, piece) > 1
+      ? feather(head, piece) : 0;
+    const tail = !clip && isClip(after) && continues(after) && feather(after, piece) > 1
+      ? feather(after, piece) : 0;
+    const clipFrames = clip ? clipSeconds(clip) * rules.fps : 0;
+    // Clip decoding uses Python round(), including its half-to-even rule.
+    const sampled = clip ? (clipFrames % 1 === 0.5
+      ? 2 * Math.round(clipFrames / 2) : Math.round(clipFrames))
+      : framesForSeconds(cutTimes(pass.segments).total, rules);
+    const available = !clip && pass.segments.length === 1 && head.auto_duration && canDo(piece, "duration")
+      ? Infinity : sampled - lead - tail;
+    return { ...pass, clip: Boolean(clip), sampled, lead, tail, available };
+  });
+}
+
+/** The widest head blend both the donor and this pass's other end allow. */
 export function maxFeather(segment, piece) {
   const rules = rulesFor(pieceFamily(piece));
-  const frames = framesForSeconds(segment.duration_s, rules);
-  return featherGrid(rules).filter((f) => 2 * f <= frames).pop() ?? 1;
+  let limit = framesForSeconds(segment.duration_s, rules) / 2;
+  const index = piece.segments?.indexOf(segment) ?? -1;
+  if (index >= 0) {
+    const all = seamPasses(piece);
+    const target = all.find((pass) => pass.start === index);
+    const source = continueSource(segment, index) - 1;
+    const donor = all.find((pass) => source >= pass.start && source < pass.end);
+    if (!target || !donor || donor.end > index) return 1;
+    limit = Math.min(target.sampled / 2 - target.tail, donor.available);
+  }
+  return featherGrid(rules).filter((f) => f === 1 || f <= limit).pop() ?? 1;
 }
 
 /** The 1-based number of the segment the seam in front of `index` inherits
@@ -6868,16 +8349,17 @@ function counts(state, piece = null, except = null) {
   // panels would charge one H3 reference slot per storyboard cell (mirrors
   // `Grammar.refuse`, which counts attachments).
   const panels = sheetRefs(piece ?? state);
-  const images = refImages(state).filter((a) => a !== except)
+  const scoped = usesCitedCardReferences(state) ? activeReferenceAssets(state) : references(state);
+  const images = scoped.filter(a => a.kind === "image" && a !== except)
     .reduce((n, a) => n + (panels ? Math.max(1, a.panels?.length ?? 0) : 1), 0)
     // The storyboard this card is shown is one of its pictures — the compiler
     // refuses a card with no slot left for it, so the count says so first.
     + (state.storyboardSheet?.length ? 1 : 0)
     // And each screen's tracker, for the same reason (`compile_request`).
     + (state.screens?.length ?? 0);
-  const videos = refVideos(state).length;
-  const audios = refAudios(state).length
-    + refVideos(state).filter((v) => v.track === "picture+sound").length;
+  const videos = scoped.filter(a => a.kind === "video" && !soundOnly(a)).length;
+  const audios = scoped.filter(a => a.kind === "audio" || soundOnly(a)
+    || (a.kind === "video" && a.track === "picture+sound")).length;
   return { image: images, video: videos, audio: audios, files: images + videos + audios };
 }
 
@@ -7259,7 +8741,11 @@ export function clipSize(clip) {
  *  re-generated at that segment's tail and trimmed off it, so it comes out of
  *  that card's length and not the clip's. */
 export function maxClipFeather(timeline, index) {
-  const before = index > 0 ? timeline.segments[index - 1] : null;
-  if (!before || isClip(before)) return 1;
-  return maxFeather(before, timeline);
+  const all = seamPasses(timeline);
+  const position = all.findIndex((pass) => pass.start === index);
+  const before = all[position - 1];
+  const clip = all[position];
+  if (!before || !clip || isClip(before.segments[0]) || isHeld(before.segments[0])) return 1;
+  const limit = Math.min(before.sampled / 2 - before.lead, clip.available);
+  return featherGridOf(timeline).filter((f) => f === 1 || f <= limit).pop() ?? 1;
 }

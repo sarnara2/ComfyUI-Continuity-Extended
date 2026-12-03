@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // The LoRA detail sheet: double-click on a manager card.
 //
 // Two deliberately different shapes, because the two kinds of file know
@@ -19,6 +20,13 @@ import { el, ICONS, svg, mountOverlay } from "./dom.js";
 import { loraDetail, loraShowcaseUrl } from "./api.js";
 import { t } from "./i18n.js";
 import { LoraThumbnails } from "./lora-thumbnails.js";
+import { api } from "../../../scripts/api.js";
+
+async function lastApplication(name) {
+  const response = await api.fetchApi(`/continuity/lora_application?name=${encodeURIComponent(name)}`);
+  if (!response.ok) return null;
+  return (await response.json()).application ?? null;
+}
 
 /**
  * Open the sheet for one listing row. Resolves when it closes.
@@ -38,10 +46,12 @@ import { LoraThumbnails } from "./lora-thumbnails.js";
  * @param {(name: string) => void} siblings.onPick      switch to one
  * @param {(name: string) => string|null} siblings.onPin toggle the pin, giving
  *        back what is pinned now
+ * @param {AbortSignal} [signal] closes the detail with its owning editor
  */
-export function openLoraDetail(row, siblings = null) {
+export function openLoraDetail(row, siblings = null, signal = null) {
   return new Promise((resolve) => {
-    new LoraDetailSheet(row, siblings, resolve).mount();
+    if (signal?.aborted) { resolve(); return; }
+    new LoraDetailSheet(row, siblings, resolve, signal).mount();
   });
 }
 
@@ -202,15 +212,18 @@ function tagFrequency(metadata) {
 // ---- the sheet --------------------------------------------------------------
 
 class LoraDetailSheet {
-  constructor(row, siblings, resolve) {
+  constructor(row, siblings, resolve, signal) {
     this.row = row;
     this.siblings = siblings;
     this.pinned = siblings?.pinned ?? null;
     this.resolve = resolve;
+    this.signal = signal;
+    this.closeOnAbort = () => this.close();
     this.current = 0;   // which showcase item the stage shows
     this.thumbnails = new LoraThumbnails();
     this.loadSerial = 0;
     this.closed = false;
+    this.application = null;
   }
 
   /** Turn the sheet to another version of the same model, and tell the grid
@@ -219,10 +232,11 @@ class LoraDetailSheet {
     if (this.closed || name === this.row.name) return;
     const next = this.siblings?.versions.find((version) => version.row.name === name);
     if (!next) return;
-    this.siblings.onPick?.(name);
+    if (this.siblings.onPick?.(name) === false) return;
     this.row = next.row;
     this.current = 0;
     this.detail = null;
+    this.application = null;
     this.thumbnails.clear();
     this.sheet.replaceChildren(el("div", { class: "mmc-sheet-info" }, [
       this.closeButton(),
@@ -245,6 +259,7 @@ class LoraDetailSheet {
       onpointerdown: (event) => { if (event.target === this.overlay) this.close(); },
     }, [this.sheet]);
     this.unmount = mountOverlay(this.overlay, () => this.close());
+    this.signal?.addEventListener("abort", this.closeOnAbort, { once: true });
     this.load();
   }
 
@@ -253,7 +268,11 @@ class LoraDetailSheet {
     const name = this.row.name;
     let detail;
     try {
-      detail = await loraDetail(name);
+      const [metadata, application] = await Promise.all([
+        loraDetail(name), lastApplication(name).catch(() => null),
+      ]);
+      detail = metadata;
+      if (serial === this.loadSerial && name === this.row.name) this.application = application;
     } catch (error) {
       detail = { error: error.message };
     }
@@ -265,6 +284,7 @@ class LoraDetailSheet {
   close() {
     if (this.closed) return;
     this.closed = true;
+    this.signal?.removeEventListener("abort", this.closeOnAbort);
     ++this.loadSerial;
     this.thumbnails.close();
     this.unmount();
@@ -278,7 +298,7 @@ class LoraDetailSheet {
     if (detail.error) {
       this.sheet.replaceChildren(el("div", { class: "mmc-sheet-info" }, [
         this.closeButton(),
-        el("div", { class: "mmc-empty", text: t("Could not read this LoRA: {error}", { error: detail.error }) }),
+        el("div", { class: "mmc-empty", text: t("Could not read this LoRA: {error}", { error: localizeDiagnostic(detail.error) }) }),
       ]));
       return;
     }
@@ -400,6 +420,48 @@ class LoraDetailSheet {
     ]);
   }
 
+  applicationInfo() {
+    const result = this.application;
+    if (!result) return this.section(t("Last loader application"), [
+      el("div", { class: "mmc-sheet-hint", text: t("No application record yet. Applied targets appear here after the loader runs.") }),
+    ]);
+    const status = { applied: "Applied", partial: "Partially applied", unmatched: "No targets applied" };
+    const counts = [
+      ["Merged targets", result.merged], ["Runtime branches", result.branched],
+      ["Attention configs", result.configured], ["Shape mismatches", result.skipped],
+      ["Rejected targets", result.rejected], ["Unmatched keys", result.unmatched],
+      ["Quantized weight merges", result.quantized_merged],
+      ["AdaLN converted", result.adaln?.ported], ["AdaLN rebased", result.adaln?.rebased],
+      ["AdaLN skipped", result.adaln?.skipped], ["PDD intervals", result.pdd_intervals],
+    ].filter(([, count]) => Number.isFinite(count) && count > 0);
+    const applied = (result.merged || 0) + (result.branched || 0) + (result.configured || 0) + (result.pdd_heads || 0);
+    const keys = [...(result.skipped_keys || []), ...(result.rejected_keys || []), ...(result.unmatched_keys || [])];
+    return this.section(t("Last loader application"), [
+      el("div", { class: "mmc-sheet-chips" }, [
+        el("span", { class: "mmc-sheet-chip accent", text: t(status[result.status] || "Applied") }),
+        el("span", { class: "mmc-sheet-hint", text: t("{count} targets", { count: applied }) }),
+      ]),
+      el("details", { class: "mmc-sheet-raw" }, [
+        el("summary", { text: t("Application details") }),
+        el("div", { class: "mmc-sheet-hint", text: [result.target, result.loader, result.base,
+          result.at && new Date(result.at).toLocaleString()].filter(Boolean).join(" · ") }),
+        ...counts.map(([label, count]) => el("div", { class: "mmc-sheet-raw-row" }, [
+          el("span", { class: "mmc-sheet-raw-k", text: t(label) }),
+          el("span", { class: "mmc-sheet-raw-v", text: String(count) }),
+        ])),
+        result.pdd_ignored ? el("div", { class: "mmc-sheet-hint", text: t("This file's PDD heads were not applied; the existing output heads were kept.") }) : null,
+        result.quantized_merged ? el("div", { class: "mmc-sheet-hint", text: t("Some targets require weight merging. Quantized weights may lose small LoRA changes when merged.") }) : null,
+        result.adaln?.source ? el("div", { class: "mmc-sheet-hint", text: t("AdaLN basis: {source}", { source: t({
+          "checkpoint basis": "Checkpoint basis", "checkpoint timestep grid": "Checkpoint timestep grid",
+          "LoRA timestep table": "LoRA timestep table",
+        }[result.adaln.source] || "External timestep grid") }) }) : null,
+        ...keys.map(key => el("div", { class: "mmc-sheet-path", text: key, title: key })),
+        el("div", { class: "mmc-sheet-hint", text: t("Counts describe accepted patch keys, runtime branches and output heads, not unique model layers or source tensors.") }),
+        el("div", { class: "mmc-sheet-hint", text: t("This records loader placement, not visual quality. It describes the last application of this file.") }),
+      ]),
+    ]);
+  }
+
   chips(words, className = "mmc-sheet-chip") {
     if (!words?.length) return null;
     return el("div", { class: "mmc-sheet-chips" },
@@ -454,6 +516,7 @@ class LoraDetailSheet {
         ].filter(Boolean).join(" · "),
       }),
       statRow.childElementCount ? statRow : null,
+      this.applicationInfo(),
       this.section(t("Trigger words"), this.chips(meta.trained_words, "mmc-sheet-chip accent")),
       // Whoever wrote the sidecar had settled on a weight. The manager's slider
       // now starts there, so the sheet says where "there" came from.
@@ -626,8 +689,9 @@ class LoraDetailSheet {
         text: t("No sidecar anywhere beside this file — everything below was read from the file itself."),
       }),
       header.error
-        ? el("div", { class: "mmc-sheet-license", text: t("The header could not be read: {error}", { error: header.error }) })
+        ? el("div", { class: "mmc-sheet-license", text: t("The header could not be read: {error}", { error: localizeDiagnostic(header.error) }) })
         : null,
+      this.applicationInfo(),
       this.section(t("On this disk"), this.installed()),
       this.section(t("Specification"), spec),
       this.section(t("Dataset tags"), tagChips && [

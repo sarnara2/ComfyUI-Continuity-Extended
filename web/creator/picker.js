@@ -1,22 +1,32 @@
-// The asset picker modal: tabs, search, upload, a grid of the input folder, and
+import { localizeDiagnostic, renderDiagnostic } from "./server-messages.js";
+import { revealContent } from "./content-motion.js";
+import { chooseRemoval, referencedMediaPaths, removalResultText, showRemovalNotice } from "./delete-choice.js";
+import { parseMediaPath } from "./output-path.js";
+// The asset picker modal: tabs, search, upload, a grid of the selected folder, and
 // a slot counter that stops you selecting more than the model accepts.
 
-import { el, ICONS, svg, icon, mountOverlay, dismissable } from "./dom.js";
+import { el, ICONS, svg, icon, mountOverlay, dismissable, placeNear } from "./dom.js";
 import { listAssets, listingTruncated, listedFolders, makeFolder, removeFolder,
-         revealFolder, viewUrl, stillUrl, upload, moveAsset,
-         deleteAsset, loadPickerPrefs, savePickerPrefs, buildPlate,
-         cutPanel, uploadRefMod, listExternalFolders, chooseExternalFolder,
+         viewUrl, stillUrl, upload, moveAsset, probeAudio,
+         removeMediaFiles, pickerMediaKey as visibilityKey, setPickerMediaHidden, loadPickerPrefs, savePickerPrefs, buildPlate,
+         cutPanel, uploadRefMod, download, listExternalFolders, chooseExternalFolder,
          listExternalAssets, checkExternalAssets, importExternalAssets, removeExternalFolder,
-         revealExternalFolder } from "./api.js";
+         relinkExternalFolder, rememberExternalFile } from "./api.js";
 import { openTrim, trimLabel } from "./trim.js";
 import { openPicture, cropLabel } from "./picture.js";
 import { greyField } from "./subject.js";
+import { VIDEO_RULES } from "./canvas.js";
+import { aspectGlyph } from "./pills.js";
 import { t } from "./i18n.js";
 import { readViewPrefs, patchViewPrefs, pickerViewContext, pickerViewKind } from "./viewprefs.js";
-import { pickerSelectionContext, readPickedPaths, writePickedPaths } from "./picker-checks.js";
+import { discardPickedPaths, pickerSelectionContext, readPickedPaths, writePickedPaths } from "./picker-checks.js";
+import { takeSlate, turner } from "./slate.js";
 import { memberFromMod } from "./presets.js";
 import { queueState, watch as watchQueue, dropQueued } from "./queue.js";
 import { takeOptions, takeWord } from "./state.js";
+import { FolderPreviewLoader, folderPreviewTile } from "./folder-preview.js";
+import { listProjectPickerAssets, projectPickerPath } from "./picker-project.js";
+import { noteDeletedProjectReferences } from "./project-reference-status.js";
 
 // "renders" is a tab, not a kind: it browses the output folder instead of a
 // slice of the input one, and the files under it keep their own kinds — a
@@ -33,6 +43,16 @@ const KIND_LABEL = { image: "Image", video: "Video", audio: "Audio",
                      renders: "Renders", guides: "Guide", refmods: "RefMod", meshes: "Meshes" };
 const ACCEPT = { image: "image/*", video: "video/*", audio: "audio/*",
                  guides: "image/*,video/*", refmods: ".safetensors" };
+const PROJECT_REFERENCE_TABS = ["image", "video", "audio"];
+
+const PLATE_EDGES = [1024, 2048, 4096];
+const PLATE_SHAPES = VIDEO_RULES.aspects.filter(([, ratio]) => ratio >= 1)
+  .sort((a, b) => b[1] - a[1]);
+
+function platePreviewKey(asset, panel, plate) {
+  return JSON.stringify([panel.path, asset.mtime, panel.crop, panel.points,
+                         plate.model, plate.segment, plate.backdrop]);
+}
 
 // Where the ControlNet bench writes, and so the whole of what the guide tab
 // shows. Mirrors `control.SUBFOLDER`.
@@ -63,7 +83,10 @@ const VIEW_LABEL = { large: "Large thumbnails", small: "Small thumbnails", detai
 const relativeDirectory = (value) => typeof value === "string" && value.length <= 1024
   && !/[\\\u0000-\u001f\u007f]/.test(value) && !value.startsWith("/")
   && (value === "" || value.split("/").every((part) => part && part !== "." && part !== "..")) ? value : "";
-let fileInfoSequence = 0;
+const FOLDER_WIDTH_KEY = "mmc.picker.folder-width";
+let rememberedFolderWidth = null;
+let folderWidthStorageUnavailable = false;
+let pickerSequence = 0;
 
 /** A face count the way the image-to-3D tool writes one: 200k, 1.2M. */
 const meshFaces = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : `${Math.round(n / 1000)}k`);
@@ -88,6 +111,7 @@ function chevron(cls) {
  *   be read unconditionally, so a caller that had no slots to report crashed the
  *   modal on mount rather than being told it had to invent some.
  * @param {boolean} options.single        pick exactly one (start/end frame)
+ * @param {boolean} [options.forceAudioTrack=false] keep video soundtrack references in the audio quota across tabs
  * @param {string} options.only           show only this kind, on every tab the
  *   renders one included — a swap has to be the kind whose handle it inherits
  * @param {boolean} options.viewOnly      browse and play, select nothing — the
@@ -102,9 +126,21 @@ function chevron(cls) {
  *   the real vocabulary per kind for a caller with a fixed-purpose slot
  * @returns {Promise<Array|null>} chosen assets, or null if cancelled
  */
+import { projectOwner } from "./project-scope.js";
+import { importProjectFiles, uploadProjectFile } from "./project-editor.js";
+
 export function openPicker(options) {
+  if (options.signal?.aborted) return Promise.resolve(null);
+  const owner = options.projectOwner ?? projectOwner();
+  const context = { ...options, projectOwner: options.browse ? null : owner };
   return new Promise((resolve) => {
-    new Picker(options, resolve).mount();
+    const abort = () => picker.close(null);
+    const picker = new Picker(context, result => {
+      options.signal?.removeEventListener("abort", abort);
+      resolve(result);
+    });
+    picker.mount();
+    options.signal?.addEventListener("abort", abort, { once: true });
   });
 }
 
@@ -112,6 +148,7 @@ export class Picker {
   constructor(options, resolve) {
     this.options = options;
     this.resolve = resolve;
+    this.boundProjectId = options.projectOwner?.session?.current?.id ?? null;
     this.viewContext = pickerViewContext(options);
     const view = readViewPrefs(this.viewContext);
     this.kind = pickerViewKind(options, view.kind);
@@ -123,6 +160,13 @@ export class Picker {
     this.externalDirectory = relativeDirectory(view.directory ?? "");
     this.externalDirectories = [];
     this.externalParent = null;
+    // Expansion belongs to the navigation tree, not to the selected files or
+    // current listing request. Expanding a folder never selects or imports it.
+    this.treeNodes = new Map();
+    this.treeExpanded = new Set();
+    this.folderHistories = new Map();
+    this.relinkingFolder = null;
+    this.pendingFavoriteProofs = new Map();
     this.sourceAliases = new Map(); // Imported copy -> original registered token.
     this.selectionRevision = 0;
     this.checksReady = false;
@@ -132,6 +176,11 @@ export class Picker {
     this.pickAnchor = null;    // separate from organize's marks and preview clicks
     this.selected = [];   // asset rows, in click order
     this.assets = [];
+    this.projectAssets = [];
+    this.projectListingId = null;
+    this.projectTruncated = false;
+    this.projectLoadError = null;
+    this.projectDeleteEnabled = false;
     this.renders = [];    // the output folder, only fetched when the tab exists
     // Saved references, out of the model folders: a third place, like renders,
     // whose rows keep their own kinds (a mod is a picture or a clip). See
@@ -143,7 +192,10 @@ export class Picker {
     this.externalFolders = [];
     this.externalFolder = null;
     this.externalAssets = [];
+    this.externalFavoriteRows = [];
+    this.externalFavoriteRequest = null;
     this.externalTruncated = false;
+    this.folderSummaryCache = new Map();
     this.listingSequence = 0;
     this.builtinLoaded = false;
     this.materializing = null;
@@ -155,6 +207,7 @@ export class Picker {
     // opened; every later reload leaves the shelf alone.
     this.restored = false;
     this.prefs = { favorites: [], lastShelf: {} };
+    this.hiddenMedia = new Set();
     // path -> {trim, track}. Set only for files the user opened the segment
     // editor on; everything else is attached whole and silent, as before.
     this.settings = new Map();
@@ -167,6 +220,7 @@ export class Picker {
     // picking them. Its own list, because `selected` means "attach to the
     // node" and is bounded by slots — marking is bounded by nothing.
     this.organize = false;
+    this.organizeProjectId = null;
     this.marked = [];   // paths, in click order
     // Lazy grid state: which page is open, how many of its rows have cells,
     // and the cells themselves by path so a click can update one instead of
@@ -219,6 +273,11 @@ export class Picker {
     // selected image is a panel and this stays empty; elsewhere it is what
     // Connect built, and it holds until the sheet is taken off the piece.
     this.sheet = this.plate?.sheet ? [] : (this.plate?.panels ?? []).map((p) => p.path);
+    const { width, height, keepSize } = this.plate;
+    const edge = Math.max(width, height);
+    this.openingSheetFormat = keepSize && edge <= PLATE_EDGES.at(-1)
+      ? { width, height, edge, shape: edge / Math.min(width, height), tall: height > width } : null;
+    this.sheetFormat = this.openingSheetFormat;
     this.committing = false;   // a commit that has to build the sheet first, in flight
     this.queuedPlate = null;   // the prompt id of a cut sheet waiting its turn
     // path -> {key, url, pending}: the grid's own cut previews, from the same
@@ -228,10 +287,12 @@ export class Picker {
   }
 
   mount() {
+    const pickerId = ++pickerSequence;
     this.grid = el("div", { class: "mmc-grid", onscroll: () => this.hideFileInfo() });
     this.search = el("input", {
-      class: "mmc-search",
+      class: "mmc-search mmc-picker-search",
       type: "search",
+      "aria-label": t("Search..."),
       placeholder: t("Search..."),
       value: this.viewQuery,
       oninput: (event) => {
@@ -265,9 +326,36 @@ export class Picker {
     // it entirely while everything fits on one page.
     this.pager = el("div", { class: "mmc-pager" });
 
-    this.shelfRow = el("div", { class: "mmc-shelves" });
-    this.directoryBar = el("nav", { class: "mmc-picker-directory-bar", hidden: true,
-      "aria-label": t("Folder navigation") });
+    this.backFolder = this.folderArrow("back", "Go back one folder");
+    this.forwardFolder = this.folderArrow("forward", "Go forward one folder");
+    this.folderNavigation = el("div", { class: "mmc-picker-folder-nav" }, [this.backFolder, this.forwardFolder]);
+    this.breadcrumbs = el("nav", { class: "mmc-picker-breadcrumbs", "aria-label": t("Current folder path") });
+    this.favoriteMore = el("button", { class: "mmc-shelf mmc-picker-favorite-more", type: "button",
+      hidden: true, title: t("Favorite folders"), "aria-label": t("Favorite folders"),
+      "aria-expanded": false, "aria-haspopup": "dialog", onclick: () => this.openFolderFavorites() });
+    this.shelfRow = el("div", { class: "mmc-shelves" }, [
+      this.folderNavigation, el("span", { class: "mmc-picker-favorites-label", text: t("Favorite folders") }),
+      this.favoriteMore,
+    ]);
+    this.folderTree = el("div", { class: "mmc-picker-tree", "aria-label": t("Folders") });
+    this.folderTools = el("div", { class: "mmc-picker-folder-tools" });
+    this.relinkResult = el("div", { class: "mmc-picker-relink-result", role: "status", hidden: true });
+    this.addFolderButton = el("button", {
+      type: "button", class: "mmc-add-folder", text: t("+ Add folder"),
+      title: t("Choose a folder on this machine. Only the selected folder is refreshed."),
+      onclick: () => this.addExternalFolder(),
+    });
+    this.refreshFoldersButton = el("button", {
+      type: "button", class: "mmc-picker-tree-refresh", title: t("Refresh folders"),
+      "aria-label": t("Refresh folders"), onclick: () => this.refreshFolders(),
+    }, [icon("rewind", 14)]);
+    this.sidebar = el("aside", { class: "mmc-picker-sidebar", id: `mmc-picker-folders-${pickerId}` }, [
+      el("div", { class: "mmc-picker-tree-head" }, [el("strong", { text: t("Folders") }),
+        this.addFolderButton, this.refreshFoldersButton]),
+      this.folderTools,
+      this.relinkResult,
+      this.folderTree,
+    ]);
     this.viewButtons = VIEW_MODES.map((mode) => el("button", {
       type: "button", class: "mmc-picker-view-opt", text: t(VIEW_LABEL[mode]),
       "aria-pressed": String(this.viewMode === mode), onclick: () => this.setViewMode(mode),
@@ -292,54 +380,57 @@ export class Picker {
     this.sortSelect.value = this.sortOrder;
     this.sortControl = el("label", { class: "mmc-picker-sort-control" }, [this.sortSelect]);
     this.fileInfo = el("div", {
-      class: "mmc-file-info", id: `mmc-file-info-${++fileInfoSequence}`, role: "tooltip", hidden: true,
+      class: "mmc-file-info", id: `mmc-file-info-${pickerId}`, role: "tooltip", hidden: true,
     });
+    const resizeLabel = t("Resize folder pane");
+    this.folderSplit = el("div", {
+      class: "mmc-picker-folder-split", role: "separator", tabindex: 0, title: resizeLabel,
+      "aria-label": resizeLabel, "aria-orientation": "vertical", "aria-controls": this.sidebar.id,
+      onpointerdown: event => this.startFolderResize(event),
+      onpointermove: event => this.moveFolderResize(event),
+      onpointerup: event => this.endFolderResize(event, true),
+      onpointercancel: event => this.endFolderResize(event),
+      onlostpointercapture: event => this.endFolderResize(event),
+      onkeydown: event => this.resizeFoldersWithKey(event),
+    });
+    this.workspace = el("div", { class: "mmc-picker-workspace" }, [
+      el("div", { class: "mmc-picker-main" }, [this.breadcrumbs, this.grid, this.pager, this.foot]),
+      this.folderSplit, this.sidebar,
+    ]);
+    this.folderWidth = rememberedFolderWidth;
+    if (!folderWidthStorageUnavailable) {
+      try {
+        const width = Number(localStorage.getItem(FOLDER_WIDTH_KEY));
+        this.folderWidth = Number.isSafeInteger(width) && width > 0 ? width : null;
+      } catch { folderWidthStorageUnavailable = true; }
+    }
+    this.setFolderWidth(this.folderWidth);
     this.modal = el("div", { class: `mmc-modal mmc-picker mmc-picker-view-${this.viewMode}` }, [
       el("div", { class: "mmc-modal-head" }, [
-        ...this.tabs,
-        el("button", { class: "mmc-close", text: "✕", onclick: () => this.close(null) }),
+        el("div", { class: "mmc-picker-tabs" }, this.tabs),
+        this.search,
+        el("button", { class: "mmc-close", type: "button", title: t("Close"),
+          "aria-label": t("Close"), onclick: () => this.close(null) }, [icon("close", 15)]),
       ]),
       el("div", { class: "mmc-modal-bar" }, [
-        this.search,
+        this.shelfRow,
         this.viewControls,
+        this.sortControl,
         el("button", {
           class: "mmc-organize",
           "aria-pressed": false,
           title: t("Select files to move between folders or delete"),
           onclick: () => this.setOrganize(!this.organize),
         }, [icon("folder", 14), el("span", { text: t("Organize") })]),
-        // The folder being browsed, in the OS's own file manager — Finder,
-        // Explorer, whatever xdg-open answers to. Beside Organize because it is
-        // the other way of organizing: everything this window cannot do to a
-        // folder (delete a full one, rename, drag a file in from elsewhere) is
-        // a thing to do there. It opens on the machine ComfyUI runs on, so on a
-        // remote install the press reports the path instead (#23).
-        el("button", {
-          class: "mmc-reveal",
-          title: t("Open this folder in the file manager of the machine ComfyUI runs on"),
-          onclick: () => this.reveal(),
-        }, [icon("folderOpen", 14), el("span", { text: t("Open folder") })]),
-        el("button", {
-          class: "mmc-add-folder", text: t("+ Add folder"),
-          title: t("Choose a folder on this machine. Only the selected folder is refreshed."),
-          onclick: () => this.addExternalFolder(),
-        }),
         el("button", { class: "mmc-upload", text: t("+  Upload {kind}", { kind: t(KIND_LABEL[this.kind].toLowerCase()) }), onclick: () => this.pickFile() }),
       ]),
-      this.shelfRow,
-      this.directoryBar,
-      this.grid,
-      this.pager,
-      this.foot,
+      this.workspace,
       this.fileInfo,
     ]);
     this.uploadButton = this.modal.querySelector(".mmc-upload");
     this.organizeButton = this.modal.querySelector(".mmc-organize");
-    this.revealButton = this.modal.querySelector(".mmc-reveal");
-    this.addFolderButton = this.modal.querySelector(".mmc-add-folder");
     if (this.kind === "renders") this.uploadButton.style.display = "none";
-    // RefMods are not a folder the picker browses, so there is none to open.
-    if (this.kind === "refmods") { this.organizeButton.style.display = "none"; this.revealButton.style.display = "none"; this.uploadButton.textContent = this.uploadLabel(); }
+    if (this.kind === "refmods") { this.organizeButton.style.display = "none"; this.uploadButton.textContent = this.uploadLabel(); }
     if (this.kind === "meshes") this.hideFolderTools();
     this.modal.style.position = "relative";
 
@@ -355,25 +446,137 @@ export class Picker {
     }, [this.modal]);
 
     this.unmount = mountOverlay(this.overlay, () => this.close(null));
+    this.updateFolderSplit();
+    if (typeof ResizeObserver !== "undefined") {
+      this.folderSplitObserver = new ResizeObserver(() => {
+        if (!this.folderSplit.offsetWidth) this.endFolderResize();
+        this.updateFolderSplit();
+      });
+      this.folderSplitObserver.observe(this.workspace);
+      this.favoriteResizeObserver = new ResizeObserver(() => this.fitFolderFavorites());
+      this.favoriteResizeObserver.observe(this.shelfRow);
+    }
 
     this.renderFoot();
     this.load();
-    setTimeout(() => this.search.focus(), 30);
+    setTimeout(() => {
+      if (!this.closed && !this.overlay.contains(document.activeElement)) this.search.focus();
+    }, 30);
   }
 
-  async load({ force = false } = {}) {
+  folderWidthBounds() {
+    const handle = this.folderSplit.offsetWidth;
+    if (!handle) return null;
+    const style = getComputedStyle(this.workspace);
+    const read = name => parseFloat(style.getPropertyValue(`--mmc-picker-${name}`));
+    const min = read("folder-min");
+    const max = Math.max(min, Math.min(read("folder-max"), this.workspace.clientWidth - handle - read("files-min")));
+    return { min, max };
+  }
+
+  updateFolderSplit() {
+    const bounds = this.folderWidthBounds();
+    if (!bounds) return;
+    this.folderSplit.setAttribute("aria-valuemin", bounds.min);
+    this.folderSplit.setAttribute("aria-valuemax", bounds.max);
+    this.folderSplit.setAttribute("aria-valuenow", this.sidebar.offsetWidth);
+  }
+
+  setFolderWidth(width, remember = false) {
+    this.folderWidth = width;
+    if (width === null) this.workspace.style.removeProperty("--mmc-picker-folder-width");
+    else this.workspace.style.setProperty("--mmc-picker-folder-width", `${width}px`);
+    this.updateFolderSplit();
+    if (!remember) return;
+    rememberedFolderWidth = width;
+    if (folderWidthStorageUnavailable) return;
+    try { localStorage.setItem(FOLDER_WIDTH_KEY, String(width)); }
+    catch { folderWidthStorageUnavailable = true; }
+  }
+
+  startFolderResize(event) {
+    if (event.button !== 0 || !event.isPrimary || this.folderDrag) return;
+    const bounds = this.folderWidthBounds();
+    if (!bounds || bounds.min === bounds.max) return;
+    event.preventDefault();
+    this.hideFileInfo();
+    this.folderSplit.focus({ preventScroll: true });
+    this.folderDrag = { id: event.pointerId, x: event.clientX, width: this.sidebar.offsetWidth, saved: this.folderWidth };
+    this.folderSplit.setPointerCapture(event.pointerId);
+    this.folderSplit.classList.add("dragging");
+  }
+
+  moveFolderResize(event) {
+    const drag = this.folderDrag;
+    if (drag?.id !== event.pointerId) return;
+    const bounds = this.folderWidthBounds();
+    if (!bounds) return this.endFolderResize(event);
+    const width = Math.round(drag.width + drag.x - event.clientX);
+    this.setFolderWidth(Math.max(bounds.min, Math.min(bounds.max, width)));
+  }
+
+  endFolderResize(event, remember = false) {
+    const drag = this.folderDrag;
+    if (!drag || (event && drag.id !== event.pointerId)) return;
+    this.folderDrag = null;
+    this.folderSplit.classList.remove("dragging");
+    if (this.folderSplit.hasPointerCapture(drag.id)) this.folderSplit.releasePointerCapture(drag.id);
+    if (!remember || this.sidebar.offsetWidth === drag.width) this.setFolderWidth(drag.saved);
+    else this.setFolderWidth(this.folderWidth, true);
+  }
+
+  resizeFoldersWithKey(event) {
+    const { key } = event;
+    if (this.folderDrag || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+    const bounds = this.folderWidthBounds();
+    if (!bounds) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const current = this.sidebar.offsetWidth;
+    const next = key === "Home" ? bounds.min : key === "End" ? bounds.max
+      : current + (key === "ArrowLeft" ? 16 : -16);
+    const width = Math.max(bounds.min, Math.min(bounds.max, next));
+    if (width !== current) this.setFolderWidth(width, true);
+  }
+
+  async load({ force = false, refreshRegistry = false, motion = false } = {}) {
+    if (!this.projectIsCurrent()) { this.close(null); return; }
+    if (force) {
+      this.folderSummaryCache.clear();
+      this.externalFavoriteRequest = null;
+      this.externalFavoriteRows = [];
+    }
     const sequence = ++this.listingSequence;
     try {
       if (!this.restored) {
         const [prefs, registry] = await Promise.all([loadPickerPrefs(), listExternalFolders()]);
         if (this.closed || sequence !== this.listingSequence) return;
+        if (!this.projectIsCurrent()) { this.close(null); return; }
         this.prefs = prefs;
+        this.hiddenMedia = new Set(prefs.hiddenMedia);
         this.externalFolders = registry.folders ?? [];
         const remembered = this.rememberedExternal ?? prefs.externalFolder;
-        this.externalFolder = this.kind !== "meshes"
+        this.externalFolder = this.kind !== "meshes" && !this.referenceProject()
           ? this.externalFolders.find((folder) => folder.id === remembered)?.id ?? null
           : null;
         if (!this.externalFolder) this.externalDirectory = "";
+      } else if (refreshRegistry) {
+        const registry = await listExternalFolders();
+        if (this.closed || sequence !== this.listingSequence) return;
+        const folders = registry.folders ?? [];
+        for (const { id } of this.externalFolders) {
+          if (!folders.some(folder => folder.id === id)) this.discardExternalFolder(id);
+        }
+        this.externalFolders = folders;
+        if (this.externalFolder && !folders.some(folder => folder.id === this.externalFolder)) {
+          this.externalFolder = null;
+          this.externalDirectory = "";
+          this.shelf = "all";
+          this.pickAnchor = null;
+          this.lastClick = null;
+          patchViewPrefs(this.viewContext, { externalFolder: "", directory: "" });
+          this.updateFolderTools();
+        }
       }
       if (this.externalFolder) {
         this.shelf = "all";
@@ -386,7 +589,7 @@ export class Picker {
           subfolder: "", size: 0, mtime: 0,
         }));
         this.restored = true;
-        await this.restorePicked({ sequence });
+        await this.restorePicked();
         if (this.closed || sequence !== this.listingSequence) return;
         this.renderGrid();
         this.renderFoot();
@@ -396,17 +599,25 @@ export class Picker {
         }
         return;
       }
-      // All three at once. The two folders have nothing to say to each other,
-      // and waiting for input to come back before asking for output made a slow
-      // disk twice as slow for no reason (#4).
-      const [assets, renders, mods, meshes] = await Promise.all([
-        listAssets({ force }),
+      const project = this.options.projectOwner?.session?.current;
+      const [assets, renders, mods, meshes, projectListing] = await Promise.all([
+        !project?.id || this.options.kinds.includes("guides") ? listAssets({ force }) : [],
         this.options.kinds.includes("renders") ? listAssets({ force, root: "output" }) : [],
         this.options.kinds.includes("refmods") ? listAssets({ force, root: "refmods" }) : [],
         this.options.kinds.includes("meshes") ? listAssets({ force, root: "meshes" }) : [],
+        project?.id && this.options.kinds.some(kind => PROJECT_REFERENCE_TABS.includes(kind))
+          ? listProjectPickerAssets(this.options.projectOwner, project).catch(error => ({ error: error.message }))
+          : null,
       ]);
       if (this.closed || sequence !== this.listingSequence) return;
+      if (!this.projectIsCurrent()) { this.close(null); return; }
+      if (this.options.projectOwner?.session?.current?.id !== project?.id) return this.load({ force, motion });
       this.assets = assets;
+      this.projectAssets = projectListing?.assets ?? [];
+      this.projectListingId = project?.id ?? null;
+      this.projectTruncated = projectListing?.truncated === true;
+      this.projectLoadError = projectListing?.error ?? null;
+      this.projectDeleteEnabled = projectListing?.canDelete === true;
       this.renders = renders;
       this.mods = mods;
       this.meshes = meshes;
@@ -421,6 +632,7 @@ export class Picker {
       if (!this.restored) {
         this.restored = true;
         this.shelf = this.rememberedShelf();
+        this.revealTreePath(this.currentFolder(this.here()));
         // Re-opened on a card that already carries a sheet: the pictures it
         // was made of come back selected and paired, in the order they are
         // laid out, so changing one panel is changing one panel rather than
@@ -429,7 +641,7 @@ export class Picker {
         // selection is committed, which is the same bargain every attached
         // file has.
         this.selected = (this.plate?.panels ?? [])
-          .map((panel) => this.assets.find((a) => a.path === panel.path)
+          .map((panel) => this.referenceAssets().find((a) => a.path === panel.path)
                        ?? this.renders.find((a) => a.path === panel.path))
           .filter(Boolean);
       }
@@ -444,9 +656,11 @@ export class Picker {
       this.loaded = true;
       this.loadError = error.message;
     }
+    this.updateFolderTools();
     this.renderShelves();
     this.renderGrid();
     this.renderFoot();
+    if (motion) revealContent(this.grid);
     // Sent here to edit an attached sheet (the card's "Edit sheet…" and
     // "Combine…"):
     // the editor is the point, so it opens itself over the grid.
@@ -458,14 +672,18 @@ export class Picker {
 
   updateFolderTools() {
     const external = Boolean(this.externalFolder);
-    this.organizeButton.style.display = external || ["refmods", "meshes"].includes(this.kind) ? "none" : "";
-    this.revealButton.style.display = this.kind === "meshes" || (!external && this.kind === "refmods") ? "none" : "";
+    const project = this.referenceProject();
+    const projectOrganize = external || this.canDeleteProjectReferences(project?.id);
+    this.organizeButton.style.display = !external && (project && !projectOrganize || ["refmods", "meshes"].includes(this.kind)) ? "none" : "";
+    this.organizeButton.querySelector("span").textContent = t(project ? "Manage references" : "Organize");
+    this.organizeButton.title = t(project ? "Select project references to delete" : "Select files to move between folders or delete");
     this.uploadButton.style.display = external || ["renders", "meshes"].includes(this.kind) ? "none" : "";
     this.addFolderButton.style.display = this.kind === "meshes" ? "none" : "";
-    if (external && this.organize) this.setOrganize(false);
+    if (this.organize && this.organizeProjectId !== (external ? null : project?.id ?? null)) this.setOrganize(false);
   }
 
   selectionContext() {
+    if (this.options.forceAudioTrack) return null;
     const options = this.sessionChecks ? { ...this.options, rememberSelection: true } : this.options;
     return pickerSelectionContext(options, this.kind);
   }
@@ -485,8 +703,7 @@ export class Picker {
     const kind = this.kind, context = this.selectionContext(), revision = this.selectionRevision;
     if (!context) { this.checksReady = true; return; }
     const paths = this.sessionChecks ? this.sessionChecks.get(context) ?? [] : readPickedPaths(context);
-    const known = kind === "renders" ? this.renders : kind === "refmods" ? this.mods
-      : kind === "meshes" ? this.meshes : this.assets;
+    const known = this.builtinAssets();
     const byPath = new Map(known.map((asset) => [asset.path, asset]));
     const external = paths.filter((path) => path.startsWith("external:"));
     let verified = true;
@@ -518,6 +735,8 @@ export class Picker {
   }
 
   tabAllows(asset) {
+    if (this.hiddenMedia.has(visibilityKey(asset))) return false;
+    if (this.options.forceAudioTrack && !["audio", "video"].includes(asset.kind)) return false;
     if (asset.path.startsWith("external:")) {
       const grant = asset.path.slice("external:".length).split("/")[0];
       // A metadata response issued before the user revoked a shortcut can
@@ -531,16 +750,22 @@ export class Picker {
     return asset.kind === this.kind;
   }
 
-  async refreshExternal({ sequence = ++this.listingSequence } = {}) {
+  async refreshExternal({ sequence = ++this.listingSequence, motion = false } = {}) {
+    if (!this.projectIsCurrent()) { this.close(null); return; }
+    // Reloads/navigation see edits made outside the picker too. Sorting and
+    // filtering the current listing can still reuse its brief summary cache.
+    this.folderSummaryCache.clear();
     const folder = this.externalFolder, kind = this.kind, directory = this.externalDirectory;
     if (!folder) return;
     this.loaded = false;
     this.loadError = null;
     this.updateFolderTools();
+    this.renderFolderNavigation();
     this.renderGrid();
     try {
       const result = await listExternalAssets({ folder, kind: kind === "guides" ? "renders" : kind, directory });
       if (this.closed || sequence !== this.listingSequence || folder !== this.externalFolder || kind !== this.kind || directory !== this.externalDirectory) return;
+      if (!this.projectIsCurrent()) { this.close(null); return; }
       this.externalAssets = result.assets ?? [];
       this.externalTruncated = result.truncated === true;
       this.externalDirectory = relativeDirectory(result.directory ?? directory);
@@ -548,6 +773,8 @@ export class Picker {
         && row.directory && relativeDirectory(row.directory) === row.directory
         && row.directory.split("/").slice(0, -1).join("/") === this.externalDirectory);
       this.externalParent = result.parent == null ? null : relativeDirectory(result.parent);
+      this.cacheTreeListing({ source: "external", root: folder, path: this.externalDirectory }, result);
+      this.revealTreePath({ source: "external", root: folder, path: this.externalDirectory });
       patchViewPrefs(this.viewContext, { externalFolder: folder, directory: this.externalDirectory });
     } catch (error) {
       if (this.closed || sequence !== this.listingSequence || folder !== this.externalFolder || kind !== this.kind) return;
@@ -561,6 +788,7 @@ export class Picker {
     this.renderShelves();
     this.renderGrid();
     this.renderFoot();
+    if (motion) revealContent(this.grid);
   }
 
   setViewMode(mode) {
@@ -572,49 +800,29 @@ export class Picker {
     this.viewButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(VIEW_MODES[index] === mode)));
     patchViewPrefs(this.viewContext, { view: mode });
     this.renderGrid();
+    if (this.loaded) revealContent(this.grid);
   }
 
   openExternalDirectory(directory) {
     if (!this.externalFolder || relativeDirectory(directory) !== directory) return;
+    const motion = directory !== this.externalDirectory;
+    this.rememberFolderNavigation(this.currentFolder(directory));
     this.pickAnchor = null; this.lastClick = null;
     this.externalDirectory = directory;
     this.page = 0; this.visibleCount = PAGE_SIZE;
-    return this.refreshExternal();
+    return this.refreshExternal({ motion });
   }
 
-  renderDirectoryBar() {
-    this.directoryBar.hidden = !this.externalFolder;
-    if (!this.externalFolder) { this.directoryBar.replaceChildren(); return; }
-    const folder = this.externalFolders.find((row) => row.id === this.externalFolder);
-    const crumb = (directory, label, className) => el("button", {
-      type: "button", class: className, text: label, title: label,
-      "aria-current": directory === this.externalDirectory ? "location" : null,
-      onclick: () => this.openExternalDirectory(directory),
-    });
-    const parts = this.externalDirectory ? this.externalDirectory.split("/") : [];
-    this.directoryBar.replaceChildren(
-      el("button", { type: "button", class: "mmc-picker-directory-up", text: "↑",
-        title: t("Parent folder"), "aria-label": t("Parent folder"), disabled: this.externalParent == null,
-        onclick: () => { if (this.externalParent != null) this.openExternalDirectory(this.externalParent); } }),
-      crumb("", folder?.name || t("Folder root"), "mmc-picker-directory-root"),
-      ...parts.flatMap((part, index) => [chevron("mmc-crumb-sep"),
-        crumb(parts.slice(0, index + 1).join("/"), part, "mmc-picker-directory-crumb")]),
-    );
+  renderFolderTools() {
+    const path = this.here();
+    const fixed = this.externalFolder || this.referenceProject() || ["meshes", "refmods"].includes(this.kind);
+    const remove = fixed ? null : this.emptyShelfChip(path);
+    this.folderTools.hidden = Boolean(fixed);
+    this.folderTools.replaceChildren(...(fixed ? [] : [this.newShelfChip(path)]), ...(remove ? [remove] : []));
   }
 
   selectExternalFolder(id) {
-    if (!this.externalFolders.some((folder) => folder.id === id)) return;
-    this.pickAnchor = null;
-    this.externalFolder = id;
-    this.externalDirectory = "";
-    this.shelf = "all";
-    this.prefs = { ...this.prefs, externalFolder: id };
-    savePickerPrefs(this.prefs);
-    patchViewPrefs(this.viewContext, { externalFolder: id, directory: "" });
-    this.page = 0;
-    this.visibleCount = PAGE_SIZE;
-    this.marked = [];
-    return this.refreshExternal();
+    return this.navigateFolder({ source: "external", root: id, path: "" });
   }
 
   async addExternalFolder() {
@@ -623,7 +831,8 @@ export class Picker {
     try {
       const result = await chooseExternalFolder();
       if (this.closed || !result?.folder) return;
-      const folder = result.folder;
+      const folder = this.externalFolders.find(item => item.fixed && item.id === result.folder.id) ?? result.folder;
+      this.invalidateExternalTree(folder.id);
       this.externalFolders = [...this.externalFolders.filter((item) => item.id !== folder.id), folder];
       await this.selectExternalFolder(folder.id);
     } catch (error) {
@@ -633,13 +842,112 @@ export class Picker {
     }
   }
 
+  invalidateExternalTree(id) {
+    this.externalFavoriteRequest = null;
+    this.externalFavoriteRows = [];
+    const prefix = `external:${id}:`;
+    for (const key of this.treeNodes.keys()) {
+      if (key.slice(key.indexOf(":") + 1).startsWith(prefix)) this.treeNodes.delete(key);
+    }
+  }
+
+  async chooseNewFolderLocation(id) {
+    const original = this.externalFolders.find(folder => folder.id === id);
+    if (!original || this.relinkingFolder || this.closed) return;
+    const prefix = `external:${id}/`;
+    const paths = new Set();
+    const collect = (path) => { if (path?.startsWith(prefix)) paths.add(path); };
+    for (const path of this.prefs.favorites) collect(path);
+    for (const asset of this.selected) collect(this.sourceAliases.get(asset.path) ?? asset.path);
+    for (const path of [...this.sheet, ...this.marked]) collect(path);
+    for (const checks of this.sessionChecks?.values() ?? []) for (const path of checks) collect(path);
+    this.relinkingFolder = id;
+    this.renderFolderTree();
+    try {
+      await Promise.all([...paths].map(path => this.pendingFavoriteProofs.get(path)).filter(Boolean));
+      if (this.closed || !this.externalFolders.some(entry => entry.id === id)) return;
+      const { folder, report } = await relinkExternalFolder(id, [...paths]);
+      if (this.closed || !this.externalFolders.some(entry => entry.id === id) || !report) return;
+      this.showRelinkResult(folder?.name ?? original.name, Boolean(folder), report);
+      if (!folder || folder.id !== id) return;
+      this.externalFolders = this.externalFolders.map(entry => entry.id === id ? folder : entry);
+      this.invalidateExternalTree(id);
+      this.folderSummaryCache.clear();
+      const unavailable = new Set(report.unavailableTokens ?? []);
+      // Edited copies already belong to the project. Keep those copies selected
+      // even when a saved check can no longer use its original external token.
+      for (const [copy, source] of this.sourceAliases) if (unavailable.has(source)) this.sourceAliases.delete(copy);
+      this.selected = this.selected.filter(asset => !unavailable.has(asset.path));
+      this.sheet = this.sheet.filter(path => !unavailable.has(path));
+      this.marked = this.marked.filter(path => !unavailable.has(path));
+      for (const [context, checks] of this.sessionChecks ?? []) {
+        this.sessionChecks.set(context, checks.filter(path => !unavailable.has(path)));
+      }
+      ++this.selectionRevision;
+      this.rememberPicked();
+      if (this.externalFolder === id) await this.refreshExternal();
+      else {
+        this.renderShelves();
+        this.renderGrid();
+        this.renderFoot();
+      }
+      if (!this.closed && !this.checksReady) await this.restorePicked();
+    } catch (error) {
+      if (!this.closed) this.warn(error.message);
+    } finally {
+      this.relinkingFolder = null;
+      if (!this.closed) this.renderFolderTree();
+    }
+  }
+
+  showRelinkResult(name, applied, report) {
+    const title = t(applied ? "Location updated: {name}" : "No files matched. Kept the previous location for {name}.", { name });
+    const result = this.relinkResult;
+    const header = el("div", { class: "mmc-picker-relink-head" }, [
+      el("strong", { text: title }), el("button", { type: "button", class: "mmc-external-forget", text: "×",
+        "aria-label": t("Close"), onclick: () => { result.hidden = true; } }),
+    ]);
+    const groups = [];
+    for (const [key, label] of [
+      ["verified", "Verified files ({count})"], ["changed", "Changed contents ({count})"],
+      ["missing", "Missing files ({count})"], ["unverified", "No previous file fingerprint ({count})"],
+    ]) {
+      const files = report[key] ?? [];
+      if (!files.length) continue;
+      const group = el("details", {}, [el("summary", { text: t(label, { count: files.length }) })]);
+      group.addEventListener("toggle", () => {
+        if (group.open && group.children.length === 1) group.appendChild(el("div", { text: files.join("\n") }));
+      });
+      groups.push(group);
+    }
+    if (!groups.length) groups.push(el("span", { text: t("No saved files to verify.") }));
+    result.replaceChildren(header, ...groups);
+    result.hidden = false;
+  }
+
+  discardExternalFolder(id) {
+    this.invalidateExternalTree(id);
+    for (const key of this.treeExpanded) {
+      if (key.startsWith(`external:${id}:`)) this.treeExpanded.delete(key);
+    }
+    this.prefs = { ...this.prefs, folderFavorites: (this.prefs.folderFavorites || [])
+      .filter((folder) => folder.source !== "external" || folder.root !== id) };
+    const previousCount = this.selected.length;
+    this.selected = this.selected.filter((asset) => !asset.path.startsWith(`external:${id}/`));
+    this.sheet = this.sheet.filter((path) => !path.startsWith(`external:${id}/`));
+    if (previousCount !== this.selected.length) {
+      ++this.selectionRevision;
+      this.rememberPicked();
+    }
+  }
+
   async forgetExternalFolder(id) {
     try {
       await removeExternalFolder(id);
       if (this.closed) return;
       this.externalFolders = this.externalFolders.filter((folder) => folder.id !== id);
-      this.selected = this.selected.filter((asset) => !asset.path.startsWith(`external:${id}/`));
-      this.sheet = this.sheet.filter((path) => !path.startsWith(`external:${id}/`));
+      this.discardExternalFolder(id);
+      savePickerPrefs(this.prefs);
       if (this.externalFolder === id) {
         // Canonical copies already edited or attached remain valid. A shortcut
         // being removed cannot remove any file on either side of the import.
@@ -655,10 +963,28 @@ export class Picker {
   /** Import only touched files before a legacy editor or attachment reads them. */
   async materializeRows(rows) {
     if (this.materializing) await this.materializing;
-    const external = rows.filter((asset) => asset.path.startsWith("external:"));
+    if (this.closed || !this.projectIsCurrent()) return false;
+    const owner = this.options.projectOwner;
+    const expectedProject = owner?.session?.current?.id;
+    if (rows.some(asset => asset.path.startsWith("project-ref:") && !projectPickerPath(asset.path, expectedProject))) {
+      throw new Error(t("The active project changed."));
+    }
+    const project = owner && rows.some(row => ["image", "audio", "video"].includes(row.kind))
+      ? await owner.ensureProjectForMedia() : null;
+    if (this.closed || !this.projectIsCurrent()) return false;
+    if (expectedProject && project !== expectedProject) throw new Error(t("The active project changed."));
+    if (project) this.boundProjectId = project;
+    const external = rows.filter(asset => project
+      ? ["image", "audio", "video"].includes(asset.kind)
+        && !asset.path.startsWith("project-ref:" + project + "/")
+        && !asset.path.startsWith("atlas:") && !asset.path.endsWith(" [temp]")
+      : asset.path.startsWith("external:"));
     if (!external.length) return true;
     const operation = (async () => {
-      const imported = await importExternalAssets(external.map((asset) => this.referencePick(asset, false)));
+      const imported = project
+        ? await importProjectFiles(project, external.map(asset => asset.path))
+        : await importExternalAssets(external.map(asset => this.referencePick(asset, false)));
+      if (project && (owner.disposed || owner.session.current?.id !== project)) throw new Error(t("The active project changed."));
       if (this.closed) return false;
       if (imported.length !== external.length || imported.some((row) => !row?.path || row.path.startsWith("external:"))) {
         throw new Error(t("The selected files could not all be imported."));
@@ -700,13 +1026,15 @@ export class Picker {
     this.rememberPicked();
     ++this.selectionRevision;
     this.checksReady = false;
-    this.pickAnchor = null;
+    this.pickAnchor = null; this.lastClick = null;
+    this.page = 0; this.visibleCount = PAGE_SIZE;
+    if (this.externalFolder) ++this.listingSequence;
     const previous = this.kind;
     this.kind = kind;
     patchViewPrefs(this.viewContext, { kind });
-    // Each tab restores only its own checked paths. Connected sheets and edit
-    // recipes still do not travel between tabs.
-    this.selected = [];
+    // Voice references share one audio quota across the audio and video tabs.
+    // In other pickers each tab restores its own checks and discards the sheet.
+    if (!this.options.forceAudioTrack) this.selected = [];
     this.sheet = [];
     for (const tab of this.tabs) tab.setAttribute("aria-selected", String(tab.textContent === t(KIND_LABEL[kind])));
     // Nothing uploads into the output folder: renders arrive by being rendered.
@@ -716,15 +1044,15 @@ export class Picker {
     // routes act on the two media roots alone.
     this.uploadButton.style.display = kind === "renders" ? "none" : "";
     this.organizeButton.style.display = kind === "refmods" ? "none" : "";
-    this.revealButton.style.display = kind === "refmods" ? "none" : "";
     if (kind === "refmods" && this.organize) this.setOrganize(false);
     if (kind !== "renders" && kind !== "meshes") this.uploadButton.textContent = this.uploadLabel();
     if (kind === "meshes") this.hideFolderTools();
     this.addFolderButton.style.display = kind === "meshes" ? "none" : "";
+    this.updateFolderTools();
     if (this.externalFolder && kind !== "meshes") {
       this.page = 0;
       this.visibleCount = PAGE_SIZE;
-      this.refreshExternal().then(() => this.restorePicked());
+      this.refreshExternal({ motion: true }).then(() => this.restorePicked());
       return;
     }
     if (this.externalFolder) {
@@ -733,8 +1061,11 @@ export class Picker {
       patchViewPrefs(this.viewContext, { externalFolder: "", directory: "" });
       this.prefs = { ...this.prefs, externalFolder: null };
       savePickerPrefs(this.prefs);
-      if (!this.builtinLoaded) { this.load({ force: true }); return; }
+      if (!this.builtinLoaded) return this.load({ force: true, motion: true });
+      this.loaded = true;
+      this.loadError = null;
     }
+    if (!this.builtinLoaded) return this.load({ motion: true });
     // Shelves are shared between the input tabs — a folder is a place, not a
     // kind — but the output folder is a different place, so crossing that line
     // opens where that root was last left rather than on a shelf that is not
@@ -748,6 +1079,7 @@ export class Picker {
     this.renderShelves();
     this.renderGrid();
     this.renderFoot();
+    if (this.loaded) revealContent(this.grid);
     this.restorePicked();
   }
 
@@ -758,11 +1090,19 @@ export class Picker {
   }
 
   toggleFav(asset) {
-    const favorites = this.isFav(asset.path)
+    const removing = this.isFav(asset.path);
+    const favorites = removing
       ? this.prefs.favorites.filter((p) => p !== asset.path)
       : [...this.prefs.favorites, asset.path];
     this.prefs = { ...this.prefs, favorites };
     savePickerPrefs(this.prefs);
+    if (!removing && asset.path.startsWith("external:") && !this.pendingFavoriteProofs.has(asset.path)) {
+      const path = asset.path;
+      const request = rememberExternalFile(path).catch(error => {
+        if (!this.closed && this.isFav(path)) this.warn(error.message);
+      }).finally(() => this.pendingFavoriteProofs.delete(path));
+      this.pendingFavoriteProofs.set(path, request);
+    }
     this.renderShelves();
     // On the favorites shelf a star changes what is visible; anywhere else it
     // only changes the one cell.
@@ -776,7 +1116,6 @@ export class Picker {
   hideFolderTools() {
     this.uploadButton.style.display = "none";
     this.organizeButton.style.display = "none";
-    this.revealButton.style.display = "none";
     this.addFolderButton.style.display = "none";
     if (this.organize) this.setOrganize(false);
   }
@@ -785,8 +1124,38 @@ export class Picker {
    *  renders tab reads a different folder; everything organize-related goes
    *  through it, which is why there is only one implementation of any of it. */
   activeAssets() {
-    if (this.externalFolder) return this.externalAssets;
-    return this.builtinAssets();
+    const rows = this.externalFolder ? this.externalAssets
+      : this.shelf === "fav" && !this.organize ? [...this.builtinAssets(), ...this.externalFavoriteRows]
+      : this.builtinAssets();
+    return this.hiddenMedia.size ? rows.filter(row => !this.hiddenMedia.has(visibilityKey(row))) : rows;
+  }
+
+  async loadExternalFavorites() {
+    if (this.externalFolder || this.shelf !== "fav" || this.organize || this.kind === "meshes") return;
+    const registered = new Set(this.externalFolders.map(folder => folder.id));
+    const paths = this.prefs.favorites.filter(path => path.startsWith("external:")
+      && registered.has(path.slice("external:".length).split("/")[0]));
+    const kind = this.kind === "guides" ? "renders" : this.kind;
+    const key = JSON.stringify([kind, paths]);
+    if (this.externalFavoriteRequest?.key === key) return;
+    const request = { key, failed: false };
+    this.externalFavoriteRequest = request;
+    this.externalFavoriteRows = [];
+    if (!paths.length) return;
+    const rows = [];
+    try {
+      // The metadata endpoint accepts 256 saved tokens per request.
+      for (let i = 0; i < paths.length; i += 256) {
+        const result = await checkExternalAssets({ paths: paths.slice(i, i + 256), kind, rememberFavorites: true });
+        if (this.closed || request !== this.externalFavoriteRequest) return;
+        rows.push(...(result.assets ?? []));
+      }
+      this.externalFavoriteRows = rows;
+      if (!this.externalFolder && this.shelf === "fav" && !this.organize) this.renderGrid();
+    } catch (error) {
+      request.failed = true;
+      if (!this.closed && request === this.externalFavoriteRequest && this.shelf === "fav" && !this.externalFolder) this.warn(error.message);
+    }
   }
 
   /** Keep the built-in shelf metadata separate from the folder being shown.
@@ -795,7 +1164,31 @@ export class Picker {
   builtinAssets() {
     return this.kind === "renders" ? this.renders
       : this.kind === "refmods" ? this.mods
-        : this.kind === "meshes" ? this.meshes : this.assets;
+        : this.kind === "meshes" ? this.meshes
+          : this.kind === "guides" ? this.assets : this.referenceAssets();
+  }
+
+  projectIsCurrent() {
+    const owner = this.options.projectOwner;
+    return !owner?.disposed && (!this.boundProjectId || this.boundProjectId === owner?.session?.current?.id);
+  }
+
+  referenceProject(kind = this.kind) {
+    if (!PROJECT_REFERENCE_TABS.includes(kind) || !this.projectIsCurrent()) return null;
+    const project = this.options.projectOwner?.session?.current;
+    return project?.id ? project : null;
+  }
+
+  referenceAssets() {
+    const owner = this.options.projectOwner;
+    const id = owner?.session?.current?.id;
+    if (!id) return this.assets;
+    return id === this.projectListingId && this.projectIsCurrent() ? this.projectAssets : [];
+  }
+
+  canDeleteProjectReferences(id) {
+    return Boolean(id && this.projectDeleteEnabled && this.projectListingId === id && this.projectIsCurrent()
+      && this.options.projectOwner?.session?.current?.id === id);
   }
 
   /** The label the upload button wears when it is not uploading. */
@@ -810,7 +1203,20 @@ export class Picker {
    *  first, which is the order the server sorts in. Uploads only ever land in
    *  input, so `renders` is not touched and does not have to be re-read. */
   absorb(added) {
-    this.assets = [...added, ...this.assets.filter((a) => !added.some((b) => b.path === a.path))];
+    const restored = added.map(visibilityKey).filter(key => this.hiddenMedia.has(key));
+    if (restored.length) {
+      for (const key of restored) this.hiddenMedia.delete(key);
+      void setPickerMediaHidden(restored, false).catch(error => this.warn(error.message));
+    }
+    const merge = (list, next) => [...next, ...list.filter(asset => !next.some(row => row.path === asset.path))];
+    const id = this.options.projectOwner?.session?.current?.id;
+    if (id) {
+      const current = id === this.projectListingId ? this.projectAssets : [];
+      this.projectAssets = merge(current, added.filter(asset => projectPickerPath(asset.path, id)));
+      this.projectListingId = id;
+    } else {
+      this.assets = merge(this.assets, added);
+    }
     this.renderShelves();
     this.renderGrid();
   }
@@ -829,6 +1235,8 @@ export class Picker {
   }
 
   rootKeyOf(kind) {
+    const project = this.referenceProject(kind);
+    if (project) return `project:${project.id}`;
     return kind === "renders" || kind === "refmods" || kind === "meshes" ? kind : "input";
   }
 
@@ -836,6 +1244,7 @@ export class Picker {
    *  been renamed, emptied out or deleted is not a place any more, so the
    *  fallback is the whole folder rather than an empty grid nobody asked for. */
   rememberedShelf() {
+    if (this.referenceProject()) return "all";
     const shelf = this.prefs.lastShelf?.[this.rootKey()] ?? "all";
     if (shelf === "all" || shelf === "fav") return shelf;
     return this.folders().includes(shelf) ? shelf : "all";
@@ -845,6 +1254,7 @@ export class Picker {
    *  prefs file the stars go in, so it follows the ComfyUI user across browsers
    *  rather than living in one machine's localStorage. */
   rememberShelf() {
+    if (this.referenceProject()) return;
     const key = this.rootKey();
     if (this.prefs.lastShelf?.[key] === this.shelf) return;
     this.prefs = { ...this.prefs, lastShelf: { ...this.prefs.lastShelf, [key]: this.shelf } };
@@ -863,6 +1273,7 @@ export class Picker {
    *  reason, so a listing and its rows can never disagree about where a file is.
    *  Sorted. */
   folders() {
+    if (this.referenceProject()) return [];
     const seen = new Set();
     const add = (path) => {
       const parts = path.split("/");
@@ -899,8 +1310,16 @@ export class Picker {
     return this.shelf === "all" || this.shelf === "fav" ? "" : this.shelf;
   }
 
-  setShelf(shelf) {
-    this.pickAnchor = null;
+  setShelf(shelf, { record = true } = {}) {
+    const folder = this.referenceProject();
+    const motion = Boolean(this.externalFolder) || this.shelf !== shelf;
+    if (record) this.rememberFolderNavigation({
+      source: folder ? "project" : "builtin", root: folder?.id ?? this.rootName(),
+      path: shelf === "all" || shelf === "fav" ? "" : shelf, favoriteFiles: shelf === "fav",
+    });
+    if (shelf === "fav" && this.externalFavoriteRequest?.failed) this.externalFavoriteRequest = null;
+    this.pickAnchor = null; this.lastClick = null;
+    this.page = 0; this.visibleCount = PAGE_SIZE;
     if (this.externalFolder) {
       ++this.listingSequence;
       this.externalFolder = null;
@@ -913,152 +1332,465 @@ export class Picker {
       if (!this.builtinLoaded) {
         this.shelf = shelf;
         this.rememberShelf();
-        this.load({ force: true });
+        this.load({ force: true, motion });
         return;
       }
     }
+    this.loaded = this.builtinLoaded;
     this.shelf = shelf;
+    this.revealTreePath(this.currentFolder(this.here()));
     this.rememberShelf();
     this.page = 0;
     this.visibleCount = PAGE_SIZE;
     this.renderShelves();
     this.renderGrid();
+    if (motion && this.loaded) revealContent(this.grid);
+  }
+
+  currentFolder(path) {
+    if (this.externalFolder) return { source: "external", root: this.externalFolder, path };
+    const project = this.referenceProject();
+    return project ? { source: "project", root: project.id, path: "" }
+      : { source: "builtin", root: this.rootName(), path };
+  }
+
+  folderFavoriteKey(folder) {
+    return `${folder.source}:${folder.root}:${folder.path}`;
+  }
+
+  folderName(folder) {
+    if (folder.source === "project") return this.referenceProject()?.title || t("Untitled");
+    if (folder.path) return folder.path.split("/").pop();
+    if (folder.source === "external") return this.externalFolders.find((row) => row.id === folder.root)?.name || t("Folder root");
+    return t({ input: "Input folder", output: "Output folder", refmods: "RefMod", meshes: "Meshes" }[folder.root] || "Folder root");
+  }
+
+  folderAvailable(folder) {
+    if (folder.source === "project") return folder.root === this.referenceProject()?.id;
+    return folder.source === "external"
+      ? this.kind !== "meshes" && this.externalFolders.some((row) => row.id === folder.root)
+      : folder.source === "builtin" && folder.root === this.rootName();
+  }
+
+  isFolderFavorite(folder) {
+    const key = this.folderFavoriteKey(folder);
+    return (this.prefs.folderFavorites || []).some((row) => this.folderFavoriteKey(row) === key);
+  }
+
+  toggleFolderFavorite(folder) {
+    const key = this.folderFavoriteKey(folder);
+    const favorites = this.prefs.folderFavorites || [];
+    const favorite = this.isFolderFavorite(folder);
+    if (!favorite && (!this.folderAvailable(folder) || favorites.length >= 256)) return;
+    const folderFavorites = favorite ? favorites.filter((row) => this.folderFavoriteKey(row) !== key)
+      : [...favorites, { source: folder.source, root: folder.root, path: folder.path }];
+    this.prefs = { ...this.prefs, folderFavorites };
+    savePickerPrefs(this.prefs);
+    this.renderShelves();
+  }
+
+  navigateFolder(folder, { record = true } = {}) {
+    if (!this.projectIsCurrent()) { this.close(null); return; }
+    if (!this.folderAvailable(folder) || relativeDirectory(folder.path) !== folder.path) return;
+    this.revealTreePath(folder);
+    if (folder.source !== "external") return this.setShelf(folder.favoriteFiles ? "fav" : folder.path || "all", { record });
+    const motion = !this.sameFolder(this.folderLocation(), folder);
+    if (record) this.rememberFolderNavigation(folder);
+    this.pickAnchor = null; this.lastClick = null;
+    this.externalFolder = folder.root;
+    this.externalDirectory = folder.path;
+    this.shelf = "all";
+    this.page = 0; this.visibleCount = PAGE_SIZE; this.marked = [];
+    this.prefs = { ...this.prefs, externalFolder: folder.root };
+    savePickerPrefs(this.prefs);
+    patchViewPrefs(this.viewContext, { externalFolder: folder.root, directory: folder.path });
+    return this.refreshExternal({ motion });
+  }
+
+  folderLocation() {
+    const current = this.currentFolder(this.externalFolder ? this.externalDirectory : this.here());
+    return { ...current, favoriteFiles: !this.externalFolder && this.shelf === "fav" };
+  }
+
+  folderHistory() {
+    const root = this.rootKey();
+    if (!this.folderHistories.has(root)) this.folderHistories.set(root, { back: [], forward: [] });
+    return this.folderHistories.get(root);
+  }
+
+  sameFolder(left, right) {
+    return this.folderFavoriteKey(left) === this.folderFavoriteKey(right)
+      && Boolean(left.favoriteFiles) === Boolean(right.favoriteFiles);
+  }
+
+  rememberFolderNavigation(destination) {
+    const current = this.folderLocation();
+    if (!this.restored || this.sameFolder(current, destination)) return;
+    const history = this.folderHistory();
+    history.back.push(current);
+    history.forward.length = 0;
+  }
+
+  availableFolderHistory(direction) {
+    const current = this.folderLocation();
+    let folders;
+    return this.folderHistory()[direction].findLastIndex(folder =>
+      this.folderAvailable(folder) && !this.sameFolder(folder, current)
+      && (folder.source !== "builtin" || !folder.path || (folders ??= new Set(this.folders())).has(folder.path)));
+  }
+
+  stepFolderHistory(direction) {
+    const index = this.availableFolderHistory(direction);
+    if (index < 0) return;
+    const { back, forward } = this.folderHistory();
+    const stack = direction === "back" ? back : forward;
+    const [target] = stack.splice(index);
+    (direction === "back" ? forward : back).push(this.folderLocation());
+    return this.navigateFolder(target, { record: false });
+  }
+
+  folderArrow(direction, label) {
+    const arrow = icon("arrowUp", 15);
+    arrow.classList.add(`mmc-picker-arrow-${direction}`);
+    return el("button", { type: "button", class: "mmc-picker-folder-step",
+      title: t(label), "aria-label": t(label), disabled: true,
+      onclick: () => this.stepFolderHistory(direction),
+    }, [arrow]);
+  }
+
+  renderFolderNavigation() {
+    if (!this.breadcrumbs) return;
+    this.backFolder.disabled = this.availableFolderHistory("back") < 0;
+    this.forwardFolder.disabled = this.availableFolderHistory("forward") < 0;
+    const folder = this.folderLocation();
+    const key = [this.folderFavoriteKey(folder), folder.favoriteFiles];
+    const old = this.breadcrumbs.dataset.path;
+    const path = JSON.stringify(key);
+    if (old === path) return;
+    this.breadcrumbs.dataset.path = path;
+    const crumbs = [{ ...folder, path: "", favoriteFiles: false }];
+    const levels = folder.path.split("/").filter(Boolean);
+    for (let index = 0; index < levels.length; index++) {
+      crumbs.push({ ...folder, path: levels.slice(0, index + 1).join("/") });
+    }
+    if (folder.favoriteFiles) crumbs.push(folder);
+    this.breadcrumbs.replaceChildren(...crumbs.flatMap((crumb, index) => {
+      const label = crumb.favoriteFiles ? t("Favorite files") : this.folderName(crumb);
+      const last = index === crumbs.length - 1;
+      const control = last ? el("span", { class: "mmc-picker-crumb", "aria-current": "location",
+        text: label, title: label }) : el("button", { class: "mmc-picker-crumb", type: "button",
+        text: label, title: label, onclick: () => this.navigateFolder(crumb) });
+      return index ? [chevron("mmc-picker-crumb-divider"), control] : [icon("folder", 15), control];
+    }));
+    this.breadcrumbs.scrollLeft = this.breadcrumbs.scrollWidth;
+  }
+
+  treeKey(folder) {
+    return `${this.kind}:${this.folderFavoriteKey(folder)}`;
+  }
+
+  revealTreePath(folder) {
+    const parts = folder.path ? folder.path.split("/") : [];
+    for (let i = 0; i <= parts.length; i++) {
+      const path = parts.slice(0, i).join("/");
+      this.treeExpanded.add(this.folderFavoriteKey({ ...folder, path }));
+      // Keep the remembered branch visible while its parents are being listed.
+      if (folder.source === "external" && i < parts.length) {
+        const key = this.treeKey({ ...folder, path });
+        const node = this.treeNodes.get(key) || { folders: [], loaded: false };
+        const directory = parts.slice(0, i + 1).join("/");
+        if (!node.folders.some((row) => row.directory === directory)) {
+          node.folders = [...node.folders, { name: parts[i], directory }];
+        }
+        this.treeNodes.set(key, node);
+      }
+    }
+  }
+
+  cacheTreeListing(folder, result, key = this.treeKey(folder)) {
+    const folders = (result.folders || []).filter((row) => typeof row?.name === "string"
+      && row.directory && relativeDirectory(row.directory) === row.directory
+      && row.directory.split("/").slice(0, -1).join("/") === folder.path);
+    this.treeNodes.set(key, { loaded: true, folders, truncated: result.truncated === true });
+  }
+
+  toggleTreeFolder(folder) {
+    if (!this.folderAvailable(folder)) return;
+    const key = this.folderFavoriteKey(folder);
+    if (this.treeExpanded.has(key)) {
+      this.treeExpanded.delete(key);
+    } else {
+      this.treeExpanded.add(key);
+      const node = this.treeNodes.get(this.treeKey(folder));
+      if (node?.error) this.treeNodes.set(this.treeKey(folder), { folders: node.folders });
+    }
+    this.renderFolderTree(key);
+  }
+
+  async loadTreeFolder(folder) {
+    const key = this.treeKey(folder), kind = this.kind;
+    const old = this.treeNodes.get(key);
+    if (old?.pending || old?.loaded || old?.error) return;
+    const pending = { folders: old?.folders || [], pending: true };
+    this.treeNodes.set(key, pending);
+    try {
+      const result = await listExternalAssets({ folder: folder.root, kind: kind === "guides" ? "renders" : kind, directory: folder.path });
+      if (this.closed || this.treeNodes.get(key) !== pending || !this.externalFolders.some((row) => row.id === folder.root)) return;
+      this.cacheTreeListing(folder, result, key);
+    } catch (error) {
+      if (this.closed || this.treeNodes.get(key) !== pending) return;
+      this.treeNodes.set(key, { folders: pending.folders, error: error.message || t("Folder unavailable") });
+    }
+    if (!this.closed && kind === this.kind) this.renderFolderTree();
+  }
+
+  async refreshFolders() {
+    if (this.refreshingFolders) return;
+    this.refreshingFolders = true;
+    this.refreshFoldersButton.disabled = true;
+    this.refreshFoldersButton.setAttribute("aria-busy", "true");
+    this.treeNodes.clear();
+    this.page = 0; this.visibleCount = PAGE_SIZE;
+    try {
+      await this.load({ force: true, refreshRegistry: true });
+    } finally {
+      this.refreshingFolders = false;
+      this.refreshFoldersButton.disabled = false;
+      this.refreshFoldersButton.removeAttribute("aria-busy");
+    }
+  }
+
+  folderDropTarget(node, folder) {
+    if (folder.source !== "builtin" || !["input", "output"].includes(folder.root)) return node;
+    node.addEventListener("dragover", (event) => {
+      if (!this.dragging || this.externalFolder) return;
+      event.preventDefault(); node.classList.add("drop");
+    });
+    node.addEventListener("dragleave", () => node.classList.remove("drop"));
+    node.addEventListener("drop", (event) => {
+      event.preventDefault(); event.stopPropagation(); node.classList.remove("drop");
+      if (this.dragging && !this.externalFolder) this.moveTo(folder.path || "all");
+    });
+    return node;
+  }
+
+  renderFolderTree(toggled = null) {
+    if (!this.folderTree) return;
+    const scrollTop = this.folderTree.scrollTop;
+    const active = document.activeElement;
+    const restoreFocus = toggled != null && this.folderTree.contains(active)
+      && active.matches(".mmc-picker-tree-toggle");
+    let toggledButton;
+    const currentFolder = this.folderLocation();
+    const current = this.folderFavoriteKey(currentFolder);
+    const rows = [], toLoad = [];
+    // Build once: broad built-in libraries can have thousands of folders.
+    const children = new Map();
+    for (const path of this.folders()) {
+      const parent = path.split("/").slice(0, -1).join("/");
+      if (!children.has(parent)) children.set(parent, []);
+      children.get(parent).push({ name: path.split("/").pop(), directory: path });
+    }
+    const append = (folder, depth, branches = [], isLast = true) => {
+      const key = this.folderFavoriteKey(folder), name = this.folderName(folder);
+      const node = folder.source === "external" ? this.treeNodes.get(this.treeKey(folder)) : null;
+      const nested = folder.source === "builtin" ? children.get(folder.path) || [] : node?.folders || [];
+      const expanded = this.treeExpanded.has(key);
+      const canExpand = nested.length > 0 || (folder.source === "external" && !node?.loaded);
+      const activePath = !currentFolder.favoriteFiles && folder.source === currentFolder.source
+        && folder.root === currentFolder.root && this.under(currentFolder.path, folder.path);
+      const row = el("div", { class: "mmc-picker-tree-row", "data-nested": depth > 0 ? "true" : null,
+        "data-on-path": activePath ? "true" : null });
+      row.style.setProperty("--mmc-tree-depth", String(depth));
+      if (depth) {
+        row.appendChild(el("span", { class: "mmc-picker-tree-branches", "aria-hidden": "true" }, [
+          ...branches.flatMap((show, index) => show ? [el("span", { class: "mmc-picker-tree-stem",
+            style: { "--mmc-tree-lane": index } })] : []),
+          el("span", { class: `mmc-picker-tree-elbow${isLast ? " last" : ""}`,
+            style: { "--mmc-tree-lane": depth - 1 } }),
+        ]));
+      }
+      const toggle = el("button", { type: "button", class: "mmc-picker-tree-toggle",
+        "aria-label": t(expanded ? "Collapse {name}" : "Expand {name}", { name }),
+        "aria-expanded": String(expanded), disabled: !canExpand,
+        onclick: () => this.toggleTreeFolder(folder) }, [chevron("mmc-tree-chevron")]);
+      if (key === toggled) {
+        toggle.dataset.treeToggled = "";
+        toggledButton = toggle;
+      }
+      row.appendChild(toggle);
+      row.appendChild(this.folderDropTarget(el("button", { type: "button", class: "mmc-picker-tree-link",
+        title: folder.path || this.externalFolders.find((entry) => entry.id === folder.root)?.path || name,
+        "aria-current": current === key && this.shelf !== "fav" ? "location" : null,
+        onclick: () => this.navigateFolder(folder) }, [icon("folder", 14),
+          el("span", { class: "mmc-picker-tree-name", text: name })]), folder));
+      if (folder.source !== "project") {
+        const favorite = this.isFolderFavorite(folder);
+        row.appendChild(el("button", { type: "button", class: "mmc-picker-tree-star",
+          title: t(favorite ? "Remove folder from favorites" : "Add folder to favorites"),
+          "aria-label": `${t(favorite ? "Remove folder from favorites" : "Add folder to favorites")}: ${name}`,
+          "aria-pressed": String(favorite), onclick: () => this.toggleFolderFavorite(folder) }, [icon("star", 14)]));
+      }
+      if (folder.source === "project" && !folder.path && this.canDeleteProjectReferences(folder.root)) {
+        row.appendChild(el("button", { type: "button", class: "mmc-picker-tree-delete mmc-picker-reference-delete",
+          title: t("Delete all project references"), "aria-label": t("Delete all project references"), "aria-haspopup": "dialog",
+          disabled: this.projectTruncated || !this.projectAssets.some(row => !this.hiddenMedia.has(visibilityKey(row))),
+          onclick: event => this.confirmAssetRemoval(this.projectAssets.filter(row => !this.hiddenMedia.has(visibilityKey(row))), event.currentTarget),
+        }, [icon("trash", 14)]));
+      }
+      if (folder.source === "external" && !folder.path && !this.externalFolders.find(item => item.id === folder.root)?.fixed) {
+        const busy = this.relinkingFolder === folder.root;
+        row.appendChild(el("button", { type: "button", class: "mmc-picker-relink", disabled: Boolean(this.relinkingFolder),
+          text: t(busy ? "Checking files…" : "Set new location"), "aria-busy": busy,
+          title: t("Set new location for {name}", { name }), "aria-label": t("Set new location for {name}", { name }),
+          onclick: () => this.chooseNewFolderLocation(folder.root) }));
+        row.appendChild(el("button", {
+          type: "button", class: "mmc-external-forget", text: "×", disabled: busy,
+          title: t("Remove this folder shortcut. Its files are not deleted."),
+          "aria-label": t("Remove folder shortcut: {name}", { name }), onclick: () => this.forgetExternalFolder(folder.root),
+        }));
+      }
+      rows.push(row);
+      if (!expanded) return;
+      if (folder.source === "external" && !node?.loaded && !node?.pending && !node?.error) toLoad.push(folder);
+      if (node?.pending || node?.error || (folder.source === "external" && !node?.loaded)) {
+        const status = el("div", { class: "mmc-picker-tree-status" });
+        status.style.setProperty("--mmc-tree-depth", String(depth));
+        if (node?.error) status.appendChild(el("span", { role: "status",
+          title: localizeDiagnostic(node.error), text: t("Folder unavailable") }));
+        else status.appendChild(el("span", { class: "mmc-picker-tree-loading", role: "status" }, [
+          el("span", { class: "mmc-picker-spinner", "aria-hidden": "true" }), el("span", { text: t("Loading…") }),
+        ]));
+        rows.push(status);
+      }
+      const childBranches = depth ? [...branches, !isLast] : branches;
+      nested.forEach((child, index) =>
+        append({ ...folder, path: child.directory }, depth + 1, childBranches, index === nested.length - 1));
+      if (node?.truncated) rows.push(el("div", { class: "mmc-picker-tree-empty", text: t("Folder list is incomplete.") }));
+    };
+    const project = this.referenceProject();
+    const root = this.rootName();
+    if (project) append({ source: "project", root: project.id, path: "" }, 0);
+    else if (root !== "input") append({ source: "builtin", root, path: "" }, 0);
+    const fixed = this.kind !== "meshes" && this.externalFolders.find(folder => folder.fixed);
+    if (fixed) append({ source: "external", root: fixed.id, path: "" }, 0);
+    rows.push(el("button", { type: "button", class: "mmc-picker-tree-link mmc-picker-file-favorites",
+      "aria-current": !this.externalFolder && this.shelf === "fav" ? "location" : null,
+      onclick: () => this.setShelf("fav") }, [icon("star", 14), el("span", { text: t("Favorite files") })]));
+    if (this.kind !== "meshes") for (const folder of this.externalFolders) {
+      if (folder.id !== fixed?.id) append({ source: "external", root: folder.id, path: "" }, 0);
+    }
+    this.folderTree.replaceChildren(...rows);
+    this.folderTree.scrollTop = scrollTop;
+    if (restoreFocus) toggledButton?.focus({ preventScroll: true });
+    // Start requests after painting. Pending records deduplicate later renders.
+    for (const folder of toLoad) this.loadTreeFolder(folder);
+  }
+
+  shelfFavorites() {
+    const scoped = this.referenceProject();
+    return (this.prefs.folderFavorites || []).filter((folder) => folder.source === "external"
+      ? this.kind !== "meshes" : !scoped && folder.root === this.rootName());
+  }
+
+  folderFavoriteChip(folder, current) {
+    const name = this.folderName(folder);
+    const wrapper = el("div", { class: "mmc-external-folder mmc-picker-folder-favorite" });
+    wrapper.appendChild(this.folderDropTarget(el("button", {
+      type: "button", class: "mmc-shelf", title: `${this.folderName({ ...folder, path: "" })} / ${folder.path}`,
+      "aria-selected": String(this.shelf !== "fav" && current === this.folderFavoriteKey(folder)),
+      disabled: !this.folderAvailable(folder), onclick: () => {
+        this.closeFolderFavorites?.();
+        this.navigateFolder(folder);
+      },
+    }, [icon("folder", 13), el("span", { class: "mmc-shelf-name", text: name })]), folder));
+    wrapper.appendChild(el("button", {
+      type: "button", class: "mmc-external-forget", text: "×",
+      title: t("Remove folder from favorites"),
+      "aria-label": `${t("Remove folder from favorites")}: ${name}`,
+      onclick: (event) => { event.stopPropagation(); this.toggleFolderFavorite(folder); },
+    }));
+    return wrapper;
   }
 
   renderShelves() {
-    this.renderDirectoryBar();
-    if (!this.loaded) {
-      this.shelfRow.style.display = "none";
-      return;
-    }
+    this.closeFolderFavorites?.();
+    this.renderFolderTools();
+    this.renderFolderNavigation();
     this.shelfRow.style.display = "";
-    // The renders tab is not a kind, so it counts everything the output folder
-    // holds; an input tab counts only its own kind, because that is the slice
-    // its grid is showing.
-    const scope = (active, external = false) => this.kind === "renders"
-      ? (this.options.only ? active.filter((a) => a.kind === this.options.only) : active)
-      : this.kind === "guides" ? active.filter((a) => (external || isGuide(a))
-                                 && (!this.options.only || a.kind === this.options.only))
-      : this.kind === "meshes" || this.kind === "refmods" ? active
-      : active.filter((a) => a.kind === this.kind);
-    const scoped = scope(this.activeAssets(), Boolean(this.externalFolder));
-    const count = (test) => scoped.filter(test).length;
-    // A remembered external folder opens without walking built-in roots.
-    // listedFolders() still holds their last observed directory metadata;
-    // absent row counts stay absent rather than counting external files.
-    const builtinScoped = this.externalFolder ? scope(this.builtinAssets()) : scoped;
-    const folderCount = (test) => builtinScoped.filter(test).length;
-    const here = this.externalFolder ? "" : this.here();
-
-    // Any chip or crumb can be dropped on: dragging a cell onto a place moves
-    // the file there, and that is as true of the parent above as of a child.
-    const droppable = (node, target) => {
-      node.addEventListener("dragover", (event) => {
-        if (!this.dragging || this.externalFolder) return;
-        event.preventDefault();
-        node.classList.add("drop");
-      });
-      node.addEventListener("dragleave", () => node.classList.remove("drop"));
-      node.addEventListener("drop", (event) => {
-        event.preventDefault();
-        node.classList.remove("drop");
-        if (this.externalFolder) return;
-        this.moveTo(target);
-      });
-      return node;
-    };
-
-    const chip = ({ key, label, title, iconName, n, deep, drops = true }) => {
-      const node = el("button", {
-        class: "mmc-shelf",
-        "aria-selected": !this.externalFolder && this.shelf === key,
-        title: title || label,
-      }, [
-        ...(iconName ? [icon(iconName, 13)] : []),
-        ...(label ? [el("span", { class: "mmc-shelf-name", text: label })] : []),
-        ...(n ? [el("span", { class: "mmc-shelf-n", text: String(n) })] : []),
-        // A chip that has folders of its own says so, so the row reads as a
-        // way in rather than a flat list of filters.
-        ...(deep ? [chevron("mmc-shelf-into")] : []),
-      ]);
-      node.addEventListener("click", () => this.setShelf(key));
-      return drops ? droppable(node, key) : node;
-    };
-
-    // The trail: where you are, and every step back out. Always present, so
-    // leaving a folder is one click however deep it goes.
-    const crumbs = el("div", { class: "mmc-crumbs" });
-    const crumb = (key, label, current) => {
-      const node = el("button", {
-        class: "mmc-crumb", "aria-selected": current, title: label,
-        onclick: () => this.setShelf(key),
-      }, [el("span", { text: label })]);
-      return droppable(node, key);
-    };
-    crumbs.appendChild(crumb("all", t("All"), !this.externalFolder && this.shelf === "all"));
-    const parts = here ? here.split("/") : [];
-    parts.forEach((part, i) => {
-      crumbs.appendChild(chevron("mmc-crumb-sep"));
-      crumbs.appendChild(crumb(parts.slice(0, i + 1).join("/"), part, i === parts.length - 1));
-    });
-
-    // One line, scrolled sideways when it needs to be: the row keeps its
-    // height no matter how many folders a level holds, and the gallery keeps
-    // the rest of the modal.
     const strip = el("div", { class: "mmc-shelf-strip" });
-    if (!here) {
-      strip.appendChild(chip({
-        key: "fav", label: "", title: t("favorites"), iconName: "star",
-        n: count((a) => this.isFav(a.path)), drops: false,
-      }));
+    const current = this.folderFavoriteKey(this.folderLocation());
+    const favorites = this.shelfFavorites();
+    for (const folder of favorites) strip.appendChild(this.folderFavoriteChip(folder, current));
+    if (!favorites.length) {
+      const hint = t("Star a folder in the folder tree to pin it here.");
+      strip.appendChild(el("span", { class: "mmc-picker-tree-empty", text: hint, title: hint }));
     }
-    for (const folder of this.childFolders(here)) {
-      strip.appendChild(chip({
-        key: folder, label: folder.slice(here ? here.length + 1 : 0), title: folder, iconName: "folder",
-        n: folderCount((a) => this.under(a.subfolder, folder)),
-        deep: this.childFolders(folder).length > 0,
-      }));
-    }
-    for (const folder of this.kind === "meshes" ? [] : this.externalFolders) {
-      const wrapper = el("div", { class: "mmc-external-folder" });
-      wrapper.appendChild(el("button", {
-        class: "mmc-shelf", "aria-selected": String(this.externalFolder === folder.id),
-        title: t("{path} — click to refresh this folder", { path: folder.path }),
-        onclick: () => this.selectExternalFolder(folder.id),
-      }, [icon("folder", 13), el("span", { class: "mmc-shelf-name", text: folder.name })]));
-      wrapper.appendChild(el("button", {
-        class: "mmc-external-forget", text: "×",
-        title: t("Remove this folder shortcut. Its files are not deleted."),
-        "aria-label": t("Remove folder shortcut: {name}", { name: folder.name }),
-        onclick: (event) => { event.stopPropagation(); this.forgetExternalFolder(folder.id); },
-      }));
-      strip.appendChild(wrapper);
-    }
-    strip.addEventListener("scroll", () => this.markStripEdges(strip));
-    // A trackpad swipes sideways on its own; a wheel only ever sends deltaY,
-    // and without this the row is unreachable for anyone using one.
-    strip.addEventListener("wheel", (event) => {
-      if (event.deltaX || !event.deltaY) return;
-      event.preventDefault();
-      strip.scrollLeft += event.deltaY;
-    }, { passive: false });
-
-    // Folders on the mesh shelf are made in a file manager, if at all: the
-    // folder routes act on the media roots.
-    const fixed = this.kind === "meshes" || this.kind === "refmods" || this.externalFolder;
-    const drop = fixed ? null : this.emptyShelfChip(here);
-    this.shelfRow.replaceChildren(crumbs, strip, ...(fixed ? [] : [this.newShelfChip(here)]),
-                                  ...(drop ? [drop] : []), ...(this.sortControl ? [this.sortControl] : []));
-    requestAnimationFrame(() => this.markStripEdges(strip));
+    if (this.favoriteStrip) this.favoriteStrip.replaceWith(strip);
+    else this.shelfRow.insertBefore(strip, this.favoriteMore);
+    this.favoriteStrip = strip;
+    this.fitFolderFavorites();
+    this.renderFolderTree();
   }
 
-  /** Fade the end the row runs past, and only that end — a strip that fits
-   *  shows no fade at all, so the cue always means "there is more". */
-  markStripEdges(strip) {
-    if (!strip.isConnected) return;
-    const slack = strip.scrollWidth - strip.clientWidth;
-    strip.classList.toggle("more-l", strip.scrollLeft > 2);
-    strip.classList.toggle("more-r", slack > 2 && strip.scrollLeft < slack - 2);
+  fitFolderFavorites() {
+    const strip = this.favoriteStrip;
+    if (!strip?.isConnected) return;
+    const chips = [...strip.querySelectorAll(".mmc-picker-folder-favorite")];
+    const more = this.favoriteMore;
+    const end = chip => chip.offsetLeft + chip.offsetWidth;
+    const last = chips.at(-1);
+    more.hidden = true;
+    const overflow = last && end(last) > strip.clientWidth;
+    if (overflow) {
+      // Measure with room for all digits the counter can need.
+      more.textContent = `+${chips.length}`;
+      more.hidden = false;
+    }
+    const width = strip.clientWidth;
+    let hidden = 0;
+    for (const chip of chips) {
+      const clipped = end(chip) > width;
+      if (clipped && chip.contains(document.activeElement)) more.focus();
+      chip.inert = clipped;
+      chip.classList.toggle("off-strip", clipped);
+      if (clipped) hidden++;
+    }
+    const visible = chips.length - hidden;
+    if (visible !== this.visibleFavoriteCount) this.closeFolderFavorites?.();
+    this.visibleFavoriteCount = visible;
+    more.hidden = hidden === 0;
+    if (hidden) more.textContent = `+${hidden}`;
+  }
+
+  openFolderFavorites() {
+    const more = this.favoriteMore;
+    const name = t("Favorite folders");
+    const current = this.folderFavoriteKey(this.folderLocation());
+    const list = el("div", { class: "mmc-picker-favorite-list" });
+    const search = el("input", { class: "mmc-search", type: "search",
+      placeholder: t("Search..."), "aria-label": t("Search...") });
+    const panel = el("div", { class: "mmc-pop mmc-picker-favorite-menu", role: "dialog", "aria-label": name },
+      [el("strong", { text: name }), search, list]);
+    const rows = this.shelfFavorites().slice(this.visibleFavoriteCount)
+      .map(folder => this.folderFavoriteChip(folder, current));
+    list.append(...rows);
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      for (const row of rows) {
+        row.hidden = !row.querySelector(".mmc-shelf").title.toLocaleLowerCase().includes(query);
+      }
+      list.scrollTop = 0;
+    });
+    document.body.appendChild(panel);
+    placeNear(panel, more, { above: false });
+    more.setAttribute("aria-expanded", "true");
+    this.closeFolderFavorites = dismissable(panel, () => {
+      this.closeFolderFavorites = null;
+      more.setAttribute("aria-expanded", "false");
+      if (!this.closed && !more.hidden) more.focus({ preventScroll: true });
+    });
+    search.focus();
   }
 
   /** The trailing "+" that flips into a name field. A new shelf is the folder:
@@ -1134,20 +1866,6 @@ export class Picker {
     this.setShelf(name);
   }
 
-  /** Show the folder being browsed in the server machine's file manager. The
-   *  path is the caption either way: with a window it says where that window
-   *  is, and without one — a remote box with nothing to open it in — it is the
-   *  whole of the answer, so it stays up long enough to be read. */
-  async reveal() {
-    try {
-      this.warn(await (this.externalFolder
-        ? revealExternalFolder(this.externalFolder)
-        : revealFolder(this.rootName(), this.here())), { quiet: true });
-    } catch (error) {
-      this.warn(error.path ? `${error.message} — ${error.path}` : error.message, { ms: 12000 });
-    }
-  }
-
   /** Throw away the shelf being browsed, which the server allows only while it
    *  is empty. Back up to its parent afterwards — the place you were is gone. */
   async dropShelf(name) {
@@ -1198,7 +1916,7 @@ export class Picker {
           if (chosen.path === asset.path) { chosen.path = path; chosen.subfolder = target; }
         }
       } catch (error) {
-        failures.push(t("{name}: {error}", { name: asset.name, error: error.message }));
+        failures.push(t("{name}: {error}", { name: asset.name, error: localizeDiagnostic(error) }));
       }
     }
     savePickerPrefs(this.prefs);
@@ -1213,9 +1931,11 @@ export class Picker {
   // ---- organize mode -------------------------------------------------------
 
   setOrganize(on) {
-    if (on && this.externalFolder) return;
+    const project = this.referenceProject();
+    if (on && !this.externalFolder && project && !this.canDeleteProjectReferences(project.id)) return;
     if (this.organize === on) return;
     this.organize = on;
+    this.organizeProjectId = on && !this.externalFolder ? project?.id ?? null : null;
     this.marked = [];
     this.anchor = null;
     this.pickAnchor = null;
@@ -1310,42 +2030,79 @@ export class Picker {
     const close = dismissable(menu);
   }
 
-  /** Delete is irreversible, so the button asks once: the first press arms it,
-   *  the second (within a few seconds) fires. */
   confirmDelete() {
     if (!this.deleteButton || !this.marked.length) return;
-    if (!this.deleteArmed) {
-      this.deleteArmed = true;
-      this.deleteButton.textContent = t("Really delete {count}?", { count: this.marked.length });
-      this.deleteButton.classList.add("armed");
-      this.armTimer = setTimeout(() => this.renderFoot(), 5000);
-      return;
-    }
-    this.deleteMarked();
+    const marked = new Set(this.marked);
+    const assets = this.organizeProjectId ? this.projectAssets.filter(row => marked.has(row.path)) : this.markedAssets();
+    void this.confirmAssetRemoval(assets, this.deleteButton);
   }
 
-  async deleteMarked() {
-    if (this.externalFolder) return;
-    this.deleteButton.disabled = true;
-    this.deleteButton.textContent = t("Deleting…");
-    const failures = [];
-    for (const asset of this.markedAssets()) {
-      try {
-        await deleteAsset(asset.path);
-        this.settings.delete(asset.path);
-        this.prefs = { ...this.prefs, favorites: this.prefs.favorites.filter((p) => p !== asset.path) };
-        this.selected = this.selected.filter((chosen) => chosen.path !== asset.path);
-        this.marked = this.marked.filter((p) => p !== asset.path);
-      } catch (error) {
-        failures.push(t("{name}: {error}", { name: asset.name, error: error.message }));
+  async confirmAssetRemoval(assets, trigger) {
+    if (this.closed || this.removeController || !assets.length || !this.projectIsCurrent()) return;
+    const owner = this.options.projectOwner;
+    const project = owner?.session?.current;
+    const id = project?.id;
+    const current = () => !this.closed && this.projectIsCurrent() && owner?.session?.current?.id === id;
+    const controller = this.removeController = new AbortController();
+    try {
+      const paths = assets.map(row => row.path);
+      const mode = await chooseRemoval({ trigger, signal: controller.signal, count: paths.length, targets: paths,
+        displayTarget: path => {
+          const external = this.externalFolders.find(folder => path.startsWith(`external:${folder.id}/`));
+          if (external?.path) return `${external.path.replace(/[\\/]$/, "")}/${path.slice(10 + external.id.length)}`;
+          const asset = assets.find(row => row.path === path);
+          if (project?.folder && asset?.name && projectPickerPath(path, id)) return `${project.folder}/references/${asset.name}`;
+          return path;
+        },
+        nodeDetail: t("Hide these files in the file browser. Existing attachments and local files are kept.") });
+      if (!mode || !current()) return;
+      let removed = [], retained = [], failed = [];
+      if (mode === "local") {
+        const protectedPaths = referencedMediaPaths(owner?.capture?.(), paths);
+        const eligible = paths.filter(path => !protectedPaths.has(path));
+        const result = eligible.length ? await removeMediaFiles(eligible, id) : { removed: [], retained: [], failed: [] };
+        removed = result.removed;
+        retained = [...result.retained, ...[...protectedPaths].map(path => ({ path, reason: "in_use" }))];
+        failed = result.failed;
+        if (id) noteDeletedProjectReferences(id, removed.filter(path => projectPickerPath(path, id)));
       }
-    }
-    savePickerPrefs(this.prefs);
-    await this.load({ force: true });
-    this.renderFoot();
-    if (failures.length) {
-      this.warn(failures.length === 1 ? failures[0]
-        : t("{count} files not deleted — {first}", { count: failures.length, first: failures[0] }));
+      const hide = mode === "node" ? paths : [];
+      if (hide.length) {
+        const keys = new Set(hide);
+        const prefs = await setPickerMediaHidden(assets.filter(row => keys.has(row.path)).map(visibilityKey), true);
+        this.hiddenMedia = new Set(prefs.hiddenMedia);
+        this.prefs = prefs;
+      }
+      const gone = new Set([...hide, ...removed]);
+      discardPickedPaths(path => gone.has(path));
+      if (current()) {
+        const deleted = new Set(removed);
+        this.projectAssets = this.projectAssets.filter(row => !deleted.has(row.path));
+        this.selected = this.selected.filter(row => !gone.has(row.path));
+        this.marked = this.marked.filter(path => !gone.has(path));
+        this.sheet = this.sheet.filter(path => !gone.has(path));
+        if (!this.sheet.length) this.sheetFormat = this.openingSheetFormat;
+        for (const [context, checks] of this.sessionChecks ?? []) this.sessionChecks.set(context, checks.filter(path => !gone.has(path)));
+        for (const path of gone) {
+          const url = this.cutUrls.get(path)?.url;
+          if (url) URL.revokeObjectURL(url);
+          for (const map of [this.settings, this.cuts, this.rects, this.points, this.cutUrls, this.sourceAliases]) map.delete(path);
+        }
+        this.pickAnchor = this.anchor = this.lastClick = null;
+        ++this.selectionRevision;
+        if (this.prefs.favorites.some(path => gone.has(path))) {
+          this.prefs = { ...this.prefs, favorites: this.prefs.favorites.filter(path => !gone.has(path)) };
+          savePickerPrefs(this.prefs);
+        }
+        this.folderSummaryCache.clear();
+        await this.load({ force: true });
+      }
+      const message = removalResultText({ retained, failed });
+      if (message) showRemovalNotice(message);
+    } catch (error) {
+      showRemovalNotice(localizeDiagnostic(error.message));
+    } finally {
+      if (this.removeController === controller) this.removeController = null;
     }
   }
 
@@ -1365,7 +2122,8 @@ export class Picker {
     const only = this.options.only;
     // The guide tab stays the bench's folder with `only` set — a pre-stage asks
     // for still tracings, not for every picture in the input folder.
-    const onKind = only && this.kind === "guides" ? (asset) => (this.externalFolder || isGuide(asset)) && asset.kind === only
+    const external = asset => this.externalFolder || asset.path.startsWith("external:");
+    const onKind = only && this.kind === "guides" ? (asset) => (external(asset) || isGuide(asset)) && asset.kind === only
       : only ? (asset) => asset.kind === only
       : this.kind === "renders" ? () => true
       // Mods are a place too, and every one is a reference of its own kind.
@@ -1373,10 +2131,10 @@ export class Picker {
       : this.kind === "meshes" ? () => true
       // The guide tab is a place, not a kind: everything the bench has traced,
       // clips and stills, and nothing else in the input folder.
-      : this.kind === "guides" ? (asset) => this.externalFolder ? ["image", "video"].includes(asset.kind) : isGuide(asset)
+      : this.kind === "guides" ? (asset) => external(asset) ? ["image", "video"].includes(asset.kind) : isGuide(asset)
       : (asset) => asset.kind === this.kind;
     const rows = this.activeAssets().filter((asset) =>
-      onKind(asset) && onShelf(asset)
+      onKind(asset) && onShelf(asset) && (!this.options.forceAudioTrack || this.tabAllows(asset))
       && (!this.query || asset.path.toLowerCase().includes(this.query)));
     // Sort a filtered copy, not the source listing or the attachment list.
     // Recent means the existing modification time, not last usage or a probe.
@@ -1392,7 +2150,12 @@ export class Picker {
    *  alone costs an audio slot and no video one — the same rule state.js and
    *  compile.py bucket by — so the counter has to follow it across tabs. */
   targetKind(asset) {
-    return this.settings.get(asset.path)?.track === "sound" ? "audio" : asset.kind;
+    return this.pickedTrack(asset) === "sound" ? "audio" : asset.kind;
+  }
+
+  pickedTrack(asset) {
+    if (asset.kind !== "video") return undefined;
+    return this.options.forceAudioTrack ? "sound" : this.settings.get(asset.path)?.track ?? asset.track;
   }
 
   claimed(kind) {
@@ -1432,7 +2195,9 @@ export class Picker {
   }
 
   renderGrid() {
-    this.renderDirectoryBar();
+    this.folderPreviews?.dispose();
+    this.folderPreviews = null;
+    this.renderFolderTools();
     this.hideFileInfo();
     this.observer?.disconnect();
     this.observer = null;
@@ -1444,12 +2209,14 @@ export class Picker {
       this.grid.appendChild(el("div", { class: "mmc-empty", text: t("Loading…") }));
       return;
     }
-    if (this.loadError) {
-      this.grid.appendChild(el("div", { class: "mmc-empty", text: this.externalFolder
-        ? t("Could not read this folder: {error}", { error: this.loadError })
-        : t("Could not read the input folder: {error}", { error: this.loadError }) }));
+    const project = this.referenceProject();
+    const loadError = this.loadError ?? (!this.externalFolder && project ? this.projectLoadError : null);
+    if (loadError) {
+      this.grid.appendChild(renderDiagnostic(el("div", { class: "mmc-empty", role: "status" }),
+        loadError, { action: "Could not read the folder." }));
       return;
     }
+    this.loadExternalFavorites();
     const folders = this.externalFolder ? this.externalDirectories.filter((folder) =>
       !this.query || folder.directory.toLowerCase().includes(this.query)).map((folder) => ({ ...folder, folder: true })) : [];
     const compareFolders = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }).compare;
@@ -1462,7 +2229,8 @@ export class Picker {
           ? (this.kind === "renders"
               ? t("No renders matching “{query}”.", { query: this.query })
               : t("No {kind} files matching “{query}”.", { kind: t(this.kind), query: this.query }))
-          : this.externalFolder ? t("No {kind} files in this folder.", { kind: t(KIND_LABEL[this.kind].toLowerCase()) })
+          : this.externalFolder || project && this.shelf !== "fav"
+            ? t("No {kind} files in this folder.", { kind: t(KIND_LABEL[this.kind].toLowerCase()) })
           : this.kind === "refmods"
             ? t("No RefMods yet — import a .safetensors and they join the cast, or save "
               + "a cast member's pictures from their card.")
@@ -1485,6 +2253,9 @@ export class Picker {
     this.pages = Math.ceil(rows.length / PER_PAGE);
     this.page = Math.min(this.page, this.pages - 1);
     this.gridRows = rows.slice(this.page * PER_PAGE, (this.page + 1) * PER_PAGE);
+    if (this.externalFolder && folders.length) this.folderPreviews = new FolderPreviewLoader({
+      root: this.grid, folder: this.externalFolder, cache: this.folderSummaryCache,
+    });
     this.renderPager();
     this.appendCells(0);
   }
@@ -1538,7 +2309,12 @@ export class Picker {
   appendCells(from) {
     const to = Math.min(this.visibleCount, this.gridRows.length);
     for (const asset of this.gridRows.slice(from, to)) {
-      if (asset.folder) { this.grid.appendChild(this.folderCell(asset)); continue; }
+      if (asset.folder) {
+        const tile = this.folderCell(asset);
+        this.grid.appendChild(tile.node);
+        this.folderPreviews?.watch(tile.node, asset.directory, tile.apply);
+        continue;
+      }
       const cell = this.cell(asset);
       this.cells.set(asset.path, cell);
       this.grid.appendChild(cell);
@@ -1546,11 +2322,12 @@ export class Picker {
     if (to >= this.gridRows.length) {
       // The very end of the listing: if the server capped it, this is the one
       // place a browsing user can be told the folder holds more.
-      const root = this.kind === "renders" ? "output" : "input";
-      if (this.page === this.pages - 1 && (this.externalFolder ? this.externalTruncated : listingTruncated(root))) {
+      const truncated = this.externalFolder ? this.externalTruncated
+        : this.referenceProject() ? this.projectTruncated : listingTruncated(this.rootName());
+      if (this.page === this.pages - 1 && truncated) {
         this.grid.appendChild(el("div", {
           class: "mmc-grid-note",
-          text: t("The folder holds more — only the newest {count} files are listed.", { count: this.activeAssets().length }),
+          text: t(this.externalFolder ? "Showing {count} files. More files exist in this folder." : "The folder holds more — only the newest {count} files are listed.", { count: this.activeAssets().length }),
         }));
       }
       return;
@@ -1568,12 +2345,10 @@ export class Picker {
   }
 
   folderCell(folder) {
-    return el("button", { type: "button", class: "mmc-picker-folder",
-      title: t("Open folder {name}", { name: folder.name }),
-      "aria-label": t("Open folder {name}", { name: folder.name }),
-      onclick: () => this.openExternalDirectory(folder.directory) }, [
-      icon("folder", 28), el("span", { class: "mmc-picker-folder-name", text: folder.name }),
-      el("span", { class: "mmc-picker-folder-hint", text: t("Folder") })]);
+    const tile = folderPreviewTile(folder, () => this.openExternalDirectory(folder.directory));
+    const apply = summary => tile.apply(summary?.previews && this.hiddenMedia.size
+      ? { ...summary, previews: summary.previews.filter(row => !this.hiddenMedia.has(visibilityKey(row))) } : summary);
+    return { node: tile.node, apply };
   }
 
   /** Rebuild one cell in place — for a change that lives inside it, like its
@@ -1620,7 +2395,7 @@ export class Picker {
   }
 
   referenceTakes(asset) {
-    const picked = { ...asset, ...(this.settings.get(asset.path) || {}), role: "reference" };
+    const picked = { ...asset, track: this.pickedTrack(asset), role: "reference" };
     const keys = takeOptions(picked);
     const kind = picked.kind === "audio" || picked.track === "sound" ? "audio" : picked.kind;
     const allowed = this.options.referenceOptions?.allowedTakes?.[kind];
@@ -1634,6 +2409,7 @@ export class Picker {
 
   referencePick(asset, defaults = true) {
     const picked = { ...asset, ...(this.settings.get(asset.path) || {}) };
+    if (this.options.forceAudioTrack && asset.kind === "video") picked.track = "sound";
     if (!this.referenceDefaults) return picked;
     if (!this.referenceFile(asset)) {
       delete picked.takes;
@@ -1791,7 +2567,8 @@ export class Picker {
       role: "button",
       tabindex: "0",
       "aria-selected": chosen,
-      "aria-label": t("{path} — double-click to view", { path: asset.path }),
+      "aria-label": this.options.viewOnly && !this.organize
+        ? asset.path + " — " + t("Click to view") : t("{path} — double-click to view", { path: asset.path }),
       // Double-clicks are detected by hand rather than with dblclick: the
       // second click re-toggles first, so viewing leaves the selection exactly
       // where it stood, and viewOnly grids get a single-click view.
@@ -1831,23 +2608,31 @@ export class Picker {
         if (event.target !== cell) return;
         if (event.key !== "Enter" && event.key !== " ") return;
         event.preventDefault();
+        if (event.repeat) return;
         if (this.organize) (event.shiftKey ? this.markRun(asset) : this.mark(asset));
-        else if (event.shiftKey && !this.options.single && !this.options.viewOnly) this.pickRun(asset);
+        else if (this.options.viewOnly) this.view(asset);
+        else if (event.shiftKey && !this.options.single) this.pickRun(asset);
         else this.toggle(asset);
       },
     });
 
+    const art = el("div", { class: "mmc-picker-cell-art" });
+    const tools = el("div", { class: "mmc-picker-cell-tools" });
+    cell.appendChild(art);
+    cell.appendChild(tools);
     // Which route shows this file is `api.stillUrl`'s to know — the same
     // question the preset library's cards ask, answered in one place.
-    const framing = this.settings.get(asset.path)?.crop ?? null;
+    const framing = this.panelCrop(asset);
     const still = framing && !asset.mod
       ? viewUrl(asset.path, { preview: true, version: asset.mtime, crop: framing })
       : stillUrl(asset);
     // A cut cell shows the cutout itself, on the family's own backdrop — the
     // scissors' promise is a picture, and this is it. The original stands in
     // until the matte lands; `previewCut` swaps the cell when it does.
-    const held = this.chipPossible(asset) && this.cutOf(asset)
+    const cached = this.chipPossible(asset) && this.cutOf(asset)
       ? this.cutUrls.get(asset.path) : null;
+    const held = cached?.key === platePreviewKey(asset, this.panelPayload(asset), this.plate)
+      ? cached : null;
     if (held?.url) {
       cell.classList.add("cutout");
       cell.style.background = greyField(this.plate.backdrop);
@@ -1865,13 +2650,13 @@ export class Picker {
       if (asset.mod || asset.kind === "mesh") {
         thumb.addEventListener("error", () => thumb.replaceWith(this.fallback(asset, "cube")));
       }
-      cell.appendChild(thumb);
+      art.appendChild(thumb);
     } else {
       // A mesh kept without its papers has no picture to be shown by.
-      cell.appendChild(this.fallback(asset, asset.kind === "mesh" ? "cube" : "audio"));
+      art.appendChild(this.fallback(asset, asset.kind === "mesh" ? "cube" : "audio"));
     }
 
-    cell.appendChild(el("div", { class: "mmc-check" }));
+    art.appendChild(el("div", { class: "mmc-check" }));
     if (this.viewMode === "details" && !this.options.viewOnly) {
       cell.appendChild(el("input", { type: "checkbox", class: "mmc-picker-check", checked: chosen,
         "aria-label": t("Select {name}", { name: asset.name || asset.path }),
@@ -1888,12 +2673,12 @@ export class Picker {
     if (!this.organize && this.sheet.includes(asset.path)) {
       const number = this.sheetPanels().findIndex((a) => a.path === asset.path);
       if (number >= 0) {
-        cell.appendChild(el("div", { class: "mmc-cell-sheet", text: `⧉ ${number + 1}` }));
+        tools.appendChild(el("div", { class: "mmc-cell-sheet", text: `⧉ ${number + 1}` }));
       }
     }
     // The sweep while a cutout is on its way: the cell is about to change.
     if (this.chipPossible(asset) && held?.pending) {
-      cell.appendChild(el("div", { class: "mmc-plate-scan" }));
+      art.appendChild(el("div", { class: "mmc-plate-scan" }));
     }
     // No segment badge while organizing: configuring a segment selects the
     // file for attachment, which is exactly not what a mark means.
@@ -1901,7 +2686,7 @@ export class Picker {
     // instead is what it costs — the grid it was pooled to and the tokens it
     // spends — which is the one fact a row of mods is read for.
     if (asset.mod) {
-      cell.appendChild(el("div", {
+      tools.appendChild(el("div", {
         class: "mmc-cell-mod",
         title: asset.description || "",
         text: `${asset.space && asset.space !== "h3_video" ? `${asset.space_label} · ` : ""}${
@@ -1911,14 +2696,14 @@ export class Picker {
     } else if (asset.kind === "mesh") {
       // What a mesh is read for at a glance: how heavy it is.
       if (asset.lift?.faces) {
-        cell.appendChild(el("div", { class: "mmc-cell-mod",
+        tools.appendChild(el("div", { class: "mmc-cell-mod",
                                      text: t("{count} faces", { count: meshFaces(asset.lift.faces) }) }));
       }
     } else if (!this.organize) {
-      if (asset.kind !== "image") cell.appendChild(this.badge(asset));
-      if (asset.kind !== "audio") cell.appendChild(this.cropBadge(asset));
+      if (asset.kind !== "image") tools.appendChild(this.badge(asset));
+      if (asset.kind !== "audio") tools.appendChild(this.cropBadge(asset));
     }
-    if (asset.kind !== "audio" || this.viewMode === "details") cell.appendChild(el("div", { class: "mmc-cell-name", text: asset.name }));
+    cell.appendChild(el("div", { class: "mmc-cell-name", text: asset.name }));
     const referenceControls = this.referenceControls(asset);
     if (referenceControls) cell.appendChild(referenceControls);
     if (this.viewMode === "details") {
@@ -1934,11 +2719,38 @@ export class Picker {
     // it has to stay — the keeper gets dragged out of the dated folder it
     // landed in and onto a shelf of its own.
     const starred = this.isFav(asset.path);
-    cell.appendChild(el("button", {
+    tools.appendChild(el("button", {
       class: `mmc-cell-star${starred ? " on" : ""}`,
       title: starred ? t("Remove from favorites") : t("Add to favorites"),
       onclick: (event) => { event.stopPropagation(); this.toggleFav(asset); },
     }, [icon("star", 13)]));
+    // What made it, one place further in again: straight to the back of the
+    // card, where the prompt can be copied and the settings put on the node.
+    if (this.turnable(asset)) {
+      cell.appendChild(el("button", {
+        class: "mmc-cell-made", title: t("What made this — copy its prompt, or use its settings"),
+        onclick: (event) => { event.stopPropagation(); this.view(asset, { turned: true }); },
+      }, [icon("flip", 13)]));
+    }
+    // Download beside it, on the star's terms: quiet until hovered. The one way
+    // a file on a remote box reaches the machine the browser is on. A mod is
+    // left out — its .safetensors is downloaded from its own row's menu.
+    if (!asset.mod) {
+      tools.appendChild(el("button", {
+        class: "mmc-cell-save", title: t("Download"),
+        onclick: (event) => { event.stopPropagation(); download(asset.path); },
+      }, [icon("download", 13)]));
+    }
+    const project = this.referenceProject();
+    if (!this.organize && !asset.mod && asset.kind !== "mesh" && (this.externalFolder || !project || this.canDeleteProjectReferences(project.id))) {
+      tools.appendChild(el("button", { type: "button", class: "mmc-picker-cell-delete mmc-picker-reference-delete",
+        title: t("Delete"), "aria-label": t("Remove {name}", { name: asset.name }),
+        "aria-haspopup": "dialog", onclick: event => {
+          event.stopPropagation();
+          void this.confirmAssetRemoval([asset], event.currentTarget);
+        },
+      }, [icon("trash", 13)]));
+    }
 
     // A file's home is worth a caption whenever the row above does not already
     // say it: the full path out on All, and the part below here when the grid
@@ -1955,7 +2767,8 @@ export class Picker {
     // Organizing is dragging: the cell rides to a shelf chip. The chips take
     // it from `this.dragging` — dataTransfer only carries strings.
     // A mod's home is the model folders; the shelves are input's.
-    cell.draggable = !this.externalFolder && !asset.path.startsWith("external:") && !asset.mod && asset.kind !== "mesh";
+    cell.draggable = !this.externalFolder && !this.referenceProject()
+      && !asset.path.startsWith("external:") && !asset.mod && asset.kind !== "mesh";
     cell.addEventListener("dragstart", (event) => {
       if (!cell.draggable) { event.preventDefault(); return; }
       this.dragging = asset;
@@ -1984,16 +2797,19 @@ export class Picker {
     const setting = this.settings.get(asset.path);
     const parts = [];
     if (setting?.trim) parts.push(trimLabel(setting));
-    // Only once the editor has been used: until then the track is still the
-    // default, and the badge would be claiming a decision nobody made.
-    if (setting?.track && asset.kind === "video") parts.push(t(TRACK_BADGE[setting.track]));
+    // An explicit track choice or the sound-only picker makes the track known.
+    const track = this.pickedTrack(asset);
+    if (track) parts.push(t(TRACK_BADGE[track]));
+    const summary = parts.join(" · ");
+    const hint = asset.kind === "video" && !this.options.forceAudioTrack
+      ? t("Use only part of this clip, bring its soundtrack along, or take the sound on its own")
+      : t("Use only part of this file");
     return el("button", {
       class: `mmc-cell-trim${parts.length ? " set" : ""}`,
-      title: asset.kind === "video"
-        ? t("Use only part of this clip, bring its soundtrack along, or take the sound on its own")
-        : t("Use only part of this file"),
+      "aria-label": [t("Segment"), summary].filter(Boolean).join(" · "),
+      title: summary ? hint + "\n" + summary : hint,
       onclick: (event) => { event.stopPropagation(); this.editSegment(asset); },
-    }, [icon("scissors", 12), el("span", { text: parts.join(" · ") || t("Segment") })]);
+    }, [icon("scissors", 12), el("span", { text: summary || t("Segment") })]);
   }
 
   /** The picture editor's door on a cell — the segment badge's twin, quiet
@@ -2005,12 +2821,14 @@ export class Picker {
     const framing = this.settings.get(asset.path)?.crop ?? null;
     const label = [this.chipPossible(asset) && this.cutOf(asset) ? t("cut out") : "",
                    cropLabel(framing)].filter(Boolean).join(" · ");
+    const hint = this.chipPossible(asset)
+      ? t("Crop this picture to the part that is the reference, turn or mirror it, "
+        + "and choose the subject the scissors cut out")
+      : t("Crop this picture to the part that is the reference, or turn and mirror it");
     return el("button", {
       class: `mmc-cell-trim mmc-cell-crop${label ? " set" : ""}`,
-      title: this.chipPossible(asset)
-        ? t("Crop this picture to the part that is the reference, turn or mirror it, "
-          + "and choose the subject the scissors cut out")
-        : t("Crop this picture to the part that is the reference, or turn and mirror it"),
+      "aria-label": [t("Edit"), label].filter(Boolean).join(" · "),
+      title: label ? hint + "\n" + label : hint,
       onclick: (event) => { event.stopPropagation(); this.editPicture(asset); },
     }, [icon("edit", 12), el("span", { text: label || t("Edit") })]);
   }
@@ -2056,8 +2874,8 @@ export class Picker {
       trim: setting.trim ?? null,
       // undefined until the editor has been opened once: the track switch shows
       // the default rather than a stale "picture".
-      track: setting.track,
-      showTrack: asset.kind === "video",
+      track: this.pickedTrack(asset),
+      showTrack: asset.kind === "video" && !this.options.forceAudioTrack,
       // Passed straight through from whoever opened the picker: a file is
       // trimmed here before it is attached, and the card it is about to be
       // attached to is the one it will be read against.
@@ -2089,7 +2907,7 @@ export class Picker {
   /** A line in the foot for a few seconds. `quiet` says it in the plain
    *  colour — a caption, not a warning. */
   warn(message, { ms = 4000, quiet = false } = {}) {
-    this.slots.textContent = message;
+    this.slots.textContent = localizeDiagnostic(message);
     this.slots.classList.toggle("full", !quiet);
     clearTimeout(this.warnTimer);
     this.warnTimer = setTimeout(() => this.renderFoot(), ms);
@@ -2098,7 +2916,14 @@ export class Picker {
   /** Full size, in an overlay above the modal: a video plays with the
    *  browser's controls and its sound, an image just gets the room the grid
    *  cell could not give it. Opened by double-click on any tab. */
-  view(asset) {
+  /** Whether a file has a back to turn to: something these nodes rendered,
+   *  which is the only kind of file that carries what made it. */
+  turnable(asset) {
+    return !asset.mod && (asset.kind === "image" || asset.kind === "video")
+      && parseMediaPath(asset.path).type === "output";
+  }
+
+  view(asset, { turned = false } = {}) {
     let unmount;
     // A mesh is shown by its picture here; the tool is where it is walked around.
     if (asset.kind === "mesh" && !stillUrl(asset)) return;
@@ -2109,13 +2934,27 @@ export class Picker {
       : asset.kind === "video" && !asset.mod
         ? el("video", { class: "mmc-light-media", src: viewUrl(asset.path), controls: true, autoplay: true, loop: true })
         : el("img", { class: "mmc-light-media", src: viewUrl(asset.path), alt: asset.name });
+    // A render turns over to what made it, as a take on the fullscreen lip
+    // does — and from there back onto the node this gallery was opened from.
+    let turn = null;
+    let shown = media;
+    if (this.turnable(asset)) {
+      shown = el("div", { class: "mmc-light-card" }, [media]);
+      const made = turner(shown, media, () => takeSlate({
+        source: { path: asset.path, kind: asset.kind }, name: asset.name, media,
+        home: this.options.home ?? null,
+      }));
+      shown.appendChild(made.button);
+      turn = made.turn;
+    }
     const overlay = el("div", {
       class: "mmc-overlay",
       onpointerdown: (event) => { if (event.target === overlay) unmount(); },
     }, [
-      el("div", { class: "mmc-light" }, [media, el("div", { class: "mmc-light-name", text: asset.name })]),
+      el("div", { class: "mmc-light" }, [shown, el("div", { class: "mmc-light-name", text: asset.name })]),
     ]);
     unmount = mountOverlay(overlay, () => unmount());
+    if (turned) turn?.();
   }
 
   // ---- the sheet ------------------------------------------------------------
@@ -2185,29 +3024,33 @@ export class Picker {
         .catch((error) => { if (!this.closed) this.warn(error.message); });
       return;
     }
-    if (!this.cutOf(asset)) { this.refreshCell(asset); return; }
-    const key = JSON.stringify([asset.path, this.points.get(asset.path) ?? [],
-                                this.settings.get(asset.path)?.crop ?? null]);
-    const have = this.cutUrls.get(asset.path) ?? {};
-    if (have.key === key || have.pending === key) { this.refreshCell(asset); return; }
-    this.cutUrls.set(asset.path, { ...have, pending: key });
+    const panel = this.panelPayload(asset);
+    const previous = this.cutUrls.get(asset.path);
+    const key = platePreviewKey(asset, panel, this.plate);
+    if (panel.cut && previous?.key === key) { this.refreshCell(asset); return; }
+    if (previous?.url) URL.revokeObjectURL(previous.url);
+    this.cutUrls.delete(asset.path);
+    if (!panel.cut) { this.refreshCell(asset); return; }
+    const request = { key };
+    this.cutUrls.set(asset.path, request);
     this.refreshCell(asset);
-    cutPanel({ model: this.plate.model, segment: this.plate.segment,
-               panels: [this.panelPayload(asset)] })
+    cutPanel({ model: this.plate.model, segment: this.plate.segment, panels: [panel] })
       .then((url) => {
-        const now = this.cutUrls.get(asset.path);
-        if (!now || now.pending !== key) { URL.revokeObjectURL(url); return; }
-        if (now.url) URL.revokeObjectURL(now.url);
-        this.cutUrls.set(asset.path, { key, url });
+        if (this.cutUrls.get(asset.path) !== request) { URL.revokeObjectURL(url); return; }
+        request.url = url;
         this.refreshCell(asset);
       })
       .catch((error) => {
-        const now = this.cutUrls.get(asset.path);
-        if (!now || now.pending !== key) return;
-        this.cutUrls.set(asset.path, { key: now.key, url: now.url });
+        if (this.cutUrls.get(asset.path) !== request) return;
+        this.cutUrls.delete(asset.path);
         this.warn(error.message);
         this.refreshCell(asset);
       });
+  }
+
+  panelCrop(asset) {
+    const setting = this.settings.get(asset.path);
+    return setting && Object.hasOwn(setting, "crop") ? setting.crop : asset.crop ?? null;
   }
 
   /** Whether `panels` add up to a file that has to be built at all.
@@ -2217,10 +3060,14 @@ export class Picker {
    *  byte-identical copy into `_plates/` would be a second file to keep track
    *  of for nothing. Everything else is a plate: two pictures need laying out,
    *  and one that is cut needs making. */
-  sheetNeeded(panels = this.sheetPanels()) {
+  sheetNeeded(panels = this.sheetPanels(), format = null) {
     return panels.length > 1
       || (panels.length === 1
-          && (this.cutOf(panels[0]) || this.rects.has(panels[0].path)));
+          && (Boolean(format) || this.cutOf(panels[0]) || this.rects.has(panels[0].path)));
+  }
+
+  sheetSpec(format) {
+    return format ? { ...this.plate, width: format.width, height: format.height, force_canvas: true } : this.plate;
   }
 
   /** One panel as the plate routes read it: path, scissors, and — only where
@@ -2229,7 +3076,7 @@ export class Picker {
   panelPayload(asset) {
     const points = this.points.get(asset.path) ?? [];
     const rect = this.rects.get(asset.path);
-    const crop = this.settings.get(asset.path)?.crop;
+    const crop = this.panelCrop(asset);
     return {
       path: asset.path,
       cut: this.cutOf(asset),
@@ -2263,6 +3110,8 @@ export class Picker {
       kind: "image",
       path: built.path,
       name: built.path.split("/").pop(),
+      width: built.width,
+      height: built.height,
       ...(this.referenceDefaults ? {
         ...(settings.ref_size ? { ref_size: settings.ref_size } : {}),
         ...(settings.takes ? { takes: settings.takes } : {}),
@@ -2274,460 +3123,508 @@ export class Picker {
     };
   }
 
-  /**
-   * The sheet editor: a stage the shape of the shot's canvas, with the panels
-   * on it where they will actually sit. Drag a panel to place it, take its
-   * corner to resize it, reorder the citations in the strip below, scissors
-   * per panel. Choosing *which* subject a panel's scissors mean is the subject
-   * view's job — opened from the toolbar for the picked panel — so a click on
-   * the stage only ever means layout.
-   *
-   * The preview is composited here in the browser, from per-panel cutouts the
-   * server serves out of memory. Nothing touches the input folder until the
-   * sheet is confirmed — Accept on a sheet family, Add on the others — and
-   * Cancel forgets everything done here, files included, because there are
-   * none.
-   *
-   * On a sheet family OK *commits*: the sheet is the card's one image
-   * reference, so confirming what it looks like is the end of the pick.
-   * Elsewhere OK saves the group back into the session — the panels stay
-   * selected and paired, and Add is still to come, with whatever loose
-   * references ride alongside.
-   */
+  /** Draft a sheet over the picker. Only confirmation returns the draft. */
   openSheet() {
+    if (this.repaintSheet || this.closed) return;
     if (this.selectedImages().some((asset) => asset.path.startsWith("external:"))) {
       this.materializeRows(this.selectedImages()).then((ready) => { if (ready) this.openSheet(); })
         .catch((error) => { if (!this.closed) this.warn(error.message); });
       return;
     }
-    // The group being edited: the sheet as it stands, plus any images selected
-    // since — which is how pictures are added to an existing sheet.
     const inSheet = new Set(this.sheet);
-    let order = this.sheetFamily()
-      ? [...this.selectedImages()]
-      : [...this.sheetPanels(),
-         ...this.selectedImages().filter((a) => !inSheet.has(a.path))];
-    // This session's scissors, layout and clicks, committed only by OK — so
-    // Cancel really cancels, and cancels everything.
-    const cuts = new Map(this.cuts);
-    const rects = new Map([...this.rects].map(([path, r]) => [path, [...r]]));
-    const points = new Map([...this.points]
-      .map(([path, list]) => [path, list.map((point) => ({ ...point }))]));
-    const cut = (asset) =>
-      cuts.has(asset.path) ? cuts.get(asset.path) : Boolean(this.plate?.cut);
-    const needed = () => order.length > 1
-      || (order.length === 1 && (cut(order[0]) || rects.has(order[0].path)));
-
-    const W = this.plate.width || 1280, H = this.plate.height || 704;
-    let picked = order[0]?.path ?? null;   // the panel the toolbar acts on
-    let saving = false, buildError = "";
-    let drag = null;                       // strip reorder source index
-    let fetchTimer = null;
-    // path -> {key, url, pending}: the cut-out panels as object URLs from the
-    // server's memory, revoked when the cutout changes and on the way out.
-    const urls = new Map();
-
-    const round4 = (v) => Math.round(v * 1e4) / 1e4;
-    const clampTo = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-
-    // The grid cell a panel without a rect sits in — `plate.grid`'s walk in
-    // fractions, so the stage agrees with the bake to the pixel.
-    const gridRect = (index, count) => {
-      const cols = Math.ceil(Math.sqrt(Math.max(1, count)));
-      const rows = Math.ceil(count / cols);
-      return [(index % cols) / cols, Math.floor(index / cols) / rows,
-              1 / cols, 1 / rows];
+    const initialOrder = this.sheetFamily()
+      ? this.selectedImages()
+      : [...this.sheetPanels(), ...this.selectedImages().filter((asset) => !inSheet.has(asset.path))];
+    const baseWidth = this.plate.width || 1280, baseHeight = this.plate.height || 704;
+    const baseEdge = Math.max(baseWidth, baseHeight);
+    const baseShape = baseEdge / Math.min(baseWidth, baseHeight);
+    let draft = {
+      order: initialOrder,
+      cuts: new Map(this.cuts),
+      rects: new Map(this.rects),
+      points: new Map(this.points),
+      crops: new Map(initialOrder.map((asset) => [asset.path, this.panelCrop(asset)])),
+      format: this.sheetFormat,
     };
-    const rectOf = (asset) =>
-      rects.get(asset.path) ?? gridRect(order.indexOf(asset), order.length);
+    const undo = [], redo = [];
+    let picked = initialOrder[0]?.path ?? null;
+    let saving = false, editing = false, closed = false, buildError = "";
+    let drag = null, moving = false, fetchTimer = null;
+    const previews = new Map();
 
-    const payload = (asset) => ({
-      path: asset.path,
-      cut: cut(asset),
-      ...(rects.has(asset.path)
-        ? { rect: rects.get(asset.path).map(round4) } : {}),
-      ...(cut(asset) && points.get(asset.path)?.length
-        ? { points: points.get(asset.path) } : {}),
-      // The cell's framing, baked into the sheet with the rest of the panel.
-      ...(this.settings.get(asset.path)?.crop
-        ? { crop: this.settings.get(asset.path).crop } : {}),
+    const snapshot = () => ({
+      order: [...draft.order], cuts: new Map(draft.cuts), rects: new Map(draft.rects),
+      points: new Map(draft.points), crops: new Map(draft.crops), format: draft.format,
     });
+    const remember = (before) => {
+      undo.push(before);
+      if (undo.length > 40) undo.shift();
+      redo.length = 0;
+    };
+    const change = (apply) => {
+      if (saving || closed) return;
+      remember(snapshot());
+      apply();
+      schedule();
+    };
+    const travel = (from, to) => {
+      if (saving || !from.length) return;
+      to.push(snapshot());
+      draft = from.pop();
+      schedule();
+    };
 
-    // ---- the cutouts, fetched as they are asked for ------------------------
-    const wantKey = (asset) => JSON.stringify(
-      [asset.path, points.get(asset.path) ?? []]);
-    const srcOf = (asset) => (cut(asset) && urls.get(asset.path)?.url)
-      || viewUrl(asset.path, { preview: true });
+    const cut = (asset) => draft.cuts.get(asset.path) ?? Boolean(this.plate.cut);
+    const dimensions = () => draft.format ?? { width: baseWidth, height: baseHeight };
+    const shapeOf = (format) => format?.shape ?? baseShape;
+    const orientationOf = (format) => format?.tall ?? baseHeight > baseWidth;
+    const outputEdge = () => draft.format?.edge ?? Math.min(baseEdge, PLATE_EDGES.at(-1));
+    const setFormat = (shape, tall, edge) => {
+      if (draft.format?.shape === shape && draft.format.tall === tall && draft.format.edge === edge) return;
+      const short = Math.max(1, Math.round(edge / shape));
+      const width = tall ? short : edge, height = tall ? edge : short;
+      change(() => { draft.format = { shape, tall, edge, width, height }; });
+    };
+    const round4 = (value) => Math.round(value * 1e4) / 1e4;
+    const clampTo = (value, low, high) => Math.min(high, Math.max(low, value));
+    const rectOf = (asset, index) => {
+      const custom = draft.rects.get(asset.path);
+      if (custom) return custom;
+      const { width, height } = dimensions();
+      const cols = Math.ceil(Math.sqrt(draft.order.length));
+      const rows = Math.ceil(draft.order.length / cols);
+      const cellWidth = Math.max(1, Math.floor(width / cols)) / width;
+      const cellHeight = Math.max(1, Math.floor(height / rows)) / height;
+      return [(index % cols) * cellWidth, Math.floor(index / cols) * cellHeight, cellWidth, cellHeight];
+    };
+    const payload = (asset) => {
+      const rect = draft.rects.get(asset.path);
+      const points = draft.points.get(asset.path);
+      const crop = draft.crops.get(asset.path);
+      return {
+        path: asset.path, cut: cut(asset),
+        ...(rect ? { rect: rect.map(round4) } : {}),
+        ...(cut(asset) && points?.length ? { points } : {}),
+        ...(crop ? { crop } : {}),
+      };
+    };
+
+    // Reject both old pixels and late responses as soon as a draft changes.
+    // The request object also distinguishes A → B → A while the first A loads.
+    const keyOf = (asset) => platePreviewKey(asset, payload(asset), this.plate);
+    const srcOf = (asset) => {
+      const preview = previews.get(asset.path);
+      if (cut(asset) && preview?.key === keyOf(asset) && preview.url) return preview.url;
+      const crop = draft.crops.get(asset.path);
+      return crop ? viewUrl(asset.path, { preview: true, version: asset.mtime, crop }) : stillUrl(asset);
+    };
     const fetchCuts = () => {
-      for (const asset of order) {
-        if (!cut(asset)) continue;
-        const key = wantKey(asset);
-        const have = urls.get(asset.path) ?? {};
-        if (have.key === key || have.pending === key) continue;
-        urls.set(asset.path, { ...have, pending: key });
+      if (closed || saving) return;
+      for (const asset of draft.order) {
+        if (!cut(asset) || previews.has(asset.path)) continue;
+        const request = { key: keyOf(asset), pending: true };
+        previews.set(asset.path, request);
         cutPanel({ model: this.plate.model, segment: this.plate.segment,
-                   panels: [payload(asset)] })
+                   preview_backdrop: this.plate.backdrop, panels: [payload(asset)] })
           .then((url) => {
-            const now = urls.get(asset.path);
-            if (!now || now.pending !== key) { URL.revokeObjectURL(url); return; }
-            if (now.url) URL.revokeObjectURL(now.url);
-            urls.set(asset.path, { key, url });
-            buildError = "";
+            if (previews.get(asset.path) !== request) { URL.revokeObjectURL(url); return; }
+            Object.assign(request, { url, pending: false });
             render();
           })
           .catch((error) => {
-            const now = urls.get(asset.path);
-            if (!now || now.pending !== key) return;
-            urls.set(asset.path, { key: now.key, url: now.url });
-            buildError = error.message;
+            if (previews.get(asset.path) !== request) return;
+            Object.assign(request, { error: error.message, pending: false });
             render();
           });
       }
+      render();
     };
-    // Fetch after the change settles: a run of clicks is many mattes, and only
-    // where it ends is a picture anybody is waiting on.
     const schedule = () => {
       clearTimeout(fetchTimer);
+      const keys = new Map(draft.order.filter(cut).map((asset) => [asset.path, keyOf(asset)]));
+      for (const [path, preview] of previews) {
+        if (keys.get(path) === preview.key) continue;
+        if (preview.url) URL.revokeObjectURL(preview.url);
+        previews.delete(path);
+      }
+      if (!draft.order.some((asset) => asset.path === picked)) picked = draft.order[0]?.path ?? null;
       fetchTimer = setTimeout(fetchCuts, 250);
       render();
     };
 
-    // ---- the stage ---------------------------------------------------------
     const stage = el("div", { class: "mmc-plate-stage" });
-    stage.style.aspectRatio = W + " / " + H;
-    stage.style.maxWidth = "min(100%, calc(48vh * " + (W / H) + "))";
     stage.style.background = greyField(this.plate.backdrop);
-
-    // Select without redrawing: a redraw under a live pointer capture would
-    // end the drag it belongs to. The full render comes when the gesture does.
     const pick = (asset, box) => {
       if (picked === asset.path) return;
       picked = asset.path;
-      for (const other of stage.querySelectorAll(".mmc-st-panel.picked")) {
-        other.classList.remove("picked");
-      }
+      for (const other of stage.querySelectorAll(".mmc-st-panel.picked")) other.classList.remove("picked");
       box?.classList.add("picked");
+      for (const thumb of strip.children) thumb.classList.toggle("picked", thumb.dataset.path === picked);
       renderTools();
     };
-
-    const startMove = (event, box, asset, grip) => {
+    const position = (box, [left, top, width, height]) => {
+      Object.assign(box.style, { left: (left * 100) + "%", top: (top * 100) + "%",
+                                width: (width * 100) + "%", height: (height * 100) + "%" });
+    };
+    const startMove = (event, box, asset, index, grip) => {
+      if (saving || moving || event.button !== 0) return;
       const stageRect = stage.getBoundingClientRect();
-      const from = rectOf(asset);
+      const from = rectOf(asset, index);
       const sx = event.clientX, sy = event.clientY;
       const target = grip || box;
+      const before = snapshot();
+      let changed = false;
+      moving = true;
       target.setPointerCapture(event.pointerId);
       const onMove = (ev) => {
-        const dx = (ev.clientX - sx) / Math.max(1, stageRect.width);
-        const dy = (ev.clientY - sy) / Math.max(1, stageRect.height);
-        let r;
-        if (grip) {
-          // Resize from the corner; the picture inside keeps its own aspect.
-          r = [from[0], from[1],
-               clampTo(from[2] + dx, 0.04, 2), clampTo(from[3] + dy, 0.04, 2)];
-        } else {
-          // Move. A sliver has to stay on the canvas, or there is nothing left
-          // to take hold of and bring back.
-          r = [clampTo(from[0] + dx, 0.03 - from[2], 0.97),
-               clampTo(from[1] + dy, 0.03 - from[3], 0.97), from[2], from[3]];
-        }
-        rects.set(asset.path, r);
-        box.style.left = (r[0] * 100) + "%";
-        box.style.top = (r[1] * 100) + "%";
-        box.style.width = (r[2] * 100) + "%";
-        box.style.height = (r[3] * 100) + "%";
+        if (ev.pointerId !== event.pointerId) return;
+        const px = ev.clientX - sx, py = ev.clientY - sy;
+        if (!changed && Math.hypot(px, py) < 2) return;
+        const dx = px / Math.max(1, stageRect.width);
+        const dy = py / Math.max(1, stageRect.height);
+        const rect = grip
+          ? [from[0], from[1], clampTo(from[2] + dx, 0.04, 2), clampTo(from[3] + dy, 0.04, 2)]
+          : [clampTo(from[0] + dx, 0.03 - from[2], 0.97),
+             clampTo(from[1] + dy, 0.03 - from[3], 0.97), from[2], from[3]];
+        draft.rects.set(asset.path, rect);
+        position(box, rect);
+        changed = true;
       };
-      const done = () => {
+      const done = (ev) => {
+        if (ev.pointerId !== event.pointerId) return;
         target.removeEventListener("pointermove", onMove);
+        target.removeEventListener("pointerup", done);
+        target.removeEventListener("pointercancel", done);
+        target.removeEventListener("lostpointercapture", done);
+        moving = false;
+        if (changed) {
+          if (ev.type === "pointerup") remember(before);
+          else draft = before;
+        }
         render();
       };
       target.addEventListener("pointermove", onMove);
-      target.addEventListener("pointerup", done, { once: true });
-      target.addEventListener("pointercancel", done, { once: true });
+      target.addEventListener("pointerup", done);
+      target.addEventListener("pointercancel", done);
+      target.addEventListener("lostpointercapture", done);
     };
-
     const panelEl = (asset, index) => {
-      const r = rectOf(asset);
       const box = el("div", {
         class: "mmc-st-panel" + (asset.path === picked ? " picked" : ""),
         title: t("{name} — drag to place, corner to resize", { name: asset.name }),
       });
-      box.style.left = (r[0] * 100) + "%";
-      box.style.top = (r[1] * 100) + "%";
-      box.style.width = (r[2] * 100) + "%";
-      box.style.height = (r[3] * 100) + "%";
+      position(box, rectOf(asset, index));
       box.style.zIndex = String(index + 1);
       box.appendChild(el("img", { class: "mmc-st-img", src: srcOf(asset),
                                   alt: asset.name, draggable: "false" }));
       box.appendChild(el("span", { class: "mmc-st-no", text: String(index + 1) }));
       const grip = el("div", { class: "mmc-st-grip", title: t("Resize") });
-      grip.addEventListener("pointerdown", (event) => {
+      const down = (event, handle) => {
+        if (saving || event.button !== 0) return;
         event.stopPropagation();
         event.preventDefault();
         pick(asset, box);
-        startMove(event, box, asset, grip);
-      });
+        startMove(event, box, asset, index, handle);
+      };
+      grip.addEventListener("pointerdown", (event) => down(event, grip));
       box.appendChild(grip);
-      if (cut(asset) && urls.get(asset.path)?.pending) {
+      if (cut(asset) && (previews.get(asset.path)?.pending ?? !previews.has(asset.path))) {
         box.appendChild(el("div", { class: "mmc-plate-scan" }));
       }
-      box.addEventListener("pointerdown", (event) => {
-        event.preventDefault();
-        pick(asset, box);
-        startMove(event, box, asset, null);
-      });
+      box.addEventListener("pointerdown", (event) => down(event, null));
       return box;
     };
 
-    // ---- the toolbar -------------------------------------------------------
-    //
-    // The picked panel's own tools, then the stage's. The stage is only ever
-    // about layout now: choosing which subject a panel's scissors mean is the
-    // subject view's job, one picture at a time, where a click cannot also
-    // mean a drag — the armed click mode this row used to carry is what made
-    // the old editor confusing.
-    const pickedAsset = () => order.find((asset) => asset.path === picked) ?? null;
+    const tool = (label, onclick, props = {}, children = []) => el("button", {
+      type: "button", class: "mmc-pill mmc-plate-tool", text: label, onclick, ...props,
+    }, children);
+    const group = (label, buttons) => el("div", { class: "mmc-plate-format-group",
+      role: "group", "aria-label": label }, [
+      el("span", { class: "mmc-plate-format-label", text: label }), ...buttons,
+    ]);
+    const directions = [false, true].map((tall) => tool(t(tall ? "Tall" : "Wide"), () => {
+      if (orientationOf(draft.format) !== tall) setFormat(shapeOf(draft.format), tall, outputEdge());
+    }));
+    const shapeLabels = PLATE_SHAPES.map(() => el("span"));
+    const shapes = PLATE_SHAPES.map(([, shape], index) => tool(null, () => {
+      setFormat(shape, orientationOf(draft.format), outputEdge());
+    }, {}, [shapeLabels[index]]));
+    const defaultSize = tool(t("Opening size"), () => {
+      if (draft.format !== this.openingSheetFormat) change(() => { draft.format = this.openingSheetFormat; });
+    }, { title: t("Restore the sheet’s opening size") });
+    const resolutions = PLATE_EDGES.map((edge) => tool((edge / 1024) + "K", () => {
+      setFormat(shapeOf(draft.format), orientationOf(draft.format), edge);
+    }, { title: t("{pixels} px on the long edge", { pixels: edge }) }));
+    const formatBar = el("div", { class: "mmc-plate-format" }, [
+      group(t("Aspect Ratio"), [...directions, ...shapes]),
+      group(t("Resolution"), [defaultSize, ...resolutions]),
+    ]);
+
+    const pickedAsset = () => draft.order.find((asset) => asset.path === picked);
     const which = el("span", { class: "mmc-plate-which" });
-    const cutButton = el("button", {
-      class: "mmc-ghost mmc-tool",
-      "aria-pressed": "false",
-      title: t("Lift this panel's subject off its background — or put the background back"),
-      text: t("Cut out"),
-      onclick: () => {
-        const asset = pickedAsset();
-        if (!asset) return;
-        cuts.set(asset.path, !cut(asset));
-        schedule();
-      },
-    });
-    const subjectButton = el("button", {
-      class: "mmc-ghost mmc-tool",
-      title: t("Crop this panel to the part that is the reference, turn or mirror it, "
-             + "and choose the subject the scissors cut out"),
-      text: t("Edit…"),
-      onclick: async () => {
-        const asset = pickedAsset();
-        if (!asset) return;
-        const setting = this.settings.get(asset.path) || {};
+    const cutButton = tool(t("Cut out"), () => {
+      const asset = pickedAsset();
+      if (asset) change(() => draft.cuts.set(asset.path, !cut(asset)));
+    }, { "aria-label": t("Cut out") });
+    const subjectButton = tool(t("Edit…"), async () => {
+      const asset = pickedAsset();
+      if (!asset || saving || editing) return;
+      editing = true;
+      renderTools();
+      try {
+        const { width, height } = dimensions();
         const got = await openPicture({
-          path: asset.path, kind: "image", crop: setting.crop ?? null,
-          aspect: this.options.aspect ?? null,
-          cutout: { plate: this.plate, cut: cut(asset), points: points.get(asset.path) ?? [] },
+          path: asset.path, kind: "image", crop: draft.crops.get(asset.path) ?? null,
+          aspect: { ratio: width / height, label: width + " × " + height },
+          cutout: { plate: this.plate, cut: cut(asset), points: draft.points.get(asset.path) ?? [] },
         });
-        if (!got) return;
-        const next = { ...setting };
-        if (got.crop) next.crop = got.crop;
-        else delete next.crop;
-        this.settings.set(asset.path, next);
-        cuts.set(asset.path, got.cut);
-        if (got.points.length) points.set(asset.path, got.points);
-        else points.delete(asset.path);
-        schedule();
-      },
-    });
-    const autoButton = el("button", {
-      class: "mmc-ghost mmc-tool",
-      title: t("Put every panel back in its grid cell"),
-      text: t("Auto-arrange"),
-      onclick: () => { rects.clear(); schedule(); },
+        if (got && JSON.stringify([got.crop, got.cut, got.points]) !== JSON.stringify(
+          [draft.crops.get(asset.path) ?? null, cut(asset), draft.points.get(asset.path) ?? []])) {
+          change(() => {
+            draft.crops.set(asset.path, got.crop ?? null);
+            draft.cuts.set(asset.path, got.cut);
+            if (got.points.length) draft.points.set(asset.path, got.points);
+            else draft.points.delete(asset.path);
+          });
+        }
+      } catch (error) {
+        buildError = error.message;
+      } finally {
+        editing = false;
+        render();
+      }
+    }, { title: t("Crop this panel to the part that is the reference, turn or mirror it, "
+                    + "and choose the subject the scissors cut out") });
+    const autoButton = tool(t("Auto-arrange"), () => change(() => draft.rects.clear()),
+      { title: t("Put every panel back in its grid cell") });
+    const undoButton = tool(t("Undo"), () => travel(undo, redo));
+    const redoButton = tool(t("Redo"), () => travel(redo, undo));
+    const retryButton = tool(t("Retry"), () => {
+      for (const [path, preview] of previews) if (preview.error) previews.delete(path);
+      schedule();
     });
     const tools = el("div", { class: "mmc-plate-tools" },
-                     [which, cutButton, subjectButton, autoButton]);
-
+                     [which, cutButton, subjectButton, autoButton, undoButton, redoButton, retryButton]);
     const caliper = el("div", { class: "mmc-plate-caliper" });
-    const say = el("div", { class: "mmc-plate-say" });
+    const say = el("div", { class: "mmc-plate-say", role: "status" });
     const strip = el("div", { class: "mmc-plate-strip" });
     const okButton = el("button", { class: "mmc-add", onclick: () => finish() });
+    const cancelButton = tool(t("Cancel"), () => shut());
 
     const cell = (asset, index) => {
       const on = cut(asset);
-      const scissors = el("button", {
-        class: `mmc-pl-cut${on ? " on" : ""}`,
-        "aria-pressed": String(on),
-        title: on
-          ? t("{name} is cut out: the subject is lifted off its background onto the flat "
-            + "field the panels sit on, so the room it was photographed in stops "
-            + "conditioning the render alongside it. Click to keep the background.",
-              { name: asset.name })
-          : t("{name} is used whole, background and all. Click to lift the subject off it "
-            + "— which is what you want when you are citing a person or an object and not "
-            + "the place they were photographed in.", { name: asset.name }),
-        onclick: (event) => {
-          event.stopPropagation();
-          cuts.set(asset.path, !on);
-          schedule();
-        },
-      }, [icon("scissors", 12)]);
-
       const box = el("div", {
-        class: `mmc-pl-cell${on ? " cut" : ""}${asset.path === picked ? " picked" : ""}`,
+        class: "mmc-pl-cell" + (on ? " cut" : "") + (asset.path === picked ? " picked" : ""),
+        "data-path": asset.path,
         title: t("{name} — drag to rearrange, click to select", { name: asset.name }),
-        onclick: () => { picked = asset.path; render(); },
+        onclick: () => { if (!saving) { picked = asset.path; render(); } },
       }, [
-        el("img", { class: "mmc-pl-thumb", src: viewUrl(asset.path, { preview: true }), alt: asset.name }),
+        el("img", { class: "mmc-pl-thumb", src: srcOf(asset), alt: asset.name, draggable: "false" }),
         el("span", { class: "mmc-pl-no", text: String(index + 1) }),
-        scissors,
         el("button", {
-          class: "mmc-pl-x", text: "✕",
+          class: "mmc-pl-cut" + (on ? " on" : ""), "aria-pressed": on, "aria-label": t("Cut out"),
+          title: t(on ? "Keep the background" : "Cut out"), disabled: saving,
+          onclick: (event) => {
+            event.stopPropagation();
+            change(() => draft.cuts.set(asset.path, !on));
+          },
+        }, [icon("scissors", 12)]),
+        el("button", {
+          class: "mmc-pl-x", text: "✕", disabled: saving,
           title: t("Take {name} off the sheet", { name: asset.name }),
           onclick: (event) => {
             event.stopPropagation();
-            order = order.filter((a) => a.path !== asset.path);
-            // On a sheet family every selected image is a panel, so off the
-            // sheet is out of the selection; elsewhere the picture goes back
-            // to being an ordinary loose pick.
-            if (this.sheetFamily()) {
-              this.selected = this.selected.filter((a) => a.path !== asset.path);
-              this.syncSelected();
-              this.renderFoot();
-            }
-            if (!order.length) { shut(); return; }
-            schedule();
+            change(() => { draft.order = draft.order.filter((panel) => panel.path !== asset.path); });
           },
         }),
       ]);
-      // Drag to rearrange. The panel numbering is the citation — `panel 3` in
-      // the caption is cell 3 of this strip — so the order is worth a gesture.
-      box.draggable = true;
+      box.draggable = !saving;
       box.addEventListener("dragstart", (event) => {
         drag = index;
         event.dataTransfer.effectAllowed = "move";
-        // An inert payload: Firefox refuses to start a drag with none, and a
-        // real one (a URL) is what ComfyUI's drop handler would try to import
-        // if the drop ever escaped the modal.
         event.dataTransfer.setData("text/plain", "");
       });
       box.addEventListener("dragover", (event) => {
         event.preventDefault();
-        if (drag === null || drag === index) return;
-        const [moved] = order.splice(drag, 1);
-        order.splice(index, 0, moved);
-        drag = index;
-        schedule();
+        if (drag !== null) event.dataTransfer.dropEffect = "move";
       });
-      box.addEventListener("dragend", () => { drag = null; });
+      box.addEventListener("drop", (event) => {
+        if (drag === null) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const from = drag;
+        drag = null;
+        if (from !== index) change(() => {
+          const [moved] = draft.order.splice(from, 1);
+          draft.order.splice(index, 0, moved);
+        });
+        else render();
+      });
+      box.addEventListener("dragend", () => { drag = null; render(); });
       return box;
     };
 
-    const render = () => {
-      stage.replaceChildren(...order.map(panelEl));
-
-      // The caliper: what the sheet is, in numbers — panels, the canvas it
-      // will bake at (the canvas the shot generates at), what has been cut.
-      const parts = order.length > 1 ? [t("{count} panels", { count: order.length })] : [];
-      parts.push(`${W} × ${H}`);
-      const cutCount = order.filter(cut).length;
-      if (cutCount) parts.push(t("{count} cut out", { count: cutCount }));
-      if (rects.size) parts.push(t("arranged by hand"));
-      caliper.textContent = parts.join("  ·  ");
-
-      say.textContent = buildError;
-      say.classList.toggle("bad", Boolean(buildError));
-      say.style.display = say.textContent ? "" : "none";
-
-      renderTools();
-      strip.replaceChildren(...order.map(cell));
-      okButton.textContent = saving
-        ? (this.queuedPlate && queueState().remaining > 1 ? t("Waiting for the render…") : t("Laying it out…"))
-        : this.sheetFamily()
-          ? (order.length > 1 ? t("Add sheet") : t("Add"))
-          : t("Use this sheet");
-      okButton.disabled = !order.length || saving;
-    };
     const renderTools = () => {
       const asset = pickedAsset();
       const on = Boolean(asset && cut(asset));
-      which.textContent = asset ? t("Panel {n}", { n: order.indexOf(asset) + 1 }) : "";
-      cutButton.disabled = !asset;
-      // A text button says what pressing it does, so the state lives in the
-      // label rather than in chrome the ghost style does not have.
-      cutButton.textContent = on ? t("Keep the background") : t("Cut out");
+      const blocked = saving || editing;
+      which.textContent = asset ? t("Panel {n}", { n: draft.order.indexOf(asset) + 1 }) : "";
+      cutButton.textContent = t(on ? "Keep the background" : "Cut out");
       cutButton.setAttribute("aria-pressed", String(on));
-      subjectButton.disabled = !asset;
-      autoButton.disabled = !rects.size;
+      cutButton.disabled = subjectButton.disabled = !asset || blocked;
+      autoButton.disabled = !draft.rects.size || blocked;
+      undoButton.disabled = !undo.length || blocked;
+      redoButton.disabled = !redo.length || blocked;
+      retryButton.style.display = [...previews.values()].some((preview) => preview.error) ? "" : "none";
+      retryButton.disabled = blocked;
+    };
+    const renderFormat = (width, height) => {
+      const tall = orientationOf(draft.format);
+      const edge = Math.max(width, height), short = Math.min(width, height);
+      directions.forEach((button, i) => button.setAttribute("aria-pressed", String(Boolean(i) === tall)));
+      PLATE_SHAPES.forEach(([label, ratio], i) => {
+        const wanted = tall ? label.split(":").reverse().join(":") : label;
+        if (shapeLabels[i].textContent !== wanted) {
+          shapeLabels[i].textContent = wanted;
+          shapes[i].replaceChildren(aspectGlyph(tall ? 1 / ratio : ratio, 14), shapeLabels[i]);
+        }
+        shapes[i].setAttribute("aria-pressed", String(Math.abs(edge / ratio - short) < 1));
+      });
+      defaultSize.setAttribute("aria-pressed", String(draft.format === this.openingSheetFormat
+        && !PLATE_EDGES.includes(edge)));
+      resolutions.forEach((button, i) => button.setAttribute("aria-pressed", String(edge === PLATE_EDGES[i])));
+      for (const button of [...directions, ...shapes, defaultSize, ...resolutions]) button.disabled = saving;
+    };
+    const render = () => {
+      if (closed || moving || drag !== null) return;
+      const { width, height } = dimensions();
+      stage.style.aspectRatio = width + " / " + height;
+      stage.style.setProperty("--mmc-plate-ratio", width / height);
+      stage.replaceChildren(...draft.order.map(panelEl));
+      renderFormat(width, height);
+
+      const parts = [t("{count} panels", { count: draft.order.length }), width + " × " + height];
+      const cutCount = draft.order.filter(cut).length;
+      if (cutCount) parts.push(t("{count} cut out", { count: cutCount }));
+      if (draft.order.some((asset) => draft.rects.has(asset.path))) parts.push(t("arranged by hand"));
+      caliper.textContent = parts.join("  ·  ");
+
+      const failure = buildError || [...previews.values()].find((preview) => preview.error)?.error;
+      say.textContent = failure ? localizeDiagnostic(failure) : "";
+      say.classList.toggle("bad", Boolean(failure));
+      say.style.display = failure ? "" : "none";
+      renderTools();
+      strip.replaceChildren(...draft.order.map(cell));
+      okButton.textContent = saving
+        ? (this.queuedPlate && queueState().remaining > 1 ? t("Waiting for the render…") : t("Laying it out…"))
+        : this.sheetFamily() ? t("Add sheet") : t("Use this sheet");
+      okButton.disabled = !draft.order.length || saving || editing;
+      cancelButton.disabled = saving && !this.queuedPlate;
     };
 
-    const finish = async () => {
-      if (saving) return;
-      this.cuts = cuts;
-      this.rects = rects;
-      this.points = points;
-      if (!needed()) {
-        if (this.sheetFamily()) {
-          shut();
-          // A lone uncut picture *is* the reference: attached as itself.
-          this.close([this.referencePick(order[0], false)]);
-          return;
+    const commitDraft = (keepPreviews = false) => {
+      const placed = new Set(draft.order.map((asset) => asset.path));
+      for (const { path } of initialOrder) {
+        if (!placed.has(path)) this.rects.delete(path);
+      }
+      for (const asset of draft.order) {
+        const { path } = asset;
+        this.cuts.set(path, cut(asset));
+        for (const [live, edited] of [[this.rects, draft.rects], [this.points, draft.points]]) {
+          if (edited.has(path)) live.set(path, edited.get(path));
+          else live.delete(path);
         }
-        // A group of one uncut picture is not a sheet — it dissolves back into
-        // a loose pick, which is also how a sheet is dismantled on purpose.
-        const before = this.sheet;
-        this.sheet = [];
-        shut();
-        this.refreshSheetCells([...new Set(before)]);
-        this.renderFoot();
-        return;
+        this.settings.set(path, { ...this.settings.get(path), crop: draft.crops.get(path) });
+        const preview = previews.get(path);
+        if (keepPreviews && preview?.url) {
+          const prior = this.cutUrls.get(path)?.url;
+          if (prior) URL.revokeObjectURL(prior);
+          this.cutUrls.set(path, preview);
+          previews.delete(path);
+        }
       }
       if (this.sheetFamily()) {
-        // Accept is the approval, so this is the one moment a file is made.
+        this.selected = this.selected.filter((asset) => asset.kind !== "image" || placed.has(asset.path));
+      }
+    };
+    const finish = async () => {
+      if (saving || editing || !draft.order.length) return;
+      const needed = draft.order.length > 1
+        || draft.order.some((asset) => draft.format || cut(asset) || draft.rects.has(asset.path));
+      // A cutout made from the picker alone keeps its native size. Inside the
+      // sheet editor, the displayed canvas is the output even for one panel.
+      const format = draft.format ?? (needed && draft.order.length === 1 && baseEdge <= PLATE_EDGES.at(-1)
+        ? { ...dimensions(), edge: baseEdge, shape: baseShape, tall: baseHeight > baseWidth } : null);
+      if (this.sheetFamily()) {
+        if (!needed) {
+          commitDraft();
+          shut(true);
+          this.close([this.referencePick(draft.order[0], false)]);
+          return;
+        }
         saving = true;
         buildError = "";
         render();
         try {
-          const built = await this.buildPlate({ ...this.plate,
-            panels: order.map((asset) => this.panelPayload(asset)) });
-          shut();
-          this.close([this.sheetAnswer(built, order)]);
+          const built = await this.buildPlate({ ...this.sheetSpec(format), panels: draft.order.map(payload) });
+          if (closed || this.closed) return;
+          commitDraft();
+          shut(true);
+          this.close([this.sheetAnswer(built, draft.order)]);
         } catch (error) {
+          if (closed || this.closed) return;
           saving = false;
           buildError = error.message;
-          render();
+          schedule();
         }
         return;
       }
-      // Elsewhere the group holds in the session and Add writes the file.
+
       const before = this.sheet;
-      this.sheet = order.map((a) => a.path);
-      shut();
-      this.refreshSheetCells([...new Set([...before, ...this.sheet])]);
+      commitDraft(true);
+      this.sheet = needed ? draft.order.map((asset) => asset.path) : [];
+      this.sheetFormat = format;
+      shut(true);
+      this.refreshSheetCells([...new Set([...before, ...draft.crops.keys()])]);
       this.renderFoot();
     };
 
     const sheetEl = el("div", { class: "mmc-plate-edit" }, [
       el("div", { class: "mmc-plate-title", text: t("Combine into one sheet") }),
+      formatBar,
       el("div", { class: "mmc-plate-stage-wrap" }, [stage]),
-      say,
-      tools,
-      caliper,
-      strip,
-      el("div", { class: "mmc-plate-foot" }, [
-        el("button", { class: "mmc-ghost", text: t("Cancel"), onclick: () => shut() }),
-        okButton,
-      ]),
+      say, tools, caliper, strip,
+      el("div", { class: "mmc-plate-foot" }, [cancelButton, okButton]),
     ]);
     const overlay = el("div", {
-      class: "mmc-overlay",
+      class: "mmc-overlay mmc-plate-overlay",
       onpointerdown: (event) => { if (event.target === overlay) shut(); },
-      // Same seal as the picker's own overlay: a panel dropped outside the
-      // strip must not fall through to ComfyUI's file-import drop handler.
       ondragover: (event) => event.preventDefault(),
       ondrop: (event) => { event.preventDefault(); event.stopPropagation(); },
     }, [sheetEl]);
     const remove = mountOverlay(overlay, () => shut());
     this.repaintSheet = render;
-    const shut = () => {
-      this.repaintSheet = null;
-      clearTimeout(fetchTimer);
-      for (const held of urls.values()) {
-        if (held.url) URL.revokeObjectURL(held.url);
+    const shut = (confirmed = false) => {
+      if (closed || (!confirmed && (editing || (saving && !this.queuedPlate)))) return;
+      if (!confirmed && this.queuedPlate) {
+        dropQueued(this.queuedPlate);
+        this.plateBuild = null;
+        this.queuedPlate = null;
       }
-      urls.clear();
+      closed = true;
+      this.repaintSheet = null;
+      this.closeSheet = null;
+      clearTimeout(fetchTimer);
+      for (const preview of previews.values()) if (preview.url) URL.revokeObjectURL(preview.url);
+      previews.clear();
       remove();
     };
+    this.closeSheet = () => shut(true);
     schedule();
   }
 
   toggle(asset) {
-    if (this.options.viewOnly) return;
+    if (this.options.viewOnly || (this.options.forceAudioTrack && !this.tabAllows(asset))) return;
     this.pickAnchor = asset.path;
     const at = this.selected.findIndex((a) => a.path === asset.path);
     if (at >= 0) this.selected.splice(at, 1);
@@ -2738,6 +3635,8 @@ export class Picker {
     // made of selected pictures — and the badges behind it renumber.
     if (at >= 0 && this.sheet.includes(asset.path)) {
       this.sheet = this.sheet.filter((path) => path !== asset.path);
+      this.rects.delete(asset.path);
+      if (!this.sheet.length) this.sheetFormat = this.openingSheetFormat;
       this.refreshSheetCells([asset.path, ...this.sheet]);
     }
     this.syncSelected();
@@ -2746,8 +3645,6 @@ export class Picker {
 
   renderFoot() {
     clearTimeout(this.warnTimer);
-    clearTimeout(this.armTimer);
-    this.deleteArmed = false;
     // viewOnly has nothing to commit, but organizing still needs its buttons.
     this.foot.style.display = this.options.viewOnly && !this.organize ? "none" : "";
 
@@ -2767,7 +3664,7 @@ export class Picker {
       const inView = this.visible();
       const allMarked = inView.length
         && inView.every((asset) => this.marked.includes(asset.path));
-      this.foot.replaceChildren(
+      this.foot.replaceChildren(...[
         this.slots,
         el("button", {
           class: "mmc-ghost", disabled: !inView.length,
@@ -2779,13 +3676,20 @@ export class Picker {
             this.renderFoot();
           },
         }),
-        el("button", {
+        this.externalFolder || this.organizeProjectId ? null : el("button", {
           class: "mmc-ghost", text: t("Move to…"), disabled: !this.marked.length,
           onclick: () => this.moveMenu(),
         }),
+        // One zip of the marked set, so a shelf of keepers comes off a remote
+        // box in one press rather than a click per file.
+        this.organizeProjectId ? null : el("button", {
+          class: "mmc-ghost", text: t("Download {count}", { count: this.marked.length }),
+          disabled: !this.marked.length,
+          onclick: () => download(this.marked, { name: this.here().split("/").pop() || undefined }),
+        }),
         this.deleteButton,
         el("button", { class: "mmc-add", text: t("Done"), onclick: () => this.setOrganize(false) }),
-      );
+      ].filter(Boolean));
       return;
     }
 
@@ -2842,7 +3746,10 @@ export class Picker {
     } else {
       // The renders tab has no bucket of its own — a picked render is a video
       // and counts where a video counts.
-      const bucket = this.kind === "renders" ? "video"
+      // Unless the opener only takes pictures: a pre-stage's renders tab is
+      // counted in stills, the one kind it can attach.
+      const bucket = this.options.forceAudioTrack ? "audio"
+        : this.kind === "renders" ? (this.options.rendersBucket ?? "video")
         : this.kind === "refmods" ? "image" : this.kind;
       const { used, max } = this.options.capacity(bucket);
       const filled = used + this.claimed(bucket);
@@ -2872,10 +3779,13 @@ export class Picker {
    *  picker closed mid-wait can drop it. An uncut sheet never queues — the
    *  route answers it inside the request — and never lands here. */
   async buildPlate(body) {
+    const owner = {};
+    this.plateBuild = owner;
     let unwatch = null;
     try {
       return await buildPlate(body, {
         onQueued: (promptId) => {
+          if (this.closed || this.plateBuild !== owner) { dropQueued(promptId); return; }
           this.queuedPlate = promptId;
           // The label follows the queue: "waiting" while a render is ahead,
           // "laying it out" once the sheet's own turn comes.
@@ -2884,11 +3794,15 @@ export class Picker {
       });
     } finally {
       unwatch?.();
-      this.queuedPlate = null;
+      if (this.plateBuild === owner) {
+        this.plateBuild = null;
+        this.queuedPlate = null;
+      }
     }
   }
 
   pickFile() {
+    if (this.closed || !this.projectIsCurrent()) return;
     const input = el("input", { type: "file", accept: ACCEPT[this.kind], multiple: !this.options.single });
     input.style.display = "none";
     input.addEventListener("change", async () => {
@@ -2917,7 +3831,17 @@ export class Picker {
           await this.load({ force: true });
           return;
         }
-        for (const file of files) added.push(await upload(file, into));
+        const owner = this.options.projectOwner;
+        const expectedProject = owner?.session?.current?.id;
+        const project = owner ? await owner.ensureProjectForMedia() : null;
+        if (this.closed || !this.projectIsCurrent()) return;
+        if (expectedProject && project !== expectedProject) throw new Error(t("The active project changed."));
+        if (project) this.boundProjectId = project;
+        for (const file of files) {
+          if (this.closed || !this.projectIsCurrent()) return;
+          added.push(project ? await uploadProjectFile(project, file) : await upload(file, into));
+        }
+        if (project && (owner.disposed || owner.session.current?.id !== project)) throw new Error(t("The active project changed."));
         // "Uploading…" stops when the uploading does. It used to stay up for the
         // re-listing that followed, so a finished upload read as a stuck one and
         // got reported as one (#4).
@@ -2928,7 +3852,7 @@ export class Picker {
         if (added.every((asset) => asset.kind)) this.absorb(added);
         else await this.load({ force: true });
       } catch (error) {
-        this.grid.replaceChildren(el("div", { class: "mmc-empty", text: t("Upload failed: {error}", { error: error.message }) }));
+        this.grid.replaceChildren(el("div", { class: "mmc-empty", text: t("Upload failed: {error}", { error: localizeDiagnostic(error) }) }));
       } finally {
         this.uploadButton.disabled = false;
         this.uploadButton.textContent = this.uploadLabel();
@@ -2939,13 +3863,30 @@ export class Picker {
   }
 
   async commit() {
-    if (!this.selected.length || this.committing) return;
-    if (this.selected.some((asset) => asset.path.startsWith("external:"))) {
+    if (!this.selected.length || this.committing || this.closed || !this.projectIsCurrent()) return;
+    if (this.options.forceAudioTrack && this.selected.some((asset) => asset.kind === "video")) {
+      const selected = [...this.selected];
+      const videos = selected.filter((asset) => asset.kind === "video");
+      this.committing = true;
+      this.renderFoot();
+      const tracks = await Promise.all(videos.map((asset) => probeAudio(asset.path)));
+      this.committing = false;
+      if (this.closed) return;
+      this.renderFoot();
+      if (selected.length !== this.selected.length || selected.some((asset, i) => asset !== this.selected[i])) return;
+      const silent = videos[tracks.indexOf(false)];
+      if (silent) {
+        this.warn(`${silent.name} — ${t("This clip has no audio track.")}`);
+        return;
+      }
+    }
+    if (this.options.projectOwner || this.selected.some((asset) => asset.path.startsWith("external:"))) {
+      const selected = [...this.selected];
       this.committing = true;
       this.renderFoot();
       let failure;
       try {
-        if (!await this.materializeRows(this.selected)) return;
+        if (!await this.materializeRows(selected)) return;
       } catch (error) {
         failure = error;
       } finally {
@@ -2954,6 +3895,8 @@ export class Picker {
       }
       if (failure) { if (!this.closed) this.warn(failure.message); return; }
       if (this.closed) return;
+      if (this.options.forceAudioTrack
+          && (selected.length !== this.selected.length || selected.some((asset, i) => asset !== this.selected[i]))) return;
     }
     // On a sheet family the image selection *is* the sheet, and a *layout* is
     // confirmed by being looked at: two or more pictures still leave through
@@ -2964,7 +3907,8 @@ export class Picker {
       this.openSheet();
       return;
     }
-    const panels = this.sheetFamily() ? [] : this.sheetPanels();
+    const sheetPanels = this.sheetFamily() ? [] : this.sheetPanels();
+    const panels = this.sheetNeeded(sheetPanels, this.sheetFormat) ? sheetPanels : [];
     const grouped = new Set(panels.map((asset) => asset.path));
     const loose = this.selected.filter((asset) => !grouped.has(asset.path));
     // A loose picture the scissors touched closes as a plate of one — the cut
@@ -2973,7 +3917,7 @@ export class Picker {
     const cut = loose.filter((asset) => this.chipPossible(asset) && this.sheetNeeded([asset]));
     const plain = loose.filter((asset) => !cut.includes(asset))
       .map((asset) => this.referencePick(asset, false));
-    if (!cut.length && (!panels.length || !this.sheetNeeded(panels))) {
+    if (!cut.length && !panels.length) {
       this.close(plain);
       return;
     }
@@ -2987,14 +3931,16 @@ export class Picker {
     this.renderFoot();
     try {
       const answers = [];
-      if (panels.length && this.sheetNeeded(panels)) {
-        const built = await this.buildPlate({ ...this.plate,
+      if (panels.length) {
+        const built = await this.buildPlate({ ...this.sheetSpec(this.sheetFormat),
           panels: panels.map((asset) => this.panelPayload(asset)) });
+        if (this.closed) return;
         answers.push(this.sheetAnswer(built, panels));
       }
       for (const asset of cut) {
         const built = await this.buildPlate({ ...this.plate,
           panels: [this.panelPayload(asset)] });
+        if (this.closed) return;
         answers.push(this.sheetAnswer(built, [asset]));
       }
       this.close([...answers, ...plain]);
@@ -3009,10 +3955,13 @@ export class Picker {
     if (this.closed) return;
     this.rememberPicked();
     this.closed = true;
+    this.removeController?.abort();
+    this.closeFolderFavorites?.();
+    this.folderPreviews?.dispose();
+    this.closeSheet?.();
     this.hideFileInfo();
     ++this.listingSequence;
     clearTimeout(this.warnTimer);
-    clearTimeout(this.armTimer);
     // Cancel while a cut sheet waits behind a render: the job would otherwise
     // run for nobody and write a plate nothing attaches.
     if (this.queuedPlate !== null) dropQueued(this.queuedPlate);
@@ -3021,6 +3970,9 @@ export class Picker {
     }
     this.cutUrls.clear();
     this.observer?.disconnect();
+    this.folderSplitObserver?.disconnect();
+    this.favoriteResizeObserver?.disconnect();
+    this.endFolderResize();
     this.unmount();
     this.resolve(result);
   }

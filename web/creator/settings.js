@@ -1,3 +1,6 @@
+import { localizeDiagnostic, renderDiagnostic } from "./server-messages.js";
+import { revealContent } from "./content-motion.js";
+import { restrictionNote } from "./option-notes.js";
 // The settings page: the preferences that belong to this ComfyUI rather than to
 // a workflow. Opened from the rail's Settings tool, beside the Gallery.
 //
@@ -15,30 +18,38 @@
 // be edited by hand, and a page that showed a remembered value would be showing
 // something the next render will not use.
 //
-// One page, read down like a ledger. It was tabs while it held three settings;
-// at sixteen, a tab called General was holding ten of them and each was a card
-// of every option's explanation, so nothing could be found without scrolling
-// and nothing read at a glance. Now every setting is one line — its name on the
-// left, the choice on the right, and under it the note for the option that is
-// in force — and an index down the side names the five groups: what a render
-// writes, how it is sampled, what a node face draws, how the pack is drawn, and
-// what the pack is holding. What you see is what is set; the other options'
-// notes wait on the pointer.
+// Each category has its own page. Changing the category only changes what is
+// shown; controls still write through immediately, and their notes stay with
+// the selected values.
 
-import { el, mountOverlay } from "./dom.js";
-import { loadSettings, saveSettings, resetSettings, noteSettings, loadLatentCache,
+import { el, icon, mountOverlay } from "./dom.js";
+import { PROMPT_ACCENTS } from "./styles.js";
+import { loadSettings, saveSettings, resetSettings, restoreSettingsPreferences, noteSettings, currentSettings, loadLatentCache,
          clearLatentCache, clearPickerPrefs, pickerPrefsHeld, clearLoraPrefs,
-         loraPrefsHeld, neuralStatus, neuralCheck, neuralExtract } from "./api.js";
+         loraPrefsHeld, neuralStatus, neuralCheck, neuralExtract, loadStorageLocation,
+         changeStorageLocation, chooseStorageLocation, revealStorageLocation, outputRootLabel } from "./api.js";
+import { vsaControls, persistVsa, vsaHelp } from "./vsa-controls.js";
 import * as P from "./presets.js";
-import { resetSettings as resetRefiner, settingsStored as refinerStored,
-         remoteStatus, saveRemote } from "./refine.js";
+import * as S from "./state.js";
+import { resetSettings as resetRefiner, resetRefinerChoices, settingsStored as refinerStored, agentSettings, openSettings as openModelSettings,
+         saveSettings as saveRefiner, remoteStatus, saveRemote } from "./refine.js";
 import { forgetLayout, layoutPrefsHeld } from "./fullscreen.js";
-import { t } from "./i18n.js";
+import { t, UI_LOCALES } from "./i18n.js";
+import { VIDEO_HANDOFF_OPTIONS, TONE_OPTIONS, AUDIO_HANDOFF_OPTIONS, AUDIO_WINDOW_OPTIONS,
+         DIAGNOSTIC_OPTIONS, videoSeamHelp, audioSeamHelp } from "./seam-help.js";
 import { CLOCK_TOKENS, FRAME_TOKENS, cleanPrefix, folderOf, stemOf, examplePath,
          splitTokens, tokenLabel, tokenValues } from "./outputs.js";
-import { FAMILIES } from "./manifest.js";
+import { DEFAULT_STILL_ARCH, FAMILIES, STILL_ARCHES, stillFamily } from "./manifest.js";
 import { trackerPicture } from "./screens.js";
 import { DEFAULT_STYLE, cleanStyle, colourOf } from "./screenspec.js";
+import { storageProblem } from "./userdata.js";
+import { AgentSettingsData } from "./agent-settings-data.js";
+import { projectOwner } from "./project-scope.js";
+import { clearExactPreviewCache, loadExactPreviewCache } from "./preview-cache.js";
+import { HUNTER_DEFAULTS, HUNTER_COUNTS, HUNTER_RESOLUTIONS, HUNTER_AUDIO, HUNTER_STEP_PRESETS } from "./hunter-defaults.js";
+import { SYSTEM_MONITOR_DEFAULTS, SYSTEM_MONITOR_FIELDS, SYSTEM_MONITOR_INTERVALS } from "./monitor-preferences.js";
+
+const SAMPLING_STEP_OPTIONS = Array.from({ length: 200 }, (_, index) => ({ value: index + 1 }));
 
 // libx264's own quality scale: lower is better and bigger, and six points is
 // roughly double the file size. Four points on it, because the encoder's full
@@ -215,7 +226,8 @@ const SURFACE_LIFT = [
 ];
 
 export function openSettings() {
-  return new Promise((resolve) => new SettingsPage(resolve).mount());
+  const owner = projectOwner();
+  return new Promise((resolve) => new SettingsPage(resolve, owner).mount());
 }
 
 /** A byte count in the unit that makes it legible: "640 KB", "820 MB", "4.2 GB".
@@ -310,8 +322,11 @@ const GROUP_TITLE = {
   },
   "This browser": {
     title: "This browser",
-    note: "What the pack remembers about the way you work, rather than about "
-        + "what you made. Losing any of it costs a few clicks, never a file.",
+    note: "Fullscreen panel and preview sizes saved in this browser.",
+  },
+  "User preferences": {
+    title: "User preferences",
+    note: "Saved per ComfyUI user in the selected data folder. A browser copy is kept for offline use.",
   },
   "This machine": {
     title: "This machine",
@@ -348,21 +363,28 @@ const STORED = [
   })),
   {
     id: "picker",
-    group: "This browser",
+    group: "User preferences",
     name: "Picker stars and folders",
-    note: "Starred files, the folder each picker tab opens on, and how large the "
-        + "fullscreen editor draws a take. No file is touched.",
+    note: "Starred files and the folder each picker tab opens on. Original files are unchanged.",
     held: (kept) => kept.picker ?? 0,
-    remove: async () => { await clearPickerPrefs(); forgetLayout(); },
+    remove: () => clearPickerPrefs(),
   },
   {
     id: "loras",
-    group: "This browser",
+    group: "User preferences",
     name: "LoRA notes",
     note: "Stars, pinned versions, and the strength and trigger words each file "
         + "was last used at. The LoRAs themselves stay on the disk.",
     held: (kept) => kept.loras ?? 0,
     remove: () => clearLoraPrefs(),
+  },
+  {
+    id: "layout",
+    group: "This browser",
+    name: "Workspace panel sizes",
+    note: "Fullscreen, file browser and Agent panel sizes saved in this browser.",
+    held: (kept) => kept.layout ?? 0,
+    remove: () => forgetLayout(),
   },
   {
     id: "refiner",
@@ -429,26 +451,16 @@ const LORA_CARD_METADATA = [
     note: "Use same-stem .cm-info.json labels when available; otherwise show the file name and path." },
 ];
 
-const SEAM_HANDOFFS = [
-  { value: "frames", label: "Frames",
-    note: "The road every render took before: the tail is read off the decode "
-        + "and encoded again. Kept for a side-by-side on the same strip." },
-  { value: "latent", label: "Latent",
-    note: "The run is sliced off what the sampler made. Nothing is decoded and "
-        + "encoded again on the way, so the next shot starts from the picture "
-        + "the model actually drew." },
-  { value: "levelled", label: "Levelled latent",
-    note: "The same slice, pulled back to the first shot's tone and contrast "
-        + "before the model reads it. Each shot still drifts a little within "
-        + "itself, but the next one starts where the first did, so it stops "
-        + "stacking down the strip. The finished frames are not touched." },
-  { value: "masked", label: "Masked latent",
-    note: "The same slice, written into the next shot's own latent and held "
-        + "there while the rest is sampled: the model continues the frames it "
-        + "made rather than generating new ones under guidance. Measured to take "
-        + "the step out of the seam, and cheaper to sample; not yet measured with "
-        + "a turbo lead-in. Picture only; the sound crosses the seam as before." },
-];
+export const SEAM_HANDOFFS = VIDEO_HANDOFF_OPTIONS;
+
+export function seamExplanation(kind, { title, lines, restrictions = [] }) {
+  return el("aside", { class: "mmc-seam-explanation", "data-seam-help": kind,
+    role: "note", "aria-live": "polite", "aria-atomic": "true" }, [
+    el("div", { class: "mmc-seam-explanation-title", text: title }),
+    ...lines.map((text) => el("p", { class: "mmc-seam-explanation-line", text })),
+    ...restrictions.map((text) => restrictionNote(text)),
+  ]);
+}
 
 const PLAYBACK = [
   { value: true, label: "Plays itself",
@@ -510,17 +522,40 @@ const GROUPS = [
   { key: "rendering", label: "Rendering" },
   { key: "nodes", label: "Nodes" },
   { key: "interface", label: "Interface" },
+  { key: "agent", label: "Agent and Refiner" },
   // Last, and named for what it holds rather than for how it feels about it.
   // "Danger" would be a warning with nothing behind it yet — the gravity
   // belongs on the press, where the thing actually happens.
   { key: "data", label: "Stored data" },
 ];
+// Match the server's editable sections. Storage inventories only expose their
+// own file actions and never participate in a preferences reset.
+const RESETTABLE_SECTIONS = new Set([
+  "Video", "Renders", "Stills", "Seams", "New segment defaults", "Joint upscale",
+  "Seed Hunter", "Character sheets", "New loop cards",
+  "H3 sampling schedule", "H3 sparse video attention", "Passes", "Screens", "Node controls", "Preview",
+  "System monitor", "New pre-stage", "Language", "Appearance", "Workspace", "Models and instructions", "Reference cache",
+]);
+let settingsPageId = 0;
 
-
+function moveSettingsTab(event, index, tabs) {
+  let next;
+  const length = tabs.length;
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % length;
+  else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index + length - 1) % length;
+  else if (event.key === "Home") next = 0;
+  else if (event.key === "End") next = length - 1;
+  else return;
+  event.preventDefault();
+  event.stopPropagation();
+  tabs[next].click();
+  tabs[next].focus();
+}
 
 class SettingsPage {
-  constructor(resolve) {
+  constructor(resolve, owner) {
     this.resolve = resolve;
+    this.owner = owner;
     this.settings = null;   // until the server answers
     this.cache = null;      // what the reference cache is holding, once asked
     // What is stored, by row id, once the page has been read down to the
@@ -528,6 +563,11 @@ class SettingsPage {
     // and a page opened to change the video quality has no business doing that.
     this.kept = null;
     this.sweeping = false;  // the "remove everything" pass, while it runs
+    this.storage = null;
+    this.storageLoading = false;
+    this.storageBusy = false;
+    this.storageNote = null;
+    this.closed = false;
     // The DLSS 5 refiner's standing on this machine. Null until asked — the
     // answer hashes nothing, but it is a route, so it is asked once the page
     // has its settings and not before. `neuralBusy` names the press in flight
@@ -537,31 +577,54 @@ class SettingsPage {
     this.neuralNote = null;
     this.problem = null;
     this.group = GROUPS[0].key;
+    this.activeSections = new Map();
+    this.sections = [];
+    this.sectionLinks = [];
+    this.id = `mmc-settings-${++settingsPageId}`;
   }
 
   mount() {
-    this.page = el("div", { class: "mmc-set-page", onscroll: () => this.spy() });
-    this.links = GROUPS.map((group) => el("button", {
-      class: "mmc-set-ix",
-      "aria-current": group.key === this.group,
+    this.page = el("div", { class: "mmc-set-page", id: `${this.id}-panel`,
+      role: "tabpanel", tabindex: 0 });
+    this.links = GROUPS.map((group, index) => el("button", {
+      class: "mmc-set-ix", type: "button", id: `${this.id}-${group.key}`, role: "tab",
+      "aria-controls": `${this.id}-category`,
+      "aria-selected": group.key === this.group,
+      tabindex: group.key === this.group ? 0 : -1,
       text: t(group.label),
       onclick: () => this.show(group.key),
+      onkeydown: event => moveSettingsTab(event, index, this.links),
     }));
+    this.sectionIndex = el("div", { class: "mmc-set-section-index", role: "tablist", "aria-orientation": "vertical" });
+    this.sectionSelect = el("select", { class: "mmc-set-section-select", onchange: event => this.showSection(event.currentTarget.value) });
+    this.category = el("div", { class: "mmc-set-category", id: `${this.id}-category`, role: "tabpanel" }, [
+      el("div", { class: "mmc-set-section-rail" }, [this.sectionIndex, this.sectionSelect]),
+      this.page,
+    ]);
     // The problem line lives in the head: a page this long can have the
     // control that failed scrolled out of view, and a refusal that lands off
     // screen is a refusal nobody reads. The head is always there.
-    this.said = el("div", { class: "mmc-set-problem" });
+    this.said = el("div", { class: "mmc-set-problem", role: "status" });
+    this.defaultsButton = el("button", { class: "mmc-pill mmc-set-all-defaults", type: "button",
+      onclick: () => void this.restoreDefaults("all"),
+    }, [icon("rewind", 14), el("span")]);
     // No Done: every control has already written through by the time it is
     // released, so there is nothing for a press to finish — the ✕ closes.
-    this.modal = el("div", { class: "mmc-modal mmc-settings" }, [
+    this.modal = el("div", { class: "mmc-modal mmc-settings", role: "dialog", "aria-modal": "true",
+      "aria-labelledby": `${this.id}-title` }, [
       el("div", { class: "mmc-modal-head" }, [
-        el("span", { class: "mmc-set-title", text: t("Settings") }),
+        el("span", { class: "mmc-set-title", id: `${this.id}-title`, text: t("Settings") }),
         this.said,
-        el("button", { class: "mmc-close", text: "✕", title: t("Close"), onclick: () => this.close() }),
+        el("button", { class: "mmc-close", type: "button", text: "✕", title: t("Close"),
+          "aria-label": t("Close"), onclick: () => this.close() }),
       ]),
       el("div", { class: "mmc-set-body" }, [
-        el("nav", { class: "mmc-set-index", "aria-label": t("Sections") }, this.links),
-        this.page,
+        el("div", { class: "mmc-set-rail" }, [
+          el("div", { class: "mmc-set-index", role: "tablist", "aria-orientation": "vertical",
+            "aria-label": t("Settings categories") }, this.links),
+          this.defaultsButton,
+        ]),
+        this.category,
       ]),
     ]);
     this.modal.style.position = "relative";
@@ -572,16 +635,23 @@ class SettingsPage {
     }, [this.modal]);
 
     this.unmount = mountOverlay(this.overlay, () => this.close());
+    this.onSharedSettings = (event) => {
+      if (!this.settings || !event.detail) return;
+      if (this.settings === event.detail) return;
+      this.settings = event.detail;
+      if (!this.modelSettingsClose) this.render();
+    };
+    document.addEventListener("continuity-settings-changed", this.onSharedSettings);
     this.render();
     this.load();
   }
 
   async load() {
     try {
-      this.settings = await loadSettings();
-      noteSettings(this.settings);
+      noteSettings(await loadSettings());
+      this.settings = currentSettings();
     } catch (error) {
-      this.problem = t("Could not read the settings — {error}", { error: error.message });
+      this.problem = error;
     }
     this.render();
     // Separately, and never fatally: how much disk the reference cache is
@@ -599,7 +669,7 @@ class SettingsPage {
     try {
       this.cache = await clearLatentCache();
     } catch (error) {
-      this.problem = t("Not cleared — {error}", { error: error.message });
+      this.problem = { error, action: "Could not clear the cache." };
     }
     this.render();
   }
@@ -612,63 +682,67 @@ class SettingsPage {
    * must not be left on screen looking chosen.
    */
   async set(patch) {
-    const previous = this.settings;
-    this.settings = { ...this.settings, ...patch };
     this.problem = null;
-    // Through the cache on the way out as well as on the way back, which is the
-    // deal patchSettings already has: one of these settings is drawn by the
-    // stylesheet rather than by this page (the text scale, applied out of
-    // noteSettings), and a control whose effect waits for a round trip is a
-    // control that feels broken on a slow one. The reply below overwrites this
-    // with what was actually stored, and a refusal puts `previous` back.
-    noteSettings(this.settings);
+    const request = saveSettings(patch);
+    if (this.settings !== currentSettings()) {
+      this.settings = currentSettings();
+      this.render();
+    }
+    try {
+      await request;
+    } catch (error) {
+      this.problem = error;
+    }
+    this.settings = currentSettings();
+    this.render();
+  }
+
+  async restoreDefaults(section) {
+    if (!this.settings || this.restoringDefaults || this.sweeping || this.storageBusy) return;
+    this.restoringDefaults = true;
+    this.problem = null;
     this.render();
     try {
-      this.settings = await saveSettings(patch);
-      // The bodies read some of these (the shift pills' visibility) off the
-      // cache in api.js, so what the server actually stored goes there too.
-      noteSettings(this.settings);
+      this.settings = await restoreSettingsPreferences(section);
+      if (section === "all" || section === "Workspace") {
+        forgetLayout();
+        if (this.kept) this.kept.layout = layoutPrefsHeld();
+      }
+      if (section === "all" || section === "Passes") {
+        this.neural = null;
+        this.neuralNote = null;
+      }
     } catch (error) {
-      this.settings = previous;
-      noteSettings(previous);
-      this.problem = t("Not saved — {error}", { error: error.message });
+      this.problem = error;
+    } finally {
+      this.restoringDefaults = false;
+      if (!this.closed) {
+        this.render();
+        if (section === "all") this.defaultsButton.focus();
+        else if (this.page.contains(document.activeElement) || document.activeElement === document.body) {
+          Array.from(this.page.querySelectorAll(".mmc-set-section-defaults"))
+            .find(button => button.dataset.section === section)?.focus();
+        }
+      }
     }
-    this.render();
   }
 
-  /** The index's press: scroll the group to the top of the page. */
+  /** Show only the selected category; inventory counts are read on first entry. */
   show(key) {
-    this.arrive(key);
-    this.page.querySelector(`.mmc-set-group[data-group="${key}"]`)
-      ?.scrollIntoView({ block: "start", behavior: "smooth" });
-  }
-
-  /**
-   * Which group the page is scrolled to, off the scroll position. The last
-   * heading at or above the top edge is the one being read; the index follows
-   * it, and reaching the inventory is what triggers the count.
-   */
-  spy() {
-    const top = this.page.scrollTop + this.page.clientHeight * 0.3;
-    let current = GROUPS[0].key;
-    for (const group of this.page.querySelectorAll(".mmc-set-group")) {
-      if (group.offsetTop <= top) current = group.dataset.group;
+    if (!GROUPS.some((group) => group.key === key)) return;
+    const changed = this.group !== key;
+    if (changed) {
+      this.disarm();
+      this.modelSettingsClose?.();
     }
-    // The bottom of the page is the last group whether or not its heading has
-    // reached the line: a short inventory under a long page would otherwise
-    // never be "current".
-    if (this.page.scrollTop + this.page.clientHeight >= this.page.scrollHeight - 2) {
-      current = GROUPS[GROUPS.length - 1].key;
-    }
-    this.arrive(current);
-  }
-
-  arrive(key) {
-    if (key === "data" && this.kept === null) this.takeStock();
-    if (key === this.group) return;
     this.group = key;
-    for (const [index, group] of GROUPS.entries()) {
-      this.links[index].setAttribute("aria-current", String(group.key === key));
+    if (key === "data" && this.kept === null) this.takeStock();
+    if (key === "data" && !this.storage && !this.storageLoading) this.loadStorage();
+    if (key === "data" && !this.exactCache && !this.exactCacheLoading) void this.refreshExactCache();
+    this.render();
+    if (changed) {
+      this.page.scrollTop = 0;
+      if (this.settings) revealContent(this.page);
     }
   }
 
@@ -691,7 +765,8 @@ class SettingsPage {
     ]);
     this.kept = {
       presets,
-      picker: picker + layoutPrefsHeld(),
+      picker,
+      layout: layoutPrefsHeld(),
       loras,
       refiner: refinerStored(),
       cacheBytes: Number(this.cache?.bytes ?? 0),
@@ -701,6 +776,13 @@ class SettingsPage {
   }
 
   close() {
+    if (this.closed) return;
+    this.closed = true;
+    this.modelSettingsClose?.();
+    this.agentData?.close();
+    this.closeCacheConfirm?.();
+    clearTimeout(this.armTimer);
+    document.removeEventListener("continuity-settings-changed", this.onSharedSettings);
     this.unmount();
     this.resolve();
   }
@@ -711,25 +793,91 @@ class SettingsPage {
     // The inventory can be counted off an unmounted page (the tests do), and
     // there is nothing to draw it on then.
     if (!this.page) return;
-    this.said.textContent = this.problem ?? "";
+    this.modal.querySelector(".mmc-set-title").textContent = t("Settings");
+    const close = this.modal.querySelector(".mmc-close");
+    close.setAttribute("title", t("Close"));
+    close.setAttribute("aria-label", t("Close"));
+    this.modal.querySelector(".mmc-set-index").setAttribute("aria-label", t("Settings categories"));
+    this.sectionIndex.setAttribute("aria-label", t("Settings sections"));
+    this.sectionSelect.setAttribute("aria-label", t("Settings sections"));
+    if (this.problem && typeof this.problem === "object") {
+      renderDiagnostic(this.said, this.problem.error ?? this.problem, {
+        action: this.problem.action ?? (this.settings ? "Could not save settings." : "Could not read settings."),
+      });
+    } else this.said.textContent = localizeDiagnostic(this.problem);
+    this.defaultsButton.lastElementChild.textContent = t("Defaults");
+    this.defaultsButton.title = t("Restore all settings defaults");
+    this.defaultsButton.disabled = !this.settings || Boolean(this.restoringDefaults || this.sweeping || this.storageBusy);
+    this.category.setAttribute("aria-labelledby", `${this.id}-${this.group}`);
+    this.modal.dataset.page = this.group;
+    for (const [index, group] of GROUPS.entries()) {
+      const selected = group.key === this.group;
+      this.links[index].textContent = t(group.label);
+      this.links[index].setAttribute("aria-selected", String(selected));
+      this.links[index].tabIndex = selected ? 0 : -1;
+    }
     if (!this.settings) {
-      this.page.replaceChildren(el("div", { class: "mmc-set-wait", text: this.problem ?? t("Reading settings…") }));
+      this.category.classList.add("is-loading");
+      this.page.replaceChildren(el("div", { class: "mmc-set-wait", text: this.problem == null ? t("Reading settings…") : this.said.textContent }));
       return;
     }
+    this.category.classList.remove("is-loading");
     if (this.neural === null && !this.neuralBusy) this.loadNeural();
-    // The page is rebuilt whole on every change, and a scroller emptied for an
-    // instant forgets where it was: a press halfway down the page threw the
-    // reader back to the top of its group. Where it was is put back.
+    const cards = {
+      output: () => [this.qualityCard(), ...this.folderCards()],
+      rendering: () => [this.seamsCard(), this.seamDefaultsCard(), this.loopDefaultsCard(), this.hunterDefaultsCard(),
+        this.jointUpscaleCard(), this.sheetDefaultsCard(), this.manualSigmasCard(), this.vsaCard(), this.passesCard(), this.screensCard()],
+      nodes: () => [this.nodesCard(), this.previewCard(), this.systemMonitorCard(), this.prestageDefaultsCard()],
+      interface: () => [this.languageCard(), this.interfaceCard(), this.workspaceCard()],
+      agent: () => this.agentCards(),
+      data: () => this.storedCards(),
+    };
+    const available = cards[this.group]();
+    const sections = available.map(card => card.dataset.settingsSection);
+    const remembered = this.activeSections.get(this.group);
+    const current = sections.includes(remembered) ? remembered : sections[0];
+    this.activeSections.set(this.group, current);
+    this.paintSections(sections, current);
     const top = this.page.scrollTop;
-    this.page.replaceChildren(
-      this.groupBlock("output", [this.qualityCard(), ...this.folderCards()]),
-      this.groupBlock("rendering", [this.seamsCard(), this.passesCard(), this.screensCard(),
-                                    this.cacheCard()]),
-      this.groupBlock("nodes", [this.nodesCard()]),
-      this.groupBlock("interface", [this.interfaceCard()]),
-      this.groupBlock("data", this.storedCards()),
-    );
+    this.page.replaceChildren(this.groupBlock(this.group, [available[sections.indexOf(current)]]));
     this.page.scrollTop = top;
+  }
+
+  paintSections(sections, current) {
+    if (sections.length !== this.sections.length || sections.some((title, index) => title !== this.sections[index])) {
+      this.sections = sections;
+      this.sectionLinks = sections.map((title, index) => el("button", {
+        class: "mmc-set-section-link", type: "button", role: "tab", id: `${this.id}-section-${index}`,
+        "aria-controls": this.page.id, onclick: () => this.showSection(title),
+        onkeydown: event => moveSettingsTab(event, index, this.sectionLinks),
+      }));
+      this.sectionIndex.replaceChildren(...this.sectionLinks);
+      this.sectionOptions = sections.map(title => el("option", { value: title }));
+      this.sectionSelect.replaceChildren(...this.sectionOptions);
+    }
+    this.sectionLinks.forEach((link, index) => {
+      const title = sections[index];
+      const selected = title === current;
+      const label = t(title);
+      if (link.textContent !== label) {
+        link.textContent = label;
+        this.sectionOptions[index].textContent = label;
+      }
+      link.setAttribute("aria-selected", String(selected));
+      link.tabIndex = selected ? 0 : -1;
+    });
+    this.sectionSelect.value = current;
+    this.page.setAttribute("aria-labelledby", this.sectionLinks[sections.indexOf(current)].id);
+  }
+
+  showSection(title) {
+    if (!this.sections.includes(title) || title === this.activeSections.get(this.group)) return;
+    this.disarm();
+    this.modelSettingsClose?.();
+    this.activeSections.set(this.group, title);
+    this.page.scrollTop = 0;
+    this.render();
+    revealContent(this.page);
   }
 
   // ---- output ---------------------------------------------------------------
@@ -787,42 +935,162 @@ class SettingsPage {
 
   // ---- rendering ------------------------------------------------------------
 
-  /**
-   * What a blended seam hands the next shot (issues #41, #46), and how many of
-   * a turbo render's opening steps run without the distillation. Both are per
-   * machine rather than per node because they are statements about how a seam
-   * is conditioned and how you use a distillation — the LoRA, the steps and
-   * the schedule are all still the workflow's. A `.json` shared with someone
-   * who leaves these at their defaults renders the defaults.
-   *
-   * The lead-in is an advanced control, so its row comes and goes with the
-   * switch in the Nodes group — except while it is set, which is the rule the
-   * pill follows too: a setting in force must be reachable from the page that
-   * holds it, or it is a number changing renders with nowhere to change it
-   * back.
-   */
+  hunterDefaultsCard() {
+    const settings = { ...HUNTER_DEFAULTS, ...this.settings.hunter_defaults };
+    const steps = (key, name) => this.row({ key: "hunter_defaults." + key, name,
+      ...this.stepper({ options: SAMPLING_STEP_OPTIONS, value: settings[key],
+        apply: value => this.set({ hunter_defaults: { [key]: value } }) }),
+    });
+    const choice = (key, name, values) => this.row({ key: "hunter_defaults." + key, name,
+      ...this.segment({ options: values.map(([value, label]) => ({ value, label })), value: settings[key],
+        apply: value => this.set({ hunter_defaults: { [key]: value } }) }),
+    });
+    const subhead = name => el("h3", { class: "mmc-set-subhead", text: t(name) });
+    return this.card("Seed Hunter", [
+      this.row({ key: "hunter_defaults.recommended", name: "Recommended steps",
+        control: el("div", { class: "mmc-set-seg-row", role: "group", "aria-label": t("Recommended steps") },
+          HUNTER_STEP_PRESETS.map(([name, preview, final]) =>
+            el("button", { type: "button", class: "mmc-set-seg-opt",
+              "aria-pressed": settings.candidate_steps === preview && settings.final_steps === final,
+              text: t("{name} · {preview} / {final}", { name: t(name), preview, final }),
+              onclick: () => this.set({ hunter_defaults: { candidate_steps: preview, final_steps: final } }),
+            }))),
+      }),
+      subhead("Candidate generation"),
+      choice("count", "Candidates", HUNTER_COUNTS.map(value => [value, String(value)])),
+      choice("short_edge", "Preview resolution", HUNTER_RESOLUTIONS),
+      steps("candidate_steps", "Steps per candidate"),
+      subhead("Finalization"),
+      steps("final_steps", "Finalization steps"),
+      choice("final_audio_mode", "Final audio", HUNTER_AUDIO),
+    ], "These defaults start new hunts. Each card can override the values before it queues work.");
+  }
+
+  sheetDefaultsCard() {
+    const settings = this.settings.sheet_defaults ?? {};
+    return this.card("Character sheets", [
+      this.row({ key: "sheet_defaults.megapixels", name: "Sheet resolution",
+        ...this.segment({ value: settings.megapixels ?? 16,
+          options: [4, 8, 16].map(value => ({ value, label: value + " MP" })),
+          apply: value => this.set({ sheet_defaults: { megapixels: value } }) }),
+      }),
+      this.row({ key: "sheet_defaults.steps", name: "Sampling steps",
+        ...this.stepper({ options: SAMPLING_STEP_OPTIONS, value: settings.steps ?? 8,
+          apply: value => this.set({ sheet_defaults: { steps: value } }) }),
+      }),
+    ], "These settings apply the first time you open a new character sheet.");
+  }
+
+  loopDefaultsCard() {
+    const settings = this.settings.loop_defaults ?? {};
+    return this.card("New loop cards", [
+      this.row({ key: "loop_defaults.prompt_mode", name: "Loop prompt mode",
+        ...this.segment({ value: settings.prompt_mode ?? "manual", options: [
+          { value: "manual", label: "Direct input" }, { value: "auto", label: "Auto" },
+        ], apply: value => this.set({ loop_defaults: { prompt_mode: value } }) }),
+      }),
+      this.row({ key: "loop_defaults.duration_s", name: "Direct input duration",
+        ...this.stepper({ value: settings.duration_s ?? 3, options: [1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 15].map(value => ({ value })),
+          shown: value => t("{seconds} s", { seconds: value }),
+          apply: value => this.set({ loop_defaults: { duration_s: value } }) }),
+      }),
+    ], "New loop cards start with these settings. Auto uses the timing calculated from the source clips.");
+  }
+
+  jointUpscaleCard() {
+    const config = this.settings.joint_upscale ?? {};
+    const adjust = (key, name, fallback, values, unit = "") => this.row({ key: "joint_upscale." + key, name,
+      ...this.stepper({ value: config[key] ?? fallback, options: values.map(value => ({ value })),
+        shown: value => String(value) + unit, apply: value => this.set({ joint_upscale: { [key]: value } }) }),
+    });
+    return this.card("Joint upscale", [
+      this.row({ key: "joint_capture", name: "Keep full latents for new H3 takes",
+        ...this.segment({ value: this.settings.joint_capture ?? true,
+          options: [{ value: false, label: "Off" }, { value: true, label: "On" }],
+          apply: value => this.set({ joint_capture: value }) }) }),
+      this.row({ key: "joint_upscale.scale", name: "Upscale factor",
+        ...this.segment({ value: config.scale ?? 2, options: [1.5, 2].map(value => ({ value, label: value + "×" })),
+          apply: value => this.set({ joint_upscale: { scale: value } }) }) }),
+      adjust("steps", "Upscale sampling steps", 6, [2, 4, 6, 8, 12, 16, 24, 32]),
+      adjust("denoise", "Upscale denoise strength", 0.2, [0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.75]),
+      adjust("window_seconds", "Sampling window length", 5,
+        [3, 5, 8, 10, 15, 30, 60].filter(value => value > (config.overlap_seconds ?? 1.25)), " s"),
+      adjust("overlap_seconds", "Window overlap length", 1.25,
+        [0.5, 1, 1.25, 2, 3, 5, 8].filter(value => value < (config.window_seconds ?? 5)), " s"),
+    ], "The entire video is upscaled in successive windows. A 5-second window processes the whole video from start to finish.");
+  }
+
+  manualSigmasCard() {
+    const enabled = this.settings.h3_manual_sigmas_enabled === true;
+    const fallback = "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0";
+    const read = (text) => {
+      const input = String(text).trim().replace(/^\[([\s\S]*)\]$/, "$1");
+      const values = input.split(/[\s,;]+/).filter(Boolean).map(Number);
+      const valid = values.length >= 2 && values.length <= 10001 && values.every((n, i) => Number.isFinite(n) && n >= 0
+        && (i === 0 || n < values[i - 1])) && values.at(-1) === 0;
+      return { values, valid };
+    };
+    const text = this.settings.h3_manual_sigmas ?? fallback;
+    const count = el("div", { class: "mmc-set-card-foot", role: "status" });
+    const showCount = (text) => {
+      const { values, valid } = read(text);
+      count.replaceChildren(valid
+        ? document.createTextNode(t("{count} steps · {values} sigma values", { count: values.length - 1, values: values.length }))
+        : restrictionNote(t("Enter decreasing nonnegative numbers, separated by commas, ending in 0.")));
+    };
+    const field = el("textarea", { class: "mmc-set-sigma-input", rows: 2, value: text,
+      "aria-label": t("Manual sigma values"), spellcheck: false,
+      style: { width: "100%", boxSizing: "border-box", resize: "vertical", minHeight: "64px", padding: "10px 12px" },
+      oninput: (event) => showCount(event.target.value),
+      onchange: (event) => this.set({ h3_manual_sigmas: event.target.value }),
+    });
+    showCount(text);
+    return this.card("H3 sampling schedule", [this.row({ key: "h3_manual_sigmas_enabled", name: "Manual sigmas",
+      ...this.segment({ options: [{ value: false, label: "Off" }, { value: true, label: "On" }], value: enabled,
+        apply: (value) => this.set({ h3_manual_sigmas_enabled: value }),
+      }), more: [field, count],
+    })], "On: this list replaces the scheduler and sets the step count to the number of intervals. Off: your list is kept and the scheduler is used again. Pika uses its own 6-step list when manual sigmas are off.");
+  }
+
+  vsaCard() {
+    return this.card("H3 sparse video attention", [vsaControls({
+      config: this.settings.h3_vsa,
+      details: this.settings.h3_vsa?.enabled || this.settings.advanced === true,
+      onChange: (next, change) => {
+        this.problem = null;
+        const update = persistVsa(next, change);
+        this.render();
+        return update;
+      },
+      onError: (error) => { this.problem = localizeDiagnostic(error); this.render(); },
+    }), vsaHelp()]);
+  }
+
+  /** New-card snapshots. Existing cards change only through their own controls. */
   seamsCard() {
-    const handoff = this.settings.seam_handoff || "latent";
+    const profile = S.seamPreferences({ seam_preferences: this.settings.seam_defaults });
+    const handoff = S.defaultSeamHandoff(profile, this.settings.seam_handoff);
     const leadIn = Number(this.settings.turbo_lead_in) || 0;
     const rows = [this.row({
-      key: "seam_handoff",
-      name: "Seam handoff",
-      hint: "What a blended seam hands the next shot.",
-      ...this.segment({
-        options: SEAM_HANDOFFS,
-        value: handoff,
-        also: "Every continued shot comes out a little brighter and harder than the "
-            + "one it continues, and the next seam is pinned on that, so it walks "
-            + "down a strip. Only blended seams between two generated shots; a seam "
-            + "off a clip or a face-passed shot reads the frames either way. Read "
-            + "when a render is queued.",
-        apply: (value) => this.set({ seam_handoff: value }),
+      key: "seam_defaults.video_handoff", name: "Default video handoff",
+      hint: "Copied only to new blank segments. Existing cards keep their own setting.",
+      ...this.segment({ options: SEAM_HANDOFFS.filter(row => row.value !== "clown"), value: handoff,
+        apply: (value) => this.set({ seam_defaults: { video_handoff: value } }),
+      }),
+    }), this.row({
+      key: "seam_defaults.join_match", name: "Boundary tone correction · beta",
+      ...this.segment({ options: TONE_OPTIONS, value: profile.join_match,
+        apply: (value) => this.set({ seam_defaults: { join_match: value } }),
+      }),
+    }), this.row({
+      key: "seam_defaults.level_lock", name: "Level Lock for new joins",
+      ...this.segment({ options: [{ value: "auto", label: "Auto" }, { value: "off", label: "Off" }],
+        value: this.settings.seam_defaults?.level_lock ?? "auto",
+        apply: value => this.set({ seam_defaults: { level_lock: value } }),
       }),
     })];
     if (this.settings.advanced === true || leadIn > 0) {
-      rows.push(this.row({
-        key: "turbo_lead_in",
-        name: "Turbo lead-in",
+      rows.push(this.row({ key: "turbo_lead_in", name: "Turbo lead-in",
         hint: "Opening steps with the turbo LoRA held off.",
         ...this.segment({
           options: LEAD_IN.map((row) => ({ value: row.steps, label: row.label, note: row.note })),
@@ -832,9 +1100,56 @@ class SettingsPage {
               + "distillation merged into its weights has none to hold off.",
           apply: (value) => this.set({ turbo_lead_in: value }),
         }),
+        restriction: leadIn > 0 ? t("Turbo lead-in needs an active turbo adapter and more sampling steps than the lead-in. Pika sampling does not use it.") : null,
       }));
     }
-    return this.card("Seams", rows);
+    rows.push(seamExplanation("video", videoSeamHelp(handoff, profile.join_match)));
+    const card = this.card("Seams", rows, "Copied only to new blank segments. Existing cards keep their own setting.");
+    card.dataset.seamGroup = "video";
+    return card;
+  }
+
+  seamDefaultsCard() {
+    const profile = S.seamPreferences({ seam_preferences: this.settings.seam_defaults });
+    const write = (key, value) => this.set({ seam_defaults: { [key]: value } });
+    const help = seamExplanation("audio", audioSeamHelp(profile.audio_handoff,
+      profile.audio_frames, profile.diagnostics));
+    const duration = this.segment({ options: AUDIO_WINDOW_OPTIONS,
+      value: profile.audio_frames > 0,
+      apply: (value) => write("audio_frames", value ? 18 : 0),
+    });
+    const output = el("output", { text: profile.audio_frames
+      ? t("{frames} frames", { frames: profile.audio_frames }) : t("Follow video blend") });
+    const slider = el("input", { type: "range", min: 1, max: 96, step: 1,
+      value: profile.audio_frames || 18, disabled: !profile.audio_frames,
+      "aria-label": t("Default audio context length"),
+      oninput: (event) => {
+        const frames = Number(event.target.value);
+        output.textContent = t("{frames} frames", { frames });
+        help.replaceChildren(...seamExplanation("audio", audioSeamHelp(profile.audio_handoff,
+          frames, profile.diagnostics)).childNodes);
+      },
+      onchange: (event) => write("audio_frames", Number(event.target.value)),
+    });
+    const card = this.card("New segment defaults", [
+      this.row({ key: "seam_defaults.audio_handoff", name: "Audio handoff",
+        ...this.segment({ options: AUDIO_HANDOFF_OPTIONS, value: profile.audio_handoff,
+          apply: (value) => write("audio_handoff", value),
+        }),
+      }),
+      this.row({ key: "seam_defaults.audio_frames", name: "Audio context length",
+        control: el("div", { class: "mmc-set-seam-window" }, [duration.control,
+          el("label", { class: "mmc-set-seam-window-slider" }, [slider, output])]),
+        aside: "A separate audio window changes the amount of referenced sound without changing the video blend or its aligned end time.",
+      }),
+      this.row({ key: "seam_defaults.diagnostics", name: "Seam diagnostics",
+        ...this.segment({ options: DIAGNOSTIC_OPTIONS, value: profile.diagnostics,
+          apply: (value) => write("diagnostics", value),
+        }),
+      }), help,
+    ], "Only new blank segments copy these values. Existing cards keep their settings until you choose Apply defaults in that card's seam settings.");
+    card.dataset.seamGroup = "audio";
+    return card;
   }
 
   /**
@@ -973,11 +1288,11 @@ class SettingsPage {
     // The standing in two words beside the field, the whole of it on hover.
     const standing = state === null
       ? el("span", { class: "mmc-neural-line", text: t("Asking…") })
-      : el("span", { class: `mmc-neural-line${state.weights ? " ok" : ""}`,
-                     text: state.weights
-            ? t("Weights extracted, in {folder}/{file}.", { folder: state.folder, file: state.weights_file })
-            : t("Not extracted yet. They come out of your own {dll} (file version {version}) below.",
-                { dll: state.dll_name, version: state.dll_version }) });
+      : state.weights
+        ? el("span", { class: "mmc-neural-line ok", text: t("Weights extracted, in {folder}/{file}.",
+            { folder: state.folder, file: state.weights_file }) })
+        : restrictionNote(t("Not extracted yet. They come out of your own {dll} (file version {version}) below.",
+            { dll: state.dll_name, version: state.dll_version }));
 
     // The box is not re-rendered while it is typed in — that would drop the
     // caret — so the Check button's readiness is flipped by hand on input
@@ -1001,18 +1316,17 @@ class SettingsPage {
     });
 
     const verdict = checked
-      ? el("div", { class: `mmc-neural-verdict${checked.supported ? " ok" : " bad"}` }, [
-          el("span", { text: checked.verified
+      ? checked.supported
+        ? el("div", { class: "mmc-neural-verdict ok", text: checked.verified
             ? t("This is the build upstream verified ({version}).", { version: state.dll_version })
-            : checked.supported
-              ? t("Usable: {reason}", { reason: checked.reason })
-              : t(checked.reason ?? "Not the supported build.") }),
-        ])
+            : t("Usable: {reason}", { reason: localizeDiagnostic(checked.reason) }) })
+        : restrictionNote(localizeDiagnostic(checked.reason ?? "Not the supported build."))
       : null;
 
     const note = this.neuralNote
-      ? el("div", { class: `mmc-neural-verdict${this.neuralNote.ok ? " ok" : " bad"}`,
-                    text: this.neuralNote.text })
+      ? this.neuralNote.ok
+        ? el("div", { class: "mmc-neural-verdict ok", text: this.neuralNote.text })
+        : restrictionNote(localizeDiagnostic(this.neuralNote.text))
       : null;
 
     // One press: Check until the file at the path is known to be the right
@@ -1163,6 +1477,7 @@ class SettingsPage {
               : null,
           apply: (value) => this.set({ latent_cache_days: value }),
         }),
+        restriction: gb <= 0 ? t("Disk caching is off; the expiration period has no effect.") : null,
       }));
       const over = gb > 0 ? held - gb * 1024 * 1024 * 1024 : 0;
       const bound = this.stepper({
@@ -1213,9 +1528,7 @@ class SettingsPage {
    * actually looked at rather than the override node's 1024.
    */
   nodesCard() {
-    const px = Number(this.settings.preview_max_px ?? 640);
-    const quality = Number(this.settings.preview_quality ?? 80);
-    return this.card("Nodes", [
+    return this.card("Node controls", [
       this.row({
         key: "advanced",
         name: "Advanced controls",
@@ -1238,6 +1551,13 @@ class SettingsPage {
           apply: (value) => this.set({ show_shift_pills: value }),
         }),
       }),
+    ]);
+  }
+
+  previewCard() {
+    const px = Number(this.settings.preview_max_px ?? 640);
+    const quality = Number(this.settings.preview_quality ?? 80);
+    return this.card("Preview", [
       this.row({
         key: "autoplay_previews",
         name: "Preview playback",
@@ -1258,6 +1578,31 @@ class SettingsPage {
         }),
       }),
       this.row({
+        key: "timeline_card_density",
+        name: "Timeline card size",
+        ...this.segment({
+          options: [
+            { value: "full", label: "Always large" },
+            { value: "hover", label: "Expand on hover" },
+            { value: "manual", label: "Expand with button" },
+          ],
+          value: this.settings.timeline_card_density ?? "full",
+          apply: value => this.set({ timeline_card_density: value }),
+        }),
+      }),
+      this.row({
+        key: "timeline_header_visibility",
+        name: "Timeline header visibility",
+        ...this.segment({
+          options: [
+            { value: "always", label: "Always expanded" },
+            { value: "hover", label: "Expand on pointer approach" },
+          ],
+          value: this.settings.timeline_header_visibility ?? "hover",
+          apply: value => this.set({ timeline_header_visibility: value }),
+        }),
+      }),
+      this.row({
         key: "preview_max_px",
         name: "Step preview size",
         hint: "Long edge of the frame sent each step.",
@@ -1270,7 +1615,7 @@ class SettingsPage {
           also: "It is a whole clip, re-encoded and sent every step, and a websocket "
               + "behind a proxy has a frame limit: a frame past it takes the "
               + "connection down mid-render rather than arriving late. Read when a "
-              + "render is queued; only KJNodes' preview override draws it.",
+              + "render is queued, by KJNodes' preview override or by the pack's own.",
           said: () => px > 768
             ? t("Larger than any box that shows it. Costs an encode and the bytes every step.")
             : px < 384
@@ -1278,6 +1623,7 @@ class SettingsPage {
               : t("The long edge. The box that shows it is a node face, or the fullscreen dock."),
           apply: (value) => this.set({ preview_max_px: value }),
         }),
+        restriction: px > 768 ? t("A step preview that exceeds the proxy's message limit can disconnect the live preview. Lower the size if this happens.") : null,
       }),
       this.row({
         key: "preview_quality",
@@ -1297,7 +1643,49 @@ class SettingsPage {
     ]);
   }
 
+  systemMonitorCard() {
+    const monitor = { ...SYSTEM_MONITOR_DEFAULTS, ...this.settings.system_monitor };
+    const choice = (key, name, options) => this.row({
+      key: "system_monitor." + key, name,
+      ...this.segment({
+        options, value: monitor[key],
+        apply: value => this.set({ system_monitor: { [key]: value } }),
+      }),
+    });
+    const toggles = [{ value: false, label: "Off" }, { value: true, label: "On" }];
+    return this.card("System monitor", [
+      choice("enabled", "Show system monitor", toggles),
+      choice("style", "System monitor style", [
+        { value: "bars", label: "Bars and numbers" },
+        { value: "numbers", label: "Numbers only" },
+      ]),
+      choice("interval", "Refresh interval", SYSTEM_MONITOR_INTERVALS.map(value => ({
+        value, label: t("{seconds} sec", { seconds: value }),
+      }))),
+      ...SYSTEM_MONITOR_FIELDS.map(([key, label]) => choice(key, label, toggles)),
+    ], "Refreshes while the fullscreen preview is visible.");
+  }
+
   // ---- interface ------------------------------------------------------------
+
+  languageCard() {
+    const language = UI_LOCALES.some((entry) => entry.id === this.settings.ui_locale)
+      ? this.settings.ui_locale : "auto";
+    const card = this.card("Language", [this.row({
+      key: "ui_locale", name: "UI language",
+      aside: "Follow system uses ComfyUI's locale or the browser language. Reopen other views to refresh their labels.",
+      control: el("div", { class: "mmc-set-seg" }, [
+        el("div", { class: "mmc-set-seg-row", role: "group", "aria-label": t("UI language") },
+          UI_LOCALES.map((entry) => el("button", {
+            type: "button", class: "mmc-set-seg-opt", "data-ui-locale": entry.id,
+            "aria-pressed": entry.id === language,
+            onclick: () => entry.id !== language && this.set({ ui_locale: entry.id }),
+          }, [el("span", { class: "mmc-set-seg-in", text: entry.id === "auto" ? t(entry.label) : entry.label })]))),
+      ]),
+    })], "This node only. Prompt text and generation languages stay unchanged.");
+    card.classList.add("mmc-set-language");
+    return card;
+  }
 
   /**
    * How the pack is drawn: how large its text is, which palette it wears, and
@@ -1329,7 +1717,7 @@ class SettingsPage {
     const theme = this.settings.theme === "dark" ? "dark" : "follow";
     const lift = Number(this.settings.surface_lift) || 1;
     const percent = (value) => `${Math.round(value * 100)}%`;
-    return this.card("Interface", [
+    return this.card("Appearance", [
       this.row({
         key: "lora_skip_metadata",
         name: "Skip model metadata in LoRA cards",
@@ -1378,6 +1766,97 @@ class SettingsPage {
           apply: (value) => this.set({ surface_lift: value }),
         }),
       }),
+      this.row({
+        key: "prompt_accent", name: "Prompt section colour",
+        aside: "Only prompt headers and their outer outlines, including What the model reads. Input borders and inner dividers stay unchanged.",
+        control: this.promptAccentControl(),
+      }),
+    ]);
+  }
+
+  workspaceCard() {
+    return this.card("Workspace", [
+      this.row({ key: "whole_preview_initial", name: "Open whole preview with",
+        ...this.segment({ options: [{ value: "saved", label: "Matching saved video" }, { value: "quick", label: "Ready clips in sequence" }],
+          value: this.settings.whole_preview_initial ?? "saved", apply: value => this.set({ whole_preview_initial: value }),
+        }),
+      }),
+      this.row({ key: "panel_layout", name: "Workspace panel sizes",
+        hint: "Applies when you reopen a panel.",
+        control: el("button", { class: "mmc-pill", type: "button", text: t("Reset"), disabled: !layoutPrefsHeld(),
+          onclick: () => {
+            forgetLayout();
+            if (this.kept) this.kept.layout = layoutPrefsHeld();
+            this.render();
+          } }),
+      }),
+    ]);
+  }
+
+  prestageDefaultsCard() {
+    const current = this.settings.prestage_default_arch;
+    const arches = Object.keys(STILL_ARCHES);
+    const select = el("select", { class: "mmc-project-field", "aria-label": t("Starting model"),
+      onchange: event => this.set({ prestage_default_arch: event.target.value || null }),
+    }, [el("option", { value: "", text: t("Default · {model}", { model: stillFamily(DEFAULT_STILL_ARCH).label }) }),
+      ...arches.filter(arch => arch !== DEFAULT_STILL_ARCH).map(arch => el("option", { value: arch, text: stillFamily(arch).label }))]);
+    select.value = arches.includes(current) && current !== DEFAULT_STILL_ARCH ? current : "";
+    return this.card("New pre-stage", [this.row({ key: "prestage_default_arch", name: "Starting model", control: select })]);
+  }
+
+  agentCards() {
+    this.agentData ??= new AgentSettingsData({ initialProjectId: this.owner?.session?.current?.id,
+      settleProject: id => this.owner?.session?.current?.id === id ? this.owner.settle() : undefined,
+    });
+    const modelButton = (label, editor) => el("button", { type: "button", class: "mmc-pill", text: t(label),
+      onclick: event => {
+        this.modelSettingsClose?.();
+        this.modelSettingsClose = openModelSettings(event.currentTarget, () => {}, undefined, () => {
+          this.modelSettingsClose = null;
+          if (!this.closed) this.render();
+        }, { promptEditor: editor });
+      } });
+    const profile = agentSettings();
+    const reset = el("button", { type: "button", class: "mmc-pill", text: t("Reset Refiner choices"),
+      onclick: async () => {
+        if (!reset.classList.contains("armed")) {
+          this.disarm();
+          reset.classList.add("armed");
+          reset.textContent = t("Confirm reset");
+          this.armTimer = setTimeout(() => this.render(), 5000);
+          return;
+        }
+        this.disarm();
+        reset.disabled = true;
+        try { await resetRefinerChoices(); }
+        catch (error) { this.problem = t("Not saved — {error}", { error: localizeDiagnostic(error) }); }
+        if (!this.closed) this.render();
+      } });
+    const models = this.card("Models and instructions", [
+      this.row({ key: "agent_model", name: "Agent", hint: "Uses the built-in Agent instructions.",
+        control: modelButton("Agent model settings", true) }),
+      this.row({ key: "refiner_model", name: "Refiner", hint: "Choose the refiner model, templates and skills.",
+        control: el("div", { class: "mmc-storage-actions" }, [modelButton("Refiner settings", false), reset]) }),
+      ...(profile.backend !== "chatgpt" ? [this.row({ key: "refiner.promptReplyTokens", name: "Agent reply limit",
+        hint: "Maximum reply tokens for local and server models.",
+        ...this.segment({ options: [2048, 4096, 6144, 8192].map(value => ({ value, label: String(value) })),
+          value: profile.replyTokens, apply: promptReplyTokens => saveRefiner({ promptReplyTokens }),
+        }),
+      })] : []),
+    ]);
+    return [models, this.agentData.render("agent"), this.agentData.render("refine")];
+  }
+
+  promptAccentControl() {
+    const selected = PROMPT_ACCENTS.find((entry) => entry.id === this.settings.prompt_accent) ?? PROMPT_ACCENTS[0];
+    return el("div", { class: "mmc-set-prompt-colours" }, [
+      el("div", { class: "mmc-set-prompt-swatches", role: "group", "aria-label": t("Prompt section colour") },
+        PROMPT_ACCENTS.map((entry) => el("button", {
+          type: "button", class: "mmc-set-prompt-swatch", "data-prompt-accent": entry.id,
+          "aria-label": t(entry.label), title: t(entry.label), "aria-pressed": entry.id === selected.id,
+          style: { "--swatch": entry.colour }, onclick: () => this.set({ prompt_accent: entry.id }),
+        }, [el("span", { class: "mmc-set-prompt-check", "aria-hidden": true, text: "✓" })]))),
+      el("span", { class: "mmc-set-prompt-colour-name", text: t(selected.label) }),
     ]);
   }
 
@@ -1443,7 +1922,7 @@ class SettingsPage {
     });
     const problem = el("div", { class: "mmc-out-problem" });
     const example = el("span", { class: "mmc-out-ghost" });
-    const root = el("span", { class: "mmc-out-ghost mmc-out-root", text: "output/" });
+    const root = el("span", { class: "mmc-out-ghost mmc-out-root", text: outputRootLabel() });
     /**
      * Back to the folder this family ships with.
      *
@@ -1586,10 +2065,7 @@ class SettingsPage {
       // stored or silently reverted — nothing has changed on disk yet, and the
       // line under it says what is wrong.
       if (error || prefix === this.settings[key]?.[family]) return;
-      // The whole block, not the one family: `set` patches the settings object
-      // shallowly, so sending `{h3: …}` alone would drop every other family's
-      // folder on the way through.
-      this.set({ [key]: { ...this.settings[key], [family]: prefix } });
+      this.set({ [key]: { [family]: prefix } });
     };
 
     /**
@@ -1645,7 +2121,7 @@ class SettingsPage {
         el("span", { class: "mmc-set-dest-name", text: title }),
         reset,
       ]),
-      // One line: ComfyUI's output folder ghosted before the path, the counter
+      // One line: The output folder ghosted before the path, the counter
       // and extension ghosted after it. Clicking the ghosts puts the caret in
       // the field, since they read as part of it.
       el("div", { class: "mmc-set-path", onclick: (event) => { if (event.target !== field) field.focus(); } },
@@ -1679,6 +2155,151 @@ class SettingsPage {
    * loses it: the library follows the ComfyUI user, the browser rows are this
    * browser's alone, and the machine rows are files on this disk.
    */
+  async loadStorage() {
+    if (this.storageLoading || this.closed) return;
+    this.storageLoading = true;
+    this.render();
+    try {
+      this.storage = await loadStorageLocation();
+      if (this.storage.error_code) this.storageNote = storageProblem({ code: this.storage.error_code });
+    } catch (error) {
+      this.problem = t("Could not read saved data location — {error}", { error: localizeDiagnostic(error) });
+    }
+    this.storageLoading = false;
+    if (!this.closed) this.render();
+  }
+
+  async storageAction(action) {
+    if (this.storageBusy || this.sweeping || this.closed) return;
+    this.storageBusy = true;
+    this.storageNote = null;
+    this.problem = null;
+    this.render();
+    try {
+      if (["node", "data", "projects"].includes(action)) {
+        await revealStorageLocation(action);
+      } else {
+        const chosen = action === "default" ? { root: null } : await chooseStorageLocation();
+        if (action !== "default" && !chosen.root) return;
+        this.storageNote = t("Moving saved data…");
+        if (!this.closed) this.render();
+        this.storage = await changeStorageLocation(chosen.root);
+        // The files were copied, not replaced with an empty library. Keep the
+        // active workflow and its editors; refresh only the storage inventory.
+        this.settings = await loadSettings();
+        noteSettings(this.settings);
+        this.cache = await loadLatentCache();
+        this.kept = null;
+        await this.takeStock();
+        this.storageNote = t("Saved data location updated.");
+      }
+    } catch (error) {
+      this.storageNote = null;
+      this.problem = ["node", "data", "projects"].includes(action)
+        ? t("Could not open the folder — {error}", { error: localizeDiagnostic(error) })
+        : t("Could not update saved data location — {error}", { error: localizeDiagnostic(error) });
+    } finally {
+      this.storageBusy = false;
+      if (!this.closed) this.render();
+    }
+  }
+
+  storageCard() {
+    const disabled = !this.storage || this.storageBusy || this.sweeping;
+    const button = (label, action, extra = false) => el("button", {
+      class: "mmc-pill", text: t(label), disabled: disabled || extra,
+      onclick: () => this.storageAction(action),
+    });
+    return this.card("Saved data location", [
+      el("div", { class: "mmc-storage-location" }, [
+        el("span", { class: "mmc-storage-caption", text: t("Current folder") }),
+        el("code", { class: "mmc-storage-path", text: this.storage?.root
+          ?? (this.storageLoading ? t("Reading storage location…") : "—") }),
+        el("div", { class: "mmc-storage-actions" }, [
+          button("Choose folder", "choose"),
+          button("Use default folder", "default", this.storage?.is_default),
+          button("Open data folder", "data"),
+          !this.storage && !this.storageLoading ? el("button", {
+            class: "mmc-pill", text: t("Retry"), onclick: () => this.loadStorage(),
+          }) : null,
+        ]),
+        el("div", { class: "mmc-storage-status", role: "status", "aria-live": "polite",
+          text: this.storageNote ?? "" }),
+      ]),
+      el("div", { class: "mmc-storage-location" }, [
+        el("span", { class: "mmc-storage-caption", text: t("Default projects folder") }),
+        el("code", { class: "mmc-storage-path", text: this.storage?.projects_root ?? "—" }),
+        el("div", { class: "mmc-storage-actions" }, [button("Open projects folder", "projects", !this.storage?.projects_available)]),
+      ]),
+    ], null, "Presets, chats, preferences and caches are stored here. Changing the folder copies and verifies existing data before switching. Original files are kept.",
+      null, button("Open node folder", "node"));
+  }
+
+  async refreshExactCache() {
+    if (this.closed || this.exactCacheLoading) return;
+    this.exactCacheLoading = true;
+    if (this.group === "data") this.render();
+    try { this.exactCache = await loadExactPreviewCache(); }
+    catch (error) { this.exactCache = null; this.exactCacheError = t(error.message); }
+    finally {
+      this.exactCacheLoading = false;
+      if (!this.closed && this.group === "data") this.render();
+    }
+  }
+
+  confirmExactCache() {
+    if (!this.exactCache?.count || this.closeCacheConfirm) return;
+    const { count, bytes, revision } = this.exactCache;
+    const title = t("Clear exact preview cache?");
+    const note = el("p", { class: "mmc-project-note", role: "status" });
+    let busy = false;
+    const close = () => {
+      if (busy) return;
+      this.closeCacheConfirm = null;
+      unmount();
+    };
+    const cancel = el("button", { type: "button", class: "mmc-pill", text: t("Cancel"), onclick: close });
+    const remove = el("button", { type: "button", class: "mmc-pill danger", text: t("Delete"), onclick: async () => {
+      if (busy) return;
+      busy = remove.disabled = cancel.disabled = true;
+      this.exactCacheError = null;
+      try { this.exactCache = await clearExactPreviewCache(revision); }
+      catch (error) {
+        this.exactCacheError = t(error.message);
+        await this.refreshExactCache();
+      } finally {
+        busy = false;
+        close();
+        if (!this.closed) this.render();
+      }
+    } });
+    note.textContent = t("Exported videos and take files are kept.");
+    const dialog = el("div", { class: "mmc-modal mmc-project-dialog", role: "alertdialog", "aria-label": title }, [
+      el("header", { class: "mmc-modal-head" }, [el("strong", { text: title })]),
+      el("div", { class: "mmc-project-dialog-content" }, [
+        el("p", { text: t("{count} files · {size}", { count, size: said(bytes) }) }), note,
+        el("div", { class: "mmc-project-actions" }, [cancel, remove]),
+      ]),
+    ]);
+    const overlay = el("div", { class: "mmc-overlay", onpointerdown: event => { if (event.target === overlay) close(); } }, [dialog]);
+    const unmount = mountOverlay(overlay, close);
+    this.closeCacheConfirm = close;
+    cancel.focus();
+  }
+
+  exactCacheCard() {
+    const count = this.exactCache?.count ?? 0;
+    const inventory = this.exactCache && t("{count} files · {size}", { count, size: said(this.exactCache.bytes) });
+    return this.card("Exact preview cache", [
+      this.row({ key: "exact_preview_cache", name: "Temporary assembled previews",
+        hint: inventory ?? t(this.exactCacheLoading ? "Counting…" : "Could not read exact preview files."),
+        control: el("button", { type: "button", class: "mmc-pill", text: t("Clear cache"), disabled: !count || this.exactCacheLoading,
+          onclick: () => this.confirmExactCache() }),
+      }),
+      this.exactCacheError ? el("p", { class: "mmc-project-note", role: "status", text: this.exactCacheError }) : null,
+    ].filter(Boolean), null, "Exported videos and take files are kept.");
+  }
+
   storedCards() {
     const groups = [];
     for (const row of STORED) {
@@ -1687,13 +2308,13 @@ class SettingsPage {
       else groups.push({ name: row.group, rows: [row] });
     }
     return [
+      this.storageCard(),
+      this.cacheCard(),
+      this.exactCacheCard(),
       ...groups.map(({ name, rows }) => this.card(GROUP_TITLE[name].title,
         rows.map((row) => this.storedRow(row)), null, GROUP_TITLE[name].note)),
       this.card("Start over", [this.sweepButton()], null,
-        "Every row above, in one press: the library, this browser's memory of "
-        + "how you work, and every setting back to default. Nothing here touches "
-        + "a render, a reference or a workflow — those are files, and this page "
-        + "does not delete files."),
+        "Clear the listed saved values and cached references. Workflows, source media and rendered videos stay unchanged."),
     ];
   }
 
@@ -1706,7 +2327,7 @@ class SettingsPage {
       : typeof kept === "number" ? String(kept) : kept === true ? "" : t(kept);
     const press = el("button", {
       class: "mmc-zone-go",
-      disabled: !this.kept || empty || this.sweeping ? true : undefined,
+      disabled: !this.kept || empty || this.sweeping || this.storageBusy ? true : undefined,
       text: t(row.press ?? "Remove"),
       onclick: () => this.armRow(row, press),
     });
@@ -1747,7 +2368,7 @@ class SettingsPage {
       : 0;
     const press = el("button", {
       class: "mmc-zone-go mmc-zone-all",
-      disabled: !this.kept || !standing || this.sweeping ? true : undefined,
+      disabled: !this.kept || !standing || this.sweeping || this.storageBusy ? true : undefined,
       text: this.sweeping ? t("Removing…")
         : !this.kept ? t("Counting…")
         : standing ? t("Remove everything")
@@ -1785,7 +2406,7 @@ class SettingsPage {
       try {
         await row.remove();
       } catch (error) {
-        failures.push(t("{name}: {error}", { name: t(row.name), error: error.message }));
+        failures.push(t("{name}: {error}", { name: t(row.name), error: localizeDiagnostic(error) }));
       }
     }
     this.sweeping = false;
@@ -1824,18 +2445,26 @@ class SettingsPage {
    * lives is what you need to know before throwing it away, and it is one fact
    * per card rather than one per row.
    */
-  card(title, rows, foot = null, desc = null, under = null) {
+  card(title, rows, foot = null, desc = null, under = null, headingAction = null) {
     // `under` is the folder every path in the card sits below — said once in
     // the head rather than once per field.
     // Where a store lives waits on the pointer, over the head: at rest the
     // inventory is a table, and a paragraph over every third of it is not.
-    return el("div", { class: "mmc-set-card" }, [
+    return el("div", { class: "mmc-set-card", "data-settings-section": title }, [
       ...(title ? [el("div", { class: "mmc-set-card-name", title: desc ? t(desc) : null }, [
         el("span", { text: t(title) }),
+        RESETTABLE_SECTIONS.has(title) ? el("button", {
+          class: "mmc-pill mmc-set-section-defaults", type: "button", "data-section": title,
+          title: t("Restore defaults for {section}", { section: t(title) }),
+          "aria-label": t("Restore defaults for {section}", { section: t(title) }),
+          disabled: Boolean(this.restoringDefaults || this.sweeping || this.storageBusy),
+          onclick: () => void this.restoreDefaults(title),
+        }, [icon("rewind", 13)]) : null,
         ...(under ? [el("span", { class: "mmc-set-card-under", text: under })] : []),
+        headingAction ? el("span", { class: "mmc-set-card-action" }, [headingAction]) : null,
       ])] : []),
       ...rows,
-      ...(foot ? [el("div", { class: "mmc-set-card-foot", text: foot })] : []),
+      ...(foot ? [el("div", { class: "mmc-set-card-foot", text: t(foot) })] : []),
     ]);
   }
 
@@ -1847,7 +2476,7 @@ class SettingsPage {
    * else. `key` is the setting's own name in the file, which is how the tests
    * find a row and how a reader of the DOM can tell which one it is.
    */
-  row({ key, name, hint = null, control, note = null, aside = null, reading = null, lead = null, more = [] }) {
+  row({ key, name, hint = null, control, note = null, aside = null, reading = null, lead = null, more = [], restriction = null }) {
     // Under the name: the number in force where there is one — crf 23, 112%
     // — and otherwise nothing. What a setting is for waits on the pointer.
     if (reading) { aside = [hint, aside].filter(Boolean).map((text) => t(text)).join(" "); hint = reading; }
@@ -1864,11 +2493,12 @@ class SettingsPage {
         : el("div", { class: "mmc-set-note" }, [note]))
       : null;
     return el("div", { class: "mmc-set-row", "data-key": key }, [
-      el("div", { class: "mmc-set-what", title: aside || null }, [
+      el("div", { class: "mmc-set-what", title: aside ? t(aside) : null }, [
         el("span", { class: "mmc-set-name", text: t(name) }),
       ]),
       el("div", { class: "mmc-set-ctl" }, [lead, control, hintBox]),
       noteBox,
+      restriction ? el("div", { class: "mmc-set-note" }, [restrictionNote(restriction)]) : null,
       ...more.map((extra) => el("div", { class: "mmc-set-more" }, [extra])),
     ]);
   }
@@ -1914,7 +2544,7 @@ class SettingsPage {
     ]);
     const note = said && (warn || report) ? el("span", { class: warn ? "over" : null, text: said() }) : null;
     const said_ = said && !(warn || report) ? said() : null;
-    return { control, note, aside: [also, said_].filter(Boolean).join(" "), reading: null };
+    return { control, note, aside: [also ? t(also) : null, said_].filter(Boolean).join(" "), reading: null };
   }
 
   segment({ options, value, apply, shown = null, unit = null, custom = () => t("Custom"),
@@ -1963,6 +2593,6 @@ class SettingsPage {
     // drawn under the row; an explanation is not.
     const note = said && (warn || report) ? el("span", { class: warn ? "over" : null, text: said() }) : null;
     const said_ = said && !(warn || report) ? said() : null;
-    return { control, note, aside: [also, said_].filter(Boolean).join(" "), reading: shown ? shown(value) : null };
+    return { control, note, aside: [also ? t(also) : null, said_].filter(Boolean).join(" "), reading: shown ? shown(value) : null };
   }
 }

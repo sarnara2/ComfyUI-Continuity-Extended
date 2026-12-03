@@ -24,8 +24,8 @@ import json
 
 from comfy_api.latest import io
 
-from ... import compile as compiler, lora, media, raylight
-from . import contextir, declare, encode as encoder, payload as payload_repair
+from ... import compile as compiler, lora, media, model_loading, raylight
+from . import clown, contextir, declare, encode as encoder, payload as payload_repair
 
 SEGMENT_NODE = declare.SEGMENT_NODE
 
@@ -118,8 +118,12 @@ class MiniMaxH3TimelineSegment(io.ComfyNode):
                 # not handed forward to be brightened and sharpened again.
                 io.Latent.Input("anchor_latent", optional=True,
                     tooltip="The first pass's sampler latent, whose tone a levelled seam is pulled back to."),
+                io.Latent.Input("keystone_latent", optional=True,
+                    tooltip="The first shot of the scene for Geiru quality hold."),
                 io.Audio.Input("prev_audio", optional=True,
                     tooltip="The tail of an earlier segment's soundtrack, when this segment's sound continues from it."),
+                io.Latent.Input("prev_audio_latent", optional=True,
+                    tooltip="The unchanged source AV latent for optional direct audio handoff; PCM remains the fallback."),
                 # The storyboard of earlier passes this segment is shown
                 # (`compile.STORYBOARD_HANDLE`), laid out by the render loop
                 # and cited as the last picture reference. Wired only where the
@@ -195,9 +199,9 @@ class MiniMaxH3TimelineSegment(io.ComfyNode):
                 model_fl2va=None, model_ref2va=None,
                 prev_image=None, prev_audio=None,
                 next_image=None, next_audio=None, hold_lora="",
-                prev_latent=None, anchor_latent=None,
+                prev_latent=None, anchor_latent=None, keystone_latent=None,
                 sampler_backend="", storyboard_image=None,
-                lora_loader="") -> io.NodeOutput:
+                lora_loader="", prev_audio_latent=None) -> io.NodeOutput:
         payload = _parse(segment_data)
         loader = LOADER_OF.get(lora_loader or "", "")
 
@@ -253,6 +257,11 @@ class MiniMaxH3TimelineSegment(io.ComfyNode):
         # Encoding still happens here. Distributed sound seams use public audio
         # guides because a local forward wrapper cannot reach Ray's workers.
         distributed = sampler_backend == raylight.RAYLIGHT
+        clown_seam = payload.get("seam_road") == "clown" and compiled.continues
+        if distributed and clown_seam:
+            raise ValueError("Clown seams need the local H3 model; they cannot run in Raylight workers.")
+        if clown_seam and compiled.guide is not None:
+            raise ValueError("Clown seams cannot use an H3 ControlNet guide on the same sampling pass.")
         model = lead = None
         if not distributed:
             model = {"fl2va": model_fl2va, "ref2va": model_ref2va}[compiled.checkpoint]
@@ -300,8 +309,10 @@ class MiniMaxH3TimelineSegment(io.ComfyNode):
                 # Only a blended seam: a classic one pins a single frame, and
                 # no single latent step is one frame on the (1,4,4,4,4) grid.
                 loaded[encoder.PREV_LATENT] = {"latent": prev_latent["samples"]}
-                if anchor_latent is not None:
+                if anchor_latent is not None and not clown_seam:
                     loaded[encoder.ANCHOR_LATENT] = {"latent": anchor_latent["samples"]}
+                if keystone_latent is not None:
+                    loaded[encoder.KEYSTONE_LATENT] = {"latent": keystone_latent["samples"]}
         if compiled.continues_audio:
             if prev_audio is None:
                 raise ValueError(
@@ -309,6 +320,8 @@ class MiniMaxH3TimelineSegment(io.ComfyNode):
                     "audio reached it — the Timeline node should have wired some."
                 )
             loaded[encoder.PREV_AUDIO] = {"audio": prev_audio}
+            if prev_audio_latent is not None and compiled.seam_audio_handoff == "latent":
+                loaded[encoder.PREV_AUDIO_LATENT] = {"latent": prev_audio_latent["samples"]}
         if compiled.ends_on:
             if next_image is None:
                 raise ValueError(
@@ -350,8 +363,15 @@ class MiniMaxH3TimelineSegment(io.ComfyNode):
             {"vae": vae_name, "audio_vae": audio_vae_name},
             sound=payload.get("sound"),
             masked_seam=payload.get("seam_road") == "masked",
-            native_audio_seams=distributed)
-        return io.NodeOutput(model, cond, latent, model if lead is None else lead)
+            native_audio_seams=distributed, clown_seam=clown_seam,
+            keystone=payload.get("keystone") if isinstance(payload.get("keystone"), dict) else None)
+        if clown_seam:
+            model = clown.apply(model, latent, anchor_latent)
+            if lead is not None:
+                lead = clown.apply(lead, latent, anchor_latent)
+        model = model_loading.observe_sampling_model(model)
+        return io.NodeOutput(model, cond, latent,
+                             model if lead is None else model_loading.observe_sampling_model(lead))
 
 
 NODES = [MiniMaxH3TimelineSegment]

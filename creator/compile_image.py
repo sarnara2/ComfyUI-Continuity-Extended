@@ -35,14 +35,18 @@ import re
 from dataclasses import dataclass, field
 
 from . import neural, refmod
-from .compile import HANDLE_RE, CompileError, collect_triggers, merge_loras
+from .compile import HANDLE_RE, CompileError, collect_triggers, lora_strength, merge_loras, refined_body, _retention_text
 from .families import registry
-from .families.h3 import subjects
+from .families.h3 import contextir, subjects
 from .screens import spec as screen_spec
+from .prompt_techniques import canonicalize_prompt_inputs, unwrap_techniques
+
+STILL_CITATION_RE = re.compile(rf"{HANDLE_RE.pattern}|(?<![\w@])@init(?![\w-])")
 
 # The architectures this shared half serves: the families that render nothing
-# but stills, asked of the registry rather than written down — H3's still branch
-# rides the video compiler instead and so is not one of these.
+# but stills, asked of the registry rather than written down. That is every
+# still family now — MiniMax H3 Image took over from the H3 video branch that
+# rode the video compiler.
 ARCHES = registry.IMAGE_FAMILIES
 DEFAULT_ARCH = "krea2"
 
@@ -194,11 +198,7 @@ def active_image_loras(entries):
             continue
         if entry.get("enabled") is False:
             continue
-        try:
-            strength = float(entry.get("strength", 1.0))
-        except (TypeError, ValueError):
-            raise CompileError(f"LoRA {entry['name']}: strength must be a number")
-        if strength == 0.0:
+        if lora_strength(entry) == 0.0:
             continue
         active.append(entry)
     return active
@@ -210,13 +210,9 @@ def uncond_strength(entry):
     same weight as the conditional branch; the row's own workflows run the
     unconditional side lighter (0.4 under 0.9), which is what the slider is
     for. Ignored by a family with one DiT."""
-    strength = float(entry.get("strength", 1.0))
     if entry.get("uncond") is None:
-        return strength
-    try:
-        return float(entry["uncond"])
-    except (TypeError, ValueError):
-        raise CompileError(f"LoRA {entry['name']}: uncond strength must be a number")
+        return lora_strength(entry)
+    return lora_strength(entry, "uncond")
 
 
 def turbo_block(data, arch):
@@ -240,48 +236,84 @@ def turbo_block(data, arch):
     return block if arch == "krea2" and "on" in block else {}
 
 
-def clamp_ratio(ratio):
-    if ratio < MIN_RATIO:
-        return MIN_RATIO, True
-    if ratio > MAX_RATIO:
-        return MAX_RATIO, True
+# The shared canvas as one block, the shape `canvas_of` answers in and the
+# manifests serve. Every family reads this one unless its still module declares
+# a `CANVAS` of its own, which is a statement about the weights and not a
+# preference: MiniMax H3 Image is the family that does, because its working
+# range starts where this one stops (see `families/h3image/still.CANVAS`).
+# `max_long_edge` is the per-axis ceiling, separate from the short edge's
+# because a model that holds 16 MP holds a 21:9 strip far past its short edge.
+CANVAS = {
+    "multiple": CANVAS_MULTIPLE,
+    "min_short_edge": MIN_SHORT_EDGE,
+    "max_short_edge": MAX_SHORT_EDGE,
+    "max_long_edge": MAX_SHORT_EDGE,
+    "default_short_edge": DEFAULT_SHORT_EDGE,
+    "max_pixels": MAX_PIXELS,
+    "min_ratio": MIN_RATIO,
+    "max_ratio": MAX_RATIO,
+}
+
+
+def canvas_of(family=None):
+    """The canvas block `family` (a still module) renders on: its own `CANVAS`
+    over the shared one, so a family states only the numbers that differ."""
+    return {**CANVAS, **(getattr(family, "CANVAS", None) or {})}
+
+
+def manifest_canvas(family=None):
+    """The `canvas` block a still family's manifest serves: `canvas_of` plus the
+    aspect pill's vocabulary, which every image family shares."""
+    return {**canvas_of(family),
+            "aspects": dict(ASPECT_PRESETS),
+            "default_aspect": DEFAULT_ASPECT}
+
+
+def clamp_ratio(ratio, limits=CANVAS):
+    if ratio < limits["min_ratio"]:
+        return limits["min_ratio"], True
+    if ratio > limits["max_ratio"]:
+        return limits["max_ratio"], True
     return ratio, False
 
 
-def _snap(value):
-    return max(CANVAS_MULTIPLE, int(value / CANVAS_MULTIPLE + 0.5) * CANVAS_MULTIPLE)
+def _snap(value, multiple=CANVAS_MULTIPLE):
+    return max(multiple, int(value / multiple + 0.5) * multiple)
 
 
-def resolve_canvas(ratio, short_edge):
+def resolve_canvas(ratio, short_edge, limits=CANVAS):
     """(aspect ratio, slider short edge) -> the (width, height) generated.
 
-    Same construction as `canvas.resolve_canvas` at the image models' /16 grid:
+    Same construction as `canvas.resolve_canvas` at the image models' grid:
     the short edge is what the slider says, the long edge follows the ratio, and
     the area cap steps the long axis back down if snapping pushed past it.
+    `limits` is a `canvas_of` block; the default is the shared one.
     """
-    ratio, _ = clamp_ratio(float(ratio))
-    short_edge = max(MIN_SHORT_EDGE, min(MAX_SHORT_EDGE, int(short_edge)))
+    step = limits["multiple"]
+    max_pixels = limits["max_pixels"]
+    ratio, _ = clamp_ratio(float(ratio), limits)
+    short_edge = max(limits["min_short_edge"], min(limits["max_short_edge"], int(short_edge)))
 
     if ratio >= 1.0:
         width, height = short_edge * ratio, float(short_edge)
     else:
         width, height = float(short_edge), short_edge / ratio
 
-    if width * height > MAX_PIXELS:
-        scale = (MAX_PIXELS / (width * height)) ** 0.5
+    if width * height > max_pixels:
+        scale = (max_pixels / (width * height)) ** 0.5
         width, height = width * scale, height * scale
-    # The long side is capped too: 2048 is the models' ceiling per axis, not
-    # only as an area, and a 3:1 sheet at a big short edge would sail past it.
-    if max(width, height) > MAX_SHORT_EDGE:
-        scale = MAX_SHORT_EDGE / max(width, height)
+    # The long side is capped too: 2048 is the shared models' ceiling per axis,
+    # not only as an area, and a 3:1 sheet at a big short edge would sail past it.
+    if max(width, height) > limits["max_long_edge"]:
+        scale = limits["max_long_edge"] / max(width, height)
         width, height = width * scale, height * scale
 
-    width, height = _snap(width), _snap(height)
-    while width * height > MAX_PIXELS and max(width, height) > CANVAS_MULTIPLE:
+    width, height = _snap(width, step), _snap(height, step)
+    while width * height > max_pixels and max(width, height) > step:
         if width >= height:
-            width -= CANVAS_MULTIPLE
+            width -= step
         else:
-            height -= CANVAS_MULTIPLE
+            height -= step
     return width, height
 
 
@@ -399,7 +431,7 @@ def _parse_refs(raw, limit=MAX_STYLE_REFS, reason=REFS_LIMIT_REASON,
     return refs
 
 
-def _cite_refs(prompt, refs, noun=REFS_NOUN, citation=REFS_CITATION):
+def _cite_refs(prompt, refs, noun=REFS_NOUN, citation=REFS_CITATION, *, has_init=False):
     """Replace every `@handle` with the label its slot will carry.
 
     `Picture N`, 1-based in slot order, because that is the string core's
@@ -415,13 +447,17 @@ def _cite_refs(prompt, refs, noun=REFS_NOUN, citation=REFS_CITATION):
     """
     labels = {handle: citation.format(n=slot)
               for slot, (handle, *_) in enumerate(refs, start=1) if handle}
-    dangling = sorted({h for h in HANDLE_RE.findall(prompt) if h not in labels})
+    if has_init:
+        # The init shapes the starting latent. It does not take a reference slot.
+        labels.setdefault("init", "the starting picture")
+    written = {match[0][1:] for match in STILL_CITATION_RE.finditer(prompt)}
+    dangling = sorted(written - labels.keys())
     if dangling:
         raise CompileError(
             "the prompt references " + ", ".join("@" + h for h in dangling)
             + f" but no such {noun[0]} is attached"
         )
-    return HANDLE_RE.sub(lambda m: labels.get(m.group(1), m.group(0)), prompt)
+    return STILL_CITATION_RE.sub(lambda match: labels[match[0][1:]], prompt)
 
 
 def cast_into_still(data, family_id, space=None, takes_pictures=True):
@@ -460,10 +496,10 @@ def cast_into_still(data, family_id, space=None, takes_pictures=True):
     if not raw:
         return data
     try:
-        cast = subjects.parse(raw, family_id)
+        cast = subjects.parse(raw, registry.cast_family(family_id))
     except subjects.SubjectError as exc:
         raise CompileError(str(exc)) from exc
-    prompt = str(data.get("prompt") or "")
+    prompt = unwrap_techniques(str(data.get("prompt") or ""))
     cited = subjects.cited(cast, [prompt])
     refs = [dict(r) for r in data.get("refs") or [] if isinstance(r, dict) and r.get("handle")]
     by_handle = {str(r["handle"]): r for r in refs}
@@ -471,7 +507,8 @@ def cast_into_still(data, family_id, space=None, takes_pictures=True):
 
     theirs = {}      # a member's picture handle -> the member
     worn = []
-    plain = [r for r in refs if not any(str(r["handle"]) in s.sources for s in cast)]
+    plain = [r for r in refs if r.get("reference_owner") == "project"
+             or not any(str(r["handle"]) in s.sources for s in cast)]
     picked = []
     for subject in cited:
         picture = None
@@ -517,6 +554,62 @@ def cast_into_still(data, family_id, space=None, takes_pictures=True):
     if picked and not any(r in plain or str(r["handle"]) in written for r in kept):
         # Only members' pictures: nothing here is the thing being changed.
         out.pop(EDIT_FIRST_FIELD, None)
+    return out
+
+
+_LEGACY_STILL_BODY = re.compile(
+    r"^[ \t]*(?:" + "|".join(map(re.escape, contextir.BODY_FIELDS)) + r")[ \t]*:")
+_LEGACY_ALIGNMENT = re.compile(
+    r"^[ \t]*(?:For the target video, at \d+(?:\.\d+)? seconds into the target video, "
+    r"|How the reference pictures align with the target video\b)")
+
+
+def _legacy_still_prose(text, names):
+    """Adapt only a refinement emitted in the old H3 video-still document form."""
+    if not any(not literal and _LEGACY_STILL_BODY.match(line)
+               for line, literal in contextir._protocol_lines(text)):
+        return text
+    description, sections = contextir.split_sections(text)
+    lines = []
+    for line, literal in contextir._protocol_lines(description):
+        if not literal:
+            if _LEGACY_ALIGNMENT.match(line):
+                continue
+            lead = line.lstrip(" \t")
+            label = contextir.SHOT_RE.match(lead)
+            if label:
+                line = lead[label.end():].lstrip(" \t")
+            cut = contextir.CUT_TIME_RE.match(line)
+            if cut:
+                line = line[cut.end():].lstrip(" \t")
+        lines.append(line)
+    _, summary = contextir._summary_parts(sections.get("summary", ""))
+    sections["summary"] = summary
+    return contextir.join_paragraphs("".join(lines), *(sections.get(name) for name in names))
+
+
+def with_refined(data, family=None):
+    """The still's blob with the refiner's prose standing in for the prompt.
+
+    The video compile reads a rewrite through `compile.refined_body`, which
+    keeps `@handles` in it for the same reason this does: the citations are
+    written at queue time, so a rewrite stays right when a picture is added
+    ahead of the one it names. Here the rewrite simply *is* the prompt from
+    this point on — the cast expansion, the trigger words, the citations and
+    `format_prompt` all read `prompt`, and every one of them should read the
+    prose the user chose to queue. `refined` comes off the result, which is
+    what makes a second pass through this the same dict.
+
+    The panel's switch (`enabled: false`) leaves the typed sentence in place,
+    exactly as it does on a shot.
+    """
+    if not isinstance(data, dict) or "refined" not in data:
+        return data
+    body = refined_body(data)
+    out = {key: value for key, value in data.items() if key != "refined"}
+    if body:
+        names = getattr(family, "AUTHORED_VISUAL_SECTIONS", ())
+        out["prompt"] = _legacy_still_prose(body, names) if names else body
     return out
 
 
@@ -570,6 +663,42 @@ def _parse_control(guide, data, prompt):
             "start": switch.start, "end": switch.end}
 
 
+def with_authored_visual_sections(data, family):
+    """Keep authored visual rules beside the effective prose on native H3 Image."""
+    names = getattr(family, "AUTHORED_VISUAL_SECTIONS", ())
+    if not names:
+        return data
+    owned = data.get("prompt_sections")
+    owned = owned if isinstance(owned, dict) else {}
+    prompt = str(data.get("prompt") or "")
+    parts = []
+    for name in names:
+        if name == "retention_analysis" and isinstance(data.get("retention_blocks"), list):
+            continue
+        if isinstance(owned.get(name), str):
+            parts.append(owned[name].strip())
+    try:
+        cast = subjects.parse(data.get("subjects") or [], registry.STILL_ARCHES.get(family.ARCH))
+    except subjects.SubjectError as exc:
+        raise CompileError(str(exc)) from exc
+    block_texts = [str(block.get("text") or "") for block in data.get("retention_blocks") or []
+                   if isinstance(block, dict) and block.get("type") == "text"]
+    cited = subjects.cited(cast, [prompt, *parts, *block_texts])
+    parts.append(_retention_text(data, cited, prompt, structured=False))
+    # The effective authored or refined prompt is an opaque source. Deduplicate
+    # supplemental fields without changing its repeated lines or internal spacing.
+    seen = {" ".join(part.split()) for part in [prompt, *re.split(r"\n\s*\n", prompt)]}
+    additions = []
+    for part in parts:
+        key = " ".join(part.split())
+        if key and key not in seen:
+            seen.add(key)
+            additions.append(part)
+    if not additions:
+        return data
+    return {**data, "prompt": "\n\n".join(([prompt] if prompt.strip() else []) + additions)}
+
+
 def compile_prestage(data, family, image_size_lookup=None):
     """`prestage_data` dict -> `ImagePayload`, for `family`'s architecture.
 
@@ -588,6 +717,8 @@ def compile_prestage(data, family, image_size_lookup=None):
     if not isinstance(data, dict):
         raise CompileError("prestage_data must be a JSON object")
 
+    data = with_refined(canonicalize_prompt_inputs(data), family)
+    data = with_authored_visual_sections(data, family)
     space = (getattr(family, "REFMOD", None) or {}).get("space")
     # The cast, written into the still's own terms first: a member's picture
     # is a reference from here on, their name is its citation, and what they
@@ -598,7 +729,7 @@ def compile_prestage(data, family, image_size_lookup=None):
                           space, takes_pictures=family.TAKES_REFS)
     guide, data = _take_guide(data, family)
 
-    prompt = str(data.get("prompt") or "").strip()
+    prompt = unwrap_techniques(str(data.get("prompt") or "")).strip()
     if not prompt:
         raise CompileError("describe the image first — the prompt is empty")
 
@@ -641,7 +772,9 @@ def compile_prestage(data, family, image_size_lookup=None):
     # Cited before the family check below, so a prompt citing a reference on a
     # family that reads none is refused for the reference rather than for the
     # citation — one mistake, and the one the user actually made.
-    prompt = _cite_refs(prompt, refs + trackers, refs_noun(family), refs_citation(family))
+    init = _parse_init(data.get("init"))
+    prompt = _cite_refs(prompt, refs + trackers, refs_noun(family), refs_citation(family),
+                        has_init=init is not None)
     if refs and not family.TAKES_REFS:
         # Refused rather than dropped, in the family's own words: a render that
         # silently ignored the attached images is the failure this package
@@ -656,7 +789,6 @@ def compile_prestage(data, family, image_size_lookup=None):
         # entries that will actually be patched on.
         family.check_refs(data, refs, loras)
 
-    init = _parse_init(data.get("init"))
     if (init is None and refs and getattr(family, "EDITS_FIRST_REF", False)
             and data.get(EDIT_FIRST_FIELD) and not refmod.is_mod(refs[0][1])):
         # Asked to edit the first picture in place: it is what the render is
@@ -680,7 +812,8 @@ def compile_prestage(data, family, image_size_lookup=None):
         if refs[0][2]:
             init["crop"] = refs[0][2]
 
-    short_edge = data.get("short_edge", DEFAULT_SHORT_EDGE)
+    limits = canvas_of(family)
+    short_edge = data.get("short_edge", limits["default_short_edge"])
     ratio_clamped = False
     framed = {}
     for slot, (_, filename, crop, _mods) in enumerate(refs):
@@ -711,14 +844,14 @@ def compile_prestage(data, family, image_size_lookup=None):
         source_w, source_h = framing.size(
             image_size_lookup(init["filename"]),
             framing.parse(init.get("crop"), "the init image"))
-        ratio, ratio_clamped = clamp_ratio(source_w / source_h)
+        ratio, ratio_clamped = clamp_ratio(source_w / source_h, limits)
     else:
         aspect = data.get("aspect", DEFAULT_ASPECT)
         try:
             ratio = ASPECT_PRESETS.get(aspect) or float(aspect)
         except (TypeError, ValueError):
             raise CompileError(f"unknown aspect {aspect!r}")
-    width, height = resolve_canvas(ratio, short_edge)
+    width, height = resolve_canvas(ratio, short_edge, limits)
     ref_resolution = None
     fit = getattr(family, "fit_canvas", None)
     if fit is not None:
@@ -746,6 +879,13 @@ def compile_prestage(data, family, image_size_lookup=None):
         if not refs and hasattr(family, "check_refs"):
             family.check_refs(data, trackers, loras)
         refs = refs + trackers
+
+    # A canvas the family's reference reading was not trained to fill — Krea
+    # 2's edit LoRAs stop at 2 MP. After the trackers, which are read the same
+    # way the pictures are.
+    check_canvas = getattr(family, "check_canvas", None)
+    if check_canvas is not None:
+        check_canvas(width, height, refs)
 
     checkpoint_field, schedule = family.plan(data)
 

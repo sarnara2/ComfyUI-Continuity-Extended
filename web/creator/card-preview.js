@@ -1,11 +1,12 @@
 // Read-only players for delivered card files. Nothing here writes timeline data.
-import { el, dismissable, placeNear } from "./dom.js";
-import { viewUrl } from "./api.js";
+import { el, icon, dismissable, placeNear } from "./dom.js";
+import { previewFileStatus, viewUrl } from "./api.js";
 import { t } from "./i18n.js";
 import * as S from "./state.js";
+import { capturePreviewFrame, frameHandoffButton } from "./preview-frame.js";
 
 const players = new Set();
-// Playback-only session memory, written solely by the preview volume slider.
+// Playback-only session memory, changed only by an explicit sound click or slider input.
 // A new card/file starts silent, independently of the workflow or source audio.
 const cardVolumes = new Map();
 let volumeSequence = 0;
@@ -66,6 +67,31 @@ export function cardPreviewFraming(crop, width, height) {
     width: right - left, height: bottom - top };
 }
 
+/** Draw the same oriented, cropped pixels at preview or capture resolution. */
+export function drawCardPreviewFrame(canvas, media, crop, { maxEdge = Infinity, oriented = document.createElement("canvas") } = {}) {
+  const box = cardPreviewFraming(crop, media.videoWidth, media.videoHeight);
+  const scale = Math.min(1, maxEdge / Math.max(box.orientedWidth, box.orientedHeight));
+  const ow = Math.max(1, Math.round(box.orientedWidth * scale));
+  const oh = Math.max(1, Math.round(box.orientedHeight * scale));
+  if (oriented.width !== ow) oriented.width = ow;
+  if (oriented.height !== oh) oriented.height = oh;
+  const ctx = oriented.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, ow, oh);
+  if (box.mirror.includes("h")) { ctx.translate(ow, 0); ctx.scale(-1, 1); }
+  if (box.mirror.includes("v")) { ctx.translate(0, oh); ctx.scale(1, -1); }
+  if (box.turn === 90) { ctx.translate(ow, 0); ctx.rotate(Math.PI / 2); }
+  else if (box.turn === 180) { ctx.translate(ow, oh); ctx.rotate(Math.PI); }
+  else if (box.turn === 270) { ctx.translate(0, oh); ctx.rotate(-Math.PI / 2); }
+  ctx.drawImage(media, 0, 0, media.videoWidth * scale, media.videoHeight * scale);
+  const width = Math.max(1, Math.round(box.width * scale));
+  const height = Math.max(1, Math.round(box.height * scale));
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+  canvas.getContext("2d").drawImage(oriented, box.left * scale, box.top * scale,
+    box.width * scale, box.height * scale, 0, 0, width, height);
+  return box;
+}
+
 export function pauseCardPreviews() {
   for (const player of players) player.pause();
 }
@@ -99,24 +125,29 @@ function watchPlayers() {
  * Inline playback needs the pointer inside its preview. The large viewer's
  * hover:false controls allow explicit keyboard/click playback instead. */
 export function createCardPreview(source, {
-  key = null, label = "", hover = true, onOpen = null, onError = null,
+  key = null, label = "", hover = true, onOpen = null, onError = null, missingMessage = null,
+  initialTime = null, onUseFrame = null, onPosition = null, poster = null, mediaUrl = null,
 } = {}) {
   let destroyed = false, suspended = false, hovered = false, mounted = false, intersecting = true;
   let frame = null, failed = false, blockedAudio = false, playEpoch = 0;
   let pendingPlay = null, playWanted = false;
+  let failureProbe = null;
   const rememberedVolume = key != null ? cardVolumes.get(key) : null;
-  let volume = source.hasAudio === false || rememberedVolume?.filename !== source.filename
-    ? 0 : rememberedVolume.volume;
+  let volumeChosen = rememberedVolume?.filename === source.filename;
+  let volume = source.hasAudio === false || !volumeChosen ? 0 : rememberedVolume.volume;
   let volumePopover = null, volumeSlider = null, volumeRead = null, volumeClose = null;
   let volumePointerMove = null, volumeWasOpenOnPointerDown = false;
   let start = source.range?.start ?? 0, end = source.range?.end ?? null;
+  let pendingPosition = initialTime;
   const listeners = [];
   const listen = (node, name, handler) => {
     node.addEventListener(name, handler);
     listeners.push(() => node.removeEventListener(name, handler));
   };
   const media = el("video", { class: "mmc-card-preview-media", playsinline: true,
-    preload: "metadata", src: viewUrl(source.filename), "aria-hidden": "true", tabindex: "-1" });
+    preload: "metadata", src: mediaUrl ?? viewUrl(source.filename), "aria-hidden": "true", tabindex: "-1" });
+  const thumbnail = poster ? el("img", { class: "mmc-card-preview-poster", src: poster, alt: "", draggable: "false",
+    onerror: event => { event.currentTarget.hidden = true; } }) : null;
   const canvas = el("canvas", { class: "mmc-card-preview-frame", "aria-hidden": "true" });
   const oriented = document.createElement("canvas");
   const status = el("div", { class: "mmc-card-preview-status", role: "status", hidden: true });
@@ -124,25 +155,36 @@ export function createCardPreview(source, {
     ? t("Hover to preview this card. Double-click or press Enter for a larger preview.")
     : label || t("Ready preview");
   const stage = el("div", { class: "mmc-card-preview-stage", tabindex: "0", role: "button",
-    "aria-label": hint, ...(hover ? {} : { title: hint }) }, [media, canvas]);
-  const play = el("button", { class: "mmc-card-preview-play", type: "button", text: "▶",
-    title: t("Play"), "aria-label": t("Play") });
+    "aria-label": hint, ...(hover ? {} : { title: hint }) }, [media, canvas, thumbnail]);
+  const play = el("button", { class: "mmc-card-preview-play", type: "button",
+    title: t("Play"), "aria-label": t("Play"), "data-glyph": "play" }, [icon("play", 15)]);
+  const showGlyph = (button, glyph) => {
+    if (button.dataset.glyph === glyph) return;
+    button.dataset.glyph = glyph;
+    button.replaceChildren(icon(glyph, 15));
+  };
   const scrub = el("input", { class: "mmc-card-preview-scrub", type: "range", min: "0", max: "1",
     step: ".001", value: "0", disabled: true, "aria-label": t("Preview position") });
   const clock = el("span", { class: "mmc-card-preview-clock", text: "0:00" });
   const mute = el("button", { class: "mmc-card-preview-mute", type: "button",
     disabled: source.hasAudio === false, "aria-expanded": "false", "aria-haspopup": "true" });
+  const handoff = onUseFrame && frameHandoffButton({
+    capture: current => controller.captureFrame(current), send: onUseFrame,
+    isCurrent: () => !destroyed && !suspended && !failed,
+    onError: message => { status.textContent = message; status.hidden = false; },
+    className: "mmc-card-preview-handoff", compact: true,
+  });
   const root = el("div", { class: "mmc-card-preview", "aria-label": label }, [
     ...(source.shared ? [el("div", { class: "mmc-card-preview-shared",
       text: t("Shared generated pass preview") })] : []),
-    stage, status, el("div", { class: "mmc-card-preview-controls" }, [play, scrub, clock, mute]),
+    stage, status, el("div", { class: "mmc-card-preview-controls" }, [play, scrub, clock, mute, handoff]),
   ]);
   const seconds = (value) => `${Math.floor(Math.max(0, value) / 60)}:${String(Math.floor(Math.max(0, value) % 60)).padStart(2, "0")}`;
   const syncVolume = ({ playing = !media.paused } = {}) => {
     media.volume = volume;
     media.muted = volume === 0 || blockedAudio || source.hasAudio === false
       || !playing || !usable() || hover && !hovered;
-    mute.textContent = volume === 0 || blockedAudio || source.hasAudio === false ? "🔇" : "🔊";
+    showGlyph(mute, volume === 0 || blockedAudio || source.hasAudio === false ? "volumeOff" : "volume");
     const percent = Math.round(volume * 100);
     const text = source.hasAudio === false ? t("silent")
       : t("Preview volume: {percent}%", { percent });
@@ -153,38 +195,39 @@ export function createCardPreview(source, {
       volumeRead.textContent = `${percent}%`;
     }
   };
-  const syncTime = () => {
+  const syncTime = (position = pendingPosition ?? media.currentTime) => {
     const length = end == null ? 0 : Math.max(0, end - start);
-    const at = Math.max(0, Math.min(length, (Number(media.currentTime) || 0) - start));
-    scrub.value = String(at); scrub.max = String(length || 1);
+    const at = Math.max(0, Math.min(length, (Number(position) || 0) - start));
+    scrub.max = String(length || 1); scrub.value = String(at);
     scrub.setAttribute("aria-valuetext", `${at.toFixed(2)} / ${length.toFixed(2)} s`);
     clock.textContent = `${seconds(at)} / ${seconds(length)}`;
+    return at;
   };
   const draw = () => {
     if (destroyed || !media.videoWidth || media.readyState < 2) return;
-    const box = cardPreviewFraming(source.crop, media.videoWidth, media.videoHeight);
-    const scale = Math.min(1, (hover ? 640 : 1600) / Math.max(box.orientedWidth, box.orientedHeight));
-    const ow = Math.max(1, Math.round(box.orientedWidth * scale));
-    const oh = Math.max(1, Math.round(box.orientedHeight * scale));
-    if (oriented.width !== ow) oriented.width = ow;
-    if (oriented.height !== oh) oriented.height = oh;
-    const ctx = oriented.getContext("2d");
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, ow, oh);
-    if (box.mirror.includes("h")) { ctx.translate(ow, 0); ctx.scale(-1, 1); }
-    if (box.mirror.includes("v")) { ctx.translate(0, oh); ctx.scale(1, -1); }
-    if (box.turn === 90) { ctx.translate(ow, 0); ctx.rotate(Math.PI / 2); }
-    else if (box.turn === 180) { ctx.translate(ow, oh); ctx.rotate(Math.PI); }
-    else if (box.turn === 270) { ctx.translate(0, oh); ctx.rotate(-Math.PI / 2); }
-    ctx.drawImage(media, 0, 0, media.videoWidth * scale, media.videoHeight * scale);
-    const width = Math.max(1, Math.round(box.width * scale));
-    const height = Math.max(1, Math.round(box.height * scale));
-    if (canvas.width !== width) canvas.width = width;
-    if (canvas.height !== height) canvas.height = height;
-    canvas.getContext("2d").drawImage(oriented, box.left * scale, box.top * scale,
-      box.width * scale, box.height * scale, 0, 0, width, height);
+    const box = drawCardPreviewFrame(canvas, media, source.crop, { maxEdge: hover ? 640 : 1600, oriented });
+    if (thumbnail) thumbnail.hidden = true;
     stage.style.aspectRatio = `${box.width} / ${box.height}`;
     root.classList.toggle("mmc-card-preview-portrait", box.height > box.width);
     root.classList.toggle("mmc-card-preview-wide", box.width / box.height >= 2.1);
+  };
+  const seekPendingPosition = () => {
+    // A decoder may need longer than one pointer move. Keep the latest
+    // target queued while it finishes the current frame.
+    if (pendingPosition == null || media.readyState < 1 || media.seeking) return;
+    const target = pendingPosition;
+    pendingPosition = null;
+    if (Math.abs(media.currentTime - target) > .0005) media.currentTime = target;
+    if (!media.seeking) draw();
+  };
+  const requestPosition = seconds => {
+    const target = Math.min(end ?? Infinity, start + Math.max(0, seconds));
+    pendingPosition = target;
+    if (media.readyState >= 1) {
+      syncTime(target);
+      seekPendingPosition();
+    }
+    return target - start;
   };
   const usable = () => !destroyed && !suspended && !failed && root.isConnected
     && intersecting && !document.hidden && !root.closest("[hidden]") && root.getClientRects().length > 0
@@ -192,17 +235,21 @@ export function createCardPreview(source, {
   const pause = () => {
     playEpoch += 1; pendingPlay = null; playWanted = false;
     media.pause(); media.muted = true; cancelAnimationFrame(frame); frame = null;
-    play.textContent = "▶"; play.title = t("Play"); play.setAttribute("aria-label", t("Play"));
+    showGlyph(play, "play"); play.title = t("Play"); play.setAttribute("aria-label", t("Play"));
     if (!usable()) volumeClose?.();
   };
   const tick = () => {
     frame = null;
     if (!usable()) { pause(); return; }
-    if (!media.paused && end != null && media.currentTime >= end - .015) {
+    if (!media.paused && !media.seeking && end != null && media.currentTime >= end - .015) {
       pause(); media.currentTime = start; syncTime(); draw(); return;
     }
-    draw(); syncTime();
-    if (!media.paused) frame = requestAnimationFrame(tick);
+    draw();
+    const at = syncTime();
+    if (!media.paused) {
+      onPosition?.(at);
+      frame = requestAnimationFrame(tick);
+    }
   };
   const requestPlay = async () => {
     if (!usable() || scrub.disabled || hover && !hovered) return;
@@ -223,8 +270,8 @@ export function createCardPreview(source, {
       catch {
         if (!wanted()) { pause(); return; }
         if (epoch !== playEpoch) return;
-        // A rejected audible attempt falls back to muted playback. The icon
-        // never unlocks audio: only another deliberate volume-slider input can.
+        // A rejected audible attempt falls back to muted playback. A later
+        // deliberate volume-slider input can retry; reopening does not reset it.
         blockedAudio = true; syncVolume({ playing: true });
         status.textContent = t("Set preview volume above 0% to allow audio."); status.hidden = false;
         try { await media.play(); }
@@ -241,20 +288,51 @@ export function createCardPreview(source, {
     }
   };
   const toggle = () => media.paused && pendingPlay == null ? requestPlay() : pause();
-  const error = () => {
+  const error = async () => {
+    if (destroyed || failed) return;
     failed = true; pause(); play.disabled = true; scrub.disabled = true; mute.disabled = true;
     status.textContent = t("Preview unavailable. The file may be missing, or this browser may not support its format.");
-    status.hidden = false; onError?.();
+    status.hidden = false;
+    const probe = new AbortController(); failureProbe = probe;
+    let detail;
+    try { detail = await previewFileStatus(source.filename, { signal: probe.signal }); }
+    catch (problem) {
+      if (probe.signal.aborted || problem?.name === "AbortError") return;
+      detail = { missing: false, network: true, status: null };
+    }
+    if (destroyed || probe.signal.aborted || failureProbe !== probe) return;
+    failureProbe = null;
+    if (detail.missing) {
+      status.textContent = typeof missingMessage === "function" ? missingMessage(source)
+        : missingMessage || (Number.isInteger(source.segment) && source.segment > 0
+          ? t("Segment {n} · The generated file does not exist.", { n: source.segment })
+          : t("The generated file does not exist."));
+    }
+    onError?.({ ...detail, filename: source.filename });
   };
   const controller = {
     root, media, key,
+    resumeHover() {
+      if (hover && root.matches(":hover")) { hovered = true; requestPlay(); }
+    },
+    seekTo(seconds) {
+      if (Number.isFinite(seconds)) requestPosition(seconds);
+    },
     currentPlaybackAllowed() { return playWanted && usable() && (!hover || hovered); },
     pause() { volumeClose?.(); pause(); },
+    captureFrame(isCurrent) {
+      pause();
+      return capturePreviewFrame(media, {
+        filename: source.filename, isCurrent,
+        draw: target => drawCardPreviewFrame(target, media, source.crop),
+      });
+    },
     refreshVolume(options) {
       if (source.hasAudio === false) volume = 0;
       else if (key != null && cardVolumes.has(key)) {
         const remembered = cardVolumes.get(key);
-        volume = remembered.filename === source.filename ? remembered.volume : 0;
+        volumeChosen = remembered.filename === source.filename;
+        volume = volumeChosen ? remembered.volume : 0;
       }
       syncVolume(options);
     },
@@ -266,6 +344,7 @@ export function createCardPreview(source, {
     },
     destroy() {
       if (destroyed) return;
+      failureProbe?.abort(); failureProbe = null;
       destroyed = true; pause(); listeners.splice(0).forEach((off) => off());
       intersection?.disconnect(); players.delete(controller);
       media.onerror = null; media.removeAttribute("src"); media.load();
@@ -294,8 +373,22 @@ export function createCardPreview(source, {
       && y >= bridgeTop && y <= bridgeBottom;
     return inPop || inBridge;
   };
+  const setVolume = (next) => {
+    volume = next; volumeChosen = true; blockedAudio = false;
+    if (key != null) {
+      cardVolumes.set(key, { filename: source.filename, volume });
+      if (cardVolumes.size > 512) cardVolumes.delete(cardVolumes.keys().next().value);
+      for (const other of players) if (other !== controller && other.key === key) other.refreshVolume();
+    }
+    syncVolume(); status.hidden = true;
+    if (hover && hovered && media.paused) requestPlay();
+  };
   const openVolume = () => {
     if (destroyed || suspended || failed || source.hasAudio === false || !usable()) return;
+    controller.refreshVolume();
+    // Only the first deliberate opening opts into audio. A manually chosen
+    // zero is also a choice and must stay silent on subsequent openings.
+    if (!volumeChosen) setVolume(.5);
     const id = `mmc-preview-volume-${++volumeSequence}`;
     volumeSlider = el("input", { class: "mmc-card-preview-volume-slider", type: "range",
       min: "0", max: "100", step: "1", value: String(Math.round(volume * 100)), orient: "vertical",
@@ -307,14 +400,7 @@ export function createCardPreview(source, {
     const pop = volumePopover, slider = volumeSlider;
     const input = () => {
       const percent = Math.max(0, Math.min(100, Math.round(Number(slider.value) || 0)));
-      volume = percent / 100; blockedAudio = false;
-      if (key != null) {
-        cardVolumes.set(key, { filename: source.filename, volume });
-        if (cardVolumes.size > 512) cardVolumes.delete(cardVolumes.keys().next().value);
-        for (const other of players) if (other !== controller && other.key === key) other.refreshVolume();
-      }
-      syncVolume(); status.hidden = true;
-      if (hover && hovered && media.paused) requestPlay();
+      setVolume(percent / 100);
     };
     slider.addEventListener("input", input);
     const stopPointer = (event) => event.stopPropagation();
@@ -404,31 +490,42 @@ export function createCardPreview(source, {
   });
   listen(scrub, "input", () => {
     if (scrub.disabled) return;
-    media.currentTime = Math.min(end ?? Infinity, start + Number(scrub.value));
-    syncTime(); draw();
+    if (!hover && playWanted) pause();
+    const at = requestPosition(Number(scrub.value));
+    onPosition?.(at);
   });
   listen(media, "loadedmetadata", () => {
     if (!Number.isFinite(media.duration) || media.duration <= 0) { error(); return; }
     start = Math.max(0, Math.min(media.duration, source.range?.start ?? 0));
     end = Math.min(media.duration, source.range?.end ?? media.duration);
     if (end <= start) { error(); return; }
-    scrub.disabled = false; media.currentTime = start; syncTime();
+    const position = Number.isFinite(pendingPosition) ? Math.min(end, Math.max(start, pendingPosition)) : start;
+    scrub.disabled = false; requestPosition(position - start);
     const box = cardPreviewFraming(source.crop, media.videoWidth, media.videoHeight);
     stage.style.aspectRatio = `${box.width} / ${box.height}`;
     root.classList.toggle("mmc-card-preview-portrait", box.height > box.width);
     root.classList.toggle("mmc-card-preview-wide", box.width / box.height >= 2.1);
     if (hovered) requestPlay();
   });
-  listen(media, "loadeddata", draw); listen(media, "seeked", draw);
-  listen(media, "timeupdate", () => { syncTime(); if (!media.paused && end != null && media.currentTime >= end) tick(); });
+  // A paused decoder can publish loadeddata before its first frame reaches the canvas.
+  // Listen for presentation without advancing the playhead or starting playback.
+  const firstFrame = media.requestVideoFrameCallback?.(draw);
+  if (firstFrame != null) listeners.push(() => media.cancelVideoFrameCallback(firstFrame));
+  listen(media, "loadeddata", draw);
+  listen(media, "canplay", draw);
+  listen(media, "seeked", () => { draw(); seekPendingPosition(); });
+  listen(media, "timeupdate", () => {
+    syncTime();
+    if (!media.paused && end != null && media.currentTime >= end) tick();
+  });
   listen(media, "play", () => {
     if (!playWanted || !usable() || hover && !hovered) { pause(); return; }
     syncVolume();
-    play.textContent = "Ⅱ"; play.title = t("Pause"); play.setAttribute("aria-label", t("Pause"));
+    showGlyph(play, "pause"); play.title = t("Pause"); play.setAttribute("aria-label", t("Pause"));
     cancelAnimationFrame(frame); frame = requestAnimationFrame(tick);
   });
   listen(media, "pause", () => { cancelAnimationFrame(frame); frame = null;
-    play.textContent = "▶"; play.title = t("Play"); play.setAttribute("aria-label", t("Play")); });
+    showGlyph(play, "play"); play.title = t("Play"); play.setAttribute("aria-label", t("Play")); });
   listen(media, "ended", () => { pause(); syncTime(); });
   media.onerror = error;
   syncVolume();

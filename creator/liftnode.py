@@ -28,7 +28,7 @@ import uuid
 
 import numpy as np
 from comfy_api.latest import io
-from PIL import Image
+from PIL import Image, ImageOps
 
 from . import lift, outputs
 
@@ -42,7 +42,7 @@ TEMP = "continuity/lift"
 SWATCH = 512
 
 # The maps the bake stage hands over, in the order the tool shows them.
-MAPS = ("base_color", "roughness", "metallic", "normal_map", "occlusion")
+MAPS = outputs.MESH_MAPS
 
 
 def _pixels(image, alpha=None):
@@ -65,16 +65,15 @@ def _temp_file(suffix):
 
 def _final_file(stem):
     """Where the kept mesh goes: `stem.glb`, or `stem-2.glb` and on if taken."""
-    import folder_paths
-
-    folder = os.path.join(folder_paths.get_output_directory(), *outputs.MESHES.split("/"))
+    stem = lift.stem(stem)
+    folder = outputs.managed_folder(outputs.MESHES)
     os.makedirs(folder, exist_ok=True)
     name, n = f"{stem}.glb", 1
-    while os.path.exists(os.path.join(folder, name)):
+    while os.path.lexists(os.path.join(folder, name)):
         n += 1
         name = f"{stem}-{n}.glb"
     return os.path.join(folder, name), {"filename": name, "subfolder": outputs.MESHES,
-                                        "type": "output"}
+                                        "type": "output", "continuity_output": True}
 
 
 def _faces(mesh):
@@ -82,6 +81,41 @@ def _faces(mesh):
     if counts is not None:
         return int(counts.reshape(-1)[0])
     return int(mesh.faces.shape[1])
+
+
+class ContinuityLiftLoadImage(io.ComfyNode):
+    """Load a scoped Continuity image for an expanded graph."""
+
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(node_id="ContinuityLiftLoadImage", category="Continuity",
+                         is_dev_only=True, inputs=[io.String.Input("image")],
+                         outputs=[io.Image.Output(), io.Mask.Output()])
+
+    @classmethod
+    def fingerprint_inputs(cls, image):
+        from . import media
+
+        if not media.uses_scoped_image_loader(image):
+            raise ValueError("expected a Continuity image reference")
+        return media.stamp(image)
+
+    @classmethod
+    def execute(cls, image) -> io.NodeOutput:
+        import torch
+
+        from . import media
+
+        if not media.uses_scoped_image_loader(image):
+            raise ValueError("expected a Continuity image reference")
+        with Image.open(media.resolve(image)) as source:
+            picture = ImageOps.exif_transpose(source)
+            pixels = np.array(picture.convert("RGB"), dtype=np.float32) / 255.0
+            mask = torch.zeros((1, 64, 64), dtype=torch.float32)
+            if "A" in picture.getbands() or "transparency" in picture.info:
+                alpha = np.array(picture.convert("RGBA").getchannel("A"), dtype=np.float32)
+                mask = torch.from_numpy(1.0 - alpha / 255.0).unsqueeze(0)
+        return io.NodeOutput(torch.from_numpy(pixels).unsqueeze(0), mask)
 
 
 class ContinuityLiftStage(io.ComfyNode):
@@ -127,13 +161,15 @@ class ContinuityLiftStage(io.ComfyNode):
         papers = None
         if final and mesh is not None:
             glb_path, glb_where = _final_file(final)
-            papers = (os.path.dirname(glb_path), glb_where["filename"][:-4], glb_where["subfolder"])
-            os.makedirs(os.path.join(papers[0], lift.KEPT), exist_ok=True)
+            papers = (glb_where["filename"][:-4], f"{glb_where['subfolder']}/{lift.KEPT}")
+            os.makedirs(outputs.managed_folder(papers[1]), exist_ok=True)
 
         def keep_file(suffix):
-            folder, stem, subfolder = papers
-            return lift.kept_file(folder, stem, suffix), {
-                "filename": stem + suffix, "subfolder": f"{subfolder}/{lift.KEPT}", "type": "output"}
+            stem, subfolder = papers
+            filename = stem + suffix
+            return outputs.managed_folder(f"{subfolder}/{filename}"), {
+                "filename": filename, "subfolder": subfolder, "type": "output",
+                "continuity_output": True}
 
         if image is not None:
             path, where = keep_file(".png") if papers else _temp_file(".png")
@@ -197,4 +233,4 @@ class ContinuityLiftStage(io.ComfyNode):
             json.dump(papers, handle, indent=1, sort_keys=True)
 
 
-NODES = [ContinuityLiftStage]
+NODES = [ContinuityLiftLoadImage, ContinuityLiftStage]

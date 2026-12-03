@@ -57,11 +57,12 @@ and frozen for it.
 """
 
 import json
+from types import SimpleNamespace
 
 from comfy_api.latest import io
 from comfy_execution.graph_utils import GraphBuilder
 
-from .. import canvas, guide as guides, media, outputs, settings
+from .. import canvas, card_take_metadata, guide as guides, media, model_loading, outputs, settings
 
 PASS_FRAMES_NODE = "MiniMaxH3PassFrames"
 PASS_AUDIO_NODE = "MiniMaxH3PassAudio"
@@ -71,13 +72,15 @@ CLIP_FRAMES_NODE = "MiniMaxH3ClipFrames"
 CLIP_AUDIO_NODE = "MiniMaxH3ClipAudio"
 SAVE_NODE = "MiniMaxH3Save"
 TAKE_NODE = "ContinuityTake"
+CLOWN_SOURCE_NODE = "ContinuityClownSource"
 STORYBOARD_NODE = "ContinuityStoryboard"
 IMAGE_SAVE_NODE = "MiniMaxH3SaveImage"
 
 # The nodes that write a render's files, each with a `done` output that
 # `expanded` exports so the parent is cached only once they have all succeeded.
 # A new node that writes a file joins this set and gets a `done` output too.
-ENDS = frozenset({SAVE_NODE, TAKE_NODE, IMAGE_SAVE_NODE})
+ENDS = frozenset({SAVE_NODE, TAKE_NODE, IMAGE_SAVE_NODE, "ContinuityHybridPreview",
+                  "ContinuityH3JointSave", "ContinuitySeedHunterSave", "ContinuitySeedHunterReady"})
 
 
 def default_prefix(family):
@@ -194,6 +197,55 @@ def inherited_frames(graph, source, feather):
                       **({"count": feather} if feather > 1 else {})).out(0)
 
 
+def _verify_saved_clip_pins(payload):
+    lineage = payload.get("pin_lineage")
+    if not lineage:
+        return payload
+    from ..file_identity import digest_for_file
+
+    checked = dict(payload)
+    verified = dict(lineage)
+    for side, key in (("left", "starts_clip"), ("right", "ends_clip")):
+        pin = lineage.get(side)
+        if pin is None:
+            continue
+        spec = pin["clip"]
+        filename = spec["filename"]
+        try:
+            digest = digest_for_file(media.resolve(filename))
+        except (OSError, media.MediaError) as exc:
+            raise ValueError(f"{side} clip pin is unavailable: {filename}") from exc
+        if spec.get("pin_sha256") not in (None, digest):
+            raise ValueError(f"{side} clip pin file changed; choose the source again: {filename}")
+        checked[key] = {**spec, "pin_sha256": digest}
+        verified[side] = {**pin, "clip": checked[key]}
+    return {**checked, "pin_lineage": verified}
+
+
+def _joint_capture_inputs(graph, family, weights, shot, payload, segment,
+                          latent, seed, parent=None):
+    from .. import compile as compiler, joint_takes, lora, pika
+
+    payload = pika.without_duplicate_adapter(payload, shot.checkpoint, weights)
+    adapters = compiler.active_loras(payload["request"].get("loras"), shot.checkpoint, family.id)
+    if any(lora.modality(entry) for entry in adapters):
+        return {}
+    loras = [(entry["name"], float(entry.get("strength", 1.0))) for entry in adapters]
+    try:
+        data = joint_takes.capture_data(weights, shot, family.rules.fps,
+                                        head=shot.feather if shot.feather > 1 else 0,
+                                        loras=loras, seed=seed, blend=parent is not None)
+    except OSError:
+        return {}  # A cache is optional even while a take is being requested.
+    positive = segment.out(1)
+    negative = graph.node("ConditioningZeroOut", conditioning=positive).out(0)
+    inputs = {"joint_samples": latent, "joint_positive": positive,
+              "joint_negative": negative, "joint_data": data}
+    if parent is not None:
+        inputs["joint_parent"] = parent
+    return inputs
+
+
 def spread_frames(graph, source, count):
     """`count` frames from across a pass — a storyboard's cells for it.
 
@@ -231,10 +283,28 @@ def inherited_audio(graph, source, seconds):
     return graph.node(PASS_AUDIO_NODE, source=source[1], seconds=seconds).out(0)
 
 
+def join_context_count(source, compiled, feather, fps):
+    """A bounded, complete H3 tail of the source as it was delivered.
+
+    A 22-frame tail supplies the two equal-phase measurements the correction
+    needs. A shorter source keeps the legal overlap rather than reading outside
+    its trimmed window; the correction then reports insufficient evidence.
+    """
+    wanted = max(22, int(feather))
+    if is_clip_source(source):
+        available = int(float(source[1].get("duration", 0)) * float(fps) + 1e-7)
+    else:
+        available = (compiled.frames
+                     - (compiled.feather if compiled.feather > 1 else 0)
+                     - (compiled.ends_feather if compiled.ends_feather > 1 else 0))
+    return int(feather) if available < wanted else min(73, wanted)
+
+
 def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
          filename_prefix=None, cards=None, seeds=None,
          whole_piece=True, run=None, upscaler=None, guide=None, neural=None,
-         finish=None):
+         finish=None, hybrid=None, authored_cards=None, director_plan=False,
+         joint_capture=False, seed_hunter=None):
     """-> the graph, which the caller finalizes. Nothing comes back out of it.
 
     `labels[i]` names payload i in any error raised about it — "Segment 2", or
@@ -296,6 +366,7 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
     # cannot make, a request that cannot compile, or weights that were never
     # picked should say so before anything is queued rather than after the
     # first segment has sampled.
+    model_loading.mark_execution_started()
     family.preflight(sampling, acceleration, weights)
     # Before compiling, and before the payloads become segment cache keys: a
     # standing route is the same statement the per-request pin makes, said once
@@ -327,17 +398,71 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
                     for payload, number in zip(payloads, numbers)]
     compiled = compile_all(family, payloads, labels)
     _refuse_mismatched_parts(payloads, compiled)
+    if seed_hunter is not None:
+        if family.id != "h3" or sum(shot is not None for shot in compiled) != 1:
+            raise ValueError("A Seed Hunter graph must target exactly one H3 generation.")
+        if hybrid is not None:
+            raise ValueError("Close Hybrid Windows before running Seed Hunter.")
+        if weights.backend == "raylight" and seed_hunter["stage"] == "final":
+            raise ValueError("H3 latent finalization requires the local H3 sampler.")
+    if director_plan and (not hybrid or hybrid.get("mode") != "director"):
+        raise ValueError("Window Director is unavailable for this timeline.")
+    if hybrid is not None and any(payload.get("pin_lineage") for payload in payloads):
+        raise ValueError("Saved clip pins use a chained render; close Hybrid Windows or Window Director first.")
+    windows = None
+    if hybrid is not None:
+        from .. import hybrid_windows
+
+        if family.id == "h3":
+            routed = hybrid_windows.common_route(payloads, compiled)
+            if routed is not payloads:
+                payloads = routed
+                compiled = compile_all(family, payloads, labels)
+        first_seed = seeds[0] if seeds else None
+        windows = hybrid_windows.inspect(
+            hybrid, family, payloads, compiled, weights, sampling, acceleration, run,
+            guide=guide, neural=neural, finish=finish, authored_cards=authored_cards,
+            director_plan=director_plan, cards=cards, seed=first_seed)
+        if director_plan:
+            family.check(weights, family.routes(compiled, labels), face=False)
+            return windows
+        if windows.get("timeline") is not None:
+            where = family.routes(compiled, labels)
+            family.check(weights, where, face=False)
+            return _emit_hybrid_timeline(
+                family, payloads, compiled, weights, sampling, acceleration, run, windows,
+                where, first_seed, unique_id, filename_prefix, whole_piece)
+    default_handoff = settings.seam_handoff()
+    from .. import keystone_plan
+
+    geiru = keystone_plan.inspect(family, payloads, compiled, weights,
+                                  default_handoff=default_handoff, acceleration=acceleration,
+                                  guide=guide)
+    if geiru:
+        # Only the resolved graft changes a segment's execution/cache input.
+        payloads = [{key: value for key, value in payload.items()
+                     if key != "geiru_keystone"} for payload in payloads]
+    # Entirely opt-in: no model-file probes, latent snapshots or new graph
+    # nodes on the existing four roads (or on another model family).
+    clown_receivers = [one for one in compiled if one is not None and
+                       one.continues and family.id == "h3" and
+                       (getattr(one, "seam_handoff", None) or default_handoff) == "clown"]
+    clown_active = bool(clown_receivers)
+    if clown_active:
+        from .. import raylight
+
+        # These combinations cannot honour the extended denoiser layout.
+        # Refuse while expanding, before even an earlier card can be sampled.
+        if raylight.enabled(weights):
+            raise ValueError("Clown seams require local H3 sampling; disable Raylight for this render.")
+        if guide is not None and any(one.guide is not None for one in clown_receivers):
+            raise ValueError("Clown seams do not support a ControlNet guide on the same card; disable one of them.")
     # The screens' trackers are reference pictures like any other, read off
     # input/ by the segment node — so they are drawn onto disk here, before a
     # node that reads them exists. Keyed by what decides their pixels, so this
     # is a file check on every render after the first.
     screening = {index: one.screens for index, one in enumerate(compiled)
                  if one is not None and one.screens}
-    if screening:
-        from ..screens import tracker as screen_tracker
-
-        for screens in screening.values():
-            screen_tracker.ensure_all(screens)
     where = family.routes(compiled, labels)
     if finish is not None:
         # The finishing pass may sample on a checkpoint no card routes to.
@@ -358,6 +483,17 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
     per_pass_takes = (bool(cards) and len(payloads) > 1
                       and not redetailing and not refining and not finishing
                       and not screening)
+    if not per_pass_takes and any(payload.get("pin_lineage") for payload in payloads):
+        raise ValueError("Saved clip pins need individual takes; turn off finishing, ReDetail, DLSS or screen processing for this render.")
+    payloads = [_verify_saved_clip_pins(payload) for payload in payloads]
+    if screening:
+        from ..screens import tracker as screen_tracker
+
+        for screens in screening.values():
+            screen_tracker.ensure_all(screens)
+    joint_capture = bool(joint_capture and family.id == "h3" and hybrid is None
+                         and not (redetailing or refining or finishing or screening or director_plan)
+                         and (per_pass_takes or len(payloads) == 1))
 
     # The face pass's conditioning is a second compile of the same segment at
     # the crop canvas, and dropping the keyframes can land it on the other
@@ -388,7 +524,66 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
                             # its sampler latent or None), in order — a seam
                             # defaults to the previous one but may name any
                             # earlier one via `continue_from`
-    handing = settings.seam_handoff()
+    clown_sources = {}
+
+    def clown_data(at, receiver):
+        from .. import take_latents
+
+        data = take_latents.signature(weights, receiver.checkpoint,
+                                      receiver.width, receiver.height)
+        previous = compiled[at]
+        if previous is not None:
+            data["head_trim"] = previous.feather if previous.feather > 1 else 0
+        return data
+
+    def clown_source(at, receiver):
+        """One reader per source/canvas/model, shared by baseline and context.
+
+        A generated sampler output is exact only when its model/canvas still
+        match the receiver and its delivered tail was not repaired. Otherwise
+        the same source's delivered pixels are reconstructed; another card is
+        never silently substituted for an explicit baseline.
+        """
+        data = clown_data(at, receiver)
+        key = (at, json.dumps(data, sort_keys=True))
+        if key not in clown_sources:
+            previous = compiled[at]
+            source = decoded[at]
+            inputs = {"vae": links.vae, "source_data": key[1]}
+            if is_clip_source(source):
+                inputs["clip_data"] = json.dumps(source[1], sort_keys=True)
+            else:
+                inputs["source"] = source[1]
+                same_model = previous is not None and \
+                    weights.get(previous.checkpoint) == weights.get(receiver.checkpoint)
+                if source[2] is not None and same_model and not previous.refine:
+                    inputs["samples"] = source[2]
+            clown_sources[key] = graph.node(CLOWN_SOURCE_NODE, **inputs)
+        return clown_sources[key]
+
+    def clown_baseline_index(receiver, index, fallback):
+        explicit = getattr(receiver, "seam_clown_source", None)
+        if explicit is not None:
+            if not 0 <= int(explicit) < index:
+                raise ValueError("Clown baseline must name an earlier generation")
+            return int(explicit)
+        for at in range(index):
+            earlier = compiled[at]
+            clip = payloads[at].get("clip") or {}
+            size = (clip.get("width"), clip.get("height")) if earlier is None else \
+                (earlier.refine.width, earlier.refine.height) if earlier.refine else \
+                (earlier.width, earlier.height)
+            if size == (receiver.width, receiver.height):
+                return at
+        # A two-pass strip may have no delivered pass at the receiver's
+        # smaller first-pass canvas. Reconstruct the earliest source at that
+        # canvas, keeping a stable baseline instead of following the drift of
+        # whichever card happened to precede this one.
+        return 0 if index else fallback
+
+    audio_handoffs = {}     # original AV links, independent of the picture road
+    joint_parents = {}
+    single_joint = None
     anchor = None           # the first generated pass's latent, the tone every
                             # levelled seam is pulled back to
 
@@ -399,6 +594,11 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
             # needs out of it is decoded then, from the clip's own window, and
             # is bounded by the seam's width rather than by the clip's length.
             spec = payloads[index]["clip"]
+            if seed_hunter is not None:
+                # Held footage can supply a seam or storyboard, but a candidate
+                # never assembles neighboring cards into its exported movie.
+                decoded.append(("clip", spec, None))
+                continue
             clip_inputs = {"clip_data": json.dumps(spec, sort_keys=True)}
             if reel is not None:
                 clip_inputs["reel"] = reel
@@ -408,13 +608,18 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
             decoded.append(("clip", spec, None))
             continue
 
+        handing = getattr(one, "seam_handoff", None) or default_handoff
+
         # The seams, wired here because they are the loop's own bookkeeping —
         # which pass a segment inherits from is a fact about the strip, not
         # about the family. The links land on the segment node in this order,
         # so a graph without a seam keeps the inputs it always had.
         source_index = payloads[index].get("continue_from", index - 1)
         source = decoded[source_index] if index else (None, None, None)
+        if starts_clip := payloads[index].get("starts_clip"):
+            source = ("clip", starts_clip, None)
         seams = {}
+        delivered_frames, delivered_count = None, 0
         if one.continues:
             # Only the tail, not the whole batch: the source segment's images
             # are a video and what this one inherits is its last moment — or,
@@ -434,13 +639,14 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
             width = max(one.feather, family.rules.frame_offset) if restoring \
                 else one.feather
             frames = inherited_frames(graph, source, width)
+            delivered_frames, delivered_count = frames, width
             # The run's latent, beside its frames, on a blended seam whose
             # source has one to give (`handoff` below): the segment slices the
             # run off it rather than re-encoding the decode. A restored seam
             # hands over the restore's own latent, since that is the run the
             # segment continues from. Never on a classic seam — a single frame
             # is not a latent step — so those keep the inputs they had.
-            handoff = source[2] if one.feather > 1 else None
+            handoff = source[2] if one.feather > 1 and handing != "frames" else None
             if restoring:
                 frames, handoff = family.emit_seam_restore(
                     graph, links, frames, payloads[source_index],
@@ -450,6 +656,18 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
                 # encoded again, and a restored seam is no exception to it.
                 handoff = handoff if one.feather > 1 and handing != "frames" else None
             seams["prev_image"] = frames
+            if handing == "clown":
+                # Clown uses the existing, actually held prefix and a stable
+                # separate baseline. A retained take has no in-memory sample,
+                # so its checked sidecar (or bounded VAE reconstruction) is
+                # resolved here, rather than disabling the road across queues.
+                payloads[index]["seam_road"] = "clown"
+                baseline_index = clown_baseline_index(one, index, source_index)
+                seams["anchor_latent"] = clown_source(baseline_index, one).out(0)
+                if one.feather > 1 and (handoff is None or (compiled[source_index] is not None and
+                        (compiled[source_index].refine or
+                         weights.get(compiled[source_index].checkpoint) != weights.get(one.checkpoint)))):
+                    handoff = clown_source(source_index, one).out(1)
             if handoff is not None:
                 seams["prev_latent"] = handoff
                 # Masked: the segment writes the run into its own latent
@@ -466,11 +684,23 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
                 # the identity.
                 if handing == "levelled" and anchor is not None and anchor is not source[2]:
                     seams["anchor_latent"] = anchor
+            hold = geiru.get(index)
+            if hold and hold["status"] == "ready" and handoff is not None:
+                root_latent = decoded[hold["baseline"]][2]
+                if root_latent is not None:
+                    payloads[index]["keystone"] = {
+                        "capstone": hold["capstone"],
+                        "lock": 4, "noise": 1.0,
+                        "attention": 20.0 if hold["attention"] else 1.0,
+                    }
+                    seams["keystone_latent"] = root_latent
         if one.continues_audio:
             # `one.audio_tail_s` rather than the timeline's setting directly:
-            # compile clamps it to a feathered seam's overlap, and this is
-            # where that decision reaches the graph.
+            # compile resolves the default overlap or its separate audio
+            # window, and this is where that decision reaches the graph.
             seams["prev_audio"] = inherited_audio(graph, source, one.audio_tail_s)
+            if one.seam_audio_handoff == "latent" and source_index in audio_handoffs:
+                seams["prev_audio_latent"] = audio_handoffs[source_index]
         if one.storyboard:
             # The sheet of earlier passes this segment is shown, read off the
             # same `decoded` the seams read — so it, too, is of the passes as
@@ -488,7 +718,9 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
             # than cutting to it. Always the pass immediately after — what a
             # generation can end on is decided while it is sampled, so there is
             # no reaching further forward the way a seam reaches back.
-            ahead = payloads[index + 1]["clip"]
+            ahead = payloads[index].get("ends_clip")
+            if ahead is None:
+                ahead = payloads[index + 1]["clip"]
             if one.ends_on:
                 seams["next_image"] = graph.node(
                     CLIP_FRAMES_NODE, clip_data=json.dumps(ahead, sort_keys=True),
@@ -505,6 +737,7 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
         # rather than in each family's `_segment_inputs` for the same reason the
         # seams are wired here — it is a fact about how a guide travels, not
         # about how an architecture reads one.
+        timing_boundary = set(graph.nodes)
         segment = family.emit_segment(graph, links, guides.without(payloads[index]),
                                       one, weights, sampling, seams, run)
         # The guide, applied. Two things have to be true and they are two
@@ -522,13 +755,34 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
         if guide is not None and one.guide is not None:
             segment = family.emit_control(graph, links, segment, one, weights,
                                           guide)
+        quality_context = audio_handoffs.get(source_index)
+        quality_seams = seams
+        if one.seam_join_match and one.continues and quality_context is None:
+            # This donor has only its delivered pixels. Measure the correctly
+            # trimmed window independently from the sampler's handoff.
+            count = join_context_count(source, compiled[source_index], one.feather, family.rules.fps)
+            quality_seams = {**seams, "join_context_image": delivered_frames if delivered_count == count
+                             else inherited_frames(graph, source, count)}
+        if seed_hunter is not None:
+            from .. import seed_hunter_graph
+            return seed_hunter_graph.emit_candidate(
+                graph, seed_hunter, family, links, segment, payloads[index], one,
+                weights, sampling, acceleration, seams, run, int(cards[index]), unique_id,
+                quality_seams=quality_seams, guide=guide, face_payload=face_payloads[index],
+                face_shot=face_compiled[index])
         latent = family.emit_sampler(graph, links, segment, payloads[index], one,
                                      sampling, acceleration, weights,
-                                     seed_for(index), run)
+                                     seed_for(index), run,
+                                     **({"hybrid": windows} if windows and
+                                        windows["status"] == "ready" else {}))
         if one.refine:
             latent = family.emit_refine(graph, links, segment, payloads[index],
                                         one, weights, seams, latent, sampling,
                                         acceleration, seed_for(index), run)
+
+        latent = family.emit_seam_quality(
+            graph, links, one, quality_seams, quality_context, latent,
+            int(cards[index]) if cards else index + 1, unique_id)
 
         # Decoded, trimmed, written to disk and added to the reel, all in the
         # one node. The decode is not a node of its own because a node's output
@@ -541,6 +795,13 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
         # Both are re-generated here and would otherwise play twice. It is also
         # what later seams inherit from — their tail is identical either way,
         # and this is the pass as delivered.
+        native_overlap = {}
+        if (per_pass_takes and family.id == "h3" and one.continues and one.feather > 1
+                and not restoring and not (one.refine or one.face or one.motion_fix)
+                and payloads[index].get("seam_road") in ("masked", "clown")
+                and source[0] == "pass" and source[2] is not None
+                and seams.get("prev_latent") is source[2]):
+            native_overlap = {"overlap_source": source[1], "overlap_latent": source[2]}
         written = graph.node(
             REEL_NODE, samples=latent, vae=links.vae, audio_vae=links.audio_vae,
             # The family's rate, for the same reason the save node is given it:
@@ -549,7 +810,7 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
             fps=float(family.rules.fps),
             **({"head": one.feather} if one.feather > 1 else {}),
             **({"tail": one.ends_feather} if one.ends_feather > 1 else {}),
-            **({"reel": reel} if reel is not None else {}))
+            **({"reel": reel} if reel is not None else {}), **native_overlap)
         source = written
 
         if one.motion_fix and family.fixes_motion:
@@ -577,30 +838,67 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
                                       weights, sampling, acceleration,
                                       seed_for(index))
 
+        model_loading.track_card(graph, int(cards[index]) if cards else index + 1,
+                                 source.out(1), timing_boundary,
+                                 {"motion_fix": bool(one.motion_fix and family.fixes_motion),
+                                  "face": bool(one.face)},
+                                 not (redetailing or refining or finishing or screening))
         reel = source.out(0)
         # What a later blended seam may slice its run off. Only while the
         # sampler's latent still *is* the delivered pass: a face pass or a
         # motion fix rewrote the frames, and a tail blend trimmed the frames
-        # the latent ends on. A family whose segment node has no socket for
-        # it, or a machine that picked the frames road to compare
-        # (`settings.seam_handoff`), hands none.
-        handoff = latent if (family.hands_latents and handing != "frames"
-                             and not one.face
+        # the latent ends on. Keep availability independent of this card's own
+        # incoming road: the next receiver may choose another road, or name
+        # this card explicitly. Frames receivers simply do not wire the link.
+        handoff = latent if (family.hands_latents and not one.face
                              and not (one.motion_fix and family.fixes_motion)
                              and one.ends_feather <= 1) else None
+        if (family.hands_latents and not one.face
+                and not (one.motion_fix and family.fixes_motion)
+                and one.ends_feather <= 1):
+            audio_handoffs[index] = latent
         decoded.append(("pass", source.out(1), handoff))
         if anchor is None and handoff is not None:
             anchor = handoff
+
+        joint_inputs = {}
+        if (joint_capture and not (one.refine or one.face or one.motion_fix or one.seam_join_match
+                                  or one.ends_on or one.ends_on_audio or payloads[index].get("pin_lineage")
+                                  or payloads[index].get("keystone") or handing == "clown"
+                                  or (guide is not None and one.guide is not None))):
+            exact_join = (source_index == index - 1 and one.feather > 1
+                          and payloads[index].get("seam_road") == "masked"
+                          and "prev_audio_latent" in seams)
+            parent = joint_parents.get(source_index) if exact_join else None
+            joint_inputs = _joint_capture_inputs(graph, family, weights, one, payloads[index],
+                                                 segment, latent, seed_for(index), parent)
+            if joint_inputs:
+                joint_parents[index] = source.out(1)
+                if not per_pass_takes:
+                    single_joint = joint_inputs
 
         if per_pass_takes:
             # The pass's own file, written now rather than by the save node at
             # the end — see `ContinuityTake`. Stamped with the caller's id so
             # its report lands on the stage the way the save node's does.
+            take_inputs = joint_inputs
+            if clown_active and handoff is not None and not one.refine:
+                # The first baseline is saved too, even when that first card
+                # has no incoming seam. Refined/repaired/tail-trimmed passes
+                # use their delivered pixels in a future queue instead.
+                data = clown_data(index, one)
+                data["fps"] = float(family.rules.fps)
+                take_inputs.update(take_samples=handoff,
+                                   take_latent_data=json.dumps(data, sort_keys=True))
+            if lineage := payloads[index].get("pin_lineage"):
+                take_inputs["pin_lineage"] = json.dumps(lineage, sort_keys=True)
+            if prompt := card_take_metadata.readable_prompt(payloads[index], one, family.id):
+                take_inputs["model_prompt"] = prompt
             take = graph.node(TAKE_NODE, source=source.out(1),
                               fps=float(family.rules.fps),
                               filename_prefix=filename_prefix,
                               crf=settings.video_crf(),
-                              card=int(cards[index]), seed=seed_for(index))
+                              card=int(cards[index]), seed=seed_for(index), **take_inputs)
             take.set_override_display_id(unique_id)
 
     # The re-detail pass, on the finished reel. After the loop and not inside it,
@@ -663,15 +961,63 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
     # own file — the save node reports it rather than encoding the same frames
     # twice — and a ReDetail render, whose takes have to come off the rebuilt
     # reel. See `MiniMaxH3Save._takes`.
-    takes = json.dumps({"cards": list(cards),
-                        "seeds": [seed_for(index) for index in range(len(payloads))]},
-                       sort_keys=True) if cards and not per_pass_takes else ""
+    if windows and windows.get("director", {}).get("action", "blend") != "blend":
+        preview = graph.node("ContinuityHybridPreview", reel=reel, fps=float(family.rules.fps))
+        preview.set_override_display_id(unique_id)
+        return graph
+    takes = _take_plan(cards, [seed_for(index) for index in range(len(payloads))],
+                       payloads, compiled, family.id) if cards and not per_pass_takes else ""
     emit_tail(graph, reel, unique_id, filename_prefix, takes,
-              fps=float(family.rules.fps))
+              fps=float(family.rules.fps), joint_inputs=single_joint, whole_piece=whole_piece)
     return graph
 
 
-def emit_tail(graph, reel, unique_id, filename_prefix, takes, fps):
+def _emit_hybrid_timeline(family, payloads, compiled, weights, sampling, acceleration,
+                          run, plan, where, seed, unique_id, filename_prefix, whole_piece):
+    from .. import hybrid_conditioning
+
+    timeline = plan["timeline"]
+    graph = GraphBuilder()
+    links = family.emit_loaders(graph, weights, set(where))
+    fps = float(family.rules.fps)
+    ready = [{key: value for key, value in payload.items()
+              if key not in ("sound", "progress")} for payload in payloads]
+    encoded = [
+        family.emit_segment(graph, links, card_payload, shot, weights, sampling, {}, run)
+        for card_payload, shot in zip(ready, compiled)]
+    shot = compiled[0]
+    joint = hybrid_conditioning.emit(
+        graph, encoded, payloads, timeline.aligned_frames, fps, links.audio_vae,
+        cards=timeline.cards, width=shot.width, height=shot.height)
+    segment = SimpleNamespace(out=[encoded[0].out(0), joint.out(0), joint.out(1),
+                                   encoded[0].out(3)].__getitem__)
+    seed = sampling.seed if seed is None else int(seed)
+    latent = family.emit_sampler(graph, links, segment, ready[0], shot, sampling,
+                                 acceleration, weights, seed, run, hybrid=plan)
+    frames = [entry["end_frame"] - entry["start_frame"] for entry in plan["card_ranges"]]
+    preview = plan.get("director", {}).get("action", "blend") != "blend"
+    reel = graph.node(REEL_NODE, samples=latent, vae=links.vae, audio_vae=links.audio_vae,
+                      fps=fps, **({"preview_frames": sum(frames)} if preview
+                                  else {"card_frames": json.dumps(frames)})).out(0)
+    if preview:
+        graph.node("ContinuityHybridPreview", reel=reel, fps=fps).set_override_display_id(unique_id)
+    else:
+        cards = [entry["card"] for entry in plan["card_ranges"]]
+        takes = _take_plan(cards, [seed] * len(cards), ready, compiled, family.id)
+        emit_tail(graph, reel, unique_id, filename_prefix, takes, fps, whole_piece=whole_piece)
+    return graph
+
+
+def _take_plan(cards, seeds, payloads, compiled, family):
+    plan = {"cards": list(cards), "seeds": seeds}
+    prompts = [card_take_metadata.readable_prompt(payload, shot, family)
+               for payload, shot in zip(payloads, compiled)]
+    if any(prompts):
+        plan["prompts"] = prompts
+    return json.dumps(plan, sort_keys=True)
+
+
+def emit_tail(graph, reel, unique_id, filename_prefix, takes, fps, joint_inputs=None, whole_piece=True):
     """Write the reel to a file, and report it against `unique_id`.
 
     An AV family generates picture and sound together and they should leave
@@ -704,7 +1050,7 @@ def emit_tail(graph, reel, unique_id, filename_prefix, takes, fps):
     """
     save = graph.node(SAVE_NODE, reel=reel,
                       fps=float(fps), filename_prefix=filename_prefix,
-                      crf=settings.video_crf(), takes=takes)
+                      crf=settings.video_crf(), takes=takes, whole_piece=whole_piece, **(joint_inputs or {}))
     save.set_override_display_id(unique_id)
     return save
 
@@ -730,5 +1076,7 @@ def expanded(graph):
     re-expands, finds the sampler and the decode still cached, and does only
     the part that failed.
     """
+    from .. import model_loading
+    model_loading.observe_graph(graph)
     ends = [node.out(0) for node in graph.nodes.values() if node.class_type in ENDS]
     return io.NodeOutput(*ends, expand=graph.finalize())

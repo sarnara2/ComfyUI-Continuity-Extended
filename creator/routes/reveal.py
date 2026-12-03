@@ -1,14 +1,12 @@
 """The picker's Open folder: the OS's own file manager on one of its shelves (#23)."""
 
+import asyncio
 import os
-import subprocess
 
 from aiohttp import web
 from server import PromptServer
 
-import folder_paths
-
-from .. import assets
+from .. import assets, folder_reveal, outputs, projects
 from ..guard import same_origin
 
 
@@ -23,24 +21,38 @@ async def reveal_folder(request):
     and the path is a caption; on a remote one nothing comes up, the reply
     says so, and the path is the thing you actually wanted (#23).
 
-    The output directory is asked of `folder_paths` rather than assumed, so an
-    install started with `--output-directory` opens the folder it writes to.
+    Open Continuity's output by default. An old-only shelf can still be opened,
+    and callers can name the legacy root when both contain the same shelf.
     """
     body = await request.json()
-    root = assets.picker_root(body.get("root"))
+    root_name = body.get("root")
+    root = assets.picker_root(root_name)
     if root is None:
         return web.json_response({"error": "not a folder the picker browses"}, status=400)
     subfolder = assets.clean_subfolder(body.get("subfolder", ""))
     if subfolder is None:
         return web.json_response({"error": "bad folder name"}, status=400)
-    target = os.path.realpath(os.path.join(root, subfolder)) if subfolder else root
-    if not folder_paths.is_within_directory(root, target) or not os.path.isdir(target):
+    if root_name == "output" and not subfolder:
+        try:
+            await asyncio.to_thread(lambda: os.makedirs(root, exist_ok=True))
+        except OSError:
+            return web.json_response({"error": "could not open the output folder"}, status=400)
+    target = assets.picker_path(root, subfolder, output=root_name in {"output", "legacy-output"})
+    if root_name == "output" and subfolder.startswith(outputs.project_video_outputs.PREFIX):
+        try:
+            studio = projects.for_request(request, migrate=False)
+            checked, local = outputs.project_video_outputs.rooted(subfolder + "/video.mp4", project_store=studio)
+            target = os.fspath(projects._child(checked, os.path.dirname(local)))
+        except (ValueError, OSError):
+            target = None
+    elif root_name == "output" and subfolder and not os.path.lexists(os.path.join(root, subfolder)):
+        target = assets.picker_path(assets.picker_root("legacy-output"), subfolder, output=True)
+    if target is None or not os.path.isdir(target):
         return web.json_response({"error": "no such folder"}, status=404)
     try:
-        # Detached, and not waited for: `open` and `explorer` return at once,
-        # `xdg-open` returns when the file manager has taken the folder.
-        subprocess.Popen(assets.reveal_command(target), stdin=subprocess.DEVNULL,
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # Explorer can reuse a minimized window. Restore/raise that window,
+        # without blocking ComfyUI's event loop while the shell opens it.
+        await asyncio.get_running_loop().run_in_executor(None, folder_reveal.reveal, target)
     except OSError as exc:
         # No file manager to hand it to — a headless box, a container. The
         # path is still the answer.

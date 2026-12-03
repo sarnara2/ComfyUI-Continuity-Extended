@@ -9,42 +9,6 @@ export const css = `
   white-space: pre-wrap; overflow-wrap: anywhere; user-select: text;
 }
 .mmc-storyboard-guidance p { margin: 0; }
-.mmc-storyboard-confirm {
-  display: flex; flex-direction: column; min-height: 0; width: min(1200px, 100%);
-  background: var(--mmc-float); color: var(--mmc-text); border: 1px solid var(--mmc-line);
-  border-radius: 18px; box-sizing: border-box; box-shadow: 0 30px 80px var(--mmc-shadow);
-}
-.mmc-storyboard-confirm-head {
-  flex: none; display: flex; align-items: center; gap: 16px; padding: 18px 20px;
-  border-bottom: 1px solid var(--mmc-line);
-}
-.mmc-storyboard-confirm-head strong { flex: 1; min-width: 0; font-size: calc(15px * var(--mmc-type)); overflow-wrap: anywhere; }
-.mmc-overlay.mmc-storyboard-confirm-overlay { padding: 16px; box-sizing: border-box; }
-.mmc-storyboard-confirm-body { padding: 16px 20px; user-select: text; }
-.mmc-storyboard-confirm-body .mmc-storyboard-guidance { gap: 8px; line-height: 1.5; }
-.mmc-storyboard-confirm-body .mmc-storyboard-guidance.mmc-storyboard-guidance-long {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px;
-}
-.mmc-storyboard-guidance-long p { min-width: 0; }
-.mmc-storyboard-confirm-actions {
-  flex: none; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 0 20px 18px;
-}
-.mmc-storyboard-confirm-actions > .mmc-pill { white-space: normal; height: auto; min-height: var(--mmc-pill-h); padding: 8px 16px; }
-.mmc-storyboard-confirm-apply {
-  color: var(--mmc-accent); border-color: color-mix(in srgb, var(--mmc-accent) 50%, var(--mmc-line));
-  background: color-mix(in srgb, var(--mmc-accent) 9%, var(--mmc-surface));
-}
-.mmc-storyboard-confirm button:focus-visible, .mmc-storyboard-confirm-body:focus-visible {
-  outline: 2px solid var(--mmc-accent); outline-offset: 2px;
-}
-@media (max-width: 680px) {
-  .mmc-overlay.mmc-storyboard-confirm-overlay { padding: 8px; }
-  .mmc-storyboard-confirm-head { padding: 12px 14px; }
-  .mmc-storyboard-confirm-body { padding: 12px 14px; }
-  .mmc-storyboard-confirm-body .mmc-storyboard-guidance { padding: 10px 12px; gap: 4px; line-height: 1.4; }
-  .mmc-storyboard-confirm-body .mmc-storyboard-guidance.mmc-storyboard-guidance-long { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .mmc-storyboard-confirm-actions { padding: 0 14px 12px; }
-}
 /* --- lightbox ------------------------------------------------------------- */
 /* Double-click on any picker cell. Above the picker, like the segment editor. */
 .mmc-light {
@@ -56,6 +20,16 @@ export const css = `
   min-height: 0; border-radius: 12px; background: var(--mmc-media-bg); object-fit: contain;
   box-shadow: 0 30px 80px var(--mmc-shadow);
 }
+/* A render's card: the picture, and a back laid over all of it. Never smaller
+   than its back can be read at, so a thumbnail-sized still turns over to
+   something with room for a prompt. */
+.mmc-light-card {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-width: min(560px, 90vw); min-height: min(380px, 70vh);
+  max-width: 100%; border-radius: 12px; overflow: hidden;
+  background: var(--mmc-media-bg); box-shadow: 0 30px 80px var(--mmc-shadow);
+}
+.mmc-light-card > .mmc-light-media { border-radius: 0; box-shadow: none; }
 .mmc-light-audio { width: min(520px, 90vw); }
 .mmc-light-name { font-size: calc(12px * var(--mmc-type)); color: var(--mmc-dim); }
 
@@ -72,6 +46,11 @@ export const css = `
   border: 1px solid var(--mmc-line); border-radius: 16px; padding: 16px;
   box-sizing: border-box; box-shadow: 0 30px 80px var(--mmc-shadow);
 }
+.mmc-reference-preview.mmc-reference-preview-large {
+  width: 100%; height: 100%;
+  padding: clamp(8px, 1.3vmin, 16px); gap: 8px;
+}
+.mmc-reference-preview-overlay:has(> .mmc-reference-preview-large) { padding: clamp(6px, 1.4vmin, 18px); }
 .mmc-reference-preview-head { display: flex; align-items: center; gap: 12px; flex: none; }
 .mmc-reference-preview-head strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .mmc-reference-preview-stage {

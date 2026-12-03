@@ -27,7 +27,7 @@
 import { el, icon, placeNear, dismissable } from "./dom.js";
 import { openChoicePopover, stepperPill } from "./pills.js";
 import { settings as refinerSettings, saveSettings as saveRefiner, chosenModel,
-         listModels, drawRemoteCard, remoteStatus, seedControl, takesSeed } from "./refine.js";
+         listModels, listDevices, drawRemoteCard, remoteStatus, seedControl, takesSeed } from "./refine.js";
 import { rememberedWeights } from "./models.js";
 import { neuralSwitch } from "./neural.js";
 import { FAMILIES } from "./manifest.js";
@@ -91,6 +91,7 @@ export function openThinker(anchor, { rail, setRail, skills, onChange }) {
   const pop = el("div", { class: "mmc-pop mmc-ch-thinker" });
   const backendHost = el("div", { class: "mmc-refine-seg" });
   const modelHost = el("div", { class: "mmc-refine-models" });
+  const deviceHost = el("div", { class: "mmc-ch-device-host" });
   const noteHost = el("div", { class: "mmc-refine-hint mmc-refine-note" });
   const writesHost = el("div", { class: "mmc-ch-writes" });
 
@@ -128,10 +129,45 @@ export function openThinker(anchor, { rail, setRail, skills, onChange }) {
   }
 
   /** The list, filtered to what can think, each with what it is beside it. */
+  let modelDraw = 0;
   async function drawModels(force = false) {
-    if (refinerSettings().backend === "remote") return drawRemoteCard(modelHost, changed, force);
+    const draw = ++modelDraw;
+    deviceHost.replaceChildren();
+    if (refinerSettings().backend === "remote") {
+      // Remote refreshes finish in their own element even if Local is selected
+      // while the server request is pending.
+      const remoteHost = el("div");
+      modelHost.replaceChildren(remoteHost);
+      return drawRemoteCard(remoteHost, changed, force);
+    }
     modelHost.replaceChildren(el("div", { class: "mmc-refine-hint", text: t("Looking for models…") }));
-    const names = (await listModels({ force })).filter((name) => !NOT_A_THINKER.test(name));
+    const available = await listModels({ force });
+    const choices = await listDevices();
+    if (draw !== modelDraw) return;
+    const devices = choices.includes("default") ? choices : ["default", ...choices];
+    const names = available.filter((name) => !NOT_A_THINKER.test(name));
+    if (devices.length > 1) {
+      const savedDevice = refinerSettings().chatDevice || "default";
+      const selected = devices.includes(savedDevice) ? savedDevice : "default";
+      deviceHost.replaceChildren(el("div", { class: "mmc-ch-device-line" }, [
+        el("span", { class: "mmc-ch-k", text: t("LLM device") }),
+        el("button", {
+          class: "mmc-pill mmc-ch-value",
+          text: selected === "default" ? t("ComfyUI default") : selected,
+          title: t("Choose the device used to load the local chat model."),
+          onclick: (event) => openChoicePopover(event.currentTarget, {
+            title: t("Local LLM device"),
+            options: devices,
+            value: selected,
+            label: (device) => device === "default" ? t("ComfyUI default") : device,
+            onPick: (device) => {
+              saveRefiner({ chatDevice: device === "default" ? "" : device });
+              changed(); drawModels();
+            },
+          }),
+        }),
+      ]));
+    } else deviceHost.replaceChildren();
     if (!names.length) {
       modelHost.replaceChildren(el("div", { class: "mmc-refine-empty" }, [
         el("div", { text: t("No model here can chat yet.") }),
@@ -225,31 +261,72 @@ export function openThinker(anchor, { rail, setRail, skills, onChange }) {
               + "What a render samples on is another number, the room's own die."))
         : line(t("Seed"), el("span", { class: "mmc-refine-hint", text: t("this server takes none") }),
                t("Claude's API has no seed, so every reply is a fresh roll whatever is set here.")),
-      line(t("Reply length"), stepperPill({
-        value: Number(bar.reply_tokens) || 1024, ...REPLY_TOKENS, width: "62px",
-        format: (n) => t("{n} tokens", { n }),
-        onChange: (next) => { setRail({ reply_tokens: next }); drawWrites(); },
-      }), t("How many tokens a reply may run to. A reply is a line and one prompt, "
-            + "so this stays small: on one card the model reserves memory for the "
-            + "whole budget before it writes, and a large one slows every word.")),
+      line(t("Reply length"), (() => {
+        const value = Number(bar.reply_tokens) || 1024;
+        const readout = el("span", { class: "mmc-ch-token-count", text: t("{n} tokens", { n: value }) });
+        const slider = el("input", {
+          class: "mmc-ch-token-slider", type: "range",
+          min: REPLY_TOKENS.min, max: REPLY_TOKENS.max, step: REPLY_TOKENS.step,
+          value,
+          "aria-label": t("Reply length"),
+          onpointerdown: (event) => event.stopPropagation(),
+          oninput: (event) => {
+            const next = Number(event.currentTarget.value);
+            readout.textContent = t("{n} tokens", { n: next });
+          },
+          onchange: (event) => setRail({ reply_tokens: Number(event.currentTarget.value) }),
+        });
+        return el("div", { class: "mmc-ch-token-control" }, [slider, readout]);
+      })(), t("The maximum tokens for this chat action, separate from Refiner reply length. It prevents cutoffs but does not force the model to use every token.")),
+      planningRow(bar),
       ...magicRows(bar),
     );
   }
 
+  /** How many model calls Director plans a piece in (`director_calls.STEPS`).
+   *  Small steps is one decision a call — a brief, a title, the beats, the
+   *  cast, then one call per beat's shots — and holds on the smallest model
+   *  the room is tested against. Two calls shows a capable model the whole
+   *  brief at once and then the whole shot list, so a shot that opens one
+   *  beat is joined to the beat before by a model that read it. A choice,
+   *  not a guess off the model's name: the person knows what they pointed
+   *  the room at, and the bench says which shape their model carries. */
+  function planningRow(bar) {
+    const steps = bar.plan_steps === "large" ? "large" : "small";
+    const labels = { small: t("many small steps"), large: t("two calls") };
+    return line(t("Planning"), el("button", {
+      class: "mmc-pill mmc-ch-value", text: labels[steps],
+      onclick: (event) => openChoicePopover(event.currentTarget, {
+        title: t("How Director plans a piece"),
+        options: ["small", "large"],
+        value: steps,
+        label: (choice) => labels[choice],
+        onPick: (choice) => { setRail({ plan_steps: choice }); drawWrites(); },
+      }),
+    }), t("How many model calls a Director plan is made in. Many small steps asks "
+          + "one question at a time — the beats, the cast, then each beat's shots — "
+          + "and holds on a small model. Two calls shows the whole brief at once and "
+          + "then writes the whole shot list, which a capable model turns into a more "
+          + "coherent piece in a fraction of the time. The plan comes out the same "
+          + "shape either way."));
+  }
+
   /** The magic prompt: a second reply that rewrites a still's prompt as the
-   *  structured caption its family was trained on, in that family's own
-   *  published instruction. Only Ideogram 4.0 has one, and the switch says
-   *  so rather than hiding when the room is on another family — it is a
+   *  caption its family was trained on, in that family's own published
+   *  instruction: Ideogram 4.0's magic prompt and Flux 3 Klein's upsampler.
+   *  The switch says which rather than hiding when the room is on another
+   *  family — it is a
    *  standing choice, read whenever a still lands on one. The boxes only
    *  mean something with it on. */
   function magicRows(bar) {
     const rows = [line(t("Magic prompt"), neuralSwitch({
       on: bar.magic === true, label: t("Magic prompt"),
       onChange: (on) => { setRail({ magic: on }); drawWrites(); },
-    }), t("For a picture on Ideogram 4.0, which reads a structured caption rather "
-          + "than a sentence: Ideogram's own magic prompt turns the model's words "
-          + "into that caption. A second reply, and a long one — it runs to the "
-          + "refiner's reply length, not this one."))];
+    }), t("For a picture on Ideogram 4.0 or Flux 3 Klein, which were trained on "
+          + "captions rather than sentences: the family's own published prompt — "
+          + "Ideogram's magic prompt, BFL's upsampler — turns the model's words into "
+          + "that caption. A second reply, and a long one — it runs to the refiner's "
+          + "reply length, not this one."))];
     if (bar.magic === true) {
       rows.push(line(t("Keep boxes"), neuralSwitch({
         on: bar.magic_bboxes === true, label: t("Keep boxes"),
@@ -270,6 +347,7 @@ export function openThinker(anchor, { rail, setRail, skills, onChange }) {
                 text: t("Turns what you say into a prompt. The same choice as the node's "
                         + "Refine button, so it is set once.") }),
     modelHost,
+    deviceHost,
     noteHost,
     el("div", { class: "mmc-ch-rule" }),
     writesHost,

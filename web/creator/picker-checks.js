@@ -98,3 +98,9 @@ export function clearPickedPaths(context = null) {
     write(records);
   }
 }
+
+export function discardPickedPaths(removed) {
+  const before = current().records;
+  const next = Object.fromEntries(Object.entries(before).map(([key, values]) => [key, values.filter(path => !removed(path))]));
+  if (Object.keys(next).some(key => next[key].length !== before[key].length)) write(next);
+}

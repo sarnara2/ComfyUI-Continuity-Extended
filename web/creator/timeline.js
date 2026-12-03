@@ -1,3 +1,4 @@
+import { personalPromptControl, personalPromptField } from "./personal-prompt-field.js";
 // The timeline modal: a global prompt, one canvas, and a strip of segments.
 //
 // The strip is the whole idea — cards laid out left to right, each as wide as
@@ -7,43 +8,87 @@
 // LoRAs, same routing badge. There is no reduced "segment UI" to keep in step
 // with the node's, because there is only one editor.
 
+import { removeReferenceFiles } from "./delete-choice.js";
+import { attachedFilenames, referenceMediaPaths } from "./reference-files.js";
 import { api } from "../../../scripts/api.js";
-import { compiledPrompt, probe, viewUrl, primeSettings, buildPlate, stillUrl } from "./api.js";
+import { closeTimelineHunters, hunterButton } from "./hunter.js";
+import { openTakeHistory, renamedTake, takeFiles, watchWholeRender } from "./card-take-history.js";
+import { adoptedPreview, compiledPrompt, currentSettings, probe, viewUrl, primeSettings, uiSetting, stillUrl, revealFolder, kindOf } from "./api.js";
 import { openRestyle } from "./restyle.js";
-import { CastShelf, CAST_REFERENCE_TAKES } from "./cast.js";
+import { openProjectCardImport } from "./project-card-import.js";
+import { projectOwner, setProjectOwner } from "./project-scope.js";
+import { createPromptWorkbench } from "./prompt-workbench.js";
+import { promptContext, preparePromptEdit, putPromptEdits } from "./prompt-edit.js";
+import { appendPromptDraftIssue, promptBridgeChoice, promptBridgeDraftIssue } from "./prompt-actions.js";
+import { createPromptDocumentDraft, documentAppendIssue, preparePromptDocumentEdit } from "./prompt-document-draft.js";
+import { missingProjectReference, projectReferenceBadge, watchProjectReferenceReadout } from "./project-reference-status.js";
+import { CastShelf, CAST_REFERENCE_TAKES, MARKER_LABEL, openMenu, validateCastReferenceSelection } from "./cast.js";
+import { screenMentions } from "./screens.js";
 import { pieceReferenceFields } from "./reference-fields.js";
 import { castFamilies, keepAsMod } from "./refmod.js";
 import { clearButton } from "./clear.js";
+import { restoreTakeSettingsButton } from "./take-settings.js";
 import { el, icon, svg, mountOverlay, swappable, closeOwnedPopovers, dismissable, placeNear } from "./dom.js";
 import { createDisclosure } from "./disclosure.js";
 import { mediaCountPills } from "./media-counts.js";
 import { CreatorEditor, pickTakes, takesHelp } from "./editor.js";
-import { t } from "./i18n.js";
-import { openLoras, globalLoraOptions, loraBlock, loraBase, settlePins } from "./loras.js";
+import { t, uiLocale, watchUiLocale } from "./i18n.js";
+import { localizeDiagnostic } from "./server-messages.js";
+import { restrictionNote } from "./option-notes.js";
+import { mergeSpeechRangeResults } from "./speech-ranges.js";
+import { openLoras, globalLoraOptions, loraBase, settlePins, watchPins } from "./loras.js";
 import { openPicker } from "./picker.js";
 import { openPresetLibrary, styleCastMember } from "./presetlib.js";
+import { settingsHome } from "./slate.js";
 import * as P from "./presets.js";
 import { PromptBox, openEditorSheet } from "./prompt.js";
-import { openCompiledPrompt, refineSources } from "./prompt-sections.js";
+import { cardGlobalControl, openCardGlobalPrompts } from "./card-global-prompts.js";
+import { registerTechniqueView, composerButton, openPromptComposer,
+  closePromptExpression } from "./technique-controls.js";
+import { unwrapTechniques } from "./technique-syntax.js";
+import { openCompiledPrompt, refineSources, translationTags } from "./prompt-sections.js";
 import { passDraft, clearRuntimePrompts } from "./prompt-overrides.js";
 import { openSettings } from "./settings.js";
+import { openSeamOptions } from "./seam-options.js";
+import { seamSummary } from "./seam-summary.js";
+import { initializeSeamDefaults } from "./seam-defaults.js";
 import { SoundLane } from "./soundlane.js";
-import { openTrim, trimLabel } from "./trim.js";
-import { openPicture, editPicture, asPick, cropLabel } from "./picture.js";
+import { openVideoEdit, editPicture, asPick, cropLabel, savedPlateSize } from "./picture.js";
 import { isVisualReference, previewable, openReferencePreview } from "./reference-preview.js";
 import { cardPreviewSource, createCardPreview, pauseCardPreviews } from "./card-preview.js";
+import { openTimelinePreview } from "./timeline-preview.js";
+import { openJointUpscale } from "./joint-upscale.js";
+import { canSendPreviewFrameToPreStage, sendPreviewFrameToPreStage } from "./fullscreen.js";
+import { FOOTAGE_MODES, MOTION_BRIDGE_PROMPT, addBoundFootageCard, footageChoices, footagePinStale,
+  footageReportMatches, loopClosureRefusal, makeFootagePin, motionBridgeChoice, motionBridgeChoices,
+  motionBridgeFrames, openFootageEdit } from "./footage-edit.js";
+import { outputReference } from "./output-path.js";
 import { createTimelineScrollbars } from "./timeline-scrollbars.js";
+import { createTimelineHeaderVisibility } from "./timeline-header-visibility.js";
+import { TimelineReel } from "./timeline-reel.js";
+import { animateCardSequence, highlightCardChanges, restoredMove } from "./card-sequence-motion.js";
+import { revealContent } from "./content-motion.js";
+import { TimelineCardDensity } from "./timeline-card-density.js";
+import { closeTimelineTools, openTimelineTools } from "./timeline-tools.js";
+import { createTimelineLanguageTools } from "./timeline-language-tools.js";
+import { uploadProjectFile } from "./project-editor.js";
 import { readViewPrefs, patchViewPrefs } from "./viewprefs.js";
-import { openAspectPopover, openResolutionPopover, openChoicePopover, facesPill, neuralPill, guideLoraPill, stepperPill,
+import { aspectGrid, resolutionControls, openChoicePopover, openNotePopover, facesPill, neuralPill, guideLoraPill,
          aspectGlyph, resolutionPillText, PILL_GLYPH } from "./pills.js";
-import { refine, refineField, withRefineOwner, refineButton, chosenModel as refineModel } from "./refine.js";
+import { refine, refineField, withRefineOwner, refineButton, chosenModel as refineModel, openSettings as openRefineSettings,
+  promptEditorSettings } from "./refine.js";
+import { TranslationPanel, translateButton, translationSource, clearTranslations } from "./translate.js";
+import { originalTranslationSource, translationFresh } from "./translation-state.js";
+import { openDialogueComposer, openNonverbalComposer } from "./dialogue-composer.js";
+import { cardGlobalRefineData, cardGlobalResultTools, translationTargetForCardGlobal } from "./card-global-results.js";
+import { clearCardGlobalRefinements } from "./card-global-result-state.js";
 import { adopted, blobIO, samplingBar, segmentSeedPill } from "./sampling.js";
-import { Stage, stageSource } from "./stage.js";
-import { watchSubmittedPrompts, submittedPrompt } from "./queue.js";
+import { Stage, stageSource, elapsed, measuredDuration } from "./stage.js";
+import { queueNode, queueTimelineAction, watchSubmittedPrompts, submittedPrompt } from "./queue.js";
 import { familyPill, weightsPill, loadCatalog, adoptWeights, rememberedWeights } from "./models.js";
 import * as S from "./state.js";
 import { timelineSummary, observeTimelineSummary } from "./timeline-summary.js";
-import { confirmStoryboardChange, storyboardGuidance } from "./storyboard-notice.js";
+import { storyboardGuidance } from "./storyboard-notice.js";
 import * as Turbo from "./turbo.js";
 import * as Guide from "./guide.js";
 import {
@@ -51,42 +96,76 @@ import {
   rulesFor,
 } from "./canvas.js";
 
-/** What the seam picker calls each width, by its place in the family's grid
- *  rather than by the number of frames. The frame counts are the video VAE's
- *  and differ between families — H3's medium blend is 22 frames and LTX 2.5's
- *  is 17 — but "short, medium, long" is what the user is choosing between
- *  either way, and the seconds beside it say what it costs. Keyed on the
- *  numbers, this read "Blend" for every LTX width. */
-const BLEND_NAMES = ["None", "Short", "Medium", "Long", "Extra long", "Longest"];
+const POOL_RETENTION_NOTES = {
+  derive: "Use the default for this reference’s role.",
+  fully_preserved: "Keep the features covered by the reference’s role.",
+  partially_preserved: "Keep some of those features and let the shot change the rest.",
+  weak_reference: "Follow the overall impression and let the shot decide the details.",
+};
+
+function poolRetentionAvailable(piece, asset, owners) {
+  return S.hasPromptSections(piece) && !owners.length && !S.castOnly(asset)
+    && asset.role === "reference" && !asset.replacement_origin
+    && ["image", "video"].includes(S.scopeKind(asset))
+    && ["full", "person", "object", "scene", "style", "camera"].includes(S.takes(asset));
+}
+
+function outputButton(rail = false) {
+  const button = el("button", {
+    class: rail ? "mmc-tool mmc-output" : "mmc-pill mmc-tl-output", type: "button",
+    title: t(rail ? "Open output folder" : "Output"), "aria-label": t("Open output folder"),
+  }, [rail ? el("span", { class: "mmc-tool-icon" }, [icon("folderOpen")]) : icon("folderOpen", 13),
+      el("span", { text: t("Output") })]);
+  button.addEventListener("click", async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      try { await revealFolder("output", "minimax_h3"); }
+      catch { await revealFolder("output", ""); }
+    } catch (error) {
+      if (button.isConnected) openNotePopover(button,
+        t("Could not open the output folder. Check that ComfyUI is running on this computer.")
+        + (error.path ? `\n${error.path}` : ""));
+    } finally {
+      button.disabled = false;
+    }
+  });
+  return button;
+}
+
+function fitTimelineHeader(actions, bar) {
+  const groups = [actions, bar];
+  const update = () => {
+    if (!actions.isConnected) return;
+    // Fit the right-hand actions first, since that width determines the room left for the bar.
+    for (const group of groups) {
+      group.classList.remove("icon-only");
+      group.classList.toggle("icon-only", group.scrollWidth > group.clientWidth);
+    }
+  };
+  const resize = new ResizeObserver(update);
+  resize.observe(actions.parentElement);
+  const content = new MutationObserver(update);
+  for (const group of groups) {
+    content.observe(group, {
+      subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden"],
+    });
+  }
+  document.addEventListener("continuity-settings-changed", update);
+  document.fonts?.ready.then(update);
+  update();
+  return () => {
+    resize.disconnect();
+    content.disconnect();
+    document.removeEventListener("continuity-settings-changed", update);
+  };
+}
 
 // Functional groups, not inferred from button classes: source and blend share
 // a class but belong to the same optional group. Empty groups draw no divider.
 const seamGroup = (children) => children.length
   ? el("div", { class: "mmc-tl-seam-group" }, children) : null;
 
-/** A seam blend's width as the user reads it: seconds, one decimal. At the
- *  piece's own rate — the frames were snapped to it. */
-const blendSeconds = (frames, rules) => (frames / rules.fps).toFixed(1);
-
-/** Whether a seam's sound tail is decided by its blend rather than by the
- *  piece's setting. Mirrors `compile.compile_request`: a blended seam's sound
- *  and frames are the tail of one source and cover the same instants, so the
- *  blend sets the tail outright. */
-const blendSetsTail = (segment, piece) =>
-  S.continuesAudio(segment) && S.feather(segment, piece) > 1;
-
-/** The seam's boundary-frame switch, drawn under the width list.
- *
- * A blended seam hands the run in front of it to the DiT as pinned frames; this
- * says whether the *last* of them is also named to the text encoder as a
- * picture. Off by default, because naming it says "arrive at exactly this
- * still" while the run says "carry this motion through" — but naming it is the
- * whole point of an unblended seam, so wanting both is legitimate.
- *
- * Only where the family has a second conditioning channel to say it in
- * (`seam_pin`), and only alongside a blend: at width 1 the boundary frame is
- * the seam and is always named.
- */
 /** The seam restore, drawn under the width list: whether the run this seam
  *  hands over is re-drawn against the source shot's references before the next
  *  shot continues from it, and how far. Every continued shot comes out a
@@ -97,38 +176,33 @@ const blendSetsTail = (segment, piece) =>
  *  the same gate in `syncTimeline`. Mirrors `compile.seam_restore_denoise`. */
 function seamRestoreRow(piece, segment, index, commit) {
   if (!S.canDo(piece, "seam_restore")) return null;
-  const donor = piece.segments[Number.isInteger(segment.continue_from)
-    ? segment.continue_from : index - 1];
+  const donor = piece.segments[S.continueSource(segment, index) - 1];
   if (S.isClip(segment) || !donor || S.isClip(donor)) return null;
   const names = ["Off", "Light", "Medium", "Strong"];
-  return (close) => {
-    const current = S.seamRestore(segment, piece);
-    const nearest = S.SEAM_RESTORE_LEVELS.reduce((best, level) =>
-      (Math.abs(level - current) < Math.abs(best - current) ? level : best));
-    return el("div", { class: "mmc-twopass" }, [
-      el("div", { class: "mmc-opt-label mmc-opt-col" }, [
-        el("span", { text: t("Restore the frames it hands over") }),
-        el("span", { class: "mmc-opt-sub",
-                     text: t("Re-draws the run the seam inherits against the source "
-                           + "shot's references before this shot continues from it, "
-                           + "so the softening does not compound down the strip. "
-                           + "One short generation per seam.") }),
-      ]),
-      ...S.SEAM_RESTORE_LEVELS.map((level, index) => el("button", {
-        class: "mmc-opt",
-        "aria-checked": level === nearest,
-        onclick: () => {
-          if (level > 0) segment.seam_restore = level; else delete segment.seam_restore;
-          close();
-          commit();
-        },
-      }, [
-        el("span", { class: "mmc-opt-label",
-                     text: level > 0 ? `${t(names[index])} · ${level}` : t(names[index]) }),
-        el("span", { class: "mmc-radio" }),
-      ])),
-    ]);
-  };
+  const current = S.seamRestore(segment, piece);
+  const nearest = S.SEAM_RESTORE_LEVELS.reduce((best, level) =>
+    (Math.abs(level - current) < Math.abs(best - current) ? level : best));
+  return el("div", { class: "mmc-twopass" }, [
+    el("div", { class: "mmc-opt-label mmc-opt-col" }, [
+      el("span", { text: t("Restore the frames it hands over") }),
+      el("span", { class: "mmc-opt-sub",
+                   text: t("Re-draws the run the seam inherits against the source "
+                         + "shot's references before this shot continues from it, "
+                         + "so the softening does not compound down the strip. "
+                         + "One short generation per seam.") }),
+    ]),
+    ...S.SEAM_RESTORE_LEVELS.map((level, index) => el("button", {
+      class: "mmc-opt",
+      "aria-checked": level === nearest,
+      onclick: () => commit(() => {
+        if (level > 0) segment.seam_restore = level; else delete segment.seam_restore;
+      }),
+    }, [
+      el("span", { class: "mmc-opt-label",
+                   text: level > 0 ? `${t(names[index])} · ${level}` : t(names[index]) }),
+      el("span", { class: "mmc-radio" }),
+    ])),
+  ]);
 }
 
 /** How the strip names a run of passes a card is shown: their last cards'
@@ -164,37 +238,26 @@ function sheetDiagram(sheet) {
   return el("div", { class: "mmc-board", "aria-hidden": "true" }, cells);
 }
 
-/** The rows a seam popover draws under its list, in order, or null. */
-function seamRows(...rows) {
-  const drawn = rows.filter(Boolean);
-  if (!drawn.length) return null;
-  return (close) => el("div", {}, drawn.map((row) => row(close)));
-}
-
 function seamPinRow(piece, segment, width, commit) {
   if (width <= 1 || !S.canDo(piece, "seam_pin")) return null;
-  return (close) => {
-    const on = S.featherPin(segment, piece);
-    return el("div", { class: "mmc-twopass" }, [
-      el("button", {
-        class: "mmc-opt",
-        "aria-checked": on,
-        onclick: () => {
-          if (on) delete segment.feather_pin; else segment.feather_pin = true;
-          close();
-          commit();
-        },
-      }, [
-        el("span", { class: "mmc-opt-label mmc-opt-col" }, [
-          el("span", { text: t("Also pin the frame it lands on") }),
-          el("span", { class: "mmc-opt-sub",
-                       text: t("Names the boundary frame to the text encoder as well. "
-                             + "Sharper arrival, less carried motion.") }),
-        ]),
-        el("span", { class: "mmc-radio" }),
+  const on = S.featherPin(segment, piece);
+  return el("div", { class: "mmc-twopass" }, [
+    el("button", {
+      class: "mmc-opt",
+      "aria-checked": on,
+      onclick: () => commit(() => {
+        if (on) delete segment.feather_pin; else segment.feather_pin = true;
+      }),
+    }, [
+      el("span", { class: "mmc-opt-label mmc-opt-col" }, [
+        el("span", { text: t("Also pin the frame it lands on") }),
+        el("span", { class: "mmc-opt-sub",
+                     text: t("Names the boundary frame to the text encoder as well. "
+                           + "Sharper arrival, less carried motion.") }),
       ]),
-    ]);
-  };
+      el("span", { class: "mmc-radio" }),
+    ]),
+  ]);
 }
 
 /** filename -> {width, height}, null while a probe is out. Module-level so the
@@ -205,28 +268,13 @@ const ASPECT_SIZES = new Map();
 // cache is by file, and two chips can frame one file two ways.
 const aspectSizeOf = (asset) => ASPECT_SIZES.get(asset.filename) || null;
 
-/** Measure the pictures the timeline's canvas can follow: the resolved source
- *  (or segment 1's anchor under the auto rule), and with `all` every donor the
- *  aspect popover will list. Stills through an <img>, videos through the probe
- *  route; `onReady` re-renders when an answer lands. The backend re-reads the
- *  files at queue time — this is only so the bar can tell the truth early. */
-function probeAspectSizes(timeline, onReady, { all = false } = {}) {
+/** Older projects may still name a frame as their saved canvas. Probe only that source. */
+function probeAspectSizes(timeline, onReady) {
   const want = [];
-  if (all) {
-    for (const segment of timeline.segments) {
-      if (!S.isClip(segment)) want.push(...S.aspectDonors(segment));
-    }
-    for (const asset of timeline.assets ?? []) {
-      if (asset.kind !== "audio" && !S.soundOnly(asset)) want.push(asset);
-    }
-  } else {
-    // Just what the bar needs: ask timelineAspectSize what it would read, by
-    // reading through a recording lookup.
-    S.timelineAspectSize(timeline, (asset) => {
-      want.push(asset);
-      return aspectSizeOf(asset);
-    });
-  }
+  S.timelineAspectSize(timeline, asset => {
+    want.push(asset);
+    return aspectSizeOf(asset);
+  });
   for (const asset of want) {
     if (ASPECT_SIZES.has(asset.filename)) continue;
     ASPECT_SIZES.set(asset.filename, null);
@@ -246,11 +294,6 @@ function probeAspectSizes(timeline, onReady, { all = false } = {}) {
     measure.src = viewUrl(asset.filename);
   }
 }
-
-const allDonors = (timeline) => [
-  ...timeline.segments.flatMap((s) => (S.isClip(s) ? [] : S.aspectDonors(s))),
-  ...(timeline.assets ?? []).filter((a) => a.kind !== "audio" && !S.soundOnly(a)),
-];
 
 /** The bar's geometry, source honoured — the mirror of `_timeline_canvas`. */
 function timelineGeometry(timeline) {
@@ -290,7 +333,11 @@ function aspectSourceLabel(timeline) {
  * @returns {Promise<void>} resolves when the modal closes
  */
 export function openTimeline(options) {
-  return new Promise((resolve) => new Timeline(options, resolve).mount());
+  return new Promise((resolve) => {
+    const view = new Timeline(options, resolve);
+    view.mount();
+    options.onView?.(view);
+  });
 }
 
 // Card controls have a stable base. Ready media uses the shared aspect-class
@@ -329,18 +376,18 @@ const holdSkin = (head, gone) => (S.isHeld(head)
  * @param {number} card      which card's pass to answer for
  * @param {number} seed      the piece's seed, the number the node will queue
  */
-async function compiledFor(timeline, card, seed, changed = () => {}) {
-  const source = JSON.parse(S.serializeTimeline(timeline));
-  let answer = await compiledPrompt(source, seed), draftReset = false;
+async function compiledFor(timeline, card, seed, changed = () => {}, canOverride = true) {
+  const source = JSON.parse(S.serializeTimelineForGeneration(timeline));
+  let answer = await compiledPrompt(source, seed, card), draftReset = false;
   if (answer.problem && source.prompt_overrides && /final-prompt draft/i.test(answer.problem)) {
     clearRuntimePrompts(timeline); delete source.prompt_overrides; changed();
-    draftReset = true; answer = await compiledPrompt(source, seed);
+    draftReset = true; answer = await compiledPrompt(source, seed, card);
   }
   if (answer.problem) return { problem: answer.problem };
 
   const index = answer.cards?.[card] ?? 0;
   const pass = answer.passes?.[index];
-  if (!pass) return { problem: t("this shot is not in any pass yet") };
+  if (!pass || pass.skipped) return { problem: t("this shot is not in any pass yet") };
   if (pass.clip) {
     // `message`, not `text`: this is the panel talking, not a compiled prompt,
     // and setting it as one would give a sentence of ours a wire key it does
@@ -383,20 +430,48 @@ async function compiledFor(timeline, card, seed, changed = () => {}) {
   if (draftReset) warnings.unshift(t("The final-prompt draft was disabled because its reference binding changed. Review the current prompt before enabling Force edit again."));
   const cards = Object.keys(answer.cards ?? {}).filter((key) => answer.cards[key] === index)
     .map((key) => source.segments[Number(key)]?.card_id);
-  const override = cards.every(Boolean) ? passDraft(timeline, source, cards, pass.base_prompt ?? pass.prompt, changed, pass.prompt_binding) : null;
+  const override = canOverride && cards.every(Boolean) ? passDraft(timeline, source, cards, pass.base_prompt ?? pass.prompt, changed, pass.prompt_binding,
+    () => JSON.parse(S.serializeTimelineForGeneration(timeline))) : null;
   return { text: pass.prompt, tags: pass.tags ?? [], note, warnings, override, loras: pass.loras ?? [],
+    individualGlobals: S.cardGlobalOverrides(source.segments[card]).enabled,
     scope: held > 1 ? t("Force edit affects this entire merged pass ({count} segments).", { count: held })
       : t("Force edit affects only this segment's generation."),
   };
 }
 
 class Timeline {
-  constructor({ timeline, onCommit, onPromptCommit = null, edit = null, io = null, sections = null, soundSnaps = null }, resolve) {
+  constructor({ timeline, onCommit, onPromptCommit = null, edit = null, io = null, sections = null, soundSnaps = null,
+                seamReports = () => [], observeSeamReports = () => () => {}, observeTakes = () => () => {},
+                tools = null, selectProject = null, promptProject = null, restorePromptWorkbench = false,
+                queueAction = null, onUseFrame = null, projectId = null, restoreReel = null,
+                stageForReel = null, renderFromReel = null, renderSelectionFromReel = null }, resolve) {
     this.timeline = timeline;
+    this.translationPanels = new Map();
     this.onCommit = onCommit;
     this.onPromptCommit = onPromptCommit ?? onCommit;
     this.sections = sections;
     this.soundSnaps = soundSnaps;
+    this.seamReports = seamReports;
+    this.observeSeamReports = observeSeamReports;
+    this.observeTakes = observeTakes;
+    this.tools = tools;
+    this.queueAction = queueAction;
+    this.onUseFrame = onUseFrame;
+    this.stageForReel = stageForReel;
+    this.renderFromReel = renderFromReel;
+    this.renderSelectionFromReel = renderSelectionFromReel;
+    S.ensureCardIds(this.timeline);
+    this.projectId = projectId;
+    this.layoutContext = `timeline:layout:${projectId || "default"}`;
+    const display = readViewPrefs(this.layoutContext);
+    this.layoutMode = restoreReel?.view ?? display.view ?? "cards";
+    this.restoreReel = { zoom: display.zoom, split: display.split, railCollapsed: display.railCollapsed === "true", ...restoreReel };
+    this.previousTakeFiles = restoreReel?.takeFiles ? new Map(restoreReel.takeFiles) : null;
+    this.restoringHistory = Boolean(this.previousTakeFiles);
+    this.lastMovedCard = restoreReel?.lastMovedCard;
+    this.selectProject = selectProject;
+    this.promptProject = promptProject;
+    this.restorePromptWorkbench = restorePromptWorkbench;
     this.resolve = resolve;
     // The node's sampler widgets, so a card's preset can carry the row it was
     // dialled at. The modal owns none of them — the sampler belongs to the node,
@@ -413,6 +488,7 @@ class Timeline {
     // Delete does, and the arming is forgotten the moment the pointer leaves
     // the card. Never a browser confirm(): see `presetlib.saveCurrent`.
     this.armed = null;
+    this.armedDuplicate = null;
     // The kept takes whose files are not on disk any more. A take is a record
     // on the card and the film is a file under output/, and the two part ways
     // when the folder is cleared out (issue #42): the card still reads as kept,
@@ -425,11 +501,187 @@ class Timeline {
     // View-only state: never part of creator_data or the generation request.
     this.audioVersions = { soundscape: 0, music: 0 };
     this.promptVersion = 0;
+    this.referenceCapacityWarnings = new Map();
     this.previewMode = readViewPrefs("timeline:preview").preview !== "off";
-    this.cardPreviews = new Set();
+    this.cardPreviews = new Map();
     this.cardPreviewClose = null;
     this.editors = new Map();
     this.segmentEditors = new Map();
+  }
+
+  togglePromptWorkbench() {
+    this.promptWorkbench ??= createPromptWorkbench({
+      mount: this.modal,
+      getProject: () => this.promptProject()?.session.current,
+      getContext: options => this.promptWorkbenchContext(options),
+      draftIssue: draft => draft.source === "document" ? documentAppendIssue(this.timeline, draft)
+        : appendPromptDraftIssue(this.timeline, draft) || promptBridgeDraftIssue(this.timeline, draft),
+      prepareDocumentDraft: documents => ({ draft: createPromptDocumentDraft(this.timeline,
+        this.promptProject()?.session.current, documents) }),
+      previewDraft: (draft, edits) => this.previewPromptWorkbenchDraft(draft, edits),
+      applyDraft: (draft, edits) => this.applyPromptWorkbenchDraft(draft, edits),
+      refine: () => this.makePromptWorkbenchRefinement(),
+      modelSettings: (anchor, changed) => openRefineSettings(anchor, changed, S.pieceFamily(this.timeline), null, { promptEditor: true }),
+      onOpenChange: open => this.promptWorkbenchButton?.setAttribute("aria-expanded", String(open)),
+    });
+    this.promptWorkbench.toggle();
+  }
+
+  promptWorkbenchContext(options) {
+    const project = this.promptProject()?.session.current;
+    if (!project?.revision) return null;
+    const context = promptContext(this.timeline, project, options);
+    const activeCardId = this.reelView?.row()?.card.card_id;
+    return activeCardId ? { ...context, activeCardId } : context;
+  }
+
+  async postPromptWorkbench(projectId, path, body) {
+    const response = await api.fetchApi(`/continuity/prompt-editor/${encodeURIComponent(projectId)}${path}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(localizeDiagnostic(data.error || t("Project request failed")));
+    return data;
+  }
+
+  async previewPromptWorkbenchDraft(draft, edits) {
+    const owner = this.promptProject();
+    await this.checkPromptWorkbenchFiles(owner?.session.current, draft, edits);
+    const pin = await this.promptWorkbenchBridge(owner, draft, edits);
+    if (this.storyboardClosed || this.promptProject() !== owner) throw new Error(t("The active project changed."));
+    const prepare = draft.source === "document" ? preparePromptDocumentEdit : preparePromptEdit;
+    const prepared = prepare(this.timeline, owner?.session.current, draft, edits, uiSetting("seam_defaults", {}), pin);
+    if (prepared.actions.length) S.syncTimeline(prepared.timeline);
+    else S.syncTimelineReferenceContext(prepared.timeline);
+    const source = JSON.parse(S.serializeTimelineForGeneration(prepared.timeline));
+    const across = prepared.edits.some(edit => edit.scope === "global")
+      || prepared.actions.some(action => action.scope === "global" || action.scope === "cast");
+    const selected = new Set([...prepared.edits, ...prepared.actions].map(change => change.card_id));
+    const { passes = [], cards = {}, problem, problems = [] } = await compiledPrompt(source, this.pieceSeed());
+    const affected = new Set(prepared.timeline.segments.flatMap((card, index) => selected.has(card.card_id) ? [cards[index]] : []));
+    const text = passes.filter((pass, index) => across || affected.has(index))
+      .map(pass => pass.prompt).filter(Boolean).join("\n\n");
+    return { text, diagnostics: [problem, ...problems].filter(value => typeof value === "string").map(localizeDiagnostic) };
+  }
+
+  async checkPromptWorkbenchFiles(project, draft, selection) {
+    const ids = new Set(selection.map(row => row.attachment_id).filter(Boolean));
+    if (!ids.size) return;
+    if (!project || draft.context?.project_id !== project.id) throw new Error(t("The active project changed."));
+    const files = new Map(draft.context.attachments?.map(row => [row.id, row.path]));
+    const base = `/continuity/projects/${encodeURIComponent(project.id)}/references?path=`;
+    await Promise.all([...ids].map(async id => {
+      const path = files.get(id);
+      if (!path?.startsWith(`project-ref:${project.id}/`)) throw new Error(t("The attachment is no longer available in this project."));
+      const response = await api.fetchApi(base + encodeURIComponent(path), { method: "HEAD", cache: "no-store" });
+      if (!response.ok) throw new Error(t("The attachment is no longer available in this project."));
+    }));
+  }
+
+  async promptWorkbenchBridge(owner, draft, edits) {
+    const bridge = edits.find(row => row.type === "bridge_clips");
+    if (!bridge) return undefined;
+    const piece = this.timeline;
+    const projectId = owner?.session.current?.id;
+    if (!projectId || draft.context?.project_id !== projectId || this.promptProject() !== owner)
+      throw new Error(t("The active project changed."));
+    const find = () => promptBridgeChoice(piece, draft, bridge);
+    const choice = find();
+    const pin = makeFootagePin("bridge", choice, {
+      left_frames: motionBridgeFrames(piece, choice.left), right_frames: motionBridgeFrames(piece, choice.right),
+    });
+    const bound = await this.bindFootageAnchors(piece, pin, find);
+    if (!bound || owner.session.current?.id !== projectId) throw new Error(t("The active project changed."));
+    return bound;
+  }
+
+  async applyPromptWorkbenchDraft(draft, edits) {
+    if (this.promptWorkbenchApplying) return;
+    const owner = this.promptProject();
+    this.promptWorkbenchApplying = true;
+    try {
+      if (!owner || owner.uncheckedBinding) throw new Error(t("The active project changed."));
+      await owner.settle();
+      if (this.storyboardClosed || this.promptProject() !== owner) throw new Error(t("The active project changed."));
+      await this.checkPromptWorkbenchFiles(owner.session.current, draft, edits);
+      const pin = await this.promptWorkbenchBridge(owner, draft, edits);
+      if (this.storyboardClosed || this.promptProject() !== owner) throw new Error(t("The active project changed."));
+      const project = owner.session.current;
+      const prepare = draft.source === "document" ? preparePromptDocumentEdit : preparePromptEdit;
+      const prepared = prepare(this.timeline, project, draft, edits, uiSetting("seam_defaults", {}), pin);
+      if (!prepared.edits.length && !prepared.actions.length) throw new Error(t("No prompt changes to apply."));
+      putPromptEdits(this.timeline, prepared);
+      this.refineEpoch = (this.refineEpoch ?? 0) + 1;
+      for (const row of prepared.edits) {
+        if (row.scope === "global" && row.field === "prompt") this.setGlobalPrompt(this.timeline.prompt);
+        else if (row.scope === "global") this.audioEdited(row.field);
+        else {
+          const editor = this.segmentEditors.get(row.card_id);
+          if (editor) editor.refineEpoch = (editor.refineEpoch ?? 0) + 1;
+        }
+      }
+      if (prepared.actions.length) S.syncTimeline(this.timeline);
+      else S.syncTimelineReferenceContext(this.timeline);
+      const saved = this.onPromptCommit?.({ operationId: draft.id });
+      this.renderGlobalFields();
+      this.render();
+      this.compiledView?.refresh();
+      for (const editor of this.segmentEditors.values()) editor.compiledView?.refresh();
+      if (!await saved || owner.session.current?.id !== project.id) {
+        throw new Error(t("The draft is in the timeline. Its save has not been confirmed."));
+      }
+      const revision = owner.session.current.revision;
+      // Disk acknowledgement comes before reporting success, even if the
+      // optional chat receipt is interrupted and has to reconcile on reopen.
+      if (draft.source !== "document") await this.postPromptWorkbench(project.id, `/drafts/${encodeURIComponent(draft.id)}/receipt`,
+        { operation_id: draft.id, revision, edits: prepared.edits,
+          ...(prepared.actions.length ? { actions: prepared.actions } : {}) }).catch(() => {});
+      return { saved: true, revision, changed: prepared.edits.length + prepared.actions.length };
+    } finally { this.promptWorkbenchApplying = false; }
+  }
+
+  async makePromptWorkbenchRefinement() {
+    const context = this.promptWorkbenchContext();
+    if (!context?.fields.length) throw new Error(t("No editable fields in this scope."));
+    const timeline = this.timeline, data = JSON.parse(S.serializeTimeline(timeline, { runtime: false }));
+    const options = { current: promptEditorSettings() };
+    const targets = new Map();
+    for (const row of context.fields) {
+      if (!row.text.trim() || row.text.trim() === "N/A") continue;
+      const key = row.scope + (row.card_id ?? "");
+      if (!targets.has(key)) targets.set(key, []);
+      targets.get(key).push(row);
+    }
+    const edits = [];
+    const fresh = () => !this.storyboardClosed && this.promptProject()?.session.current?.id === context.project_id;
+    await withRefineOwner(timeline, async () => {
+      for (const rows of targets.values()) {
+        if (!fresh()) throw new Error(t("The active project changed."));
+        const { scope, card_id } = rows[0];
+        const index = data.segments.findIndex(row => row.card_id === card_id);
+        const card = timeline.segments.find(row => row.card_id === card_id);
+        const target = scope === "card" ? { kind: "segment", index, data }
+          : { kind: "timeline", data: scope === "global" ? this.globalRefineData(structuredClone(data))
+            : card && cardGlobalRefineData(timeline, card) };
+        if (!target.data || scope === "card" && index < 0) throw new Error(t("The active project changed."));
+        if (scope === "card" && rows.length === 3) {
+          const result = await refineField(target, "segment", options);
+          if (!result.unchanged) for (const row of rows) {
+            const text = row.field === "prompt" ? result.body : result.sections?.[row.field];
+            if (text?.trim() && text !== row.text) edits.push({ scope, card_id, field: row.field, text });
+          }
+        } else for (const row of rows) {
+          if (!fresh()) throw new Error(t("The active project changed."));
+          const result = await refineField(target, row.field, options);
+          if (!result.unchanged && result.body?.trim() && result.body !== row.text) {
+            edits.push({ scope, ...(card_id ? { card_id } : {}), field: row.field, text: result.body });
+          }
+        }
+      }
+    });
+    if (!fresh()) throw new Error(t("The active project changed."));
+    if (!edits.length) throw new Error(t("The refiner did not propose any changes."));
+    return this.postPromptWorkbench(context.project_id, "/drafts", { context, edits, title: t("Refine"), source: "refine" });
   }
 
   /**
@@ -438,15 +690,15 @@ class Timeline {
    * One probe per take, and only the first time the strip sees the name: the
    * answer arrives after the strip has drawn, so a take found missing redraws
    * it once. Nothing is forgotten here — a mounted-later folder or a workflow
-   * opened on the wrong machine would lose real film to an automatic ✕ — the
-   * chip says so and the pill beside the locks offers to forget them all.
+   * opened on the wrong machine can still recover the take. The card chip
+   * shows that it is missing, and its remove button detaches only that take.
    */
   askTakes() {
     for (const pass of S.passes(this.timeline)) {
       const take = S.takeOn(pass.segments[0]);
       if (!take || this.asked.has(take.filename)) continue;
       this.asked.add(take.filename);
-      probe(take.filename).then((answer) => {
+      probe(take.filename, { force: true }).then((answer) => {
         if (!answer.missing || this.gone.has(take.filename)) return;
         this.gone.add(take.filename);
         this.render();
@@ -454,20 +706,31 @@ class Timeline {
     }
   }
 
+  /** A pin's record changed on another face — a mute in the chat, a strength
+   *  on another node: bring this stack's copy in line and write it out. */
+  pinsMoved() {
+    if (this.storyboardClosed || !this.loraHost?.isConnected) return;
+    if (settlePins(this.timeline, S.pieceFamily(this.timeline))) this.commit();
+    else this.render();
+  }
+
   commit() {
     S.syncTimeline(this.timeline);
+    S.ensureCardIds(this.timeline);
     this.onCommit?.();
     this.render();
   }
 
   refreshReferences(options) {
     this.promptBox?.refresh();
+    for (const row of this.globalRefinedViews?.values() ?? []) row.box?.refresh?.();
     this.renderReferenceWarnings();
     for (const editor of this.editors?.keys() ?? []) editor.refreshReferences(options);
   }
 
   renderReferenceWarnings() {
     if (!this.referenceWarnings) return;
+    this.checkReferenceCapacity();
     const cast = this.timeline.subjects ?? [];
     const texts = (state) => [state.prompt, state.soundscape, state.music,
       ...S.promptSectionTexts(state), ...(state.refined?.enabled !== false
@@ -487,6 +750,62 @@ class Timeline {
         { handles: [...missing].map((handle) => `@${handle}`).join(", ") }) : "";
   }
 
+  checkReferenceCapacity() {
+    if (this.storyboardClosed || !this.stripHost) return;
+    const relevant = S.pieceFamily(this.timeline) === "h3"
+      && this.timeline.segments.some((segment) => !S.isClip(segment));
+    const snapshot = relevant ? S.serializeTimelineForGeneration(this.timeline) : null;
+    const seed = this.pieceSeed();
+    if (this.referenceCapacityCheck?.snapshot === snapshot && this.referenceCapacityCheck.seed === seed) return;
+    clearTimeout(this.referenceCapacityTimer);
+    this.referenceCapacityCheck?.controller.abort();
+    const check = { snapshot, seed, controller: new AbortController() };
+    this.referenceCapacityCheck = check;
+    this.referenceCapacityWarnings.clear();
+    this.paintReferenceCapacity();
+    if (snapshot === null) return;
+    this.referenceCapacityTimer = setTimeout(async () => {
+      const answer = await compiledPrompt(JSON.parse(snapshot), seed, null,
+        { referenceCapacity: true, signal: check.controller.signal });
+      if (this.storyboardClosed || this.referenceCapacityCheck !== check) return;
+      const cardsByPass = new Map();
+      for (const [card, pass] of Object.entries(answer.cards ?? {})) {
+        if (!cardsByPass.has(pass)) cardsByPass.set(pass, []);
+        cardsByPass.get(pass).push(Number(card));
+      }
+      for (const pass of answer.passes ?? []) {
+        const problem = pass.reference_capacity;
+        const cards = cardsByPass.get(pass.index);
+        if (!problem || !cards?.length) continue;
+        // A merged pass has one capacity. Its first card carries the warning
+        // once, rather than reporting it as a separate failure for every cut.
+        this.referenceCapacityWarnings.set(cards[0], { ...problem, shared: cards.length > 1 });
+      }
+      this.paintReferenceCapacity();
+    }, 300);
+  }
+
+  paintReferenceCapacity() {
+    for (const notice of this.stripHost.querySelectorAll(".mmc-tl-card-reference-warning")) {
+      const card = notice.parentElement;
+      const problem = this.referenceCapacityWarnings.get(Number(card.dataset.mmcSegmentIndex));
+      card.classList.toggle("mmc-tl-reference-overflow", Boolean(problem));
+      notice.hidden = !problem;
+      if (!problem) {
+        notice.replaceChildren();
+        notice.removeAttribute("title");
+        continue;
+      }
+      const label = t("Reference capacity exceeded");
+      const count = t(problem.shared ? "Shared pass · image slots {used}/{max}" : "Image slots {used}/{max}", problem);
+      const detail = localizeDiagnostic(problem.problem);
+      notice.title = detail;
+      if (notice.textContent !== label + count) {
+        notice.replaceChildren(el("strong", { text: label }), el("span", { text: count }));
+      }
+    }
+  }
+
   /**
    * One of the timeline's global text fields.
    *
@@ -494,26 +813,162 @@ class Timeline {
    * under the caret and lose the selection mid-sentence, which is why `commit`
    * redraws the bar and the strip and leaves these alone.
    */
-  textBox(key, { className = "mmc-tl-prompt", placeholder, rows }) {
+  globalFieldRefined(key) {
+    return ["prompt", "soundscape", "music"].includes(key)
+      && Object.hasOwn(this.timeline.refined?.replaced ?? {}, key);
+  }
+
+  globalFieldSource(key) {
+    return originalTranslationSource(this.timeline, key);
+  }
+
+  /** Write the displayed source without replacing an active derived result. */
+  writeGlobalSource(key, text) {
+    if (this.globalFieldRefined(key)) this.timeline.refined.replaced[key] = text;
+    else this.timeline[key] = text;
+  }
+
+  globalFieldEdited(key, text, derived = false) {
+    if (derived && !this.globalFieldRefined(key)) return;
+    if (key === "prompt") this.promptVersion = (this.promptVersion ?? 0) + 1;
+    else this.audioEdited(key);
+    if (derived) this.timeline[key] = text;
+    else this.writeGlobalSource(key, text);
+    S.syncTimelineReferenceContext(this.timeline);
+    this.updateSectionSummaries();
+    this.onCommit?.();
+    this.renderBar(); this.renderStrip(); this.renderPool(); this.renderCast();
+    this.refreshReferences(); this.renderTranslations();
+  }
+
+  /** Only known global input keys are projected into a disposable refine request. */
+  globalRefineData(data = JSON.parse(S.serializeTimeline(this.timeline))) {
+    for (const key of ["prompt", "soundscape", "music"]) {
+      if (Object.hasOwn(data.refined?.replaced ?? {}, key)) data[key] = originalTranslationSource(data, key);
+    }
+    return data;
+  }
+
+  dropGlobalFieldRefinement(key) {
+    if (!this.globalFieldRefined(key)) return false;
+    this.timeline[key] = this.globalFieldSource(key);
+    delete this.timeline.refined.replaced[key];
+    if (this.timeline.refined.speech_ranges) {
+      delete this.timeline.refined.speech_ranges[key];
+      if (!Object.keys(this.timeline.refined.speech_ranges).length) delete this.timeline.refined.speech_ranges;
+    }
+    if (!Object.keys(this.timeline.refined.replaced).length) delete this.timeline.refined.replaced;
+    if (!Object.keys(this.timeline.refined).length) this.timeline.refined = null;
+    return true;
+  }
+
+  clearGlobalFieldRefinement(key) {
+    if (!this.dropGlobalFieldRefinement(key)) return;
+    if (key === "prompt") this.promptVersion = (this.promptVersion ?? 0) + 1;
+    else this.audioEdited(key);
+    S.syncTimelineReferenceContext(this.timeline);
+    this.onPromptCommit?.();
+    this.renderGlobalFields(); this.renderTranslations();
+    this.renderBar(); this.renderStrip(); this.renderPool(); this.renderCast();
+    this.refreshReferences();
+    this.compiledView?.refresh();
+    for (const editor of this.segmentEditors?.values() ?? []) editor.compiledView?.refresh();
+  }
+
+  /** Stable input nodes: refreshing results never rebuilds a live source caret. */
+  renderGlobalFields() {
+    if (this.globalExpressionButton) this.globalExpressionButton.style.display = S.pieceFamily(this.timeline) === "h3" ? "" : "none";
+    this.globalRefinedViews ??= new Map();
+    for (const key of ["prompt", "soundscape", "music"]) {
+      const source = this.globalFieldSource(key);
+      if (key === "prompt") this.promptBox?.setValue(source);
+      else {
+        const input = key === "soundscape" ? this.soundscapeBox : this.musicBox;
+        if (input && input.value !== source) input.value = source;
+      }
+      const host = this.globalRefinedHosts?.get(key);
+      if (!host) continue;
+      // An owned result may be deliberately cleared while typing. Keep its
+      // input/caret and Cancel control mounted until that result is cancelled.
+      const shown = this.globalFieldRefined(key);
+      let row = this.globalRefinedViews.get(key);
+      if (!shown) {
+        row?.clear?.cancelClear?.(); row?.box?.closeMenu?.();
+        row?.box?.setCompiledOpen?.(false); row?.box?.paintWhenShown?.disconnect();
+        host.replaceChildren(); this.globalRefinedViews.delete(key);
+        continue;
+      }
+      if (!row) {
+        const clear = clearButton({ written: true, compact: true,
+          labelText: "Clear refinement", confirmText: "Confirm clear refinement",
+          what: () => t("Discard only this field's refined result and use the original text."),
+          getOwner: () => this.timeline,
+          getValue: () => [this.timeline.refined, this.globalFieldSource(key), this.timeline[key]],
+          run: () => this.clearGlobalFieldRefinement(key),
+        });
+        clear.classList.add("mmc-refined-revert");
+        clear.querySelector(".mmc-clear-icon")?.remove();
+        const box = key === "prompt" ? this.globalPromptBox({ derived: true })
+          : this.textBox(key, { className: "mmc-tl-prompt mmc-tl-small", rows: 3, derived: true });
+        const title = key === "prompt" ? "global_prompt" : key === "soundscape" ? "overall_soundscape" : "non_diegetic_music";
+        (box.root ?? box).setAttribute("aria-label", `${title}: ${t("refined")}`);
+        const use = key === "prompt" ? el("button", { class: "mmc-pill", type: "button", hidden: true,
+          text: t("Use refined prompt"),
+          title: t("Use the saved refined description for this field. Other fields stay as they are."),
+          onclick: () => {
+            if (!this.timeline.refined?.technique_source_prompt) return;
+            delete this.timeline.refined.technique_source_prompt;
+            this.promptVersion = (this.promptVersion ?? 0) + 1;
+            this.refineEpoch = (this.refineEpoch ?? 0) + 1;
+            this.onPromptCommit?.(); this.renderGlobalFields(); this.renderTranslations();
+            this.renderBar(); this.renderStrip(); this.compiledView?.refresh();
+          },
+        }) : null;
+        host.append(el("div", { class: "mmc-refined-head" }, [
+          el("span", { class: "mmc-refined-toggle on", text: t("refined") }), clear,
+          ...(use ? [use] : []),
+        ]), box.frame ?? box);
+        row = { box, clear, use }; this.globalRefinedViews.set(key, row);
+      }
+      const usingSource = key === "prompt" && this.timeline.refined?.technique_source_prompt === true;
+      const status = host.querySelector(".mmc-refined-toggle");
+      if (status) {
+        status.classList.toggle("on", !usingSource);
+        status.textContent = t(usingSource ? "refined (off)" : "refined");
+      }
+      if (row.use) {
+        row.use.hidden = !usingSource;
+        row.use.textContent = t("Use refined prompt");
+        row.use.title = t("Use the saved refined description for this field. Other fields stay as they are.");
+      }
+      if (key === "prompt") row.box.setValue(String(this.timeline[key] ?? ""));
+      else if (row.box.value !== this.timeline[key]) row.box.value = this.timeline[key] ?? "";
+    }
+  }
+
+  textBox(key, { className = "mmc-tl-prompt", placeholder, rows, derived = false }) {
+    if (["soundscape", "music"].includes(key)) {
+      const prompt = this.globalPromptBox({ derived, field: key });
+      prompt.setValue(derived ? this.timeline[key] ?? "" : this.globalFieldSource(key));
+      prompt.root.classList.add("mmc-tl-small");
+      const frame = prompt.frame;
+      frame.promptBox = prompt; frame.root = prompt.root; frame.hooks = prompt.hooks;
+      frame.getValue = () => prompt.getValue(); frame.captureInsertion = () => prompt.captureInsertion();
+      frame.focus = options => prompt.root.focus(options);
+      Object.defineProperty(frame, "value", { get: () => prompt.getValue(), set: value => prompt.setValue(value ?? "") });
+      Object.defineProperty(frame, "placeholder", { set: value => { prompt.root.dataset.placeholder = value; } });
+      frame.placeholder = placeholder ?? "";
+      return frame;
+    }
     const box = el("textarea", {
       class: className,
       placeholder,
       ...(rows ? { rows: String(rows) } : {}),
       oninput: (event) => {
-        this.audioEdited(key);
-        this.timeline[key] = event.target.value;
-        this.updateSectionSummaries();
-        this.onCommit?.();
-        this.renderBar();
-        // The pool shelf reads these fields — a citation typed into the global
-        // prompt flips a chip from idle to "everywhere" as it is written. The
-        // shelf holds no caret, so rebuilding it here loses nothing.
-        this.renderPool();
-        this.renderCast();
-        this.renderReferenceWarnings();
+        this.globalFieldEdited(key, event.target.value, derived);
       },
     });
-    box.value = this.timeline[key] ?? "";
+    box.value = derived ? this.timeline[key] ?? "" : this.globalFieldSource(key);
     // The canvas is drag-to-pan territory in the graph; a textarea needs its
     // own pointer events.
     box.addEventListener("pointerdown", (event) => event.stopPropagation());
@@ -544,22 +999,13 @@ class Timeline {
    * blocked here: the pool takes references and only references, and a start
    * or end frame is a card's business, not the piece's.
    */
-  globalPromptBox() {
+  globalPromptBox({ derived = false, field = "prompt", translated = false, onInput = null } = {}) {
     const box = new PromptBox({
-      getState: () => this.timeline,
-      onInput: (text) => {
-        this.promptVersion = (this.promptVersion ?? 0) + 1;
-        this.timeline.prompt = text;
-        this.updateSectionSummaries();
-        this.onCommit?.();
-        this.renderBar();
-        // A citation typed here flips a pool chip from idle to "everywhere" as
-        // it is written. The shelf holds no caret, so rebuilding it here loses
-        // nothing — and `renderPool` is why this cannot be a full `render`.
-        this.renderPool();
-        this.renderCast();
-        this.renderReferenceWarnings();
-      },
+      techniqueOwner: () => this.timeline,
+      techniqueLayer: translated ? "translation" : derived ? "refined" : "original", techniqueField: field,
+      getState: () => ({ ...this.timeline, prompt: translated ? this.timeline.translations?.[field]?.text ?? ""
+        : derived ? this.timeline[field] : this.globalFieldSource(field) }),
+      onInput: onInput ?? ((text) => this.globalFieldEdited(field, text, derived)),
       attachBlocked: () => null,
       attachedLabel: () => t("Piece references"),
       // A `{day|night}` in the standing prompt is chosen once for the whole
@@ -572,7 +1018,10 @@ class Timeline {
       // The shelf is already in this window, a few rows down — so a name in the
       // standing prompt opens the card that is the whole reason it is there.
       // It was the one prompt box in the pack whose chips did nothing.
-      onCastChip: (handle) => this.openCastMember(handle),
+      onCastChip: (handle) => {
+        this.globalPromptsClose?.(false);
+        this.openCastMember(handle, { forceOpen: true });
+      },
       // A look picked out of the `/` menu, onto this window's own piece.
       castStyle: (row) => {
         const subject = P.castIntoPiece(styleCastMember(row, 0), this.timeline);
@@ -601,6 +1050,7 @@ class Timeline {
       handle: S.nextPoolHandle(this.timeline),
       kind: row.kind,
       role: "reference",
+      reference_owner: "project",
       filename: row.path,
       ref_size: "max",
     };
@@ -611,7 +1061,7 @@ class Timeline {
     this.onCommit?.();
     this.renderPool();
     this.renderCast();
-    this.poolSection?.setOpen(true);
+    this.openReferenceManager("refs");
     return entry.handle;
   }
 
@@ -620,8 +1070,9 @@ class Timeline {
   setGlobalPrompt(text) {
     this.promptVersion = (this.promptVersion ?? 0) + 1;
     this.timeline.prompt = text;
-    this.promptBox?.setValue(text);
+    this.renderGlobalFields();
     this.updateSectionSummaries();
+    this.renderTranslations();
   }
 
   sectionOptions(key) {
@@ -634,7 +1085,7 @@ class Timeline {
   /** A collapsed header reads its actual input, not generated audio or a
    *  prediction about what a model will produce. Plain text only. */
   sectionPreview(key) {
-    const value = String(this.timeline[key] ?? "").replace(/\s+/g, " ").trim();
+    const value = unwrapTechniques(this.timeline[key]).replace(/\s+/g, " ").trim();
     if (!value) return t(key === "prompt" ? "Empty" : "Empty · model chooses");
     if (value.toUpperCase() === "N/A") return "N/A";
     const chars = Array.from(value);
@@ -655,12 +1106,97 @@ class Timeline {
       run: (options) => this.refineTimelineField(key, input, options),
       family: () => S.pieceFamily(this.timeline),
       label: "Refine", className: "mmc-pill mmc-tl-field-refine",
-      title: t("Refine only {field}. Other fields stay unchanged.", { field: label }),
+      title: () => t("Refine only {field}. Other fields stay unchanged.", { field: label }), contextLabel: label,
     });
     control.setAttribute("data-mmc-refine-field", key);
     control.firstElementChild.setAttribute("data-mmc-refine-field", key);
     control.firstElementChild.setAttribute("aria-label", `${label}: ${t("Refine")}`);
     return control;
+  }
+
+  translationTarget(field, state = this.timeline) {
+    const owner = this.timeline;
+    const original = () => state === owner ? originalTranslationSource(state, field)
+      : field === "soundscape" || field === "music" ? state[field] ?? "" : refineSources(state)[field] ?? "";
+    return { state, field, original, read: () => translationSource(state, field, original()),
+      tags: () => translationTags({ assets: [...(owner.assets ?? []), ...(state.assets ?? [])],
+        cast: owner.subjects ?? state.cast ?? [], screens: screenMentions(state) }),
+      isCurrent: () => !this.storyboardClosed && this.timeline === owner && Boolean(this.modal?.isConnected)
+        && (state === owner || this.editablePromptCards().includes(state)),
+      changed: ({ generation = false } = {}) => {
+        if (this.storyboardClosed || this.timeline !== owner || state !== owner && !owner.segments.includes(state)) return;
+        if (generation) {
+          this.onPromptCommit?.(); this.renderBar(); this.renderStrip(); this.compiledView?.refresh();
+          for (const editor of this.segmentEditors?.values() ?? []) editor.compiledView?.refresh();
+        } else { this.onCommit?.(); this.renderBar(); }
+        this.renderTranslations();
+        for (const editor of this.segmentEditors?.values() ?? []) editor.renderTranslations?.();
+      },
+    };
+  }
+
+  fieldTranslateButton(field) {
+    const control = translateButton({ owner: () => this.timeline,
+      targets: () => [this.translationTarget(field)], className: "mmc-pill mmc-tl-field-translate" });
+    control.dataset.mmcTranslateField = field;
+    return control;
+  }
+
+  editablePromptCards() {
+    return this.timeline.segments.filter((segment, index) => !S.isClip(segment) && !S.isHeld(segment)
+      && !S.isHeld(S.passOf(this.timeline, index)?.segments[0]));
+  }
+
+  translationOwners() {
+    return [this.timeline, ...this.editablePromptCards().flatMap(segment =>
+      [segment, segment.global_overrides].filter(Boolean))];
+  }
+
+  allTranslationTargets() {
+    const owner = this.timeline;
+    return ["prompt", "soundscape", "music"].map(field => this.translationTarget(field)).concat(
+      this.editablePromptCards().flatMap(segment => {
+        const targets = (S.hasPromptSections(owner) ? ["summary", "retention_analysis", "prompt"] : ["prompt"])
+          .map(field => this.translationTarget(field, segment));
+        if (segment.global_overrides?.enabled) {
+          const current = () => this.timeline === owner && !this.storyboardClosed
+            && Boolean(this.modal?.isConnected) && this.editablePromptCards().includes(segment);
+          const changed = () => this.translationTarget("prompt", segment).changed({ generation: true });
+          targets.push(...["prompt", "soundscape", "music"].map(field =>
+            translationTargetForCardGlobal(segment, field, { isCurrent: current, changed })));
+        }
+        return targets;
+      }));
+  }
+
+  renderTranslations() {
+    this.renderGlobalFields();
+    for (const panel of this.translationPanels?.values() ?? []) panel.render();
+  }
+
+  translationClearButton() {
+    if (!this.translationOwners().some(state => Object.keys(state.translations ?? {}).length)) return null;
+    const button = clearButton({ written: true, compact: true,
+      labelText: "Clear all translations", confirmText: "Confirm clear all translations",
+      what: () => t("Clear translations and their generation settings for the timeline and unlocked, editable cards."),
+      getOwner: () => this.timeline,
+      getValue: () => [S.serializeTimeline(this.timeline), this.timeline.translations,
+        ...this.translationOwners().map(state => state.translations)],
+      run: () => this.revertTranslations(),
+    });
+    button.classList.add("mmc-tl-untranslate");
+    return button;
+  }
+
+  revertTranslations() {
+    clearTranslations(this.translationOwners());
+    this.onPromptCommit?.();
+    this.renderTranslations();
+    this.compiledView?.refresh();
+    for (const editor of this.segmentEditors.values()) {
+      editor.renderTranslations(); editor.compiledView?.refresh();
+    }
+    this.renderBar(); this.renderStrip();
   }
 
   fieldValue(key, input) {
@@ -671,9 +1207,9 @@ class Timeline {
   /** Two presses clear only the global input. Confirmation never survives a
    *  changed value, replaced owner, focus loss or leaving this header. */
   globalPromptClearButton() {
-    const label = t("Clear prompt");
-    const warning = t("Confirm clearing content");
-    const title = t("Clear only the global prompt. Other fields stay unchanged.");
+    const label = () => t("Clear prompt");
+    const warning = () => t("Confirm clearing content");
+    const title = () => t("Clear only the global prompt. Other fields stay unchanged.");
     let armed = null;
     let head = null;
     const cancel = () => {
@@ -681,13 +1217,13 @@ class Timeline {
       head = null;
       armed = null;
       button.classList.remove("armed");
-      button.textContent = label;
-      button.title = title;
-      button.setAttribute("aria-label", `global_prompt: ${label}`);
+      button.textContent = label();
+      button.title = title();
+      button.setAttribute("aria-label", `global_prompt: ${label()}`);
     };
     const button = el("button", {
-      type: "button", class: "mmc-pill mmc-tl-prompt-clear", text: label,
-      title, "aria-label": `global_prompt: ${label}`,
+      type: "button", class: "mmc-pill mmc-tl-prompt-clear", text: label(),
+      title: title(), "aria-label": `global_prompt: ${label()}`,
       "data-mmc-clear-field": "prompt",
       onblur: cancel,
       onpointerleave: (event) => {
@@ -709,9 +1245,9 @@ class Timeline {
           head = button.closest(".mmc-tl-section-head");
           head?.addEventListener("pointerleave", cancel);
           button.classList.add("armed");
-          button.textContent = warning;
-          button.title = warning;
-          button.setAttribute("aria-label", `global_prompt: ${warning}`);
+          button.textContent = warning();
+          button.title = warning();
+          button.setAttribute("aria-label", `global_prompt: ${warning()}`);
           return;
         }
         const saved = armed;
@@ -725,21 +1261,27 @@ class Timeline {
           // The same live-owner lock as Refine all prevents its late reply from
           // replacing a just-cleared field. No refiner/API job runs here.
           await withRefineOwner(saved.owner, () => {
+            this.dropGlobalFieldRefinement("prompt");
             this.setGlobalPrompt("");
+            S.syncTimelineReferenceContext(this.timeline);
             this.onPromptCommit?.();
-            this.renderBar(); this.renderPool(); this.renderCast();
+            this.renderBar(); this.renderStrip(); this.renderPool(); this.renderCast();
+            this.refreshReferences();
+            this.compiledView?.refresh();
+            for (const editor of this.segmentEditors?.values() ?? []) editor.compiledView?.refresh();
             const status = this.fieldRefineStatus?.prompt;
             if (status) { status.textContent = ""; status.hidden = true; }
           });
         } catch (error) {
           const status = this.fieldRefineStatus?.prompt;
           if (this.timeline === saved.owner && status?.isConnected) {
-            status.textContent = String(error.message || error); status.hidden = false;
+            status.textContent = localizeDiagnostic(error); status.hidden = false;
           }
         }
       },
     });
     this.cancelGlobalPromptClear = cancel;
+    button.mmcLocaleView = { refreshLocale: cancel }; watchUiLocale(button.mmcLocaleView);
     return button;
   }
 
@@ -747,10 +1289,12 @@ class Timeline {
     if (!["prompt", "soundscape", "music"].includes(key)
         || !input.isConnected || !this.modal?.isConnected) return;
     const owner = this.timeline;
+    const epoch = this.refineEpoch ?? 0;
     const value = owner[key], owned = Object.hasOwn(owner, key);
     const visible = this.fieldValue(key, input);
     const version = key === "prompt" ? this.promptVersion : this.audioVersions[key];
-    const fresh = () => this.timeline === owner && this.modal?.isConnected && input.isConnected
+    const fresh = () => this.timeline === owner && (this.refineEpoch ?? 0) === epoch
+      && this.modal?.isConnected && input.isConnected
       && input === (key === "prompt" ? this.promptBox?.root
         : key === "soundscape" ? this.soundscapeBox : this.musicBox)
       && owner[key] === value && Object.hasOwn(owner, key) === owned
@@ -759,38 +1303,45 @@ class Timeline {
     const status = this.fieldRefineStatus?.[key];
     const say = (message) => {
       if (!status?.isConnected) return;
-      status.textContent = message;
+      status.textContent = localizeDiagnostic(message);
       status.hidden = !message;
     };
     say("");
     try {
       await withRefineOwner(owner, async () => {
         const result = await refineField({ kind: "timeline",
-          data: JSON.parse(S.serializeTimeline(owner)) }, key, options);
+          data: this.globalRefineData(JSON.parse(S.serializeTimeline(owner))) }, key, options);
         if (!fresh()) {
           say(t("The field changed while refining. No fields were changed."));
           return;
         }
+        if (result?.unchanged === true) return;
         if (result?.scope !== "field" || result.target_scope !== "timeline" || result.field !== key
             || typeof result.body !== "string" || !result.body.trim()) {
           throw new Error(t("the refiner returned an invalid result for this field"));
         }
-        // No takePiece/commit: neither sibling fields nor rewrite/LoRA/strip
-        // metadata belong to this operation, even if a reply contains extras.
+        const replaced = owner.refined?.replaced ?? {};
+        if (!Object.hasOwn(replaced, key)) replaced[key] = value ?? "";
+        owner.refined = { ...(owner.refined ?? {}), replaced,
+          speech_ranges: mergeSpeechRangeResults(owner.refined?.speech_ranges, result.speech_ranges, [key]) };
+        // Only this field changes; its first source is kept for Clear all refinements.
         if (key === "prompt") this.setGlobalPrompt(result.body);
         else {
           this.audioEdited(key);
           owner[key] = result.body;
-          input.value = result.body;
         }
+        S.syncTimelineReferenceContext(owner);
+        this.renderGlobalFields(); this.renderTranslations();
         this.updateSectionSummaries();
         this.onPromptCommit?.();
-        this.renderBar();
-        this.renderPool();
-        this.renderCast();
-        say((Array.isArray(result.problems) ? result.problems : []).map(String).join("\n"));
+        this.renderBar(); this.renderStrip(); this.renderPool(); this.renderCast();
+        this.refreshReferences();
+        this.compiledView?.refresh();
+        for (const editor of this.segmentEditors.values()) editor.compiledView?.refresh();
+        say((Array.isArray(result.problems) ? result.problems : []).map(localizeDiagnostic).join("\n"));
       });
     } catch (error) {
+      if (error.cancelled || error.cancelFailed) throw error;
       if (this.timeline === owner && this.modal?.isConnected) say(String(error.message || error));
     }
   }
@@ -845,15 +1396,21 @@ class Timeline {
     }
     if (saved.owned) this.timeline[saved.key] = saved.value;
     else delete this.timeline[saved.key];
-    input.value = saved.value ?? "";
+    if (saved.hadRefined) {
+      this.timeline.refined ??= {};
+      this.timeline.refined.replaced ??= {};
+      this.timeline.refined.replaced[saved.key] = saved.original;
+    }
+    input.value = this.globalFieldSource(saved.key);
+    this.renderGlobalFields();
     this.audioEdited(saved.key);
     this.commit();
     return true;
   }
 
   noAudioButton(key, input, label) {
-    const title = t("Set {field} to N/A", { field: label });
-    const warning = t("Entered content will be deleted and replaced with N/A");
+    const title = () => t("Set {field} to N/A", { field: label });
+    const warning = () => t("Entered content will be deleted and replaced with N/A");
     // Transient, field-local confirmation. Nothing is written to the piece
     // until a second press still refers to the same field contents/version.
     let armed = null;
@@ -864,30 +1421,33 @@ class Timeline {
       armed = null;
       button.classList.remove("armed");
       button.textContent = "N/A";
-      button.title = title;
-      button.setAttribute("aria-label", title);
+      button.title = title();
+      button.setAttribute("aria-label", title());
     };
     const button = el("button", {
       type: "button", class: "mmc-pill mmc-tl-na", text: "N/A",
-      title, "aria-label": title,
+      title: title(), "aria-label": title(),
+      onkeydown: event => {
+        if (event.repeat && ["Enter", " "].includes(event.key)) event.preventDefault();
+      },
       onpointerleave: (event) => {
         // A wrapped warning can move away from the pointer on narrow headers.
         // Allow reaching it within this header; leaving the header still cancels.
-        if (armed && confirmationHead?.contains(event.relatedTarget)) return;
+        if (armed && (armed.keyboard || confirmationHead?.contains(event.relatedTarget))) return;
         cancel();
       },
       onblur: cancel,
       onclick: (event) => {
         event.stopPropagation();
         if (!armed) {
-          armed = { owner: this.timeline, value: this.timeline[key], input: input.value,
+          armed = { owner: this.timeline, value: this.timeline[key], input: input.value, keyboard: event.detail === 0,
             owned: Object.hasOwn(this.timeline, key), version: this.audioVersions?.[key] };
           confirmationHead = button.closest(".mmc-tl-section-head");
-          confirmationHead?.addEventListener("pointerleave", cancel);
+          if (!armed.keyboard) confirmationHead?.addEventListener("pointerleave", cancel);
           button.classList.add("armed");
-          button.textContent = warning;
-          button.title = warning;
-          button.setAttribute("aria-label", `${label}: ${warning}`);
+          button.textContent = warning();
+          button.title = warning();
+          button.setAttribute("aria-label", `${label}: ${warning()}`);
           return;
         }
         const fresh = button.isConnected && input.isConnected && this.timeline === armed.owner
@@ -898,8 +1458,10 @@ class Timeline {
         if (!fresh) return;
         if (this.timeline[key] === "N/A" && input.value === "N/A") return;
         const previous = { owner: this.timeline, key, label, value: this.timeline[key],
-          owned: Object.hasOwn(this.timeline, key), refined: this.timeline.refined };
+          owned: Object.hasOwn(this.timeline, key), refined: this.timeline.refined,
+          hadRefined: this.globalFieldRefined(key), original: this.globalFieldSource(key) };
         this.audioEdited(key);
+        this.dropGlobalFieldRefinement(key);
         this.timeline[key] = "N/A";
         input.value = "N/A";
         this.commit();
@@ -907,18 +1469,25 @@ class Timeline {
           version: this.audioVersions[key] }, event.currentTarget);
       },
     });
+    button.mmcLocaleView = { refreshLocale: cancel }; watchUiLocale(button.mmcLocaleView);
     return button;
   }
 
   mount() {
+    registerTechniqueView(this);
     this.promptBox = this.globalPromptBox();
-    this.promptBox.setValue(this.timeline.prompt ?? "");
+    this.promptBox.setValue(this.globalFieldSource("prompt"));
+    this.globalExpressionButton = composerButton("Expression", anchor => openPromptComposer(this, "expression", anchor), "face");
     this.promptSection = createDisclosure({
-      ...this.sectionOptions("global_prompt"),
+      ...this.sectionOptions("global_prompt"), initialOpen: true,
       // Display label only. The serialized key remains `prompt`.
       title: "global_prompt", content: this.promptBox.frame,
       summary: true, inlineActions: true, actionsBeforeHint: true,
-      actions: [this.globalPromptClearButton(), this.fieldRefineButton("prompt", this.promptBox.root)],
+      actions: [
+        composerButton("Screen text", () => openPromptComposer(this, "screen-text"), "edit"),
+        this.globalSpeechButton("prompt"), this.globalExpressionButton,
+        this.globalSpeechButton("prompt", true), this.promptBox.libraryButton, this.globalPromptClearButton(),
+        this.fieldRefineButton("prompt", this.promptBox.root), this.fieldTranslateButton("prompt")],
       onBeforeCollapse: () => this.promptBox.closeMenu(),
     });
     this.promptBox.root.setAttribute("aria-labelledby", this.promptSection.titleId);
@@ -940,23 +1509,35 @@ class Timeline {
                    + "Empty leaves it to the model; write N/A for none."),
     });
 
-    this.soundscapeSection = createDisclosure({ ...this.sectionOptions("overall_soundscape"),
+    this.soundscapeSection = createDisclosure({ ...this.sectionOptions("overall_soundscape"), initialOpen: true,
       title: t("overall_soundscape"), content: this.soundscapeBox, inlineActions: true, actionsBeforeHint: true,
       summary: true,
-      actions: [this.noAudioButton("soundscape", this.soundscapeBox, t("overall_soundscape")),
-        this.fieldRefineButton("soundscape", this.soundscapeBox)] });
-    this.musicSection = createDisclosure({ ...this.sectionOptions("non_diegetic_music"),
+      actions: [composerButton("Environment sounds", () => openPromptComposer(this, "environment"), "audio"),
+        this.globalSpeechButton("soundscape", true),
+        this.soundscapeBox.promptBox.libraryButton,
+        this.noAudioButton("soundscape", this.soundscapeBox, t("overall_soundscape")),
+        this.fieldRefineButton("soundscape", this.soundscapeBox), this.fieldTranslateButton("soundscape")] });
+    this.musicSection = createDisclosure({ ...this.sectionOptions("non_diegetic_music"), initialOpen: true,
       title: t("non_diegetic_music"), content: this.musicBox, inlineActions: true, actionsBeforeHint: true,
       summary: true,
-      actions: [this.noAudioButton("music", this.musicBox, t("non_diegetic_music")),
-        this.fieldRefineButton("music", this.musicBox)] });
+      actions: [this.musicBox.promptBox.libraryButton, this.noAudioButton("music", this.musicBox, t("non_diegetic_music")),
+        this.fieldRefineButton("music", this.musicBox), this.fieldTranslateButton("music")] });
     this.fieldRefineStatus = {};
+    this.globalRefinedHosts = new Map();
     for (const [key, section] of [["prompt", this.promptSection],
       ["soundscape", this.soundscapeSection], ["music", this.musicSection]]) {
+      section.root.classList.add("mmc-prompt-section");
       const status = el("div", { class: "mmc-tl-field-refine-status", role: "status",
         "aria-live": "polite", hidden: true });
       this.fieldRefineStatus[key] = status;
       section.root.append(status);
+      const refined = el("div", { class: "mmc-field-refined", "data-refined-field": key });
+      this.globalRefinedHosts.set(key, refined);
+      section.body.append(refined);
+      const panel = new TranslationPanel({ target: this.translationTarget(key), canApply: true,
+        createPromptBox: ({ onInput }) => this.globalPromptBox({ field: key, translated: true, onInput }) });
+      this.translationPanels.set(key, panel);
+      section.body.append(panel.root);
     }
     this.soundscapeBox.setAttribute("aria-labelledby", this.soundscapeSection.titleId);
     this.musicBox.setAttribute("aria-labelledby", this.musicSection.titleId);
@@ -979,19 +1560,59 @@ class Timeline {
     // Errors stay visible even when the reference body is folded.
     this.poolHost.append(this.poolSection.root, this.poolWarning);
     this.castHost = el("div", { class: "mmc-tl-cast" });
+    this.referenceLaunchers = el("div", { class: "mmc-tl-reference-launchers" });
+    // Keep the existing editors connected while their manager is closed.
+    this.referenceFieldsHost = el("div", { class: "mmc-tl-reference-storage", hidden: true },
+      [this.poolHost, this.castHost]);
+    this.renderReferenceLaunchers();
     this.barHost = el("div", { class: "mmc-tl-bar" });
+    this.barHost.addEventListener("wheel", (event) => {
+      if (event.ctrlKey || event.deltaX || !event.deltaY) return;
+      const before = this.barHost.scrollLeft;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? this.barHost.clientWidth : 1;
+      this.barHost.scrollLeft += event.deltaY * unit;
+      if (this.barHost.scrollLeft !== before) event.preventDefault();
+    }, { passive: false });
+    this.barHost.addEventListener("scroll", () => closeOwnedPopovers(this.barHost), { passive: true });
     this.summaryHost = el("div", { class: "mmc-tl-summary-row" });
     this.loraHost = el("div", { class: "mmc-tl-loras" });
     this.navigationHost = el("div", { class: "mmc-tl-navigation" });
+    this.summaryTools = el("div", { class: "mmc-tl-summary-tools" }, [this.summaryHost, this.navigationHost]);
+    this.globalFieldsHost = el("div", { hidden: true, class: "mmc-tl-global-fields-storage" }, [
+      this.promptSection.root, this.audioHost, this.audioUndoHost,
+    ]);
+    this.globalPromptsLabel = el("span", { text: t("Timeline global prompts") });
+    this.globalPromptsButton = el("button", { type: "button", class: "mmc-pill mmc-tl-global-prompts-open",
+      "aria-haspopup": "dialog", onclick: () => this.openGlobalPrompts(),
+    }, [icon("edit", 14), this.globalPromptsLabel]);
+    this.referenceLaunchers.prepend(this.globalPromptsButton);
+    watchPins(this, "pinsMoved");
     this.stripHost = el("div", { class: "mmc-tl-strip" });
-    // Cards scroll the Timeline vertically. The 32px band above the horizontal
-    // scrollbar is the intentional, forgiving place to wheel along the strip.
+    this.cardDensity = new TimelineCardDensity(this);
+    this.reelView = new TimelineReel(this, this.restoreReel);
+    this.pinnedHost = el("div", { class: "mmc-tl-pinned" }, [this.summaryTools, this.referenceLaunchers]);
+    for (const type of ["pointerdown", "wheel"]) {
+      this.stripHost.addEventListener(type, () => {
+        this.reelView.stopCentering();
+        this.cardScrollFollow?.();
+      }, { capture: true, passive: true });
+    }
+    this.layoutButtons = el("div", { class: "mmc-tl-layout", role: "group" });
+    this.paintLayoutButtons();
+    this.stripHost.addEventListener("click", event => {
+      const card = event.target.closest?.("[data-mmc-segment-index]");
+      if (!card || !this.stripHost.contains(card)) return;
+      const index = Number(card.dataset.mmcSegmentIndex);
+      if (this.reelView.row()?.index !== index) this.reelView.select(index, { seek: false });
+    }, true);
+    // Cards wheel vertically. The mounted rails own their shared hover/wheel
+    // gutters; keep the native bottom-band fallback only without that helper.
     this.stripHost.addEventListener("wheel", (event) => {
       if (event.ctrlKey || (!event.deltaX && !event.deltaY)) return;
       const body = this.stripHost.closest(".mmc-tl-body");
       if (!body) return;
       const bounds = this.stripHost.getBoundingClientRect();
-      const sideways = event.clientY >= bounds.bottom - 32
+      const sideways = !this.scrollbars && event.clientY >= bounds.bottom - 32
         && this.stripHost.scrollWidth > this.stripHost.clientWidth + 1;
       const unit = event.deltaMode === 1 ? 16
         : event.deltaMode === 2 ? (sideways ? this.stripHost.clientWidth : body.clientHeight) : 1;
@@ -1006,22 +1627,58 @@ class Timeline {
     // strip's.
     this.sound = new SoundLane({
       read: () => this.timeline,
+      pieceSeed: () => this.pieceSeed(),
       sectionOptions: this.sectionOptions("sound"),
       snaps: this.soundSnaps,
       onCommit: () => this.commit(),
       flash: (message) => this.flash?.(message),
     });
 
+    const headerToggle = el("button", { type: "button", class: "mmc-pill mmc-tl-header-toggle", hidden: true },
+      [icon("chevron", 14)]);
+    const headerActions = el("div", { class: "mmc-tl-header-actions" }, [
+      this.jointUpscaleButton = el("button", { class: "mmc-pill mmc-tl-joint-launcher", type: "button", "aria-haspopup": "dialog", title: t("Joint upscale"),
+        "aria-label": t("Joint upscale"),
+        onclick: event => this.openJointUpscale(event.currentTarget),
+      }, [icon("res", 13), el("span", { text: t("Joint upscale") })]),
+      ...(this.promptProject ? [this.promptWorkbenchButton = el("button", {
+        class: "mmc-pill mmc-tl-prompt-workbench", type: "button", "aria-expanded": "false",
+        title: t("Agent"), "aria-label": t("Agent"),
+        onclick: () => this.togglePromptWorkbench(),
+      }, [icon("speech", 14), el("span", { text: t("Agent") })])] : []),
+      ...(this.tools ? [el("button", {
+        class: "mmc-pill mmc-tl-tools", "aria-label": t("Tools"), title: t("Tools"),
+        onclick: () => this.openTools(),
+      }, [icon("panel", 13), el("span", { text: t("Tools") })])] : []),
+      ...(this.selectProject ? [el("button", { class: "mmc-pill mmc-project-select", type: "button",
+        title: t("Select project"), "aria-label": t("Select project"), "aria-haspopup": "dialog",
+        onclick: () => this.selectProject() },
+      [icon("folder", 13), el("span", { text: t("Select project") })])] : []),
+      outputButton(),
+      headerToggle,
+      el("button", {
+        class: "mmc-pill mmc-tl-settings", "aria-label": t("Settings"),
+        title: t("Settings"),
+        onclick: () => openSettings().then(() => this.render()),
+      }, [icon("gear", 13), el("span", { text: t("Settings") })]),
+      el("button", { class: "mmc-close", type: "button", text: "✕", title: t("Close"),
+        "aria-label": t("Close"), onclick: () => this.close() }),
+    ]);
     this.modal = el("div", { class: "mmc-modal mmc-tl-modal" }, [
       el("div", { class: "mmc-modal-head mmc-tl-header" }, [
-        el("span", { class: "mmc-tab mmc-tl-heading", "aria-selected": "true", text: t("Timeline") }),
+        el("div", { class: "mmc-tl-heading-group" }, [
+          el("span", { class: "mmc-tab mmc-tl-heading", "aria-selected": "true", text: t("Timeline") }),
+          this.layoutButtons,
+        ]),
         el("span", { class: "mmc-tl-header-divider", "aria-hidden": "true" }),
         this.barHost,
-        el("button", { class: "mmc-close", text: "✕", title: t("Close"), onclick: () => this.close() }),
+        headerActions,
       ]),
+      this.pinnedHost,
       el("div", { class: "mmc-tl-body" }, [
-        this.promptSection.root, this.audioHost, this.audioUndoHost, this.referenceWarnings, this.poolHost, this.castHost,
-        this.summaryHost, this.loraHost, this.navigationHost, this.stripHost, this.sound.host,
+        this.referenceFieldsHost,
+        this.globalFieldsHost, this.referenceWarnings,
+        this.loraHost, this.stripHost, this.reelView.workspace, this.reelView.rail, this.sound.host,
       ]),
     ]);
 
@@ -1030,33 +1687,316 @@ class Timeline {
       onpointerdown: (event) => { if (event.target === this.overlay) this.close(); },
     }, [this.modal]);
 
+    this.returnFocus = document.activeElement;
     this.unmount = mountOverlay(this.overlay, () => this.onEscape());
-    this.scrollbars = createTimelineScrollbars(this.modal.querySelector(":scope > .mmc-tl-body"), this.stripHost);
+    if (this.restorePromptWorkbench) this.togglePromptWorkbench();
+    this.stopHeaderFit = fitTimelineHeader(headerActions, this.barHost);
+    this.scrollbars = createTimelineScrollbars(this.modal.querySelector(":scope > .mmc-tl-body"), this.stripHost, {
+      onPan: () => {
+        this.reelView.stopCentering();
+        this.cardScrollFollow?.();
+      },
+    });
+    this.seamSummaryHandoff = uiSetting("seam_handoff", "latent");
+    this.seamSummarySettingsChanged = () => {
+      const handoff = uiSetting("seam_handoff", "latent");
+      if (this.storyboardClosed || handoff === this.seamSummaryHandoff) return;
+      this.seamSummaryHandoff = handoff;
+      // Only the summary changes when a legacy fallback arrives. Keep cards,
+      // confirmation buttons, playback and scroll connected and untouched.
+      for (const button of this.stripHost.querySelectorAll(".mmc-tl-seam-settings")) {
+        this.paintSeamSettingsSummary(button, button.mmcSeamSegment);
+      }
+    };
+    document.addEventListener("continuity-settings-changed", this.seamSummarySettingsChanged);
+    this.applyLayoutMode();
     this.render();
+    this.headerVisibility = createTimelineHeaderVisibility(this, headerActions.parentElement, headerToggle);
+    // A fresh visit starts at the latest card, with both add controls in view.
+    // Measure after mounting/rendering so this follows any card count or width.
+    // Do this only here: rerenders and a return from Tools retain user position.
+    this.stripHost.scrollLeft = Math.max(0, this.stripHost.scrollWidth - this.stripHost.clientWidth);
+    this.localeView = { refreshLocale: () => this.refreshLocale() };
+    this.stopLocaleWatch = watchUiLocale(this.localeView);
+    this.localeFocusOut = () => queueMicrotask(() => {
+      if (this.localeRenderPending && !this.storyboardClosed
+          && !document.activeElement?.matches?.("input, textarea, select, [contenteditable]")) this.refreshLocale();
+    });
+    document.addEventListener("focusout", this.localeFocusOut, true);
+    this.stopWatchWholeRender = watchWholeRender(this.projectId, whole => {
+      this.lastWholeFile = whole;
+      for (const host of this.overlay.querySelectorAll("[data-mmc-take-files]")) {
+        const head = this.timeline.segments.find(card => card.card_id === host.dataset.mmcTakeFiles);
+        const labels = takeFiles(S.takeOn(head)?.filename, whole);
+        host.replaceChildren(...(labels ? [labels] : []));
+      }
+    });
+    this.offTakes = this.observeTakes(() => {
+      this.renderBar(); this.renderStrip();
+    });
     if (this.openOnMount != null && this.timeline.segments[this.openOnMount]) {
       this.edit(this.openOnMount);
       this.openOnMount = null;
     }
   }
 
+  /** Shared field instances retain edits and in-flight results across dialog visits. */
+  renderReferenceLaunchers() {
+    if (!this.referenceLaunchers) return;
+    this.referenceButtons ??= {};
+    for (const kind of ["refs", "cast"]) {
+      let button = this.referenceButtons[kind];
+      if (!button) {
+        button = el("button", { type: "button", class: "mmc-tl-reference-launcher",
+          "aria-haspopup": "dialog", onclick: () => this.openReferenceManager(kind) },
+          [icon("image", 14), el("span")]);
+        this.referenceButtons[kind] = button;
+        this.referenceLaunchers.append(button);
+      }
+      const label = t(kind === "refs" ? "Piece references" : "Cast");
+      button.lastElementChild.textContent = label;
+      const warningNode = kind === "refs" ? this.poolWarning : this.castShelf?.sectionWarning;
+      const warning = warningNode && !warningNode.hidden ? warningNode.textContent : "";
+      button.title = warning || label;
+      button.classList.toggle("mmc-tl-reference-warning", !!warning);
+    }
+  }
+
+  prepareReferenceManagerSection(section) {
+    if (!section) return;
+    // Keep the manager's outer section open without disabling nested details.
+    section.setCollapsible(false);
+  }
+
+  openReferenceManager(kind) {
+    if (!["refs", "cast"].includes(kind) || this.storyboardClosed || !this.modal?.isConnected) return;
+    if (this.referenceManagerKind === kind && this.referenceManagerClose) return;
+    void projectOwner(this.overlay)?.refreshReferences?.();
+    this.referenceManagerClose?.(false);
+    this.globalPromptsClose?.(false);
+    this.referenceManagerKind = kind;
+    if (kind === "refs") this.renderPool(); else this.renderCast();
+    const host = kind === "refs" ? this.poolHost : this.castHost;
+    const label = () => t(kind === "refs" ? "Piece references" : "Cast");
+    const title = el("h2", { text: label() });
+    const closeButton = el("button", { type: "button", class: "mmc-close", title: t("Close"),
+      "aria-label": t("Close"), onclick: () => close() }, [icon("close", 18)]);
+    const dialog = el("div", { class: "mmc-modal mmc-tl-modal mmc-tl-reference-manager",
+      role: "dialog", "aria-modal": "true", "aria-label": label() }, [
+      el("div", { class: "mmc-modal-head" }, [title, closeButton]),
+      el("div", { class: "mmc-tl-reference-manager-body" }, [host]),
+    ]);
+    const overlay = el("div", { class: "mmc-overlay mmc-tl-reference-manager-overlay",
+      onpointerdown: event => { if (event.target === overlay) close(); } }, [dialog]);
+    const beforeInert = this.overlay.inert;
+    this.overlay.inert = true;
+    let closed = false;
+    const close = (returnFocus = true) => {
+      if (closed) return;
+      closed = true;
+      if (kind === "cast") this.castShelf?.closeReferences();
+      closeOwnedPopovers(dialog);
+      for (const button of dialog.querySelectorAll("button")) button.cancelClear?.();
+      this.referenceFieldsHost.append(host);
+      this.overlay.inert = beforeInert;
+      unmount();
+      this.referenceManagerKind = null;
+      this.referenceManagerClose = null;
+      this.referenceManagerDialog = null;
+      this.referenceManagerRefreshLocale = null;
+      if (returnFocus && this.referenceButtons[kind]?.isConnected) this.referenceButtons[kind].focus({ preventScroll: true });
+      this.headerVisibility?.refresh();
+    };
+    const unmount = mountOverlay(overlay, () => close());
+    setProjectOwner(overlay, projectOwner(this.overlay));
+    this.referenceManagerClose = close;
+    this.referenceManagerDialog = dialog;
+    this.referenceManagerRefreshLocale = () => {
+      title.textContent = label(); dialog.setAttribute("aria-label", label());
+      closeButton.title = t("Close"); closeButton.setAttribute("aria-label", t("Close"));
+    };
+    dialog.addEventListener("keydown", event => {
+      if (event.key !== "Tab" || document.querySelector(".mmc-pop")) return;
+      const controls = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [contenteditable="true"]')]
+        .filter(node => node.getClientRects().length);
+      const first = controls[0], last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    });
+    closeButton.focus({ preventScroll: true });
+  }
+
+  openGlobalPrompts({ focusPrompt = false } = {}) {
+    if (this.storyboardClosed || !this.modal?.isConnected) return;
+    this.referenceManagerClose?.(false);
+    if (this.globalPromptsClose) {
+      if (focusPrompt) { this.promptSection.setOpen(true); this.promptBox.root.focus(); }
+      return;
+    }
+    const nodes = [this.promptSection.root, this.audioHost, this.audioUndoHost];
+    const title = el("h2", { text: t("Timeline global prompts") });
+    const closeButton = el("button", { type: "button", class: "mmc-close", title: t("Close"),
+      "aria-label": t("Close"), onclick: () => close(), }, [icon("close", 18)]);
+    const done = el("button", { type: "button", class: "mmc-card-globals-action",
+      text: t("Close"), onclick: () => close() });
+    const dialog = el("div", { class: "mmc-modal mmc-card-globals-dialog mmc-tl-modal mmc-tl-global-prompts-dialog",
+      role: "dialog", "aria-modal": "true", "aria-label": t("Timeline global prompts"),
+    }, [el("div", { class: "mmc-modal-head" }, [title, closeButton]),
+      el("div", { class: "mmc-card-globals-body mmc-tl-global-prompts-fields" }, nodes),
+      el("div", { class: "mmc-card-globals-footer" }, [done])]);
+    const overlay = el("div", { class: "mmc-overlay mmc-card-globals-overlay",
+      onpointerdown: event => { if (event.target === overlay) close(); }, }, [dialog]);
+    const beforeInert = this.overlay.inert;
+    this.overlay.inert = true;
+    const promptBoxes = () => [this.promptBox, this.soundscapeBox.promptBox, this.musicBox.promptBox,
+      ...[...this.globalRefinedViews?.values() ?? []].map(row => row.box.promptBox ?? row.box),
+      ...[...this.translationPanels.values()].map(panel => panel.prompt)].filter(Boolean);
+    let closed = false;
+    const close = (returnFocus = true) => {
+      if (closed) return;
+      closed = true;
+      closePromptExpression(this.timeline);
+      closeOwnedPopovers(dialog);
+      promptBoxes().forEach(box => box.closeMenu?.());
+      this.cancelGlobalPromptClear?.();
+      // Keep editors connected (but hidden) for pending refine/translation jobs.
+      this.globalFieldsHost.append(...nodes);
+      this.overlay.inert = beforeInert;
+      unmount(); this.globalPromptsClose = null; this.globalPromptsRefreshLocale = null;
+      if (returnFocus && this.globalPromptsButton?.isConnected) this.globalPromptsButton.focus({ preventScroll: true });
+      this.headerVisibility?.refresh();
+    };
+    const unmount = mountOverlay(overlay, () => {
+      const boxes = promptBoxes();
+      if (boxes.some(box => box?.menu?.isConnected)) { boxes.forEach(box => box?.closeMenu?.()); return; }
+      close();
+    });
+    this.globalPromptsClose = close;
+    this.globalPromptsRefreshLocale = () => {
+      title.textContent = t("Timeline global prompts"); dialog.setAttribute("aria-label", t("Timeline global prompts"));
+      closeButton.title = t("Close"); closeButton.setAttribute("aria-label", t("Close")); done.textContent = t("Close");
+    };
+    dialog.addEventListener("keydown", event => {
+      if (event.key !== "Tab" || document.querySelector(".mmc-pop")) return;
+      const controls = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [contenteditable="true"]')]
+        .filter(node => node.getClientRects().length);
+      const first = controls[0], last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    });
+    this.renderGlobalFields(); this.renderTranslations();
+    for (const control of dialog.querySelectorAll(".mmc-translate-control")) control.mmcTranslationView?.paint();
+    if (focusPrompt) { this.promptSection.setOpen(true); this.promptBox.root.focus(); }
+    else closeButton.focus({ preventScroll: true });
+  }
+
+  globalSpeechButton(field, soundOnly = false) {
+    let button;
+    button = composerButton(soundOnly ? "Nonverbal sounds" : "Dialogue & sounds", () => {
+      (field === "prompt" ? this.promptSection : field === "soundscape" ? this.soundscapeSection : this.musicSection)?.setOpen(true);
+      this.renderTranslations();
+      const owner = this.timeline, record = owner.translations?.[field];
+      const translated = record?.enabled === true && record.text?.trim() && translationFresh(owner, field)
+        ? this.translationPanels.get(field)?.prompt : null;
+      if (translated && record.collapsed) {
+        record.collapsed = false; this.translationPanels.get(field)?.render(); this.commit();
+      }
+      const refined = owner.refined?.enabled !== false && this.globalFieldRefined(field) && !(field === "prompt" && owner.refined?.technique_source_prompt)
+        ? this.globalRefinedViews.get(field)?.box : null;
+      const input = translated ?? refined ?? (field === "prompt" ? this.promptBox
+        : field === "soundscape" ? this.soundscapeBox : this.musicBox);
+      const box = input?.promptBox ?? input;
+      if (!box?.root?.isConnected) return;
+      const editor = { state: owner, castPiece: owner, prompt: box, root: box.root, commit: () => this.commit() };
+      if (soundOnly) openNonverbalComposer(button, editor); else openDialogueComposer(button, editor);
+    }, "audio");
+    return button;
+  }
+
+  openTools() {
+    closeTimelineTools(this.overlay, false);
+    if (!this.tools || this.storyboardClosed || !this.overlay?.isConnected) return;
+    this.referenceManagerClose?.(false);
+    this.globalPromptsClose?.(false);
+    const body = this.modal.querySelector(":scope > .mmc-tl-body");
+    const position = { top: body.scrollTop, left: body.scrollLeft, strip: this.stripHost.scrollLeft };
+    this.seamOptionsClose?.();
+    this.localStoryboardClose?.();
+    closeOwnedPopovers(this.modal);
+    this.jumpMenu?.close();
+    this.clearCardPreviews();
+    this.reelView?.releasePlayer();
+    this.unmount();
+    this.tools({
+      onReturn: () => {
+        if (this.storyboardClosed || this.overlay.isConnected) return;
+        this.unmount = mountOverlay(this.overlay, () => this.onEscape());
+        this.promptBox.setValue(this.globalFieldSource("prompt"));
+        this.soundscapeBox.value = this.timeline.soundscape ?? "";
+        this.musicBox.value = this.timeline.music ?? "";
+        this.render();
+        const restore = () => {
+          if (this.storyboardClosed || !this.overlay.isConnected) return;
+          body.scrollTop = position.top;
+          body.scrollLeft = position.left;
+          this.stripHost.scrollLeft = position.strip;
+        };
+        restore();
+        requestAnimationFrame(() => {
+          restore();
+          if (this.overlay.isConnected) this.modal.querySelector(".mmc-tl-tools")?.focus({ preventScroll: true });
+        });
+      },
+      onClose: () => this.close(),
+    });
+  }
+
   close() {
+    if (this.storyboardClosed) return;
+    closeTimelineHunters(this);
+    this.closeJointUpscale?.();
+    this.cardScrollFollow?.();
+    closeTimelineTools(this.overlay, false);
+    this.stopLocaleWatch?.();
+    this.promptWorkbench?.dispose();
+    document.removeEventListener("continuity-settings-changed", this.seamSummarySettingsChanged);
+    document.removeEventListener("focusout", this.localeFocusOut, true);
+    this.stopWatchWholeRender?.();
+    this.closeTakeHistory?.();
+    this.offTakes?.();
     this.compiledView?.close();
+    this.referenceManagerClose?.(false);
+    this.castShelf?.destroy();
+    this.globalPromptsClose?.(false);
+    for (const panel of this.translationPanels.values()) panel.destroy();
+    this.translationPanels.clear();
     this.storyboardClosed = true;
+    clearTimeout(this.referenceCapacityTimer);
+    this.referenceCapacityCheck?.controller.abort();
+    for (const row of this.globalRefinedViews?.values() ?? []) {
+      row.clear?.cancelClear?.(); row.box?.closeMenu?.();
+      row.box?.setCompiledOpen?.(false); row.box?.paintWhenShown?.disconnect();
+    }
+    this.globalRefinedViews?.clear();
     this.disposePoolNamePress();
     for (const close of this.editors?.values() ?? []) close();
     this.editors?.clear();
     for (const editor of this.segmentEditors?.values() ?? []) editor.destroy();
     this.segmentEditors?.clear();
+    this.seamOptionsClose?.();
+    this.localStoryboardClose?.();
+    this.cardGlobalPromptClose?.();
     closeOwnedPopovers(this.modal);
-    this.storyboardNoticeClose?.();
-    this.storyboardNoticeClose = null;
-    this.storyboardNoticeCurrent = null;
     this.cancelGlobalPromptClear?.();
     this.summaryFit?.disconnect();
     this.poolFieldFit?.disconnect();
     if (this.poolFitFrame != null) cancelAnimationFrame(this.poolFitFrame);
     this.poolFitFrame = null;
     this.sound?.destroy?.();
+    this.reelView?.destroy();
+    this.cardDensity?.destroy();
+    this.headerVisibility?.destroy();
+    this.stopHeaderFit?.();
     this.scrollbars?.destroy();
     this.scrollbars = null;
     this.clearCardPreviews();
@@ -1065,10 +2005,18 @@ class Timeline {
     clearTimeout(this.jumpTimer);
     this.jumpTarget?.classList.remove("mmc-tl-jump-target");
     this.unmount();
+    if (document.activeElement === document.body && this.returnFocus?.isConnected) {
+      this.returnFocus.focus({ preventScroll: true });
+    }
     this.resolve();
   }
 
   onEscape() {
+    if (this.promptWorkbench?.isOpen()) { this.promptWorkbench.close(); return; }
+    if (this.armedEdgeMove) { this.disarmEdgeMove(); return; }
+    if (this.reelView?.cancelSplit?.()) return;
+    if (this.reelView?.cancelScrub?.()) return;
+    if (this.reelView?.cancelTimeDrag?.()) return;
     // The document capture listener runs before Sound's local tool listener.
     // Leave Zoom mode first; an ordinary second Escape still closes Timeline.
     if (this.sound?.dismissZoomTool?.()) return;
@@ -1077,12 +2025,56 @@ class Timeline {
 
   // ---- render ---------------------------------------------------------------
 
-  render() {
-    if (this.storyboardNoticeCurrent && !this.storyboardNoticeCurrent()) {
-      this.storyboardNoticeClose?.();
-      this.storyboardNoticeClose = null;
-      this.storyboardNoticeCurrent = null;
+  refreshLocale() {
+    if (this.storyboardClosed || !this.modal) return;
+    this.headerVisibility?.refreshLocale();
+    if (this.promptWorkbenchButton) {
+      this.promptWorkbenchButton.title = t("Agent");
+      this.promptWorkbenchButton.setAttribute("aria-label", t("Agent"));
+      this.promptWorkbenchButton.lastChild.textContent = t("Agent");
     }
+    if (this.globalPromptsLabel) this.globalPromptsLabel.textContent = t("Timeline global prompts");
+    this.globalPromptsRefreshLocale?.();
+    this.renderReferenceLaunchers();
+    this.referenceManagerRefreshLocale?.();
+    this.castShelf?.refreshHeaderActions();
+    this.sound?.disclosure?.setText(t("Sound"));
+    const output = this.modal.querySelector(".mmc-tl-header-actions .mmc-tl-output");
+    if (output) {
+      output.lastElementChild.textContent = t("Output");
+      output.title = t("Output");
+      output.setAttribute("aria-label", t("Open output folder"));
+    }
+    this.soundscapeBox.placeholder = t("Ambience, action sounds, breathing — everything heard in the room. "
+      + "Empty leaves it to the model; write N/A for silence.");
+    this.musicBox.placeholder = t("The score only the audience hears: instruments, tempo, how it moves. "
+      + "Empty leaves it to the model; write N/A for none.");
+    this.modal.querySelector(".mmc-tl-heading").textContent = t("Timeline");
+    this.paintLayoutButtons();
+    for (const [selector, key] of [[".mmc-tl-header-actions .mmc-tl-tools", "Tools"],
+      [".mmc-tl-header-actions .mmc-project-select", "Select project"],
+      [".mmc-tl-header-actions .mmc-tl-settings", "Settings"]]) {
+      const button = this.modal.querySelector(selector);
+      if (button) {
+        const label = t(key);
+        button.setAttribute("aria-label", label);
+        button.querySelector("span").textContent = label;
+        button.title = label;
+      }
+    }
+    const close = this.modal.querySelector(".mmc-tl-header-actions .mmc-close");
+    close.title = t("Close"); close.setAttribute("aria-label", t("Close"));
+    if (document.activeElement?.matches?.("input, textarea, select, [contenteditable]")) {
+      this.localeRenderPending = true; this.promptBox.refresh(); return;
+    }
+    this.localeRenderPending = false;
+    const asynchronous = [...this.barHost.querySelectorAll(".mmc-refine-split, .mmc-translate-control")];
+    this.render();
+    const replacements = [...this.barHost.querySelectorAll(".mmc-refine-split, .mmc-translate-control")];
+    asynchronous.forEach((control, index) => replacements[index]?.replaceWith(control));
+  }
+
+  render() {
     this.updateSectionSummaries();
     if (this.audioUndo && (this.audioUndo.owner !== this.timeline
         || this.timeline[this.audioUndo.key] !== "N/A"
@@ -1107,6 +2099,7 @@ class Timeline {
     this.sound.host.hidden = !S.familyOf(this.timeline).capabilities?.audio?.supplied;
     if (!this.sound.host.hidden) this.sound.render();
     this.refreshReferences();
+    this.renderTranslations();
   }
 
   /**
@@ -1117,7 +2110,7 @@ class Timeline {
   renderLoras() {
     // Keep the existing pin initialization even though the inline rail is hidden.
     this.timeline.loras ??= [];
-    if (settlePins(this.timeline, S.pieceFamily(this.timeline), () => this.commit())) this.onCommit?.();
+    if (settlePins(this.timeline, S.pieceFamily(this.timeline))) this.onCommit?.();
     this.loraHost.replaceChildren();
     this.loraHost.hidden = true;
   }
@@ -1144,9 +2137,24 @@ class Timeline {
    * sheet is attached once here instead of once per segment it appears in,
    * and every citing segment gets the same reference under the same handle.
    */
+  requestPoolRemoval(assets) {
+    const timeline = this.timeline;
+    return removeReferenceFiles({
+      label: t("Piece references"), files: attachedFilenames(assets), projectId: this.projectId,
+      scope: this.overlay,
+      isCurrent: () => !this.storyboardClosed && this.timeline === timeline,
+      keepPaths: () => referenceMediaPaths(timeline),
+      detach: () => {
+        if (assets.some(asset => !timeline.assets.includes(asset))) return false;
+        for (const asset of assets) S.removeProjectAsset(timeline, timeline, asset);
+        this.commit();
+      },
+    });
+  }
+
   renderPool() {
     this.watchPoolNamePress();
-    const assets = S.sortByHandle(this.timeline.assets ?? []);
+    const assets = S.sortByHandle(S.projectAssets(this.timeline.assets));
     // The shelf is references, so on a family that reads none there is nothing
     // to offer — the same answer the rails give, for the same reason. The head
     // and any chips already on it stay: a piece carried over from a family that
@@ -1154,8 +2162,7 @@ class Timeline {
     // with them still on it would leave a queue-time refusal about references
     // nothing on screen mentions. See `S.overflow`, which says exactly that.
     const takesRefs = S.takesReferences(this.timeline);
-    this.poolHost.hidden = !takesRefs && !assets.length;
-    if (this.poolHost.hidden) return;
+    this.poolHost.hidden = false;
     this.poolSection.setText(t("Piece references"));
     this.poolSection.setHintNodes(mediaCountPills(assets));
     this.poolSection.root.classList.toggle("mmc-tl-section-warning", !takesRefs);
@@ -1167,32 +2174,35 @@ class Timeline {
           onclick: () => this.addPoolAssets(),
         }, [el("span", { text: "+" }), el("span", { text: t("Add") })]);
     // Mount action once too: a background refresh must not steal its focus.
-    this.poolClear ??= clearButton({ written: true, compact: true,
-      what: t("Clear all piece references. Prompt text stays; missing handles show a warning until reconnected."),
+    this.poolClear ??= clearButton({ written: true, compact: true, opensDialog: true,
+      what: () => t("Clear all piece references. Prompt text stays; missing handles show a warning until reconnected."),
       getOwner: () => this.timeline, getValue: () => S.serializeTimeline(this.timeline),
       run: () => {
-        const handles = (this.timeline.assets ?? []).map((asset) => asset.handle);
         closeOwnedPopovers(this.poolSection.body);
-        this.timeline.assets = [];
-        for (const handle of handles) S.releaseFromPiece(this.timeline, handle);
-        this.commit();
+        return this.requestPoolRemoval(S.projectAssets(this.timeline.assets));
       },
     });
     this.poolClear.disabled = !assets.length;
+    this.poolAdd.lastElementChild.textContent = t("Add");
+    this.poolAdd.title = t("Attach a reference to the whole piece — a character sheet, a location, "
+      + "a voice. Cite it with its @handle in every segment where it appears.");
     if (this.poolClear.disabled) this.poolClear.cancelClear?.();
-    if (!this.poolClear.isConnected || (takesRefs && !this.poolAdd.isConnected)) {
+    if (!this.poolClear.isConnected || takesRefs !== this.poolActionsTakeRefs) {
+      this.poolActionsTakeRefs = takesRefs;
       this.poolSection.setActions(...(takesRefs ? [this.poolAdd] : []), this.poolClear);
     }
     const warnings = [
       !takesRefs ? t("{family} reads no attached references — detach these, or put the piece "
         + "back on a model that reads them.", { family: S.familyOf(this.timeline).label }) : "",
-      this.poolError || "",
+      localizeDiagnostic(this.poolError),
       ...S.staleReplacementReferences(assets).map(asset => t(
         "Replacement reference @{handle} was captured from an earlier file. Re-capture the target in the current video; the original capture is unchanged.",
         { handle: asset.handle })),
     ].filter(Boolean);
     this.poolWarning.textContent = warnings.join("\n");
     this.poolWarning.hidden = !warnings.length;
+    if (this.referenceManagerKind === "refs") this.prepareReferenceManagerSection(this.poolSection);
+    this.renderReferenceLaunchers();
     this.poolRows ??= new Map();
     for (const asset of this.poolRows.keys()) if (!assets.includes(asset)) this.poolRows.delete(asset);
     if (!this.poolRowsHost) {
@@ -1220,10 +2230,15 @@ class Timeline {
       if (!row) {
         const header = el("div", { class: "mmc-assets mmc-piece-reference-head" });
         const fields = pieceReferenceFields(asset, {
-          available: () => this.poolSection.root.isConnected && (this.timeline.assets ?? []).includes(asset),
+          available: () => !this.storyboardClosed && this.poolSection.root.isConnected && (this.timeline.assets ?? []).includes(asset),
           onChange: () => { this.updatePoolReferenceNotes(row, asset); this.onCommit?.(); },
           restoreFocus: (namespace, kind) => {
-            if (!row.isConnected || !this.poolSection.isOpen()) return this.poolSection.toggle.focus();
+            if (this.storyboardClosed || !this.modal?.isConnected) return;
+            if (this.referenceManagerKind !== "refs") {
+              if (!this.referenceManagerKind && !this.globalPromptsClose) this.referenceButtons?.refs?.focus();
+              return;
+            }
+            if (!row.isConnected || !this.poolSection.isOpen()) return this.referenceManagerDialog?.querySelector(".mmc-modal-head button")?.focus();
             const target = row.referenceExtra.isOpen() ? row.querySelector(
               `.mmc-cast-${kind === "help" ? "help" : "preset-label"}[data-field="${namespace}"]`) : row.referenceExtra.toggle;
             target?.focus();
@@ -1283,7 +2298,7 @@ class Timeline {
     if (row.referenceLinked !== linked) {
       extra.setOpen(!linked || row.referenceFields.contains(document.activeElement));
       if (!linked && row.referenceNotice.contains(document.activeElement)) {
-        row.referenceFields.querySelector("textarea")?.focus();
+        row.referenceFields.querySelector('[role="textbox"]')?.focus();
       }
       row.referenceLinked = linked;
     }
@@ -1404,6 +2419,43 @@ class Timeline {
     this.refreshReferences({ namesOnly: true });
   }
 
+  poolRetentionPill(asset) {
+    const label = () => t(MARKER_LABEL[S.referenceRetentionMode(asset)] ?? "Preservation · Auto");
+    const title = () => t("Preservation for @{handle}", { handle: asset.handle });
+    return el("button", {
+      type: "button",
+      class: "mmc-ghost mmc-tl-pool-retention",
+      style: { fontSize: "11px" },
+      text: label(),
+      title: title(),
+      "aria-haspopup": "dialog",
+      onclick: ({ currentTarget: anchor }) => {
+        const piece = this.timeline;
+        const selected = S.referenceRetentionMode(asset) ?? "derive";
+        openMenu(anchor, {
+          title: title(),
+          sections: [{
+            rows: Object.entries(POOL_RETENTION_NOTES).map(([key, note]) => ({
+              label: t(MARKER_LABEL[key]),
+              note: key === "derive" && asset.usage_rules?.trim()
+                ? t("Written reference rules take priority over this setting.") : t(note),
+              checked: key === selected,
+              onPick: () => {
+                if (this.timeline !== piece || !piece.assets.includes(asset)
+                    || !poolRetentionAvailable(piece, asset, S.assetOwners(piece, asset))
+                    || key === selected) return;
+                if (key === "derive") delete asset.retention_mode;
+                else asset.retention_mode = key;
+                anchor.textContent = label();
+                this.commit();
+              },
+            })),
+          }],
+        });
+      },
+    });
+  }
+
   /**
    * One reference on the piece's shelf.
    *
@@ -1467,8 +2519,7 @@ class Timeline {
       : el("span", { class: "mmc-asset-thumb", text: asset.kind === "video" ? "▶" : "♪" });
     if (isVisualReference(asset)) {
       previewable(thumb, {
-        title: t("Double-click to preview @{handle}. Click the handle to replace its file.",
-                 { handle: asset.handle }),
+        title: t("Double-click to preview @{handle}.", { handle: asset.handle }),
         open: (returnFocus) => openReferencePreview([asset], { returnFocus }),
       });
     } else {
@@ -1505,14 +2556,15 @@ class Timeline {
           : t("{file} — no segment cites @{handle} yet, so it rides into none of them.",
               { file: asset.filename, handle: asset.handle }),
     }, [
+      el("div", { class: "mmc-tl-pool-summary" }, [
       el("div", { class: "mmc-tl-pool-group mmc-tl-pool-identity" }, [thumb, el("button", {
         type: "button",
         class: `mmc-asset-handle mmc-tl-pool-cite mmc-tag-${S.tagIndex(asset.handle)}`,
         text: `@${asset.handle}`,
-        title: t("Swap the file behind @{handle} — the handle stays, so every citation still fits.",
-                 { handle: asset.handle }),
-        onclick: () => this.replacePoolAsset(asset),
-      })]),
+        title: t("Rename {name}", { name: `@${asset.handle}` }),
+        "aria-haspopup": "dialog",
+        onclick: (event) => this.renamePoolReference(event.currentTarget, asset),
+      }), projectReferenceBadge(asset.filename)]),
       // Whose it is, in their own hue — the one the shelf below draws them in,
       // and the one their name wears mid-sentence. The chip is then readable as
       // what it is at a glance: not a second reference, a member's picture.
@@ -1521,10 +2573,19 @@ class Timeline {
         text: `@${subject.handle}`,
       })),
       el("span", { class: "mmc-tl-pool-where", text: where })]),
+      ]),
+      // File controls always share their own row, regardless of how much
+      // room the identity and usage readout above happen to leave.
+      el("div", { class: "mmc-tl-pool-actions" }, [
       // What a plate is, in the one number that says it — and the pen where
       // the picture can be edited at all: the door itself, right on the chip,
       // same as the card's.
-      el("div", { class: "mmc-tl-pool-group" }, [...(S.isPlate(asset) && asset.panels.length > 1
+      el("div", { class: "mmc-tl-pool-group" }, [el("button", {
+        class: "mmc-ghost mmc-tl-pool-file-edit", type: "button", text: t("Edit"),
+        title: t("Swap the file behind @{handle} — the handle stays, so every citation still fits.",
+                 { handle: asset.handle }),
+        onclick: () => this.replacePoolAsset(asset),
+      }), ...(S.isPlate(asset) && asset.panels.length > 1
         ? [el("span", { class: "mmc-asset-panels",
                         text: t("{count} panels", { count: asset.panels.length }) })]
         : S.croppable(asset)
@@ -1561,14 +2622,26 @@ class Timeline {
       // person, not the sheet's background, a clip is as often borrowed for its
       // camera as for what it shows, and a voice is borrowed for its timbre and
       // not its words. The editor's own chip, same menu.
-      el("div", { class: "mmc-tl-pool-group" }, [...(S.takeable(asset) && !(S.isPlate(asset) && asset.panels.length > 1)
+      el("div", { class: "mmc-tl-pool-group mmc-tl-pool-reference-options" }, [...(S.takeable(asset) && !(S.isPlate(asset) && asset.panels.length > 1)
         ? [el("button", {
         class: "mmc-ghost",
         style: { fontSize: "11px" },
         title: t(takesHelp(asset)),
         text: t(S.takeWord(S.takes(asset))),
-        onclick: (event) => pickTakes(event.currentTarget, asset, () => this.commit()),
+        onclick: (event) => {
+          const anchor = event.currentTarget;
+          pickTakes(anchor, asset, () => {
+            anchor.textContent = t(S.takeWord(S.takes(asset)));
+            const group = anchor.parentElement;
+            const retention = group?.querySelector(".mmc-tl-pool-retention");
+            const available = poolRetentionAvailable(this.timeline, asset, S.assetOwners(this.timeline, asset));
+            if (available && !retention) anchor.after(this.poolRetentionPill(asset));
+            if (!available) retention?.remove();
+            this.commit();
+          });
+        },
       })] : []),
+      ...(poolRetentionAvailable(this.timeline, asset, owners) ? [this.poolRetentionPill(asset)] : []),
       // What the reference is encoded at. The pool's copy is the only place a
       // shared reference can be set, so without it every citation of it is
       // stuck on the kind's default — see the editor's own button.
@@ -1592,21 +2665,14 @@ class Timeline {
       el("div", { class: "mmc-tl-pool-group" }, [el("button", {
         class: "mmc-asset-x", text: "✕",
         title: owners.length
-          ? t("Remove @{handle} — {who} is built out of this file and loses it. Take them "
-            + "off the cast shelf instead to remove both at once.",
-              { handle: asset.handle, who: owners.map((s) => `@${s.handle}`).join(", ") })
+          ? t("Remove this project reference. Cast members using this file keep their reference.")
           : cited.length
             ? t("Remove @{handle} — segments {list} still cite it. Their text is kept; "
               + "reconnect the same handle to clear the warning.", { handle: asset.handle, list: cited.join(", ") })
             : t("Remove @{handle}", { handle: asset.handle }),
-        onclick: () => {
-          this.timeline.assets = (this.timeline.assets ?? []).filter((a) => a !== asset);
-          // The tooltip promised the member loses it, so they do — a claim
-          // left standing was a `?` tile and a refusal to queue.
-          S.releaseFromPiece(this.timeline, asset.handle);
-          this.commit();
-        },
+        onclick: () => this.requestPoolRemoval([asset]),
       })]),
+      ]),
     ]);
   }
 
@@ -1634,7 +2700,8 @@ class Timeline {
    * scroll.
    */
   openCastMember(handle, { forceOpen = false } = {}) {
-    this.renderCast();
+    forceOpen ||= this.referenceManagerKind !== "cast";
+    this.openReferenceManager("cast");
     // Pressing the name of whoever is already open shuts them — the press is
     // its own undo. Nothing to scroll to in that case: what was being pointed
     // at has just gone.
@@ -1647,6 +2714,7 @@ class Timeline {
 
   renderCast() {
     this.castShelf ??= new CastShelf({
+      canEdit: () => !this.storyboardClosed,
       disclosure: true,
       actionsBeforeHint: true,
       ...this.sectionOptions("cast"),
@@ -1693,13 +2761,11 @@ class Timeline {
           family,
           onProgress,
           list: () => (host.assets ??= []),
-          nextHandle: (kind) => (single ? S.nextHandle(host, kind) : S.nextPoolHandle(this.timeline)),
+          nextHandle: (kind, owner) => single ? S.nextHandle(host, kind) : S.nextPoolHandle(this.timeline, owner),
           texts: () => S.allTexts(this.timeline),
           cast: () => this.timeline.subjects ?? [],
           drop: (handles) => {
-            for (const owner of [this.timeline, ...(this.timeline.segments ?? [])]) {
-              if (owner.assets) owner.assets = owner.assets.filter((a) => !handles.includes(a.handle));
-            }
+            S.dropCastAssets(this.timeline, handles);
           },
         }).then((rows) => { this.commit(); this.renderStrip(); this.renderPool(); return rows; });
       },
@@ -1722,21 +2788,17 @@ class Timeline {
         this.audioEdited("music");
         S.renameSubjectCitations(
           [this.timeline, ...(this.timeline.segments ?? [])], from, to);
-        this.promptBox?.setValue(this.timeline.prompt ?? "");
-        if (this.soundscapeBox) this.soundscapeBox.value = this.timeline.soundscape ?? "";
-        if (this.musicBox) this.musicBox.value = this.timeline.music ?? "";
+        // The source half is kept separately for global fields. Recast it too,
+        // so cancelling a result cannot bring the old handle back.
+        if (this.timeline.refined?.replaced) S.renameSubjectCitations([this.timeline.refined.replaced], from, to);
+        this.renderGlobalFields();
         this.updateSectionSummaries();
       },
       // Remove their sole files even if prose still names them. Written tags
       // stay in the prompt and are reported as unconnected until reattached.
       // The lone shot's own files are the other half of this shelf's scope.
       dropAssets: (handles) => {
-        const keep = (asset) => !handles.includes(asset.handle);
-        this.timeline.assets = (this.timeline.assets ?? []).filter(keep);
-        const segments = this.timeline.segments ?? [];
-        if (segments.length === 1 && segments[0].assets) {
-          segments[0].assets = segments[0].assets.filter(keep);
-        }
+        S.dropCastAssets(this.timeline, handles);
       },
       // A keystroke in a name or a description: written through, nothing
       // redrawn. The card holds the caret.
@@ -1751,6 +2813,8 @@ class Timeline {
       this.castHost.replaceChildren(this.castShelf.root);
     }
     this.castShelf.render();
+    if (this.referenceManagerKind === "cast") this.prepareReferenceManagerSection(this.castShelf.section);
+    this.renderReferenceLaunchers();
   }
 
   /**
@@ -1800,7 +2864,7 @@ class Timeline {
       plate: () => this.poolPlate(),
       capture: () => ({
         data: P.capturePiece(this.timeline, this.io()),
-        defaultName: (this.timeline.prompt || this.timeline.segments?.[0]?.prompt || "")
+        defaultName: unwrapTechniques(this.timeline.prompt || this.timeline.segments?.[0]?.prompt || "")
           .trim().split("\n")[0].slice(0, 48),
       }),
       apply: (body, keys, from) => {
@@ -1818,55 +2882,73 @@ class Timeline {
    *  same reason: a piece with a pool is not a lone shot any more, so putting a
    *  member's first picture in one would fold the node's face into the strip
    *  summary as the answer to hanging a photograph on somebody. */
-  async attachOneCastAsset(subject = null, { replacement = false, isCurrent = () => true } = {}) {
+  async attachOneCastAsset(subject = null, { replacement = false, voiceOnly = false, voicePick = null,
+    voiceCandidatesOnly = false, signal, isCurrent = () => true, onAttach = null } = {}) {
+    if (!isCurrent()) return null;
     const owner = this.timeline;
     const single = this.timeline.segments.length === 1;
     const host = single ? this.timeline.segments[0] : this.timeline;
-    const chosen = await openPicker({
+    const chosen = voiceOnly && voicePick ? [voicePick] : await openPicker({
       selectionPurpose: "timeline-cast-files",
+      signal,
       rememberSelection: false,
-      kinds: replacement ? ["image", "video", "renders"] : ["image", "video", "audio", "renders", "refmods"],
-      kind: "image",
-      referenceOptions: { allowedTakes: CAST_REFERENCE_TAKES },
-      capacity: (kind) => {
+      kinds: voiceOnly ? ["audio", "video", "renders"] : replacement ? ["image", "video", "renders"] : ["image", "video", "audio", "renders", "refmods"],
+      kind: voiceOnly ? "audio" : "image",
+      single: false,
+      forceAudioTrack: voiceOnly,
+      referenceOptions: { allowedTakes: CAST_REFERENCE_TAKES, ...(voiceOnly ? { takes: "voice" } : {}) },
+      capacity: voiceCandidatesOnly ? null : (kind) => {
         const slots = single ? S.capacity(host, kind, this.timeline)
-          : { used: 0, max: S.refCaps(this.timeline).files, filesLeft: S.refCaps(this.timeline).files };
-        // A cast member has one voice, but may keep several visual references.
-        return kind === "audio" ? { ...slots, max: Math.min(slots.max, slots.used + 1) } : slots;
+          : { used: 0,
+              max: S.refCaps(this.timeline).files,
+              filesLeft: S.refCaps(this.timeline).files };
+        return voiceOnly ? S.voiceCapacity(subject, single ? slots : null) : slots;
       },
       // The scissors ride along: a picture attached while casting somebody is
       // the purest cutout case there is — the `takes` prose already promises
       // the background is dropped, and the chip makes the pixels agree.
-      plate: this.poolPlate(),
+      plate: voiceOnly ? null : this.poolPlate(),
     });
     if (!chosen?.length || this.timeline !== owner || !isCurrent()
         || (host !== owner && !owner.segments.includes(host))) return null;
+    if (voiceCandidatesOnly) return chosen;
+    if (voiceOnly && chosen.length > S.voiceCapacity(subject,
+      single ? S.capacity(host, "audio", this.timeline) : null).filesLeft) {
+      throw new Error(t("Not enough audio reference slots remain. Remove a reference and try again."));
+    }
+    validateCastReferenceSelection(subject, chosen, { replacement, voiceOnly });
     if (!Array.isArray(host.assets)) host.assets = [];
     const entries = [];
+    const referenceOwner = replacement ? "project" : "cast";
     for (const picked of chosen) {
-      // Sheets use this host's handles too: img-N on one shot, ref-N in the pool.
       if (picked.plate) {
-        const entry = S.plateEntry(picked, S.takenHandles(host),
-          single ? {} : { plate: "ref", panel: "ref" });
+        const plate = { ...picked, reference_owner: referenceOwner };
+        const entry = single ? S.plateEntry(plate, S.takenHandles(host)) : S.poolPlateEntry(plate, owner);
         host.assets.push(entry);
         entries.push(entry);
         continue;
       }
       const entry = {
-        handle: single ? S.nextHandle(host, picked.kind) : S.nextPoolHandle(this.timeline),
+        handle: single ? S.nextHandle(host, picked.kind) : S.nextPoolHandle(owner, referenceOwner),
         kind: picked.kind,
         role: "reference",
         filename: picked.path ?? picked.filename,
         ref_size: picked.ref_size ?? "max",
+        reference_owner: referenceOwner,
       };
       if (picked.trim) entry.trim = picked.trim;
       if (picked.crop) entry.crop = picked.crop;
       if (picked.replacement_origin) entry.replacement_origin = { ...picked.replacement_origin };
       if (picked.replacement_annotation) entry.replacement_annotation = structuredClone(picked.replacement_annotation);
-      if (entry.kind === "video") entry.track = S.trackFor(picked);
-      if (picked.takes) entry.takes = S.takes({ ...entry, takes: picked.takes });
+      if (entry.kind === "video") entry.track = voiceOnly ? "sound" : S.trackFor(picked);
+      if (voiceOnly) entry.takes = "voice";
+      else if (picked.takes) entry.takes = S.takes({ ...entry, takes: picked.takes });
       host.assets.push(entry);
       entries.push(entry);
+    }
+    if (onAttach?.(entries) === false) {
+      host.assets = host.assets.filter(asset => !entries.includes(asset));
+      return null;
     }
     this.commit();
     return entries;
@@ -1876,24 +2958,30 @@ class Timeline {
    *  cast's half of `citeInGlobal`, which does the same for a file. */
   citeName(handle) {
     if (!handle) return;
-    const current = this.timeline.prompt ?? "";
+    const current = this.globalFieldSource("prompt");
     if (new RegExp(`@${handle}\\b`).test(current)) return;
     const joiner = current && !/\s$/.test(current) ? " " : "";
-    this.setGlobalPrompt(`${current}${joiner}@${handle} `);
+    this.writeGlobalSource("prompt", `${current}${joiner}@${handle} `);
+    this.promptVersion = (this.promptVersion ?? 0) + 1;
+    this.renderGlobalFields();
     this.promptSection?.setOpen(true);
     this.commit();
+    this.openGlobalPrompts({ focusPrompt: true });
   }
 
   /** Write a pool handle into the global prompt — the one-click way to say
    *  "this reference applies to the whole piece". The join then carries the
    *  citation into every segment, which is what attaches the file there. */
   citeInGlobal(asset) {
-    if (S.poolCitedGlobally(this.timeline, asset)) return;
-    const current = this.timeline.prompt ?? "";
+    if (S.poolCitedGlobally(this.timeline, asset, { authored: true })) return;
+    const current = this.globalFieldSource("prompt");
     const joiner = current && !/\s$/.test(current) ? " " : "";
-    this.setGlobalPrompt(`${current}${joiner}@${asset.handle} `);
+    this.writeGlobalSource("prompt", `${current}${joiner}@${asset.handle} `);
+    this.promptVersion = (this.promptVersion ?? 0) + 1;
+    this.renderGlobalFields();
     this.promptSection?.setOpen(true);
     this.commit();
+    this.openGlobalPrompts({ focusPrompt: true });
   }
 
   /** The plate spec a pool picker gets: the family's, with `sheet` off. The
@@ -1919,17 +3007,14 @@ class Timeline {
     });
     if (!chosen) return;
     for (const picked of chosen) {
-      // A sheet built in the picker lands in the pool as one reference, the way
-      // it lands on a card as one — and numbered the pool's way, `ref-N` for
-      // the sheet and for every panel on it.
+      // A sheet is one project reference. Its panels have their own handles.
       if (picked.plate) {
-        this.timeline.assets.push(S.plateEntry(
-          picked, S.takenHandles(this.timeline), { plate: "ref", panel: "ref" }));
+        this.timeline.assets.push(S.poolPlateEntry({ ...picked, reference_owner: "project" }, this.timeline));
         continue;
       }
       this.timeline.assets.push(this.poolEntry(picked));
     }
-    if (chosen.length) this.poolSection?.setOpen(true);
+    if (chosen.length) this.openReferenceManager("refs");
     this.commit();
   }
 
@@ -1940,6 +3025,7 @@ class Timeline {
       handle: S.nextPoolHandle(this.timeline),
       kind: picked.kind,
       role: "reference",
+      reference_owner: "project",
       filename: picked.path,
       // Fidelity is why a reference is attached — same default as the editor.
       ref_size: picked.ref_size ?? "max",
@@ -1977,6 +3063,8 @@ class Timeline {
   async editPoolSheet(asset) {
     const spec = this.poolPlate({ edit: true });
     if (!spec) return;
+    const canvas = await savedPlateSize(asset);
+    if (this.storyboardClosed || !this.timeline.assets.includes(asset)) return;
     const chosen = await openPicker({
       selectionPurpose: "timeline-edit-pool-sheet",
       kinds: ["image", "renders"],
@@ -1984,13 +3072,13 @@ class Timeline {
       referenceOptions: { takes: S.takes(asset), ref_size: S.refSize(asset) },
       capacity: () => ({ used: 0, max: S.refCaps(this.timeline).files,
                          filesLeft: S.refCaps(this.timeline).files }),
-      plate: { ...spec, panels: (asset.panels?.length
+      plate: { ...spec, ...canvas, panels: (asset.panels?.length
         ? asset.panels.map((panel) => ({ path: panel.filename, cut: Boolean(panel.cut),
             ...(panel.rect ? { rect: [...panel.rect] } : {}),
             ...(panel.points?.length ? { points: panel.points.map((p) => ({ ...p })) } : {}),
             ...(panel.crop ? { crop: { ...panel.crop } } : {}),
             ...(panel.takes ? { takes: panel.takes } : {}) }))
-        : [{ path: asset.filename, cut: false }]) },
+        : [{ path: asset.filename, cut: false, ...(asset.crop ? { crop: { ...asset.crop } } : {}) }]) },
     });
     if (!chosen) return;
     this.foldPoolSheet(asset, chosen);
@@ -2008,11 +3096,13 @@ class Timeline {
     if (!asset.panels?.length) kept.set(asset.filename, asset);
     this.timeline.assets.splice(at, 1);
     if (sheet) {
-      const replacement = S.plateEntry(
-        { ...sheet, takes: sheet.takes ?? asset.takes, ref_size: sheet.ref_size ?? asset.ref_size },
-        S.takenHandles(this.timeline),
-        { plate: "ref", panel: "ref", handle: asset.handle, kept });
-      for (const key of ["description", "usage_rules"]) if (typeof asset[key] === "string") replacement[key] = asset[key];
+      const replacement = S.poolPlateEntry(
+        { ...sheet, reference_owner: asset.reference_owner,
+          takes: sheet.takes ?? asset.takes, ref_size: sheet.ref_size ?? asset.ref_size },
+        this.timeline, { handle: asset.handle, kept });
+      for (const key of ["description", "usage_rules", "retention_mode"]) {
+        if (typeof asset[key] === "string") replacement[key] = asset[key];
+      }
       this.timeline.assets.splice(at, 0, replacement);
     } else {
       // Narrowed to one, or taken apart: the first pick that was a panel steps
@@ -2023,9 +3113,11 @@ class Timeline {
         const before = kept.get(heir.path);
         this.timeline.assets.splice(at, 0, {
           handle: asset.handle, kind: "image", role: "reference",
+          reference_owner: asset.reference_owner,
           filename: heir.path, ref_size: heir.ref_size ?? asset.ref_size ?? "max",
           ...(typeof asset.description === "string" ? { description: asset.description } : {}),
           ...(typeof asset.usage_rules === "string" ? { usage_rules: asset.usage_rules } : {}),
+          ...(S.referenceRetentionMode(asset) ? { retention_mode: asset.retention_mode } : {}),
           ...((heir.takes ?? before?.takes ?? asset.takes)
             ? { takes: heir.takes ?? before?.takes ?? asset.takes } : {}),
           ...(("crop" in heir ? heir.crop : before?.crop)
@@ -2081,6 +3173,93 @@ class Timeline {
     this.renderPool();
   }
 
+  renamePoolReference(anchor, asset) {
+    const owner = this.timeline, old = asset.handle;
+    const title = t("Rename {name}", { name: `@${old}` });
+    const field = el("input", {
+      type: "text", value: old, maxlength: "64", spellcheck: "false",
+      autocomplete: "off", "aria-label": title,
+    });
+    const preview = el("div", { class: "mmc-tl-pool-rename-preview", role: "status" });
+    const apply = el("button", { class: "mmc-pill", type: "submit", text: t("Apply") });
+    let close;
+    const read = () => {
+      const value = field.value.trim().replace(/^@/, "");
+      const suffix = /-\d+$/.exec(old)?.[0] ?? "-1";
+      const next = /^[A-Za-z]+$/.test(value) ? value + suffix : value;
+      const plan = this.timeline !== owner || asset.handle !== old
+        ? { problem: "stale" } : S.planProjectReferenceRename(owner, asset, next);
+      return { next, ...plan };
+    };
+    const update = () => {
+      const { next, problem, card, relocation } = read();
+      const notes = {
+        format: "Use letters followed by a hyphen and a number, such as @roof-1.",
+        taken: "This tag is already used in the project or on a segment.",
+        reserved: "This prefix is reserved for card references and screens.",
+        shadowed: "A segment already uses this tag for a different file.",
+        stale: "This reference changed. Reopen the tag to rename it.",
+      };
+      preview.classList.toggle("warn", Boolean(problem));
+      if (card) preview.textContent = t("This tag is already used on segment {n}.", { n: card });
+      else if (problem) preview.textContent = t(notes[problem]);
+      else if (relocation) preview.textContent = t(relocation.role === "cast"
+        ? "Applying {tag} moves the older cast file tag and keeps its connections."
+        : "Applying {tag} moves the older sheet panel tag and keeps its connections.", { tag: `@${next}` });
+      else preview.textContent = `@${next}`;
+      field.setAttribute("aria-invalid", String(Boolean(problem)));
+      apply.disabled = Boolean(problem) || next === old;
+    };
+    const pop = el("form", {
+      class: "mmc-pop mmc-tl-pool-rename", role: "dialog", "aria-label": title,
+      onsubmit: (event) => {
+        event.preventDefault();
+        const { next, problem } = read();
+        if (problem || next === old) { update(); return; }
+        let touched;
+        try { touched = S.renameProjectReference(owner, asset, next); }
+        catch {
+          preview.classList.add("warn");
+          preview.textContent = t("A linked technique could not be updated. No tag was changed.");
+          return;
+        }
+        if (!touched) { update(); return; }
+        close();
+        this.refineEpoch = (this.refineEpoch ?? 0) + 1;
+        this.promptVersion = (this.promptVersion ?? 0) + 1;
+        this.audioEdited("soundscape");
+        this.audioEdited("music");
+        this.renderGlobalFields();
+        for (const editor of this.segmentEditors.values()) {
+          if (!touched.has(editor.state)) continue;
+          const sections = editor.sectionEditor;
+          editor.prompt.setValue(sections?.source().body ?? editor.state.prompt ?? "");
+          sections?.summary.setValue(sections.field("summary"));
+          for (const [block, box] of sections?.textBoxes ?? []) box.setValue(block.text ?? "");
+          editor.resetRefinementView();
+        }
+        this.commit();
+        this.compiledView?.refresh();
+        this.poolRows.get(asset)?.querySelector(".mmc-tl-pool-cite")?.focus({ preventScroll: true });
+      },
+    }, [
+      el("div", { class: "mmc-pop-title", text: title }),
+      field, preview,
+      el("div", { class: "mmc-tl-pool-rename-actions" }, [
+        el("button", { class: "mmc-pill", type: "button", text: t("Cancel"),
+          onclick: () => { close(); anchor.focus({ preventScroll: true }); } }),
+        apply,
+      ]),
+    ]);
+    field.addEventListener("input", update);
+    document.body.append(pop);
+    placeNear(pop, anchor);
+    close = dismissable(pop);
+    update();
+    field.focus({ preventScroll: true });
+    field.select();
+  }
+
   /** Point a pool reference at a different file, keeping its handle — see the
    *  editor's `replaceAsset`, which this is the pool-side twin of. */
   async replacePoolAsset(asset) {
@@ -2129,39 +3308,34 @@ class Timeline {
     return { width, height, seconds: S.timelineSeconds(this.timeline) };
   }
 
-  /** The bar's ratio popover: every picture the strip holds is offered as the
-   *  canvas's source — any card's frames, references and footage, and the
-   *  pool's — with the presets beneath them. */
-  openAspect(anchor) {
-    const donors = S.timelineAspectSources(this.timeline).map(({ value, card, asset }) => {
-      if (S.isClip(asset)) {
-        return {
-          value, label: t("clip"), tag: null,
-          ratio: S.clipSize(asset) ? S.clipSize(asset).width / S.clipSize(asset).height : null,
-          sub: t("card {n}", { n: card }),
-        };
-      }
-      const size = S.framedSize(aspectSizeOf(asset), asset.crop);
-      const role = asset.role === "first_frame" ? t("start frame")
-        : asset.role === "last_frame" ? t("end frame")
-        : asset.kind === "video" ? t("reference video") : t("reference image");
-      return {
-        value, label: `@${asset.handle}`, tag: S.tagIndex(asset.handle),
-        ratio: size ? size.width / size.height : null,
-        sub: card ? `${role} · ${t("card {n}", { n: card })}` : t("piece reference"),
-      };
+  openCanvasTools(anchor) {
+    const piece = this.timeline;
+    const rules = rulesFor(S.pieceFamily(piece));
+    const resolution = resolutionControls(piece, () => this.geometry(), () => this.commit(), { coerceInitial: false });
+    const geometry = this.geometry();
+    const matching = rules.aspects.find(([, ratio]) => Math.abs(ratio - geometry.ratio) < 0.001);
+    const selected = geometry.fromInput ? matching?.[0] : piece.aspect;
+    const ratios = aspectGrid(rules.aspects, selected, selected ?? piece.aspect, label => {
+      piece.aspect = label;
+      piece.aspect_source = "pill";
+      resolution.body.repaint();
+      this.commit();
+    }, null, { persistent: true });
+    openTimelineTools(anchor, {
+      title: t("Rendering settings"), className: "mmc-tl-canvas-dialog",
+      returnFocus: () => this.barHost.querySelector(".mmc-tl-canvas"),
+      content: el("div", { class: "mmc-tl-canvas-grid" }, [
+        el("section", { class: "mmc-tl-tool-section" }, [
+          el("h3", { text: t("Aspect Ratio") }),
+          ratios,
+        ]),
+        el("section", { class: "mmc-tl-tool-section mmc-slider mmc-tl-canvas-resolution" }, [
+          el("h3", { text: t("Resolution") }), resolution.body, resolution.section,
+        ]),
+      ]),
+      onClose: () => { this.refreshCanvasTools = null; },
     });
-    const autoSize = S.timelineAspectSize(this.timeline, aspectSizeOf, { ignoreChoice: true });
-    openAspectPopover(anchor, this.timeline, () => this.commit(), donors.length ? {
-      donors,
-      auto: {
-        ratio: autoSize ? autoSize.width / autoSize.height
-          : rulesFor(S.pieceFamily(this.timeline)).aspects
-              .find(([label]) => label === this.timeline.aspect)?.[1] ?? 16 / 9,
-        sub: autoSize ? aspectSourceLabel({ ...this.timeline, aspect_source: undefined })
-          : this.timeline.aspect,
-      },
-    } : null);
+    this.refreshCanvasTools = () => resolution.body.repaint();
   }
 
   /**
@@ -2230,7 +3404,7 @@ class Timeline {
       },
       onpointerdown: (event) => event.stopPropagation(),
     }, [el("span", { text: t("Go to segment") }),
-        el("span", { text: "⌄", "aria-hidden": "true" })]);
+        el("span", { class: "mmc-tl-jump-chevron", "aria-hidden": "true" }, [icon("chevron", 14)])]);
     this.jumpStatus = el("span", { class: "mmc-tl-jump-status", role: "status", "aria-live": "polite" });
     return el("div", { class: "mmc-tl-jump" }, [button, this.jumpStatus]);
   }
@@ -2285,6 +3459,7 @@ class Timeline {
       if (anchor.isConnected && (document.activeElement === document.body || rows.includes(document.activeElement))) {
         anchor.focus({ preventScroll: true });
       }
+      this.headerVisibility?.refresh();
     });
     this.jumpMenu = { anchor, menu, close };
     anchor.setAttribute("aria-expanded", "true");
@@ -2296,27 +3471,66 @@ class Timeline {
     this.jumpMenu?.close();
     const navigation = this.segmentNavigator();
     const locks = this.holdAllPills();
-    const preview = this.timeline.segments.length ? el("button", {
-      class: `mmc-pill mmc-tl-individual-preview${this.previewMode ? " on" : ""}`,
-      type: "button", "aria-pressed": this.previewMode,
-      title: t("Expand ready cards with hover previews. This does not render or export."),
-      onclick: (event) => {
-        const focused = document.activeElement === event.currentTarget;
+    const canPreview = this.timeline.segments.length > 0;
+    const individual = canPreview && el("button", {
+      class: "mmc-pill mmc-tl-preview-button mmc-tl-individual-preview", type: "button",
+      "aria-pressed": this.previewMode, title: t("Expand ready cards with hover previews. This does not render or export."),
+      onclick: event => {
         this.previewMode = !this.previewMode;
+        event.currentTarget.setAttribute("aria-pressed", String(this.previewMode));
         patchViewPrefs("timeline:preview", { preview: this.previewMode ? "on" : "off" });
-        this.renderNavigation();
         this.renderStrip();
-        if (focused && this.navigationHost.isConnected) this.navigationHost.querySelector(".mmc-tl-individual-preview")?.focus({ preventScroll: true });
+        if (!this.stripHost.hidden) revealContent(this.stripHost);
       },
+    }, [icon("video", 13), el("span", { text: t("Card previews") })]);
+    if (this.jointUpscaleButton) {
+      this.jointUpscaleButton.hidden = S.pieceFamily(this.timeline) !== "h3";
+      const title = t("Joint upscale");
+      this.jointUpscaleButton.lastElementChild.textContent = title;
+      this.jointUpscaleButton.title = title;
+      this.jointUpscaleButton.setAttribute("aria-label", title);
+    }
+    const preview = canPreview ? el("button", {
+      class: "mmc-pill mmc-tl-preview-button mmc-tl-whole-preview mmc-tl-preview-launcher", type: "button", "aria-haspopup": "dialog",
+      onclick: (event) => this.openWholePreview(event.currentTarget),
     }, [svg('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>', 13),
-      el("span", { text: t("Ready preview") })]) : null;
-    this.navigationHost.replaceChildren(...(navigation ? [navigation] : []), ...(preview ? [preview] : []), ...locks,
-      ...(locks.length ? [el("span", { class: "mmc-tl-navigation-divider", "aria-hidden": true })] : []));
-    this.navigationHost.hidden = !navigation && !preview && !locks.length;
+      el("span", { text: t("Whole preview") })]) : null;
+    const owner = this.timeline;
+    const clear = clearButton({
+      compact: true, labelText: "Clear timeline", written: !owner.segments.some(S.isHeld) && S.pieceWritten(owner),
+      getOwner: () => this.overlay?.isConnected ? this.timeline : null,
+      run: () => {
+        if (!S.clearPiece(owner)) return;
+        this.renderGlobalFields();
+        initializeSeamDefaults(owner, owner.segments[0], { isCurrent: () => this.timeline === owner && this.overlay.isConnected,
+          changed: () => this.commit() });
+        this.commit();
+      },
+    });
+    if (owner.segments.some(S.isHeld)) clear.title = t("Unlock the cards before replacing the timeline.");
+    const lockActions = el("div", { class: "mmc-tl-lock-actions" }, [
+      preview ? el("span", { class: "mmc-tl-navigation-divider", "aria-hidden": "true" }) : null,
+      ...locks,
+    ]);
+    const importCards = this.projectId && el("button", {
+      class: "mmc-pill", type: "button", title: t("Import cards from another project"), "aria-haspopup": "dialog",
+      onclick: () => openProjectCardImport(this),
+    }, [icon("folder", 13), el("span", { text: t("Import cards") })]);
+    this.navigationHost.replaceChildren(...[navigation, importCards, individual, preview, lockActions, clear].filter(Boolean));
+    this.navigationHost.hidden = false;
   }
 
   jumpToSegment(index) {
     if (!Number.isInteger(index) || !this.timeline.segments?.[index]) return false;
+    this.reelView?.select(index);
+    if (this.layoutMode === "reel") {
+      this.reelView?.scrollToSelected();
+      return true;
+    }
+    return this.scrollToReelCard(index);
+  }
+
+  scrollToReelCard(index) {
     const card = this.stripHost?.querySelector(`[data-mmc-segment-index="${index}"]`);
     if (!card) return false;
     clearTimeout(this.jumpTimer);
@@ -2333,23 +3547,283 @@ class Timeline {
     return true;
   }
 
+  paintLayoutButtons() {
+    if (!this.layoutButtons) return;
+    this.layoutButtons.setAttribute("aria-label", t("Timeline view"));
+    this.layoutButtons.replaceChildren(...[["cards", "Card view"], ["reel", "Reel view"]].map(([view, key]) =>
+      el("button", { type: "button", class: "mmc-pill", "data-layout": view, text: t(key),
+        "aria-pressed": String(this.layoutMode === view), onclick: () => {
+          if (view === this.layoutMode) return;
+          this.cardPreviewClose?.();
+          this.layoutMode = view;
+          if (view === "reel") this.clearCardPreviews();
+          this.saveLayoutPrefs();
+          this.applyLayoutMode();
+          this.renderNavigation();
+          if (view === "cards") {
+            this.renderStrip();
+            const row = this.reelView.row();
+            if (row) {
+              this.seekCardFromReel(row, this.reelView.offset);
+              if (this.stripHost.scrollWidth > this.stripHost.clientWidth + 1) this.reelView.centerCard(row.index);
+            }
+          } else this.reelView.scrollToSelected();
+          revealContent(view === "cards" ? this.stripHost : this.reelView.workspace);
+          this.layoutButtons.querySelector(`[data-layout="${view}"]`)?.focus({ preventScroll: true });
+        } })));
+  }
+
+  saveLayoutPrefs() {
+    patchViewPrefs(this.layoutContext, { view: this.layoutMode, zoom: this.reelView.zoom, split: String(this.reelView.split),
+      railCollapsed: String(this.reelView.railCollapsed) });
+  }
+
+  applyLayoutMode() {
+    this.headerVisibility?.finish();
+    const reel = this.layoutMode === "reel";
+    this.stripHost.hidden = reel;
+    this.modal.dataset.timelineLayout = this.layoutMode;
+    if (reel) this.reelView.workspace.after(this.reelView.rail);
+    else this.pinnedHost.append(this.reelView.rail);
+    this.reelView.show(reel);
+    this.paintLayoutButtons();
+    this.scrollbars?.refresh?.();
+  }
+
+  snapshotReelView() {
+    return { view: this.layoutMode, ...this.reelView?.snapshot(), takeFiles: [...(this.previousTakeFiles ?? [])], lastMovedCard: this.lastMovedCard };
+  }
+
+  paintReelCardSelection(id) {
+    const old = this.stripHost?.querySelector(".mmc-tl-reel-selected");
+    const index = this.timeline.segments.findIndex(card => card.card_id === id);
+    const current = this.stripHost?.querySelector(`[data-mmc-segment-index="${index}"]`);
+    if (old === current) return;
+    old?.classList.remove("mmc-tl-reel-selected");
+    current?.classList.add("mmc-tl-reel-selected");
+  }
+
+  seekCardFromReel(row, offset) {
+    pauseCardPreviews();
+    this.cardPreviews.get(row.card)?.player.seekTo(row.offset + offset);
+  }
+
+  takeFileLabels(head) {
+    return el("div", { "data-mmc-take-files": head.card_id }, [takeFiles(S.takeOn(head)?.filename, this.lastWholeFile)]);
+  }
+
+  historyButton(head, compact = false, passHead = true) {
+    const disabled = !this.projectId || !head?.card_id || S.isClip(head) || !passHead;
+    return el("button", { type: "button", class: "mmc-pill mmc-card-history-button", disabled,
+      "aria-haspopup": "dialog", "aria-label": t("Take history"), title: t("Take history"), onclick: event => {
+        this.closeTakeHistory?.();
+        const id = head.card_id;
+        const owner = this.timeline;
+        const live = () => !this.storyboardClosed && this.timeline === owner && owner.segments.find(card => card.card_id === id);
+        const canAdopt = take => {
+          const card = live();
+          if (!card || S.isClip(card)) return false;
+          const pass = S.passOf(owner, owner.segments.indexOf(card));
+          if (pass?.segments[0] !== card) return false;
+          if (renamedTake(take, S.takeOn(card))) return true;
+          if (S.isHeld(card)) return false;
+          const recorded = take?.history_card_ids;
+          return Array.isArray(recorded)
+            ? recorded.length === pass.segments.length && pass.segments.every((item, i) => item.card_id === recorded[i])
+            : pass.segments.length === 1;
+        };
+        this.closeTakeHistory = openTakeHistory({ project: this.projectId, card: id, anchor: event.currentTarget,
+          current: () => S.takeOn(live()), canAdopt, onAdopt: take => {
+            if (!canAdopt(take)) return false;
+            const card = live();
+            if (renamedTake(take, S.takeOn(card))) {
+              card.take.filename = take.filename;
+            } else {
+              delete take.history_card_ids;
+              card.take = take;
+              S.setSegmentHold(card, true, this.pieceSeed());
+            }
+            this.commit();
+            return true;
+          } });
+      } }, [icon("clock", compact ? 13 : 12), ...(compact ? [] : [el("span", { text: t("Take history") })])]);
+  }
+
+  reelActions(index) {
+    const segment = this.timeline.segments[index];
+    const pass = S.passOf(this.timeline, index);
+    if (!segment || !pass) return {};
+    const action = (key, glyph, click, { compact, primary, ...options } = {}) => {
+      const label = t(key);
+      return el("button", {
+        type: "button", class: compact ? `mmc-reel-icon-action ${compact}` : `mmc-reel-action${primary ? " primary" : ""}`,
+        title: label, "aria-label": label, onclick: click, ...options,
+      }, [icon(glyph, 14), compact ? null : el("span", { text: label })]);
+    };
+    const group = (name, nodes, className = "") => {
+      const children = nodes.filter(Boolean);
+      return children.length ? el("div", {
+        class: `mmc-reel-action-group ${className}`, role: "group", "aria-label": t(name),
+      }, children) : null;
+    };
+    const clip = S.isClip(segment);
+    const held = S.isHeld(pass.segments[0]);
+    const joins = ["video", "audio"].map(scope =>
+      action(scope === "audio" ? "Sound" : "Seam settings", scope === "audio" ? "audio" : "link",
+        event => this.openReelJoin(index, scope, event.currentTarget), { disabled: !index || pass.start !== index }));
+    const bridge = clip && motionBridgeChoices(this.timeline).find(pair => pair.right.index === index);
+    const editing = clip ? [] : [
+      action("Edit prompt", "edit", () => this.edit(index), { primary: true }),
+      this.renderCardGlobalControl(segment, index, pass),
+      hunterButton(this, segment, "mmc-reel-action", pass),
+      this.blockoutButton(segment, "mmc-reel-action"),
+      action("Split", "scissors", () => this.splitPass(pass), { disabled: held || pass.segments.length <= 1 }),
+    ];
+    const footage = clip ? [
+      this.videoEditButton(index, "mmc-reel-action"),
+      action("Replace", "swap", () => this.replaceClip(index)),
+      action(S.clipSound(segment) ? "Mute" : "Unmute", "audio", () => {
+        segment.sound = !S.clipSound(segment);
+        this.commit();
+      }, { disabled: segment.has_audio === false, "aria-pressed": String(!S.clipSound(segment)) }),
+      this.motionBridgeButton(bridge),
+    ] : this.takeTools(pass.start, "mmc-reel-action");
+    const lock = clip ? null : this.holdSwitch(pass.start, pass.segments.length);
+    if (lock) {
+      lock.classList.add("mmc-reel-icon-action");
+      lock.setAttribute("aria-label", lock.title);
+      lock.setAttribute("aria-pressed", String(held));
+    }
+    const sequence = [
+      ...this.cardMoveButtons(index, true),
+      this.duplicateButton(index, true),
+      this.removeButton(index, t(clip ? "Remove this clip" : "Remove this segment"), true),
+    ];
+    const lockControl = lock && el("div", { class: "mmc-reel-card-state" }, [
+      lock, held ? el("span", { text: t("Locked") }) : null,
+    ]);
+    return { files: !clip && this.takeFileLabels(pass.segments[0]), lock: lockControl,
+      controls: el("div", { class: "mmc-reel-actions" }, [
+      group("Edit", editing), group("Video", [...footage, !clip && this.historyButton(pass.segments[0])]), group("Seam settings", joins),
+      group("Timeline", sequence, "mmc-reel-sequence"),
+    ]) };
+  }
+
+  blockoutButton(card, skin = "mmc-tl-edit") {
+    const held = S.isHeld(card);
+    return el("button", { class: skin, type: "button", disabled: held,
+      title: t(held ? "This card is locked and cannot be edited." : "Blockout bench"),
+      onclick: event => void this.openCardBlockout(card, event.currentTarget),
+    }, [icon("cube", 13), el("span", { text: t("Blockout bench") })]);
+  }
+
+  async openCardBlockout(card, returnFocus) {
+    const timeline = this.timeline;
+    const isCurrent = () => this.timeline === timeline && !this.storyboardClosed && this.overlay.isConnected;
+    const { openShotBlockout } = await import("./blockout.js");
+    if (isCurrent()) openShotBlockout?.({ timeline, cardId: card.card_id, isCurrent,
+      commit: () => this.commit(), returnFocus });
+  }
+
+  reorderReel(index, target) {
+    const card = this.timeline.segments[index];
+    if (!this.reorderCards(index, target)) return;
+    if (this.reelView.cardId !== card.card_id) this.reelView.select(target, { seek: false });
+  }
+
+  async dropReelClip(files, beforeId) {
+    const timeline = this.timeline;
+    const project = this.promptProject?.() ?? projectOwner(this.overlay);
+    const file = files.length === 1 && files[0];
+    if (!file || kindOf(file, file.name) !== "video" || S.addSegmentRefusal(timeline)) return;
+    const viewCurrent = () => this.timeline === timeline && !this.storyboardClosed && this.overlay.isConnected;
+    if (!project) {
+      this.reelView.notice(t("Select a project to drop video here."));
+      return;
+    }
+    const projectId = project.session.current?.id;
+    this.reelView.notice(t("Adding clip…"));
+    try {
+      const id = await project.ensureProjectForMedia();
+      const current = () => viewCurrent() && project.session.current?.id === id && (!projectId || projectId === id);
+      if (!id || !current()) return;
+      const asset = await uploadProjectFile(id, file);
+      if (!current()) return;
+      const segment = await this.probeClip(asset, timeline);
+      if (!segment || !current()) return;
+      const index = timeline.segments.findIndex(card => card.card_id === beforeId);
+      if (index < 0) return;
+      this.insertCards(() => {
+        timeline.segments.splice(index, 0, segment);
+        S.remapContinueFrom(timeline, n => n > index ? n + 1 : n);
+      });
+      this.reelView.select(index, { seek: false });
+    } catch (error) {
+      if (viewCurrent()) this.reelView.notice(localizeDiagnostic(error));
+    } finally {
+      if (viewCurrent() && this.reelView.message.textContent === t("Adding clip…")) this.reelView.notice("");
+    }
+  }
+
   renderBar() {
     const single = S.isSingle(this.timeline);
-    probeAspectSizes(this.timeline, () => this.renderBar(), { all: true });
+    probeAspectSizes(this.timeline, () => {
+      if (this.storyboardClosed) return;
+      this.renderBar();
+      this.refreshCanvasTools?.();
+    });
     const geometry = this.geometry();
     const { width, height, ratio, fromInput } = geometry;
     const rules = rulesFor(S.pieceFamily(this.timeline));
     const res = resolutionPillText(this.timeline, geometry);
-    const count = this.timeline.segments.length;
     // What the queue costs and what a seam sits between: the generations, not
     // the cards. They are the same number until a pass holds more than one.
     const passes = S.passes(this.timeline);
     const active = S.activeGlobalLoras(this.timeline).length;
-    const idle = (this.timeline.loras?.length ?? 0) - active;
-    const refined = this.timeline.segments.some((segment) => segment.refined?.body
-      || Object.keys(segment.refined?.sections ?? {}).length);
+    const loraLabel = t(active === 1 ? "{count} LoRA" : "{count} LoRAs", { count: active });
     const problem = S.stripProblem(this.timeline);
     this.renderNavigation();
+    this.languageTools ??= createTimelineLanguageTools({
+      owner: this.timeline,
+      isCurrent: () => !this.storyboardClosed && this.modal.isConnected,
+      refineControl: activity => refineButton({
+        activity,
+        run: async options => {
+          try { await withRefineOwner(this.timeline, () => this.refineAll(options)); }
+          catch (error) {
+            if (error.cancelled || error.cancelFailed) throw error;
+            this.refineError = String(error.message || error);
+            if (!this.storyboardClosed) this.renderBar();
+          }
+        },
+        family: () => S.pieceFamily(this.timeline), label: "Refine all", className: "mmc-pill mmc-tl-refine",
+        title: () => t("Rewrite {what} into the "
+             + "description this piece's model was trained to read, in one pass so the later "
+             + "shots keep what the first establishes. The global prompt is rewritten too, in "
+             + "its own box, and still stands in front of every shot. Everything you wrote is "
+             + "kept and expanded. A rewrite is queued in place of the card's own prompt, not "
+             + "alongside it.", { what: this.timeline.segments.length === 1 ? t("the shot")
+             : t("all {count} shots", { count: this.timeline.segments.length }) }),
+      }),
+      translationTargets: () => this.allTranslationTargets(),
+      hasRefinements: () => !!this.timeline.refined || this.editablePromptCards().some((segment) => segment.refined?.body
+        || Object.keys(segment.refined?.sections ?? {}).length || Object.keys(segment.global_overrides?.refined ?? {}).length),
+      clearRefinements: () => {
+        const button = clearButton({ written: true, compact: true,
+          labelText: "Clear all refinements", confirmText: "Confirm clear all refinements",
+          what: () => t("Throw every rewrite away and go back to the prompts you typed. The global "
+            + "prompt, soundscape and score the refiner wrote go with them."),
+          getOwner: () => this.timeline, getValue: () => S.serializeTimeline(this.timeline),
+          run: () => this.revertAll(),
+        });
+        button.classList.add("mmc-tl-unrefine");
+        return button;
+      },
+      hasTranslations: () => this.translationOwners().some(state => Object.keys(state.translations ?? {}).length),
+      clearTranslations: () => this.translationClearButton(),
+      refineError: () => this.refineError ? localizeDiagnostic(this.refineError) : "",
+    });
+    this.languageTools.refresh();
 
     this.barHost.replaceChildren(
       // Ahead of the mode, which leads everything else: the family decides what
@@ -2358,44 +3832,25 @@ class Timeline {
       familyPill({ piece: this.timeline, onChange: () => this.commit() }),
       this.renderMode(),
       el("button", {
-        class: "mmc-pill",
-        title: fromInput
-          ? t("Aspect ratio, shared by every segment — taken from a picture the strip holds. Click to take it from another input, or force a preset.")
-          : t("Aspect ratio, shared by every segment — they are joined end to end and have to match."),
-        onclick: (event) => this.openAspect(event.currentTarget),
-      }, fromInput
-        ? [aspectGlyph(ratio, PILL_GLYPH),
-           el("span", { text: describeRatio(ratio, rules) }),
-           el("span", { class: "mmc-pill-sub", text: aspectSourceLabel(this.timeline) })]
-        : [aspectGlyph(ratio, PILL_GLYPH),
-           el("span", { text: this.timeline.aspect }),
-           el("span", { class: "mmc-pill-sub", text: describeRatio(ratio, rules) })]),
-      el("button", {
-        class: "mmc-pill",
-        // "every segment alike" is the strip's own footnote on the shared
-        // answer: one canvas holds the whole piece, whichever way it reaches it.
-        title: `${res.title} ${t("Every segment alike.")}`,
-        onclick: (event) => openResolutionPopover(
-          event.currentTarget, this.timeline, () => this.geometry(), () => this.commit()),
+        class: "mmc-pill mmc-tl-canvas", type: "button", "aria-haspopup": "dialog",
+        "aria-label": t("Rendering settings"),
+        title: [t("Rendering settings"), fromInput ? aspectSourceLabel(this.timeline) : null, res.title].filter(Boolean).join(" · "),
+        onclick: event => this.openCanvasTools(event.currentTarget),
       }, [
-        icon("res", 16),
-        el("span", { text: `${this.timeline.short_edge}p` }),
-        el("span", { class: "mmc-pill-sub", text: res.sub }),
+        aspectGlyph(ratio, PILL_GLYPH),
+        el("span", { class: "mmc-tl-bar-label", text: `${fromInput ? describeRatio(ratio, rules) : this.timeline.aspect} · ${this.timeline.short_edge}p` }),
+        el("span", { class: "mmc-tl-bar-label mmc-pill-sub", text: res.sub }),
       ]),
       // Global LoRAs sit on the bar with the canvas rather than inside a
       // segment, because that is what they are: patched onto every segment,
       // which is the whole reason to have them separately from a segment's own.
       el("button", {
-        class: `mmc-pill${active ? " on" : ""}`,
-        title: t("LoRAs patched onto every segment, in front of whatever that segment adds. "
-             + "Where a turbo LoRA belongs."),
+        class: `mmc-pill mmc-tl-global-lora${active ? " on" : ""}`, type: "button",
+        "aria-haspopup": "dialog", "aria-label": loraLabel, title: loraLabel,
         onclick: () => this.openLoras(),
       }, [
         icon("effect", 16),
-        el("span", { text: active
-          ? t(active === 1 ? "{count} LoRA" : "{count} LoRAs", { count: active })
-          : t("LoRAs") }),
-        ...(idle ? [el("span", { class: "mmc-pill-sub", text: t("{idle} idle", { idle }) })] : []),
+        el("span", { class: "mmc-tl-bar-label", text: loraLabel }),
       ]),
       // The storyboard: what each shot is shown of the shots before it. On the
       // bar because it is the attach-once gesture, like the global prompt —
@@ -2404,21 +3859,6 @@ class Timeline {
       // before another: one pass over the whole strip has no "before".
       ...(S.canDo(this.timeline, "storyboard") && !single && passes.length > 1
         ? [this.storyboardPill()] : []),
-      // Only once a seam actually carries sound *and* is the kind this governs:
-      // a blended seam takes its tail from its blend, so a strip where every
-      // sound seam is blended has nothing left for this to set. Until then it
-      // is a control for a feature not in use — which includes all of one-pass
-      // mode, where there are no seams to carry anything.
-      ...(passes.slice(1).map((pass) => pass.segments[0]).some(
-        (head) => S.continuesAudio(head) && !blendSetsTail(head, this.timeline)) ? [stepperPill({
-        value: Number(this.timeline.audio_tail_s), min: 0.1, max: S.MAX_AUDIO_TAIL_S,
-        step: 0.1, width: "52px", iconName: "audio",
-        title: t("How much of the previous segment's sound an unblended seam inherits. "
-             + "Longer costs sampling time. A blended seam takes its tail from its blend "
-             + "instead, so its sound and its picture cross on the same instants."),
-        format: (n) => t("{n}s tail", { n: n.toFixed(1) }),
-        onChange: (next) => { this.timeline.audio_tail_s = next; this.commit(); },
-      })] : []),
       // The mode belongs to a generation, and in one pass there is one for the
       // whole timeline rather than one per card.
       ...(single ? [el("span", {
@@ -2426,54 +3866,26 @@ class Timeline {
         title: t("What the merged request compiles to — every shot's references and "
              + "keyframes are one pool, so this is asked of the whole timeline at once."),
       }, [el("span", { text: S.passMode(this.timeline.segments, this.timeline) })])] : []),
-      // One call for the whole strip, not one per card: continuity across a cut
-      // is only kept by a rewrite that wrote both sides of it.
-      refineButton({
-        run: async (options) => {
-          try {
-            await withRefineOwner(this.timeline, () => this.refineAll(options));
-          } catch (error) {
-            this.refineError = String(error.message || error);
-            this.renderBar();
-          }
-        },
-        family: () => S.pieceFamily(this.timeline),
-        // Keep the broad operation explicit even after an individual rewrite.
-        label: t("Refine all"),
-        className: "mmc-pill mmc-tl-refine",
-        title: t("Rewrite {what} into the "
-             + "description this piece's model was trained to read, in one pass so the later "
-             + "shots keep what the first establishes. The global prompt is rewritten too, in "
-             + "its own box, and still stands in front of every shot. Everything you wrote is "
-             + "kept and expanded. A rewrite is queued in place of the card's own prompt, not "
-             + "alongside it.",
-             { what: count === 1 ? t("the shot") : t("all {count} shots", { count }) }),
-      }),
-      // The way back from that one press. Without it, undoing a whole-strip
-      // refine means opening every card in turn.
-      ...(refined ? [el("button", {
-        class: "mmc-pill mmc-tl-unrefine",
-        title: t("Throw every rewrite away and go back to the prompts you typed. The global "
-             + "prompt, soundscape and score the refiner wrote go with them."),
-        onclick: () => this.revertAll(),
-      }, [el("span", { text: t("Revert all") })])] : []),
+      this.languageTools.launcher,
     );
     // The header owns shared settings; the strip keeps its queue facts and
     // warnings here. Whole-strip locks are rendered beside card navigation.
+    const summary = timelineSummary(this.timeline);
+    summary.append(this.totalGenerationTime());
     this.summaryHost.replaceChildren(
-      timelineSummary(this.timeline),
+      summary,
       // A refusal the queue would raise, about the strip rather than about one
       // pass. Said here for the same reason the pass's own problems are said
       // under their rail: while the cards are still in front of you and it is
       // one click to make it right.
       ...(problem ? [el("div", { class: "mmc-tl-problem" }, [
         el("span", { class: "mmc-note-key", text: t("render") }),
-        el("span", { text: problem }),
+        restrictionNote(localizeDiagnostic(problem)),
       ])] : []),
       // Whatever the last refine had to say — no text encoder is chosen, or it
       // wrote a label nothing backs. Shown on the bar rather than in a card,
       // because the call was about all of them.
-      ...(this.refineError ? [el("div", { class: "mmc-warn", text: this.refineError })] : []),
+      ...(this.refineError ? [el("div", { class: "mmc-warn", text: localizeDiagnostic(this.refineError) })] : []),
     );
     this.summaryFit?.disconnect();
     this.summaryFit = observeTimelineSummary(this.summaryHost.querySelector(".mmc-tl-total"));
@@ -2490,10 +3902,37 @@ class Timeline {
    * pass in it at all.
    */
   renderStrip() {
-    this.clearCardPreviews();
+    this.reelView?.render();
+    const takes = new Map(this.timeline.segments.map(card => [card.card_id, S.takeOn(card)?.filename || null]));
+    const changed = [];
+    if (this.restoringHistory) {
+      const moved = restoredMove(this.previousTakeFiles, takes, this.lastMovedCard);
+      if (moved) changed.push(moved);
+    }
+    if (this.previousTakeFiles) {
+      for (const [id, file] of takes) {
+        if (this.previousTakeFiles.has(id) ? this.previousTakeFiles.get(id) !== file : this.restoringHistory) changed.push(id);
+      }
+    }
+    this.previousTakeFiles = takes;
+    this.restoringHistory = false;
+    if (this.layoutMode === "reel") {
+      this.cardDensity?.sync();
+      highlightCardChanges(this, changed);
+      this.askTakes();
+      if (this.promptWorkbench?.isOpen()) this.promptWorkbench.paintTranscript();
+      this.checkReferenceCapacity();
+      return;
+    }
+    const scrollLeft = this.stripHost.scrollLeft;
+    const farRight = this.stripHost.scrollWidth - this.stripHost.clientWidth;
+    const atEnd = farRight > 1 && scrollLeft >= farRight - 1;
+    this.resetStripView();
+    for (const preview of this.cardPreviews.values()) preview.slot = null;
     this.stripHost.classList.toggle("individual-preview", this.previewMode);
     const parts = [];
     const passes = S.passes(this.timeline);
+    const motionBridges = new Map(motionBridgeChoices(this.timeline).map(pair => [pair.right.index, pair]));
     // Which kept takes have stopped describing their cards. Asked once for the
     // strip rather than once per card: the answer is a comparison against the
     // serialized piece, and twenty cards would otherwise serialize it twenty
@@ -2501,20 +3940,25 @@ class Timeline {
     this.edited = S.editedSince(this.timeline);
     this.askTakes();
     passes.forEach((pass, position) => {
-      if (position > 0) parts.push(this.renderJoin(pass.start));
-      parts.push(this.renderPass(pass));
+      const panel = this.renderPass(pass);
+      if (position === 0) { panel.dataset.mmcMotionId = pass.segments[0].card_id; parts.push(panel); return; }
+      const segment = pass.segments[0];
+      const linked = S.continues(segment) || S.continuesAudio(segment);
+      const source = S.continueSource(segment, pass.start);
+      const adjacent = linked && source === pass.start;
+      parts.push(el("div", { class: "mmc-tl-receiving-pass", "data-mmc-motion-id": segment.card_id }, [
+        el("span", { class: `mmc-tl-seam-link${adjacent ? " adjacent" : ""}`,
+          title: linked ? t("from #{from}", { from: source }) : t("cut"), role: "img",
+          "aria-label": linked ? t("from #{from}", { from: source }) : t("cut"),
+        }, [icon(linked ? "link" : "scissors", 15),
+          linked && !adjacent ? el("small", { text: `#${source}` }) : null]),
+        this.renderCompactSeam(segment, pass.start),
+        this.renderJoin(pass.start, motionBridges.get(pass.start)), panel,
+      ]));
     });
-    // An empty strip is just this tile: the two ways to begin, where they are
-    // the rest of the time.
     const what = S.isSingle(this.timeline) ? "Shot" : "Segment";
-    // The refusal is the tooltip when there is one: the button says why it is
-    // dead rather than leaving the user to find out at queue time.
     const refusal = S.addSegmentRefusal(this.timeline);
-    // Two things a card can be, so two buttons in one tile. A shot is written
-    // and generated; a clip is footage that already exists and is played. They
-    // sit together because they occupy the same place on the strip — the
-    // choice is what the next stretch of the piece is made of, not which tool
-    // to reach for.
+    const loopRefusal = loopClosureRefusal(this.timeline, this.gone);
     parts.push(el("div", { class: "mmc-tl-add-pair" }, [
       el("button", {
         class: "mmc-tl-add",
@@ -2522,6 +3966,12 @@ class Timeline {
         disabled: refusal ? true : undefined,
         onclick: () => this.add(),
       }, [el("span", { text: "+" }), el("span", { text: t(what) })]),
+      el("button", {
+        class: "mmc-tl-add mmc-tl-add-loop", type: "button",
+        title: loopRefusal ?? t(FOOTAGE_MODES.loop.hint),
+        disabled: Boolean(loopRefusal),
+        onclick: event => this.openLoopClosure(event.currentTarget),
+      }, [el("span", { text: "+", "aria-hidden": "true" }), el("span", { text: t("Loop card") })]),
       el("button", {
         class: "mmc-tl-add mmc-tl-add-clip",
         title: refusal ?? t("Cut a video you already have into the piece. It is played as it "
@@ -2532,7 +3982,13 @@ class Timeline {
     ]));
     this.stripHost.classList.toggle(
       "has-pass", passes.some((pass) => pass.segments.length > 1));
-    this.stripHost.replaceChildren(...parts);
+    this.updateStripCards(parts);
+    this.cardDensity?.sync();
+    this.paintReelCardSelection(this.reelView?.cardId);
+    highlightCardChanges(this, changed);
+    if (this.promptWorkbench?.isOpen()) this.promptWorkbench.paintTranscript();
+    this.checkReferenceCapacity();
+    this.paintReferenceCapacity();
     // BEGIN looping card titles
     const fitTitle = (title) => {
       const track = title.firstElementChild;
@@ -2563,6 +4019,36 @@ class Timeline {
       fitTitle(title);
     }
     // END looping card titles
+    // A preview can change a card's width after the take is checked. Follow
+    // the last card if it was already in view at the end of the strip.
+    this.stripHost.scrollLeft = atEnd ? this.stripHost.scrollWidth - this.stripHost.clientWidth : scrollLeft;
+  }
+
+  /** Keep unchanged media connected while rebuilding the surrounding card controls. */
+  updateStripCards(parts) {
+    const retained = [];
+    for (const [segment, preview] of this.cardPreviews) {
+      if (!preview.slot) {
+        preview.player.destroy();
+        this.cardPreviews.delete(segment);
+      } else if (preview.slot !== preview.player.root) retained.push(preview);
+    }
+    if (!retained.length) {
+      this.stripHost.replaceChildren(...parts);
+      return;
+    }
+    const oldParts = [...this.stripHost.children];
+    this.stripHost.append(...parts);
+    for (const preview of retained) {
+      const { player, slot } = preview;
+      const parent = slot.parentNode;
+      if (typeof parent.moveBefore === "function" && parent.isConnected && player.root.isConnected) {
+        parent.moveBefore(player.root, slot);
+        slot.remove();
+      } else slot.replaceWith(player.root);
+      preview.slot = player.root;
+    }
+    for (const part of oldParts) part.remove();
   }
 
   /**
@@ -2628,6 +4114,9 @@ class Timeline {
         }),
         el("span", { class: "mmc-tl-mode",
                      text: S.passMode(pass.segments, this.timeline) }),
+        this.samplingTime(pass.segments[0], true),
+        this.renderTime(pass.segments[0]),
+        this.generationTime(pass.segments[0], true),
         ...(chip ? [chip] : []),
         ...this.takeTools(pass.start, "mmc-ghost"),
         el("button", {
@@ -2644,7 +4133,7 @@ class Timeline {
       el("div", { class: "mmc-tl-pass-cards" }, cards),
       ...(problem ? [el("div", { class: "mmc-tl-problem" }, [
         el("span", { class: "mmc-note-key", text: t("one pass") }),
-        el("span", { text: problem }),
+        restrictionNote(localizeDiagnostic(problem)),
       ])] : []),
     ]);
   }
@@ -2683,191 +4172,108 @@ class Timeline {
     }, [el("span", { text: "✂" }), el("span", { text: time })]);
   }
 
-  /**
-   * The seam in front of a supplied clip, which can only run the other way.
-   *
-   * Everywhere else the switches say what the card after the cut starts from.
-   * A clip is not generated, so there is nothing to condition — what they say
-   * here is what the card *before* the cut ends on: the clip's opening frame,
-   * and its opening sound. The controls stay where the seam is, because that
-   * is where the cut is; only their sentence changes.
-   *
-   * The picture switch pins the previous generation's last frame, which makes
-   * it a keyframe generation — so a shot carrying references cannot have one,
-   * and the control goes dead saying which shot and why rather than letting
-   * the queue refuse it.
-   */
-  renderClipJoin(index) {
-    const clip = this.timeline.segments[index];
-    const on = S.continues(clip);
-    const sound = S.continuesAudio(clip);
-    const blocked = S.clipSeamBlocked(this.timeline, index, "continue");
-    const soundBlocked = S.clipSeamBlocked(this.timeline, index, "continue_audio");
-    const width = S.feather(clip, this.timeline);
-    const rules = rulesFor(S.pieceFamily(this.timeline));
-
-    return el("div", { class: "mmc-tl-seam mmc-tl-seam-clip" }, [
-      seamGroup([el("button", {
-        class: `mmc-tl-join${on ? " on" : ""}`,
-        disabled: blocked ? true : undefined,
-        title: blocked || (on
-          ? t("Segment {n} ends on this clip's first frame, so the shot arrives where the "
-            + "footage begins. Click for a hard cut.", { n: index })
-          : t("Hard cut into this clip. Click to end segment {n} on the clip's first frame "
-            + "instead, so the generated shot arrives where the footage begins.", { n: index })),
-        onclick: blocked ? undefined : () => { clip.continue = !on; this.commit(); },
-      }, [el("span", { text: on ? "↝" : "✂" }), el("span", { text: on ? t("runs in") : t("cut") })])]),
-      seamGroup([el("button", {
-        class: `mmc-tl-join mmc-tl-join-sound${sound ? " on" : ""}`,
-        disabled: soundBlocked ? true : undefined,
-        title: soundBlocked || (sound
-          ? t("Segment {n}'s sound arrives on this clip's, so the room tone and the tempo "
-            + "are already the footage's when it starts. Click to let it end on its own.",
-              { n: index })
-          : t("Segment {n} ends on its own sound and this clip starts on the footage's. "
-            + "Click to carry the clip's opening back across the cut.", { n: index })),
-        onclick: soundBlocked ? undefined : () => { clip.continue_audio = !sound; this.commit(); },
-      }, [icon("audio", 13), el("span", { text: sound ? t("sound") : t("silent seam") })])]),
-      // The blend is spent by the segment *behind* the clip — those frames are
-      // re-generated at its tail and trimmed off it — so its width is bounded
-      // by that card's length and not by the clip's.
-      seamGroup(on && S.maxClipFeather(this.timeline, index) > 1 ? [el("button", {
-        class: `mmc-tl-join mmc-tl-join-from${width > 1 ? " on" : ""}`,
-        title: width > 1
-          ? t("The clip's first {s} s are blended across the end of segment {n}, so its motion "
-            + "runs into the footage instead of stopping at it. That blended moment is "
-            + "re-generated and removed, so segment {n} plays about {s} s shorter.",
-              { s: blendSeconds(width, rules), n: index })
-          : t("Segment {n} arrives on the clip's first frame. Click to blend a moment of the "
-            + "clip's opening across the end of it instead — a smoother handoff, in exchange "
-            + "for segment {n} playing slightly shorter.", { n: index }),
-        onclick: (event) => this.pickClipFeather(event.currentTarget, clip, index),
-      }, [el("span", {
-        text: width > 1 ? t("blend {s} s", { s: blendSeconds(width, rules) }) : t("no blend"),
-      })])] : []),
-    ]);
+  paintSeamSettingsSummary(button, segment) {
+    const index = this.timeline.segments.indexOf(segment);
+    if (index < 0) return;
+    const sound = button.dataset.seamScope === "audio";
+    const on = sound ? S.continuesAudio(segment) : S.continues(segment);
+    const clip = S.isClip(segment);
+    const heading = sound ? t("Sound") : t("Picture seam");
+    const value = sound ? t(on ? "Enabled" : "Disabled") : t(on ? (clip ? "runs in" : "continues") : "cut");
+    const rows = [];
+    if (!sound && !clip && (on || S.continuesAudio(segment))) {
+      const stored = S.continueSource(segment, index);
+      const from = this.earlierPasses(index).find(pass => stored > pass.start && stored <= pass.end)?.end ?? stored;
+      rows.push({ label: t("Source"), value: t("from #{from}", { from }) });
+    }
+    if (!sound && on) {
+      const width = S.feather(segment, this.timeline);
+      const fps = rulesFor(S.pieceFamily(this.timeline)).fps;
+      rows.push({ label: t("Blend"), value: width > 1 ? t("{s} s", { s: (width / fps).toFixed(1) }) : t("no blend") });
+    }
+    const settings = seamSummary(this.timeline, segment, { fallbackHandoff: uiSetting("seam_handoff", "latent") });
+    rows.push(...settings.filter(row => ["audio", "audio_length", "diagnostics"].includes(row.key) === sound));
+    const full = [heading, value, ...rows.map(row => `${row.label}: ${row.value}`)];
+    button.title = full.join("\n");
+    button.setAttribute("aria-label", full.join(". "));
+    button.replaceChildren(
+      el("span", { class: "mmc-tl-seam-settings-head" }, [icon(sound ? "audio" : "gear", 13),
+        el("span", { text: heading })]),
+      el("span", { class: `mmc-tl-seam-state${on ? " active" : ""}`, text: value }),
+      ...rows.map(row => el("span", {
+        class: `mmc-tl-seam-setting ${row.status ?? ""}`, "data-seam-summary": row.key, title: row.title,
+      }, [el("span", { class: "mmc-tl-seam-setting-label", text: row.label }),
+        el("span", { class: "mmc-tl-seam-setting-value", text: row.value })])),
+    );
   }
 
-  /** The blend into a clip. Same grid as any seam; the ceiling is the length of
-   *  the segment that pays for it. */
-  pickClipFeather(anchor, clip, index) {
-    const max = S.maxClipFeather(this.timeline, index);
-    const grid = S.featherGridOf(this.timeline);
-    const rules = rulesFor(S.pieceFamily(this.timeline));
-    const label = (f) => (f === 1 ? t("None — arrive on the clip's first frame")
-      : t("{name} · {s} s of motion",
-          { name: t(BLEND_NAMES[grid.indexOf(f)] ?? "Blend"), s: blendSeconds(f, rules) }));
-    openChoicePopover(anchor, {
-      title: t("Blend into this clip"),
-      options: grid.filter((f) => f <= max).map(label),
-      value: label(Math.min(S.feather(clip, this.timeline), max)),
-      extra: seamPinRow(this.timeline, clip, S.feather(clip, this.timeline),
-                        () => this.commit()),
-      onPick: (choice) => {
-        const width = grid.find((f) => label(f) === choice) ?? 1;
-        if (width > 1) clip.feather = width;
-        else { delete clip.feather; delete clip.feather_pin; }
-        this.commit();
-      },
+  seamSettingsButton(segment, index, scope) {
+    const button = el("button", {
+      class: "mmc-tl-join mmc-tl-seam-settings", type: "button", "aria-haspopup": "dialog",
+      "data-seam-scope": scope, "data-seam-index": index,
+      onclick: () => this.openReelJoin(index, scope, button, segment),
+    });
+    button.mmcSeamSegment = segment;
+    this.paintSeamSettingsSummary(button, segment);
+    return button;
+  }
+
+  openReelJoin(index, scope, button, segment = this.timeline.segments[index]) {
+    if (!segment || this.storyboardClosed || this.timeline.segments[index] !== segment) return;
+    this.seamOptionsClose?.();
+    const fromStrip = this.stripHost.contains(button);
+    this.seamOptionsClose = openSeamOptions(button, {
+          piece: this.timeline, segment, index, scope, commit: () => this.commit(),
+          restoreFocus: () => {
+            if (button.isConnected && !button.closest("[hidden]")) return button;
+            const current = this.timeline.segments.indexOf(segment);
+            const cardAnchor = this.stripHost.hidden ? null :
+              this.stripHost.querySelector(`[data-seam-index="${current}"][data-seam-scope="${scope}"]`);
+            const rail = this.reelView?.rail;
+            const reelAnchor = rail && !rail.hidden ?
+              rail.querySelector(`[data-reel-join-index="${current}"][data-reel-join-scope="${scope}"]`) : null;
+            return (fromStrip ? cardAnchor ?? reelAnchor : reelAnchor ?? cardAnchor)
+              ?? this.layoutButtons?.querySelector("[aria-pressed=true]");
+          },
+          blendExtras: (width, save) => {
+            const rows = [seamPinRow(this.timeline, segment, width, save),
+              seamRestoreRow(this.timeline, segment, this.timeline.segments.indexOf(segment), save)].filter(Boolean);
+            return rows.length ? el("details", { class: "mmc-seam-blend-extra" }, [
+              el("summary", { text: t("Advanced") }), ...rows,
+            ]) : null;
+          },
+          readReport: () => this.seamReports().find(row => row.card_id === segment.card_id) ?? null,
+          observeReports: this.observeSeamReports, onClose: () => { this.seamOptionsClose = null; },
     });
   }
 
-  renderJoin(index) {
+  renderCompactSeam(segment, index) {
+    const video = S.continues(segment);
+    const audio = S.continuesAudio(segment);
+    const clip = S.isClip(segment);
+    const rows = [
+      ["video", "Picture seam", video ? "link" : "scissors", video ? (clip ? "runs in" : "continues") : "cut", video],
+      ["audio", "Sound", "audio", audio ? "Enabled" : "Disabled", audio],
+    ];
+    if (!clip && S.canDo(this.timeline, "storyboard")) {
+      const shown = S.storyboardSheet(this.timeline, index).length > 0;
+      rows.push(["storyboard", "Storyboard", "storyboard", shown ? "Enabled" : "Disabled", shown]);
+    }
+    return el("div", { class: "mmc-tl-seam-compact" }, rows.map(([scope, title, glyph, state, on]) => {
+      const label = `${t(title)} · ${t(state)}`;
+      return el("span", { class: on ? "active" : "", "data-seam-badge": scope,
+        role: "img", title: label, "aria-label": label }, [icon(glyph, 12), el("span", { text: t(state) })]);
+    }));
+  }
+
+  renderJoin(index, motionBridge) {
     const segment = this.timeline.segments[index];
-    if (S.isClip(segment)) return this.renderClipJoin(index);
-    const on = S.continues(segment);
-    const blocked = on ? null : S.blockedReason(segment, "continue");
-
-    const sound = S.continuesAudio(segment);
-    const soundBlocked = sound ? null : S.blockedReason(segment, "continue_audio");
-
-    // Which earlier segment a live seam inherits from — the previous one unless
-    // the seam names another, which is what makes a circular narrative possible:
-    // segment 3 can return to segment 1's hallway after an unrelated segment 2.
-    // Resolved through the passes, because the frames that exist to inherit are
-    // a generation's: a source merged into the middle of a pass means the pass,
-    // which is what compile.py reaches for and so what this has to say.
-    const stored = S.continueSource(segment, index);
-    const from = this.earlierPasses(index)
-      .find((pass) => stored > pass.start && stored <= pass.end)?.end ?? stored;
-
-    // Two switches, not one control with three states. The picture and the sound
-    // cross a seam independently: a hard cut whose score keeps playing is as
-    // ordinary as a match cut that resets the room tone.
-    return el("div", { class: "mmc-tl-seam" }, [
-      seamGroup([el("button", {
-        class: `mmc-tl-join${on ? " on" : ""}`,
-        disabled: blocked ? true : undefined,
-        title: blocked || (on
-          ? t("Segment {n} starts on segment {from}'s last frame. Click for a hard cut.",
-              { n: index + 1, from })
-          : t("Hard cut into segment {n}. Click to start it on segment {prev}'s last frame.",
-              { n: index + 1, prev: index })),
-        onclick: blocked ? undefined : () => { segment.continue = !on; this.commit(); },
-      }, [el("span", { text: on ? "↝" : "✂" }), el("span", { text: on ? t("continues") : t("cut") })])]),
-      seamGroup([el("button", {
-        class: `mmc-tl-join mmc-tl-join-sound${sound ? " on" : ""}`,
-        disabled: soundBlocked ? true : undefined,
-        title: soundBlocked || (sound
-          ? t("Segment {n}'s sound carries on from segment {from}'s. "
-            + "Click to let it start its own.", { n: index + 1, from })
-          : t("Segment {n} generates its own sound from scratch. "
-            + "Click to carry the last {tail}s of segment {from}'s into it.",
-              { n: index + 1, tail: this.timeline.audio_tail_s, from })),
-        onclick: soundBlocked ? undefined : () => { segment.continue_audio = !sound; this.commit(); },
-      }, [icon("audio", 13), el("span", { text: sound ? t("sound") : t("silent seam") })])]),
-      // Where the seam inherits from. Only on a live seam, and only once there
-      // is a choice to make: the second pass can only continue from the first,
-      // and a one-option picker would only raise the question it answers.
-      seamGroup([
-      ...((on || sound) && this.earlierPasses(index).length >= 2 ? [el("button", {
-        class: `mmc-tl-join mmc-tl-join-from${from !== index ? " on" : ""}`,
-        title: t("What continues across this seam is segment {from}'s last {what}. "
-             + "Click to inherit from a different earlier segment — a story returning to "
-             + "segment 1 after an unrelated shot continues from segment 1.",
-             { from, what: t(on && sound ? "frame and sound" : on ? "frame" : "sound") }),
-        onclick: (event) => this.pickContinueFrom(event.currentTarget, segment, index),
-      }, [el("span", { text: t("from #{from}", { from }) })])] : []),
-      // How much of the source's tail crosses the seam. Only on a live picture
-      // seam: the width is a property of the inherited frames, and the classic
-      // last-frame seam is what it says until widened. The chip and its picker
-      // speak in seconds of motion — the frame counts are the encoder's
-      // business, not the user's.
-      ...(on ? [(() => {
-        const width = S.feather(segment, this.timeline);
-        const rules = rulesFor(S.pieceFamily(this.timeline));
-        return el("button", {
-        class: `mmc-tl-join mmc-tl-join-from${width > 1 ? " on" : ""}`,
-        title: (width > 1
-          ? t("The last {s} s of segment {from}'s motion "
-            + "carries across this cut, so the movement flows through instead of restarting "
-            + "from a still. That blended moment is redone at the start of segment {n} "
-            + "and removed from the final video, so it plays about "
-            + "{s} s shorter than its set length.",
-              { s: blendSeconds(width, rules), from, n: index + 1 })
-          : t("This cut picks up from segment {from}'s last frame. Click to blend a moment "
-            + "of its motion across instead — a smoother handoff, in exchange for segment "
-            + "{n} playing slightly shorter.", { from, n: index + 1 }))
-          // The sound rides the same inherited instants as the frames, so the
-          // blend sets the tail rather than the piece's setting. Said here
-          // because this chip is where the number that wins is on screen.
-          + (blendSetsTail(segment, this.timeline)
-            ? " " + t("Its sound carries the same {s} s, so the soundtrack and the "
-                    + "picture cross the seam on the same instants.",
-                      { s: blendSeconds(width, rules) })
-            : "")
-          // Only when it is on: off is the default and the sentence above
-          // already describes it.
-          + (S.featherPin(segment, this.timeline)
-            ? " " + t("The frame it lands on is named to the text encoder as well.")
-            : ""),
-        onclick: (event) => this.pickFeather(event.currentTarget, segment, index),
-      }, [el("span", {
-        text: width > 1
-          ? t("blend {s} s", { s: blendSeconds(width, rules) }) : t("no blend"),
-      })]);
-      })()] : []),
-      ]),
+    const clip = S.isClip(segment);
+    return el("div", { class: `mmc-tl-seam has-settings-summary${clip ? " mmc-tl-seam-clip" : ""}` }, [
+      this.seamSettingsButton(segment, index, "video"),
+      clip && S.pieceFamily(this.timeline) === "h3" ? this.motionBridgeButton(motionBridge) : null,
+      this.seamSettingsButton(segment, index, "audio"),
+      ...(clip ? [] : [el("div", { class: "mmc-tl-seam-controls" }, [
       // What this card is shown of the strip before it. Beside the seam's
       // chips because it is the same kind of fact — what reaches this shot
       // from the shots before it — and unlike them it is there on a hard cut
@@ -2875,10 +4281,12 @@ class Timeline {
       seamGroup(S.canDo(this.timeline, "storyboard") ? [(() => {
         const sheet = S.storyboardSheet(this.timeline, index);
         const shown = sheet.length > 0;
+        const global = S.storyboardCards(segment, index) === null && !!S.storyboardPolicy(this.timeline);
         return el("button", {
-          class: `mmc-tl-join mmc-tl-join-board${shown ? " on" : ""}`,
+          class: `mmc-tl-join mmc-tl-join-board${shown ? " on" : ""}${global ? " mmc-tl-join-board-global" : ""}`,
+          disabled: global,
           "data-storyboard-scope": S.storyboardCards(segment, index) === null ? "global" : "individual",
-          title: this.storyboardScopeLines(index).join("\n") + "\n" + (shown
+          title: this.storyboardScopeLines(index).join("\n") + (global ? "" : "\n" + (shown
             ? t("Segment {n} is shown a storyboard of {which}: nine of their frames on one "
               + "sheet, in order, cited as a picture reference so the room, the light and "
               + "where things stand carry across this cut. It runs on the reference "
@@ -2887,9 +4295,10 @@ class Timeline {
                 { n: index + 1, which: passNumbers(sheet) })
             : t("Segment {n} is shown nothing of the shots before it. Click to show it a "
               + "storyboard of them — nine of their frames on one sheet, cited as a "
-              + "picture reference.", { n: index + 1 })),
-          onclick: (event) => this.pickStoryboard(event.currentTarget, segment, index),
-        }, [icon("storyboard", 13),
+              + "picture reference.", { n: index + 1 }))),
+          onclick: global ? undefined : (event) => this.pickStoryboard(event.currentTarget, segment, index),
+        }, global ? [el("span", { text: t("Global storyboard") }), el("span", { text: t("Turned on") })]
+          : [icon("storyboard", 13),
             el("span", { text: shown ? t("sees {which}", { which: passNumbers(sheet) })
                                      : t("no storyboard") })]);
       })()] : []),
@@ -2912,28 +4321,35 @@ class Timeline {
              + "back if you split the pass again.", { n: index + 1 }),
         onclick: () => this.mergeAt(index),
       }, [el("span", { text: "▤" }), el("span", { text: t("one pass") })])]),
+      ])]),
     ]);
   }
 
   /** Fold the segment at `index` into the pass in front of it. */
   mergeAt(index) {
     if (index < 1) return;
-    this.timeline.segments[index].merge = true;
-    this.commit();
+    animateCardSequence(this, () => {
+      this.timeline.segments[index].merge = true;
+      this.commit();
+    });
   }
 
   /** ...and back out again: the segment at `index` opens its own pass. */
   splitAt(index) {
-    delete this.timeline.segments[index].merge;
-    this.commit();
+    animateCardSequence(this, () => {
+      delete this.timeline.segments[index].merge;
+      this.commit();
+    });
   }
 
   /** Every shot of a pass back to a generation of its own. */
   splitPass(pass) {
-    for (let index = pass.start + 1; index < pass.end; index += 1) {
-      delete this.timeline.segments[index].merge;
-    }
-    this.commit();
+    animateCardSequence(this, () => {
+      for (let index = pass.start + 1; index < pass.end; index += 1) {
+        delete this.timeline.segments[index].merge;
+      }
+      this.commit();
+    });
   }
 
   /** The bar's two ends: the whole strip as one pass, or none of it.
@@ -2946,39 +4362,14 @@ class Timeline {
    *  where it is still a real choice, and the only thing that says whether the
    *  card is a shot of one pass or a pass of its own. */
   mergeAll(merge) {
-    this.timeline.render = merge ? "single" : "chained";
-    this.timeline.segments.forEach((segment, index) => {
-      if (!index) return;
-      if (merge) segment.merge = true;
-      else delete segment.merge;
-    });
-    this.commit();
-  }
-
-  /** The seam's width. The options are the runs the video VAE can encode
-   *  standalone (`state.featherGridOf`), named by what the user hears and sees:
-   *  how long a moment of motion crosses the cut. */
-  pickFeather(anchor, segment, index) {
-    const max = S.maxFeather(segment, this.timeline);
-    const grid = S.featherGridOf(this.timeline);
-    const rules = rulesFor(S.pieceFamily(this.timeline));
-    const label = (f) => (f === 1 ? t("None — start from the last frame")
-      : t("{name} · {s} s of motion",
-          { name: t(BLEND_NAMES[grid.indexOf(f)] ?? "Blend"), s: blendSeconds(f, rules) }));
-    openChoicePopover(anchor, {
-      title: t("Blend into segment {n}", { n: index + 1 }),
-      options: grid.filter((f) => f <= max).map(label),
-      value: label(Math.min(S.feather(segment, this.timeline), max)),
-      extra: seamRows(
-        seamPinRow(this.timeline, segment, S.feather(segment, this.timeline),
-                   () => this.commit()),
-        seamRestoreRow(this.timeline, segment, index, () => this.commit())),
-      onPick: (choice) => {
-        const width = grid.find((f) => label(f) === choice) ?? 1;
-        if (width > 1) segment.feather = width;
-        else { delete segment.feather; delete segment.feather_pin; }
-        this.commit();
-      },
+    animateCardSequence(this, () => {
+      this.timeline.render = merge ? "single" : "chained";
+      this.timeline.segments.forEach((segment, index) => {
+        if (!index) return;
+        if (merge) segment.merge = true;
+        else delete segment.merge;
+      });
+      this.commit();
     });
   }
 
@@ -2992,20 +4383,22 @@ class Timeline {
   storyboardPill() {
     const policy = S.storyboardPolicy(this.timeline);
     const sub = { previous: t("previous shot"), all: t("piece so far") }[policy];
+    const label = t("Global storyboard");
+    const description = t("Whether each shot is shown a storyboard of the shots before it: nine of "
+      + "their frames on one sheet, cited as a picture reference, so the room, the "
+      + "light and where things stand carry across a cut. Made when the earlier "
+      + "shots have rendered. A shot shown one runs on the reference checkpoint, "
+      + "and re-renders when the shots it sees change. Each seam's chip can say "
+      + "otherwise for its own shot.");
     return el("button", {
-      class: `mmc-pill${policy ? " on" : ""}`,
-      "data-storyboard-policy": policy ?? "off",
-      title: t("Whether each shot is shown a storyboard of the shots before it: nine of "
-             + "their frames on one sheet, cited as a picture reference, so the room, the "
-             + "light and where things stand carry across a cut. Made when the earlier "
-             + "shots have rendered. A shot shown one runs on the reference checkpoint, "
-             + "and re-renders when the shots it sees change. Each seam's chip can say "
-             + "otherwise for its own shot."),
+      class: `mmc-pill${policy ? " on" : ""}`, type: "button",
+      "data-storyboard-policy": policy ?? "off", "aria-label": label,
+      title: `${label}\n${description}`,
       onclick: (event) => this.pickStoryboardPolicy(event.currentTarget),
     }, [
       icon("storyboard", 16),
-      el("span", { text: t("Global storyboard") }),
-      ...(sub ? [el("span", { class: "mmc-pill-sub", text: sub })] : []),
+      el("span", { class: "mmc-tl-bar-label", text: label }),
+      ...(sub ? [el("span", { class: "mmc-tl-bar-label mmc-pill-sub", text: sub })] : []),
     ]);
   }
 
@@ -3015,7 +4408,7 @@ class Timeline {
     const owner = this.timeline;
     // These two shared controls intentionally edit the same open menu. Their
     // latest values are retained; changes to policy, sources or cards still
-    // invalidate its snapshot. The subsequent confirmation guards all fields.
+    // invalidate its snapshot.
     const menuStamp = () => S.serializeTimeline({ ...owner,
       storyboard_hold: undefined, storyboard_carries: undefined });
     const stamp = menuStamp();
@@ -3038,28 +4431,15 @@ class Timeline {
         t("The storyboard uses nine frames from earlier rendered videos as a picture reference. It does not combine their audio or edit the final cut."),
       ]), this.storyboardHold()]),
       onPick: (policy) => {
-        if (this.storyboardClosed || this.overlay?.isConnected === false) return;
+        if (this.storyboardClosed || this.overlay?.isConnected === false
+            || !S.canDo(this.timeline, "storyboard")) return;
         if (this.timeline !== owner || menuStamp() !== stamp) {
           this.showStoryboardInfo(anchor, [t("Storyboard settings changed while this menu was open. Open it again to choose from the current sources.")]);
           return;
         }
         if (policy === S.storyboardPolicy(this.timeline)) return;
-        const own = this.timeline.segments.filter((segment, index) =>
-          S.storyboardCards(segment, index) !== null).length;
-        const candidate = { ...this.timeline, storyboard: policy };
-        const affected = S.passes(candidate).filter(pass => pass.start > 0
-          && !S.isClip(pass.segments[0]) && S.storyboardCards(pass.segments[0], pass.start) === null)
-          .map(pass => pass.start);
-        this.confirmStoryboardEdit(anchor, [
-          t("Global storyboard default: {setting}.", { setting: label(policy) }),
-          t("This change applies to {count} generated pass heads that follow the global default.", { count: affected.length }),
-          ...(own ? [t("The {count} cards with individual settings keep their settings.", { count: own })] : []),
-          ...(policy ? [] : [t("Turning off the global default does not turn off individually enabled storyboards.")]),
-          ...this.storyboardEffectLines(candidate, affected),
-        ], () => {
-          if (policy) this.timeline.storyboard = policy; else delete this.timeline.storyboard;
-          this.commit();
-        });
+        if (policy) this.timeline.storyboard = policy; else delete this.timeline.storyboard;
+        this.commit();
       },
     });
   }
@@ -3079,76 +4459,9 @@ class Timeline {
     ];
   }
 
-  storyboardEffectLines(piece, indices) {
-    const lines = [t("Settings are saved now; this button does not render a video.")];
-    const sheets = indices.map(index => ({ index, sheet: S.storyboardSheet(piece, index) }));
-    if (sheets.some(row => row.sheet.length)) lines.push(
-      t("The storyboard uses nine frames from earlier rendered videos as a picture reference. It does not combine their audio or edit the final cut."),
-      t("A storyboard uses one image reference slot. Automatic routing normally uses reference-generation weights."),
-    );
-    lines.push(t("Changing storyboard references can require the affected generated pass to render again."));
-    if (indices.some(index => S.isHeld(piece.segments[index]))) lines.push(
-      t("A locked target is not regenerated. Unlock it and render again to use the new storyboard setting."));
-    const unavailable = new Set(), pending = new Set();
-    let skipsUnavailable = false, heldReady = false;
-    for (const { index, sheet } of sheets) {
-      for (const { pass } of sheet) {
-        const head = pass.segments[0];
-        if (S.isHeld(head)) {
-          const take = S.takeOn(head);
-          if (!take || this.gone?.has(take.filename)) {
-            unavailable.add(pass.end);
-            skipsUnavailable ||= S.storyboardCards(piece.segments[index], index) === null
-              && S.storyboardPolicy(piece) === "all";
-          } else heldReady = true;
-        } else if (!S.isClip(head)) pending.add(pass.end);
-      }
-      const runs = S.passes(piece);
-      const sourcePasses = new Set(S.storyboardIndices(piece, index).map(card =>
-        runs.findIndex(pass => card >= pass.start && card < pass.end)));
-      sourcePasses.delete(-1);
-      if (sourcePasses.size > S.STORYBOARD_CELLS) lines.push(
-        t("More than nine source passes were selected. The sheet uses the most recent nine source passes."));
-    }
-    if (pending.size) lines.push(t("Unlocked source passes render first; the storyboard is built from their new results afterward."));
-    if (heldReady) lines.push(t("Locked source passes use their saved results. Editing their prompts does not update the storyboard until those sources are unlocked and rendered again."));
-    if (unavailable.size) lines.push(t("Locked source passes {which} have no available result. Render or restore their source videos first.",
-      { which: [...unavailable].map(number => `#${number}`).join(", ") }));
-    if (skipsUnavailable) lines.push(t("The global piece-so-far setting skips locked sources without a result. An individual source selection can instead prevent generation until its sources are available."));
-    return [...new Set(lines)];
-  }
-
-  confirmStoryboardEdit(anchor, lines, apply, segment = null, index = null) {
-    if (this.storyboardClosed || this.overlay?.isConnected === false
-        || !S.canDo(this.timeline, "storyboard")) return;
-    this.storyboardNoticeClose?.();
-    const owner = this.timeline, stamp = S.serializeTimeline(owner);
-    const current = () => !this.storyboardClosed && this.overlay?.isConnected !== false
-      && this.timeline === owner && S.serializeTimeline(owner) === stamp
-      && (!segment || owner.segments[index] === segment && !S.isClip(segment)
-        && S.canDo(owner, "storyboard") && S.passOf(owner, index)?.start === index);
-    this.storyboardNoticeCurrent = current;
-    this.storyboardNoticeClose = confirmStoryboardChange({ lines }, {
-      returnFocus: anchor,
-      onClose: () => { this.storyboardNoticeClose = null; this.storyboardNoticeCurrent = null; },
-      onApply: () => {
-        if (!current()) {
-          this.showStoryboardInfo(anchor, [t("Storyboard settings changed while this window was open. Review the current settings and try again.")]);
-          return;
-        }
-        apply();
-      },
-    });
-  }
-
   showStoryboardInfo(anchor, lines) {
     if (this.storyboardClosed || this.overlay?.isConnected === false) return;
-    this.storyboardNoticeClose?.();
-    this.storyboardNoticeCurrent = null;
-    this.storyboardNoticeClose = confirmStoryboardChange({ lines, confirmText: t("Close") }, {
-      returnFocus: anchor,
-      onClose: () => { this.storyboardNoticeClose = null; this.storyboardNoticeCurrent = null; },
-    });
+    openNotePopover(anchor, lines.join("\n"));
   }
 
   /**
@@ -3171,7 +4484,8 @@ class Timeline {
    * by a rewrite, and the rows above close on pick because they are the whole
    * answer.
    */
-  storyboardHold() {
+  storyboardHold(segment = null) {
+    const piece = this.timeline;
     const cap = S.capabilityOf(this.timeline, "storyboard") || {};
     const holds = cap.holds || S.STORYBOARD_HOLDS;
     const defaults = cap.carries || {};
@@ -3183,9 +4497,15 @@ class Timeline {
       weak_reference: [t("Loose"), t("Only the broad look of the place and its light. "
         + "The prompt decides the rest, the camera included.")],
     };
-    const hold = () => S.storyboardHold(this.timeline);
-    const own = () => typeof this.timeline.storyboard_carries === "string"
-      && this.timeline.storyboard_carries.trim() !== "";
+    const local = () => segment && S.STORYBOARD_HOLDS.includes(segment.storyboard_hold);
+    const owner = () => local() ? segment : piece;
+    const target = segment || piece;
+    const editable = () => this.timeline === piece && !this.storyboardClosed
+      && this.overlay?.isConnected !== false && (!segment || (piece.segments.includes(segment)
+        && !S.isHeld(segment) && S.passOf(piece, piece.segments.indexOf(segment))?.segments[0] === segment));
+    const hold = () => S.storyboardHold(owner());
+    const own = () => typeof owner().storyboard_carries === "string"
+      && owner().storyboard_carries.trim() !== "";
 
     // Typing writes the piece at once and commits once it pauses: a commit
     // re-renders the node, which is not a thing to do per keystroke.
@@ -3195,10 +4515,9 @@ class Timeline {
       pending = setTimeout(() => this.commit(), 400);
     };
 
-    const box = el("textarea", {
-      class: "mmc-board-line-text", rows: 4, spellcheck: "false",
-      maxlength: cap.max || 400,
-      "aria-label": t("What carries over from the storyboard"),
+    const box = personalPromptField("", editWording, {
+      className: "mmc-board-line-text", rows: 3, plainValue: true, limit: cap.max || 400,
+      ariaLabel: t("What carries over from the storyboard"),
     });
     const marker = el("span", { class: "mmc-board-line-marker" });
     const note = el("span", { class: "mmc-opt-sub mmc-board-hold-note" });
@@ -3206,7 +4525,8 @@ class Timeline {
       class: "mmc-board-line-reset", text: t("Use the default"),
       title: t("Restore only the carry-over wording. The global policy, individual source selections and retention strength stay unchanged."),
       onclick: () => {
-        delete this.timeline.storyboard_carries;
+        if (!editable() || (segment && !local())) return;
+        delete target.storyboard_carries;
         draw();
         clearTimeout(pending);
         this.commit();
@@ -3215,16 +4535,39 @@ class Timeline {
     const whose = el("span", { class: "mmc-opt-sub" });
     const picks = el("div", { class: "mmc-board-picks mmc-board-holds", role: "radiogroup",
                               "aria-label": t("How firmly the sheet holds") });
+    const scope = segment ? el("div", { class: "mmc-board-retention-scope", role: "radiogroup",
+      "aria-label": t("Storyboard retention") }) : null;
 
     const draw = () => {
       const now = hold();
+      const disabled = !editable() || (segment && !local());
+      if (scope) scope.replaceChildren(...[false, true].map(individual => el("button", {
+        class: "mmc-board-pick", role: "radio", "aria-checked": Boolean(local()) === individual,
+        text: t(individual ? "This card only" : "Follow global settings"), disabled: !editable(),
+        onclick: () => {
+          if (!editable() || Boolean(local()) === individual) return;
+          if (individual) {
+            segment.storyboard_hold = S.storyboardHold(piece);
+            if (typeof piece.storyboard_carries === "string" && piece.storyboard_carries.trim()) {
+              segment.storyboard_carries = piece.storyboard_carries;
+            } else delete segment.storyboard_carries;
+          } else {
+            delete segment.storyboard_hold;
+            delete segment.storyboard_carries;
+          }
+          draw();
+          clearTimeout(pending);
+          this.commit();
+        },
+      })));
       picks.replaceChildren(...holds.map((name, index) => el("button", {
         class: "mmc-board-pick mmc-board-hold",
         role: "radio", "aria-checked": name === now,
-        title: name,
+        title: name, disabled,
         onclick: () => {
-          if (index === 0) delete this.timeline.storyboard_hold;
-          else this.timeline.storyboard_hold = name;
+          if (!editable() || (segment && !local())) return;
+          if (!segment && index === 0) delete target.storyboard_hold;
+          else target.storyboard_hold = name;
           draw();
           clearTimeout(pending);
           this.commit();
@@ -3238,30 +4581,32 @@ class Timeline {
       note.textContent = words[now]?.[1] ?? "";
       marker.textContent = `${now} -`;
       if (!own()) box.value = defaults[now] ?? "";
-      else if (document.activeElement !== box) box.value = this.timeline.storyboard_carries;
+      else if (document.activeElement !== box) box.value = owner().storyboard_carries;
+      box.disabled = disabled;
+      reset.disabled = disabled;
       reset.hidden = !own();
       whose.textContent = own() ? t("Your wording") : "";
     };
 
-    box.oninput = () => {
-      const text = box.value;
+    function editWording(text) {
+      if (!editable() || (segment && !local())) return;
       const same = text.split(/\s+/).join(" ").trim() === (defaults[hold()] ?? "");
-      if (!text.trim() || same) delete this.timeline.storyboard_carries;
-      else this.timeline.storyboard_carries = text;
+      if (!text.trim() || same) delete target.storyboard_carries;
+      else target.storyboard_carries = text;
       reset.hidden = !own();
       whose.textContent = own() ? t("Your wording") : "";
       commitSoon();
-    };
+    }
 
     draw();
     return el("div", { class: "mmc-twopass mmc-board-hold-sect" }, [
-      storyboardGuidance([t("Retention strength and carry-over wording are shared by all enabled storyboards, including individual source selections. Individual settings override only the source selection or on/off state.")]),
+      ...(scope ? [scope] : [storyboardGuidance([t("Default retention strength and wording.")])]),
       el("div", { class: "mmc-opt-label mmc-opt-col mmc-board-hold-head" }, [
         el("span", { text: t("How firmly the sheet holds") }),
         note,
       ]),
       picks,
-      el("label", { class: "mmc-board-line" }, [marker, box]),
+      el("div", { class: "mmc-board-line" }, [marker, personalPromptControl(box)]),
       el("div", { class: "mmc-board-line-foot" }, [whose, reset]),
     ]);
   }
@@ -3282,20 +4627,27 @@ class Timeline {
     }
     const earlier = this.earlierPasses(index);
     if (!earlier.length) return;
-    const owner = this.timeline, stamp = S.serializeTimeline(owner);
+    this.localStoryboardClose?.();
+    const owner = this.timeline;
+    const menuStamp = () => S.serializeTimeline({ ...owner, segments: owner.segments.map(row =>
+      row === segment ? { ...row, storyboard_hold: undefined, storyboard_carries: undefined } : row) });
+    let stamp = menuStamp();
     const policy = S.storyboardPolicy(this.timeline);
     const previous = earlier[earlier.length - 1];
     const all = earlier.map((pass) => pass.end);
-    const own = S.storyboardCards(segment, index);
-    const individual = own !== null;
-    const excluded = individual && !own.length;
     const defaults = () => policy === "all" ? [...all] : [previous.end];
     // Use the requested sources, not just the most recent nine shown cells.
     // Older sources must remain selected even when the sheet cannot fit them.
     const runs = S.passes(owner);
-    const selected = new Set((individual ? own : S.storyboardIndices(owner, index))
-      .map(card => runs.find(pass => card >= pass.start && card < pass.end)?.end)
-      .filter(number => number !== undefined));
+    const selection = () => {
+      const own = S.storyboardCards(segment, index);
+      return { individual: own !== null, excluded: own?.length === 0,
+        selected: new Set((own ?? S.storyboardIndices(owner, index))
+          .map(card => runs.find(pass => card >= pass.start && card < pass.end)?.end)
+          .filter(number => number !== undefined)) };
+    };
+    let { individual, excluded, selected } = selection();
+    const enabled = () => individual && !excluded;
     const options = ["previous", ...(earlier.length > 1 ? ["all"] : [])];
     const label = (choice) => ({
       previous: t("The shot before it (#{n})", { n: previous.end }),
@@ -3311,44 +4663,24 @@ class Timeline {
       return null;
     };
     const write = (next) => {
-      if (this.storyboardClosed || this.overlay?.isConnected === false) return;
-      if (this.timeline !== owner || S.serializeTimeline(owner) !== stamp
+      if (this.storyboardClosed || this.overlay?.isConnected === false
+          || !S.canDo(this.timeline, "storyboard") || S.isClip(segment)) return;
+      if (this.timeline !== owner || menuStamp() !== stamp
           || owner.segments[index] !== segment || S.passOf(owner, index)?.start !== index) {
-        this.showStoryboardInfo(anchor, [t("Storyboard settings changed while this menu was open. Open it again to choose from the current sources.")]);
+        say(t("Storyboard settings changed while this menu was open. Open it again to choose from the current sources."));
         return;
       }
+      say("");
       const inherit = next === undefined;
       if (JSON.stringify(segment.storyboard) === JSON.stringify(next)) return;
-      const candidateSegment = { ...segment };
-      if (inherit) delete candidateSegment.storyboard;
-      else candidateSegment.storyboard = next;
-      const candidate = { ...owner, segments: owner.segments.map((row, position) =>
-        position === index ? candidateSegment : row) };
-      const sourceNumbers = S.storyboardSheet(candidate, index).map(({ pass }) => `#${pass.end}`);
-      const [globalScope, currentScope] = this.storyboardScopeLines(index);
-      this.confirmStoryboardEdit(anchor, [
-        t("Change storyboard setting for segment #{n}.", { n: index + 1 }),
-        globalScope,
-        t("Current segment setting: {setting}", { setting: currentScope }),
-        inherit
-          ? t("Removing the individual setting makes this segment follow the global storyboard setting again.")
-          : next !== false
-          ? t("Individual settings take priority over the global default.")
-          : t("Turning the storyboard off only for this segment does not turn off the global setting."),
-        sourceNumbers.length
-          ? t("After this change, storyboard source videos: {which}.", { which: sourceNumbers.join(", ") })
-          : t("After this change, the storyboard is off for this segment."),
-        ...(inherit ? [] : [t("Future global changes will not change this segment’s individual setting.")]),
-        ...this.storyboardEffectLines(candidate, [index]),
-      ], () => {
-        if (inherit) delete segment.storyboard;
-        else segment.storyboard = next;
-        this.commit();
-      }, segment, index);
+      if (inherit) delete segment.storyboard;
+      else segment.storyboard = next;
+      this.commit();
+      stamp = menuStamp();
+      ({ individual, excluded, selected } = selection());
+      draw();
     };
     let close = () => {};
-    const change = next => { close(); write(next); };
-    const enabled = individual && !excluded;
     // A legal timeline can have 239 earlier sources. Page the source pills,
     // never the selected set, so even the largest picker needs no scrollbar.
     const typeScale = Number.parseFloat(window.getComputedStyle?.(document.documentElement)
@@ -3362,128 +4694,103 @@ class Timeline {
     const nextPage = el("button", { class: "mmc-pill mmc-board-source-next", text: t("Next"),
       onclick: () => { if ((sourcePage + 1) * pageSize < earlier.length) { sourcePage++; drawSources(); } } });
     const drawSources = () => {
+      const focus = sourcePicks.contains(document.activeElement) ? document.activeElement.dataset.storyboardSource : null;
       sourcePicks.replaceChildren(...earlier.slice(sourcePage * pageSize, (sourcePage + 1) * pageSize).map(pass => el("button", {
         class: "mmc-board-pick", role: "checkbox", "aria-checked": selected.has(pass.end),
-        "data-storyboard-source": pass.end, disabled: !enabled,
+        "data-storyboard-source": pass.end, disabled: !enabled(),
         title: pass.segments.length > 1
           ? t("segments {first}-{last}, one pass", { first: pass.start + 1, last: pass.end })
           : t("segment {n}", { n: pass.end }),
         onclick: () => {
-          if (!enabled) return;
+          if (!enabled()) return;
           const next = new Set(selected);
           if (next.has(pass.end)) next.delete(pass.end); else next.add(pass.end);
-          close();
           if (!next.size) {
-            this.showStoryboardInfo(anchor, [t("Choose at least one source. To exclude this segment, use Advanced settings.")]);
+            say(t("Choose at least one source. To exclude this segment, use Advanced settings."));
             return;
           }
           write(all.filter(number => next.has(number)));
         },
       }, [el("span", { text: `#${pass.end}` })])));
+      if (focus != null) sourcePicks.querySelector(`[data-storyboard-source="${focus}"]`)?.focus({ preventScroll: true });
       previousPage.disabled = sourcePage === 0;
       nextPage.disabled = (sourcePage + 1) * pageSize >= earlier.length;
       pageLabel.textContent = `${sourcePage + 1} / ${Math.ceil(earlier.length / pageSize)}`;
     };
-    drawSources();
+    const feedback = el("p", { class: "mmc-opt-sub mmc-board-local-feedback", role: "status", hidden: true });
+    const say = (message) => {
+      feedback.textContent = message;
+      feedback.hidden = !message;
+    };
+    const status = el("p", { class: "mmc-board-local-status" });
+    const toggle = el("button", {
+      class: "mmc-pill mmc-board-local-toggle mmc-board-individual-toggle", role: "switch",
+      title: t("Turn off to follow the global storyboard. Turn on to choose sources only for this segment.")
+        + "\n" + t("Turning on individual settings keeps these sources fixed even when the global setting changes."),
+      onclick: () => write(individual ? undefined : defaults()),
+    }, [el("span", { text: t("Individual sources") })]);
+    const choices = options.map(choice => el("button", {
+      class: "mmc-opt", role: "radio", "data-storyboard-choice": choice,
+      onclick: () => { if (enabled()) write(choice === "all" ? [...all] : [previous.end]); },
+    }, [el("span", { class: "mmc-opt-col" }, [
+      el("span", { class: "mmc-opt-label", text: label(choice) }),
+      el("span", { class: "mmc-opt-sub", text: sub(choice) }),
+    ]), el("span", { class: "mmc-radio" })]));
+    const hint = el("p", { class: "mmc-opt-sub",
+      text: t("Individual setting is off. Source choices are available when it is on.") });
+    const exclude = el("button", {
+      class: "mmc-pill mmc-board-exclude-toggle", role: "switch",
+      onclick: () => write(excluded ? defaults() : false),
+    }, [el("span", { text: t("Exclude this segment regardless of the global setting") })]);
+    const advanced = el("details", { class: "mmc-board-local-advanced" }, [
+      el("summary", { text: t("Advanced settings") }), exclude,
+      el("p", { class: "mmc-opt-sub", text: t("Keep this segment off even if the global default changes later.") }),
+    ]);
+    const diagram = el("div");
+    const draw = () => {
+      toggle.setAttribute("aria-checked", String(individual));
+      status.textContent = excluded ? t("Storyboard is off for this card.")
+        : individual ? t("Sources are set for this card.") : t("Sources follow the global setting.");
+      for (const choice of choices) {
+        choice.setAttribute("aria-checked", String(current() === choice.dataset.storyboardChoice));
+        choice.disabled = !enabled();
+      }
+      hint.hidden = individual;
+      advanced.hidden = !individual;
+      if (excluded) advanced.open = true;
+      exclude.setAttribute("aria-checked", String(excluded));
+      diagram.replaceChildren(...(selected.size && !excluded ? [sheetDiagram(S.storyboardSheet(owner, index))] : []));
+      drawSources();
+    };
     const pop = el("div", { class: "mmc-pop mmc-board-local-pop", "data-capture-wheel": "true" }, [
       el("div", { class: "mmc-board-local-titlebar" }, [
         el("span", { text: t("This segment’s storyboard") + ` · #${index + 1}` }),
         el("button", { class: "mmc-close", "aria-label": t("Close"), onclick: () => close() }, [icon("close", 16)]),
       ]),
-      el("div", { class: "mmc-board-local-header" }, [
-        el("button", {
-          class: "mmc-pill mmc-board-local-toggle mmc-board-individual-toggle",
-          role: "switch", "aria-checked": individual,
-          title: t("Turn off to follow the global storyboard. Turn on to choose sources only for this segment.")
-            + "\n" + t("Turning on individual settings keeps these sources fixed even when the global setting changes."),
-          onclick: () => change(individual ? undefined : defaults()),
-        }, [el("span", { text: t("Individual setting") })]),
-        el("p", { class: "mmc-board-local-status", text: excluded
-          ? t("This segment is excluded in Advanced settings. Turn exclusion off to choose its sources.")
-          : individual
-          ? t("This segment uses an individual storyboard setting. It takes priority over the global default.")
-          : t("This segment follows the global storyboard default, including future changes.") }),
-      ]),
+      el("div", { class: "mmc-board-local-header" }, [toggle, status]),
       el("div", { class: "mmc-board-local-layout" }, [
         el("div", { class: "mmc-board-local-sources" }, [
           el("div", { class: "mmc-opt-label", text: t("Storyboard sources") }),
-          el("div", { class: "mmc-board-local-presets", role: "radiogroup", "aria-label": t("Storyboard sources") }, options.map(choice => el("button", {
-            class: "mmc-opt", role: "radio", "aria-checked": current() === choice,
-            "data-storyboard-choice": choice, disabled: !enabled,
-            onclick: () => { if (enabled) change(choice === "all" ? [...all] : [previous.end]); },
-          }, [el("span", { class: "mmc-opt-col" }, [
-            el("span", { class: "mmc-opt-label", text: label(choice) }),
-            el("span", { class: "mmc-opt-sub", text: sub(choice) }),
-          ]), el("span", { class: "mmc-radio" })]))),
+          el("div", { class: "mmc-board-local-presets", role: "radiogroup", "aria-label": t("Storyboard sources") }, choices),
           el("div", { class: "mmc-board-local-custom" }, [
             el("div", { class: "mmc-opt-label", text: t("Or choose the shots") }),
             sourcePicks,
             ...(earlier.length > pageSize ? [el("div", { class: "mmc-board-local-pages" }, [previousPage, pageLabel, nextPage])] : []),
-            ...(!individual ? [el("p", { class: "mmc-opt-sub", text: t("Individual setting is off. Source choices are available when it is on.") })] : []),
+            hint, feedback,
           ]),
         ]),
         el("div", { class: "mmc-board-local-detail" }, [
-          ...(selected.size && !excluded ? [sheetDiagram(S.storyboardSheet(owner, index))] : []),
-          storyboardGuidance([
-            this.storyboardScopeLines(index)[0],
-            t("Nine cells, shared out by how long each shot plays."),
-            t("This setting only chooses source videos. Storyboard retention strength and carry-over wording remain shared for the whole piece."),
-          ]),
+          diagram,
+          this.storyboardHold(segment),
         ]),
       ]),
-      ...(individual ? [el("details", { class: "mmc-board-local-advanced", open: excluded }, [
-        el("summary", { text: t("Advanced settings") }),
-        el("button", {
-          class: "mmc-pill mmc-board-exclude-toggle", role: "switch", "aria-checked": excluded,
-          onclick: () => change(excluded ? defaults() : false),
-        }, [el("span", { text: t("Exclude this segment regardless of the global setting") })]),
-        el("p", { class: "mmc-opt-sub", text: t("Keep this segment off even if the global default changes later.") }),
-      ])] : []),
+      advanced,
     ]);
+    draw();
     document.body.appendChild(pop);
     placeNear(pop, anchor);
-    close = dismissable(pop);
-  }
-
-  /**
-   * The seam's source, chosen from the passes before this one.
-   *
-   * Passes rather than segments, because a pass is one generation and what it
-   * leaves behind is one clip: a shot merged into the middle of one has no last
-   * frame of its own to inherit. Stored as the number of the pass's last
-   * segment, which is the frame it means and the card the user can point at.
-   */
-  pickContinueFrom(anchor, segment, index) {
-    const earlier = this.earlierPasses(index);
-    const options = earlier.map((pass, position) => {
-      const previous = position === earlier.length - 1;
-      if (pass.segments.length > 1) {
-        return previous
-          ? t("segments {first}-{last}, one pass — previous",
-              { first: pass.start + 1, last: pass.end })
-          : t("segments {first}-{last}, one pass", { first: pass.start + 1, last: pass.end });
-      }
-      return previous ? t("segment {n} — previous", { n: pass.end }) : t("segment {n}", { n: pass.end });
-    });
-    // Whatever is stored resolves to the pass that holds it, which is the frame
-    // compile.py will actually reach for.
-    const source = S.continueSource(segment, index);
-    const current = earlier.findIndex((pass) => source > pass.start && source <= pass.end);
-
-    openChoicePopover(anchor, {
-      title: t("Segment {n} continues from", { n: index + 1 }),
-      options,
-      value: options[current >= 0 ? current : earlier.length - 1],
-      onPick: (choice) => {
-        const picked = earlier[options.indexOf(choice)];
-        if (!picked) return;
-        // The previous pass is the default, so choosing it is choosing to store
-        // nothing — an absent key survives reordering with no bookkeeping.
-        if (picked === earlier[earlier.length - 1]) delete segment.continue_from;
-        else segment.continue_from = picked.end;
-        this.commit();
-      },
-    });
+    close = dismissable(pop, () => { this.localStoryboardClose = null; });
+    this.localStoryboardClose = close;
   }
 
   /** The same localized view label is used on the card and its jump option. */
@@ -3512,11 +4819,12 @@ class Timeline {
             else delete segment.extended_card_name;
             this.commit();
           } else host.replaceChildren(button);
-          if (focus) {
+          if (current || focus) {
             const target = this.stripHost?.querySelector(
               `[data-mmc-segment-index="${index}"] .mmc-tl-card-name-button`)
               ?? (host.isConnected ? button : null);
-            target?.focus({ preventScroll: true });
+            if (current) revealContent(target);
+            if (focus) target?.focus({ preventScroll: true });
           }
         };
         const input = el("input", {
@@ -3542,6 +4850,7 @@ class Timeline {
           style: { display: "none" },
         });
         host.replaceChildren(input, guard);
+        revealContent(input);
         input.focus({ preventScroll: true });
         input.select();
       },
@@ -3568,17 +4877,23 @@ class Timeline {
     const name = (segment.filename || "").split("/").pop();
     const trimmed = Boolean(segment.trim);
     const scaled = this.geometry();
+    const edit = this.videoEditButton(index, "mmc-tl-edit");
 
     return el("div", {
       class: "mmc-tl-card mmc-tl-clip",
       "data-mmc-segment-index": String(index),
+      "data-mmc-card-id": segment.card_id,
       style: { width: `${cardWidth()}px` },
-      ondblclick: () => this.editClip(index),
+      ondblclick: event => {
+        if (event.target.closest("button, input, [role='button'], .mmc-tl-index, .mmc-card-preview")) return;
+        edit?.click();
+      },
       onpointerleave: () => this.disarm(index),
     }, [
       el("div", { class: "mmc-tl-card-head" }, [
         el("span", { class: "mmc-tl-index", text: String(index + 1) }),
         this.cardNameControl(segment, index),
+        this.cardDensity?.button(segment.card_id),
         el("button", { class: "mmc-tl-card-compiled mmc-pill",
           title: t("What the model reads"), "aria-label": t("What the model reads"),
           onclick: (event) => {
@@ -3591,8 +4906,10 @@ class Timeline {
         }, [icon("speech", 13)]),
         el("span", { class: "mmc-tl-mode mmc-tl-clip-tag", text: t("clip") }),
       ]),
+      this.cardPreview(segment, index),
       el("div", { class: "mmc-tl-card-prompt mmc-tl-clip-name", text: name, title: segment.filename }),
       el("div", { class: "mmc-tl-card-refs" }, [
+        projectReferenceBadge(segment.filename),
         el("span", {
           class: "mmc-tl-dur",
           text: `${seconds.toFixed(1)} s`,
@@ -3629,35 +4946,19 @@ class Timeline {
             this.commit();
           },
         }, [icon("audio", 13)]),
-        el("button", {
-          class: "mmc-ghost", text: "◀", title: t("Move earlier"),
-          disabled: index === 0 || undefined,
-          onclick: () => this.move(index, -1),
-        }),
-        el("button", {
-          class: "mmc-ghost", text: "▶", title: t("Move later"),
-          disabled: index === this.timeline.segments.length - 1 || undefined,
-          onclick: () => this.move(index, 1),
-        }),
+        ...this.cardMoveButtons(index),
         this.removeButton(index, t("Remove this clip")),
         ]),
         el("div", { class: "mmc-tl-card-edit-tools" }, [
-          el("button", { class: "mmc-tl-edit", text: t("Trim"), onclick: () => this.editClip(index) }),
+          edit,
           el("button", {
             class: "mmc-tl-edit", text: t("Replace"),
             title: t("Put another file on this card. It keeps its place in the strip and its seams; "
                    + "the trim and crop go with the old file."),
             onclick: () => this.replaceClip(index),
           }),
-          el("button", {
-            class: `mmc-tl-edit${segment.crop ? " on" : ""}`, text: t("Crop"),
-            title: cropLabel(segment.crop)
-              || t("Crop the footage to part of the frame, or turn and mirror it, before it is scaled to the canvas"),
-            onclick: () => this.editClipCrop(index),
-          }),
         ]),
       ]),
-      this.cardPreview(segment, index),
     ]);
   }
 
@@ -3699,8 +5000,14 @@ class Timeline {
               { what })),
       onclick: (event) => {
         event.stopPropagation();
-        if (held) delete segment.hold; else segment.hold = true;
-        this.commit();
+        if (this.timeline.segments[index] !== segment || S.isHeld(segment) !== held) return;
+        const cards = this.timeline.segments.slice(index, index + shots);
+        const seed = this.pieceSeed();
+        let changed = false;
+        for (const card of cards) {
+          if (S.setSegmentHold(card, !held, seed)) changed = true;
+        }
+        if (changed) this.commit();
       },
     }, [icon(held ? "lock" : "lockOpen", 15)]);
   }
@@ -3739,17 +5046,8 @@ class Timeline {
           : t("Lock every card. Nothing is generated and the next render writes the "
             + "piece out of the takes it already has — which is how a piece shot a "
             + "card at a time is finished."),
-        onclick: () => { if (S.holdAll(this.timeline, true)) this.commit(); },
+        onclick: () => { if (S.holdAll(this.timeline, true, this.pieceSeed())) this.commit(); },
       }, [icon("lock", 13), el("span", { text: t("Lock all") })]),
-      // Every take whose file is gone, forgotten in one click: the strip a
-      // cleared-out takes/ folder leaves behind is dead takes on every card.
-      ...(passes.some((pass) => this.gone.has(S.takeOn(pass.segments[0])?.filename)) ? [el("button", {
-        class: "mmc-pill mmc-tl-holdall mmc-tl-forget-gone",
-        title: t("Forget every take whose file is no longer on disk. Those cards go "
-               + "back to not shot — everything written on them is kept — and a "
-               + "locked one stays out of the render until you unlock it."),
-        onclick: () => { if (S.dropMissingTakes(this.timeline, this.gone)) this.commit(); },
-      }, [el("span", { text: t("Forget missing takes") })])] : []),
       el("button", {
         class: "mmc-pill mmc-tl-holdall",
         disabled: !held || undefined,
@@ -3780,18 +5078,17 @@ class Timeline {
    * that is simply in the render with nothing rendered yet, which is the
    * ordinary state and the one a mark would only add noise to.
    */
-  takeChip(index) {
+  takeChip(index, shared = false) {
     const segment = this.timeline.segments[index];
     const take = S.takeOn(segment);
     const held = S.isHeld(segment);
-    if (!take) {
-      return held ? el("span", {
-        class: "mmc-tl-card-state",
-        text: t("not shot"),
-        title: t("Locked, with nothing rendered yet: this card is not in the next "
-               + "render and nothing plays in its place. Everything written on it "
-               + "is kept."),
-      }) : null;
+    if (!take || shared) {
+      const title = t("Forget this take?");
+      return el("span", { class: "mmc-tl-card-state" }, [
+        el("span", { text: t("not shot"), hidden: shared }),
+        el("button", { class: "mmc-tl-take-x", type: "button", text: "✕", disabled: true,
+          title, "aria-label": title }),
+      ]);
     }
     const [tone, name, why] = this.gone.has(take.filename)
       ? ["missing", held ? t("kept · file gone") : t("take · file gone"),
@@ -3811,26 +5108,223 @@ class Timeline {
         : ["ready", t("take ready"),
            t("This card rendered and the file is on disk. Lock the card to keep that "
            + "take and stop paying for it; leave it unlocked to shoot it again.")];
-    // The chip names the take; the ✕ beside it is how the card stops having
-    // one. Looking at a take and deciding against it is half of shooting a
-    // piece in parts, and until now the only way to say so was to render over
-    // it. Wearing the chip's own colour, because it acts on what the chip
-    // says — and hidden until the card is under the pointer or the keyboard,
-    // because a strip of takes is meant to read as film rather than as a row
-    // of things to delete.
-    return el("span", { class: `mmc-tl-card-state ${tone}`, title: why }, [
-      el("span", { text: name }),
-      el("button", {
-        class: "mmc-tl-take-x",
-        text: "✕",
-        title: t("Forget this take. The card goes back to not shot; the file stays "
-               + "under output/ — this only stops the card playing it."),
-        onclick: (event) => {
-          event.stopPropagation();
+    const title = held ? t("This card is locked and cannot be edited.")
+      : t("Forget this take. The card goes back to not shot; the file stays "
+          + "under output/ — this only stops the card playing it.");
+    let armed = false;
+    const disarm = () => {
+      if (!armed) return;
+      armed = false;
+      button.classList.remove("armed");
+      button.textContent = "✕";
+      button.title = title;
+      button.setAttribute("aria-label", title);
+    };
+    const stop = (event) => event.stopPropagation();
+    const button = el("button", {
+      class: "mmc-tl-take-x", type: "button", text: "✕", title, "aria-label": title,
+      disabled: held, onpointerdown: stop, ondblclick: stop, onblur: disarm,
+      onkeydown: (event) => {
+        if (event.repeat && ["Enter", " "].includes(event.key)) event.preventDefault();
+      },
+      onclick: (event) => {
+        stop(event);
+        // A rerender, reorder, merge or retake can invalidate this button.
+        if (!button.isConnected || this.timeline.segments[index] !== segment
+            || S.takeOn(segment) !== take || S.isHeld(segment)
+            || S.passOf(this.timeline, index)?.start !== index) {
+          disarm();
+          return;
+        }
+        if (armed) {
+          disarm();
           if (S.dropTake(this.timeline, index)) this.commit();
-        },
-      }),
-    ]);
+          return;
+        }
+        armed = true;
+        const question = t("Forget this take?");
+        button.classList.add("armed");
+        button.title = t("Press again to forget this take. The video file stays on disk.");
+        button.setAttribute("aria-label", question);
+        button.textContent = question;
+        button.focus({ preventScroll: true });
+      },
+    });
+    return el("span", { class: `mmc-tl-card-state ${tone}`, title: why },
+      [el("span", { text: name }), button]);
+  }
+
+  generationTime(segment, shared = false) {
+    const take = S.takeOn(segment);
+    if (this.gone.has(take?.filename)) return null;
+    if (take?.run_total_scope === "execution_run"
+        && Number.isFinite(take.run_total_ms) && take.run_total_ms > 0) {
+      const label = t("Total generation duration {time}", { time: elapsed(take.run_total_ms) });
+      return el("span", { class: "mmc-tl-generation-time", text: label,
+        title: t("Matches Total elapsed in the render preview for the run that made this take."),
+      });
+    }
+    if (!Number.isFinite(take?.generation_ms) || take.generation_ms <= 0) return null;
+    const time = elapsed(take.generation_ms);
+    return el("span", { class: "mmc-tl-generation-time",
+      text: t(shared ? "Merged {time}" : "Card generation time {time}", { time }),
+      title: t("Observed for this saved result, from its generation start to its saved file. Model loading before the observed start is not included."),
+    });
+  }
+
+  renderTime(segment) {
+    const take = S.takeOn(segment);
+    if (take?.sampling_scope !== "observed_card_sampling_windows"
+        || !Number.isFinite(take.sampling_ms) || take.sampling_ms <= 0
+        || this.gone.has(take.filename)) return null;
+    return el("span", { class: "mmc-tl-generation-time",
+      text: t("Render time {time}", { time: elapsed(take.sampling_ms) }),
+      title: t("Time spent sampling this saved generation."),
+    });
+  }
+
+  completedPasses(segment) {
+    const take = S.takeOn(segment);
+    if (!take || this.gone.has(take.filename)) return [];
+    return Object.entries({ motion_fix: "Motion fix completed", face: "Face pass completed" })
+      .filter(([key]) => take.applied_passes?.[key] === true)
+      .map(([, label]) => el("span", { class: "mmc-tl-card-pass-done" },
+        [el("span", { class: "mmc-tl-card-pass-badge", text: t(label) })]));
+  }
+
+  samplingTime(segment, shared = false) {
+    const take = S.takeOn(segment);
+    if (take?.sampling_step_scope !== "observed_card_sampling_intervals"
+        || !Number.isFinite(take.sampling_step_ms) || take.sampling_step_ms <= 0
+        || !Number.isInteger(take.sampling_step_intervals) || take.sampling_step_intervals < 1
+        || this.gone.has(take.filename)) return null;
+    const label = t("Average step time {time}", { time: measuredDuration(take.sampling_step_ms) });
+    const scope = t("Average time between observed completed steps for this saved generation. Loading, encoding and each pass's first step are excluded.");
+    return el("span", { class: "mmc-tl-generation-time", text: label, "aria-label": label,
+      title: [scope, shared ? t("Measured for the merged generation, not each card separately.") : "",
+        take.sampling_step_partial ? t("Partial observation") : ""].filter(Boolean).join(" "),
+    });
+  }
+
+  generationTimes(segment) {
+    const facts = [this.samplingTime(segment), this.renderTime(segment), this.generationTime(segment)].filter(Boolean);
+    return facts.length ? el("div", { class: "mmc-tl-card-generation-times" }, facts) : null;
+  }
+
+  totalGenerationTime() {
+    let ms = 0, measured = 0, available = 0;
+    const seen = new Set();
+    for (const pass of S.passes(this.timeline)) {
+      if (pass.clip) continue;
+      if (!S.isHeld(pass.segments[0])) continue;
+      const take = S.takeOn(pass.segments[0]);
+      if (!take || this.gone.has(take.filename) || seen.has(take.filename)) continue;
+      seen.add(take.filename); available++;
+      if (Number.isFinite(take.generation_ms) && take.generation_ms > 0) {
+        ms += take.generation_ms; measured++;
+      }
+    }
+    const seconds = Math.max(0, Math.round(ms / 1000));
+    const hours = Math.floor(seconds / 3600), minutes = Math.floor(seconds % 3600 / 60), remainder = seconds % 60;
+    const time = hours ? t("{hours} hr {minutes} min {seconds} sec", { hours, minutes, seconds: remainder })
+      : minutes ? t("{minutes} min {seconds} sec", { minutes, seconds: remainder })
+      : t("{seconds} sec", { seconds: remainder });
+    const label = available > 0 && !measured ? t("Total generation time: not measured")
+      : t(measured < available ? "Measured generation time: {time}" : "Total generation time: {time}", { time });
+    return el("div", { class: "mmc-tl-summary-pill mmc-tl-generation-total", text: label,
+      title: t("Only currently kept results are added. Replaced or removed results are not accumulated. {measured} of {available} kept generations have recorded times.", { measured, available }) });
+  }
+
+  renderCardGlobalControl(segment, index, pass, label) {
+    const owner = this.timeline;
+    const isCurrent = () => !this.storyboardClosed && this.timeline === owner && owner.segments.includes(segment);
+    const isLocked = () => S.isHeld(segment) || S.isHeld(S.passOf(owner, owner.segments.indexOf(segment))?.segments[0]);
+    const canEdit = () => isCurrent() && !isLocked();
+    const button = name => isCurrent() ? this.stripHost?.querySelector(
+      `[data-mmc-segment-index="${owner.segments.indexOf(segment)}"] .mmc-card-globals-${name}`) : null;
+    const apply = patch => {
+      if (!canEdit()) return;
+      S.setCardGlobalOverrides(segment, patch);
+      this.onPromptCommit?.();
+      this.renderBar();
+      this.renderStrip();
+      this.renderPool();
+      this.renderCast();
+      this.refreshReferences();
+      this.compiledView?.refresh();
+    };
+    const shared = pass.segments.length > 1 && S.passShot(pass);
+    return cardGlobalControl({
+      enabled: S.cardGlobalOverrides(segment).enabled,
+      shared, label,
+      locked: S.isHeld(segment) || S.isHeld(pass.segments[0]),
+      onEdit: () => {
+        if (!isCurrent()) return;
+        this.cardGlobalPromptClose?.();
+        const results = cardGlobalResultTools({ timeline: owner, segment, isCurrent: canEdit,
+          changed: () => apply({}) });
+        this.cardGlobalPromptClose = openCardGlobalPrompts({
+          fieldTools: results.fieldTools, boxForField: results.boxForField,
+          getFieldResults: results.getFieldResults, clearField: results.clearField,
+          restoreFieldResults: results.restoreFieldResults,
+          castPiece: owner, onCastCommit: () => { if (canEdit()) this.commit(); },
+          getOwner: () => segment.global_overrides,
+          getValue: key => S.cardGlobalOverrides(segment)[key],
+          initial: S.cardGlobalOverrides(segment),
+          number: owner.segments.indexOf(segment) + 1,
+          shared,
+          locked: isLocked(),
+          sources: {
+            getState: () => segment,
+            getPool: () => owner.assets ?? [],
+            getCast: () => owner.subjects ?? [],
+            getCastAssets: () => S.castAssets(owner),
+            getScreens: () => screenMentions(segment),
+          },
+          isCurrent: canEdit,
+          save: apply,
+          onClose: () => { results.destroy?.(); this.cardGlobalPromptClose = null; },
+          returnFocus: () => button("edit"),
+        });
+      },
+      onToggle: () => {
+        if (!canEdit()) return;
+        apply({ enabled: !S.cardGlobalOverrides(segment).enabled });
+        button("toggle")?.focus({ preventScroll: true });
+      },
+    });
+  }
+
+  restoreTakeSeedButton(segment, index, pass) {
+    const take = S.takeOn(segment);
+    if (!take || S.isClip(segment) || index !== pass.start) {
+      this.restoredSeeds?.delete(segment);
+      return el("button", { class: "mmc-pill mmc-tl-restore-seed", type: "button",
+        text: t("Restore adopted seed"), disabled: true });
+    }
+    const seed = S.takeSeed(segment);
+    const same = seed !== null && S.effectiveSegmentSeed(segment, this.pieceSeed()) === seed;
+    this.restoredSeeds ??= new WeakMap();
+    const previous = this.restoredSeeds.get(segment);
+    const restored = previous?.take === take && previous.seed === seed && same;
+    if (previous && !restored) this.restoredSeeds.delete(segment);
+    return el("button", {
+      class: `mmc-pill mmc-tl-restore-seed${restored ? " restored" : ""}`, type: "button",
+      text: t(restored ? "Seed restored" : "Restore adopted seed"),
+      disabled: seed === null || same || undefined,
+      title: seed === null ? t("This take has no exact seed recorded.")
+        : same ? t("This card already uses its adopted seed.")
+        : t("Restore this card to the seed recorded with its current take: {seed}.", { seed }),
+      onclick: () => {
+        if (this.timeline.segments[index] !== segment || S.takeOn(segment) !== take
+            || S.takeSeed(segment) !== seed
+            || !S.passes(this.timeline).some(current => current.start === index)) return;
+        if (S.restoreTakeSeed(segment, take, this.pieceSeed())) {
+          this.restoredSeeds.set(segment, { take, seed });
+          this.commit();
+        }
+      },
+    });
   }
 
   renderCard(segment, index, pass) {
@@ -3852,7 +5346,13 @@ class Timeline {
     // a per-shot switch would be offering the model a number nobody reads.
     const predicts = !shared && S.canDo(this.timeline, "duration");
     const autoLength = predicts && segment.auto_duration === true;
-    const refs = S.references(segment).length + S.citedPool(segment).length;
+    const pick = { seed: S.effectiveSegmentSeed(segment, this.pieceSeed()), card: index + 1 };
+    const referenceFiles = S.activeReferenceAssets(segment, pick).map(asset => asset.filename);
+    const referenceCount = el("span", { class: "mmc-tl-card-ref-count" });
+    watchProjectReferenceReadout(referenceCount, referenceFiles, () => {
+      const count = referenceFiles.filter(path => !missingProjectReference(path)).length;
+      referenceCount.textContent = t(count === 1 ? "{count} ref" : "{count} refs", { count });
+    });
     const loras = S.activeLoras(segment, S.pieceFamily(this.timeline),
       S.effectiveCheckpoints(segment, this.timeline)).length;
     const rewrite = segment.refined?.body?.trim() || Object.keys(segment.refined?.sections ?? {}).length;
@@ -3861,38 +5361,48 @@ class Timeline {
     const meta = [];
     // The sheet this card is shown counts as one of its pictures, and the
     // strip should say at a glance which cards see the piece.
-    if (!shared && S.storyboardSheet(this.timeline, index).length) meta.push(t("storyboard"));
-    if (loras) meta.push(t(loras === 1 ? "{count} LoRA" : "{count} LoRAs", { count: loras }));
+    const hasStoryboard = !shared && S.storyboardSheet(this.timeline, index).length;
     // A screen is set up inside the card and replaced after the render, so
     // nothing else on the strip would say this card has one.
     const screens = segment.screens?.length ?? 0;
     if (screens) meta.push(t(screens === 1 ? "{count} screen" : "{count} screens", { count: screens }));
-    if (rewrite) meta.push(using ? t("refined") : t("refined (off)"));
+    const promptFacts = [
+      t("{count} chars incl. spaces", { count: Array.from(unwrapTechniques(segment.prompt)).length.toLocaleString("en-US") }),
+      loras ? t(loras === 1 ? "{count} LoRA" : "{count} LoRAs", { count: loras }) : null,
+      hasStoryboard ? t("storyboard") : null,
+      rewrite ? t(using ? "refined" : "refined (off)") : null,
+    ].filter(Boolean);
 
     // Complete settings belong to this canonical generated card alone.
-    const faceChip = S.canDo(this.timeline, "face") ? facesPill({
+    const faceChip = facesPill({
       target: segment, piece: this.timeline, className: "mmc-tl-card-face",
       valid: () => this.modal?.isConnected && this.timeline.segments?.includes(segment),
       commit: () => this.commit(),
-    }) : null;
+    });
+    faceChip.disabled = !S.canDo(this.timeline, "face");
     // The card's motion fix: its own switch, not the piece's, because which
     // shots have a burst in them is a fact about the shots. Only a generated
     // shot on a family with the pass draws it.
     const fixable = !S.isClip(segment) && S.canDo(this.timeline, "motion_fix");
     const fixed = S.motionFix(segment, this.timeline);
-    const motionChip = fixable ? el("button", {
+    const raylightMotion = this.timeline.models?.backend === "raylight";
+    const motionChip = el("button", {
+      disabled: !fixable || (raylightMotion && !fixed),
+      "aria-pressed": fixed,
+      "aria-disabled": raylightMotion && !fixed ? "true" : null,
       class: `mmc-tl-card-motion${fixed ? " on" : ""}`,
       text: fixed ? t("motion fix") : t("no motion fix"),
-      title: fixed
+      title: raylightMotion ? t("Raylight cannot run motion fix. Turn it off for this card or switch to one GPU.") : fixed
         ? t("Where this shot moves too fast for the model, it is slowed down, re-drawn and put back on the clock after it renders — a second pass, about three times the shot's cost. Click to leave it as it renders.")
         : t("This shot is left as it renders. Click to have its fast motion slowed down, re-drawn and put back on the clock — a second pass, about three times the shot's cost."),
       onclick: (event) => {
         event.stopPropagation();
         if (fixed) delete segment.motion_fix;
-        else segment.motion_fix = true;
+        else if (this.timeline.models?.backend !== "raylight") segment.motion_fix = true;
+        else return;
         this.commit();
       },
-    }) : null;
+    });
 
     // Which of the three things this card is: in the next render, playing the
     // take it already has, or not shot yet. The skin says which — solid because
@@ -3901,26 +5411,36 @@ class Timeline {
     // In a pass of several shots both are the pass's: it is one generation, so
     // it is held, kept and drawn as one piece of film. See `renderPass`.
     const skin = shared ? "" : holdSkin(segment, this.gone);
-    const chip = shared ? null : this.takeChip(index);
+    const chip = this.takeChip(index, shared);
+    const lock = this.holdSwitch(index);
+    lock.disabled = shared;
+    const ownSeed = S.segmentSeed(segment);
+    const pieceSeed = this.pieceSeed();
+    const currentSeed = S.effectiveSegmentSeed(segment, pieceSeed);
+    const seedTake = S.takeOn(segment);
 
     return el("div", {
-      class: `mmc-tl-card${skin}`,
+      class: `mmc-tl-card${skin}${S.isHeld(segment) ? " mmc-tl-card-locked" : ""}`,
       "data-mmc-segment-index": String(index),
+      "data-mmc-card-id": segment.card_id,
       style: { width: `${cardWidth()}px` },
       // Opening this editor is an explicit Edit action, never a background
       // double-click that can follow a missed status/delete control.
-      onpointerleave: () => this.disarm(index),
+      onpointerleave: () => { this.disarm(index); this.disarmDuplicate(segment); },
     }, [
       el("div", { class: "mmc-tl-card-head" }, [
         this.soloBadge(index),
         this.cardNameControl(segment, index),
+        this.historyButton(segment, true, index === pass.start),
+        this.cardDensity?.button(segment.card_id),
         // A text icon opens the actual generation prompt, not the raw card.
         el("button", { class: "mmc-tl-card-compiled mmc-pill", title: t("What the model reads"),
           "aria-label": t("What the model reads"), onclick: (event) => {
             event.stopPropagation();
             if (this.compiledView) return;
             this.compiledView = openCompiledPrompt(
-              () => compiledFor(this.timeline, this.timeline.segments.indexOf(segment), this.pieceSeed(), () => this.onPromptCommit?.()),
+              () => compiledFor(this.timeline, this.timeline.segments.indexOf(segment), this.pieceSeed(),
+                () => this.onPromptCommit?.(), !S.isHeld(segment) && !S.isHeld(pass.segments[0])),
               () => { this.compiledView = null; });
           } }, [icon("speech", 13)]),
         // The mode belongs to the generation; merged shots share their rail.
@@ -3931,21 +5451,16 @@ class Timeline {
         // the question the rest of this row answers — and because a pass of
         // several shots answers it once, on its rail, where a per-card switch
         // would be offering half a generation.
-        ...(shared ? [] : [this.holdSwitch(index)]),
+        lock,
       ]),
+      this.cardPreview(segment, index, pass),
       // Read-only size of the raw input, including all whitespace. Do not
       // expose a prompt excerpt or substitute an active generated rewrite.
-      el("div", {
-        class: "mmc-tl-card-count",
-        text: t("{count} chars incl. spaces", {
-          count: Array.from(String(segment.prompt ?? "")).length.toLocaleString("en-US"),
-        }),
-      }),
+      el("div", { class: "mmc-tl-card-count" }, promptFacts.map(text => el("span", { text }))),
       el("div", { class: "mmc-tl-card-refs" }, [
-        el("span", {
-          class: "mmc-tl-card-ref-count",
-          text: t(refs === 1 ? "{count} ref" : "{count} refs", { count: refs }),
-        }),
+        ...(!shared || pass.start === index ? this.completedPasses(segment) : []),
+        referenceCount,
+        projectReferenceBadge(...referenceFiles, ...(segment.screens ?? []).map(screen => screen.content?.filename)),
         el("span", { class: "mmc-tl-card-frame-fact",
           text: `${shared || autoLength ? "~" : ""}${t("{fps} fps · {frames} frames", {
             fps: cardRules.fps,
@@ -3969,9 +5484,9 @@ class Timeline {
           class: `mmc-tl-dur${autoLength ? " auto" : ""}`
                  + (shared || autoLength || isTrainedLength(frames, cardRules)
                       ? "" : " off-distribution"),
-          text: autoLength
+          text: t("Video length {time}", { time: autoLength
             ? t("~{seconds} s", { seconds: S.showSeconds(segment.duration_s) })
-            : t("{seconds} s", { seconds: S.showSeconds(segment.duration_s) }),
+            : t("{seconds} s", { seconds: S.showSeconds(segment.duration_s) }) }),
           title: shared
             ? t("{s} s of this pass — the frame count is the pass's.",
                 { s: S.showSeconds(segment.duration_s) })
@@ -3996,6 +5511,8 @@ class Timeline {
           } : {}),
         }),
       ]),
+      ...(shared ? [] : [this.generationTimes(segment)]),
+      this.pinActions(segment, index, shared),
       ...(meta.length || faceChip || motionChip || chip
         ? [el("div", { class: "mmc-tl-card-meta" }, [
             ...meta.map((text) => el("span", { text })),
@@ -4014,94 +5531,308 @@ class Timeline {
         onpointerdown: (event) => event.stopPropagation(),
         onclick: (event) => event.stopPropagation(),
         ondblclick: (event) => event.stopPropagation(),
-      }, [segmentSeedPill({
-        own: S.segmentSeed(segment),
-        piece: this.pieceSeed(),
-        taken: S.takeOn(segment)?.seed ?? null,
-        onChange: (seed) => {
-          if (seed === null) delete segment.seed; else segment.seed = seed;
-          this.commit();
-        },
-      })]),
-      el("div", { class: "mmc-tl-card-foot" }, [
-        el("div", { class: "mmc-tl-card-transport" }, [
-          el("button", {
-            class: "mmc-ghost", text: "◀", title: t("Move earlier"),
-            disabled: index === 0 || undefined,
-            onclick: () => this.move(index, -1),
+      }, [
+        el("div", { class: "mmc-tl-card-recovery" }, [
+          restoreTakeSettingsButton({ timeline: this.timeline, segment, index, pass, edited: this.edited?.has(index),
+            isCurrent: () => !this.storyboardClosed && this.timeline.segments[index] === segment,
+            changed: () => { this.onPromptCommit?.(); this.render(); this.compiledView?.refresh(); },
           }),
-          el("button", {
-            class: "mmc-ghost", text: "▶", title: t("Move later"),
-            disabled: index === this.timeline.segments.length - 1 || undefined,
-            onclick: () => this.move(index, 1),
-          }),
-          // Weighed against this card's own length, not a fresh card's: a copy of
-          // a twenty-second shot costs twenty seconds of the budget.
-          el("button", {
-            class: "mmc-ghost", text: "⧉",
-            title: S.addSegmentRefusal(this.timeline, segment.duration_s) ?? t("Duplicate"),
-            disabled: S.addSegmentRefusal(this.timeline, segment.duration_s) ? true : undefined,
-            onclick: () => this.duplicate(index),
-          }),
-          this.removeButton(index, t("Remove this segment")),
+          this.restoreTakeSeedButton(segment, index, pass),
         ]),
-        // The DOM follows the transport row / editing row layout so native
-        // keyboard navigation visits controls in the same order as the eye.
-        // Temporal Trim and spatial Crop remain in the same group, with the
-        // explicit card editor last at its stable rightmost edge.
-        el("div", { class: "mmc-tl-card-edit-tools" }, [
-          ...(shared ? [] : this.takeTools(index, "mmc-tl-edit")),
-          el("button", { class: "mmc-tl-edit mmc-tl-card-edit-action", text: t("Edit"), onclick: () => this.edit(index) }),
+        hunterButton(this, segment, "mmc-pill", pass),
+        el("div", { class: "mmc-tl-card-seed-pair" }, [
+          this.renderCardGlobalControl(segment, index, pass, "Individual global prompts"),
+          segmentSeedPill({
+            own: ownSeed,
+            piece: pieceSeed,
+            effective: currentSeed,
+            locked: S.isHeld(segment),
+            confirm: seedTake !== null,
+            taken: seedTake?.seed ?? null,
+            onChange: (seed) => {
+              const piece = this.pieceSeed();
+              if (this.timeline.segments[index] !== segment || S.takeOn(segment) !== seedTake
+                  || S.effectiveSegmentSeed(segment, piece) !== currentSeed
+                  || (seed === null && piece !== pieceSeed)) return;
+              if (S.setSegmentSeed(segment, seed, piece)) this.commit();
+            },
+          }),
         ]),
       ]),
-      this.cardPreview(segment, index, pass),
+      el("div", { class: "mmc-tl-card-foot mmc-tl-card-foot-generated" }, [
+        el("div", { class: "mmc-tl-card-transport" }, [
+          ...this.cardMoveButtons(index),
+          this.duplicateButton(index),
+          this.removeButton(index, t("Remove this segment")),
+        ]),
+        el("div", { class: "mmc-tl-card-edit-tools" }, [
+          this.videoEditButton(index, "mmc-tl-edit", shared),
+          this.blockoutButton(segment),
+          el("button", { class: "mmc-tl-edit mmc-tl-card-edit-action", text: t("Edit prompt"), onclick: () => this.edit(index) }),
+        ]),
+      ]),
+      this.takeFileLabels(pass.segments[0]),
+      el("div", { class: "mmc-tl-card-reference-warning", hidden: true, role: "status" }),
     ]);
   }
 
-  /** Players are UI resources, not takes. Every rebuild/close releases them. */
-  clearCardPreviews() {
+  resetStripView() {
+    this.disarm();
+    this.disarmDuplicate();
+    this.disarmEdgeMove();
     this.cardTitleFit?.disconnect();
     this.cardTitleFit = null;
     this.cardPreviewClose?.();
     this.cardPreviewClose = null;
-    for (const player of this.cardPreviews ?? []) player.destroy();
-    this.cardPreviews?.clear();
+    this.footageEditClose?.();
+    this.footageEditClose = null;
+  }
+
+  clearCardPreviews() {
+    this.resetStripView();
+    for (const { player } of this.cardPreviews.values()) player.destroy();
+    this.cardPreviews.clear();
+  }
+
+  openJointUpscale(anchor) {
+    const timeline = this.timeline;
+    this.closeJointUpscale?.();
+    pauseCardPreviews();
+    this.reelView?.releasePlayer();
+    this.closeJointUpscale = openJointUpscale({ timeline, projectId: this.projectId, anchor, queueAction: this.queueAction,
+      isCurrent: () => !this.storyboardClosed && this.timeline === timeline && this.overlay.isConnected,
+      onCommit: () => this.onCommit?.(), onClose: () => { this.closeJointUpscale = null; } });
+  }
+
+  openWholePreview(anchor) {
+    const owner = this.timeline;
+    this.cardPreviewClose?.();
+    pauseCardPreviews();
+    this.reelView?.releasePlayer();
+    for (const { player } of this.cardPreviews.values()) player.suspend();
+    anchor.classList.add("on");
+    const readPosition = () => {
+      const row = this.reelView?.row();
+      return row ? { segment: row.head + 1, offset: row.offset + this.reelView.offset } : null;
+    };
+    this.cardPreviewClose = openTimelinePreview({
+      projectId: this.projectId,
+      timeline: owner, returnFocus: anchor, onUseFrame: this.onUseFrame,
+      readPosition, onPosition: ({ segment, offset }) => this.reelView?.track(segment - 1, offset),
+      onEditFootage: S.pieceFamily(owner) === "h3" ? () => {
+        this.cardPreviewClose?.();
+        queueMicrotask(() => {
+          if (!this.overlay.isConnected || this.storyboardClosed || this.timeline !== owner) return;
+          const launcher = anchor.isConnected ? anchor : this.navigationHost.querySelector(".mmc-tl-preview-launcher");
+          if (launcher) this.openSavedFootage(launcher);
+        });
+      } : null,
+      onClose: () => {
+        this.cardPreviewClose = null;
+        anchor.classList.remove("on");
+        for (const { player } of this.cardPreviews.values()) player.resume();
+        queueMicrotask(() => {
+          if (!this.overlay.isConnected || this.storyboardClosed || this.cardPreviewClose) return;
+          const row = this.reelView?.row();
+          if (this.layoutMode === "reel") this.reelView?.paintPlayer();
+          else if (row) this.seekCardFromReel(row, this.reelView.offset);
+          if (!anchor.isConnected && document.activeElement === document.body)
+            this.navigationHost.querySelector(".mmc-tl-preview-launcher")?.focus({ preventScroll: true });
+        });
+      },
+    });
+  }
+
+  motionBridgeButton(choice) {
+    return el("button", { class: "mmc-pill mmc-tl-motion-bridge", type: "button", disabled: !choice,
+      title: t(choice ? "Create a short motion bridge into this clip." : "Select and lock a ready take before this clip."),
+      onclick: event => this.openSavedFootage(event.currentTarget, null,
+        { leftId: choice.left.card_id, rightId: choice.right.card_id }),
+    }, [icon("link", 13), el("span", { text: t("Connect motion") })]);
+  }
+
+  async bindFootageAnchors(piece, plan, find, signal) {
+    const choice = find();
+    if (!choice) throw new Error("preview_sources_changed");
+    const settings = Object.fromEntries(Object.entries(plan).filter(([key]) => key.endsWith("_frames") || key.endsWith("_audio")));
+    const token = JSON.stringify(makeFootagePin(plan.mode, choice, settings));
+    if (token !== JSON.stringify(plan)) throw new Error("preview_sources_changed");
+    const answer = await adoptedPreview("bind", {
+      data: JSON.parse(S.serializeTimelineForGeneration(piece)), signal,
+      segments: [choice.left, choice.right].filter(Boolean).map(source => source.index + 1),
+    });
+    if (this.timeline !== piece || !this.modal?.isConnected || signal?.aborted) return null;
+    const latest = find();
+    if (!latest || JSON.stringify(makeFootagePin(plan.mode, latest, settings)) !== token)
+      throw new Error("preview_sources_changed");
+    for (const side of ["left", "right"]) if (plan[side]) {
+      const digest = answer.digests?.[String(choice[side].index + 1)];
+      if (!/^[0-9a-f]{64}$/.test(digest ?? "")) throw new Error("preview_sources_changed");
+      plan[side].sha256 = digest;
+    }
+    return plan;
+  }
+
+  openLoopClosure(anchor) {
+    if (!loopClosureRefusal(this.timeline, this.gone)) this.openSavedFootage(anchor, null, null, "loop");
+  }
+
+  async openSavedFootage(anchor, target = null, motionBridge = null, initial = "prepend") {
+    const owner = this.timeline;
+    if (initial === "loop" && !target && !currentSettings()) {
+      await primeSettings();
+      if (this.timeline !== owner || !this.modal?.isConnected || this.storyboardClosed
+          || loopClosureRefusal(owner, this.gone)) return;
+    }
+    this.footageEditClose?.();
+    this.footageEditClose = openFootageEdit({ piece: owner, anchor, initial, target, motionBridge, missing: this.gone,
+      onApply: async ({ index, seconds, plan, prompt, automatic, signal }) => {
+        if (this.timeline !== owner || !this.modal?.isConnected) return false;
+        if (!target && plan.mode === "loop" && loopClosureRefusal(owner, this.gone)) return false;
+        const find = () => {
+          const row = motionBridge ? motionBridgeChoice(owner, motionBridge.leftId, motionBridge.rightId)
+            : footageChoices(owner, plan.mode, target).find(choice => choice.index === index && choice.loop_target === plan.loop_target);
+          return row?.index === index ? row : null;
+        };
+        if (!await this.bindFootageAnchors(owner, plan, find, signal)) return false;
+        if (target) {
+          if (owner.segments[index] !== target || S.isHeld(target)) return false;
+          target.seam_pin = plan;
+          this.commit();
+          this.stripHost.querySelector(`[data-mmc-segment-index="${index}"]`)?.scrollIntoView({ block: "nearest", inline: "center" });
+        } else {
+          if (S.addSegmentRefusal({ ...owner, render: "chained" }, seconds)) return false;
+          this.insertCards(() => {
+            addBoundFootageCard(owner, index, seconds, plan, { prompt: motionBridge ? MOTION_BRIDGE_PROMPT : prompt, automatic });
+          });
+        }
+        return true;
+      },
+      onRemove: () => {
+        if (this.timeline !== owner || !owner.segments.includes(target) || S.isHeld(target)) return;
+        delete target.seam_pin;
+        this.commit();
+      },
+    });
+  }
+
+  pinActions(segment, index, shared = false) {
+    const pin = segment.seam_pin;
+    if (shared || !pin || !FOOTAGE_MODES[pin.mode]) {
+      return el("div", { class: "mmc-seam-pin-actions" }, ["Clip anchors", "Render this card"].map(label =>
+        el("button", { class: "mmc-pill", type: "button", text: t(label), disabled: true })));
+    }
+    const stale = footagePinStale(this.timeline, segment);
+    const issue = el("span", { class: "mmc-seam-option-status", role: "status",
+      text: stale ? t("Clip anchors changed. Update the sources before rendering.") : "", hidden: !stale });
+    const setup = el("button", { class: "mmc-pill", type: "button",
+      text: t(FOOTAGE_MODES[pin.mode].label), title: t("Clip anchors"),
+      onclick: (event) => this.openSavedFootage(event.currentTarget, segment) });
+    const render = el("button", { class: "mmc-pill", type: "button", text: t("Render this card"),
+      disabled: stale || !this.queueAction || S.isHeld(segment),
+      onclick: async () => {
+        if (this.timeline.segments[index] !== segment || footagePinStale(this.timeline, segment)) return;
+        const data = JSON.parse(S.serializeTimelineForGeneration(this.timeline));
+        S.soloPass(data, index);
+        data.selected_render = true;
+        data.retain_adopted_takes = true;
+        render.disabled = true;
+        try {
+          await this.queueAction(data);
+          issue.textContent = t("Card render queued.");
+        } catch (error) { issue.textContent = localizeDiagnostic(error); }
+        finally { issue.hidden = false; render.disabled = false; }
+      },
+    });
+    return el("div", { class: "mmc-seam-pin-actions" }, [setup, render, issue]);
   }
 
   cardPreview(segment, index, pass = null) {
     if (!this.previewMode) return null;
     const source = cardPreviewSource({ timeline: this.timeline, segment, index, pass, gone: this.gone });
-    if (!source) return el("div", { class: "mmc-card-preview-unavailable", role: "status",
-      text: t("No ready video for this card.") });
+    const owner = pass ?? S.passOf(this.timeline, index);
+    const filename = S.isClip(segment) ? segment.filename : S.takeOn(owner?.segments[0] ?? segment)?.filename;
+    if (!source) {
+      const missing = filename && this.gone.has(filename);
+      return el("div", { class: "mmc-card-preview-unavailable", role: "status",
+        "data-mmc-preview-empty": missing ? undefined : "true",
+        text: missing ? t("Segment {n} · The generated file does not exist.", { n: index + 1 })
+          : t("No ready video for this card.") });
+    }
+    const sourceSignature = JSON.stringify(source);
+    const canEditFrame = this.onUseFrame && S.isKept(owner?.segments[0] ?? segment);
+    const onUseFrame = canEditFrame ? (file, isCurrent) => this.onUseFrame(file, () => {
+      const row = this.timeline.segments.indexOf(segment);
+      if (row < 0 || !isCurrent()) return false;
+      const livePass = S.passOf(this.timeline, row);
+      return S.isKept(livePass?.segments[0] ?? segment)
+        && JSON.stringify(cardPreviewSource({ timeline: this.timeline, segment, index: row,
+          pass: livePass, gone: this.gone })) === sourceSignature;
+    }) : null;
     const label = this.cardLabel(segment);
+    const signature = JSON.stringify([source, label, uiLocale(), Boolean(onUseFrame)]);
+    const previous = this.cardPreviews.get(segment);
+    if (previous?.signature === signature && previous.player.root.isConnected) {
+      previous.source.segment = index + 1;
+      previous.slot = document.createComment("retained card preview");
+      return previous.slot;
+    }
+    previous?.player.destroy();
+    // Renumbering changes the diagnostic label, not the decoded media.
+    source.segment = index + 1;
     const player = createCardPreview(source, {
       key: segment.card_id || segment,
+      onUseFrame,
+      initialTime: this.reelView?.cardId === segment.card_id
+        ? (source.range?.start ?? 0) + (this.reelView.row()?.offset ?? 0) + this.reelView.offset : null,
+      onPosition: seconds => {
+        if (this.layoutMode !== "cards") return;
+        const active = this.timeline.segments.indexOf(segment);
+        if (active >= 0) this.reelView?.track(S.passOf(this.timeline, active)?.start ?? active, seconds);
+      },
       label: t("Card preview — {name}", { name: label }),
+      onError: ({ missing } = {}) => {
+        if (!missing || !this.timeline.segments.includes(segment) || this.gone.has(source.filename)) return;
+        this.gone.add(source.filename);
+        this.render();
+      },
       onOpen: (controller) => {
         this.cardPreviewClose?.();
         pauseCardPreviews();
-        for (const inline of this.cardPreviews) inline.suspend();
+        for (const { player } of this.cardPreviews.values()) player.suspend();
         this.cardPreviewClose = openReferencePreview([{ kind: "video", filename: source.filename }], {
           caption: t("Card preview — {name}", { name: label }),
           returnFocus: controller.root.querySelector(".mmc-card-preview-stage"),
-          playback: { source, key: segment.card_id || segment, label },
+          playback: { source, key: segment.card_id || segment, label, initialTime: controller.media.currentTime, onUseFrame },
           onClose: () => {
             this.cardPreviewClose = null;
-            for (const inline of this.cardPreviews) inline.resume();
+            for (const { player } of this.cardPreviews.values()) player.resume();
           },
         });
       },
     });
-    this.cardPreviews.add(player);
+    this.cardPreviews.set(segment, { player, source, signature, slot: player.root });
     return player.root;
   }
 
   // ---- actions ---------------------------------------------------------------
 
+  insertCards(insert, source) {
+    animateCardSequence(this, () => {
+      insert();
+      this.commit();
+    }, { inserting: true, source });
+  }
+
   add() {
     if (S.addSegmentRefusal(this.timeline)) return;
-    this.timeline.segments.push(S.continuingSegment(this.timeline));
-    this.commit();
+    const owner = this.timeline, segment = S.continuingSegment(owner);
+    this.insertCards(() => {
+      owner.segments.push(segment);
+      initializeSeamDefaults(owner, segment, { isCurrent: () => this.timeline === owner,
+        changed: () => this.commit() });
+    });
+    if (this.layoutMode === "reel") this.reelView.select(owner.segments.indexOf(segment));
   }
 
   /**
@@ -4116,10 +5847,10 @@ class Timeline {
    */
   async addClip() {
     if (S.addSegmentRefusal(this.timeline)) return;
-    const segment = await this.pickClip(this.timeline);
-    if (!segment) return;
-    this.timeline.segments.push(segment);
-    this.commit();
+    const owner = this.timeline;
+    const segment = await this.pickClip(owner);
+    if (!segment || this.storyboardClosed || this.timeline !== owner) return;
+    this.insertCards(() => owner.segments.push(segment));
   }
 
   /**
@@ -4134,19 +5865,24 @@ class Timeline {
    * framing were set against that footage, and mean nothing on another.
    */
   async replaceClip(index) {
-    const old = this.timeline.segments[index];
+    const owner = this.timeline;
+    const old = owner.segments[index];
+    if (!S.isClip(old)) return;
     // Priced without the card it replaces, which is giving its seconds back.
     const without = { ...this.timeline,
                       segments: this.timeline.segments.filter((_, i) => i !== index) };
     const fresh = await this.pickClip(without);
-    if (!fresh) return;
+    const target = owner.segments.indexOf(old);
+    if (!fresh || this.storyboardClosed || this.timeline !== owner || target < 0) return;
+    const budget = { ...owner, segments: owner.segments.filter(card => card !== old) };
+    if (S.addSegmentRefusal(budget, S.clipSeconds(fresh))) return;
     const kept = {};
-    for (const key of ["continue", "continue_audio", "feather", "feather_pin", "sound"]) {
-      if (key in old) kept[key] = old[key];
+    for (const [key, value] of Object.entries(old)) {
+      if (!["filename", "duration_s", "width", "height", "has_audio", "trim", "crop"].includes(key)) kept[key] = value;
     }
     // A silent file cannot honour a sound switch left on by the one before it.
     if (fresh.has_audio === false) delete kept.sound;
-    this.timeline.segments[index] = { ...fresh, ...kept };
+    owner.segments[target] = { ...fresh, ...kept, card_id: old.card_id };
     this.commit();
   }
 
@@ -4166,9 +5902,13 @@ class Timeline {
       capacity: () => ({ used: 0, max: 1, filesLeft: 1 }),
     });
     if (!chosen?.length) return null;
-    const picked = chosen[0];
+    if (this.storyboardClosed) return null;
+    return this.probeClip(chosen[0], budget);
+  }
 
+  async probeClip(picked, budget) {
     const probed = await probe(picked.path).catch(() => ({}));
+    if (this.storyboardClosed) return null;
     const segment = S.clipSegment({
       filename: picked.path,
       duration: probed.duration ?? 0,
@@ -4199,164 +5939,240 @@ class Timeline {
     return segment;
   }
 
-  /** The clip's window, through the same trim editor a reference video uses. */
-  editClip(index) {
-    const segment = this.timeline.segments[index];
-    return this.trimFile(segment, segment.filename);
+  videoEditButton(index, skin, shared = false) {
+    const card = this.timeline.segments[index];
+    const holder = S.isClip(card) ? card : S.takeOn(card);
+    const disabled = shared || !holder?.filename || this.gone.has(holder.filename)
+      || !S.isClip(card) && !S.isKept(card);
+    return el("button", { class: skin + (holder?.trim || holder?.crop ? " on" : ""), type: "button", disabled,
+      onclick: event => void this.editVideo(card, holder, event.currentTarget),
+    }, [icon("scissors", 13), el("span", { text: t("Edit video") })]);
   }
 
-  /** The clip's framing, through the same editor a reference picture uses. */
-  editClipCrop(index) {
-    const segment = this.timeline.segments[index];
-    return this.cropFile(segment, segment.filename);
-  }
-
-  /** A kept take's window and framing. The take is spliced as a clip card —
-   *  see `compile.take_spec` — so these are a clip's settings, held on the take
-   *  rather than the card: a retake replaces the take and they go with it. */
-  editTake(index) {
-    const take = S.takeOn(this.timeline.segments[index]);
-    return take && this.trimFile(take, take.filename);
-  }
-
-  editTakeCrop(index) {
-    const take = S.takeOn(this.timeline.segments[index]);
-    return take && this.cropFile(take, take.filename);
-  }
-
-  /** Writes `holder.trim`, a clip card or a take. */
-  async trimFile(holder, path) {
-    const picked = await openTrim({
-      path,
-      kind: "video",
-      trim: holder.trim ?? null,
-      // A clip card *is* the picture — its sound rides with it and is switched
-      // on the card — so there is no track to choose here, unlike a reference
-      // clip, which can be cited for one stream or the other.
-      showTrack: false,
-    });
-    if (!picked) return;
-    if (picked.trim) holder.trim = picked.trim;
-    else delete holder.trim;
-    this.commit();
-  }
-
-  /** Writes `holder.crop`. The canvas is offered as the lock; the holder's own
-   *  trim bounds the scrub. */
-  async cropFile(holder, path) {
+  async editVideo(card, holder, anchor) {
+    const owner = this.timeline, path = holder.filename;
     const { width, height } = this.geometry();
-    const picked = await openPicture({
-      path,
-      kind: "video",
-      crop: holder.crop ?? null,
-      trim: holder.trim ?? null,
+    const result = await openVideoEdit({
+      path, trim: holder.trim ?? null, crop: holder.crop ?? null, returnFocus: anchor,
       aspect: width && height ? { ratio: width / height, label: t("canvas") } : null,
     });
-    if (!picked) return;
-    if (picked.crop) holder.crop = picked.crop;
-    else delete holder.crop;
+    if (!result || this.storyboardClosed || this.timeline !== owner || !owner.segments.includes(card)
+        || holder.filename !== path || (holder !== card && S.takeOn(card) !== holder)) return;
+    for (const key of ["trim", "crop"]) {
+      if (result[key]) holder[key] = result[key];
+      else delete holder[key];
+    }
     this.commit();
   }
 
-  /** Trim and Crop for a kept take, in the skin of the row they sit in. None
-   *  for a card that is not kept, or whose file is gone: there is nothing on
-   *  disk to scrub. */
   takeTools(index, skin) {
-    const take = S.takeOn(this.timeline.segments[index]);
-    if (!S.isKept(this.timeline.segments[index]) || this.gone.has(take.filename)) return [];
-    return [
-      el("button", {
-        class: `${skin}${take.trim ? " on" : ""}`, text: t("Trim"),
-        title: take.trim
-          ? t("Plays {window} of the take. Click to change it.", { window: trimLabel(take) })
-          : t("Play only part of the take"),
-        onclick: () => this.editTake(index),
-      }),
-      el("button", {
-        class: `${skin}${take.crop ? " on" : ""}`, text: t("Crop"),
-        title: cropLabel(take.crop)
-          || t("Crop the take to part of the frame, or turn and mirror it, before it is scaled to the canvas"),
-        onclick: () => this.editTakeCrop(index),
-      }),
-    ];
+    return [this.videoEditButton(index, skin)];
+  }
+
+  duplicateButton(index, reel = false) {
+    const segment = this.timeline.segments[index];
+    const refusal = S.addSegmentRefusal(this.timeline, segment.duration_s);
+    const title = refusal ?? t("Duplicate");
+    const question = t("Duplicate this card?");
+    const stop = (event) => event.stopPropagation();
+    const button = el("button", {
+      class: reel ? "mmc-reel-icon-action" : "mmc-ghost",
+      type: "button", text: reel ? "" : "⧉", title, "aria-label": title,
+      disabled: Boolean(refusal), onpointerdown: stop, ondblclick: stop,
+      onkeydown: (event) => {
+        if (event.repeat && ["Enter", " "].includes(event.key)) event.preventDefault();
+      },
+      onblur: () => this.disarmDuplicate(segment),
+      onclick: (event) => {
+        stop(event);
+        if (this.timeline.segments[index] !== segment || S.addSegmentRefusal(this.timeline, segment.duration_s)) {
+          this.disarmDuplicate(segment);
+          return;
+        }
+        if (this.armedDuplicate?.button === button) {
+          this.disarmDuplicate(segment);
+          this.duplicate(index);
+          return;
+        }
+        this.disarmDuplicate();
+        this.disarm();
+        this.disarmEdgeMove();
+        this.armedDuplicate = { segment, button, title, reel };
+        button.classList.add("mmc-card-action-confirm");
+        button.replaceChildren(el("span", { class: "mmc-tl-duplicate-confirm", text: question, "aria-hidden": "true" }));
+        button.title = question;
+        button.setAttribute("aria-label", question);
+      },
+    }, reel ? [icon("copy", 14)] : []);
+    return button;
+  }
+
+  disarmDuplicate(segment = this.armedDuplicate?.segment) {
+    if (!this.armedDuplicate || this.armedDuplicate.segment !== segment) return;
+    const { button, title, reel } = this.armedDuplicate;
+    this.armedDuplicate = null;
+    button.classList.remove("mmc-card-action-confirm");
+    if (reel) button.replaceChildren(icon("copy", 14));
+    else button.textContent = "⧉";
+    button.title = title;
+    button.setAttribute("aria-label", title);
   }
 
   duplicate(index) {
-    if (S.addSegmentRefusal(this.timeline, this.timeline.segments[index].duration_s)) return;
-    const copy = S.cloneSegment(this.timeline.segments[index]);
+    const segment = this.timeline.segments[index];
+    if (!segment || S.addSegmentRefusal(this.timeline, segment.duration_s)) return;
+    const copy = S.cloneSegment(segment);
     // The take is not copied and neither is the hold. A take is the film one
     // card made, and a copy of the card has not been shot — carrying it over
     // would put the same seconds of picture on the strip twice under two
     // numbers, and the second one would claim to be done.
     delete copy.take;
     delete copy.hold;
-    this.timeline.segments.splice(index + 1, 0, copy);
-    // Every segment after the insertion moved down one card; a seam naming one
-    // of them follows it. Nothing pointed at the clone a moment ago, and a seam
-    // naming the original still does.
-    S.remapContinueFrom(this.timeline, (n) => (n > index + 1 ? n + 1 : n));
-    this.commit();
+    delete copy.inherited_seed;
+    this.insertCards(() => {
+      this.timeline.segments.splice(index + 1, 0, copy);
+      // A seam naming a later card follows it. A seam naming the original stays there.
+      S.remapContinueFrom(this.timeline, (n) => (n > index + 1 ? n + 1 : n));
+    }, segment.card_id);
   }
 
-  /**
-   * The card's ✕, which asks twice. The first press turns it into the
-   * question, in words, where the ✕ was; the second answers it. Anything else
-   * — the pointer leaving the card, the strip redrawing for another reason —
-   * puts the ✕ back, so a card is never left standing armed.
-   */
-  removeButton(index, title) {
+  /** Arm the existing button so a confirmation leaves the strip and players intact. */
+  removeButton(index, title, reel = false) {
+    const segment = this.timeline.segments[index];
+    const locked = S.isHeld(segment);
+    if (locked) title = t("This card is locked. Unlock it to change its seed or remove it.");
     const stop = (event) => event.stopPropagation();
-    if (this.armed === index) {
-      return el("button", {
-        class: "mmc-asset-x armed", type: "button", text: t("Really remove?"),
-        title: t("Press again to remove it. Leave the card to keep it."),
-        onpointerdown: stop,
-        ondblclick: stop,
-        onclick: (event) => { event.stopPropagation(); this.remove(index); },
-      });
-    }
-    return el("button", {
-      class: "mmc-asset-x", type: "button", text: "✕", title,
+    const button = el("button", {
+      class: reel ? "mmc-reel-icon-action remove" : "mmc-asset-x",
+      type: "button", text: reel ? "" : "✕", title, "aria-label": title,
+      disabled: locked,
       onpointerdown: stop,
       ondblclick: stop,
-      onclick: (event) => { event.stopPropagation(); this.armed = index; this.renderStrip(); },
-    });
+      onblur: () => this.disarm(index),
+      onclick: (event) => {
+        event.stopPropagation();
+        if (this.timeline.segments[index] !== segment || S.isHeld(segment)) { this.disarm(index); return; }
+        if (this.armed?.button === button) { this.remove(index); return; }
+        this.disarm();
+        this.disarmDuplicate();
+        this.disarmEdgeMove();
+        this.armed = { index, button, title, reel };
+        const question = t("Really remove?");
+        button.classList.add("armed");
+        button.title = t("Press again to remove it. Leave the card to keep it.");
+        button.setAttribute("aria-label", question);
+        button.replaceChildren(el("span", { class: "mmc-tl-remove-confirm", text: question }));
+      },
+    }, reel ? [icon("trash", 14)] : []);
+    return button;
   }
 
-  disarm(index) {
-    if (this.armed !== index) return;
+  disarm(index = this.armed?.index) {
+    if (!this.armed || this.armed.index !== index) return;
+    const { button, title, reel } = this.armed;
     this.armed = null;
-    this.renderStrip();
+    button.classList.remove("armed");
+    button.title = title;
+    button.setAttribute("aria-label", title);
+    if (reel) button.replaceChildren(icon("trash", 14));
+    else button.textContent = "✕";
   }
 
   remove(index) {
+    const segment = this.timeline.segments[index];
+    if (!segment || S.isHeld(segment)) { this.disarm(index); return; }
     this.armed = null;
-    // The cast's pictures first, off the card and into the pool: they are the
-    // members', and the members are staying.
-    S.rescueCastFiles(this.timeline, this.timeline.segments[index]);
-    this.timeline.segments.splice(index, 1);
-    // A seam that named the removed segment falls back to the previous one;
-    // one naming a later segment follows it up a card.
-    S.remapContinueFrom(this.timeline,
-      (n) => (n === index + 1 ? null : n > index + 1 ? n - 1 : n));
-    this.commit();
+    animateCardSequence(this, () => {
+      // Cast pictures belong to the cast and stay in the project.
+      S.rescueCastFiles(this.timeline, segment);
+      this.timeline.segments.splice(index, 1);
+      // A seam naming the removed card falls back to its previous card.
+      S.remapContinueFrom(this.timeline,
+        (n) => (n === index + 1 ? null : n > index + 1 ? n - 1 : n));
+      this.commit();
+    }, { removed: segment.card_id });
+  }
+
+  cardMoveButtons(index, reel = false) {
+    const card = this.timeline.segments[index];
+    const last = this.timeline.segments.length - 1;
+    const moves = [
+      ["first", "Move to first", 0, "earlier", true],
+      ["earlier", "Move earlier", index - 1, "earlier", false],
+      ["later", "Move later", index + 1, "later", false],
+      ["last", "Move to last", last, "later", true],
+    ];
+    return moves.map(([name, key, target, direction, edge]) => {
+      const label = t(key);
+      const button = el("button", {
+        type: "button",
+        class: `${reel ? "mmc-reel-icon-action" : "mmc-ghost"} mmc-card-move ${direction}${edge ? " mmc-card-move-edge" : ""}`,
+        title: label, "aria-label": label, "data-card-move": name,
+        "aria-pressed": edge ? "false" : undefined,
+        disabled: target === index || target < 0 || target > last,
+        onpointerdown: event => event.stopPropagation(),
+        ondblclick: event => event.stopPropagation(),
+        onpointerleave: () => this.disarmEdgeMove(button),
+        onblur: () => this.disarmEdgeMove(button),
+        onkeydown: event => {
+          if (edge && event.repeat && ["Enter", " "].includes(event.key)) event.preventDefault();
+        },
+        onclick: event => {
+          event.stopPropagation();
+          if (this.timeline.segments[index] !== card) return;
+          if (edge && this.armedEdgeMove?.button !== button) {
+            this.disarmEdgeMove();
+            this.disarm();
+            this.disarmDuplicate();
+            this.armedEdgeMove = { button, label };
+            const confirm = t("Press again to move this card.");
+            button.title = confirm;
+            button.setAttribute("aria-label", `${label}. ${confirm}`);
+            button.setAttribute("aria-pressed", "true");
+            return;
+          }
+          this.disarmEdgeMove();
+          if (this.reorderCards(index, target, edge ? card.card_id : undefined) && event.detail === 0) {
+            const owner = reel ? this.reelView.inspector : this.stripHost.querySelector(`[data-mmc-card-id="${CSS.escape(card.card_id)}"]`);
+            const next = owner?.querySelector(`[data-card-move="${name}"]:not(:disabled)`)
+              ?? owner?.querySelector("[data-card-move]:not(:disabled)");
+            next?.focus({ preventScroll: true });
+          }
+        },
+      }, [icon("chevron", 14)]);
+      return button;
+    });
+  }
+
+  disarmEdgeMove(button = this.armedEdgeMove?.button) {
+    if (!button || this.armedEdgeMove?.button !== button) return;
+    button.title = this.armedEdgeMove.label;
+    button.setAttribute("aria-label", this.armedEdgeMove.label);
+    button.setAttribute("aria-pressed", "false");
+    this.armedEdgeMove = null;
   }
 
   /**
    * Reorder. A segment carries its continuation flag with it, and `syncTimeline`
    * clears it off whatever ends up first — a segment moved to the front has
    * nothing left to continue from. A named seam source follows the card it
-   * points at, and `syncTimeline` likewise drops any source the swap carried
+   * points at, and `syncTimeline` likewise drops any source the move carried
    * to or past its own seam.
    */
-  move(index, delta) {
-    const target = index + delta;
+  reorderCards(index, target, reveal) {
     const segments = this.timeline.segments;
-    if (target < 0 || target >= segments.length) return;
-    [segments[index], segments[target]] = [segments[target], segments[index]];
-    S.remapContinueFrom(this.timeline,
-      (n) => (n === index + 1 ? target + 1 : n === target + 1 ? index + 1 : n));
-    this.commit();
+    if (index === target || !segments[index] || !segments[target]) return false;
+    const moving = segments[index].card_id;
+    animateCardSequence(this, () => {
+      const previous = [...segments];
+      const [card] = segments.splice(index, 1);
+      this.lastMovedCard = card.card_id;
+      segments.splice(target, 0, card);
+      const positions = new Map(segments.map((segment, i) => [segment, i + 1]));
+      S.remapContinueFrom(this.timeline, n => positions.get(previous[n - 1]) ?? null);
+      this.commit();
+    }, { reveal: reveal || moving });
+    return true;
   }
 
   /**
@@ -4396,23 +6212,26 @@ class Timeline {
     // as the thing the user typed. The prompt joins the snapshot the first
     // time a rewrite actually moves it — older snapshots simply lack the key,
     // and reverting one leaves the prompt exactly where it stands.
-    const replaced = this.timeline.refined?.replaced
-      ?? { soundscape: this.timeline.soundscape ?? "", music: this.timeline.music ?? "" };
+    const replaced = this.timeline.refined?.replaced ?? {};
 
     if (result.piece) {
-      if (replaced.prompt === undefined) replaced.prompt = this.timeline.prompt ?? "";
+      if (!Object.hasOwn(replaced, "prompt")) replaced.prompt = this.timeline.prompt ?? "";
       this.setGlobalPrompt(result.piece);
     }
     if (result.soundscape) {
+      if (!Object.hasOwn(replaced, "soundscape")) replaced.soundscape = this.timeline.soundscape ?? "";
       this.audioEdited("soundscape");
       this.timeline.soundscape = result.soundscape;
     }
     if (result.music) {
+      if (!Object.hasOwn(replaced, "music")) replaced.music = this.timeline.music ?? "";
       this.audioEdited("music");
       this.timeline.music = result.music;
     }
     this.timeline.refined = {
       ...(this.timeline.refined || {}),
+      speech_ranges: mergeSpeechRangeResults(this.timeline.refined?.speech_ranges, result.speech_ranges,
+        [result.piece ? "prompt" : null, result.soundscape ? "soundscape" : null, result.music ? "music" : null].filter(Boolean)),
       replaced,
       // Only the reference form has these, and in one pass they describe the one
       // merged generation, so they are the timeline's. Chained, each reference
@@ -4420,10 +6239,8 @@ class Timeline {
       ...(result.sections && S.isSingle(this.timeline) ? { sections: result.sections } : {}),
     };
     if (result.field === "all") delete this.timeline.refined.sections;
-    this.soundscapeBox.value = this.timeline.soundscape ?? "";
-    this.musicBox.value = this.timeline.music ?? "";
+    this.renderGlobalFields(); this.renderTranslations();
     this.updateSectionSummaries();
-    this.onCommit?.();
   }
 
   /**
@@ -4436,9 +6253,21 @@ class Timeline {
    * written by the same call and describe rewrites that no longer exist.
    */
   revertAll() {
-    for (const segment of this.timeline.segments) segment.refined = null;
-    this.dropTimelineRewrite();
-    this.commit();
+    this.refineEpoch = (this.refineEpoch ?? 0) + 1;
+    for (const segment of this.editablePromptCards()) {
+      segment.refined = null;
+      clearCardGlobalRefinements(segment);
+    }
+    this.dropTimelineRewrite({ clearGlobals: true });
+    S.syncTimelineReferenceContext(this.timeline);
+    this.refineError = null;
+    for (const status of Object.values(this.fieldRefineStatus ?? {})) {
+      status.textContent = ""; status.hidden = true;
+    }
+    for (const editor of this.segmentEditors.values()) editor.resetRefinementView();
+    this.onPromptCommit?.();
+    this.render();
+    this.compiledView?.refresh();
   }
 
   /**
@@ -4449,22 +6278,25 @@ class Timeline {
    * moment the last one is gone they are prose describing nothing. A card
    * reverted while others stay refined leaves them exactly as they are.
    */
-  dropTimelineRewrite() {
-    if (this.timeline.segments.some((segment) => segment.refined?.body
+  dropTimelineRewrite({ clearGlobals = false } = {}) {
+    // Clearing the whole strip also clears its editable globals. A locked
+    // card retains its own refinement without blocking the global revert.
+    if (!clearGlobals && this.timeline.segments.some((segment) => segment.refined?.body
         || Object.keys(segment.refined?.sections ?? {}).length)) return;
     const replaced = this.timeline.refined?.replaced;
     if (replaced) {
-      this.audioEdited("soundscape");
-      this.audioEdited("music");
-      this.timeline.soundscape = replaced.soundscape ?? "";
-      this.timeline.music = replaced.music ?? "";
+      for (const key of ["soundscape", "music"]) if (Object.hasOwn(replaced, key)) {
+        this.audioEdited(key);
+        this.timeline[key] = replaced[key];
+      }
       // Only when a rewrite actually moved it — see `takePiece` — so reverting
       // an audio-only rewrite cannot blank a global prompt the user typed.
-      if (replaced.prompt !== undefined) this.setGlobalPrompt(replaced.prompt);
+      if (Object.hasOwn(replaced, "prompt")) this.setGlobalPrompt(replaced.prompt);
       if (this.soundscapeBox) this.soundscapeBox.value = this.timeline.soundscape;
       if (this.musicBox) this.musicBox.value = this.timeline.music;
     }
     this.timeline.refined = null;
+    this.renderGlobalFields(); this.renderTranslations();
     this.updateSectionSummaries();
   }
 
@@ -4479,15 +6311,16 @@ class Timeline {
   async refineAll(options) {
     this.refineError = null;
     const owner = this.timeline;
+    const epoch = this.refineEpoch ?? 0;
     const snapshot = S.serializeTimeline(owner);
     const structured = S.hasPromptSections(owner);
     const modal = this.modal;
-    const fresh = () => this.timeline === owner && this.modal === modal
+    const fresh = () => this.timeline === owner && (this.refineEpoch ?? 0) === epoch && this.modal === modal
       && (!modal || modal.isConnected) && S.serializeTimeline(owner) === snapshot;
     try {
       const result = await refine({
         ...(structured ? { kind: "field", scope: "timeline", field: "all" } : { kind: "timeline" }),
-        data: JSON.parse(snapshot),
+        data: this.globalRefineData(JSON.parse(snapshot)),
       }, options);
       if (!fresh()) {
         if (this.timeline === owner && this.modal === modal && (!modal || modal.isConnected)) {
@@ -4518,10 +6351,13 @@ class Timeline {
       if (structured && seen.size !== owner.segments.filter((segment) => !S.isClip(segment)).length) {
         throw new Error(t("the refiner returned an invalid result for this field"));
       }
+      const editable = new Set(this.editablePromptCards());
+      const changed = new Set();
       for (const shot of result.shots ?? []) {
-        const segment = this.timeline.segments[shot.index];
-        if (!segment || (!shot.body && !structured)) continue;
+        const segment = owner.segments[shot.index];
+        if (!editable.has(segment) || (!shot.body && !structured)) continue;
         segment.refined = {
+          speech_ranges: mergeSpeechRangeResults(null, shot.speech_ranges, shot.fields ?? ["prompt", "summary", "retention_analysis"]),
           body: shot.body,
           // The rewrite is the shot alone: compile joins the (rewritten) global
           // prompt in front of it, exactly as it joins it in front of typed
@@ -4538,25 +6374,40 @@ class Timeline {
           model: refineModel(),
           enabled: true,
         };
+        changed.add(segment);
       }
       this.takePiece(result);
-      this.refineError = (result.problems ?? []).join(" · ") || null;
+      this.refineError = (result.problems ?? []).map(localizeDiagnostic).join(" · ") || null;
+      this.commit();
+      for (const editor of this.segmentEditors.values()) {
+        if (changed.has(editor.state)) editor.resetRefinementView();
+      }
+      this.compiledView?.refresh();
     } catch (error) {
+      if (error.cancelled || error.cancelFailed) throw error;
       if (!fresh()) return;
       this.refineError = String(error.message || error);
+      this.renderBar();
     }
-    this.commit();
   }
 
 
   /** The segment editor: the node's own body, over the strip. */
   edit(index) {
-    const segment = this.timeline.segments[index];
-    const cacheKey = segment.card_id || `segment-${index}`;
-    const pass = S.passOf(this.timeline, index);
+    const owner = this.timeline;
+    const card = owner.segments[index];
+    const pass = S.passOf(owner, index);
+    if (!card || !pass) return;
+    const canEdit = () => this.timeline === owner && owner.segments[index] === card
+      && !S.isHeld(card) && !S.isHeld(S.passOf(owner, index)?.segments[0]);
+    const locked = !canEdit();
+    // A locked view uses a snapshot, so editor setup cannot write into the card.
+    const piece = locked ? structuredClone(owner) : owner;
+    const segment = piece.segments[index];
+    const cacheKey = card.card_id || `segment-${index}`;
     const binding = JSON.stringify([index, S.pieceFamily(this.timeline), pass.start,
       pass.segments.map((card) => card.card_id)]);
-    const cached = this.segmentEditors.get(cacheKey);
+    const cached = locked ? null : this.segmentEditors.get(cacheKey);
     if (cached?.state === segment && !cached.destroyed && cached.mmcSegmentBinding === binding) {
       cached.refreshReferences();
       this.showSegmentEditor(cached, index);
@@ -4569,6 +6420,9 @@ class Timeline {
     const shared = pass.segments.length > 1;
     const editor = new CreatorEditor({
       state: segment,
+      frameReferences: true,
+      readOnly: locked,
+      canEdit,
       structuredPrompt: S.hasPromptSections(this.timeline),
       // Which piece this card belongs to — the same answer the lone shot's
       // editor gets (`faceBody`). Without it the editor fell back to the card
@@ -4578,7 +6432,7 @@ class Timeline {
       // a weights pill for routes LTX does not have, and attach tools for
       // references the compiler would then refuse. The strip underneath had all
       // of it right, because it asks `this.timeline`.
-      piece: this.timeline,
+      piece,
       // The shelf as well as the strip: writing `@ref-1` in this card is what
       // makes the pool chip say "in segment 3", and the shelf is the only place
       // that fact is ever shown. Redrawn on the card's own commits rather than
@@ -4588,11 +6442,13 @@ class Timeline {
       // and nothing focusable, so rebuilding it under an open window costs
       // nothing. See `renderPool` and `S.poolCitations`.
       onCommit: (options) => {
+        if (!canEdit()) return;
         S.syncTimeline(this.timeline);
         this.onCommit?.(); this.renderStrip(); this.renderPool(); this.renderCast();
         this.refreshReferences(options);
       },
       onPromptCommit: () => {
+        if (!canEdit()) return;
         this.onPromptCommit?.();
         this.renderBar(); this.renderStrip(); this.renderPool(); this.renderCast();
         this.renderReferenceWarnings();
@@ -4600,20 +6456,20 @@ class Timeline {
       // A member typed into this card's prose is cast into the *piece* — where
       // the cast lives — and their files land in the piece's pool. The card is
       // where they are written, not where they are kept.
-      castFromLibrary: (member) => this.castFromLibrary(member),
+      castFromLibrary: locked ? null : (member) => canEdit() ? this.castFromLibrary(member) : null,
       // ...and the same answer to "whose cast is this". Without it the editor
       // looked the piece's subjects up on the segment, found none, and a name
       // clicked in a card opened nothing while deleting one took nobody out.
-      castPiece: this.timeline,
+      castPiece: piece,
       // The shelf is this window's, a few rows down — a card draws none of its
       // own, and a name pressed in it opens the member there.
-      openCast: (handle) => this.openCastMember(handle),
-      compiledPrompt: () => compiledFor(this.timeline, index, this.pieceSeed(), () => this.onPromptCommit?.()),
+      openCast: locked ? null : (handle) => { if (canEdit()) this.openCastMember(handle); },
+      compiledPrompt: () => compiledFor(this.timeline, index, this.pieceSeed(), () => this.onPromptCommit?.(), !locked && canEdit()),
       // What a `{day|night}` in this card is chosen on: the card's own seed
       // where it was retaken on one, the piece's otherwise — the sampler's
       // rule — and the card's number, so two cards holding the same sentence
       // choose apart. See `compile.varied_piece`.
-      varies: () => ({ seed: S.segmentSeed(segment) ?? this.pieceSeed(), card: index + 1 }),
+      varies: () => ({ seed: S.effectiveSegmentSeed(segment, this.pieceSeed()), card: index + 1 }),
       // Both belong to the timeline rather than to one shot: the canvas because
       // the segments are joined, the continuation because it describes the seam
       // in front of this segment and so does not exist for the first one.
@@ -4642,16 +6498,17 @@ class Timeline {
       // mid-edit. A card has no stage of its own and the piece's last render is
       // the whole piece rather than this shot, so there is nothing to take as a
       // cover automatically: one is set by hand from the gallery or not at all.
-      presetTarget: () => ({
+      presetTarget: locked ? null : () => ({
         scope: "shot",
         label: t(shared ? "Shot {n}" : "Segment {n}", { n: index + 1 }),
         // The piece's family: a card has no row and no weights of its own.
         family: () => S.pieceFamily(this.timeline),
         capture: () => ({
           data: P.captureShot(this.timeline, index, this.io()),
-          defaultName: (segment.prompt || "").trim().split("\n")[0].slice(0, 48),
+          defaultName: unwrapTechniques(segment.prompt).trim().split("\n")[0].slice(0, 48),
         }),
         apply: (body, keys, from) => {
+          if (!canEdit()) return;
           P.applyToShot(body, keys, segment, this.io(),
                         { from, piece: this.timeline });
           this.onCommit?.();
@@ -4664,21 +6521,24 @@ class Timeline {
 
     editor.mmcSegmentBinding = binding;
     editor.mmcRetainRefineWhileHidden = true;
-    this.segmentEditors.set(cacheKey, editor);
-    this.showSegmentEditor(editor, index);
+    if (!locked) this.segmentEditors.set(cacheKey, editor);
+    this.showSegmentEditor(editor, index, locked);
   }
 
-  showSegmentEditor(editor, index) {
+  showSegmentEditor(editor, index, locked = false) {
     const shared = S.passOf(this.timeline, index).segments.length > 1;
     // The same window the Creator's face opens: one shot's body over whatever
     // it was opened from. It was already this window in all but the code.
     this.editors.set(editor, openEditorSheet({
-      title: t(shared ? "Shot {n}" : "Segment {n}", { n: index + 1 }),
-      subtitle: t("of {count}", { count: this.timeline.segments.length }),
+      title: () => t(shared ? "Shot {n}" : "Segment {n}", { n: index + 1 }),
+      subtitle: () => t("of {count}", { count: this.timeline.segments.length }),
       headerTools: editor.structuredPrompt ? [editor.headerTools] : [],
       content: [editor.root],
+      locked,
       onClose: () => {
+        closePromptExpression(editor.state);
         this.editors.delete(editor);
+        if (locked) editor.destroy();
         // Closing the sheet only hides this view. Keep its refine state with
         // the card so reopening it does not make an active request look idle.
         if (!this.storyboardClosed) this.render();
@@ -4711,7 +6571,7 @@ export class TimelineBody {
    *  this node rather than anything the render reads, so it lives on the node
    *  and not in the blob. */
   constructor({ read, write, widgets = {}, onWidgetChange, nodeId, runtimeKey = null,
-                preStage = null, face = null, fullscreen = null, sections = null,
+                preStage = null, face = null, sections = null, projectLanding = false,
                 tools = null }) {
     this.read = read;
     this.write = write;
@@ -4722,14 +6582,9 @@ export class TimelineBody {
     this.preStage = preStage;
     this.face = face;
     this.sections = sections;
+    this.projectLanding = projectLanding;
     this.soundSnaps = new Set();
-    // The way *into* the shell. The way out is the shell's own corner, and the
-    // command and its keybinding have always existed — but a keystroke nobody
-    // has been told about is not a door, and the setting in ComfyUI's own page
-    // only decides what a *new* node opens as. So the face grows one.
-    this.fullscreen = fullscreen;
-    // A second way into the same shell, already turned to its existing tools
-    // dashboard. Kept on the strip face only, not lent to shot editors.
+    // The Timeline window opens the fullscreen tools dashboard.
     this.tools = tools;
     this.timeline = S.parseTimeline(read());
     // Persist identities before graphToPrompt reads the widget, including
@@ -4766,31 +6621,56 @@ export class TimelineBody {
     this.queueLookups = new Map();
     this.takeArrivals = new Map();
     this.takeSequence = 0;
+    this.seamReports = [];
+    this.seamReportPrompt = null;
+    this.seamReportProject = null;
+    this.seamReportSequence = 0;
+    this.seamReportArrival = 0;
+    this.seamReportListeners = new Set();
+    this.takeListeners = new Set();
     this.offSubmitted = watchSubmittedPrompts(
-      (output) => this.submittedCards(output),
+      (output) => this.submittedCards(output, true),
       (promptId, snapshot) => this.rememberQueued(promptId, snapshot));
     this.stage = new Stage({
       nodeId,
       runtimeKey,
+      onState: () => this.timelineView?.reelView?.stageChanged(),
+      singlePassIndex: (promptId) => {
+        const snapshot = this.queued.get(String(promptId));
+        return snapshot?.singlePassIndex ?? null;
+      },
       // A look for the finished render, where the family has the pass.
       onRestyle: S.canDo(this.timeline, "guide_lora") ? () => this.restyle() : null,
-      // Which generation the queue is on, said over the preview: the strip runs
-      // for minutes and a bare step count says nothing about where in the
-      // piece the sampler is. Counted in passes, because that is what the
-      // announcing node is one of. Read late — the strip may grow between
-      // queueing and the announce.
-      segmentLabel: (index) => t("Pass {n} of {count}",
-        { n: index, count: S.passes(this.timeline).length }),
+      segmentLabel: (card, promptId) => {
+        const passes = this.queued.get(String(promptId))?.generationPasses ?? [];
+        const index = passes.findIndex((pass) => pass.start <= card && card <= pass.end);
+        const pass = passes[index];
+        const cards = pass && pass.start !== pass.end
+          ? t("Segment cards {from}–{to}", { from: pass.start, to: pass.end })
+          : t("Segment card {n}", { n: card });
+        return pass ? `${cards} · ${t("Generation pass {n} of {count}", { n: index + 1, count: passes.length })}`
+          : cards;
+      },
       // Every pass this render wrote, back onto the card that made it. The card
       // is not held by it: what came back is a take, and whether to keep it is
       // the point of looking at it. See `takeTakes`.
       onTakes: (reported, context) => this.takeTakes(reported, context),
+      onTakeTiming: async (reported, { promptId, prompt = null }) => {
+        const snapshot = this.queued.get(String(promptId)) ?? await this.queuedSnapshot(promptId, prompt);
+        if (!this.ownsQueuedSnapshot(snapshot)) return;
+        if (S.attachTakeTiming(this.timeline, reported, snapshot)) {
+          this.commit({ system: true });
+          for (const listener of this.takeListeners ?? []) listener();
+        }
+      },
+      onSeams: (reported, context) => this.receiveSeamReports(reported, context),
       // View-only: a timeline's references live on its segments, so a pick from
       // here would have no card to land on. The Creator attaches; this browses.
       onGallery: () => openPicker({
         kinds: ["renders"],
         kind: "renders",
         viewOnly: true,
+        home: this.settingsHome(),
         capacity: () => ({ used: 0, max: 0, filesLeft: 0 }),
       }),
     });
@@ -4803,40 +6683,76 @@ export class TimelineBody {
 
   destroy() {
     this.destroyed = true;
+    this.project?.dispose();
+    this.timelineView?.close();
     this.offSubmitted?.();
     this.stage?.destroy();
+    this.seamReportListeners.clear();
     this.nodeSummaryFit?.disconnect();
     this.dropFaceEditor();
   }
 
   /** Only this node's submitted blob, not the strip currently on screen. */
-  submittedCards(output) {
+  submittedCards(output, captureLocal = false) {
     const inputs = output?.[String(this.nodeId())]?.inputs;
     // The unified Creator and the legacy Timeline mount this same body.
     const raw = inputs?.creator_data ?? inputs?.timeline_data;
     if (typeof raw !== "string") return null;
     try {
       const parsed = JSON.parse(raw);
+      if (parsed.seed_hunter_action || parsed.joint_upscale_action) return null;
+      if ((parsed.project_id ?? null) !== (this.project?.session.current?.id ?? null)) return null;
       const cards = S.asPiece(parsed)?.segments;
       // A mixed old/new blob must not turn off known ownership merely because
       // a *different* card has no id. Legacy recovery is per submitted slot.
       const legacy = Array.isArray(cards)
         ? cards.map((card) => typeof card?.card_id !== "string" || !card.card_id) : false;
-      return S.queuedCards(S.parseTimeline(raw), { legacy });
+      const piece = S.parseTimeline(raw);
+      const generationPasses = S.passes(piece)
+        .filter(({ segments: [head] }) => !S.isClip(head) && !S.isHeld(head))
+        .map(({ start, end }) => ({ start: start + 1, end }));
+      // Keep the source stamp as submitted. The ordinary queued stamp is
+      // normalized and still drives the card's edited-since-render label.
+      let submittedStamps = [];
+      try { submittedStamps = S.submittedCardStamps(parsed); }
+      catch { /* Old or malformed metadata can still use the normalized stamp. */ }
+      const snapshot = { ...S.queuedCards(piece, { legacy }), submittedStamps, generationPasses,
+        projectId: parsed.project_id ?? null,
+        selectedRender: parsed.selected_render === true,
+        retainedTakeCards: parsed.retain_adopted_takes === true
+          ? new Set(piece.segments.filter(card => S.takeOn(card)).map(card => card.card_id)) : null,
+        pinPlans: Object.fromEntries(piece.segments.filter(card => card.card_id && card.seam_pin)
+          .map(card => [card.card_id, JSON.stringify(S.cleanSeamPin(card.seam_pin))])),
+        singlePassIndex: generationPasses.length === 1 ? generationPasses[0].start : null };
+      if (captureLocal && snapshot.ids.length === this.timeline.segments.length
+          && snapshot.ids.every((id, index) => id === this.timeline.segments[index].card_id)) {
+        const liveStamps = S.submittedCardStamps(S.serializeTimelineForGeneration(this.timeline));
+        snapshot.ids.forEach((id, index) => {
+          const live = this.timeline.segments.findIndex(card => card.card_id === id);
+          if (live >= 0 && liveStamps[live] === submittedStamps[index]) {
+            snapshot.settings[index] = S.takeSettingsSnapshot(this.timeline, live);
+          }
+        });
+      }
+      return snapshot;
     } catch { return null; }
   }
 
   rememberQueued(promptId, snapshot) {
     this.queued.set(String(promptId), snapshot);
-    // Snapshots contain only ids/stamps. Old entries can be recovered from
-    // history if a very large pending batch outlives this bounded notebook.
+    // Keep submitted card settings with their identities until the take lands.
+    // Older entries can still be recovered from the submitted graph in history.
     while (this.queued.size > 128) this.queued.delete(this.queued.keys().next().value);
   }
 
-  async takeTakes(reported, { promptId, prompt = null } = {}) {
-    if (!promptId || this.destroyed) return;
+  ownsQueuedSnapshot(snapshot) {
+    return !!snapshot && !this.destroyed
+      && (snapshot.projectId ?? null) === (this.project?.session.current?.id ?? null);
+  }
+
+  async queuedSnapshot(promptId, prompt = null) {
+    if (!promptId || this.destroyed) return null;
     const id = String(promptId);
-    const arrival = ++this.takeSequence;
     let snapshot = this.queued.get(id);
     if (!snapshot) {
       if (!this.queueLookups.has(id)) {
@@ -4848,19 +6764,51 @@ export class TimelineBody {
       snapshot = await this.queueLookups.get(id);
       this.queueLookups.delete(id);
       snapshot = this.queued.get(id) ?? snapshot;
-      if (!snapshot || this.destroyed) return; // Keep unowned results in history.
+      if (!snapshot || this.destroyed) return null;
       this.rememberQueued(id, snapshot);
     }
+    return snapshot;
+  }
+
+  async takeTakes(reported, { promptId, prompt = null } = {}) {
+    if (!promptId || this.destroyed) return;
+    const arrival = ++this.takeSequence;
+    const id = String(promptId);
+    const snapshot = this.queued.get(id) ?? await this.queuedSnapshot(id, prompt);
+    if (!this.ownsQueuedSnapshot(snapshot)) return; // Keep unowned results in history.
+    const live = new Map(this.timeline.segments.map(segment => [segment.card_id, segment]));
+    const reportedFiles = snapshot.reportedFiles ??= new Map();
     const applicable = reported.filter((report) => {
-      const card = snapshot.ids[Number(report.segment) - 1];
+      const number = Number(report.segment);
+      if (snapshot.selectedRender && !snapshot.generationPasses.some(pass => pass.start === number)) return false;
+      const card = snapshot.ids[number - 1];
       if (!card || (this.takeArrivals.get(card) ?? 0) > arrival) return false;
+      const segment = live.get(card);
+      const file = outputReference(report);
+      const current = S.takeOn(segment);
+      // Explicit alternative renders already write to the card's take history.
+      // Keep the chosen take, including if it was changed or cleared mid-job.
+      if (snapshot.retainedTakeCards && (snapshot.retainedTakeCards.has(card) || current)
+          && current?.filename !== file) return false;
+      // A later save/history event can repeat the original per-card result.
+      // Replaying it must respect a take forgotten or replaced in the interim.
+      if (reportedFiles.get(card) === file && S.takeOn(segment)?.filename !== file) return false;
+      const expected = snapshot.pinPlans?.[card];
+      if (expected || report.pin_lineage) {
+        if (!segment || S.isHeld(segment) || !expected || footagePinStale(this.timeline, segment)
+            || JSON.stringify(S.cleanSeamPin(segment.seam_pin)) !== expected
+            || !footageReportMatches(card, JSON.parse(expected), report.pin_lineage)) return false;
+      }
       // An older history lookup finishing after a newer report must not
       // overwrite that card's newer take. Other cards may still land normally.
       this.takeArrivals.set(card, arrival);
+      if (segment && !S.isClip(segment)) reportedFiles.set(card, file);
       return true;
     });
-    if (S.attachTakes(this.timeline, applicable, snapshot)) this.commit();
-    const live = new Set(this.timeline.segments.map((card) => card.card_id));
+    if (S.attachTakes(this.timeline, applicable, snapshot)) {
+      this.commit({ system: true });
+      for (const listener of this.takeListeners ?? []) listener();
+    }
     for (const card of this.takeArrivals.keys()) {
       if (!live.has(card)) this.takeArrivals.delete(card);
     }
@@ -4868,7 +6816,8 @@ export class TimelineBody {
 
   /** See `CreatorEditor.adoptWeights` — same rescue, same reason. */
   adoptWeights() {
-    if (adoptWeights(this.timeline)) this.commit();
+    if (this.projectLanding || this.destroyed) return;
+    if (adoptWeights(this.timeline)) this.commit({ system: true });
     else this.render();
   }
 
@@ -5024,7 +6973,7 @@ export class TimelineBody {
       // The face wears the piece's first card, so that is the pass it shows.
       compiledPrompt: () => compiledFor(this.timeline, 0, this.pieceSeed(), () => this.commitPrompt()),
       // The face wears card 1, and a `{day|night}` on it chooses as card 1.
-      varies: () => ({ seed: S.segmentSeed(segment) ?? this.pieceSeed(), card: 1 }),
+      varies: () => ({ seed: S.effectiveSegmentSeed(segment, this.pieceSeed()), card: 1 }),
       samplingWidgets: this.widgets,
       onWidgetChange: this.onWidgetChange,
       nodeId: this.nodeId,
@@ -5033,7 +6982,6 @@ export class TimelineBody {
       stage: this.stage,
       setRoute: (route) => { this.timeline.models.route = route; this.commit(); },
       preStage: this.preStage,
-      fullscreen: this.fullscreen,
       pieceView: this.pieceView(),
       // The piece's, not this shot's: the face is wearing the only card, but
       // what you save from a node is the node. Growing a second shot changes
@@ -5042,7 +6990,8 @@ export class TimelineBody {
       presetTarget: () => this.presetTarget(),
       // The piece's, for the same reason: the face is wearing the only card,
       // but what Clear empties is the node.
-      clearTool: () => [this.clearTool()],
+      nodeWorkspace: true,
+      projectTools: () => this.project?.tools,
       // One card's prompt, with the piece supplied as read-only context.
       refineTarget: () => ({
         kind: "segment",
@@ -5085,7 +7034,10 @@ export class TimelineBody {
    */
   growIntoStrip() {
     if (this.timeline.segments.length >= S.MAX_SEGMENTS) return;
-    this.timeline.segments.push(S.continuingSegment(this.timeline));
+    const owner = this.timeline, segment = S.continuingSegment(owner);
+    owner.segments.push(segment);
+    initializeSeamDefaults(owner, segment, { isCurrent: () => this.timeline === owner,
+      changed: () => this.commit() });
     this.commit();
     this.open({ edit: this.timeline.segments.length - 1 });
   }
@@ -5102,7 +7054,7 @@ export class TimelineBody {
     }).then(() => this.render());
   }
 
-  commit() {
+  commit({ system = false } = {}) {
     S.syncTimeline(this.timeline);
     S.ensureCardIds(this.timeline);
     // Removing or disabling the turbo LoRA anywhere — the global stack's
@@ -5110,16 +7062,31 @@ export class TimelineBody {
     // come back before the blob is written with `on` still in it.
     Turbo.sync(this.timeline, this.widgetIO());
     this.write(S.serializeTimeline(this.timeline));
+    this.project?.observe({ system });
     this.render();
   }
 
   /** A prompt-only change must not settle seams, pins or sampler settings. */
-  commitPrompt() {
+  commitPrompt({ operationId = null } = {}) {
     this.write(S.serializeTimeline(this.timeline));
+    const focused = document.activeElement;
+    const saved = this.project?.observe({ operationId,
+      group: !operationId && focused?.matches?.('input, textarea, [contenteditable]') ? focused : null });
     // A strip summary is read-only. The shot face's editor has already refreshed
     // its own prompt panel, and a full editor render would settle unrelated pins.
     if (this.showsStrip()) this.render();
     else this.onRender?.();
+    return saved;
+  }
+
+  /** Apply a saved render's settings to this timeline or its paired pre-stage. */
+  settingsHome() {
+    return settingsHome({
+      kind: "video",
+      nodeId: () => this.nodeId?.() ?? null,
+      target: () => this.presetTarget(),
+      io: () => this.widgetIO(),
+    });
   }
 
   /**
@@ -5153,7 +7120,7 @@ export class TimelineBody {
       capture: () => ({
         data: P.capturePiece(this.timeline, this.widgetIO()),
         cover: P.coverFromResult(this.stage?.result),
-        defaultName: (this.timeline.prompt || this.timeline.segments[0]?.prompt || "")
+        defaultName: unwrapTechniques(this.timeline.prompt || this.timeline.segments[0]?.prompt || "")
           .trim().split("\n")[0].slice(0, 48),
       }),
       apply: (body, keys, from) => {
@@ -5166,17 +7133,136 @@ export class TimelineBody {
   /** The strip, over the node. `edit` opens a card's window with it — what the
    *  face does on the way from one shot to two, so the new card is where the
    *  writing already is. */
-  open({ edit = null } = {}) {
+  openVideoPreview(action, anchor) {
+    const timeline = this.timeline;
+    const projectId = this.project?.session.current?.id;
+    const isCurrent = () => !this.destroyed && !this.projectLanding && this.timeline === timeline
+      && this.project?.session.current?.id === projectId;
+    const editFootage = () => this.open({ savedFootage: anchor });
+    if (action === "footage") {
+      editFootage();
+      return null;
+    }
+    for (const video of this.stage.root.querySelectorAll("video")) video.pause();
+    if (action === "joint") return openJointUpscale({ timeline, projectId, anchor, isCurrent,
+      onCommit: () => this.commit(), queueAction: (data, options) => this.queueVideoAction(data, options) });
+    const onEditFootage = S.pieceFamily(timeline) === "h3" ? () => {
+      close();
+      editFootage();
+    } : null;
+    const close = openTimelinePreview({ timeline, projectId, returnFocus: anchor, initialAction: action, onEditFootage, isCurrent,
+      onUseFrame: canSendPreviewFrameToPreStage(this.nodeId?.()) ? (file, valid) =>
+        sendPreviewFrameToPreStage(this.nodeId?.(), file, { isCurrent: () => isCurrent() && valid(), afterCommit: close }) : null,
+    });
+    return close;
+  }
+
+  queueVideoAction(data, options) {
+    const projectId = this.project?.session.current?.id;
+    return queueTimelineAction(this.nodeId?.(), { ...data, ...(projectId ? { project_id: projectId } : {}) }, options);
+  }
+
+  open({ edit = null, restoreScroll = null, restorePromptWorkbench = false, savedFootage = null,
+    restoreReel = null } = {}) {
+    const owner = this.timeline;
+    const projectId = this.project?.session.current?.id;
     openTimeline({
-      timeline: this.timeline,
+      timeline: owner,
+      projectId, restoreReel,
+      stageForReel: () => {
+        if (this.destroyed || this.timeline !== owner || (this.project?.session.current?.id ?? null) !== (projectId ?? null)) return null;
+        const stage = this.stage;
+        if (!stage || !["sampling", "failed"].includes(stage.state)) return null;
+        const id = stage.renderPromptId ?? stage.promptId;
+        const snapshot = this.queued.get(String(id));
+        return snapshot && this.ownsQueuedSnapshot(snapshot) ? stage : null;
+      },
+      renderFromReel: () => this.timeline === owner && !this.destroyed && this.nodeId?.() != null
+        ? queueNode(this.nodeId()) : null,
+      renderSelectionFromReel: (data, view, checkTimeline) => {
+        const nodeId = this.nodeId?.();
+        const isCurrent = () => !this.destroyed && this.timeline === owner && this.timelineView === view
+          && !!view.overlay?.isConnected && this.project?.session.current?.id === projectId
+          && this.nodeId?.() === nodeId && checkTimeline();
+        if (nodeId == null || !isCurrent()) throw new DOMException("Cancelled", "AbortError");
+        return this.queueVideoAction(data, { isCurrent });
+      },
+      selectProject: this.project ? () => this.project.manager() : null,
+      promptProject: this.project ? () => this.timeline === owner && !this.destroyed ? this.project : null : null,
+      restorePromptWorkbench,
+      onUseFrame: canSendPreviewFrameToPreStage(this.nodeId?.()) ? (file, valid) => {
+        const view = this.timelineView;
+        return sendPreviewFrameToPreStage(this.nodeId?.(), file, {
+          isCurrent: () => !this.destroyed && this.timeline === owner && this.timelineView === view
+            && !!view?.overlay?.isConnected && this.project?.session.current?.id === projectId && valid(),
+          afterCommit: () => view.close(),
+        });
+      } : null,
+      onView: view => {
+        this.timelineView = view;
+        setProjectOwner(view.overlay, this.project);
+        view.overlay.addEventListener("keydown", event => this.project?.replay(event));
+        if (Number.isFinite(restoreScroll)) requestAnimationFrame(() => {
+          if (view.overlay.isConnected) view.stripHost.scrollLeft = restoreScroll;
+        });
+        if (savedFootage) view.openSavedFootage(savedFootage);
+      },
       onCommit: () => this.commit(),
-      onPromptCommit: () => this.commitPrompt(),
+      onPromptCommit: (options) => this.commitPrompt(options),
       sections: this.sections,
+      queueAction: (data, options) => this.queueVideoAction(data, options),
       soundSnaps: this.soundSnaps,
+      seamReports: () => this.seamReportProject === (this.project?.session.current?.id ?? null) ? this.seamReports : [],
+      observeSeamReports: (listener) => {
+        this.seamReportListeners.add(listener);
+        return () => this.seamReportListeners.delete(listener);
+      },
+      observeTakes: (listener) => {
+        this.takeListeners.add(listener);
+        return () => this.takeListeners.delete(listener);
+      },
       edit,
       // Lent so a card's preset can carry the sampler row — see `Timeline.io`.
       io: () => this.widgetIO(),
+      tools: this.tools ? (options) => {
+        const owner = this.timeline;
+        if (this.destroyed) return options?.onClose?.();
+        this.tools({
+          ...options,
+          onReturn: () => {
+            if (!this.destroyed && this.timeline === owner) options?.onReturn?.();
+            else options?.onClose?.();
+          },
+        });
+      } : null,
     });
+  }
+
+  async receiveSeamReports(reported, { promptId, prompt = null } = {}) {
+    if (this.destroyed || promptId == null) return;
+    const key = String(promptId);
+    const arrival = ++this.seamReportSequence;
+    const snapshot = this.queued.get(key) ?? await this.queuedSnapshot(key, prompt);
+    if (!this.ownsQueuedSnapshot(snapshot)
+        || (this.seamReportPrompt !== key && arrival < this.seamReportArrival)) return;
+    this.seamReportArrival = Math.max(arrival, this.seamReportArrival);
+    if (key !== this.seamReportPrompt) {
+      this.seamReports = [];
+      this.seamReportPrompt = key;
+      this.seamReportProject = snapshot.projectId ?? null;
+    }
+    if (!reported.length) {
+      for (const listener of this.seamReportListeners) listener();
+      return;
+    }
+    const live = new Set(this.timeline.segments.map((card) => card.card_id));
+    const rows = new Map(this.seamReports.map((row) => [row.card_id, row]));
+    for (const row of reported) {
+      const card = Number.isInteger(row?.segment) && row.segment > 0 ? snapshot.ids[row.segment - 1] : null;
+      if (card && live.has(card)) rows.set(card, { ...row, card_id: card });
+    }
+    this.seamReports = [...rows.values()].sort((a, b) => a.segment - b.segment);
+    for (const listener of this.seamReportListeners) listener();
   }
 
   value(name, fallback) {
@@ -5213,6 +7299,7 @@ export class TimelineBody {
    *  there. `blobIO` does not redraw on write; this body does. */
   set(name, value) {
     this.widgetIO().set(name, value);
+    this.project?.observe();
     this.render();
   }
 
@@ -5220,13 +7307,26 @@ export class TimelineBody {
     // One shot wears its own editor; anything more wears the strip's summary.
     // Which of them, on every render, off `loneShot` — there is no mode stored
     // anywhere and nothing to get out of step with the piece.
-    if (!this.showsStrip()) {
+    this.root.classList.toggle("mmc-project-home", Boolean(this.projectLanding));
+    if (this.projectLanding) {
+      this.root.classList.remove("hosting");
+      this.nodeSummaryFit?.disconnect();
+      const landing = this.project?.landing;
+      if (landing && this.root.firstChild !== landing) this.root.replaceChildren(landing);
+      this.onRender?.();
+      return;
+    }
+    const strip = this.showsStrip();
+    this.project?.setWorkspaceKind(strip ? "Strip" : "Shot");
+    if (!strip) {
       const editor = this.faceBody();
       editor.render();
       // The editor's root *is* the body here — it brings its own rail, panel
       // and sampler row, and its `growShot` puts the next shot in the tail of
       // the pill row.
-      if (this.root.firstChild !== editor.root) this.root.replaceChildren(editor.root);
+      if (this.root.lastChild !== editor.root || (this.project && this.root.firstChild !== this.project.strip)) {
+        this.root.replaceChildren(...(this.project ? [this.project.strip] : []), editor.root);
+      }
       // The editor's root is a body in its own right, padding and all. Hosting
       // it inside another one would inset the face twice — which is a narrower
       // face than the strip's on a node of the same width, and it showed as the
@@ -5242,7 +7342,7 @@ export class TimelineBody {
     this.dropFaceEditor();
     // Same order as the Creator: the rail, what you are asking for, then how it
     // is run. The picture is beside the node, in the satellite.
-    this.root.replaceChildren(this.renderRail(), this.renderPanel(),
+    this.root.replaceChildren(...(this.project ? [this.project.strip] : []), this.renderRail(), this.renderPanel(),
                               // Wrapped rather than mounted bare: the fullscreen shell folds
                               // the sampler away in its simple view by this class, and a bar
                               // parented straight to the root gave it nothing to fold.
@@ -5267,62 +7367,16 @@ export class TimelineBody {
     return { width, height, seconds: S.timelineSeconds(this.timeline) };
   }
 
-  /**
-   * The Creator's rail, on the Timeline node.
-   *
-   * The same two clusters and the same reading: everything on the left acts on
-   * this piece, the pair on the right belongs to the machine. What differs is
-   * only what "a reference" means here — a Timeline has no single generation to
-   * attach one to, so the three add tools fill the *piece's* reference pool,
-   * the one the modal's shelf shows. A pool asset rides into exactly the
-   * segments whose text cites its @handle, so attaching one here is the first
-   * half of the job and the citation is the second; the tools say so rather
-   * than leaving a file attached to nothing with no hint of what is missing.
-   *
-   * The LoRA tool manages the timeline's own stack, which is patched onto every
-   * segment — the same stack the modal's LoRAs pill opens.
-   */
+  /** Project workspace tools. */
   renderRail() {
     const tool = (label, iconName, title, onclick, props = {}) =>
       el("button", { class: "mmc-tool", title, onclick, ...props },
          [el("span", { class: "mmc-tool-icon" }, [icon(iconName)]), el("span", { text: t(label) })]);
 
-    // The pool is references, so it is gone on a family that reads none — see
-    // `CreatorEditor.renderRail` for why gone rather than greyed. The sound
-    // lane is not affected and is not here: a track is laid on the piece's
-    // clock, not attached to a shot.
-    const takesRefs = S.takesReferences(this.timeline);
 
-    return el("div", { class: "mmc-rail" }, [
+    return el("div", { class: this.project ? "mmc-rail mmc-project-rail" : "mmc-rail" }, [
       el("div", { class: "mmc-rail-group" }, [
-        // The strip face's view controls belong to the rail, not among the
-        // generation's numeric readouts. The same callbacks and capability
-        // gates as their former pills, dressed as the surrounding tools.
-        ...(this.fullscreen ? [tool("Fullscreen", "expand",
-          t("Draw this piece over the whole window. The node stays in the graph "
-            + "and is queued exactly as it is now; Escape brings you back."),
-          () => this.fullscreen(), { class: "mmc-tool mmc-tool-expand" }),
-          el("span", { class: "mmc-tool-view-divider", "aria-hidden": "true" })] : []),
-        // Per kind — see `CreatorEditor.renderRail`. A family whose references
-        // are a sheet of stills offers the image tool alone.
-        ...(takesRefs ? [["image", "Add image", "image"], ["video", "Add video", "video"],
-                         ["audio", "Add audio", "audio"]]
-                          .filter(([kind]) => S.takesKind(this.timeline, kind))
-                      : []).map(([kind, label, iconName]) =>
-          tool(label, iconName,
-               t("Attach a {kind} to the whole piece. Cite its @handle in a segment's "
-               + "prompt — or in the global one, for every segment — to use it there.",
-                 { kind: t(kind) }),
-               () => this.addPoolAssets(kind))),
-        tool("Add LoRA", "effect",
-             t("Manage the LoRAs patched onto every segment of this timeline"),
-             () => this.manageLoras()),
-        // End of the cluster, and the end of the piece: everything above it
-        // adds to the scene, and this is the one that takes the scene back.
-        this.clearTool(),
         ...(this.preStage ? [this.renderPreStageTool()] : []),
-        ...(this.tools ? [tool("Tools", "panel", t("Tools"),
-          () => this.tools(), { class: "mmc-tool mmc-tool-expand mmc-tool-tools" })] : []),
       ]),
       el("div", { class: "mmc-rail-group" }, [
         tool("Presets", "star",
@@ -5332,81 +7386,20 @@ export class TimelineBody {
              t("Browse, organize and attach finished renders and pre-stage stills"),
              () => openPicker({
                kinds: ["renders"], kind: "renders", viewOnly: true,
+               home: this.settingsHome(),
                capacity: () => ({ used: 0, max: 0, filesLeft: 0 }),
              })),
+        outputButton(true),
         tool("Settings", "gear",
              t("Preferences for this ComfyUI — output quality. Not saved into the workflow."),
              // Re-rendered on close: the page can change what the sampler row
              // draws (the shift pills' visibility), and Done should look done.
              () => openSettings().then(() => this.render())),
       ]),
+      ...(this.project ? [this.project.tools] : []),
     ]);
   }
 
-  /**
-   * Start the next scene: empty what was written, keep the machine.
-   *
-   * Built here for both faces — the strip's rail draws it directly, and the
-   * lone shot's is handed the same factory — because what it empties is the
-   * piece either way, and the shot editor holds one card of one.
-   */
-  clearTool() {
-    return clearButton({
-      written: S.pieceWritten(this.timeline),
-      // Nothing else to do about the hosted editor: the strip is a new array of
-      // new cards, and `faceBody` rebuilds off exactly that identity.
-      run: () => { S.clearPiece(this.timeline); this.commit(); },
-    });
-  }
-
-  /** The piece's reference pool, filled from the node body. The same entry the
-   *  modal's own "+ Add" builds — see `Timeline.addPoolAssets`, which this is
-   *  the node-side twin of. */
-  async addPoolAssets(kind) {
-    const chosen = await openPicker({
-      selectionPurpose: "timeline-node-pool-files",
-      kinds: [kind, "renders", "refmods"],
-      kind,
-      referenceOptions: {},
-      capacity: () => ({ used: 0, max: S.refCaps(this.timeline).files, filesLeft: S.refCaps(this.timeline).files }),
-      // `sheet` off, as on the modal's pool picker: the pool serves many
-      // segments, so loose pictures stay loose and Connect builds a sheet.
-      ...(kind === "image" && S.plateSpec(this.timeline, this.frame())
-        ? { plate: { ...S.plateSpec(this.timeline, this.frame()), sheet: false } } : {}),
-    });
-    if (!chosen?.length) return;
-    for (const picked of chosen) {
-      // As on the modal's own "+ Add": a sheet is one pool reference, numbered
-      // the pool's way. See `Timeline.addPoolAssets`.
-      if (picked.plate) {
-        this.timeline.assets.push(S.plateEntry(
-          picked, S.takenHandles(this.timeline), { plate: "ref", panel: "ref" }));
-        continue;
-      }
-      const entry = {
-        handle: S.nextPoolHandle(this.timeline),
-        kind: picked.kind,
-        role: "reference",
-        filename: picked.path,
-        ref_size: picked.ref_size ?? "max",
-      };
-      if (picked.kind === "video") entry.track = S.trackFor(picked);
-      if (picked.takes) entry.takes = S.takes({ ...entry, takes: picked.takes });
-      if (picked.trim) entry.trim = picked.trim;
-      if (picked.crop) entry.crop = picked.crop;
-      this.timeline.assets.push(entry);
-    }
-    this.commit();
-  }
-
-  async manageLoras(entry = null) {
-    await openLoras({
-      ...globalLoraOptions(this.timeline),
-      reveal: entry?.name ?? null,
-      onChange: () => this.commit(),
-    });
-    this.commit();
-  }
 
   renderPanel() {
     const segments = this.timeline.segments;
@@ -5415,12 +7408,9 @@ export class TimelineBody {
     probeAspectSizes(this.timeline, () => this.render());
     const { width, height, ratio, fromInput } = timelineGeometry(this.timeline);
     const rules = rulesFor(S.pieceFamily(this.timeline));
-    const prompt = (this.timeline.prompt || "").trim();
+    const prompt = unwrapTechniques(this.timeline.refined?.technique_source_prompt === true
+      ? originalTranslationSource(this.timeline, "prompt") : this.timeline.prompt).trim();
     const globalLoras = S.activeGlobalLoras(this.timeline);
-    const audio = [
-      ...(this.timeline.soundscape?.trim() ? [t("soundscape")] : []),
-      ...(this.timeline.music?.trim() ? [t("music")] : []),
-    ];
 
     this.summaryStats = timelineSummary(this.timeline);
     this.summaryStats.classList.add("mmc-tl-node-stats");
@@ -5493,22 +7483,6 @@ export class TimelineBody {
           // open two things to identify.
           el("span", { class: "mmc-pill-sub", text: globalLoras.map(loraBase).join(", ") }),
         ])] : []),
-        // Only when there are any, like the LoRAs: the modal introduces the
-        // feature, the node only reports what this timeline uses.
-        ...(this.timeline.assets?.length ? [el("span", {
-          class: "mmc-pill mmc-pill-static",
-          title: t("References attached to the piece itself, cited by @handle from "
-               + "the segments where they appear."),
-        }, [
-          icon("image", 16),
-          el("span", { text: t(this.timeline.assets.length === 1
-            ? "{count} piece ref" : "{count} piece refs",
-            { count: this.timeline.assets.length }) }),
-        ])] : []),
-        ...(audio.length ? [el("span", {
-          class: "mmc-pill mmc-pill-static",
-          title: t("The Context-IR audio fields this timeline sets for every segment."),
-        }, [icon("audio", 16), el("span", { text: audio.join(" · ") })])] : []),
         ...(this.pieceView() ? [this.renderPieceViewPill()] : this.renderHeldPieceViewPill()),
       ]),
     ]);
@@ -5585,20 +7559,6 @@ export class TimelineBody {
   }
 
   /**
-   * Shot one, started if the strip is empty. A file handed to this node from
-   * outside lands on the first card, and a piece whose cards were all deleted
-   * still takes it — onto a new shot, which is what attaching it there asks for.
-   */
-  firstShot() {
-    if (!this.timeline.segments.length) {
-      this.timeline.segments.push(S.emptySegment());
-      S.syncTimeline(this.timeline);
-      S.ensureCardIds(this.timeline);
-    }
-    return this.timeline.segments[0];
-  }
-
-  /**
    * A finished pre-stage still, pushed into the timeline by the neighbour's
    * result chips. The roles land where one pass would put them — a start frame
    * opens shot 1, an end frame closes the last shot, a reference joins shot 1 —
@@ -5644,7 +7604,10 @@ export class TimelineBody {
    */
   firstShot() {
     if (!this.timeline.segments.length) {
-      this.timeline.segments.push(S.emptySegment());
+      const owner = this.timeline, segment = S.emptySegment();
+      owner.segments.push(segment);
+      initializeSeamDefaults(owner, segment, { isCurrent: () => this.timeline === owner,
+        changed: () => this.commit() });
       S.syncTimeline(this.timeline);
       S.ensureCardIds(this.timeline);
     }

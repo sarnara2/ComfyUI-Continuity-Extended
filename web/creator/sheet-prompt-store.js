@@ -1,5 +1,5 @@
 // Personal sheet phrases live outside workflows and generation settings.
-import { api } from "../../../scripts/api.js";
+import { userData } from "./userdata.js";
 
 export const SHEET_PROMPT_FILE = "continuity.sheet-prompt-presets.json";
 const KEY = "continuity-sheet-prompt-presets";
@@ -28,17 +28,18 @@ export async function loadSheetPromptPrefs() {
   if (loading) return loading;
   const startedAt = revision;
   loading = (async () => {
-    let raw = null;
+    let raw = null, missing = false;
     try {
       if (localStorage.getItem(PENDING)) raw = JSON.parse(localStorage.getItem(KEY) ?? "null");
     } catch { /* userdata can still load */ }
     try {
       if (!raw) {
-        const response = await api.getUserData(SHEET_PROMPT_FILE);
+        const response = await userData.getUserData(SHEET_PROMPT_FILE);
         if (response.status === 200) raw = await response.json();
+        else if (response.status === 404) missing = true;
       }
     } catch { /* browser copy also works offline */ }
-    if (!raw) {
+    if (!raw && !missing) {
       try { raw = JSON.parse(localStorage.getItem(KEY) ?? "null"); } catch { /* fresh browser */ }
     }
     // An old server response must not replace a save made while it was loading.
@@ -62,7 +63,7 @@ export function saveSheetPromptPrefs(prefs) {
   } catch { /* userdata can still save */ }
   const saved = writing.catch(() => {}).then(async () => {
     try {
-      const response = await api.storeUserData(SHEET_PROMPT_FILE, snapshot, { stringify: true });
+      const response = await userData.storeUserData(SHEET_PROMPT_FILE, snapshot, { stringify: true });
       if (response?.ok === false || response?.status >= 400) throw new Error("Sheet prompt preset save failed");
       if (ownRevision >= cacheRevision) { cache = snapshot; cacheRevision = ownRevision; }
       if (ownRevision === revision) {

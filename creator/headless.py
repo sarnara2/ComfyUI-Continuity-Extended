@@ -164,7 +164,7 @@ def throw_video(piece, family, checkpoints, names, lora=None, quality=None, merg
     return {"quality": quality, "steps": steps, "loras": sorted(set(files.values()))}
 
 
-def throw_still(piece, family, picks, names, lora=None, quality=None):
+def throw_still(piece, family, picks, names, lora=None, quality=None, *, merged=False):
     """Put an image family's turbo switch on a pre-stage `piece`, in place.
 
     The distilled checkpoint where the family has one and this machine has it
@@ -172,6 +172,10 @@ def throw_still(piece, family, picks, names, lora=None, quality=None):
     families whose switch is one.
     """
     turbo = turbo_of(family)
+    if merged and (not turbo or not turbo.get("merged")):
+        raise HeadlessError(
+            "merged: true requires a family that supports a merged checkpoint; "
+            "a separate still Turbo checkpoint is picked in its turbo_model slot.")
     if turbo is None:
         return None
     arch = piece["arch"]
@@ -179,7 +183,12 @@ def throw_still(piece, family, picks, names, lora=None, quality=None):
     steps = turbo["steps"][quality]
     block = {"on": True, "quality": quality}
     said = {"quality": quality, "steps": steps}
-    if not lora and turbo.get("checkpoint") and picks.get(TURBO_SLOT):
+    if merged:
+        if lora:
+            raise HeadlessError("turbo_lora and merged: true contradict each other.")
+        block["merged"] = True
+        said.update(merged=True, loras=[])
+    elif not lora and turbo.get("checkpoint") and picks.get(TURBO_SLOT):
         block["lora"] = None
         said["checkpoint"] = picks[TURBO_SLOT]
     elif turbo.get("lora"):

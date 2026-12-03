@@ -52,11 +52,14 @@ and are built once for the whole chain.
 
 import json
 import logging
+import math
+import re
 
 from comfy_api.latest import io
 
 from . import (compile as compiler, guide, lora, media, mux,
                outputs, settings, spill)
+from .file_identity import version_for_file
 
 def announce(unique_id, progress):
     """Broadcast which segment is being built, keyed to the emitting node.
@@ -71,7 +74,9 @@ def announce(unique_id, progress):
     a multi-shot LTX strip failed on its first segment.
     """
     from server import PromptServer
+    from . import model_loading
 
+    model_loading.mark_execution_started(progress.get("index"))
     server = getattr(PromptServer, "instance", None)
     if server is not None:
         server.send_sync("mmc_segment", {"node": unique_id, **progress})
@@ -100,14 +105,12 @@ def _parse(data):
 
 
 def stamps(data):
-    """Mtimes of every file any segment names, for `fingerprint_inputs`."""
-    import os
-
+    """Revisions of the files the timeline or its segments will actually open."""
     out = []
 
     def stamp(path_of, item, key):
         try:
-            out.append(os.path.getmtime(path_of(item.get(key, ""))))
+            out.append(version_for_file(path_of(item.get(key, ""))))
         except Exception:
             out.append(None)
 
@@ -267,10 +270,16 @@ class MiniMaxH3Reel(io.ComfyNode):
                 # a supplied clip this one runs into. Optional so a pass with no
                 # blend on it has the node inputs — and the cache key — it had
                 # before either could happen.
-                io.Int.Input("head", default=0, min=0, max=64, optional=True),
-                io.Int.Input("tail", default=0, min=0, max=64, optional=True),
+                io.Int.Input("head", default=0, min=0, max=73, optional=True),
+                io.Int.Input("tail", default=0, min=0, max=73, optional=True),
                 io.Custom(REEL_TYPE).Input("reel", optional=True,
                     tooltip="The passes in front of this one. Absent on the first."),
+                io.String.Input("card_frames", optional=True,
+                    tooltip="Frame counts for a continuous render's card takes."),
+                io.Int.Input("preview_frames", min=1, optional=True,
+                    tooltip="Maximum frames to show in a continuous render preview."),
+                io.Custom(PASS_TYPE).Input("overlap_source", optional=True),
+                io.Latent.Input("overlap_latent", optional=True),
             ],
             outputs=[io.Custom(REEL_TYPE).Output(display_name="reel"),
                      io.Custom(PASS_TYPE).Output(display_name="pass")],
@@ -278,12 +287,37 @@ class MiniMaxH3Reel(io.ComfyNode):
 
     @classmethod
     def execute(cls, samples, vae, audio_vae, fps, head=0, tail=0,
-                reel=None) -> io.NodeOutput:
+                reel=None, card_frames=None, preview_frames=None,
+                overlap_source=None, overlap_latent=None) -> io.NodeOutput:
         import nodes
         from comfy_extras.nodes_audio import vae_decode_audio
 
         images = nodes.VAEDecode().decode(vae, samples)[0]
         audio = vae_decode_audio(audio_vae, samples)
+        if preview_frames is not None:
+            images = images[:preview_frames]
+
+        if card_frames is not None:
+            counts = json.loads(card_frames)
+            if (head or tail or reel or not isinstance(counts, list) or not counts
+                    or any(type(count) is not int or count < 1 for count in counts)
+                    or not 0 <= images.shape[0] - sum(counts) < 17):
+                raise ValueError("The continuous render does not match its planned card frame counts.")
+            waveform = audio["waveform"].detach().cpu()
+            rate = int(audio["sample_rate"])
+            start = 0
+            parts = []
+            for count in counts:
+                stop = start + count
+                start_sample = round(start * rate / fps)
+                stop_sample = round(stop * rate / fps)
+                sound = {"sample_rate": rate, "waveform": mux._fit(
+                    waveform[..., start_sample:stop_sample], stop_sample - start_sample)}
+                part = spill.write(images[start:stop], sound, float(fps))
+                part["timeline_audio_samples"] = stop_sample - start_sample
+                parts.append({"pass": part})
+                start = stop
+            return io.NodeOutput(parts, parts[-1]["pass"])
 
         head, tail = max(0, int(head)), max(0, int(tail))
         if head or tail:
@@ -307,7 +341,14 @@ class MiniMaxH3Reel(io.ComfyNode):
             images = images[head:images.shape[0] - tail] if tail else images[head:]
             audio = {"waveform": waveform, "sample_rate": rate}
 
+        # The next seam must hear the same endpoint as the final mux.
+        count = int(round(images.shape[0] / float(fps) * int(audio["sample_rate"])))
+        audio = {**audio, "waveform": mux._fit(audio["waveform"].detach().cpu(), count)}
         written = spill.write(images, audio, float(fps))
+        proof = _seam_provenance(samples, head, overlap_source, overlap_latent,
+                                 int(written["width"]), int(written["height"]))
+        if proof:
+            written["seam_provenance"] = proof
         # Dropped before returning rather than left to the frame's teardown:
         # what this node exists to guarantee is that nothing holds a pass once
         # it is on disk, and the largest thing in this scope is that pass.
@@ -344,7 +385,7 @@ class MiniMaxH3PassFrames(io.ComfyNode):
             inputs=[
                 io.Custom(PASS_TYPE).Input("source"),
                 # A feathered seam inherits a run instead of a single frame.
-                io.Int.Input("count", default=1, min=1, max=64, optional=True),
+                io.Int.Input("count", default=1, min=1, max=73, optional=True),
                 # `spread` is a storyboard's cells: `count` frames from across
                 # the whole pass rather than off its end. Optional, so a seam's
                 # node keeps the inputs — and the cache key — it always had.
@@ -378,7 +419,7 @@ class MiniMaxH3PassAudio(io.ComfyNode):
             inputs=[
                 io.Custom(PASS_TYPE).Input("source"),
                 io.Float.Input("seconds", default=compiler.DEFAULT_AUDIO_TAIL_S,
-                               min=0.1, max=compiler.MAX_AUDIO_TAIL_S, step=0.1),
+                               min=0.001, max=compiler.MAX_AUDIO_TAIL_S, step=0.1),
             ],
             outputs=[io.Audio.Output()],
         )
@@ -509,6 +550,26 @@ class MiniMaxH3ClipReel(io.ComfyNode):
         return io.NodeOutput([*(reel or []), {"clip": spec}])
 
 
+def _read_verified_clip_pin(spec, read, size, at):
+    expected = spec.get("pin_sha256")
+    if expected is None:
+        return read(spec, size, at)
+    from .file_identity import digest_for_file
+
+    def verify():
+        try:
+            actual = digest_for_file(media.resolve(spec["filename"]))
+        except (OSError, media.MediaError) as exc:
+            raise media.MediaError("the saved clip pin source is missing or changed") from exc
+        if actual != expected:
+            raise media.MediaError("the saved clip pin source changed; choose it again")
+
+    verify()
+    value = read(spec, size, at)
+    verify()
+    return value
+
+
 class MiniMaxH3ClipFrames(io.ComfyNode):
     """The frames a seam beside a supplied clip inherits.
 
@@ -532,7 +593,7 @@ class MiniMaxH3ClipFrames(io.ComfyNode):
             is_dev_only=True,
             inputs=[
                 io.String.Input("clip_data", multiline=True),
-                io.Int.Input("count", default=1, min=1, max=64),
+                io.Int.Input("count", default=1, min=1, max=73),
                 # `spread` is a storyboard's cells — see `MiniMaxH3PassFrames`.
                 io.Combo.Input("at", options=["head", "tail", "spread"], default="tail"),
             ],
@@ -548,7 +609,8 @@ class MiniMaxH3ClipFrames(io.ComfyNode):
 
     @classmethod
     def execute(cls, clip_data, count=1, at="tail") -> io.NodeOutput:
-        return io.NodeOutput(media.clip_frames(_parse(clip_data), int(count), at))
+        return io.NodeOutput(_read_verified_clip_pin(_parse(clip_data), media.clip_frames,
+                                                     int(count), at))
 
 
 class MiniMaxH3ClipAudio(io.ComfyNode):
@@ -565,7 +627,7 @@ class MiniMaxH3ClipAudio(io.ComfyNode):
             inputs=[
                 io.String.Input("clip_data", multiline=True),
                 io.Float.Input("seconds", default=compiler.DEFAULT_AUDIO_TAIL_S,
-                               min=0.1, max=compiler.MAX_AUDIO_TAIL_S, step=0.1),
+                               min=0.001, max=compiler.MAX_AUDIO_TAIL_S, step=0.1),
                 io.Combo.Input("at", options=["head", "tail"], default="tail"),
             ],
             outputs=[io.Audio.Output()],
@@ -581,7 +643,8 @@ class MiniMaxH3ClipAudio(io.ComfyNode):
     @classmethod
     def execute(cls, clip_data, seconds=compiler.DEFAULT_AUDIO_TAIL_S,
                 at="tail") -> io.NodeOutput:
-        return io.NodeOutput(media.clip_audio(_parse(clip_data), float(seconds), at))
+        return io.NodeOutput(_read_verified_clip_pin(_parse(clip_data), media.clip_audio,
+                                                     float(seconds), at))
 
 
 # How many sources one sheet can draw on — `compile.STORYBOARD_CELLS`, since a
@@ -694,7 +757,7 @@ class ContinuityGuideFrames(io.ComfyNode):
 
     @classmethod
     def fingerprint_inputs(cls, filename, **kwargs):
-        # The file's mtime beside its name, for `stamps`' reason: re-tracing a
+        # The file's version beside its name, for `stamps`' reason: re-tracing a
         # guide over the same filename has to re-render the passes aimed at it,
         # and the name alone would be a cache hit on the drawing that is gone.
         return (filename, stamps({"assets": [{"filename": filename}]}))
@@ -708,6 +771,100 @@ class ContinuityGuideFrames(io.ComfyNode):
             crop=guide.parse_crop(crop)))
 
 
+def _take_part_id(source):
+    # Spill and rewrite assign a new UUID to the frames file. Both the take
+    # and the whole render see this ID without sharing a writer or filename.
+    match = re.search(r"(?:^|[\\/])([0-9a-f]{32})\.frames\Z", str(source.get("frames_path", "")))
+    return match[1] if match else None
+
+
+def _seam_provenance(samples, head, source, source_latent, width, height):
+    """Record the operations that reached these decoded frames."""
+    proof = {}
+    if samples.get("continuity_join_match_applied") is True:
+        proof["join_match"] = "applied"
+    if source is not None and source_latent is not None and head > 1:
+        import torch
+
+        from .families.h3 import encode
+
+        part = _take_part_id(source)
+        if (part and int(source["frames"]) >= head
+                and (int(source["width"]), int(source["height"])) == (width, height)):
+            # The sampler can fall back from a masked road to guides, or
+            # temporarily alter its prompt context for Geiru. Only the final
+            # latent slice, after any restoration, can prove this overlap.
+            run = encode._context_run(source_latent["samples"], head, width, height)
+            if run is not None:
+                delivered = encode._video(samples["samples"])[:, :, :run.shape[2]]
+                if torch.equal(delivered, run.to(device=delivered.device, dtype=delivered.dtype)):
+                    proof["native"] = {"parent_part": part, "overlap_frames": head}
+    return {"version": 1, **proof} if proof else None
+
+
+def _take_preview_tags(source, enabled):
+    part_id = _take_part_id(source) if enabled else None
+    if not enabled:
+        return {}
+    metadata = {"mmc_applied_passes": _applied_passes(source)}
+    if part_id:
+        metadata["mmc_take_part"] = part_id
+        if proof := source.get("seam_provenance"):
+            metadata["mmc_seam_provenance"] = proof
+    return {"metadata": metadata}
+
+
+def _save_joint_take(path, source, samples, positive, negative, data, parent=None):
+    if samples is None or not data:
+        return
+    try:
+        from . import joint_takes
+
+        joint_takes.save(path, samples, positive, negative, data,
+                         outputs.directory(), source, part_id=_take_part_id(source),
+                         parent_part=_take_part_id(parent) if parent else None)
+    except Exception as exc:  # An optional companion must not discard a finished take.
+        logging.warning("[Continuity] Joint upscale cache could not be saved: %s", exc)
+
+
+def _joint_take_inputs():
+    return [io.Latent.Input("joint_samples", optional=True),
+            io.Conditioning.Input("joint_positive", optional=True),
+            io.Conditioning.Input("joint_negative", optional=True),
+            io.String.Input("joint_data", default="", optional=True)]
+
+
+def _applied_passes(source):
+    flags = source.get("applied_passes") or {}
+    return {key: True for key in ("motion_fix", "face") if flags.get(key) is True}
+
+
+def _whole_preview_parts(reel):
+    parts = []
+    for part in reel:
+        if not mux.is_clip(part):
+            part_id = _take_part_id(part["pass"])
+            if part_id is None:
+                return None
+            parts.append({"part": part_id})
+            continue
+        spec = part["clip"]
+        name, start, duration = spec.get("name"), spec.get("start"), spec.get("duration")
+        if (not isinstance(name, str) or not name.strip()
+                or not all(type(value) in (int, float) and math.isfinite(value) for value in (start, duration))
+                or start < 0 or duration <= 0):
+            return None
+        row = {"file": name, "start": start, "duration": duration,
+               "crop": spec.get("crop") or None, "sound": bool(spec.get("sound"))}
+        if spec.get("mix"):
+            keys = ("filename", "at", "frames", "in_s", "seconds")
+            if any(not all(key in block for key in keys) for block in spec["mix"]):
+                return None
+            row["mix"] = [{key: block[key] for key in keys} for block in spec["mix"]]
+        parts.append(row)
+    return {"version": 1, "parts": parts} if parts else None
+
+
 def reported_take(part, card, filename, subfolder, fps, seed):
     """One take, as the strip reads it back: which card, and what the file is.
 
@@ -715,17 +872,22 @@ def reported_take(part, card, filename, subfolder, fps, seed):
     because the file is not open here and the count is what it was written
     from — the same number, arrived at without a probe.
     """
+    from . import model_loading
+
     spec = part["pass"]
     return {
         "segment": card,
         "filename": filename,
         "subfolder": subfolder,
         "type": "output",
+        "continuity_output": True,
         "duration_s": round(int(spec["frames"]) / float(fps), 6),
         "width": int(spec["width"]),
         "height": int(spec["height"]),
         "has_audio": "audio_path" in spec,
         "seed": seed,
+        "applied_passes": _applied_passes(spec),
+        **model_loading.card_sampling(card),
     }
 
 
@@ -773,31 +935,123 @@ class ContinuityTake(io.ComfyNode):
                              min=settings.MIN_CRF, max=settings.MAX_CRF),
                 io.Int.Input("card", default=1, min=1, max=9999),
                 io.Int.Input("seed", default=0, min=0, max=0xffffffffffffffff),
+                # Only emitted for native H3 takes when a Clown seam is in
+                # play. Old/off graphs retain exactly their original inputs.
+                io.Latent.Input("take_samples", optional=True),
+                io.String.Input("take_latent_data", default="", optional=True),
+                *_joint_take_inputs(),
+                io.Custom(PASS_TYPE).Input("joint_parent", optional=True),
+                io.String.Input("pin_lineage", default="", optional=True),
+                io.String.Input("model_prompt", default="", optional=True),
             ],
             # Never wired to anything: `core.emit.expanded` exports it so the
             # node that expanded this graph waits for the file (#97).
             outputs=[io.Boolean.Output("done")],
+            hidden=[io.Hidden.prompt, io.Hidden.unique_id, io.Hidden.dynprompt],
         )
 
     @classmethod
-    def execute(cls, source, fps, filename_prefix, crf, card, seed) -> io.NodeOutput:
+    def fingerprint_inputs(cls, filename_prefix, **kwargs):
+        if filename_prefix.startswith(outputs.project_video_outputs.PREFIX):
+            return outputs.project_video_outputs.worker_scope()
+        return None
+
+    @classmethod
+    def execute(cls, source, fps, filename_prefix, crf, card, seed,
+                take_samples=None, take_latent_data="", joint_samples=None,
+                joint_positive=None, joint_negative=None, joint_data="",
+                joint_parent=None, pin_lineage="", model_prompt="") -> io.NodeOutput:
         import os
 
-        import folder_paths
+        from comfy.cli_args import args
 
-        directory, name, counter, subfolder, _ = folder_paths.get_save_image_path(
-            outputs.takes(filename_prefix), folder_paths.get_output_directory(),
+        directory, name, counter, subfolder, _ = outputs.save_path(
+            outputs.takes(filename_prefix),
             int(source["width"]), int(source["height"]))
         filename = f"{name}_{counter:05}_s{int(card):02}.mp4"
+        path = os.path.join(directory, filename)
+        from . import card_take_metadata, model_loading
+
+        lineage = _parse(pin_lineage) if pin_lineage else None
+        tags = _take_preview_tags(source, not args.disable_metadata)
+        identity = (card_take_metadata.for_pass(card_take_metadata.submitted_passes(cls.hidden), int(card))
+                    if not args.disable_metadata else {})
+        if identity:
+            tags.setdefault("metadata", {}).update(identity)
+        timing, prompt_id = model_loading.take_execution(int(card))
+        details = card_take_metadata.take_details(model_prompt if not args.disable_metadata else None, timing)
+        if not args.disable_metadata:
+            tags.setdefault("metadata", {})[card_take_metadata.DETAILS_TAG] = details
+        if lineage and not args.disable_metadata:
+            tags.setdefault("metadata", {})["mmc_pin_lineage"] = lineage
         try:
-            mux.write(os.path.join(directory, filename), [{"pass": source}],
-                      fps=float(fps), crf=int(crf))
+            mux.write(path, [{"pass": source}], fps=float(fps), crf=int(crf), **tags)
         except Exception as exc:      # noqa: BLE001 - see the docstring
             logging.warning("MiniMax: could not write the take for segment "
                             "%s: %s", card, exc)
             return io.NodeOutput(True, ui={})
-        return io.NodeOutput(True, ui={"mmc_takes": [reported_take(
-            {"pass": source}, int(card), filename, subfolder, fps, int(seed))]})
+        if take_samples is not None and take_latent_data:
+            # A snapshot is optional acceleration/provenance, never grounds
+            # for discarding a successfully written take.
+            try:
+                from . import take_latents
+
+                take_latents.save(path, take_samples, _parse(take_latent_data),
+                                  outputs.directory(), source)
+            except Exception as exc:  # noqa: BLE001 - preserve the usable take
+                logging.warning("[MiniMax] Clown: native snapshot unavailable for "
+                                "segment %s; delivered pixels remain usable: %s", card, exc)
+        _save_joint_take(path, source, joint_samples, joint_positive, joint_negative,
+                         joint_data, joint_parent)
+        take = {**reported_take({"pass": source}, int(card), filename, subfolder, fps, int(seed)),
+                **card_take_metadata.receipt(identity), **details}
+        if lineage:
+            take["pin_lineage"] = lineage
+        from .card_take_history import record_output
+        record_output(cls.hidden, [take], prompt_id=prompt_id)
+        return io.NodeOutput(True, ui={"mmc_takes": [{k: v for k, v in take.items() if k != "model_prompt"}]})
+
+
+class ContinuityClownSource(io.ComfyNode):
+    """A compact, identity-checked baseline/tail for an optional Clown seam."""
+
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="ContinuityClownSource", display_name="Continuity Clown Source",
+            category="Continuity/internal", is_dev_only=True,
+            description="Loads a take's native Clown snapshot or reconstructs bounded delivered windows.",
+            inputs=[io.Vae.Input("vae"), io.String.Input("source_data", multiline=True),
+                    io.Custom(PASS_TYPE).Input("source", optional=True),
+                    io.Latent.Input("samples", optional=True),
+                    io.String.Input("clip_data", default="", optional=True)],
+            outputs=[io.Latent.Output(display_name="baseline"),
+                     io.Latent.Output(display_name="context")])
+
+    @classmethod
+    def fingerprint_inputs(cls, source_data, clip_data="", **kwargs):
+        if not clip_data:
+            return source_data
+        import os
+        from . import take_latents
+        try:
+            spec = _parse(clip_data)
+            path = media.resolve(spec["filename"])
+            sidecar = path + take_latents.SUFFIX
+            stamp = version_for_file(sidecar) if os.path.isfile(sidecar) else None
+            return source_data, clip_data, media.stamp(spec["filename"]), stamp
+        except (OSError, ValueError, KeyError):
+            return float("nan")
+
+    @classmethod
+    def execute(cls, vae, source_data, source=None, samples=None,
+                clip_data="") -> io.NodeOutput:
+        from . import take_latents
+
+        baseline, context = take_latents.materialize(
+            vae, _parse(source_data), source=source, samples=samples,
+            clip_data=_parse(clip_data) if clip_data else None)
+        return io.NodeOutput(baseline, context)
 
 
 class MiniMaxH3Save(io.ComfyNode):
@@ -827,7 +1081,7 @@ class MiniMaxH3Save(io.ComfyNode):
             node_id="MiniMaxH3Save",
             display_name="Continuity Save",
             category="Continuity/internal",
-            description="Writes a render's passes into one file under output/.",
+            description="Writes a render's passes into one file in Continuity's output folder.",
             is_dev_only=True,
             is_output_node=True,
             inputs=[
@@ -844,6 +1098,8 @@ class MiniMaxH3Save(io.ComfyNode):
                 # Which card each part of the reel is and what seed it ran on,
                 # or empty on a render with nothing to keep. See `_takes`.
                 io.String.Input("takes", default="", optional=True),
+                io.Boolean.Input("whole_piece", default=False, optional=True),
+                *_joint_take_inputs(),
             ],
             # Never wired to anything: `core.emit.expanded` exports it so the
             # node that expanded this graph waits for the file (#97).
@@ -852,36 +1108,82 @@ class MiniMaxH3Save(io.ComfyNode):
         )
 
     @classmethod
+    def fingerprint_inputs(cls, filename_prefix, **kwargs):
+        if filename_prefix.startswith(outputs.project_video_outputs.PREFIX):
+            return outputs.project_video_outputs.worker_scope()
+        return None
+
+    @classmethod
     def execute(cls, reel, fps, filename_prefix,
-                crf=settings.DEFAULT_CRF, takes="") -> io.NodeOutput:
+                crf=settings.DEFAULT_CRF, takes="", joint_samples=None,
+                joint_positive=None, joint_negative=None, joint_data="", whole_piece=False) -> io.NodeOutput:
         import os
 
-        import folder_paths
         from comfy.cli_args import args
+        from . import card_take_metadata, model_loading, project_last_video
+
+        measured = model_loading.current(final=True)
+        selected_render = project_last_video.selected_render(cls.hidden)
 
         width, height = mux.reel_geometry(reel)
-        directory, name, counter, subfolder, _ = folder_paths.get_save_image_path(
-            filename_prefix, folder_paths.get_output_directory(), width, height)
+        directory, name, counter, subfolder, _ = outputs.save_path(filename_prefix, width, height)
 
         # The workflow, so a render dropped back onto the canvas rebuilds the node
         # that made it. Same two hidden fields core's savers write, and skipped
         # under --disable-metadata for the same reason.
         metadata = None
+        plan = cls._takes_plan(takes)
+        submission = None
+        sole_identity = {}
+        sole_details = {}
+        generated = [int(number) for index, number in enumerate(plan.get("cards") or [])
+                     if index < len(reel) and not mux.is_clip(reel[index])]
+        timing_by_card = {card: model_loading.take_execution(card, single=len(generated) == 1)[0]
+                          for card in generated}
         if not args.disable_metadata:
             from . import neuraltwin
 
             collected = dict(cls.hidden.extra_pnginfo or {})
             collected.pop(neuraltwin.PRODUCER_KEY, None)
+            collected.pop(card_take_metadata.TAG, None)
+            collected.pop(card_take_metadata.DETAILS_TAG, None)
+            collected.pop("mmc_whole_parts", None)
+            collected.pop("mmc_take_part", None)
+            collected.pop("mmc_seam_provenance", None)
+            collected.pop("mmc_model_loading", None)
+            collected.pop("mmc_sampling_progress", None)
+            collected.pop("mmc_applied_passes", None)
+            if measured is not None:
+                collected["mmc_model_loading"] = measured
             if cls.hidden.prompt is not None:
-                collected["prompt"] = cls.hidden.prompt
+                collected["prompt"] = project_last_video.without_ticket(cls.hidden.prompt)
             producer = neuraltwin.producer_metadata(cls.hidden)
             if producer is not None:
                 collected[neuraltwin.PRODUCER_KEY] = producer
+            parts = _whole_preview_parts(reel)
+            if parts is not None:
+                if not selected_render:
+                    collected["mmc_whole_parts"] = parts
+                rows = parts["parts"]
+                if len(rows) == 1 and "part" in rows[0]:
+                    collected.update(_take_preview_tags(reel[0]["pass"], True)["metadata"])
+            if plan.get("cards"):
+                submission = card_take_metadata.submitted_passes(cls.hidden)
+                if len(reel) == 1 and not mux.is_clip(reel[0]):
+                    card = int(plan["cards"][0])
+                    sole_identity = card_take_metadata.for_pass(submission, card)
+                    collected.update(sole_identity)
+                    sole_details = card_take_metadata.take_details(next(iter(plan.get("prompts") or []), None),
+                                                                   timing_by_card.get(card))
+                    collected[card_take_metadata.DETAILS_TAG] = sole_details
             metadata = collected or None
 
         filename = f"{name}_{counter:05}_.mp4"
-        mux.write(os.path.join(directory, filename), reel,
-                  fps=float(fps), crf=int(crf), metadata=metadata)
+        path = os.path.join(directory, filename)
+        mux.write(path, reel, fps=float(fps), crf=int(crf), metadata=metadata)
+        if len(reel) == 1 and not mux.is_clip(reel[0]):
+            _save_joint_take(path, reel[0]["pass"], joint_samples,
+                             joint_positive, joint_negative, joint_data)
 
         # Not `ui.PreviewVideo`: that reports under "images", the key the stock
         # frontend preview keys on — and with the caller's id stamped on this
@@ -889,16 +1191,43 @@ class MiniMaxH3Save(io.ComfyNode):
         # stage already showing the same clip. A key core does not know keeps
         # the report and loses the widget; stage.js reads it by name.
         report = {"mmc_video": [
-            {"filename": filename, "subfolder": subfolder, "type": "output"},
+            {"filename": filename, "subfolder": subfolder, "type": "output", "continuity_output": True,
+             **card_take_metadata.receipt(sole_identity)},
         ]}
+        from . import project_covers
+        if not selected_render and (receipt := project_covers.note_saved(cls.hidden, report["mmc_video"], "video")):
+            report["mmc_project_covers"] = receipt
+        if measured is not None:
+            report["mmc_model_loading"] = [measured]
+            if measured.get("sampling") is not None:
+                report["mmc_sampling_progress"] = [measured["sampling"]]
         kept = cls._takes(reel, takes, filename_prefix, fps, crf,
-                          piece=(filename, subfolder))
+                          piece=(filename, subfolder), preview_tags=not args.disable_metadata,
+                          submission=submission, sole_identity=sole_identity, plan=plan,
+                          sole_details=sole_details, timing_by_card=timing_by_card)
         if kept:
-            report["mmc_takes"] = kept
+            report["mmc_takes"] = [{k: v for k, v in take.items() if k != "model_prompt"} for take in kept]
+        finished = model_loading.finish_output()
+        if finished is not None:
+            report["mmc_finishing_progress"] = [finished]
+        from .card_take_history import record_output
+        timing, prompt_id = model_loading.take_execution()
+        record_output(cls.hidden, kept, report["mmc_video"][0] if whole_piece and not selected_render else None,
+                      prompt_id=prompt_id, whole_render_ms=timing.get("whole_render_ms"))
+        project_last_video.note_saved(cls.hidden, report["mmc_video"][0], path)
         return io.NodeOutput(True, ui=report)
 
+    @staticmethod
+    def _takes_plan(takes):
+        try:
+            plan = json.loads(takes) if takes else None
+        except json.JSONDecodeError:
+            return {}
+        return plan if isinstance(plan, dict) else {}
+
     @classmethod
-    def _takes(cls, reel, takes, filename_prefix, fps, crf, piece=None):
+    def _takes(cls, reel, takes, filename_prefix, fps, crf, piece=None, preview_tags=False,
+               *, submission=None, sole_identity=None, plan=None, sole_details=None, timing_by_card=None):
         """Every generated pass, written out again as a file of its own.
 
         What a take is for: a piece is built a pass at a time, and a card whose
@@ -918,25 +1247,22 @@ class MiniMaxH3Save(io.ComfyNode):
         shot a pass at a time starts in — one card, generated whole — and
         without it the first card came back with nothing to keep.
 
-        No metadata: the workflow rides in the piece's own container, and a take
-        is a working file rather than something to drop back on a canvas.
+        The workflow rides in the piece's own container. Individual takes
+        carry their small card identity alongside their existing preview tags.
         Failures are reported and swallowed for the same reason — the render is
         already on disk, and losing the piece over a take that could not be
         written would be the wrong trade entirely.
         """
         import os
 
-        import folder_paths
+        from . import card_take_metadata
 
-        try:
-            plan = json.loads(takes) if takes else None
-        except json.JSONDecodeError:
-            plan = None
-        if not plan:
-            return []
-
+        if plan is None:
+            plan = cls._takes_plan(takes)
         cards = plan.get("cards") or []
         seeds = plan.get("seeds") or []
+        prompts = plan.get("prompts") or []
+        timing_by_card = timing_by_card or {}
         wanted = [index for index, part in enumerate(reel)
                   if not mux.is_clip(part) and index < len(cards)]
         if not wanted:
@@ -949,29 +1275,37 @@ class MiniMaxH3Save(io.ComfyNode):
         # The render as its own take — see the docstring. Nothing is written and
         # nothing can fail, so this is above the shelf the others are written to.
         if piece and len(reel) == 1:
-            return [cls._reported(reel[0], int(cards[wanted[0]]), piece[0], piece[1],
-                                  fps, seed_of(wanted[0]))]
+            return [{**cls._reported(reel[0], int(cards[wanted[0]]), piece[0], piece[1],
+                                     fps, seed_of(wanted[0])),
+                     **card_take_metadata.receipt(sole_identity or {}),
+                     **(sole_details or card_take_metadata.take_details(timings=timing_by_card.get(int(cards[0]))))}]
 
         # One counter for the whole render, so a piece's takes sort together
         # and read as the set they are.
         width, height = mux.reel_geometry(reel)
-        directory, name, counter, subfolder, _ = folder_paths.get_save_image_path(
-            outputs.takes(filename_prefix), folder_paths.get_output_directory(),
-            width, height)
+        directory, name, counter, subfolder, _ = outputs.save_path(outputs.takes(filename_prefix), width, height)
 
         written = []
         for index in wanted:
             card = int(cards[index])
             filename = f"{name}_{counter:05}_s{card:02}.mp4"
+            tags = _take_preview_tags(reel[index]["pass"], preview_tags)
+            identity = card_take_metadata.for_pass(submission, card)
+            if identity:
+                tags.setdefault("metadata", {}).update(identity)
+            prompt = prompts[index] if preview_tags and index < len(prompts) else None
+            details = card_take_metadata.take_details(prompt, timing_by_card.get(card))
+            if preview_tags:
+                tags.setdefault("metadata", {})[card_take_metadata.DETAILS_TAG] = details
             try:
                 mux.write(os.path.join(directory, filename), [reel[index]],
-                          fps=float(fps), crf=int(crf))
+                          fps=float(fps), crf=int(crf), **tags)
             except Exception as exc:      # noqa: BLE001 - see the docstring
                 logging.warning("MiniMax: could not write the take for segment "
                                 "%s: %s", card, exc)
                 continue
-            written.append(cls._reported(reel[index], card, filename, subfolder,
-                                         fps, seed_of(index)))
+            written.append({**cls._reported(reel[index], card, filename, subfolder, fps, seed_of(index)),
+                            **card_take_metadata.receipt(identity), **details})
         return written
 
     # One take's report — shared with `ContinuityTake`, which writes the same
@@ -986,4 +1320,4 @@ NODES = [ContinuityStoryboard, MiniMaxH3Reel,
          MiniMaxH3ClipReel, MiniMaxH3ClipFrames, MiniMaxH3ClipAudio,
          ContinuitySeamHold,
          ContinuityGuideFrames,
-         ContinuityTake, MiniMaxH3Save]
+         ContinuityTake, ContinuityClownSource, MiniMaxH3Save]

@@ -48,7 +48,7 @@ import comfy.utils
 import latent_preview
 from comfy_api.latest import io
 
-from ... import spill
+from ... import sigma_node, spill
 from ...timeline import PASS_TYPE, REEL_TYPE
 from . import derope
 
@@ -84,7 +84,7 @@ class MiniMaxH3MotionFix(io.ComfyNode):
                 io.Latent.Input("latent",
                     tooltip="The sampler's AV latent the pass was decoded from; only "
                             "its motion profile is read."),
-                io.Int.Input("head", default=0, min=0, max=64,
+                io.Int.Input("head", default=0, min=0, max=73,
                     tooltip="Frames trimmed off the front of the latent when the "
                             "pass was written."),
                 io.Int.Input("seed", default=0, min=0, max=0xffffffffffffffff),
@@ -101,6 +101,7 @@ class MiniMaxH3MotionFix(io.ComfyNode):
                             "scale on 0-255, is under this is left alone. 0 fixes "
                             "every pass."),
                 io.Custom(REEL_TYPE).Input("reel"),
+                io.String.Input("custom_sigmas", default="", optional=True),
             ],
             outputs=[io.Custom(REEL_TYPE).Output(display_name="reel"),
                      io.Custom(PASS_TYPE).Output(display_name="pass")],
@@ -108,7 +109,8 @@ class MiniMaxH3MotionFix(io.ComfyNode):
 
     @classmethod
     def execute(cls, model, positive, negative, vae, source, latent, head, seed,
-                steps, cfg, sampler_name, scheduler, denoise, abstain, reel) -> io.NodeOutput:
+                steps, cfg, sampler_name, scheduler, denoise, abstain, reel,
+                custom_sigmas="") -> io.NodeOutput:
         import nodes
         from comfy_extras.nodes_minimax_h3 import _empty_av_latent
 
@@ -171,9 +173,9 @@ class MiniMaxH3MotionFix(io.ComfyNode):
             (video_mask, torch.ones_like(audio, dtype=torch.float32)))
         packed = comfy.nested_tensor.NestedTensor((encoded, audio))
         noise = comfy.sample.prepare_noise(packed, seed)
-        sampled = comfy.sample.sample(
+        sampled = sigma_node.sample(
             model, noise, steps, cfg, sampler_name, scheduler, positive, negative,
-            packed, denoise=denoise, noise_mask=mask, seed=seed,
+            packed, custom_sigmas=custom_sigmas, denoise=denoise, noise_mask=mask, seed=seed,
             callback=latent_preview.prepare_callback(model, steps),
             disable_pbar=not comfy.utils.PROGRESS_BAR_ENABLED)
 
@@ -185,7 +187,9 @@ class MiniMaxH3MotionFix(io.ComfyNode):
         recovered = decoded[torch.tensor(derope.recover_index(plan.holds))][..., :3]
         recovered = recovered.clamp(0.0, 1.0).cpu()
         del decoded, sampled
-        written = spill.rewrite(source, cls._blocks(frames, recovered, plan.protected))
+        written = spill.rewrite({**source, "applied_passes": {
+                **(source.get("applied_passes") or {}), "motion_fix": True}},
+            cls._blocks(frames, recovered, plan.protected))
         # The reel this was handed already ends with the pass that has just
         # been fixed — this node runs after the one that put it there — so the
         # replacement goes in its place rather than after it.

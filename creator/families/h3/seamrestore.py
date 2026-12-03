@@ -41,6 +41,8 @@ import comfy.utils
 import latent_preview
 from comfy_api.latest import io
 
+from ... import sigma_node
+
 SEAM_RESTORE_NODE = "MiniMaxH3SeamRestore"
 
 
@@ -75,6 +77,7 @@ class MiniMaxH3SeamRestore(io.ComfyNode):
                 io.Combo.Input("sampler_name", options=comfy.samplers.KSampler.SAMPLERS),
                 io.Combo.Input("scheduler", options=comfy.samplers.KSampler.SCHEDULERS),
                 io.Float.Input("denoise", default=0.45, min=0.01, max=0.99, step=0.01),
+                io.String.Input("custom_sigmas", default="", optional=True),
             ],
             outputs=[io.Image.Output(),
                      # The restored run as the sampler left it, for the next
@@ -85,7 +88,7 @@ class MiniMaxH3SeamRestore(io.ComfyNode):
 
     @classmethod
     def execute(cls, model, positive, negative, vae, frames, seed, steps, cfg,
-                sampler_name, scheduler, denoise) -> io.NodeOutput:
+                sampler_name, scheduler, denoise, custom_sigmas="") -> io.NodeOutput:
         import nodes
         from comfy_extras.nodes_minimax_h3 import _empty_av_latent
 
@@ -115,9 +118,9 @@ class MiniMaxH3SeamRestore(io.ComfyNode):
              torch.zeros_like(audio, dtype=torch.float32)))
         samples = comfy.nested_tensor.NestedTensor((video, audio))
         noise = comfy.sample.prepare_noise(samples, seed)
-        restored = comfy.sample.sample(
+        restored = sigma_node.sample(
             model, noise, steps, cfg, sampler_name, scheduler, positive, negative,
-            samples, denoise=denoise, noise_mask=mask, seed=seed,
+            samples, custom_sigmas=custom_sigmas, denoise=denoise, noise_mask=mask, seed=seed,
             callback=latent_preview.prepare_callback(model, steps),
             disable_pbar=not comfy.utils.PROGRESS_BAR_ENABLED)
 

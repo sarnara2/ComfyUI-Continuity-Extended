@@ -28,7 +28,17 @@ import { el, icon } from "./dom.js";
 import { t } from "./i18n.js";
 import { readViewPrefs, patchViewPrefs } from "./viewprefs.js";
 import { loraBase } from "./loras.js";
-import { cost, everyFamilyRows, familyModeRows, modIn, modRow, modeWord, remakeRows, shortTokens } from "./refmod.js";
+import { DEFAULT_SPACE, cost, detachMissingMods, everyFamilyRows, familyModeRows, keepCount, modIn, modRow, modRows, modeWord, remakeRows, shortTokens } from "./refmod.js";
+import { refmodBundleUrl } from "./api.js";
+
+/** Hand several mods out as one bundle: an anchor with `download`, the way a
+ *  single mod's file is handed out, so the page never holds the bytes. */
+function downloadBundle(paths, name) {
+  const anchor = el("a", { href: refmodBundleUrl(paths, name), download: "" });
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+}
 import * as S from "./state.js";
 import { openMenu } from "./cast.js";
 
@@ -41,7 +51,9 @@ import { openMenu } from "./cast.js";
  *   note(subject)             what went wrong the last time, or null
  *   canSave()                 whether this host can encode at all (a VAE and a queue)
  *   save(subject, mode, family)       encode their pictures for one family, or for a list of them
- *   remake(subject, mode, mods, family)  write those mods again in the other mode
+ *   remake(subject, mode, mods, family)  write those mods again, in either mode
+ *   clear(subject, family, paths)  forget their renditions for that family —
+ *                             every one, or only `paths` — leaving the files
  *   library(path)             open the roster on a saved file, or null
  *   hangLora(subject, family, reveal)   the LoRA manager on their row for that family
  *   loraMenu(anchor, subject, family, entry)  the chip's own menu
@@ -53,6 +65,7 @@ export class WearsPanel {
     this.host = host;
     // Which family's tab is open, by id. Absent is the piece's own.
     this.open = readViewPrefs("wears:family").family ?? null;
+    this.recoveryError = null;
   }
 
   family() {
@@ -72,8 +85,12 @@ export class WearsPanel {
     const saved = space ? entries.filter((entry) => modIn(entry, space)).length : 0;
     if (chosen === "pictures") return "pictures";
     if (chosen === "saved") return saved ? "saved" : "pictures";
-    // Left to decide: the rendition where there is one, the picture otherwise.
-    return saved && saved === entries.filter((e) => e.kind !== "video").length ? "saved" : "pictures";
+    // Left to decide: the rendition where there is one, the picture otherwise
+    // — so "saved" only when every look has one, clips included. Counting the
+    // stills alone (from when only a stack could keep a clip) read a member
+    // whose stills were saved as saved, and the clip beside them, encoded
+    // every render, lost the line that offers to save it.
+    return saved && saved === entries.length ? "saved" : "pictures";
   }
 
   /** Whether the adapter a family needs to read a picture is among what they
@@ -120,9 +137,16 @@ export class WearsPanel {
       const saved = entries.filter((entry) => modIn(entry, family.space)).length;
       const state = saved === entries.length
         ? t("saved") : saved ? t("{saved} of {count} saved", { saved, count: entries.length }) : t("not saved");
+      // What is saved already can be encoded again from here too — a size
+      // already made is the one a bad encode needs redoing in (issue #121).
+      const mods = saved ? entries.map((entry) => modIn(entry, family.space)).filter(Boolean)
+        .map((path) => modRow(path, onKnown)).filter(Boolean) : [];
+      const again = family.vae
+        ? remakeRows(mods, (remode, paths) => this.host.remake(subject, remode, paths, family)) : [];
       return {
         head: `${t(family.label)} · ${state}`,
-        rows: familyModeRows(entries, family, (mode, one) => this.host.save(subject, mode, one), onKnown),
+        rows: [...familyModeRows(entries, family, (mode, one) => this.host.save(subject, mode, one), onKnown),
+               ...again.map((row) => ({ ...row, label: t("Re-encode saved · {label}", { label: row.label }) }))],
       };
     });
     const every = everyFamilyRows(entries, keepers, (mode, list) => this.host.save(subject, mode, list), onKnown);
@@ -323,30 +347,50 @@ export class WearsPanel {
       const mods = entries.map((entry) => modIn(entry, family.space)).filter(Boolean)
         .map((path) => modRow(path, onKnown)).filter(Boolean);
       const fresh = c.pictures + c.clips;
-      if (mode === "saved" || (!fresh && c.mods)) {
+      if (c.missing.length || c.stale.length) {
+        if (c.missing.length) say(t("Missing saved references: {count}.", { count: c.missing.length }), "warn");
+        if (c.stale.length) say(t("Changed source files: {count}.", { count: c.stale.length }), "warn");
+        const repairable = ["full", "compressed", "clip"].some((one) =>
+          keepCount(subject, entries, one, family));
+        if (canSave && !busy && repairable) act(t("Restore or update ▾"),
+          (event) => this.saveOne(event.currentTarget, subject, family, entries), "amber");
+        const missing = c.missing.filter(({ entry }) => !S.isRefMod(entry));
+        if (!busy && missing.length) act(t("Detach missing RefMods"), async (event) => {
+          event.currentTarget.disabled = true;
+          this.recoveryError = null;
+          const paths = new Set(missing.map(({ path }) => path));
+          try {
+            await modRows({ force: true });
+            if (detachMissingMods(this.host.looks(subject), family.space, paths)) this.host.commit();
+          } catch {
+            this.recoveryError = { subject, family: family.id };
+          } finally { this.host.redraw(); }
+        }, "quiet");
+        line.appendChild(el("details", {}, [el("summary", { text: t("Details") }),
+          el("span", { text: t("Only affected sources are rebuilt. Other saved references and source images stay in place.") }),
+          el("div", { text: [...c.missing, ...c.stale].map(({ path }) => path).join(" · ") }),
+        ]));
+      } else if (!fresh && c.mods && S.sendFor(subject, family.id) !== "pictures") {
         say("✓", "ok");
         const modes = [...new Set(c.rows.map(modeWord))].join("/");
         say(t(c.mods === 1 ? "Saved as a RefMod for {family} · {mode} · {tokens} tokens"
                            : "Saved as {count} RefMods for {family} · {mode} · {tokens} tokens",
               { count: c.mods, family: t(family.label), mode: modes || "…",
                 tokens: c.exact ? c.modTokens.toLocaleString() : "…" }));
-        if (canSave && remakeRows(mods, () => {}).length) {
-          act(t("Re-encode ▾"), (event) => openMenu(event.currentTarget, {
-            title: t("Re-encode @{handle}'s saved looks for {family}", { handle: subject.handle, family: t(family.label) }),
-            sections: [{ rows: remakeRows(mods, (remode, paths) => this.host.remake(subject, remode, paths, family)) }],
-          }), "quiet");
-        }
+        this.modsAct(act, subject, family, entries, mods, canSave);
         if (this.host.library && mods[0]) act(t("Show in library"), () => this.host.library(mods[0].path), "quiet");
-      } else if (c.mods && fresh) {
+      } else if (c.mods && fresh && S.sendFor(subject, family.id) !== "pictures") {
         say(t("{mods} saved, {fresh} encoded every render — ≈{tokens} tokens.",
               { mods: c.mods, fresh, tokens: shortTokens(c.picTokens + c.modTokens) }));
         if (canSave) act(t("Save the rest ▾"), (event) => this.saveOne(event.currentTarget, subject, family, entries), "amber");
+        this.modsAct(act, subject, family, entries, mods, canSave);
         if (S.sendFor(subject, family.id) !== "saved") {
           act(t("Use the saved ones"), () => { S.wearOn(subject, family.id).send = "saved"; this.host.commit(); this.host.redraw(); }, "quiet");
         }
       } else if (mode === "pictures" && c.mods) {
         say(t("A saved reference exists for {family} but the pictures are sent instead.", { family: t(family.label) }));
         act(t("Use the saved one"), () => { S.wearOn(subject, family.id).send = "saved"; this.host.commit(); this.host.redraw(); });
+        this.modsAct(act, subject, family, entries, mods, canSave);
       } else {
         const what = [c.pictures ? t(c.pictures === 1 ? "{count} picture" : "{count} pictures", { count: c.pictures }) : null,
                       c.clips ? t(c.clips === 1 ? "{count} clip" : "{count} clips", { count: c.clips }) : null]
@@ -358,7 +402,44 @@ export class WearsPanel {
       }
     }
     if (note) line.appendChild(el("span", { class: "mmc-wears-note", text: note }));
+    if (this.recoveryError?.subject === subject && this.recoveryError.family === family.id) {
+      say(t("Could not refresh saved references."), "warn");
+    }
     return line;
+  }
+
+  /** The saved references' own menu: encode them again — in the other mode,
+   *  or the same one from the picture — or forget them and start over. Drawn
+   *  wherever a member has saved references for this family, whole or in
+   *  part; forgetting needs no VAE, so it is offered where encoding is not. */
+  modsAct(act, subject, family, entries, mods, canSave) {
+    const remake = canSave
+      ? remakeRows(mods, (remode, paths) => this.host.remake(subject, remode, paths, family)) : [];
+    // Only a rendition hung on a picture can be forgotten: a look that *is*
+    // a mod — imported, or a stack — is taken off from its tile instead.
+    const hung = entries.some((entry) => entry?.mods?.[family.space]);
+    const forget = this.host.clear && hung ? [{
+      label: t("Forget the saved references"),
+      note: t("Their pictures are sent to {family} again, and can be saved afresh. The files "
+            + "stay in models/refmods, where other pieces may still use them — delete them "
+            + "from the library.", { family: t(family.label) }),
+      onPick: () => this.host.clear(subject, family, null),
+    }] : [];
+    // Two or more H3 mods travel as one file to the sibling pack's loader.
+    const paths = [...new Set(mods.map((row) => row.path))];
+    const bundle = family.space === DEFAULT_SPACE && paths.length > 1 ? [{
+      label: t("Download as one bundle"),
+      note: t("Their {count} saved references as one ComfyUI-MiniMaxH3Mod bundle (format 5), "
+            + "for that pack's loader. Nothing here changes.", { count: paths.length }),
+      onPick: () => downloadBundle(paths, subject.handle),
+    }] : [];
+    if (!remake.length && !forget.length && !bundle.length) return;
+    act(t(remake.length ? "Re-encode ▾" : "Saved references ▾"), (event) => openMenu(event.currentTarget, {
+      title: t("@{handle}'s saved references for {family}", { handle: subject.handle, family: t(family.label) }),
+      sections: [...(remake.length ? [{ head: t("Encode again"), rows: remake }] : []),
+                 ...(bundle.length ? [{ head: t("Take them elsewhere"), rows: bundle }] : []),
+                 ...(forget.length ? [{ head: t("Start over"), rows: forget }] : [])],
+    }), "quiet");
   }
 
   saveOne(anchor, subject, family, entries) {

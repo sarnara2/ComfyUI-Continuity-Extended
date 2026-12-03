@@ -25,7 +25,11 @@ export const css = `
    is exactly what made the old control read as a notification dot. */
 .mmc-refine-more:focus:not(:focus-visible) { outline: none; }
 
-/* Confirmation keeps the control's measured width and its original hit box. */
+/* Reserve both localized labels before the first press so a flex row cannot
+   wrap underneath a stationary pointer when it switches to confirmation. */
+.mmc-refine-button-label { display: inline-grid; }
+.mmc-refine-button-label > span, .mmc-refine-button-label::after { grid-area: 1 / 1; }
+.mmc-refine-button-label::after { content: attr(data-reserve); visibility: hidden; pointer-events: none; }
 .mmc-refine-split > button.mmc-refine-confirm {
   box-sizing: border-box; color: var(--mmc-bad);
 }
@@ -39,8 +43,9 @@ export const css = `
 /* A refine is a round trip to a local model and can take a minute. The pulse is
    the only thing saying the click landed. */
 .mmc-tool.busy, .mmc-pill.busy { color: var(--mmc-accent); cursor: progress; }
-.mmc-tool.busy .mmc-tool-icon { animation: mmc-pulse 1.4s ease-in-out infinite; }
-.mmc-pill.busy { animation: mmc-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  .mmc-tool.busy .mmc-tool-icon, .mmc-pill.busy { animation: mmc-pulse 1.4s ease-in-out infinite; }
+}
 @keyframes mmc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
 /* On the timeline bar the same control is a pill, so the corner becomes an
@@ -52,6 +57,10 @@ export const css = `
 /* Beside it, and quieter than it: undoing is the rarer press of the two. */
 .mmc-tl-unrefine { color: var(--mmc-dim); }
 .mmc-tl-unrefine:hover { color: var(--mmc-text); }
+.mmc-tl-unrefine.armed, .mmc-tl-unrefine.armed:hover,
+.mmc-refined-revert.armed, .mmc-refined-revert.armed:hover {
+  color: var(--mmc-bad); border-color: var(--mmc-bad);
+}
 .mmc-refine-split.pill { align-items: stretch; }
 .mmc-refine-split.pill > .mmc-pill {
   display: inline-flex; flex-direction: row; align-items: center; justify-content: center;
@@ -83,7 +92,7 @@ export const css = `
   width: 840px; max-width: calc(100vw - 24px); padding: 10px;
   max-height: none; overflow: visible; box-sizing: border-box;
 }
-.mmc-refine-settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.mmc-refine-settings-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px 16px; }
 .mmc-refine-settings-page { min-width: 0; }
 .mmc-refine-model-page { grid-row: 1 / 3; padding-right: 12px; border-right: 1px solid var(--mmc-line); }
 .mmc-refine-sampling-page { border-top: 1px solid var(--mmc-line); padding-top: 10px; }
@@ -97,6 +106,9 @@ export const css = `
 .mmc-refine-pop.paged .mmc-refine-settings-page:not(.active) { display: none; }
 .mmc-refine-pop.paged .mmc-refine-model-page { padding-right: 0; border-right: 0; }
 .mmc-refine-pop.paged .mmc-refine-sampling-page { border-top: 0; padding-top: 0; }
+.mmc-refine-pop.agent-settings { width: 440px; }
+.mmc-refine-pop.agent-settings .mmc-refine-settings-grid { display: block; }
+.mmc-refine-pop.agent-settings .mmc-refine-model-page { padding-right: 0; border-right: 0; }
 
 /* The header holds the first decision: the title names the tool, the switch
    says where it runs. A segmented track rather than two loose chips — this is
@@ -119,6 +131,9 @@ export const css = `
 .mmc-refine-seg-btn[aria-checked="true"] {
   background: var(--mmc-accent); color: var(--mmc-bg);
 }
+.mmc-refine-provider-choices { flex-wrap: wrap; justify-content: end; min-width: 0; border-radius: 12px; }
+.mmc-refine-provider-choices .mmc-refine-seg-btn { border-radius: 9px; }
+.mmc-refine-pop .mmc-refine-eject[hidden] { display: none; }
 
 /* The server is one object with a state, so it is one card: URL and Connect
    on a line, the write-only key box under it, and a status line whose dot is
@@ -148,12 +163,14 @@ export const css = `
 .mmc-refine-status.bad { color: var(--mmc-warn); }
 .mmc-refine-status.bad .mmc-dot { color: var(--mmc-warn); }
 .mmc-refine-status-text { min-width: 0; }
+.mmc-refine-account-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.mmc-refine-account-actions a { display: inline-flex; align-items: center; text-decoration: none; }
 
 /* All file names remain in one vertical list. Only this inventory scrolls. */
 .mmc-refine-list, .mmc-refine-remote-rows { max-height: none; overflow: visible; }
-.mmc-refine-choice-list { min-width: 0; }
+.mmc-refine-choice-list { min-width: 0; min-height: 0; }
 .mmc-refine-choice-rows {
-  display: flex; flex-direction: column; max-height: 210px;
+  display: flex; flex-direction: column; max-height: none;
   overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
   scrollbar-width: thin; scrollbar-gutter: stable;
 }
@@ -255,6 +272,8 @@ export const css = `
   padding-top: 10px; border-top: 1px solid var(--mmc-line); }
 .mmc-field-refined:empty { display: none; }
 .mmc-refined-head { display: flex; align-items: center; gap: 8px; font-size: calc(12px * var(--mmc-type)); }
+.mmc-pill.mmc-refined-revert { flex: 0 0 auto; height: 24px; min-height: 24px; padding: 2px 9px;
+  font-size: calc(11px * var(--mmc-type)); line-height: 1.3; border-radius: 999px; }
 .mmc-refined-toggle {
   display: flex; align-items: center; gap: 6px; background: none; border: 0;
   padding: 0; cursor: pointer; color: var(--mmc-off); font: inherit; font-size: calc(12px * var(--mmc-type));
@@ -266,6 +285,7 @@ export const css = `
 .mmc-refined-toggle.on .mmc-dot { opacity: 1; }
 .mmc-refined-model { color: var(--mmc-dim); font-size: calc(11px * var(--mmc-type));
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.mmc-refined-model-file { max-width: 260px; flex: 0 1 260px; }
 .mmc-refined-stale { color: var(--mmc-accent); font-size: calc(11px * var(--mmc-type)); opacity: .8; }
 /* Said once, next to the dimmed prompt it is talking about. */
 .mmc-refined-lede { color: var(--mmc-dim); font-size: calc(11px * var(--mmc-type)); margin-top: -4px; }

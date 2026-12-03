@@ -19,6 +19,74 @@
 // and it costs three declarations.
 
 export const css = `
+.mmc-bo > .mmc-bn-bar {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 6px 12px; padding-block: 7px;
+}
+.mmc-bo-crumb {
+  display: flex; align-items: center; gap: 9px; white-space: nowrap;
+}
+.mmc-bo-crumb > .mmc-bn-here { flex: none; }
+.mmc-bo-bar-actions {
+  min-width: 0; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px;
+}
+.mmc-bo-bar-actions > .mmc-bn-verb { width: auto; padding-inline: 10px; }
+.mmc-bo .mmc-bo-close { margin: 0; }
+.mmc-bo .mmc-bn-foot { flex-wrap: wrap; gap: 8px 12px; }
+.mmc-bo .mmc-bo-say { flex: 1 1 140px; }
+.mmc-bo .mmc-bn-foot > .mmc-bn-gap { display: none; }
+
+.mmc-bo > .mmc-bn-room {
+  --mmc-bo-rail-min: clamp(246px, calc(164px + 100px * var(--mmc-type)), 330px);
+  --mmc-bo-rail-max: 560px;
+  --mmc-bo-rail-default: clamp(296px, 28vw, 352px);
+  --mmc-bo-work-min: 300px;
+  --mmc-bo-split-hit: 16px;
+}
+.mmc-bo > .mmc-bn-room > .mmc-bn-rail {
+  scrollbar-width: thin; scrollbar-color: var(--mmc-line-3) transparent;
+  scrollbar-gutter: stable;
+}
+.mmc-bo > .mmc-bn-room > .mmc-bn-rail::-webkit-scrollbar { display: block; width: 6px; }
+.mmc-bo > .mmc-bn-room > .mmc-bn-rail::-webkit-scrollbar-thumb { background: var(--mmc-line-3); border-radius: 3px; }
+.mmc-bo-split { display: none; }
+@media (min-width: 660px) {
+  .mmc-bo > .mmc-bn-room { flex-direction: row; }
+  .mmc-bo > .mmc-bn-room > .mmc-bn-rail {
+    box-sizing: border-box; max-height: none; border: 0;
+    min-width: var(--mmc-bo-rail-min);
+    width: clamp(var(--mmc-bo-rail-min), var(--mmc-bo-rail-width, var(--mmc-bo-rail-default)),
+      min(var(--mmc-bo-rail-max), calc(100% - var(--mmc-bo-work-min) - var(--mmc-bo-split-hit))));
+    padding-inline: 16px 10px;
+  }
+  .mmc-bo-split {
+    display: block; position: relative; flex: 0 0 var(--mmc-bo-split-hit);
+    cursor: col-resize; touch-action: none; user-select: none;
+  }
+  .mmc-bo-split::before, .mmc-bo-split::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%); pointer-events: none;
+  }
+  .mmc-bo-split::before { width: 1px; inset-block: 9px; background: var(--mmc-line-2); }
+  .mmc-bo-split::after {
+    width: 3px; height: 38px; top: calc(50% - 19px); border-radius: 3px;
+    background: var(--mmc-accent); opacity: .72;
+  }
+  .mmc-bo-split:is(:hover, :focus-visible, .dragging)::before { background: var(--mmc-accent); }
+  .mmc-bo-split:is(:hover, :focus-visible, .dragging)::after {
+    opacity: 1; box-shadow: 0 0 8px color-mix(in srgb, var(--mmc-accent) 65%, transparent);
+  }
+  .mmc-bo-split:focus-visible { outline: 1px solid var(--mmc-accent); outline-offset: -3px; border-radius: 6px; }
+}
+@media (max-width: 659px) {
+  .mmc-bo > .mmc-bn-bar { gap: 5px 8px; padding-inline: 12px; }
+  .mmc-bo-bar-actions > .mmc-bn-verb { padding-inline: 8px; }
+}
+@media (max-width: 520px) {
+  .mmc-bo > .mmc-bn-bar { grid-template-columns: minmax(0, 1fr) max-content; }
+  .mmc-bo-bar-actions { grid-area: 2 / 1 / 3 / -1; justify-content: flex-start; }
+  .mmc-bo .mmc-bo-close { grid-area: 1 / 2; }
+}
+
 /* --- the glass ------------------------------------------------------------ */
 /* A hand: the whole of this surface is either a camera or a thing being moved,
    and both are grabbed. */
@@ -29,13 +97,28 @@ export const css = `
 .mmc-bo-frame canvas { image-rendering: auto; }
 
 /* --- the set --------------------------------------------------------------- */
-.mmc-bo-adds { display: flex; gap: 6px; }
+.mmc-bo-adds { display: flex; gap: 6px; flex-wrap: wrap; }
 .mmc-bo-adds .mmc-bn-verb { flex: 1; min-width: 0; }
+.mmc-bo-option { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center; gap: 8px; color: var(--mmc-text); font-size: calc(12px * var(--mmc-type)); }
+.mmc-bo-option > span { min-width: 0; overflow-wrap: anywhere; }
+.mmc-bo-option > select { width: 100%; min-width: 0; }
+.mmc-bo .mmc-bn-verb[aria-pressed="true"] { color: var(--mmc-accent); border-color: var(--mmc-accent); }
+.mmc-bo-curve b { color: var(--mmc-strong); font-size: calc(12px * var(--mmc-type)); }
+.mmc-bo-curve .mmc-bn-dial label { overflow-wrap: anywhere; }
+.mmc-bo-focused .mmc-bn-room { display: block; }
+.mmc-bo-focused :is(.mmc-bn-rail, .mmc-bo-split) { display: none; }
+.mmc-bo-focused .mmc-bn-work { height: 100%; }
+.mmc-bo .mmc-bn-ok { color: var(--mmc-accent); font-size: calc(11px * var(--mmc-type)); }
 .mmc-bo-piece {
   display: flex; flex-direction: column; gap: 10px;
   padding: 10px; border-radius: 10px;
   background: var(--mmc-tint); border: 1px solid var(--mmc-line);
 }
+.mmc-bo-object-path { display: grid; gap: 5px; padding-top: 8px; border-top: 1px solid var(--mmc-line); }
+.mmc-bo-object-path b { color: var(--mmc-strong); font-size: calc(12px * var(--mmc-type)); }
+.mmc-bo-object-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.mmc-bo .mmc-bo-track .mmc-bo-object-mark { margin-top: 4px; background: var(--mmc-accent); }
 .mmc-bo-piecename {
   display: flex; align-items: center; gap: 8px;
   font-size: calc(12.5px * var(--mmc-type)); font-weight: 500; color: var(--mmc-strong);
@@ -192,6 +275,15 @@ export const css = `
 .mmc-bo-preset:focus-visible { outline: 2px solid var(--mmc-accent); outline-offset: 1px; }
 .mmc-bo-verbs { display: flex; gap: 6px; }
 .mmc-bo-verbs .mmc-bn-verb { flex: 1; min-width: 0; }
+.mmc-bo-camera-verbs { flex-wrap: wrap; }
+.mmc-bo-camera-verbs .mmc-bn-verb {
+  flex: 1 1 max-content; width: auto; height: auto; min-height: calc(32px * var(--mmc-type));
+  max-width: 100%; padding: 5px 8px; box-sizing: border-box;
+  white-space: normal; line-height: 1.3; overflow: visible;
+}
+.mmc-bo-camera-verbs .mmc-bn-verb > span {
+  overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: anywhere;
+}
 
 /* --- the properties panel's numbers ------------------------------------------ */
 .mmc-bo-vec { display: flex; gap: 5px; }
@@ -233,5 +325,10 @@ export const css = `
      rather than either of them shrinking its words away. */
   .mmc-bo-hud { gap: 6px; }
   .mmc-bo-hud .mmc-bn-gap { flex-basis: 100%; height: 0; }
+}
+@media (max-width: 460px) {
+  .mmc-bo .mmc-bn-bar { flex-wrap: wrap; }
+  .mmc-bo .mmc-bn-bar .mmc-bn-verb { max-width: 100%; white-space: normal; }
+  .mmc-bo-option { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 `;

@@ -1,16 +1,10 @@
-// The satellite: a second card beside the node that exists only while there is
-// a picture.
+// The satellite: the preview beside the node while its stage has something to show.
 //
 // It looks like a sibling node and is nothing of the sort. A real second node
 // would be a thing the user has to add, wire, arrange and not delete; this is a
 // DOM element on document.body that re-derives its screen position from the
 // node's graph position every frame, so it pans, zooms and drags as if it were
 // on the canvas without ever being in the graph. Nothing about it serializes.
-//
-// It hosts the Stage unchanged — the stage already knows how to be absent until
-// a frame arrives, and its onVisibility hook is exactly the "appear beside the
-// node now" signal. While the stage is hidden the satellite is display:none and
-// the follow loop is off, so an idle canvas pays nothing for this.
 
 import { app } from "../../../scripts/app.js";
 import { el } from "./dom.js";
@@ -30,10 +24,11 @@ export class Satellite {
    *   off. The PreStage puts its result on the left so the desk reads
    *   *still ← pre-stage · creator → video* and the two cards never collide.
    */
-  constructor({ node, stage, side = "right" }) {
+  constructor({ node, stage, side = "right", graphPreview = () => true }) {
     this.node = node;
     this.stage = stage;
     this.side = side;
+    this.graphPreview = graphPreview;
     this.raf = 0;
     // The column hosting the picture while the fullscreen editor is up, or null
     // on the canvas. See `dock`.
@@ -84,6 +79,7 @@ export class Satellite {
       this.docked.classList.toggle("showing", showing);
       return;
     }
+    showing = Boolean(showing && this.graphPreview());
     // Collapsed and subgraph checks live in follow(): both can change without
     // anything telling us, so they are re-read every frame rather than here.
     this.root.classList.toggle("showing", showing);
@@ -98,7 +94,7 @@ export class Satellite {
     const node = this.node;
     // Inside a subgraph view, or with the node collapsed, there is no card to
     // sit beside. Keep looping: both states end without an event we can hear.
-    const away = canvas.graph !== node.graph || node.flags?.collapsed;
+    const away = !canvas?.canvas || canvas.graph !== node.graph || node.flags?.collapsed;
     this.root.style.visibility = away ? "hidden" : "";
     if (!away) {
       const rect = canvas.canvas.getBoundingClientRect();

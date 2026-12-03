@@ -71,3 +71,10 @@ venv/
 .idea/
 .vscode/
 *.swp
+
+# Portable user-library and project metadata exports.
+continuity.personal-prompt-library.json
+personal_prompt_library/
+.projects.json
+.projects-before-local-storage.json
+.copy-intent.json

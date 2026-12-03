@@ -110,7 +110,7 @@ export function openTaskPresets(anchor, read, write, valid = () => true) {
   const grid = el("div", { class: "mmc-task-choices" });
   const presets = el("div", { class: "mmc-task-combinations" });
   const customRows = el("div", { class: "mmc-task-saved" });
-  const preview = el("code", { class: "mmc-task-preview", role: "status", "aria-live": "polite" });
+  const preview = el("code", { class: "mmc-summary-task-prefix", role: "status", "aria-live": "polite" });
   const status = el("span", { class: "mmc-task-save-status", role: "status", "aria-live": "polite" });
   const name = el("input", { class: "mmc-shelf-input", placeholder: t("Combination name"),
     "aria-label": t("Combination name"), maxLength: 60 });

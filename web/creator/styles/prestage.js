@@ -5,12 +5,36 @@ export const css = `
    The image node wears the Creator's clothes: same tokens, same pills, same
    chip vocabulary. Only what it does not share is styled here. */
 
-/* A plain textarea, not the contenteditable PromptBox: an image prompt has no
-   @-handles to chip. Dressed exactly like the timeline's prompt box. */
-/* The prompt is the Creator's box now — see prestage.js — so it wears the
-   editor's own rules and the panel around it is its frame. What was here was a
-   textarea's skin: its own border, background and padding, which the panel
-   already draws. */
+.mmc-prestage-rail > .mmc-rail-group:only-child { margin-left: 0; }
+
+/* The graph's settings can scroll when expanded; its render button stays in view. */
+.mmc-widget-host > .mmc-prestage-host > .mmc-prestage { height: auto; flex: 1 1 0; overflow: hidden auto; }
+.mmc-widget-host > .mmc-prestage-host > .mmc-prestage > * { flex-shrink: 0; }
+.mmc-widget-host > .mmc-prestage-host > .mmc-prestage > .mmc-panel { flex: 1 0 230px; }
+.mmc-widget-host .mmc-prestage .mmc-well .mmc-prompt {
+  /* Let the field fill the well. Its contents scroll inside the field. */
+  max-height: none; contain: size;
+}
+.mmc-widget-host .mmc-prestage .mmc-well > .mmc-prompt-fold[open] > .mmc-prompt {
+  min-height: calc(94px * var(--mmc-type));
+}
+.mmc-widget-host .mmc-prestage .mmc-well:has(> .mmc-prompt-fold:not([open])) > .mmc-refined:not(:empty),
+.mmc-widget-host .mmc-prestage .mmc-refined > .mmc-refined-result {
+  flex: 1 0 auto;
+}
+.mmc-prestage-runrow { display: none; }
+.mmc-widget-host > .mmc-prestage-host > .mmc-prestage-runrow {
+  display: flex; align-items: center; gap: 8px; flex: none; margin: 0 12px 12px;
+}
+.mmc-prestage-run {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  flex: 1; min-width: 0; min-height: 38px;
+  border: 0; border-radius: 999px; background: var(--mmc-accent); color: var(--mmc-on-accent);
+  font-family: inherit; font-size: calc(13px * var(--mmc-type)); font-weight: 600; cursor: pointer;
+}
+.mmc-prestage-run:hover { filter: brightness(1.08); }
+.mmc-prestage-run:focus-visible { outline: 2px solid var(--mmc-accent); outline-offset: 2px; }
+.mmc-prestage-run svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
 
 /* The spawn pill. On, it wears the accent the continue pill wears — the
    pre-stage is part of this shot now, which is a stronger statement than the

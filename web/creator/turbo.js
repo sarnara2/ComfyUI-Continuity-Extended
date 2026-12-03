@@ -1,20 +1,19 @@
 // The turbo switch: one pill that throws an H3 distillation LoRA onto the run.
 //
-// Thrown on, it does three things at once — adds the chosen LoRA to the
-// ordinary stack, saves the sampler row and re-sets it to what the turbo LoRAs
-// were tuned against (euler + beta; H3's joint audio warbles on res_multistep
-// at these step counts), and drops the steps to the picked quality. Thrown off,
-// it removes the entry and puts the row back exactly as it stood.
+// Thrown on, it adds the chosen LoRA and applies its step count and flow
+// shifts. Thrown off, it removes the entry and restores those values.
+// Ordinary turbo files leave sampler/scheduler alone. Pika explicitly owns
+// CFG and its fixed sigma profile, while retaining the old values. LCM is
+// selected once on entry; the sampler remains an editable user choice.
 //
 // The LoRA itself is a normal entry the whole way: the manager's card, the
 // chip's ✕ and the strength slider all work on it, which is the point — the
-// switch is a shortcut into the stack, not a second stack. `sync` is the other
-// half of that bargain: when the entry is removed or disabled anywhere else,
-// the switch notices on the next commit and gives the sampler row back.
+// switch is a shortcut into the stack, not a second stack. When the entry is
+// removed or disabled elsewhere, `sync` releases its steps and shifts too.
 
 import { el, icon } from "./dom.js";
 import { openChoicePopover, openNotePopover, stepperPill } from "./pills.js";
-import { listLoraNames, uiSetting, patchSettings } from "./api.js";
+import { listLoraNames, identifyPika, uiSetting, patchSettings } from "./api.js";
 import * as S from "./state.js";
 import { t } from "./i18n.js";
 
@@ -64,7 +63,60 @@ export const loraNames = () => names ?? [];
 /** Whether a filename says it is a distillation LoRA. Every released H3 family
  *  does — "turbo" in larryvrh's, lightx2v's and Kijai's names alike — so the
  *  picker leads with these and keeps the character LoRAs out of the way. */
-const looksTurbo = (name) => /turbo|distill/i.test(name);
+const looksTurbo = (name) => /turbo|distill|pika|피카/i.test(name);
+const pikaName = (name) => /pika|피카/i.test(String(name || "").split(/[\\/]/).pop());
+export function mergedPika(container) {
+  if (!container?.models || S.pieceFamily(container) !== S.DEFAULT_VIDEO_FAMILY) return null;
+  const used = Array.isArray(container.segments) ? S.timelineCheckpoints(container)
+    : S.effectiveCheckpoints(container);
+  const matched = used.filter(task => ["ref2va", "fl2va"].includes(task) && pikaName(container.models[task]));
+  if (!matched.length) return null;
+  return { task: matched.length === 1 ? matched[0] : "", filename: container.models[matched[0]],
+    key: matched.map(task => `${task}:${container.models[task]}`).join("|"), mixed: matched.length < used.length };
+}
+export const isPika = (container) => S.pieceFamily(container) === S.DEFAULT_VIDEO_FAMILY
+  && (Boolean(mergedPika(container)) || !!container?.turbo?.lora
+    && (container.turbo.profile === "pika" || pikaName(container.turbo.lora)));
+export function manualSigmaSteps() {
+  if (uiSetting("h3_manual_sigmas_enabled", false) !== true) return null;
+  const text = String(uiSetting("h3_manual_sigmas", "")).trim().replace(/^\[([\s\S]*)\]$/, "$1");
+  const values = text.split(/[\s,;]+/).filter(Boolean).map(Number);
+  return values.length >= 2 && values.length <= 10001 && values.every((n, i) => Number.isFinite(n) && n >= 0 && (!i || n < values[i - 1]))
+    && values.at(-1) === 0 ? values.length - 1 : null;
+}
+const identityRequests = new WeakMap();
+
+function releaseVdnForPika(container, widgetIO) {
+  if (!isPika(container)) return;
+  const control = S.widgetsOf(S.pieceFamily(container)).find((item) => item.id === "vdn");
+  if (control && S.vdnOn(S.pieceFamily(container), widgetIO.value)) widgetIO.set("vdn", control.off);
+}
+
+function restorePika(turbo, set) {
+  if (!turbo.saved) return;
+  if (typeof turbo.saved.pika_sampler === "string") set("sampler_name", turbo.saved.pika_sampler);
+  if (Number.isFinite(turbo.saved.pika_cfg)) set("cfg", turbo.saved.pika_cfg);
+  delete turbo.saved.pika_sampler;
+  delete turbo.saved.pika_cfg;
+  turbo.pika_sampler_manual = false;
+}
+
+// A late hash response must not apply to a different file or another throw.
+function identifySelected(container, name, widgetIO, onReady) {
+  const token = {};
+  identityRequests.set(container, token);
+  if (!name || S.pieceFamily(container) !== S.DEFAULT_VIDEO_FAMILY) return;
+  identifyPika(name).then((identity) => {
+    const turbo = container.turbo;
+    if (identityRequests.get(container) !== token || turbo?.lora !== name || mergedPika(container)) return;
+    const profile = identity.profile === "pika" || identity.pika === true || pikaName(name) ? "pika" : "";
+    const changed = turbo.profile !== profile || turbo.pika_task !== (identity.task || "");
+    turbo.profile = profile;
+    turbo.pika_task = profile ? identity.task || "" : "";
+    if (changed && turbo.on) { releaseVdnForPika(container, widgetIO); throwOn(container, widgetIO); }
+    if (changed) onReady?.();
+  }).catch(() => { /* filename recognition remains usable with an older server */ });
+}
 
 const SHOW_ALL = "— show all —";
 
@@ -139,8 +191,9 @@ const entryOf = (container) => (container.turbo?.lora ? S.findLora(container, co
  *
  *  With no file chosen there is nothing to reconcile against — that is the
  *  merged-checkpoint mode, where the distillation is baked into the weights
- *  the user picked and the switch only owns the sampler row. */
+ *  the user picked and the switch only adjusts its step count. */
 const engaged = (container) => {
+  if (mergedPika(container)) return true;
   if (!container.turbo?.lora) return true;
   const entry = entryOf(container);
   return !!entry && entry.enabled !== false && Math.round((Number(entry.strength) || 0) * 100) !== 0;
@@ -150,50 +203,63 @@ const engaged = (container) => {
  *  `value(name, fallback)` and `set(name, value)` over the real ComfyUI widgets. */
 
 function throwOn(container, { value, set }) {
-  // The switch's numbers are the piece's family's — the step table, the row it
-  // writes and the strengths its presets guess are all declarations of the
-  // family that has a turbo switch at all.
+  // The step table, flow shifts and LoRA strength come from the family or
+  // the picked file. Sampler and scheduler remain manual choices.
   const family = S.pieceFamily(container);
   const turbo = container.turbo;
   // Under VDN-H3 the stage's own adapter is the distillation and the file is
-  // left off the run, so the row is the stage's — see `state.turboPreset`. The
+  // left off the run, so the step count and shifts are the stage's. The
   // file still goes into the stack when there is one: VDN off again is an
   // ordinary turbo run on it, with nothing to re-pick.
   const vdn = S.vdnOn(family, value);
+  const pika = isPika(container) && !vdn;
   // No file is the merged-checkpoint mode: the distillation is already in the
-  // weights, so the switch touches nothing but the sampler row.
-  if (turbo.lora) {
+  // weights, so the switch changes only the step count.
+  if (turbo.lora && !mergedPika(container)) {
     const entry = entryOf(container);
     if (entry) {
       entry.enabled = true;
       if (Math.round((Number(entry.strength) || 0) * 100) === 0) {
-        entry.strength = S.turboStrength(turbo.lora, family);
+        entry.strength = pika ? 1 : S.turboStrength(turbo.lora, family);
       }
+      if (pika) entry.strength = 1;
     } else {
       const added = S.addLora(container, turbo.lora, []);
-      if (added) added.strength = S.turboStrength(turbo.lora, family);
+      if (added) added.strength = pika ? 1 : S.turboStrength(turbo.lora, family);
+    }
+    if (pika && ["ref2va", "fl2va"].includes(turbo.pika_task)) {
+      const selected = entryOf(container);
+      if (selected) selected.modes = [turbo.pika_task];
     }
   }
-  // Saved once per throw, not per quality change: the row being remembered is
-  // the pre-turbo one, and draft → good in between should not overwrite it.
-  if (!turbo.on) {
+  // Save steps and shifts once per throw, not per quality change.
+  if (!turbo.on || !turbo.saved) {
     turbo.saved = {
       steps: Number(value("steps", S.TURBO_RESET.steps)),
-      sampler_name: String(value("sampler_name", S.TURBO_RESET.sampler_name)),
-      scheduler: String(value("scheduler", S.TURBO_RESET.scheduler)),
       shift_video: Number(value("shift_video", S.TURBO_RESET.shift_video)),
       shift_audio: Number(value("shift_audio", S.TURBO_RESET.shift_audio)),
     };
   }
   turbo.on = true;
-  // The row and the step table are the family's unless the picked file's preset
-  // owns them — see `state.turboPreset`. With no file at all they are the
-  // family's by definition: a merged checkpoint has no card to read.
+  if (pika) {
+    if (turbo.profile !== "pika_merged") turbo.profile = "pika";
+    turbo.saved ??= {};
+    if (!("pika_sampler" in turbo.saved)) {
+      turbo.saved.pika_sampler = String(value("sampler_name", S.TURBO_RESET.sampler_name));
+      turbo.pika_sampler_manual = false;
+      set("sampler_name", "lcm");
+    }
+    if (!("pika_cfg" in turbo.saved)) turbo.saved.pika_cfg = Number(value("cfg", 1));
+    set("cfg", 1);
+    set("steps", manualSigmaSteps() ?? 6);
+    set("shift_video", 12);
+    set("shift_audio", 3);
+    return;
+  }
+  restorePika(turbo, set);
+  // The step table is the family's unless the picked file owns one.
   const steps = S.turboSteps(turbo.lora, family, vdn);
-  const row = S.turboRow(turbo.lora, family, vdn);
   set("steps", steps[turbo.quality] ?? steps.medium ?? S.TURBO_STEPS.medium);
-  set("sampler_name", row.sampler_name);
-  set("scheduler", row.scheduler);
   // The flow shifts the picked family's card was distilled against — part of
   // the same contract as the step count, so they are thrown and released with
   // the row. Merged-checkpoint mode keeps the row's own values: the schedule
@@ -208,11 +274,10 @@ function throwOn(container, { value, set }) {
 
 function throwOff(container, { set }, { removeEntry = true } = {}) {
   const turbo = container.turbo;
-  if (removeEntry && turbo.lora) S.removeLora(container, turbo.lora);
+  if (removeEntry && turbo.lora && turbo.profile !== "pika_merged") S.removeLora(container, turbo.lora);
   const saved = turbo.saved ?? S.TURBO_RESET;
+  restorePika(turbo, set);
   set("steps", saved.steps);
-  set("sampler_name", saved.sampler_name);
-  set("scheduler", saved.scheduler);
   set("shift_video", saved.shift_video ?? S.TURBO_RESET.shift_video);
   set("shift_audio", saved.shift_audio ?? S.TURBO_RESET.shift_audio);
   turbo.on = false;
@@ -229,8 +294,8 @@ function throwOff(container, { set }, { removeEntry = true } = {}) {
  * a switch that was never given one engages in merged mode for the stage's
  * sake, and off again releases it, since with no file there is nothing left
  * for it to be on. A switch with a file, or already on, is re-thrown so the
- * row moves between the stage's numbers and the file's; the saved row is the
- * pre-turbo one either way.
+ * steps and shifts move between the stage's numbers and the file's. Sampler
+ * and scheduler stay unchanged in either direction.
  */
 export function syncVdn(container, widgetIO, on) {
   const turbo = container.turbo;
@@ -250,31 +315,70 @@ export function syncVdn(container, widgetIO, on) {
  *
  * The entry can leave the stack without the pill being touched — the chip's ✕,
  * the manager's card, a strength dragged to zero — and each of those means
- * "turbo off", so the sampler row has to come back too. The one asymmetry: an
+ * "turbo off", so its steps and shifts come back too. The one asymmetry: an
  * entry re-enabled by hand does not throw the switch, because nothing was saved
  * and silently rewriting the steps under someone editing a card is worse than
  * leaving the pill for them to press.
  */
+const syncing = new WeakSet();
 export function sync(container, widgetIO) {
-  if (container.turbo?.on && !engaged(container)) {
-    throwOff(container, widgetIO, { removeEntry: false });
-    return true;
-  }
-  return false;
+  if (!container?.turbo || syncing.has(container)) return false;
+  syncing.add(container);
+  try {
+    const turbo = container.turbo, merged = mergedPika(container);
+    if (merged) {
+      const entering = turbo.profile !== "pika_merged" || turbo.pika_route_key !== merged.key || !turbo.on;
+      if (!entering) return false;
+      // Only the turbo switch's own Pika entry is removed. Independently
+      // managed style LoRAs retain their order, strength and route selection.
+      if (turbo.lora && (turbo.profile === "pika" || pikaName(turbo.lora))) {
+        S.removeLora(container, turbo.lora); turbo.lora = "";
+      }
+      identityRequests.delete(container);
+      turbo.profile = "pika_merged";
+      turbo.pika_checkpoint = merged.filename;
+      turbo.pika_route_key = merged.key;
+      turbo.pika_task = merged.task;
+      turbo.merged = true; turbo.byVdn = false;
+      releaseVdnForPika(container, widgetIO);
+      throwOn(container, widgetIO);
+      return true;
+    }
+    if (turbo.profile === "pika_merged") {
+      if (turbo.on) throwOff(container, widgetIO, { removeEntry: false });
+      turbo.profile = ""; turbo.pika_task = ""; turbo.pika_checkpoint = "";
+      turbo.pika_route_key = ""; turbo.pika_sampler_manual = false; turbo.merged = false;
+      return true;
+    }
+    if (container.turbo?.on && !engaged(container)) {
+      throwOff(container, widgetIO, { removeEntry: false });
+      return true;
+    }
+    return false;
+  } finally { syncing.delete(container); }
 }
 
 /** Swap which file the switch reaches for — from the weights popover. Engaged,
  *  the entries swap with it so the run never carries both distills at once.
  *  Swapping to *none* keeps the switch thrown: that is the statement "my
  *  checkpoint is already distilled", not "slow back down". */
-export function setTurboLora(container, name, widgetIO) {
+export function setTurboLora(container, name, widgetIO, onReady) {
   const turbo = container.turbo;
+  if (mergedPika(container)) { sync(container, widgetIO); return; }
   const was = turbo.lora;
-  if (name === was) return;
+  if (name === was) { identifySelected(container, name, widgetIO, onReady); return; }
+  // Another recognizable Pika adapter stays in the same sampling profile;
+  // a manual sampler choice must not be reset by merely swapping its file.
+  if (!(isPika(container) && pikaName(name))) restorePika(turbo, widgetIO.set);
   turbo.lora = name;
-  if (!turbo.on) return;
-  if (was) S.removeLora(container, was);
-  if (name) throwOn(container, widgetIO);
+  turbo.profile = pikaName(name) ? "pika" : "";
+  turbo.pika_task = "";
+  if (turbo.on) {
+    if (was) S.removeLora(container, was);
+    releaseVdnForPika(container, widgetIO);
+    throwOn(container, widgetIO);
+  }
+  identifySelected(container, name, widgetIO, onReady);
 }
 
 const QUALITY_TITLE = {
@@ -296,8 +400,12 @@ const QUALITY_TITLE = {
  * @param {() => void} spec.onCommit  serialize the container after a change
  */
 export function turboPills({ container, value, set, onCommit }) {
+  if (sync(container, { value, set })) queueMicrotask(() => onCommit?.());
   const turbo = container.turbo;
   const on = turbo.on && engaged(container);
+  const pika = isPika(container);
+  const merged = mergedPika(container);
+  const manual = uiSetting("h3_manual_sigmas_enabled", false) === true;
   // The lead-in is this machine's setting, not this node's, and it is in force
   // on every turbo render made here — so the row carries it rather than leaving
   // a render that samples its opening on the base weights looking identical to
@@ -309,14 +417,12 @@ export function turboPills({ container, value, set, onCommit }) {
 
   // So the first press has a list to offer rather than a spinner: cached after
   // the first fetch, and only started at all while no file is picked yet.
-  if (!turbo.lora) loadLoraNames();
+  if (!turbo.lora && !merged) loadLoraNames();
 
-  // The row the switch is setting, named rather than assumed: it is the
-  // family's for every ordinary distill and the file's own for one that was
-  // trained against a particular schedule.
+  // Show the actual manual choice, not a recommended combination.
   const vdn = S.vdnOn(S.pieceFamily(container), value);
-  const rowOf = S.turboRow(turbo.lora, S.pieceFamily(container), vdn);
-  const rowName = `${rowOf.sampler_name} + ${rowOf.scheduler}`;
+  const rowName = pika && on ? `${value("sampler_name", "lcm")} + ${t(manual ? "Manual sigmas" : "Fixed sigmas · Pika")}`
+    : `${value("sampler_name", S.TURBO_RESET.sampler_name)} + ${manual ? t("Manual sigmas") : value("scheduler", S.TURBO_RESET.scheduler)}`;
   const rowSteps = S.turboSteps(turbo.lora, S.pieceFamily(container), vdn)[turbo.quality]
     ?? S.TURBO_STEPS.medium;
 
@@ -327,35 +433,44 @@ export function turboPills({ container, value, set, onCommit }) {
   const parts = [
     el("button", {
       class: "mmc-turbo-main",
-      title: on
+      title: pika
+        ? t(merged ? "Pika is already merged into the routed checkpoint. No extra Pika turbo LoRA is needed. LCM is selected initially and remains editable. CFG 1.0, shifts 12/3 and the fixed 6-step sigmas apply unless Manual sigmas is enabled. Other routed checkpoints keep their previous sampling values."
+          : "Pika: LCM is selected initially and remains editable. CFG 1.0, LoRA strength 1.0 and shifts 12/3. Uses 6 steps unless Manual sigmas is enabled. Turbo lead-in is skipped. Switching off restores your previous sampling values.")
+          + (vdn && on ? " " + t("Pika and VDN cannot run together. Turn VDN off before rendering.") : "")
+        : on
         ? vdn
-          ? t("Turbo — VDN-H3's own 8-step adapter at {steps} steps, {row}; the turbo file stays off the run. "
-            + "Switching off runs the 50-step stage and puts the sampler row back.",
+          ? t("Turbo — VDN-H3's own adapter at {steps} steps, {row}; the turbo file stays off the run. "
+            + "Switching off restores steps and flow shifts. The selected sampler and scheduler stay unchanged.",
             { steps: value("steps", "?"), row: rowName })
         : turbo.lora
           ? t("Turbo — running on {lora} at {steps} steps, {row}. "
-            + "Switching off removes the LoRA and puts the sampler row back.",
+            + "Switching off removes the LoRA and restores steps and flow shifts. The selected sampler and scheduler stay unchanged.",
             { lora: turbo.lora, steps: value("steps", "?"), row: rowName })
           : t("Turbo — {steps} steps, {row}, no LoRA: the checkpoint is "
-            + "taken to be a merged distill. Switching off puts the sampler row back.",
+            + "taken to be a merged distill. Switching off restores steps and flow shifts. The selected sampler and scheduler stay unchanged.",
             { steps: value("steps", "?"), row: rowName })
         : vdn
-          ? t("Turbo off — the VDN-H3 stage runs as its 50-step model. On, its 8-step adapter goes on "
-            + "and the row is set to {steps} steps, {row}.", { steps: rowSteps, row: rowName })
+          ? t("Turbo off — the VDN-H3 stage runs without its 8-step adapter. On, it enables the adapter "
+            + "and sets {steps} steps. The selected sampler and scheduler stay unchanged.", { steps: rowSteps })
         : turbo.lora
-          ? t("Turbo off. On, it adds {lora}, drops the steps to the picked quality and "
-            + "switches the sampler to {row} — H3's soundtrack warbles on "
-            + "res_multistep at turbo step counts.", { lora: turbo.lora, row: rowName })
+          ? t("Turbo off. On, it adds {lora} and sets the steps and flow shifts for the picked quality. "
+            + "The selected sampler and scheduler stay unchanged.", { lora: turbo.lora })
           : t("Turbo off. The first press picks which distillation LoRA it engages — or none, "
             + "for a checkpoint with the distillation already merged in."),
       onclick: (event) => {
+        if (merged) {
+          openNotePopover(event.currentTarget, t("Pika is built into this checkpoint and stays on. Select a non-Pika checkpoint to leave this profile. The sampler remains editable."));
+          return;
+        }
         if (turbo.on) {
           throwOff(container, { value, set });
           onCommit();
         } else if (turbo.lora || turbo.merged || vdn) {
           // Under VDN no file is needed: the stage's adapter is the distillation.
           if (vdn && !turbo.lora && !turbo.merged) turbo.byVdn = true;
+          releaseVdnForPika(container, { value, set });
           throwOn(container, { value, set });
+          identifySelected(container, turbo.lora, { value, set }, onCommit);
           onCommit();
         } else {
           // No file picked yet: the first press is the picking. Engaging on the
@@ -368,7 +483,8 @@ export function turboPills({ container, value, set, onCommit }) {
             value: "",
             onPick: (picked) => {
               if (picked === t(NO_LORA)) turbo.merged = true;
-              else turbo.lora = picked;
+              else setTurboLora(container, picked, { value, set }, onCommit);
+              releaseVdnForPika(container, { value, set });
               throwOn(container, { value, set });
               onCommit();
             },
@@ -383,7 +499,8 @@ export function turboPills({ container, value, set, onCommit }) {
     // and in the weights popover. "merged" stays: that is not which file, it is
     // that there is no file, which changes what the switch does.
     }, [icon("bolt", 16), el("span", {
-      text: !on ? t("turbo off")
+      text: merged ? t("Pika merged checkpoint")
+        : pika ? t(on ? "turbo · Pika" : "Pika · off") : !on ? t("turbo off")
         : turbo.lora ? t("turbo")
         : t("turbo · merged"),
     })]),
@@ -393,7 +510,7 @@ export function turboPills({ container, value, set, onCommit }) {
     // Merged mode counts as something to change: without this the choice
     // "no LoRA" was final for the node's whole life, because the big half
     // remembers it and never asks again.
-    ...(turbo.lora || turbo.merged ? [el("button", {
+    ...(!merged && (turbo.lora || turbo.merged) ? [el("button", {
       class: "mmc-step mmc-turbo-pick",
       title: (turbo.lora
           ? t("Pick a different turbo LoRA — now {lora}.", { lora: turbo.lora })
@@ -404,7 +521,7 @@ export function turboPills({ container, value, set, onCommit }) {
         value: turbo.lora || t(NO_LORA),
         onPick: (picked) => {
           turbo.merged = picked === t(NO_LORA);
-          setTurboLora(container, picked === t(NO_LORA) ? "" : picked, { value, set });
+          setTurboLora(container, picked === t(NO_LORA) ? "" : picked, { value, set }, onCommit);
           onCommit();
         },
       }),
@@ -415,7 +532,10 @@ export function turboPills({ container, value, set, onCommit }) {
   // qualities are a setting for a feature not in use.
   // Not under VDN either: a DMD stage has one count, and three stops writing
   // the same eight would be a control with nothing to choose.
-  if (on && !vdn) {
+  if (on && pika) {
+    parts.push(el("span", { class: "mmc-turbo-opt", text: t("{n} steps", { n: manualSigmaSteps() ?? 6 }),
+      title: t(manual ? "Manual sigmas" : "Fixed sigmas · Pika") }));
+  } else if (on && !vdn && !manual) {
     const steps = Number(value("steps", 0));
     // The picked file's table, which is the family's for everything that does
     // not name its own. A file with its own counts describes them itself rather
@@ -460,7 +580,7 @@ export function turboPills({ container, value, set, onCommit }) {
   // claim should not have to carry the control for it. In force is still
   // visible — a lead-in that is set shows its pill whatever the setting says,
   // because a number that is changing the render must never be off screen.
-  if (on && turbo.lora && (uiSetting("advanced", false) === true || lead > 0)) {
+  if (on && !pika && turbo.lora && (uiSetting("advanced", false) === true || lead > 0)) {
     const steps = Number(value("steps", 0)) || 0;
     parts.push(stepperPill({
       value: lead, min: 0, max: Math.min(S.TURBO_LEAD_MAX, Math.max(0, steps - 1)),
@@ -496,25 +616,21 @@ export function turboPills({ container, value, set, onCommit }) {
 export function turboRow({ container, widgetIO, onChange }) {
   const NONE = "— none —";
   const turbo = container.turbo;
+  const merged = mergedPika(container);
   return el("div", { class: "mmc-weight-row" }, [
     el("span", { class: "mmc-weight-name", text: t("Turbo LoRA") }),
     el("button", {
       class: `mmc-weight-file${turbo.lora ? "" : " empty"}`,
-      title: t("The distillation LoRA the turbo pill engages, from models/loras.\n\n"
-           + "larryvrh's v4 EMA runs at strength 1.0 on the checkpoints' own schedule; "
-           + "the lightx2v distill at about 0.6 with the video shift at 6 — the switch "
-           + "sets both from the filename, the LoRA manager's slider and the shift pills "
-           + "override them. Steps and sampler are the pill's business, not this row's.\n\n"
-           + "'none' also fits a checkpoint with the distillation merged into the weights: "
-           + "the pill then only drops the steps and swaps the sampler, and the schedule "
-           + "stays whatever the row says."),
-      text: turbo.lora || (turbo.merged ? t("no LoRA · merged checkpoint") : t("not set")),
+      disabled: Boolean(merged),
+      title: t(merged ? "Pika is already merged into the routed checkpoint. No extra Pika turbo LoRA is needed."
+        : "Pika files are recognized by pika or 피카 in the filename, or a known official file hash. Pika initially selects LCM; you can change the sampler afterwards. Other turbo files keep your sampler and scheduler."),
+      text: merged ? t("Pika merged checkpoint") : turbo.lora || (turbo.merged ? t("no LoRA · merged checkpoint") : t("not set")),
       onclick: (event) => openTurboChoice(event.currentTarget, {
         includeNone: true,
         value: turbo.lora || t(NONE),
         onPick: (picked) => {
           if (picked === t(NONE)) turbo.merged = false;
-          setTurboLora(container, picked === t(NONE) ? "" : picked, widgetIO);
+          setTurboLora(container, picked === t(NONE) ? "" : picked, widgetIO, onChange);
           onChange();
         },
       }),

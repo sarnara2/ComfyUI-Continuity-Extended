@@ -11,14 +11,260 @@
 // queue, whether one is running — pushed to whoever asked. `run` is the other
 // half: post a job, and resolve when the queue has finished it.
 
+import { ExecutionTiming, FinishingTiming, StartupTiming } from "./timing.js";
 import { app } from "../../../scripts/app.js";
 import { api } from "../../../scripts/api.js";
 import { t } from "./i18n.js";
+import { bindProjectVideoTickets, submittedPrivateVideoAction, submittedProjectId } from "./project-video.js";
+
+const HUNTER_RAYLIGHT_PREVIEW_PREFIX = "continuity-hunter-preview:";
+const FOLLOW_TERMINAL_EVENTS = new Set(["execution_success", "execution_error", "execution_interrupted"]);
+
+export function isHunterRaylightPreview(detail) {
+  return typeof detail?.node_id === "string" && detail.node_id.startsWith(HUNTER_RAYLIGHT_PREVIEW_PREFIX);
+}
 
 /** Queue one node, as pressing its Render does. A bare array for the target —
  *  see `fullscreen.queue` for why not `{queueNodeIds}`. */
 export function queueNode(nodeId) {
   return app.queuePrompt(0, 1, [String(nodeId)]).catch(() => {});
+}
+
+/** Route a paired piece from the prompt actually being sent. A removed or
+ * bypassed PreStage is absent here even if its saved setup still exists. */
+function stillRenderTargets(output, requested) {
+  const pairs = new Map();
+  for (const [id, node] of Object.entries(output ?? {})) {
+    if (node.class_type !== "MiniMaxH3PreStage") continue;
+    // An explicitly wired legacy still is a normal graph output, not a
+    // fullscreen pair that can redirect a video request.
+    if (Object.values(node.inputs ?? {}).some(Array.isArray)) continue;
+    let peer;
+    try { peer = JSON.parse(node.inputs?.prestage_data)?.peer; }
+    catch { continue; }
+    if (peer == null) continue;
+    // Subgraph execution ids share a parent path; the saved peer is local.
+    const video = id.slice(0, id.lastIndexOf(":") + 1) + peer;
+    const type = output[video]?.class_type;
+    if (type !== "MiniMaxH3Creator" && type !== "MiniMaxH3Timeline") continue;
+    if (!pairs.has(video)) pairs.set(video, []);
+    pairs.get(video).push(id);
+  }
+  if (!pairs.size) return null;
+  // Core still decides which of these ids are actual graph outputs. Preserve
+  // everything outside the pair, including upstream inputs and other outputs.
+  const targets = new Set(requested?.length ? requested.map(String) : Object.keys(output));
+  let changed = false;
+  for (const [video, stills] of pairs) {
+    if (output[video]?._meta?.continuity_video_action === true) continue;
+    if (!targets.delete(video)) continue;
+    const still = stills.find((id) => targets.has(id)) ?? stills[0];
+    for (const id of stills) if (id !== still) targets.delete(id);
+    targets.add(still);
+    changed = true;
+  }
+  return changed ? [...targets] : null;
+}
+
+const guardedSubmissions = new WeakMap();
+
+/** Only this submission gets the modified timeline. The graph widget and
+ * project keep their authored card locks and prompts. */
+export async function queueTimelineAction(nodeId, data, {
+  joint = false, hunter = false, signal, isCurrent, onProgress, onPreview, onScope, onStarted, onTiming, onCancelReady, onCancelError,
+} = {}) {
+  const id = String(nodeId);
+  let result = null, promptId = null, listener = null;
+  const clock = joint || hunter ? new ExecutionTiming() : null;
+  const startup = clock && onTiming ? new StartupTiming() : null;
+  const finishing = startup ? new FinishingTiming() : null;
+  const requestedAt = Date.now();
+  let samplingSeen = false;
+  const timingEvents = ["mmc_model_loading", "mmc_sampling_progress", "mmc_finishing_progress"];
+
+  function readTiming() {
+    if (!startup) return undefined;
+    const now = Date.now();
+    const run = clock.runs.get(promptId);
+    const execution = clock.read(run, now);
+    const render = startup.renderingState(promptId);
+    const finishingTiming = finishing.read(promptId, now);
+    const prepared = promptId == null ? { elapsedMs: now - requestedAt, status: "pending" } : startup.read(promptId, now);
+    return { ...execution, overallTiming: execution.overallTiming ?? { elapsedMs: now - requestedAt, active: true },
+      startupTiming: prepared.status === "pending" && samplingSeen ? null : prepared,
+      tookMs: render.exactSteps ? startup.rendering(promptId, now, { live: !run?.terminal, finishing: finishingTiming?.active }) : null,
+      renderingActive: render.exactSteps && render.active && !finishingTiming?.active,
+      renderingPartial: render.partial, finishingTiming };
+  }
+  function acceptTiming(type, payload, receivedAt = Date.now(), saveReceivedAt = receivedAt) {
+    if (!startup || !payload || String(payload.prompt_id) !== promptId || String(payload.node) !== id) return;
+    startup.accept(payload, promptId, id, receivedAt);
+    if (type === "mmc_sampling_progress") {
+      samplingSeen ||= payload.total > 0 || payload.first_sample_start?.status === "observed";
+      finishing.sampling(payload, promptId, id);
+    }
+    const output = type === "mmc_finishing_progress" ? payload : payload.finishing;
+    if (output && finishing.accept(output, promptId, id, receivedAt) && Number.isFinite(output.saved_at_ms)) {
+      clock.saved(promptId, { serverAt: output.saved_at_ms, receivedAt: saveReceivedAt });
+    }
+  }
+  function acceptOutput(output, saveReceivedAt = Date.now()) {
+    for (const event of timingEvents) acceptTiming(event, output?.[event]?.[0], Date.now(), saveReceivedAt);
+  }
+  const publishTiming = () => { if (startup) onTiming(readTiming()); };
+  const ticker = startup ? setInterval(publishTiming, 250) : null;
+  const resultOf = (output) => hunter
+    ? output?.mmc_seed_hunter?.find(row => row.run_id === data.seed_hunter_action?.run_id
+      && row.slot === data.seed_hunter_action.slot && row.stage === data.seed_hunter_action.stage)
+    : output?.mmc_joint_video?.[0];
+  let stopRequested = signal?.aborted, stopping = false, finished = false;
+  let reconnectTimer = null, reconnectPending = false, checkingQueue = false;
+  let recoveredHistory = null, missingOnce = false, finishRecovered;
+  const recovered = new Promise(resolve => { finishRecovered = resolve; });
+  let rejectCancelled;
+  const cancelled = new Promise((_, reject) => { rejectCancelled = reject; });
+  cancelled.catch(() => {});
+  const abortError = () => new DOMException("Cancelled", "AbortError");
+  // A socket reconnect can follow a successful render, an interrupted job, or a server
+  // restart. Only this prompt's queue/history entries can settle the outstanding run.
+  async function reconcileJoint() {
+    reconnectPending = true;
+    if (!promptId || finished || checkingQueue) return;
+    reconnectPending = false;
+    checkingQueue = true;
+    clearTimeout(reconnectTimer);
+    try {
+      if (await promptQueueState(promptId)) { missingOnce = false; return; }
+      const response = await api.fetchApi(`/history/${encodeURIComponent(promptId)}`);
+      if (!response.ok) throw new Error("History lookup unavailable");
+      const row = (await response.json())?.[promptId];
+      if (finished) return;
+      const events = row?.status?.messages ?? [];
+      const failure = events.find(([event]) => event === "execution_error");
+      if (events.some(([event]) => event === "execution_interrupted")) { rejectCancelled(abortError()); return; }
+      if (failure || row?.status?.status_str === "error") {
+        rejectCancelled(new Error(failure?.[1]?.exception_message || t("the job failed")));
+        return;
+      }
+      if (!row?.status?.completed && !events.some(([event]) => event === "execution_success")
+          && !Object.values(row?.outputs ?? {}).some(output => resultOf(output)?.filename)) {
+        if (!missingOnce) { missingOnce = true; reconnectTimer = setTimeout(reconcileJoint, 1000); return; }
+        rejectCancelled(new Error(t("The upscale job is no longer on the server. Check the saved card progress to resume.")));
+        return;
+      }
+      recoveredHistory = row;
+      finishRecovered();
+    } catch {
+      if (!finished) reconnectTimer = setTimeout(reconcileJoint, 2000);
+    } finally {
+      checkingQueue = false;
+      if (reconnectPending && !finished) void reconcileJoint();
+    }
+  }
+  const requestStop = () => {
+    stopRequested = true;
+    if (!promptId || !listener || stopping || finished) return;
+    stopping = true;
+    void cancelPrompt(promptId).then(status => {
+      // A queued removal has no execution event. For a running request,
+      // keep following until ComfyUI acknowledges interruption or finishes.
+      if (status === "removed") rejectCancelled(abortError());
+      else if (status == null && joint && !finished) void reconcileJoint();
+    }, error => {
+      if (!finished) onCancelError?.(error);
+    }).finally(() => { stopping = false; });
+  };
+  signal?.addEventListener("abort", requestStop);
+  if (joint) api.addEventListener("reconnected", reconcileJoint);
+  try {
+    onCancelReady?.(requestStop);
+    if (stopRequested) throw abortError();
+    publishTiming();
+    const graph = await app.graphToPrompt();
+    if (stopRequested || isCurrent?.() === false) throw abortError();
+    const node = graph.output?.[id];
+    const input = node?.class_type === "MiniMaxH3Creator" ? "creator_data"
+      : node?.class_type === "MiniMaxH3Timeline" ? "timeline_data" : null;
+    if (!input) throw new Error(t("This video node is no longer available."));
+    listener = clock ? follow({
+      started: (timestamp, receivedAt) => {
+        clock.start(promptId, timestamp, receivedAt);
+        startup?.start(promptId, timestamp, receivedAt);
+        onStarted?.();
+        publishTiming();
+      },
+      finished: (timestamp, receivedAt) => clock.stop(promptId, "execution_success", timestamp, receivedAt),
+      progress: onProgress,
+      hunterPreviewOwner: hunter ? id : null,
+      preview: onPreview && (detail => {
+        if (startup && detail.total > 1) samplingSeen = true;
+        onPreview(detail);
+      }),
+      scope: onScope,
+      timing: startup && ((type, payload, receivedAt) => {
+        acceptTiming(type, payload, receivedAt);
+        publishTiming();
+      }),
+      executed: (_node, output) => {
+        if (startup) acceptOutput(output);
+        result = resultOf(output) ?? result;
+      },
+    }) : null;
+    listener?.promise.catch(() => {});
+    const submission = { ...graph, output: {
+      ...graph.output, [id]: { ...node, _meta: { ...node._meta, continuity_video_action: true },
+        inputs: { ...node.inputs, [input]: JSON.stringify(data) } },
+    } };
+    if (isCurrent || signal || onCancelReady) {
+      guardedSubmissions.set(submission, () => !stopRequested && isCurrent?.() !== false);
+    }
+    const response = await api.queuePrompt(0, submission, { partialExecutionTargets: [id] });
+    if (!response?.prompt_id) throw new Error(t("the server queued nothing"));
+    promptId = String(response.prompt_id);
+    if (!listener) {
+      if (stopRequested) {
+        await cancelPrompt(promptId);
+        throw abortError();
+      }
+      return { promptId };
+    }
+    if (startup) {
+      clock.requested(promptId, requestedAt);
+      startup.queued(promptId, requestedAt);
+    }
+    listener.expect(promptId);
+    if (joint && reconnectPending) void reconcileJoint();
+    if (stopRequested) requestStop();
+    await Promise.race(joint ? [listener.promise, cancelled, recovered] : [listener.promise, cancelled]);
+    if (!result || recoveredHistory) {
+      let row = recoveredHistory;
+      if (!row) {
+        const history = await api.fetchApi(`/history/${encodeURIComponent(promptId)}`);
+        if (history.ok) row = (await history.json())?.[promptId];
+      }
+      if (row) {
+        clock.fromHistory(promptId, row);
+        const outputs = Object.values(row?.outputs ?? {});
+        if (startup) {
+          const run = clock.runs.get(promptId);
+          startup.start(promptId, run.start, run.localStart);
+          for (const output of outputs) acceptOutput(output, run.localEnd);
+        }
+        result = outputs.map(resultOf).find(Boolean) ?? result;
+      }
+    }
+    if (!result) throw new Error(t("the job finished without an answer"));
+    startup?.settle(promptId);
+    finishing?.settle(promptId);
+    return { promptId, report: result, elapsedMs: clock.read(clock.get(promptId)).totalMs, timing: readTiming() };
+  } finally {
+    finished = true;
+    if (joint) api.removeEventListener("reconnected", reconcileJoint);
+    clearTimeout(reconnectTimer);
+    if (ticker !== null) clearInterval(ticker);
+    listener?.abandon();
+    signal?.removeEventListener("abort", requestStop);
+  }
 }
 
 const listeners = new Set();
@@ -38,6 +284,37 @@ const submissions = new Set();
 const submitted = new Map();
 const REMEMBERED = 64;
 
+// The frontend names a click before building its graph, then names the same
+// request after its batch is submitted. Pair those boundaries, not the POST
+// reply time, with the actual prompt ids returned in between.
+const requestStarts = new Map();
+const requestReceipts = [];
+api.addEventListener("promptQueueing", (event) => {
+  const id = event.detail?.requestId;
+  if (id == null) return;
+  requestStarts.set(id, Date.now());
+  while (requestStarts.size > REMEMBERED) requestStarts.delete(requestStarts.keys().next().value);
+});
+api.addEventListener("promptQueued", (event) => {
+  const { requestId, batchCount } = event.detail ?? {};
+  const startedAt = requestStarts.get(requestId);
+  requestStarts.delete(requestId);
+  if (!Number.isFinite(startedAt) || !Number.isInteger(batchCount) || batchCount < 1
+      || requestReceipts.length !== batchCount) {
+    requestReceipts.length = 0;
+    return;
+  }
+  const receipts = requestReceipts.splice(0);
+  for (const { promptId, context } of receipts) {
+    context.startedAt = startedAt;
+    const record = submitted.get(promptId);
+    if (record) record.startedAt = startedAt;
+    api.dispatchEvent(new CustomEvent("mmc_prompt_requested", {
+      detail: { prompt_id: promptId, started_at_ms: startedAt },
+    }));
+  }
+});
+
 /** The name each node in a submitted graph goes by — what the user called it,
  *  else what it is. `_meta.title` is the frontend's own stamp on every node. */
 function titlesOf(output) {
@@ -48,13 +325,40 @@ function titlesOf(output) {
   return titles;
 }
 
-function remember(promptId, output, targets) {
-  submitted.set(promptId, { titles: titlesOf(output), targets });
+// Execution can arrive before /prompt's HTTP response. Only the tab and user
+// that actually submitted this prompt may register its multi-user cover receipt.
+const earlyCovers = new Map();
+function registerCovers(promptId, receipts) {
+  const owner = submitted.get(promptId);
+  if (!owner) {
+    earlyCovers.set(promptId, [...(earlyCovers.get(promptId) ?? []).slice(-7), receipts]);
+    if (earlyCovers.size > REMEMBERED) earlyCovers.delete(earlyCovers.keys().next().value);
+    return;
+  }
+  if (!api.user || owner.user !== api.user) return;
+  const project = receipts[0]?.row?.project;
+  if (typeof project !== "string") return;
+  void api.fetchApi(`/continuity/projects/${encodeURIComponent(project)}/covers`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ receipts }),
+  }).catch(() => {});
+}
+api.addEventListener("executed", ({ detail }) => {
+  const receipts = detail?.output?.mmc_project_covers;
+  if (api.user && detail.prompt_id && Array.isArray(receipts) && receipts.length) {
+    registerCovers(String(detail.prompt_id), receipts);
+  }
+});
+
+function remember(promptId, output, targets, context) {
+  submitted.set(promptId, { titles: titlesOf(output), targets, startedAt: context.startedAt, user: context.user });
+  for (const receipts of earlyCovers.get(promptId) ?? []) registerCovers(promptId, receipts);
+  earlyCovers.delete(promptId);
   while (submitted.size > REMEMBERED) submitted.delete(submitted.keys().next().value);
 }
 
 /** What went out under `promptId`, or null for a prompt this tab did not send:
- *  `{titles: {id: title}, targets: [id]}` — targets empty for a plain queue. */
+ *  `{titles: {id: title}, targets: [id], startedAt}` — targets empty for a plain
+ *  queue; startedAt is unknown until its frontend request has been paired. */
 export function submission(promptId) {
   return submitted.get(String(promptId)) ?? null;
 }
@@ -92,18 +396,43 @@ function refusalItems(response, titles) {
 if (typeof api.queuePrompt === "function") {
   const original = api.queuePrompt;
   api.queuePrompt = async function (...args) {
-    const output = args[1]?.output;
+    const isCurrent = guardedSubmissions.get(args[1]);
+    let output = args[1]?.output;
+    const user = api.user;
+    if (output && user && user !== "default") {
+      // Submission metadata only. A server worker cannot infer an HTTP user.
+      const pieces = Object.entries(output).filter(([, spec]) =>
+        ["MiniMaxH3Creator", "MiniMaxH3Timeline", "MiniMaxH3PreStage"].includes(spec?.class_type));
+      if (pieces.length) {
+        output = { ...output };
+        for (const [id, spec] of pieces) {
+          output[id] = { ...spec, _meta: { ...spec._meta, continuity_project_user: user } };
+        }
+        args[1] = { ...args[1], output };
+      }
+    }
     const workflow = args[1]?.workflow;
+    const routed = stillRenderTargets(output, args[2]?.partialExecutionTargets);
+    if (routed) args[2] = { ...args[2], partialExecutionTargets: routed };
     const targets = (args[2]?.partialExecutionTargets ?? []).map(String);
+    const context = { startedAt: null, user };
     const snapshots = [];
     for (const listener of submissions) {
       try {
-        const snapshot = listener.capture(output, targets, workflow);
+        const snapshot = listener.capture(output, targets, workflow, context);
         if (snapshot) snapshots.push([listener, snapshot]);
       } catch (error) { console.warn("[Continuity] could not snapshot a submitted strip", error); }
     }
-    // Preserve the API's arguments, receiver, result and rejection. A failed
+    // Preserve the API receiver, result, and options besides the routed target. A failed
     // request must not create a queue entry or attach somebody else's take.
+    const binding = bindProjectVideoTickets(output, targets);
+    if (binding) {
+      const bound = await binding;
+      if (bound !== output) args[1] = { ...args[1], output: bound };
+    }
+    // Project binding can await a ticket after the graph was read. An expired
+    // selected action must never reach the actual transport.
+    if (isCurrent?.() === false) throw new DOMException("Cancelled", "AbortError");
     let answer;
     try {
       answer = await original.apply(this, args);
@@ -112,15 +441,20 @@ if (typeof api.queuePrompt === "function") {
       const items = refusalItems(error?.response, titlesOf(output));
       if (!items.length) items.push({ nodeId: null, where: null, what: String(error?.message ?? error) });
       api.dispatchEvent(new CustomEvent("mmc_refused", {
-        detail: { nodes: Object.keys(output ?? {}), targets, items, workflow },
+        detail: { nodes: Object.keys(output ?? {}), targets, items, workflow,
+          privateVideoNodes: targets.filter(id => submittedPrivateVideoAction(output, id)),
+          projectIds: Object.fromEntries(Object.keys(output ?? {}).map(id => [id, submittedProjectId(output, id)])) },
       }));
       throw error;
     }
     if (answer?.prompt_id) {
-      remember(String(answer.prompt_id), output, targets);
+      const promptId = String(answer.prompt_id);
+      remember(promptId, output, targets, context);
+      requestReceipts.push({ promptId, context });
+      if (requestReceipts.length > REMEMBERED) requestReceipts.shift();
       for (const [listener, snapshot] of snapshots) {
         if (!submissions.has(listener)) continue;
-        try { listener.accepted(String(answer.prompt_id), snapshot); }
+        try { listener.accepted(promptId, snapshot, context); }
         catch (error) { console.warn("[Continuity] could not record a submitted strip", error); }
       }
     }
@@ -286,38 +620,102 @@ export function watch(listener) {
  * `onQueued(promptId)` fires once the reply names the queue entry, for a
  * caller that may want to take it off the queue again — a picker closed while
  * its sheet was still waiting behind a render.
+ * `onTicket({kind, id})` also names off-queue answers without implying that
+ * those remote providers can be interrupted. An AbortSignal removes only the
+ * named local prompt, or stops this tab's remote waiter. It never interrupts
+ * an unrelated render. The submission itself stays observed after abort so a
+ * receipt delivered late can still be removed by its exact prompt id.
  */
-export async function run(route, body, { onProgress, onQueued } = {}) {
-  // Listening before asking. The server puts the job on the queue before it
-  // answers, so a job short enough to finish inside the round trip had said
-  // `executed` to a listener that did not exist yet, and the promise never
-  // settled (issue #47). The collector is armed first, with the prompt id
-  // filled in once the reply names it; what arrived in between is replayed.
+export async function run(route, body, { signal, onProgress, onQueued, onTicket } = {}) {
+  const cancelled = (ticket = null, receiptPending = false) => {
+    const error = new Error(t("cancelled"));
+    error.name = "AbortError";
+    error.cancelled = true;
+    if (ticket) error.ticket = ticket;
+    // An off-queue provider cannot be interrupted here. Before a receipt we
+    // likewise know only that this tab stopped waiting; the request below
+    // stays observed so a late local receipt can still be removed by id.
+    if (!ticket || ticket.kind === "remote") error.waitStopped = true;
+    if (receiptPending) error.cancelPending = true;
+    return error;
+  };
+  if (signal?.aborted) throw cancelled();
+
+  // Arm before submitting: a very short job can finish before its POST reply.
   const pending = collect(onProgress);
-  try {
-    const response = await api.fetchApi(route, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...body, client_id: api.clientId }),
-    });
-    const answer = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      throw new Error(answer.error || t("that job could not be started ({status})",
-                                        { status: response.status }));
+  // Until the reply names the id, the collector may already have an error.
+  // Attach a handler now instead of leaving that rejection unobserved while
+  // an outstanding POST is still on its way back.
+  pending.promise.catch(() => {});
+  let ticket = null, aborted = false, finished = false, cancellation = null;
+  let rejectAbort;
+  const interrupted = new Promise((_, reject) => { rejectAbort = reject; });
+  const cancelLocal = () => {
+    if (!cancellation) {
+      cancellation = cancelPrompt(ticket.id).catch((cause) => {
+        const error = cause instanceof Error ? cause : new Error(String(cause));
+        error.cancelFailed = true;
+        error.ticket = ticket;
+        throw error;
+      });
     }
-    if (answer.result !== undefined) { pending.abandon(); return answer.result; }
-    if (answer.answer_id) {
-      pending.expect(answer.answer_id, answer.answer_token);
-      return await pending.promise;
-    }
-    if (!answer.prompt_id) throw new Error(t("the server queued nothing"));
-    pending.expect(answer.prompt_id);
-    onQueued?.(answer.prompt_id);
-  } catch (error) {
+    return cancellation;
+  };
+  const abort = () => {
+    if (finished || aborted || pending.finished) return;
+    aborted = true;
     pending.abandon();
-    throw error;
+    if (ticket?.kind === "local") {
+      cancelLocal().then(() => rejectAbort(cancelled(ticket)), rejectAbort);
+    } else {
+      rejectAbort(cancelled(ticket, !ticket));
+    }
+  };
+  signal?.addEventListener("abort", abort, { once: true });
+  // AbortSignal can have changed between the initial check and registration.
+  if (signal?.aborted) abort();
+
+  const submitted = (async () => {
+    try {
+      // Deliberately do not abort this POST: cancellation could race the
+      // server accepting a local job, and losing its receipt would orphan it.
+      const response = await api.fetchApi(route, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, client_id: api.clientId }),
+      });
+      const answer = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(answer.error || t("that job could not be started ({status})",
+                                          { status: response.status }));
+      }
+      if (answer.result !== undefined) {
+        pending.abandon();
+        if (aborted) throw cancelled();
+        return answer.result;
+      }
+      if (answer.answer_id) ticket = { kind: "remote", id: answer.answer_id };
+      else if (answer.prompt_id) ticket = { kind: "local", id: answer.prompt_id };
+      if (ticket) onTicket?.({ ...ticket });
+      if (aborted) {
+        if (ticket?.kind === "local") await cancelLocal();
+        throw cancelled(ticket);
+      }
+      if (!ticket) throw new Error(t("the server queued nothing"));
+      pending.expect(ticket.id, ticket.kind === "remote" ? answer.answer_token : null);
+      if (ticket.kind === "local") onQueued?.(ticket.id);
+      return await pending.promise;
+    } catch (error) {
+      pending.abandon();
+      throw error;
+    }
+  })();
+  try {
+    return await Promise.race([submitted, interrupted]);
+  } finally {
+    finished = true;
+    signal?.removeEventListener("abort", abort);
   }
-  return await pending.promise;
 }
 
 /**
@@ -510,7 +908,7 @@ function collect(onProgress) {
       fail(cancelled);
     });
 
-  return { promise, expect, abandon };
+  return { promise, expect, abandon, get finished() { return finished; } };
 }
 
 // ---- following a whole graph ------------------------------------------------
@@ -529,7 +927,7 @@ function collect(onProgress) {
  * whatever arrives before the reply names the prompt held and replayed against
  * it. A graph whose every node is cached can finish inside the round trip.
  *
- * `handlers` is `{progress(nodes), executed(node, output)}`; the promise
+ * `handlers` can observe progress, tagged preview frames and output receipts; the promise
  * resolves on success, and rejects with the node's own message on an error or
  * with `cancelled` set on an interruption.
  *
@@ -541,13 +939,15 @@ export function follow(handlers = {}) {
   const off = [];
   let promptId = null;
   const held = [];
+  const previews = new Map(), scopes = new Map();
+  const heldTerminals = new Set();
   const stop = () => { for (const remove of off.splice(0)) remove(); };
   const table = {
-    execution_start: () => handlers.started?.(),
+    execution_start: ({ detail }, receivedAt) => handlers.started?.(detail.timestamp, receivedAt),
     progress_state: ({ detail }) => handlers.progress?.(detail.nodes ?? {}),
     executed: ({ detail }) => handlers.executed?.(String(detail.node ?? detail.display_node ?? ""),
                                                  detail.output ?? {}),
-    execution_success: () => { stop(); resolve(); },
+    execution_success: ({ detail }, receivedAt) => { stop(); handlers.finished?.(detail.timestamp, receivedAt); resolve(); },
     execution_error: ({ detail }) => {
       stop();
       const error = new Error(detail.exception_message || t("the job failed"));
@@ -561,24 +961,95 @@ export function follow(handlers = {}) {
       reject(cancelled);
     },
   };
+  if (handlers.timing) {
+    for (const name of ["mmc_model_loading", "mmc_sampling_progress", "mmc_finishing_progress"]) {
+      table[name] = ({ detail }, receivedAt) => handlers.timing(name, detail, receivedAt);
+    }
+  }
   for (const [name, handler] of Object.entries(table)) {
     const gated = (event) => {
-      if (promptId === null) { held.push([name, event]); return; }
+      const receivedAt = Date.now();
+      if (promptId === null) {
+        held.push([name, event, receivedAt]);
+        if (FOLLOW_TERMINAL_EVENTS.has(name)) heldTerminals.add(event.detail?.prompt_id);
+        return;
+      }
       if (event.detail?.prompt_id !== promptId) return;
-      handler(event);
+      handler(event, receivedAt);
     };
     api.addEventListener(name, gated);
     off.push(() => api.removeEventListener(name, gated));
+  }
+  if (handlers.preview) {
+    function taggedPreview({ type, detail }) {
+      let source = detail?.prompt_id ?? detail?.promptId;
+      if (isHunterRaylightPreview(detail)) {
+        // KJ retains this display id from the graph that made the wrapper,
+        // including in its asynchronous encoder. Never attach an unscoped
+        // KJ frame to whichever prompt happens to be running now.
+        if (type !== "kj_preview_override" || handlers.hunterPreviewOwner == null) return;
+        const boundary = detail.node_id.lastIndexOf(":");
+        const owner = detail.node_id.slice(HUNTER_RAYLIGHT_PREVIEW_PREFIX.length, boundary);
+        if (owner !== handlers.hunterPreviewOwner) return;
+        const scopedPrompt = detail.node_id.slice(boundary + 1);
+        if (!scopedPrompt || heldTerminals.has(scopedPrompt) || [detail.prompt_id, detail.promptId]
+          .some(value => value != null && String(value) !== scopedPrompt)) return;
+        source = scopedPrompt;
+      }
+      if (source == null || (!detail.image && !(detail.blob instanceof Blob) && !Number.isFinite(detail.total))) return;
+      const id = String(source);
+      if (promptId === id) handlers.preview(detail);
+      else if (promptId === null) {
+        // The API can return after sampling begins. Retain at most one picture
+        // per recent prompt, never an unbounded history of websocket blobs.
+        const old = previews.get(id);
+        if (old && (old.image || old.blob) && !detail.image && !detail.blob) return;
+        previews.delete(id);
+        previews.set(id, detail);
+        if (previews.size > 4) previews.delete(previews.keys().next().value);
+      }
+    }
+    for (const name of ["mmc_preview", "kj_preview_override", "b_preview_with_metadata"]) {
+      api.addEventListener(name, taggedPreview);
+      off.push(() => api.removeEventListener(name, taggedPreview));
+    }
+  }
+  if (handlers.scope) {
+    const receive = ({ detail }) => {
+      if (detail?.prompt_id == null) return;
+      const id = String(detail.prompt_id);
+      if (promptId === id) handlers.scope(detail);
+      else if (promptId === null) {
+        // Several already completed spans may all be reused before queuePrompt returns.
+        const spans = scopes.get(id) ?? new Map();
+        const key = detail.span ?? 0;
+        spans.delete(key); spans.set(key, detail);
+        scopes.delete(id); scopes.set(id, spans);
+        if (scopes.size > 4) scopes.delete(scopes.keys().next().value);
+      }
+    };
+    api.addEventListener("mmc_joint_scope", receive);
+    off.push(() => api.removeEventListener("mmc_joint_scope", receive));
+  }
+  function flushAuxiliary() {
+    for (const detail of scopes.get(promptId)?.values() ?? []) handlers.scope(detail);
+    if (previews.has(promptId)) handlers.preview(previews.get(promptId));
+    scopes.clear(); previews.clear();
   }
   return {
     promise,
     expect(id) {
       promptId = id;
-      for (const [name, event] of held.splice(0)) {
-        if (event.detail?.prompt_id === promptId) table[name](event);
+      heldTerminals.clear();
+      for (const [name, event, receivedAt] of held.splice(0)) {
+        // A frame can precede the POST reply and the final execution event.
+        // Flush it before the terminal event closes this listener.
+        if (event.detail?.prompt_id === promptId && FOLLOW_TERMINAL_EVENTS.has(name)) flushAuxiliary();
+        if (event.detail?.prompt_id === promptId) table[name](event, receivedAt);
       }
+      flushAuxiliary();
     },
-    abandon() { stop(); held.length = 0; },
+    abandon() { stop(); held.length = 0; heldTerminals.clear(); scopes.clear(); previews.clear(); },
   };
 }
 

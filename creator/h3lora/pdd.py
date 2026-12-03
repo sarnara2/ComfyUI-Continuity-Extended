@@ -59,9 +59,8 @@ import comfy.model_management
 
 LOG = logging.getLogger("continuity")
 
-# The bank's own key names, which both the released files and the community
-# repackagings of them use — they are diffusers' names for the two heads and
-# nobody has had a reason to rename them.
+# The original banks' diffusers names. Recent Acc repacks instead flatten each
+# bank into the corresponding final_layer.*.set_weight replacement.
 VIDEO_BANK = "proj_out"
 AUDIO_BANK = "audio_proj_out"
 
@@ -86,7 +85,25 @@ GRID_TOLERANCE = 0.2
 # ---- reading the file -------------------------------------------------------
 
 
-def take_heads(state_dict: dict):
+def _head_key(state_dict, name, suffix):
+    module = "video_out" if name == VIDEO_BANK else "audio_out"
+    return next((key for key in (
+        f"diffusion_model.final_layer.{module}.set_{suffix}",
+        f"final_layer.{module}.set_{suffix}", f"{name}.{suffix}",
+    ) if key in state_dict), None)
+
+
+def _head_rows(value, width, matrix):
+    if matrix and value.ndim == 3:
+        if width and value.shape[1] != width:
+            raise ValueError("PDD head output width differs from the checkpoint")
+        return value
+    if width <= 0 or value.shape[0] % width:
+        raise ValueError("PDD head bank does not contain whole output heads")
+    return value.reshape(-1, width, *value.shape[1:])
+
+
+def take_heads(state_dict: dict, video_dim=0, audio_dim=0, hidden=0):
     """Pop the head bank out of a LoRA state dict. -> ``{name: (weight, bias)}``.
 
     Returns ``None`` for an ordinary LoRA, which is every other file this pack
@@ -98,26 +115,61 @@ def take_heads(state_dict: dict):
     in the log, which is exactly the silent half-application this module exists
     to prevent.
     """
-    weight = state_dict.get(f"{VIDEO_BANK}.weight")
-    if weight is None or getattr(weight, "ndim", 0) != 3:
-        return None
+    # MMC: original proj_out banks contain absolute heads. Flattened .set_*
+    # banks contain head 0 followed by offsets, as in core's current PDD path.
+    # Normalize them into the original absolute-head representation so the
+    # existing interval/shift arithmetic and old files keep their semantics.
+    keys = {name: _head_key(state_dict, name, "weight") for name in (VIDEO_BANK, AUDIO_BANK)}
+    dimensions = {VIDEO_BANK: video_dim, AUDIO_BANK: audio_dim}
     banks = {}
-    for name in (VIDEO_BANK, AUDIO_BANK):
-        bank = state_dict.pop(f"{name}.weight", None)
-        if bank is None:
-            raise ValueError(
-                f"this looks like a PDD acceleration LoRA but has no {name}.weight — "
-                f"the file is incomplete")
-        banks[name] = (bank, state_dict.pop(f"{name}.bias", None))
-    if banks[VIDEO_BANK][0].shape[0] != banks[AUDIO_BANK][0].shape[0]:
+    consumed = []
+    for name, key in keys.items():
+        if key is None:
+            continue
+        weight = state_dict[key]
+        width = dimensions[name]
+        if weight.ndim not in (2, 3):
+            raise ValueError("PDD weight bank must be a matrix or a stack of matrices")
+        if weight.ndim != 3 and (not width or weight.shape[0] <= width):
+            continue  # one ordinary head is a regular replacement, not a bank
+        rows = _head_rows(weight, width, True)
+        if rows.shape[0] <= 1:
+            continue
+        if hidden and rows.shape[-1] != hidden:
+            raise ValueError("PDD head input width differs from the checkpoint")
+        bias_key = _head_key(state_dict, name, "bias")
+        bias = state_dict.get(bias_key) if bias_key else None
+        if bias is not None:
+            if bias.ndim == 2:
+                if tuple(bias.shape) != tuple(rows.shape[:2]):
+                    raise ValueError("PDD bias bank shape differs from its weights")
+            elif bias.ndim == 1:
+                bias = _head_rows(bias, rows.shape[1], False)
+                if tuple(bias.shape) != tuple(rows.shape[:2]):
+                    raise ValueError("PDD bias bank length differs from its weights")
+            else:
+                raise ValueError("PDD bias bank must be a vector or a stack of vectors")
+        if ".set_weight" in key:
+            rows = torch.cat((rows[:1], rows[1:] + rows[:1]), dim=0)
+        # A mixed repack may retain an original full-head bias beside new
+        # offset weights (or vice versa). Interpret each tensor by its own key.
+        if bias is not None and ".set_bias" in bias_key:
+            bias = torch.cat((bias[:1], bias[1:] + bias[:1]), dim=0)
+        banks[name] = (rows, bias)
+        consumed.extend([key, *([bias_key] if bias_key else [])])
+    if not banks:
+        return None
+    if len({bank[0].shape[0] for bank in banks.values()}) != 1:
         raise ValueError("the two PDD head banks disagree about how many intervals "
                          "the model was distilled against")
+    for key in consumed:
+        state_dict.pop(key)
     return banks
 
 
 def num_steps(banks) -> int:
     """The grid the file was distilled against — 32 in every release so far."""
-    return int(banks[VIDEO_BANK][0].shape[0])
+    return int(next(iter(banks.values()))[0].shape[0])
 
 
 def is_diffusers(state_dict: dict) -> bool:

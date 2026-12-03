@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // The loupe: a finished file, large, with something to hold it against.
 //
 // Double-clicking a render used to call `requestFullscreen` on the picture
@@ -49,7 +50,9 @@
 
 import { el, icon, spinner, mountOverlay, drawFrame } from "./dom.js";
 import { viewUrl, upscalePreviewUrl, probe, primeSettings, neuralOf,
-         neuralTwin } from "./api.js";
+         neuralTwin, download, isRefMod } from "./api.js";
+import { outputReference } from "./output-path.js";
+import { isAtlasRef } from "./presets/atlasref.js";
 import { api } from "../../../scripts/api.js";
 import { NEURAL } from "./manifest.js";
 import { NEURAL_RANGES, emptyNeural, neuralEstimateGb, parseNeural } from "./state.js";
@@ -166,6 +169,13 @@ class Loupe {
       el("div", { class: "mmc-lp-bar" }, [
         this.name, this.meta,
         el("span", { class: "mmc-lp-gap" }),
+        // The file as it is on disk, to wherever the browser is — the loupe is
+        // where a render is judged, and the keeper is decided here. Not for a
+        // style frame or a saved reference: neither is a file in a media root.
+        !isAtlasRef(this.source.path) && !isRefMod(this.source.path) && el("button", {
+          class: "mmc-lp-step", title: t("Download"), "aria-label": t("Download"),
+          onclick: () => download(this.source.path),
+        }, [icon("download", 15)]),
         el("button", {
           class: "mmc-close", text: "✕", title: t("Close"),
           onclick: () => this.close(),
@@ -616,7 +626,7 @@ class Loupe {
       this.twinId = null;
       this.error = event.type === "execution_interrupted"
         ? t("That render was cancelled.")
-        : t("That render stopped: {what}", { what: detail.exception_message || detail.node_type || "" });
+        : t("That render stopped: {what}", { what: localizeDiagnostic(detail.exception_message || detail.node_type || "") });
       this.paintRail();
       return;
     }
@@ -626,12 +636,11 @@ class Loupe {
         && String(detail.display_node ?? detail.node) !== String(this.twinNode)) return;
     const saved = (detail.output?.mmc_video ?? detail.output?.mmc_image)?.[this.twinIndex];
     if (!saved?.filename) return;
-    const folder = saved.subfolder ? `${saved.subfolder}/` : "";
     this.twinBusy = false;
     this.twinId = null;
     this.twinNode = null;
     this.twin = {
-      path: `${folder}${saved.filename} [${saved.type || "output"}]`,
+      path: outputReference(saved),
       kind: detail.output?.mmc_video ? "video" : "image",
       on: !this.render.on,
     };
@@ -848,7 +857,7 @@ class Loupe {
     if (!this.compare) return;
     const rows = [el("div", { class: "mmc-lp-railtitle", text: t("Neural refiner (DLSS 5)") })];
     rows.push(...(this.mode() === "twin" ? this.twinRows() : this.tileRows()));
-    if (this.error) rows.push(el("div", { class: "mmc-lp-bad", text: this.error }));
+    if (this.error) rows.push(el("div", { class: "mmc-lp-bad", text: localizeDiagnostic(this.error) }));
     this.rail.replaceChildren(...rows);
   }
 

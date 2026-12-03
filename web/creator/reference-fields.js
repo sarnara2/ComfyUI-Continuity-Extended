@@ -3,6 +3,8 @@
 // attached owner contributes them in each pass.
 import { el, mountOverlay } from "./dom.js";
 import { t } from "./i18n.js";
+import { personalPromptField } from "./personal-prompt-field.js";
+import { unwrapTechniques } from "./technique-syntax.js";
 import { openCastPresets } from "./cast-presets.js";
 import { appendCastPreset, BUILTIN_PIECE_REFERENCE_PRESETS, PIECE_REFERENCE_FIELD_HELP } from "./cast-preset-data.js";
 
@@ -93,31 +95,26 @@ export function openReferenceFieldHelp(help, returnFocus, restoreFocus) {
   closeButton.focus();
 }
 
+export function referencePromptRow(field) {
+  return el("div", { class: "mmc-reference-prompt-row" }, [field, field.libraryButton]);
+}
+
 export function pieceReferenceFields(asset, { available = () => true, onChange, restoreFocus } = {}) {
   const fields = new Map();
-  const fit = (field) => {
-    field.style.height = "auto";
-    field.style.height = `${field.scrollHeight + 2}px`;
-  };
   const group = el("div", {
     class: "mmc-cast-field-group mmc-cast-reference-group mmc-piece-reference-fields",
     onpointerdown: (event) => event.stopPropagation(),
   }, ["description", "usage_rules"].map((key) => {
     const namespace = `piece_${key}`;
     const help = PIECE_REFERENCE_FIELD_HELP[namespace];
-    const field = el("textarea", {
-      class: "mmc-cast-desc", rows: 1, "data-field": namespace,
-      "aria-label": t(help.title), value: asset[key] ?? "",
+    const field = personalPromptField(asset[key] ?? "", (text, control) => {
+      if (!group.isConnected || !available()) { control.value = asset[key] ?? ""; return; }
+      asset[key] = text; onChange?.();
+    }, { className: "mmc-cast-desc", rows: 1, ariaLabel: t(help.title),
       placeholder: t(key === "description" ? "Who or what this reference represents"
         : "What to keep, change or transfer from this reference"),
-      oninput: () => {
-        if (!group.isConnected || !available()) return;
-        asset[key] = field.value;
-        fit(field); onChange?.();
-      },
-      onfocus: () => fit(field),
     });
-    field.value = asset[key] ?? "";
+    field.setAttribute("data-field", namespace);
     fields.set(key, field);
     const folded = (text) => String(text).normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
     const apply = (preset, force = false) => {
@@ -125,7 +122,7 @@ export function pieceReferenceFields(asset, { available = () => true, onChange, 
         return { ok: false, blocked: true, message: t("This reference is no longer available.") };
       }
       const value = asset[key] ?? "";
-      const current = folded(value);
+      const current = folded(unwrapTechniques(value));
       if (current.includes(folded(preset.text))) {
         return { ok: false, blocked: true, message: t("This phrase is already in the field.") };
       }
@@ -136,7 +133,7 @@ export function pieceReferenceFields(asset, { available = () => true, onChange, 
         return { ok: false, message: t("This may conflict with an existing target or preservation rule. Review the English text before appending; nothing will be removed automatically.") };
       }
       asset[key] = appendCastPreset(value, preset.text);
-      field.value = asset[key]; fit(field); onChange?.();
+      field.value = asset[key]; onChange?.();
       return { ok: true };
     };
     return el("div", { class: "mmc-cast-description" }, [
@@ -161,7 +158,7 @@ export function pieceReferenceFields(asset, { available = () => true, onChange, 
           },
         }),
         el("span", { class: "mmc-cast-field-colon", text: ":", "aria-hidden": true }),
-      ]), field,
+      ]), referencePromptRow(field),
     ]);
   }));
   // A background refresh can update externally changed notes without replacing
@@ -169,7 +166,7 @@ export function pieceReferenceFields(asset, { available = () => true, onChange, 
   group.refresh = () => {
     for (const [key, field] of fields) {
       if (document.activeElement !== field && field.value !== (asset[key] ?? "")) field.value = asset[key] ?? "";
-      if (group.isConnected) fit(field);
+      field.disabled = !available();
     }
   };
   requestAnimationFrame(() => { if (group.isConnected) group.refresh(); });

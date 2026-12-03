@@ -28,17 +28,24 @@
 //   nothing, so listening in on it costs that pack nothing. **That id is not
 //   always this run's**, though — see `executing` below for why, and for the
 //   second way a frame is known to be ours.
+// - `mmc_preview` is this pack's own stand-in for that node when KJNodes is not
+//   installed (`livepreview.py`): the same payload under another name, read by
+//   the same handler. It names the display id — ours — rather than a raw one.
 // - `executing` and `executed` carry `display_node`, which core sets to the
 //   parent of every node in an expansion — our id — and which
 //   `render.emit_tail` has stamped on the save node besides.
 
+import { app } from "../../../scripts/app.js";
 import { api } from "../../../scripts/api.js";
 import { el } from "./dom.js";
-import { outputUrl, uiSetting } from "./api.js";
+import { download, outputUrl, uiSetting } from "./api.js";
+import { outputReference } from "./output-path.js";
 import { openLoupe } from "./loupe.js";
-import { submission, watchSubmittedPrompts } from "./queue.js";
-import { t } from "./i18n.js";
-import { ExecutionTiming } from "./timing.js";
+import { cancelPrompt, isHunterRaylightPreview, submission, watchSubmittedPrompts } from "./queue.js";
+import { t, watchUiLocale } from "./i18n.js";
+import { localizeDiagnostic, renderDiagnostic } from "./server-messages.js";
+import { projectStageKey, showProjectVideo, submittedPrivateVideoAction, submittedProjectId } from "./project-video.js";
+import { ExecutionTiming, ModelLoadingTiming, SamplingStepTiming, StartupTiming, FinishingTiming, samplingEstimate } from "./timing.js";
 
 /** Every event this listens to. `b_preview` is the metadata-less legacy frame:
  *  it names no node, so it is only trusted while `progress_state` already says
@@ -48,9 +55,9 @@ import { ExecutionTiming } from "./timing.js";
  *  server turned a prompt away before it was queued (queue.js), which is the
  *  one failure the socket never carries. */
 const EVENTS = ["progress_state", "b_preview_with_metadata", "b_preview",
-                "kj_preview_override", "executing", "executed", "execution_error",
-                "execution_start", "execution_success", "execution_interrupted", "mmc_segment", "mmc_refused",
-                "reconnected", "status", "mmc_queue_removed"];
+                "kj_preview_override", "mmc_preview", "executing", "executed", "execution_error",
+                "execution_start", "execution_success", "execution_interrupted", "mmc_segment", "mmc_refused", "mmc_model_loading", "mmc_sampling_progress", "mmc_finishing_progress",
+                "reconnected", "status", "mmc_queue_removed", "mmc_prompt_requested"];
 
 // A workflow tab can unmount its node while ComfyUI keeps rendering. Keep the
 // last stage snapshot in this page-level cache so a remounted node can resume
@@ -65,6 +72,7 @@ const RUNTIME_CACHE_LIMIT = 16;
 const wireJournal = new Map();
 const promptOwners = new Map();
 const promptQueuedAt = new Map();
+const promptRequestedAt = new Map();
 const wireNotes = new WeakMap();
 let wireSequence = 0, wirePromptId = null;
 const WIRE_EVENTS = EVENTS.filter((name) => !["status", "reconnected", "mmc_refused"].includes(name));
@@ -77,33 +85,45 @@ function bindPromptOwner(promptId, key, queuedAt = Date.now()) {
   if (!promptQueuedAt.has(id)) promptQueuedAt.set(id, queuedAt);
   while (promptOwners.size > 128) {
     const oldest = promptOwners.keys().next().value;
-    promptOwners.delete(oldest); promptQueuedAt.delete(oldest);
+    promptOwners.delete(oldest); promptQueuedAt.delete(oldest); promptRequestedAt.delete(oldest);
   }
 }
 
 // Submission ownership must survive closing the view before /prompt replies.
 // This observer captures only serialized ids; it never retains a Stage.
-watchSubmittedPrompts((output, targets, workflow) => {
+watchSubmittedPrompts((output, targets, workflow, context = {}) => {
   const ids = targets.length ? targets : Object.keys(output ?? {});
   const owners = (workflow?.nodes ?? []).filter((node) =>
     typeof node.properties?.mmc_runtime_key === "string"
+    && !submittedPrivateVideoAction(output, node.id)
     && ids.some((id) => String(id) === String(node.id) || String(id).startsWith(`${node.id}.`)))
-    .map((node) => ({ key: node.properties.mmc_runtime_key, queuedAt: Date.now() }));
+    .map((node) => ({ key: projectStageKey(node.properties.mmc_runtime_key, submittedProjectId(output, node.id)),
+      queuedAt: Date.now(), startedAt: context.startedAt }));
   return owners.length ? owners : null;
-}, (promptId, owners) => {
-  for (const owner of owners) bindPromptOwner(promptId, owner.key, owner.queuedAt);
+}, (promptId, owners, context = {}) => {
+  for (const owner of owners) {
+    bindPromptOwner(promptId, owner.key, owner.queuedAt);
+    const startedAt = context.startedAt ?? owner.startedAt;
+    if (Number.isFinite(startedAt) && !promptRequestedAt.has(String(promptId))) promptRequestedAt.set(String(promptId), startedAt);
+  }
 });
 
 function rememberWire(event) {
   const { type, detail } = event;
+  if (isHunterRaylightPreview(detail)) return;
   if (type === "executing" && detail == null) return;
   const named = detail?.prompt_id ?? detail?.promptId;
   if (type === "execution_start" && named != null) wirePromptId = String(named);
   const id = named == null ? wirePromptId : String(named);
   if (!id) return;
+  if (type === "mmc_prompt_requested" && Number.isFinite(detail.started_at_ms)) {
+    if (!promptRequestedAt.has(id)) promptRequestedAt.set(id, detail.started_at_ms);
+    while (promptRequestedAt.size > 128) promptRequestedAt.delete(promptRequestedAt.keys().next().value);
+  }
   let slot = type;
+  if (["mmc_model_loading", "mmc_sampling_progress", "mmc_finishing_progress"].includes(type)) slot += `:${detail.node}`;
   if (type === "executing") slot += `:${typeof detail === "object" ? detail.node : detail}`;
-  if (["b_preview", "b_preview_with_metadata", "kj_preview_override"].includes(type)) {
+  if (["b_preview", "b_preview_with_metadata", "kj_preview_override", "mmc_preview"].includes(type)) {
     // A schedule-only KJ tick must not replace the last actual picture.
     if (type === "kj_preview_override" && !detail.image) slot = "preview-progress";
     else slot = type === "b_preview" ? "preview-legacy" : "preview-named";
@@ -147,9 +167,7 @@ const OPENS_ON_STEPS = 4;
 const QUIET_MS = 30000;
 const PROBE_EVERY_MS = 5000;
 
-/** ...and how long before the readout says so. Until then a quiet render is
- *  just a quiet render; past it, a clock ticking under a frozen preview is
- *  indistinguishable from a hang unless the stage admits it has lost contact. */
+/** Show delayed progress neutrally: a long sampling step is silence too. */
 const STALL_MS = 60000;
 
 /** The step preview's `src` is an object URL revoked the instant the next frame
@@ -195,9 +213,8 @@ const noMenu = (event) => event.preventDefault();
 export function stageSource(result) {
   const saved = result?.saved;
   if (!saved?.filename) return null;
-  const folder = saved.subfolder ? `${saved.subfolder}/` : "";
   return {
-    path: `${folder}${saved.filename} [${saved.type || "output"}]`,
+    path: outputReference(saved),
     kind: result.isImage ? "image" : "video",
   };
 }
@@ -224,25 +241,33 @@ export class Stage {
    *   payload — the PreStage's "start frame / end frame / reference" hand-off.
    */
   /**
-   * @param {(index: number) => string} [spec.segmentLabel]  how to say which
+   * @param {(index: number, promptId: string) => string} [spec.segmentLabel]  how to say which
    *   segment is being rendered — the Timeline passes one that knows the strip
    *   ("Segment 2 of 5"); without it the announce's index shows bare.
    */
   constructor({ nodeId, runtimeKey = null, onVisibility, onState, onGallery, resultChips, segmentLabel,
-                onTakes = null, onRestyle = null }) {
+                onTakes = null, onTakeTiming = null, onRestyle = null, onSeams = null,
+                singlePassIndex = () => null }) {
     this.nodeId = nodeId;
     this.runtimeKey = runtimeKey;
+    this.workspaceEpoch = 0;
     this.onVisibility = onVisibility;
     this.onState = onState;
     this.onGallery = onGallery;
     this.onRestyle = onRestyle;
     this.resultChips = resultChips;
     this.segmentLabel = segmentLabel;
+    this.singlePassIndex = singlePassIndex;
+    this.passTimings = new Map();
+    this.runTakeReports = new Map();
+    this.activeFeatures = null;
     // What each pass of this render wrote, for the body that owns a strip to
     // hand back to the cards that made them. The stage itself has no use for
     // it — it shows one finished piece — but the executed message is where the
     // files are named and there is one of those, not one per node.
     this.onTakes = onTakes;
+    this.onTakeTiming = onTakeTiming;
+    this.onSeams = onSeams;
     this.state = "idle";
     this.segment = null;     // 1-based index of the segment now rendering
     this.progress = null;    // {step, total}
@@ -259,16 +284,31 @@ export class Stage {
     this.startedAt = null;
     this.renderPromptId = null;
     this.timing = new ExecutionTiming();
+    this.cancelControls = new Set();
+    this.cancelInFlight = new Set();
+    this.modelLoading = new ModelLoadingTiming();
+    this.stepTiming = new SamplingStepTiming();
+    this.startupTiming = new StartupTiming();
+    this.finishingTiming = new FinishingTiming();
+    this.pendingSegment = null;
+    this.loadingProbes = new Set();
+    this.loadingVersions = new Map();
     this.observedPrompts = new Set();
     this.ownedPromptIds = new Set();
     this.journalSequence = 0;
     this.offSubmitted = watchSubmittedPrompts(
-      (output, targets, workflow) => this.claimsWorkflow(output, targets, workflow),
-      (promptId) => {
+      (output, targets, workflow) => this.claimsWorkflow(output, targets, workflow)
+        ? { key: this.runtimeCacheKey(), epoch: this.workspaceEpoch } : null,
+      (promptId, captured, context = {}) => {
+        if (captured.epoch !== this.workspaceEpoch || captured.key !== this.runtimeCacheKey()) return;
         this.ownedPromptIds.add(String(promptId));
         while (this.ownedPromptIds.size > 128) this.ownedPromptIds.delete(this.ownedPromptIds.values().next().value);
         bindPromptOwner(promptId, this.runtimeCacheKey());
         this.timing.queued(promptId);
+        const requestedAt = context.startedAt ?? submission(promptId)?.startedAt ?? promptRequestedAt.get(String(promptId));
+        this.startupTiming.queued(promptId, requestedAt);
+        this.timing.requested(promptId, requestedAt);
+        if (Number.isFinite(requestedAt)) promptRequestedAt.set(String(promptId), requestedAt);
         this.replayRuntimeEvents();
         this.syncTicker();
         this.renderReadout();
@@ -298,6 +338,7 @@ export class Stage {
     this.readout = el("div", { class: "mmc-stage-readout" });
     this.root = el("div", { class: "mmc-stage" }, [this.media, this.rule, this.readout]);
     this.stopFooterSize = watchFooterSize(this.root, this.readout);
+    this.offLocale = watchUiLocale(this);
 
     this.restoreRuntimeState();
 
@@ -316,10 +357,17 @@ export class Stage {
     this.rememberRuntimeState();
     this.destroyed = true;
     this.offSubmitted();
+    this.offLocale();
     this.stopFooterSize();
     for (const name of EVENTS) api.removeEventListener(name, this.onEvent);
     this.releaseFrame();
     clearInterval(this.ticker);
+  }
+
+  refreshLocale() {
+    if (this.destroyed) return;
+    if (this.state === "failed") this.render();
+    else this.renderReadout();
   }
 
   /**
@@ -363,10 +411,58 @@ export class Stage {
     this.frameUrl = null;
   }
 
-  runtimeCacheKey() {
+  workflowCacheKey() {
     try {
       return typeof this.runtimeKey === "function" ? this.runtimeKey() : this.runtimeKey;
     } catch { return null; }
+  }
+
+  runtimeCacheKey() {
+    const scope = this.projectVideoScope;
+    if (scope && !scope.visible) return null;
+    return projectStageKey(this.workflowCacheKey(), scope?.id);
+  }
+
+  useProjectVideo(id, visible) {
+    const previous = this.projectVideoScope;
+    if (previous?.id === id && previous.visible === visible) return;
+    this.rememberRuntimeState();
+    this.projectVideoScope = { id, visible };
+    this.workspaceEpoch++;
+    this.timing = new ExecutionTiming();
+    this.modelLoading = new ModelLoadingTiming();
+    this.stepTiming = new SamplingStepTiming();
+    this.startupTiming = new StartupTiming();
+    this.finishingTiming = new FinishingTiming();
+    this.passTimings = new Map();
+    this.runTakeReports = new Map();
+    this.observedPrompts = new Set();
+    this.ownedPromptIds = new Set();
+    this.journalSequence = 0;
+    this.pendingSegment = null;
+    this.loadingProbes.clear();
+    this.loadingVersions.clear();
+    this.probes.clear();
+    this.probeAgain.clear();
+    this.probeTimes.clear();
+    this.probing = false;
+    this.reset({ redraw: false });
+    if (visible) {
+      this.restoreRuntimeState({ onlyIfIdle: true });
+      this.replayRuntimeEvents();
+    }
+    this.render();
+    this.syncTicker();
+  }
+
+  restoreProjectVideo(id, saved, url, previous = null) {
+    const refreshing = previous && this.state === "done" && this.result === previous;
+    if (this.destroyed || this.projectVideoScope?.id !== id || !this.projectVideoScope.visible
+        || (this.state !== "idle" && !refreshing) || this.promptId || this.timing.queuedRuns().length
+        || (refreshing && previous.url === url)) return;
+    this.state = "done";
+    this.result = { url, name: saved.filename, saved, isImage: false, projectId: id };
+    this.render();
   }
 
   rememberRuntimeState() {
@@ -375,12 +471,17 @@ export class Stage {
     const frame = this.frameUrl ? null : this.frame;
     const snapshot = {
       state: this.state, segment: this.segment, progress: this.progress,
+      activeFeatures: this.activeFeatures, runTakeReports: this.runTakeReports,
       frame, frameBlob: this.frameBlob, frameIsClip: this.frameIsClip,
       result: this.result, failure: this.failure, refused: this.refused,
       startedAt: this.startedAt, renderPromptId: this.renderPromptId,
       promptId: this.promptId, claimed: this.claimed,
       lastNewsAt: this.lastNewsAt, probedAt: this.probedAt, tookMs: this.tookMs,
-      metaFrameAt: this.metaFrameAt, timing: this.timing,
+      metaFrameAt: this.metaFrameAt, timing: this.timing, passTimings: this.passTimings,
+      modelLoading: this.modelLoading,
+      stepTiming: this.stepTiming, pendingSegment: this.pendingSegment,
+      startupTiming: this.startupTiming,
+      finishingTiming: this.finishingTiming,
       observedPrompts: [...this.observedPrompts],
       ownedPromptIds: [...this.ownedPromptIds], journalSequence: this.journalSequence,
     };
@@ -398,6 +499,8 @@ export class Stage {
     if (!saved) return false;
     Object.assign(this, {
       state: saved.state, segment: saved.segment, progress: saved.progress,
+      activeFeatures: saved.activeFeatures ?? null,
+      runTakeReports: saved.runTakeReports ?? this.runTakeReports,
       frameIsClip: saved.frameIsClip, result: saved.result,
       failure: saved.failure, refused: saved.refused,
       startedAt: saved.startedAt, renderPromptId: saved.renderPromptId,
@@ -405,6 +508,12 @@ export class Stage {
       lastNewsAt: saved.lastNewsAt, probedAt: saved.probedAt,
       tookMs: saved.tookMs, metaFrameAt: saved.metaFrameAt,
       timing: saved.timing ?? this.timing,
+      modelLoading: saved.modelLoading ?? this.modelLoading,
+      stepTiming: saved.stepTiming ?? this.stepTiming,
+      startupTiming: saved.startupTiming ?? this.startupTiming,
+      finishingTiming: saved.finishingTiming ?? this.finishingTiming,
+      pendingSegment: saved.pendingSegment ?? null,
+      passTimings: saved.passTimings ?? this.passTimings,
       observedPrompts: new Set(saved.observedPrompts ?? []),
       ownedPromptIds: new Set(saved.ownedPromptIds ?? []),
       journalSequence: saved.journalSequence ?? 0,
@@ -421,14 +530,16 @@ export class Stage {
   }
 
   claimsWorkflow(output, targets, workflow) {
+    if (submittedPrivateVideoAction(output, this.nodeId())) return false;
     if (!this.claims({ nodes: Object.keys(output ?? {}), targets })) return false;
+    if (this.projectVideoScope && submittedProjectId(output, this.nodeId()) !== this.projectVideoScope.id) return false;
     return this.matchesWorkflow(workflow);
   }
 
   matchesWorkflow(workflow) {
-    const key = this.runtimeCacheKey();
+    const key = this.workflowCacheKey();
     if (!this.runtimeKey) return true;
-    if (!key) return false;
+    if (!key || this.projectVideoScope?.visible === false) return false;
     const node = workflow?.nodes?.find((entry) => String(entry.id) === String(this.nodeId()));
     return node?.properties?.mmc_runtime_key === key;
   }
@@ -443,10 +554,12 @@ export class Stage {
   }
 
   runtimeEventAllowed(type, detail, promptId) {
+    if (type === "mmc_refused" && detail?.privateVideoNodes?.includes(String(this.nodeId()))) return false;
     if (!this.runtimeKey) return true;
     if (!this.runtimeCacheKey()) return false;
     if (["status", "reconnected"].includes(type) || (type === "executing" && detail == null)) return true;
-    if (type === "mmc_refused") return this.matchesWorkflow(detail?.workflow);
+    if (type === "mmc_refused") return this.matchesWorkflow(detail?.workflow) && (!this.projectVideoScope
+      || (detail?.projectIds?.[this.nodeId()] ?? null) === this.projectVideoScope.id);
     return this.ownsPrompt(promptId ?? detail?.prompt_id ?? detail?.promptId ?? wirePromptId);
   }
 
@@ -456,6 +569,9 @@ export class Stage {
     const ids = new Set(this.ownedPromptIds);
     for (const [id, owners] of promptOwners) if (owners.has(key)) ids.add(id);
     for (const id of ids) {
+      const requestedAt = promptRequestedAt.get(id) ?? submission(id)?.startedAt;
+      this.startupTiming.queued(id, requestedAt);
+      this.timing.requested(id, requestedAt);
       if (!this.ownedPromptIds.has(id)) {
         this.ownedPromptIds.add(id);
         this.timing.queued(id, promptQueuedAt.get(id) ?? Date.now());
@@ -474,6 +590,62 @@ export class Stage {
 
   eventNow() { return this.replayAt ?? Date.now(); }
 
+  /** Only observed pass boundaries can measure a card; history has no such clock. */
+  startPass(index, promptId) {
+    if (this.replayAt != null || promptId == null || !Number.isInteger(index) || index < 1) return;
+    const id = String(promptId);
+    let passes = this.passTimings.get(id);
+    if (!passes) {
+      passes = new Map();
+      this.passTimings.set(id, passes);
+      while (this.passTimings.size > 64) this.passTimings.delete(this.passTimings.keys().next().value);
+    }
+    if (passes.has(index)) return;
+    const now = this.eventNow();
+    for (const pass of passes.values()) {
+      if (pass.end == null) pass.end = now;
+    }
+    passes.set(index, { start: now, end: null });
+  }
+
+  timedTakes(reported, promptId, recovered) {
+    const passes = this.passTimings.get(String(promptId));
+    return reported.map((report) => {
+      if (Number.isFinite(report.generation_ms) && report.generation_ms > 0) return report;
+      const pass = passes?.get(Number(report.segment));
+      if (!pass) return report;
+      if (pass.end == null && !recovered && this.replayAt == null) pass.end = this.eventNow();
+      const ms = pass.end == null ? null : pass.end - pass.start;
+      return Number.isFinite(ms) && ms > 0 ? { ...report, generation_ms: ms } : report;
+    });
+  }
+
+  rememberTakes(reported, promptId, prompt = null) {
+    if (promptId == null) return;
+    const id = String(promptId), row = this.runTakeReports.get(id) ?? { reports: new Map(), prompt };
+    row.prompt ??= prompt;
+    for (const report of reported) {
+      // Cached outputs belong to their original generation, never this run's
+      // near-zero replay. New servers stamp the measured prompt explicitly.
+      if (report.sampling_prompt_id != null ? String(report.sampling_prompt_id) !== id
+          : !this.passTimings.get(id)?.has(Number(report.segment))) continue;
+      row.reports.set(`${report.segment}:${outputReference(report)}`, { ...report });
+    }
+    this.runTakeReports.set(id, row);
+    while (this.runTakeReports.size > 64) this.runTakeReports.delete(this.runTakeReports.keys().next().value);
+  }
+
+  publishTakeTiming(promptId) {
+    if (promptId == null) return;
+    const id = String(promptId), row = this.runTakeReports.get(id), run = this.timing.runs.get(id);
+    const clock = run && this.timing.overall(run, this.eventNow());
+    if (!row?.reports.size || run?.terminal !== "execution_success"
+        || clock?.active !== false || !Number.isFinite(clock.elapsedMs)) return;
+    this.onTakeTiming?.([...row.reports.values()].map((report) => ({ ...report,
+      run_total_ms: clock.elapsedMs, run_total_scope: "execution_run",
+    })), { promptId: id, prompt: row.prompt });
+  }
+
   /** Is `id` this node, or something the expansion emitted from it? */
   ours(id) {
     if (id === null || id === undefined) return false;
@@ -484,12 +656,13 @@ export class Stage {
 
   /** Whether there is anything worth taking up room for. */
   showing() {
-    return this.state !== "idle";
+    return this.state !== "idle" || this.finishingTiming.read(this.promptId) !== null;
   }
 
   // ---- the wire ------------------------------------------------------------
 
   handle(type, detail, note = {}) {
+    if (isHunterRaylightPreview(detail)) return;
     if (!this.runtimeEventAllowed(type, detail, note?.promptId)) return;
     if (note?.seq) this.journalSequence = Math.max(this.journalSequence, note.seq);
     // Core's frontend emits a bare null for the queue's final `executing`,
@@ -521,8 +694,10 @@ export class Stage {
         this.promptId = detail.prompt_id == null ? null : String(detail.prompt_id);
         this.observePrompt(this.promptId);
         this.timing.start(this.promptId, detail.timestamp, this.eventNow());
+        this.startupTiming.start(this.promptId, detail.timestamp, this.eventNow());
         this.claimed = this.runtimeCacheKey() ? this.ownsPrompt(this.promptId) : this.claims(submission(this.promptId));
         this.lastNewsAt = this.eventNow();
+        this.syncCancelButtons();
         this.rememberRuntimeState();
         break;
 
@@ -554,7 +729,15 @@ export class Stage {
 
       case "mmc_queue_removed":
         this.timing.removed(detail.prompt_id, this.eventNow());
+        this.startupTiming.settle(detail.prompt_id);
         this.syncTicker();
+        this.renderReadout();
+        break;
+
+      case "mmc_prompt_requested":
+        this.startupTiming.queued(detail.prompt_id, detail.started_at_ms);
+        this.timing.requested(detail.prompt_id, detail.started_at_ms);
+        if (this.result?.promptId === String(detail.prompt_id)) this.startupTiming.attach(detail.prompt_id, this.result);
         this.renderReadout();
         break;
 
@@ -562,13 +745,35 @@ export class Stage {
         this.endTiming(type, detail);
         break;
 
+      case "mmc_model_loading":
+        if (!this.ours(detail.node) || !this.ownsPrompt(detail.prompt_id)) break;
+        this.noteModelLoading(detail, detail.prompt_id);
+        break;
+
+      case "mmc_sampling_progress":
+        if (!this.ours(detail.node) || !this.ownsPrompt(detail.prompt_id)) break;
+        this.noteSamplingProgress(detail, detail.prompt_id);
+        break;
+
+      case "mmc_finishing_progress":
+        if (!this.ours(detail.node) || !this.ownsPrompt(detail.prompt_id)) break;
+        this.noteFinishingProgress(detail, detail.prompt_id);
+        break;
+
       case "progress_state": {
+        // The native handler's verified sampler snapshot has a real node id.
+        // Once available it owns both count and average; decoder progress and
+        // delayed preview counters must not replace it with a different scale.
+        const promptId = detail.prompt_id ?? this.promptId;
+        const observed = this.stepTiming.read(promptId);
+        if (observed?.total > 0) break;
         // Every node the expansion emitted reports `parent_node_id` = our id.
         // The one with the most steps is the sampler; the loaders and decoders
         // report a step or two each and would otherwise win the race.
         let best = null;
         for (const entry of Object.values(detail.nodes ?? {})) {
           if (!this.ours(entry.parent_node_id) && !this.ours(entry.node_id)) continue;
+          if (observed?.status === "sampling" && String(entry.node_id) !== observed.sampler_node_id) continue;
           if (entry.state !== "running") continue;
           if (!best || (entry.max ?? 0) > (best.max ?? 0)) best = entry;
         }
@@ -597,9 +802,10 @@ export class Stage {
       }
 
       case "b_preview_with_metadata":
-        // Core's own previewer — latent2rgb unless somebody pointed the H3
-        // latent format at a decoder, which nothing does. This is the fallback
-        // when KJNodes is not installed, and it beats an empty box.
+        // Core's own previewer. Rarely seen any more: both of the previewers
+        // patched onto our renders — KJNodes' and the pack's own
+        // (`mmc_preview`) — switch core's off while they sample, so this is
+        // left for a sampler some pass reaches that neither wraps.
         if (!this.ours(detail.parentNodeId) && !this.ours(detail.nodeId)) break;
         if (!this.acceptPrompt(detail.promptId ?? detail.prompt_id)) break;
         this.news();
@@ -634,7 +840,8 @@ export class Stage {
         break;
       }
 
-      case "kj_preview_override": {
+      case "kj_preview_override":
+      case "mmc_preview": {
         // Ours by the id on the frame — or by the run, because the id is
         // whichever node first built this previewer, not the one sampling now.
         // ComfyUI caches a node's output by its inputs, and means to add the
@@ -645,8 +852,9 @@ export class Stage {
         // when the pre-stage samples them next, and the other way round, and
         // a stage that trusted the id alone showed nothing until the file
         // landed.
-        if (!this.ours(detail.node_id) && !this.claimed) break;
-        if (!this.acceptPrompt(detail.prompt_id)) break;
+        const framePrompt = detail.prompt_id == null ? this.promptId : String(detail.prompt_id);
+        if (!this.ours(detail.node_id) && (!this.claimed || framePrompt !== this.promptId)) break;
+        if (!this.acceptPrompt(framePrompt)) break;
         this.news();
         // The boundary-0 message carries the sigma schedule and often no picture
         // at all. Take the step count from it, but do not open the stage on it —
@@ -655,12 +863,12 @@ export class Stage {
         const progress = Number.isFinite(detail.total)
           ? { step: detail.step ?? 0, total: detail.total } : null;
         if (!detail.image) {
-          if (progress) this.progress = progress;
+          if (progress && !this.stepTiming.read(this.promptId)) this.progress = progress;
           this.rememberRuntimeState();
           break;
         }
         this.begin();
-        if (progress) this.progress = progress;
+        if (progress && !this.stepTiming.read(this.promptId)) this.progress = progress;
         this.releaseFrame();
         this.frameBlob = null;
         this.frame = `data:${detail.mime || "image/jpeg"};base64,${detail.image}`;
@@ -688,7 +896,16 @@ export class Stage {
         // pass that follow all belong to the same segment.
         if (!this.ours(detail.node)) break;
         this.news();
-        this.segment = detail.index ?? null;
+        const nextSegment = detail.index ?? null;
+        const newSegment = this.pendingSegment?.promptId !== this.promptId || this.pendingSegment?.index !== nextSegment;
+        this.segment = nextSegment;
+        this.pendingSegment = { promptId: this.promptId, index: this.segment };
+        if (newSegment) {
+          this.activeFeatures = null;
+          this.stepTiming.resetView(this.promptId);
+          this.progress = null;
+        }
+        this.startPass(this.segment, this.promptId);
         this.renderReadout();
         break;
 
@@ -726,7 +943,7 @@ export class Stage {
         const title = sent?.titles?.[String(detail.node_id)];
         this.fail([{
           where: this.ours(detail.node_id) ? null : title ?? detail.node_type ?? null,
-          what: detail.exception_message || t("the render failed"),
+          what: detail.exception_message || "the render failed",
         }], { started: true });
         break;
       }
@@ -786,13 +1003,163 @@ export class Stage {
       : String(promptId) === this.renderPromptId;
   }
 
+  cancelTarget() {
+    const running = this.state === "sampling" ? this.renderPromptId : null;
+    if (running && !this.timing.runs.get(running)?.terminal) return running;
+    const id = this.promptId;
+    if (id && !this.timing.runs.get(id)?.terminal &&
+        (this.ownedPromptIds.has(id) || (this.runtimeKey && this.ownsPrompt(id)))) return id;
+    return this.timing.queuedRuns()[0]?.promptId ?? null;
+  }
+
+  bindCancelButton(button, onTargetChange) {
+    let previous;
+    const update = () => {
+      const id = this.cancelTarget();
+      button.hidden = !id;
+      button.disabled = !id || this.cancelInFlight.has(id);
+      const changed = previous !== undefined && previous !== id;
+      previous = id;
+      if (changed) onTargetChange?.();
+    };
+    const click = async () => {
+      const id = this.cancelTarget();
+      if (!id || id !== previous || this.cancelInFlight.has(id)) return;
+      this.cancelInFlight.add(id);
+      this.syncCancelButtons();
+      try {
+        const status = await cancelPrompt(id);
+        if (status === null && !this.destroyed) this.recoverTimings(true);
+      } catch (error) {
+        app.extensionManager?.toast?.add({ severity: "error", summary: t("Could not cancel the render."),
+          detail: error.message });
+      } finally {
+        this.cancelInFlight.delete(id);
+        this.syncCancelButtons();
+      }
+    };
+    button.addEventListener("click", click);
+    this.cancelControls.add(update);
+    update();
+    return () => {
+      this.cancelControls.delete(update);
+      button.removeEventListener("click", click);
+      button.hidden = true;
+    };
+  }
+
+  syncCancelButtons() {
+    for (const update of this.cancelControls) update();
+  }
+
   endTiming(type, detail) {
     const id = detail.prompt_id == null ? this.promptId : String(detail.prompt_id);
     this.timing.stop(id, type, detail.timestamp, this.eventNow());
+    this.startupTiming.settle(id);
+    if (this.result?.promptId === id) this.startupTiming.attach(id, this.result);
+    this.modelLoading.settle(id);
+    if (this.result?.promptId === id) this.modelLoading.attach(id, this.result);
+    this.finishingTiming.settle(id);
+    if (this.result?.promptId === id) this.finishingTiming.attach(id, this.result);
+    this.publishTakeTiming(id);
     this.renderReadout();
     this.syncTicker();
     const run = id == null ? null : this.timing.runs.get(id);
     if (run?.results.size || this.awaitingResult(id)) this.probe(id, true);
+    this.recoverModelLoading(id);
+  }
+
+  noteModelLoading(payload, promptId) {
+    this.noteStartupTiming(payload, promptId);
+    if (payload.finishing) this.noteFinishingProgress(payload.finishing, promptId);
+    if (!this.modelLoading.accept(payload, promptId, this.nodeId())) return false;
+    const id = String(promptId);
+    this.loadingVersions.set(id, (this.loadingVersions.get(id) ?? 0) + 1);
+    while (this.loadingVersions.size > 64) this.loadingVersions.delete(this.loadingVersions.keys().next().value);
+    if (this.timing.runs.get(id)?.terminal) this.modelLoading.settle(id);
+    if (this.result?.promptId === id) this.modelLoading.attach(id, this.result);
+    if (payload.sampling) this.noteSamplingProgress(payload.sampling, id);
+    this.renderReadout();
+    return true;
+  }
+
+  noteFinishingProgress(payload, promptId) {
+    const wasShowing = this.showing();
+    if (!this.finishingTiming.accept(payload, promptId, this.nodeId(), this.eventNow())) return false;
+    const id = String(promptId);
+    if (this.timing.runs.get(id)?.terminal) this.finishingTiming.settle(id);
+    if (this.result?.promptId === id) this.finishingTiming.attach(id, this.result);
+    this.noteStartupTiming(payload, id, { redraw: false });
+    if (Number.isFinite(payload.saved_at_ms)) {
+      this.timing.saved(id, { serverAt: payload.saved_at_ms });
+      this.publishTakeTiming(id);
+    }
+    if (this.finishingTiming.read(id)?.active && this.acceptPrompt(id)) this.news();
+    this.syncTicker();
+    if (this.showing() !== wasShowing) this.render();
+    else this.renderReadout();
+    return true;
+  }
+
+  noteSamplingProgress(payload, promptId, { activate = true } = {}) {
+    this.noteStartupTiming(payload, promptId);
+    if (!this.stepTiming.accept(payload, promptId, this.nodeId(), this.eventNow())) return false;
+    const id = String(promptId), snapshot = this.stepTiming.read(id);
+    this.finishingTiming.sampling(payload, promptId, this.nodeId());
+    if (this.result?.promptId === id) this.finishingTiming.attach(id, this.result);
+    if (this.result?.promptId === id) this.stepTiming.attach(id, this.result);
+    const ended = ["done", "failed"].includes(this.state) && this.renderPromptId === id;
+    const reachedSampler = snapshot.total > 0 || payload.first_sample_start?.status === "observed";
+    const active = activate && !ended && snapshot.status === "sampling" && reachedSampler && this.acceptPrompt(id);
+    if (active) {
+      this.claimed = true;
+      this.news();
+      this.begin();
+      if (snapshot.segment != null) this.segment = snapshot.segment;
+      this.activeFeatures = { promptId: id, segment: snapshot.segment,
+        motion_fix: payload.pass_features?.motion_fix === true, face: payload.pass_features?.face === true };
+      this.progress = { step: snapshot.step, total: snapshot.total, nodeId: snapshot.sampler_node_id };
+      this.render();
+    } else if (this.state === "sampling" && this.renderPromptId === id) {
+      this.activeFeatures = { promptId: id, segment: snapshot.segment,
+        motion_fix: payload.pass_features?.motion_fix === true, face: payload.pass_features?.face === true };
+      this.progress = { step: snapshot.step, total: snapshot.total, nodeId: snapshot.sampler_node_id };
+      this.renderReadout();
+    } else this.rememberRuntimeState();
+    return true;
+  }
+
+  noteStartupTiming(payload, promptId, { redraw = true } = {}) {
+    const id = String(promptId);
+    this.startupTiming.queued(promptId, promptRequestedAt.get(id) ?? submission(promptId)?.startedAt);
+    if (!this.startupTiming.accept(payload, id, this.nodeId(), this.eventNow())) return;
+    if (this.result?.promptId === id) this.startupTiming.attach(id, this.result);
+    else if (this.state === "failed" && this.renderPromptId === id) {
+      this.tookMs = this.startupTiming.rendering(id, this.eventNow(), { live: false }) ?? this.tookMs;
+    }
+    if (redraw) this.renderReadout();
+  }
+
+  /** Recover only this prompt/node's measured loaders. Never use a previous
+   * output stamp when ComfyUI replays a cached save on a newer prompt. */
+  async recoverModelLoading(promptId) {
+    if (this.destroyed || promptId == null || !this.ownsPrompt(promptId)) return;
+    const id = String(promptId);
+    if (this.loadingProbes.has(id)) return;
+    this.loadingProbes.add(id);
+    const version = this.loadingVersions.get(id) ?? 0;
+    const epoch = this.workspaceEpoch;
+    const nodeId = String(this.nodeId());
+    try {
+      const query = new URLSearchParams({ prompt_id: id, node: nodeId });
+      const response = await api.fetchApi(`/continuity/model-loading?${query}`);
+      if (!response.ok) return;
+      const payload = await response.json();
+      if (this.destroyed || this.workspaceEpoch !== epoch || String(this.nodeId()) !== nodeId
+          || (this.loadingVersions.get(id) ?? 0) !== version) return;
+      this.noteModelLoading(payload, id);
+    } catch { /* unavailable old server or disconnected socket: keep unknown */ }
+    finally { if (this.workspaceEpoch === epoch) this.loadingProbes.delete(id); }
   }
 
   awaitingResult(promptId) {
@@ -803,27 +1170,42 @@ export class Stage {
       && this.result?.promptId !== promptId;
   }
 
-  /** The two clocks describe the shown result, never another stage's queue. */
+  /** These clocks describe the shown result, never another stage's queue. */
   clockTiming() {
     const queued = this.timing.queuedRuns()[0];
     const shown = this.timing.runs.get(this.renderPromptId);
     if (queued && queued.batch !== shown?.batch) {
-      return { ...this.timing.read(queued), tookMs: null };
+      return { ...this.timing.read(queued), tookMs: null, startupTiming: this.startupTiming.read(queued.promptId) };
+    }
+    const processing = this.finishingTiming.read(this.promptId);
+    if (processing && this.promptId !== this.renderPromptId) {
+      return { ...this.timing.read(this.timing.runs.get(this.promptId)),
+        startupTiming: this.startupTiming.read(this.promptId), tookMs: null, finishingTiming: processing };
     }
     if (this.state === "done" && this.result) {
-      const { totalMs = null, tookMs = null, totalPending = false } = this.result;
-      return { totalMs, tookMs, totalPending };
+      const { totalMs = null, tookMs = null, totalPending = false, overallTiming = null,
+        startupTiming = null, finishingTiming = null, renderingPartial = false } = this.result;
+      return { totalMs, tookMs, totalPending, overallTiming, startupTiming, renderingPartial,
+        finishingTiming: this.finishingTiming.read(this.result.promptId) ?? finishingTiming };
     }
     if (this.state !== "sampling" && this.state !== "failed") {
-      return { totalMs: null, tookMs: null, totalPending: false };
+      return { totalMs: null, tookMs: null, totalPending: false, startupTiming: null };
     }
     const run = this.renderPromptId == null ? null : this.timing.runs.get(this.renderPromptId);
-    return { ...this.timing.read(run), tookMs: this.state === "sampling" && this.startedAt !== null
-      ? Math.max(0, Date.now() - this.startedAt) : this.tookMs };
+    const now = Date.now();
+    const finishingTiming = this.finishingTiming.read(this.renderPromptId, now);
+    const rendering = this.startupTiming.renderingState(this.renderPromptId);
+    return { ...this.timing.read(run, now), startupTiming: this.startupTiming.read(this.renderPromptId, now),
+      finishingTiming, renderingActive: this.state === "sampling" && !finishingTiming && rendering.active,
+      renderingExact: rendering.exactSteps, renderingPartial: rendering.partial,
+      tookMs: this.state === "sampling"
+      ? this.startupTiming.rendering(this.renderPromptId, now, { finishing: finishingTiming !== null })
+      : this.tookMs };
   }
 
   syncTicker() {
-    const needed = this.state === "sampling" || this.timing.pendingResults().length || this.timing.queuedRuns().length;
+    const needed = this.state === "sampling" || this.finishingTiming.read(this.promptId)?.active || this.finishingTiming.read(this.renderPromptId)?.active
+      || this.timing.pendingResults().length || this.timing.queuedRuns().length;
     if (needed && !this.ticker && !this.destroyed) this.ticker = setInterval(() => this.tick(), 1000);
     if (!needed) { clearInterval(this.ticker); this.ticker = null; }
   }
@@ -832,12 +1214,17 @@ export class Stage {
     const ids = new Set(this.timing.pendingResults().map((run) => run.promptId));
     for (const run of this.timing.queuedRuns()) ids.add(run.promptId);
     if (this.state === "sampling" && this.renderPromptId) ids.add(this.renderPromptId);
+    if (this.finishingTiming.read(this.renderPromptId)?.active) ids.add(this.renderPromptId);
+    if (this.finishingTiming.read(this.promptId)?.active) ids.add(this.promptId);
     if (this.promptId && this.awaitingResult(this.promptId)) ids.add(this.promptId);
     // execution_success is sent just before history is filed. `executing:null`
     // gives a missed-start total a second chance after that small race.
     if (this.result?.promptId && this.result.totalMs === null
         && !this.timing.runs.get(this.result.promptId)?.history) ids.add(this.result.promptId);
-    for (const id of ids) this.probe(id, force);
+    for (const id of ids) {
+      this.probe(id, force);
+      this.recoverModelLoading(id);
+    }
   }
 
   /**
@@ -851,8 +1238,11 @@ export class Stage {
    *   sampler was reached: a loader that raised has no time worth reading.
    */
   fail(items, { started, promptId = this.promptId, recovered = false }) {
+    this.finishingTiming.settle(promptId);
     const observedRender = started && !recovered && this.state === "sampling" && this.sameRender(promptId);
-    const tookMs = observedRender && this.startedAt !== null ? Math.max(0, this.eventNow() - this.startedAt) : null;
+    const tookMs = this.startupTiming.rendering(promptId, this.eventNow(), {
+      live: observedRender, finishing: this.finishingTiming.read(promptId) !== null,
+    });
     const renderPromptId = started ? promptId : null;
     this.clearRender();
     this.state = "failed";
@@ -860,7 +1250,7 @@ export class Stage {
     this.renderPromptId = renderPromptId;
     this.syncTicker();
     this.failure = { started, items: items.filter((item) => item?.what) };
-    if (!this.failure.items.length) this.failure.items.push({ where: null, what: t("the render failed") });
+    if (!this.failure.items.length) this.failure.items.push({ where: null, what: "the render failed" });
     this.render();
   }
 
@@ -877,6 +1267,7 @@ export class Stage {
     this.renderPromptId = null;
     this.progress = null;
     this.segment = null;
+    this.activeFeatures = null;
     this.releaseFrame();
     this.frame = null;
     this.frameBlob = null;
@@ -884,7 +1275,7 @@ export class Stage {
     this.clearAspect();
   }
 
-  reset() {
+  reset({ redraw = true } = {}) {
     this.promptId = null;
     this.claimed = false;
     this.lastNewsAt = 0;
@@ -892,7 +1283,7 @@ export class Stage {
     this.state = "idle";
     this.clearRender();
     this.syncTicker();
-    this.render();
+    if (redraw) this.render();
   }
 
   /** First frame of a queue. Starts the clock once rather than on every step, so
@@ -904,10 +1295,14 @@ export class Stage {
     this.clearRender();
     this.state = "sampling";
     this.renderPromptId = this.promptId;
+    this.segment = this.pendingSegment?.promptId === this.promptId ? this.pendingSegment.index
+      : this.singlePassIndex(this.promptId);
+    this.onSeams?.([], { promptId: this.promptId });
     this.timing.get(this.renderPromptId);
     this.probedAt = 0;
     // Replaying the newest progress report cannot tell when sampling began.
     this.startedAt = this.replayAt == null ? this.eventNow() : null;
+    if (this.startedAt != null) this.startPass(this.singlePassIndex(this.promptId), this.promptId);
     this.lastNewsAt = this.eventNow();
     // Only the readout, and only once a second: the frames arrive when they
     // arrive, and a full render on a timer would fight the preview for the box.
@@ -928,15 +1323,28 @@ export class Stage {
    * what says whether the result is a clip or a still.
    */
   finish(output, { promptId = this.promptId, prompt = null, recovered = false } = {}) {
+    const loadStamp = output?.mmc_model_loading?.[0];
+    if (loadStamp) this.noteModelLoading(loadStamp, promptId);
+    const stepStamp = output?.mmc_sampling_progress?.[0];
+    if (stepStamp) this.noteSamplingProgress(stepStamp, promptId, { activate: false });
+    const finishingStamp = output?.mmc_finishing_progress?.[0];
+    if (finishingStamp) this.noteFinishingProgress(finishingStamp, promptId);
     // The passes, each as its own file, so a card whose pass came out right
     // never has to be sampled again. Before the `saved` gate: most takes now
     // arrive one at a time from `ContinuityTake` while the render is still
     // running — an executed message with a take and no piece in it — and the
     // rest still ride the save node's report the way they always did.
-    if (output?.mmc_takes?.length) this.onTakes?.(output.mmc_takes, { promptId, prompt });
+    if (output?.mmc_takes?.length) {
+      const reports = this.timedTakes(output.mmc_takes, promptId, recovered);
+      this.rememberTakes(reports, promptId, prompt);
+      this.onTakes?.(reports, { promptId, prompt });
+      this.publishTakeTiming(promptId);
+    }
+    if (output?.mmc_seams?.length) this.onSeams?.(output.mmc_seams, { promptId, prompt });
     const saved = output?.mmc_video?.[0] ?? output?.mmc_image?.[0];
     if (!saved) return;
     promptId = promptId == null ? null : String(promptId);
+    if (!this.modelLoading.read(promptId)) this.recoverModelLoading(promptId);
     // Duplicate delivery is not another render window, nor a reason to restart
     // playback. History may still improve the total on this same result object.
     if (promptId && this.result?.promptId === promptId && this.result.url === outputUrl(saved)) {
@@ -944,23 +1352,31 @@ export class Stage {
       this.renderReadout();
       return;
     }
+    if (!recovered) this.timing.saved(promptId, { receivedAt: this.eventNow() });
+    this.publishTakeTiming(promptId);
     const observedSave = !recovered && this.state === "sampling" && this.sameRender(promptId);
-    const tookMs = observedSave && this.startedAt !== null ? Math.max(0, this.eventNow() - this.startedAt) : null;
+    const tookMs = this.startupTiming.rendering(promptId, this.eventNow(), {
+      live: observedSave, finishing: this.finishingTiming.read(promptId) !== null,
+    });
     this.state = "done";
+    this.startupTiming.settle(promptId);
     this.progress = null;
-    // The clock stops here rather than on the next tick, so what the readout
-    // shows after the render is the render's own length and not a second of
-    // whatever happened to follow it.
+    // The frozen rendering time travels with the saved preview.
     this.tookMs = tookMs;
     this.renderPromptId = promptId;
     this.result = { url: outputUrl(saved), name: saved.filename,
                     isImage: !output?.mmc_video, saved,
+                    projectId: this.projectVideoScope?.id,
                     // Carried on the result as well as held here: the
                     // fullscreen reel keeps finished renders past the run
                     // that made them, and a take without its cost is a
                     // picture you can only compare on looks.
                     tookMs: this.tookMs, promptId };
     this.timing.attach(promptId, this.result);
+    this.modelLoading.attach(promptId, this.result);
+    this.stepTiming.attach(promptId, this.result);
+    this.startupTiming.attach(promptId, this.result);
+    this.finishingTiming.attach(promptId, this.result);
     // The finished clip takes the preview's place, so the last sampled frame is
     // now a picture that can never be shown again — and the clock it was
     // ticking under has stopped.
@@ -1006,7 +1422,7 @@ export class Stage {
    * recovery is to read it back rather than to guess from a timeout. A missing
    * entry normally means the render is still running, but can also mean its
    * history is unavailable. Neither proves a completion time; a slow step is
-   * silence too, so that case only lets the readout say it has lost contact.
+   * silence too, so that case only lets the readout say it is waiting for news.
    */
   async probe(promptId = this.renderPromptId ?? this.promptId, force = false) {
     if (this.destroyed || !promptId) return;
@@ -1021,24 +1437,27 @@ export class Stage {
     this.probing = true;
     this.probeTimes.set(promptId, Date.now());
     if (current) this.probedAt = Date.now();
+    const epoch = this.workspaceEpoch;
+    const stale = () => this.destroyed || this.workspaceEpoch !== epoch;
     try {
       const response = await api.fetchApi(`/history/${encodeURIComponent(promptId)}`);
       if (!response.ok) return;
       const entry = (await response.json())?.[promptId];
-      if (this.destroyed) return;
+      if (stale()) return;
       if (!entry) {
         const run = this.timing.runs.get(promptId);
         if (run?.batch && !run.terminal && run.localStart === null) {
           const queued = await api.fetchApi("/queue");
-          if (!queued.ok || this.destroyed) return;
+          if (!queued.ok || stale()) return;
           const queue = await queued.json();
+          if (stale()) return;
           const present = [...(queue.queue_running ?? []), ...(queue.queue_pending ?? [])]
             .some((row) => String(row?.[1]) === promptId);
           if (!present) {
             // A cached prompt can finish between the history and queue reads.
             const finished = await api.fetchApi(`/history/${encodeURIComponent(promptId)}`);
             const saved = finished.ok ? (await finished.json())?.[promptId] : null;
-            if (this.destroyed) return;
+            if (stale()) return;
             if (saved) this.timing.fromHistory(promptId, saved);
             else {
               this.timing.removed(promptId);
@@ -1054,6 +1473,7 @@ export class Stage {
         return;
       }
       this.timing.fromHistory(promptId, entry);
+      this.publishTakeTiming(promptId);
       this.syncTicker();
       this.renderReadout();
       // The stage may have caught up on its own while this was in flight — the
@@ -1066,7 +1486,13 @@ export class Stage {
       // is the case this exists for — the passes that landed before the
       // failure are exactly the ones worth keeping.
       const takes = this.takesOf(entry.outputs, entry.meta);
-      if (takes.length) this.onTakes?.(takes, { promptId, prompt: entry.prompt });
+      if (takes.length) {
+        this.rememberTakes(takes, promptId, entry.prompt);
+        this.onTakes?.(takes, { promptId, prompt: entry.prompt });
+        this.publishTakeTiming(promptId);
+      }
+      const seams = this.seamsOf(entry.outputs, entry.meta);
+      if (seams.length) this.onSeams?.(seams, { promptId, prompt: entry.prompt });
       const output = this.savedOutput(entry.outputs, entry.meta);
       if (output) {
         // History has workflow boundaries, not the time our save node emitted
@@ -1080,13 +1506,15 @@ export class Stage {
       // the state the report describes as costing a 179-second render, because
       // a stage that cannot tell "running" from "over" gets cancelled by hand.
       this.fail([{ where: null,
-                   what: failureText(entry.status) ?? t("the render ended without a file") }],
+                   what: failureText(entry.status) ?? "the render ended without a file" }],
                 { started: true, promptId, recovered: true });
     } catch { /* the wire is down as well; the ticker asks again in five seconds */ }
     finally {
-      this.probes.delete(promptId);
-      this.probing = this.probes.size > 0;
-      if (this.probeAgain.delete(promptId) && !this.destroyed) this.probe(promptId, true);
+      if (this.workspaceEpoch === epoch) {
+        this.probes.delete(promptId);
+        this.probing = this.probes.size > 0;
+        if (this.probeAgain.delete(promptId) && !this.destroyed) this.probe(promptId, true);
+      }
     }
   }
 
@@ -1120,6 +1548,15 @@ export class Stage {
     return takes;
   }
 
+  seamsOf(outputs = {}, meta = {}) {
+    const seams = [];
+    for (const [id, output] of Object.entries(outputs ?? {})) {
+      if (!output?.mmc_seams?.length) continue;
+      if (this.ours(id) || this.ours(meta?.[id]?.display_node)) seams.push(...output.mmc_seams);
+    }
+    return seams;
+  }
+
   savedOutput(outputs = {}, meta = {}) {
     const mine = [];
     const anyOfOurs = [];
@@ -1137,7 +1574,7 @@ export class Stage {
   render() {
     this.rememberRuntimeState();
     const showing = this.showing();
-    this.root.style.display = showing ? "flex" : "none";
+    this.root.toggleAttribute("data-idle", !showing);
     this.root.dataset.state = this.state;
     if (this.state === "done" && this.result) this.root.dataset.media = this.result.isImage ? "image" : "video";
     else delete this.root.dataset.media;
@@ -1145,11 +1582,7 @@ export class Stage {
     // box was growing into, and it cannot know to do that from a re-render it
     // did not trigger.
     this.onVisibility?.(showing);
-    // Before the early return: a run that has finished or failed is exactly
-    // when the stage stops showing, and that is the transition a Cancel
-    // button most needs to hear.
     this.onState?.(this.state, this.progress);
-    if (!showing) return;
 
     if (this.state === "done" && this.result) {
       this.media.replaceChildren(this.result.isImage ? this.still() : this.video());
@@ -1158,102 +1591,104 @@ export class Stage {
     else if (this.frame) this.media.replaceChildren(this.previewFrame());
     else this.media.replaceChildren();
 
-    if (this.state === "sampling" && this.progress?.total) {
-      this.rule.style.transform = `scaleX(${Math.min(1, this.progress.step / this.progress.total)})`;
-      this.rule.style.opacity = "1";
-    } else {
-      this.rule.style.opacity = "0";
-    }
-
     this.renderReadout();
   }
 
-  /**
-   * The overlay. Its own method because the clock ticks it every second, and
-   * rebuilding the picture for that would restart a playing video.
-   *
-   * **Two sides, in every state, so that nothing in the row changes address
-   * when the render lands.** The left says what this is — which segment, which
-   * step, or the way back to the ones before it — and the right is the clock.
-   * It counts while the sampler runs and then holds the total, in the same
-   * place, in the same type: the whole reason you watch it tick is to learn
-   * what the next take will cost, and a number that vanished at the moment it
-   * became the answer was the one reading the row could not give you.
-   */
+  /** Update the footer without rebuilding the picture or restarting playback. */
   renderReadout() {
-    if (!this.showing()) { this.rememberRuntimeState(); return; }
-    // Built as two lists and hung on the row at the end, so the empty case is
-    // an empty row — which is what `.mmc-stage-readout:empty` hides, and the
-    // reason a finished still with no chips does not draw a scrim over itself.
-    const left = [];
-    const right = [];
+    const actions = [];
+    const clocks = this.clockTiming();
+    const total = totalTimingChip(clocks.overallTiming);
+    const fraction = this.state === "sampling" && this.progress?.total > 0
+      ? this.progress.step / this.progress.total : null;
+    this.rule.style.opacity = Number.isFinite(fraction) ? "1" : "0";
+    if (Number.isFinite(fraction)) this.rule.style.transform = `scaleX(${Math.max(0, Math.min(1, fraction))})`;
 
-    if (this.state === "failed") {
-      // The slate says what happened; the row keeps only the clock, in the
-      // slot it always has — what the failed run cost is still a reading.
-      if (this.tookMs) right.push(el("span", {
-        class: "mmc-stage-chip mmc-stage-clock",
-        title: t("How long the render ran before it failed"),
-        text: elapsed(this.tookMs),
-      }));
-    } else if (this.state === "sampling") {
+    if (this.state === "sampling") {
       // Which segment these steps belong to — announced by the segment node,
       // so it names the one actually being made, cached ones skipped.
-      if (this.segment) left.push(el("span", {
+      if (this.segment) actions.push(el("span", {
         class: "mmc-stage-chip mmc-stage-segment",
-        text: this.segmentLabel?.(this.segment) ?? t("Segment {n}", { n: this.segment }),
+        text: this.segmentLabel?.(this.segment, this.renderPromptId) ?? t("Segment {n}", { n: this.segment }),
       }));
-      left.push(el("span", {
+      const steps = this.stepTiming.read(this.renderPromptId);
+      const finishing = this.finishingTiming.read(this.renderPromptId);
+      const lastStepBusy = this.progress?.total > 0 && this.progress.step === this.progress.total
+        && clocks.renderingActive && clocks.renderingExact;
+      const progress = lastStepBusy ? t("Finishing step {step}/{total}", this.progress)
+        : samplingProgressLabel(this.progress, steps?.status === "sampling" && !finishing?.active);
+      if (progress || !finishing?.active) actions.push(el("span", {
         class: "mmc-stage-chip mmc-stage-count",
-        text: this.progress?.total ? `${this.progress.step} / ${this.progress.total}` : t("sampling"),
+        text: progress ?? t("Sampling"),
       }));
-      // Nothing has arrived for a long time and the server has not said the
-      // render is over either. Worth saying out loud: a clock ticking under a
-      // frozen preview is indistinguishable from a hang, and the report this
-      // came from describes a healthy render cancelled by hand because of it.
+      if (total) actions.push(total);
+      if (this.activeFeatures?.segment > 0 && this.activeFeatures.promptId === this.renderPromptId
+          && this.activeFeatures.segment === this.segment) {
+        for (const [key, label] of [["motion_fix", "Motion fix on"], ["face", "Face pass on"]]) {
+          if (this.activeFeatures[key]) actions.push(el("span", {
+            class: "mmc-stage-chip mmc-stage-feature", text: t(label),
+          }));
+        }
+      }
+      if (!finishing?.active) actions.push(stepTimingChip(steps), samplingEtaChip(steps));
+      const quiet = this.quiet();
+      if (quiet > STALL_MS && !this.timing.runs.get(this.renderPromptId)?.terminal) {
+        actions.push(el("span", {
+          class: "mmc-stage-chip mmc-stage-waiting",
+          text: t("Waiting for progress update {when}", { when: elapsed(quiet) }),
+          title: t("A long step or delayed updates can cause this wait. Timing continues; silence does not mean the render failed."),
+        }));
+      }
       // A second press turned away while this one runs — see `mmc_refused`.
       // The first reason on the chip, all of them on hover.
-      if (this.refused?.length) left.push(el("span", {
+      if (this.refused?.length) actions.push(el("span", {
         class: "mmc-stage-chip warn",
-        title: this.refused.map((item) => [item.where, item.what].filter(Boolean).join(": ")).join("\n"),
-        text: t("Next render not started: {why}", { why: this.refused[0].what }),
+        title: this.refused.map((item) => [item.where, localizeDiagnostic(item.what)].filter(Boolean).join(": ")).join("\n"),
+        text: t("Next render not started: {why}", { why: localizeDiagnostic(this.refused[0].what) }),
       }));
-      if (this.quiet() > STALL_MS) left.push(el("span", {
-        class: "mmc-stage-chip warn",
-        title: t("Nothing has arrived from the server for a while. The render may well still "
-               + "be running — this node is now asking the server directly, and will show the "
-               + "result the moment it lands."),
-        text: t("out of contact {when}", { when: elapsed(this.quiet()) }),
-      }));
-      right.push(...timingChips(this.clockTiming()));
     } else if (this.state === "done") {
       // A finished render is the picture — plus the way to the ones before it,
       // plus whatever hand-off chips the owner builds from the result (the
       // PreStage's "start frame / end frame / reference" row).
-      if (this.onGallery) left.push(el("button", {
+      if (this.onGallery) actions.push(el("button", {
         class: "mmc-stage-chip mmc-stage-gallery",
         text: t("Gallery"),
         title: t("Browse finished renders"),
         onclick: () => this.onGallery(),
         onpointerdown: (event) => event.stopPropagation(),
       }));
-      if (this.result?.saved && this.resultChips) left.push(...this.resultChips(this.result.saved));
+      // The file itself, to the machine the browser is on — which, through a
+      // tunnel to a GPU box, is the only way the render reaches it at all.
+      // Here rather than in each owner, so the Creator and the PreStage get it
+      // alike.
+      const saved = this.result?.saved;
+      if (saved) actions.push(el("button", {
+        class: "mmc-stage-chip mmc-stage-gallery",
+        text: t("Download"),
+        title: t("Save this render to this computer's Downloads folder."),
+        onclick: () => download(outputReference(saved)),
+        onpointerdown: (event) => event.stopPropagation(),
+      }));
+      if (saved && this.resultChips) actions.push(...this.resultChips(saved));
       // A look for this render: opens the library on the Style tab with this
       // frame in the wipe. Only where the owner has the pass to run it.
-      if (this.onRestyle) left.push(el("button", {
+      if (this.onRestyle) actions.push(el("button", {
         class: "mmc-stage-chip mmc-stage-gallery",
         text: t("Restyle"),
         title: t("Pick a look from the style atlas and generate this render again in it."),
         onclick: () => this.onRestyle(),
         onpointerdown: (event) => event.stopPropagation(),
       }));
-      right.push(...timingChips(this.clockTiming()));
     }
 
-    this.readout.replaceChildren(
-      ...(left.length ? [el("div", { class: "mmc-stage-side mmc-stage-actions" }, left)] : []),
-      ...(right.length ? [el("div", { class: "mmc-stage-side end mmc-stage-times" }, right)] : []),
-    );
+    if (this.state !== "sampling" && total) actions.push(total);
+    const showing = this.showing();
+    replaceStageReadout(this.readout, [
+      ...(actions.length ? [el("div", { class: "mmc-stage-side mmc-stage-actions" }, actions)] : []),
+      el("div", { class: "mmc-stage-side mmc-stage-times" }, timingChips({ ...clocks, showFinal: true })),
+    ], showing ? this.readoutAccessory : null);
+    if (!showing) this.onIdleTiming?.(clocks);
+    this.syncCancelButtons();
     this.rememberRuntimeState();
   }
 
@@ -1281,7 +1716,10 @@ export class Stage {
                   text: this.failure?.started ? t("The render failed.") : t("The render did not start.") }),
       ...items.map((item) => el("div", { class: "mmc-stage-slate-item" }, [
         item.where ? el("div", { class: "mmc-stage-slate-where", text: item.where }) : null,
-        el("div", { class: "mmc-stage-slate-what", text: item.what }),
+        renderDiagnostic(el("div", { class: "mmc-stage-slate-what" }), item.what, {
+          action: this.failure?.started ? "Could not complete the render." : "",
+          known: this.failure?.started ? undefined : localizeDiagnostic(item.what),
+        }),
       ])),
     ]);
   }
@@ -1351,59 +1789,182 @@ export class Stage {
   }
 
   video() {
-    // Start silent for autoplay. Native volume controls remain available;
-    // pointer sound is an explicit, separate Settings → Nodes choice.
-    const video = el("video", {
-      class: "mmc-stage-video",
-      src: this.result.url,
-      // No tooltip, for the reason `still` gives.
-      ondblclick: () => this.toLoupe(),
-      autoplay: uiSetting("autoplay_previews", true),
-      controls: true, loop: true, muted: true, playsinline: true, preload: "metadata",
-      onloadedmetadata: (event) => this.setAspect(event.currentTarget.videoWidth,
-                                                  event.currentTarget.videoHeight),
-      onmouseenter: (event) => {
-        if (uiSetting("preview_audio", "muted") === "hover") event.currentTarget.muted = false;
-      },
-      onmouseleave: (event) => {
-        if (uiSetting("preview_audio", "muted") === "hover") event.currentTarget.muted = true;
-      },
-      // The canvas pans on drag, and a drag that starts on the scrub bar is a
-      // scrub rather than a pan.
-      onpointerdown: (event) => event.stopPropagation(),
+    const result = this.result;
+    const video = renderedVideo(result.url, {
+      onOpen: () => this.toLoupe(),
+      onSize: (width, height) => this.setAspect(width, height),
     });
-    video.muted = true;
+    // A verified video URL can expire when its output file is relocated.
+    if (result.projectId && !result.promptId) {
+      video.addEventListener("error", () => {
+        if (this.result === result && this.projectVideoScope?.id === result.projectId
+            && this.projectVideoScope.visible) showProjectVideo(this, result.projectId, true, result);
+      }, { once: true });
+    }
     return video;
   }
 }
 
-/** A read-only pair, shared by the live stage and fullscreen take review.
- *  Labels matter: neither the difference nor the shorter number means model
- *  loading or sampler-only time. Unknown old/cached results are not zero. */
-export function timingChips({ totalMs = null, tookMs = null, totalPending = false } = {}) {
-  const whole = t("From the first accepted render to the end of its queued batch, including waiting. Results without queue timing show workflow execution time only.");
-  const window = t("From the first detected sampling progress or preview to the saved result, including decoding, post-processing and saving; not sampling alone.");
-  return [
-    [t("Total execution"), totalMs, whole, totalPending],
-    [t("Render window"), tookMs, window, false],
-  ].map(([label, ms, explanation, pending]) => {
+/** The same completed-file player on the stage and inside the timeline. */
+export function renderedVideo(url, { onOpen = null, onSize = null } = {}) {
+  const video = el("video", {
+    class: "mmc-stage-video",
+    src: url,
+    ondblclick: () => onOpen?.(),
+    autoplay: uiSetting("autoplay_previews", true),
+    controls: true, loop: true, muted: true, playsinline: true, preload: "metadata",
+    onloadedmetadata: (event) => onSize?.(event.currentTarget.videoWidth,
+                                        event.currentTarget.videoHeight),
+    onmouseenter: (event) => {
+      if (uiSetting("preview_audio", "muted") === "hover") event.currentTarget.muted = false;
+    },
+    onmouseleave: (event) => {
+      if (uiSetting("preview_audio", "muted") === "hover") event.currentTarget.muted = true;
+    },
+    // The canvas pans on drag, and a drag that starts on the scrub bar is a
+    // scrub rather than a pan.
+    onpointerdown: (event) => event.stopPropagation(),
+  });
+  video.muted = true;
+  return video;
+}
+
+/** Sampler callbacks count completed steps. Only confirmed sampling implies a next step. */
+export function samplingProgressLabel(progress, showNext = false) {
+  const { step, total } = progress ?? {};
+  if (!Number.isInteger(step) || !Number.isInteger(total) || total < 1 || step < 0 || step > total) return null;
+  return showNext && step < total
+    ? t("Completed {step}/{total} · Step {next} in progress", { step, total, next: step + 1 })
+    : t("Completed {step}/{total}", { step, total });
+}
+
+function clockClass(known, active) {
+  return "mmc-stage-chip mmc-stage-clock"
+    + (known ? (active ? " mmc-stage-clock-live" : " mmc-stage-clock-done") : "");
+}
+
+export function totalTimingChip(snapshot, showPlaceholder = false) {
+  const known = Number.isFinite(snapshot?.elapsedMs) && snapshot.elapsedMs >= 0;
+  if (!known && !showPlaceholder) return null;
+  const label = t("Total elapsed");
+  const value = known ? elapsed(snapshot.elapsedMs) : "—";
+  return el("span", {
+    class: clockClass(known, snapshot?.active),
+    title: t("Elapsed time from the render request through encoding and saving. Includes waiting and preparation."),
+    "aria-label": `${label}: ${value}`,
+  }, [
+    el("span", { class: "mmc-stage-clock-label", text: label }),
+    el("span", { class: "mmc-stage-clock-value", text: value }),
+  ]);
+}
+
+/** The preparation and rendering clocks meet at the first sampling step. */
+export function timingChips({ startupTiming = null, tookMs = null, renderingActive = false,
+  renderingPartial = false, finishingTiming = null, showFinal = false } = {}) {
+  const startup = t("From the render request to the start of its first sampling step. Includes queue waiting and preparation. Later cards and passes do not restart this clock.");
+  const window = t("Counts each sampling pass from its first step until the sampler completes. Pauses between passes and during encoding.");
+  const startupNote = startupTiming?.status === "pending" ? t("Waiting for the first sampling step to start.")
+    : startupTiming?.status === "missed" ? t("The start of the first sampling step was not observed. Timing is unavailable.")
+    : startupTiming?.status === "approximate" ? t("This server reported completion of the first step only. The displayed boundary is approximate.") : "";
+  const chips = [
+    [t("Initial preparation phase"), startupTiming?.elapsedMs ?? null, startup, startupNote, startupTiming?.status === "pending"],
+    [t("Rendering phase"), tookMs, window,
+      renderingPartial ? t("Partial observation") : startupTiming?.status === "approximate" ? startupNote : "", renderingActive],
+  ].map(([label, ms, explanation, statusNote, active]) => {
     const known = Number.isFinite(ms) && ms >= 0;
-    const note = pending ? t("The queued renders have not all finished.")
-      : known ? "" : t("Timing is unavailable for this result.");
+    const note = statusNote || (known ? "" : t("Timing is unavailable for this result."));
+    const value = known ? (label !== t("Rendering phase") && ms > 0 && ms < 1000 ? measuredDuration(ms) : elapsed(ms)) : "—";
     return el("span", {
-      class: "mmc-stage-chip mmc-stage-clock",
+      class: clockClass(known, active),
       title: [explanation, note].filter(Boolean).join(" "),
-      "aria-label": `${label}: ${known ? elapsed(ms) : "—"}${note ? `. ${note}` : ""}`,
+      "aria-label": `${label}: ${value}${note ? `. ${note}` : ""}`,
     }, [
       el("span", { class: "mmc-stage-clock-label", text: label }),
-      el("span", { class: "mmc-stage-clock-value", text: known ? elapsed(ms) : "—" }),
+      el("span", { class: "mmc-stage-clock-value", text: value }),
     ]);
   });
+  const finishing = finishingTimingChip(finishingTiming, showFinal);
+  if (finishing) chips.push(finishing);
+  return chips;
+}
+
+export function finishingTimingChip(snapshot, showPlaceholder = false) {
+  const observed = snapshot && !snapshot.reset && ["decode", "save"].includes(snapshot.phase);
+  if (!observed && !showPlaceholder) return null;
+  const measured = observed && Number.isFinite(snapshot.elapsed_ms) && snapshot.elapsed_ms >= 0;
+  const value = measured ? (snapshot.elapsed_ms > 0 && snapshot.elapsed_ms < 1000
+    ? measuredDuration(snapshot.elapsed_ms) : elapsed(snapshot.elapsed_ms)) : "—";
+  const explanation = t("Observed decoding, video encoding and saving time after sampling. Gaps between these operations are excluded. The next sampling pass starts a new timer.");
+  const phase = !observed ? "" : snapshot.phase === "decode" ? t("Decoding") : t("Encoding and saving");
+  const note = !measured ? t("Timing is unavailable for this result.")
+    : snapshot.partial ? t("Partial observation")
+      : snapshot.status === "complete" ? t("Measured processing interval complete.") : "";
+  return el("span", {
+    class: clockClass(measured, snapshot?.active),
+    title: [explanation, phase, note].filter(Boolean).join(" "),
+    "aria-label": `${t("Final encoding phase")}: ${value}`,
+  }, [
+    el("span", { class: "mmc-stage-clock-label", text: t("Final encoding phase") }),
+    el("span", { class: "mmc-stage-clock-value", text: value }),
+  ]);
+}
+
+export function samplingEtaChip(snapshot, now = Date.now()) {
+  const estimate = samplingEstimate(snapshot, now);
+  const value = estimate.status === "complete" ? t("Sampling complete")
+    : estimate.status === "exceeded" ? t("Estimate exceeded")
+      : estimate.status === "estimating" ? measuredDuration(estimate.remainingMs) : t("Calculating…");
+  const explanation = t("Estimated time for this sampling pass only, based on its observed average. Excludes later passes, decoding, saving and other cards.");
+  const note = estimate.status === "unknown" ? t("Not enough observed steps to estimate the remaining time.") : "";
+  return el("span", {
+    class: clockClass(estimate.status === "estimating" || estimate.status === "complete",
+      estimate.status === "estimating"),
+    title: [explanation, note].filter(Boolean).join(" "),
+    "aria-label": `${t("Sampling remaining")}: ${value}`,
+  }, [
+    el("span", { class: "mmc-stage-clock-label", text: t("Sampling remaining") }),
+    el("span", { class: "mmc-stage-clock-value", text: value }),
+  ]);
+}
+
+/** A stable measured mean; it never ticks upward during a stalled step. */
+export function stepTimingChip(snapshot) {
+  const average = snapshot?.average_ms;
+  const known = snapshot?.status === "sampling" && Number.isFinite(average) && average > 0;
+  const note = snapshot?.status === "complete" ? t("Sampling pass finished. The next pass starts a new average.")
+    : !known ? t("Waiting for two completed step reports from the same sampling pass.")
+    : [snapshot.partial ? t("Partial observation") : "",
+       snapshot.fast_intervals > 0 ? t("Fast steps included") : ""].filter(Boolean).join(" · ");
+  const explanation = t("Average time between observed completed steps in this pass. The first step, loading and encoding are excluded. Cached or accelerated callbacks can be faster; this is not a GPU benchmark.");
+  const value = known ? measuredDuration(average)
+    : snapshot?.status === "complete" ? "—" : t("Calculating…");
+  return el("span", {
+    class: "mmc-stage-chip mmc-stage-clock",
+    title: [explanation, note].filter(Boolean).join(" "),
+    "aria-label": `${t("Average per step")}: ${value}${note ? `. ${note}` : ""}`,
+  }, [
+    el("span", { class: "mmc-stage-clock-label", text: t("Average per step") }),
+    el("span", { class: "mmc-stage-clock-value", text: value }),
+  ]);
+}
+
+export function measuredDuration(ms) {
+  return ms < 1000 ? t("{seconds} sec", { seconds: ms < 10 ? "<0.01" : (ms / 1000).toFixed(2) }) : elapsed(ms);
+}
+
+/** Update the clocks without detaching a live footer accessory on each tick. */
+export function replaceStageReadout(readout, rows, accessory = null) {
+  if (accessory?.parentNode === readout) {
+    for (const child of [...readout.childNodes]) if (child !== accessory) child.remove();
+    accessory.before(...rows);
+  } else {
+    readout.replaceChildren(...rows, ...(accessory ? [accessory] : []));
+  }
 }
 
 /** Measure the footer in layout pixels, not canvas-zoomed screen pixels.
  *  Text scale, translations and wrapping can all change its height. The dock
- *  subtracts this from its media budget so the video retains its own aspect.
+ *  budgets for the footer separately and the progress line sits above it.
  *  A no-op in non-browser harnesses; the observer is owned by the view. */
 export function watchFooterSize(root, readout) {
   if (typeof ResizeObserver === "undefined") return () => {};

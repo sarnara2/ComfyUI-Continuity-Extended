@@ -171,11 +171,13 @@ def fit_table_to_table(source_table: torch.Tensor, target_table: torch.Tensor):
 class AdalnContext:
     """Everything needed to move adaLN LoRA pairs between the two bases."""
 
-    def __init__(self, target_dim: int, table=None, grid_path: str = ""):
+    def __init__(self, target_dim: int, table=None, grid_path: str = "", sidecars=None):
         self.target_dim = int(target_dim)
         self.table = table
         self.grid_path = grid_path
         self.residual = None
+        self.sidecars = sidecars or {}
+        self.source = ""
         # MMC: one basis per source table, not one per stack. On a dense target
         # the fit belongs to the table the *LoRA* shipped, so a memo held on the
         # context handed the second curve LoRA of a stack the first one's basis —
@@ -216,13 +218,31 @@ class AdalnContext:
             return self._bases[key]
         basis = None
         try:
-            if not self.grid_path:
+            if table is self.table:
+                from .sidecars import basis as baked_basis
+                basis = baked_basis(self.sidecars, table)
+                if basis is not None:
+                    self.source = "checkpoint basis"
+            grid = self.sidecars.get("silu_t_emb_grid") if table is self.table else None
+            if basis is None and torch.is_tensor(grid):
+                try:
+                    if grid.ndim != 2 or grid.shape[0] != table.shape[0]:
+                        raise ValueError("checkpoint timestep grid does not match its AdaLN table")
+                    basis = fit_basis(table.detach().to("cpu"), grid.detach().to("cpu"))
+                    self.source = "checkpoint timestep grid"
+                except (RuntimeError, ValueError) as exc:
+                    # Optional checkpoint metadata must not disable the
+                    # original external-grid route when it cannot be fitted.
+                    LOG.warning("H3 PowerLoraStack: checkpoint timestep grid unavailable (%s)", exc)
+            if basis is None and not self.grid_path:
                 raise ValueError(
                     f"no {GRID_FILENAME} found; put it in models/h3_adaln/ to enable "
                     "adaLN porting"
                 )
-            grid = load_silu_grid(self.grid_path)
-            basis = fit_basis(table.detach().to("cpu"), grid)
+            if basis is None:
+                grid = load_silu_grid(self.grid_path)
+                basis = fit_basis(table.detach().to("cpu"), grid)
+                self.source = self.grid_path
             self.residual = basis[2]
         except Exception as exc:
             LOG.warning("H3 PowerLoraStack: adaLN porting unavailable (%s)", exc)

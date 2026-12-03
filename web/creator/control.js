@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // The ControlNet bench: footage in, a guide out.
 //
 // Everything else in this pack starts from a sentence. This starts from a file
@@ -36,7 +37,7 @@
 
 import { el, icon, mark, spinner, heldNote, drawFrame, dragsFiles, mountOverlay,
          keepScroll, placeNear, dismissable } from "./dom.js";
-import { controlPreviewUrl, controlRun, controlTracings, probe, viewUrl, upload,
+import { controlPreviewUrl, controlRun, download, controlTracings, probe, viewUrl, upload,
          uiSetting, patchSettings, primeSettings } from "./api.js";
 import { openChoicePopover } from "./pills.js";
 import { openPicker } from "./picker.js";
@@ -109,6 +110,9 @@ let open = null;
    * @param {Function} [options.back]  where the wordmark goes: called after the
    *   bench closes. Absent means the wordmark is not a door — see `mount`.
  * @param {object} [options.source]  a file to start on, `{path, kind}`
+ * @param {string} [options.op]  the tracing to open on, where the errand
+ *   already says which — the pre-stage's *Mask a picture* opens on Matte.
+ *   Absent means As shot, the bench's own start.
  * @returns {Promise<void>}  resolves when the bench is closed
  */
 export function openControl(options = {}) {
@@ -126,7 +130,7 @@ class Bench {
     this.source = options.source ?? null;
     this.back = options.back ?? null;
     this.tracings = [];
-    this.op = "as_shot";
+    this.op = options.op ?? "as_shot";
     // Per tracing, so switching from Edges to Lines and back finds the
     // thresholds where they were left. A bench you have to re-dial every time
     // you compare two tracings is a bench that makes comparing them expensive.
@@ -1337,7 +1341,7 @@ class Bench {
         el("span", { text: t("Keep the sound") }),
       ]) : null,
       el("span", { class: "mmc-bn-gap" }),
-      this.error ? el("span", { class: "mmc-bn-bad", text: this.error }) : null,
+      this.error ? el("span", { class: "mmc-bn-bad", text: localizeDiagnostic(this.error) }) : null,
       run,
     ].filter(Boolean));
     this.paintResult();
@@ -1379,13 +1383,25 @@ class Bench {
         el("span", { class: "mmc-bn-outnote", text: this.outLine() }),
       ]),
       el("span", { class: "mmc-bn-gap" }),
-      doors.length
-        ? el("div", { class: "mmc-bn-doors" }, doors.map((door) => this.door(door, door === lead)))
-        // No piece to send to — the bench was opened without targets. Not a
-        // failure and not worth a warning: the file is on the disk under a name
-        // the picker lists, which is the whole of what happened.
-        : el("span", { class: "mmc-bn-outnote", text:
-            t("Pick it up from the picker whenever you want it.") }),
+      el("div", { class: "mmc-bn-doors" }, [
+        ...(doors.length
+          ? doors.map((door) => this.door(door, door === lead))
+          // No piece to send to — the bench was opened without targets. Not a
+          // failure and not worth a warning: the file is on the disk under a
+          // name the picker lists, which is the whole of what happened.
+          : [el("span", { class: "mmc-bn-outnote", text:
+              t("Pick it up from the picker whenever you want it.") })]),
+        // A door out of the install rather than into a card: the drawing is on
+        // the machine ComfyUI runs on, and through a tunnel that is not the
+        // machine the browser is on.
+        el("button", {
+          class: "mmc-bn-door",
+          onclick: () => download(this.result.path),
+        }, [
+          el("span", { class: "mmc-bn-doorname", text: t("Download") }),
+          el("span", { class: "mmc-bn-doordoes", text: t("Save it to this computer's Downloads folder.") }),
+        ]),
+      ]),
     );
   }
 

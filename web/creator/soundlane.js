@@ -73,11 +73,13 @@ export class SoundLane {
    * @param {() => object} options.read     the piece, live
    * @param {() => void} options.onCommit   called after any edit lands
    * @param {(message: string) => void} options.flash  how this surface complains
+   * @param {() => number} [options.pieceSeed]  the variation seed inherited by cards
    */
-  constructor({ read, onCommit, flash, snaps = null, sectionOptions = {} }) {
+  constructor({ read, onCommit, flash, pieceSeed = null, snaps = null, sectionOptions = {} }) {
     this.read = read;
     this.onCommit = onCommit;
     this.flash = flash ?? (() => {});
+    this.pieceSeed = pieceSeed;
     this.snaps = snaps ?? new Set();
     this.entries = [];
     // path -> seconds. A block needs its file's whole length to know how far a
@@ -388,11 +390,13 @@ export class SoundLane {
   matchedCard(block) {
     const piece = this.piece;
     const windows = S.passWindows(piece);
+    const seed = this.pieceSeed?.();
     for (let index = 0; index < (piece.segments ?? []).length; index += 1) {
       const window = windows[S.passIndexOf(piece, index)];
       if (!window || window.at !== block.at) continue;
       const segment = piece.segments[index];
-      const match = S.lengthMatch(segment, (name) => this.lengths.get(name), piece);
+      const pick = seed == null ? null : { seed: S.effectiveSegmentSeed(segment, seed), card: index + 1 };
+      const match = S.lengthMatch(segment, (name) => this.lengths.get(name), piece, pick);
       if (match?.matched) return index;
     }
     return null;

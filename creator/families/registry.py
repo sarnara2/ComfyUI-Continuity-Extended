@@ -129,6 +129,9 @@ STORYBOARD = {module.ID: bool(getattr(module, "STORYBOARD", False))
 # `capabilities.refmod` so the cast ledger knows which families to offer.
 REFMOD = {module.ID: getattr(module, "REFMOD", None) for module in DECLARED}
 
+# A second view of the same model may read the original family's Cast traits.
+CAST_AS = {module.ID: getattr(module, "CAST_AS", module.ID) for module in DECLARED}
+
 # What each family's files are called. The folder they land in is the family id
 # and the tree is `outputs.py`'s; this is the stem every file in it is numbered
 # off. See `h3/declare.py` for why it is declared rather than lowercased off ID.
@@ -140,12 +143,13 @@ IMAGE_FAMILIES = tuple(module.ID for module in DECLARED
 
 # What the pre-stage blob's `arch` pill calls each still-capable family, in the
 # order the pill offers them: the families that are *only* stills first, then
-# the still branch of a family that also renders video — which is a video
-# generation one latent frame of which is decoded, and belongs after the ones
-# that draw a picture outright.
+# the still branch of any family that also renders video. No family has one
+# today — H3's was a video generation one latent frame of which was decoded,
+# and MiniMax H3 Image replaced it — but the ordering stays for the next.
 #
 # "minimax" predates the family ids and is frozen in every saved blob, so that
-# alias is permanent — the id it maps to is the family's own declaration.
+# alias is permanent — the id it maps to is the family's own declaration
+# (MiniMax H3 Image's now; it was H3's).
 STILL_ARCHES = {
     module.STILL_ARCH: module.ID
     for module in sorted(DECLARED, key=lambda m: (len(m.PRODUCES), m.ORDER))
@@ -172,6 +176,10 @@ DEFAULT_VIDEO = "h3"
 # and only a preference: `chat.pick_edit_family` takes the rail's own choice
 # first, this second where it is ready, and whatever is ready otherwise.
 DEFAULT_EDIT = "flux2klein"
+
+
+def cast_family(family):
+    return CAST_AS.get(family, family)
 
 
 def rules(family):

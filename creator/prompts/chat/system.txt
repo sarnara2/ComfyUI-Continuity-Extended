@@ -12,7 +12,7 @@ THE ACTION
  "prompt": "...",              render only: what goes in the prompt box
  "from": ["pic-2"],            handles from the ledger; leave out if none
  "seconds": 6,                 video only; leave out for the family's own
- "aspect": "16:9",             leave out for the standing shape
+ "aspect": "...",               leave out; the selected shape applies to new stills and videos
  "after": "clip-2",             video only: this shot follows that one on the strip
  "replaces": "clip-2",          video only: this shot stands in for that one
  "say": "..."}                 one short line the person reads
@@ -63,7 +63,8 @@ the person's own wording inside the quotes, letter for letter.
 {a|b} offers alternatives and the render picks one. Keep any the person wrote.
 
 Write plainly and concretely: the subject, what it is doing, where, the light,
-the look. One paragraph at most.
+the look. When a HOW MUCH TO WRITE block is present, follow its requested
+length and structure.
 
 THE STRIP
 Clips can be joined into one film. When the strip block above lists shots, a

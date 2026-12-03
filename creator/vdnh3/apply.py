@@ -20,8 +20,16 @@ import comfy.weight_adapter
 
 _log = logging.getLogger("comfy.vdn")
 
-_TURBO_GRID = os.path.join(os.path.dirname(__file__), os.pardir, os.pardir,
-                           "ComfyUI-MiniMax-H3-Turbo", "h3_silu_temb_grid.safetensors")
+_TURBO_PACK = "ComfyUI-MiniMax-H3-Turbo"
+_GRID_FILENAME = "h3_silu_temb_grid.safetensors"
+
+
+def _turbo_grid_path():
+    continuity = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir, os.pardir))
+    nested = os.path.join(continuity, _TURBO_PACK, _GRID_FILENAME)
+    if os.path.isfile(nested):
+        return nested
+    return os.path.join(os.path.dirname(continuity), _TURBO_PACK, _GRID_FILENAME)
 
 
 class _FrugalLoRA(comfy.weight_adapter.LoRAAdapter):
@@ -127,8 +135,8 @@ def apply_adapters(new_model, converted_by_name, strength, mode, verbose=False):
                  if k in {key_map[m] for m in fc2_fused}}, s))
         if adaln:
             if pruned:
-                grid_path = os.path.abspath(_TURBO_GRID)
-                if not os.path.exists(grid_path):
+                grid_path = _turbo_grid_path()
+                if not os.path.isfile(grid_path):
                     # Curve bases cannot take the adaln deltas through the normal
                     # paths (that is what the per-block '[96768, 8]' reshape errors
                     # were); skipping them is near-visual-neutral per community
@@ -238,8 +246,8 @@ _EGRID = None
 def _egrid():
     global _EGRID
     if _EGRID is None:
-        path = os.path.abspath(_TURBO_GRID)
-        if not os.path.exists(path):
+        path = _turbo_grid_path()
+        if not os.path.isfile(path):
             raise RuntimeError(
                 "This VDN adapter updates the adaln projections, but the loaded base "
                 "is a pruned (curve) MiniMax-H3 whose adaln weights were collapsed. "

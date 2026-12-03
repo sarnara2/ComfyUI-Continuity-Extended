@@ -41,9 +41,8 @@ import * as S from "./state.js";
 import { DEFAULT_STILL_ARCH, STILL_ARCHES, DEFAULT_VIDEO_FAMILY, stillFamily } from "./manifest.js";
 import { t } from "./i18n.js";
 
-/** The image arches the room can draw a picture with. H3's still branch is a
- *  video generation under its own blob, which the server's still route does
- *  not build — see `routes/chat._rail`. */
+/** The image arches the room can draw a picture with — every pre-stage arch,
+ *  MiniMax's included now that it is MiniMax H3 Image (`routes/chat._rail`). */
 export const PICTURE_ARCHES = S.PRESTAGE_IMAGE_ARCHES;
 
 /** The image arches a cited picture can be *changed* on: the families whose
@@ -260,6 +259,9 @@ export class Sync {
       const arch = this.stillArch();
       const live = this.followable("still") ? this.pictureNode() : null;
       const blank = { ...S.emptyPreStage(), arch, sampling: this.rowOf(kind, live?.body.widgetIO()) };
+      if (live?.state.exact_image_sigmas === false && S.preStageSampling(arch)?.exact_sigmas) {
+        blank.exact_image_sigmas = false;
+      }
       if (live?.state.turbo?.[arch]) blank.turbo = { ...blank.turbo, [arch]: { ...live.state.turbo[arch] } };
       copy = S.parsePreStage(S.serializePreStage(blank));
     } else {
@@ -371,6 +373,8 @@ export class Sync {
       // any other arch reads it only when the blob is on that arch.
       const own = arch === this.stillArch() || blob.arch === arch;
       return { sampling: own ? { ...(blob.sampling ?? {}) } : {}, turbo: blob.turbo?.[arch] ?? null,
+               ...(own && S.preStageSampling(arch)?.exact_sigmas && blob.exact_image_sigmas === false
+                 ? { exact_image_sigmas: false } : {}),
                loras: [], widgets: own ? widgets : {} };
     }
     const turbo = blob.turbo ?? null;
@@ -413,7 +417,7 @@ export class Sync {
     } else {
       const base = arch === "ideogram4"
         ? { steps: S.PRESTAGE_IDEOGRAM_STEPS[S.emptyPreStage().quality], ...S.PRESTAGE_IDEOGRAM_ROW }
-        : (S.PRESTAGE_BASE_ROW[arch] ?? S.PRESTAGE_STILL_ROW);
+        : S.PRESTAGE_BASE_ROW[arch];
       const merged = { ...base, ...values };
       if (merged.steps !== undefined) parts.push(t("{n} steps", { n: merged.steps }));
       if (merged.cfg !== undefined) parts.push(`cfg ${merged.cfg}`);
@@ -484,12 +488,14 @@ export class Sync {
     const copy = this.copy("still");
     if (!copy) return null;
     const io = blobIO(() => ({}), () => copy.sampling, (block) => { copy.sampling = block; });
-    const host = { state: copy, widgetIO: () => io, commit: () => { this.save("still"); redraw(); } };
+    const defaults = S.PRESTAGE_BASE_ROW[copy.arch];
+    const value = (name, fallback) => io.value(name, defaults?.[name] ?? fallback);
+    const host = { state: copy, widgetIO: () => ({ ...io, value }), commit: () => { this.save("still"); redraw(); } };
     const widgets = ownWidgets("still", null, this.pictureNode()?.body.samplingWidgets);
     const set = (name, value) => { io.set(name, value); this.save("still"); redraw(); };
     const row = new PreStageRow(host);
     return samplingBar({
-      widgets, value: io.value, set, perSegment: false,
+      ...row.samplingOptions(widgets), value, set, perSegment: false, accel: false,
       turbo: row.renderTurbo(),
     });
   }

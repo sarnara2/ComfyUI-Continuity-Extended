@@ -27,12 +27,15 @@ FAILURES = []
 # Read at import time: some graph suites rewrite sys.argv to boot ComfyUI.
 _stem = os.path.splitext(os.path.basename(getattr(__main__, "__file__", "") or "tests"))[0]
 _line = None
+_checked = False
 _skipped = False
 _crashed = False
 _stdlib_hook = sys.excepthook
 
 
 def check(label, got, want):
+    global _checked
+    _checked = True
     if got != want:
         FAILURES.append(f"{label}: got {got!r}, want {want!r}")
 
@@ -88,7 +91,10 @@ def _report():
         # skips the interpreter's own stdio teardown, so flush first.
         sys.stdout.flush()
         os._exit(1)
-    print(_line or f"all {_stem.removeprefix('test_').replace('_', ' ')} tests passed")
+    # layout also imports this module for its failure helpers. A unittest
+    # suite using layout alone owns its result, including a nonzero SystemExit.
+    if _checked or _line is not None:
+        print(_line or f"all {_stem.removeprefix('test_').replace('_', ' ')} tests passed")
 
 
 atexit.register(_report)

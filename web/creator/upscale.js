@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // The upscale bench: a finished file in, a bigger one out.
 //
 // The rest of this pack enlarges things on the way *out of* a render — a first
@@ -47,8 +48,9 @@
 
 import { el, icon, mark, spinner, heldNote, drawFrame, dragsFiles, mountOverlay,
          keepScroll, placeNear, dismissable } from "./dom.js";
-import { upscaleBackends, upscalePreviewUrl, upscaleRun, probe, viewUrl,
+import { download, upscaleBackends, upscalePreviewUrl, upscaleRun, probe, viewUrl, invalidate,
          upload, uiSetting, patchSettings, primeSettings, neuralOf } from "./api.js";
+import { outputReference } from "./output-path.js";
 import { openChoicePopover } from "./pills.js";
 import { openPicker } from "./picker.js";
 import { formatTime, mountTrim } from "./trim.js";
@@ -67,7 +69,8 @@ const SUBFOLDER = "continuity/footage";
 /** The shelf the finished file lands on, for the line at the foot of the rail.
  *  The server owns it (`outputs.UPSCALED`) and this is the display copy — what
  *  the rail can say before a file exists to be named. */
-const SHELF = "continuity/upscaled/";
+const SHELF = "user_data/output/minimax_h3/upscaled/";
+const resultPath = ({ path, continuity_output }) => outputReference({ filename: path, continuity_output });
 
 /** How long the dials wait after the last movement before the tile is asked for
  *  again. Longer than the tracing bench's, because every request here is a model
@@ -189,7 +192,7 @@ class Bench {
       this.stops,
       el("div", { class: "mmc-bn-where" }, [
         el("b", { text: t("Lands on the shelf") }),
-        el("span", { class: "mmc-bn-path", text: `output/${SHELF}` }),
+        el("span", { class: "mmc-bn-path", text: SHELF }),
       ]),
     ]));
     this.frame = el("div", { class: "mmc-bn-frame" });
@@ -763,6 +766,7 @@ class Bench {
       } });
       this.result.op = this.backend()?.label ?? this.op;
       this.result.scale = this.scale();
+      invalidate("output");
       this.sentTo.clear();
     } catch (error) {
       this.error = String(error.message || error);
@@ -1302,7 +1306,7 @@ class Bench {
         el("span", { text: t("Keep the sound") }),
       ]) : null,
       el("span", { class: "mmc-bn-gap" }),
-      this.error ? el("span", { class: "mmc-bn-bad", text: this.error }) : null,
+      this.error ? el("span", { class: "mmc-bn-bad", text: localizeDiagnostic(this.error) }) : null,
       clip ? el("button", {
         class: "mmc-bn-second", disabled: stop,
         onclick: () => this.enlarge(true),
@@ -1377,7 +1381,8 @@ class Bench {
       this.sending = null;
       if (!this.overlay.isConnected) return;
     }
-    door.target.take({ path: `${handed.path} [output]`, kind: handed.kind });
+    invalidate("output");
+    door.target.take({ path: resultPath(handed), kind: handed.kind });
     this.sentTo.add(door.target.id);
     if (door.target.closeOnSend) return this.close();
     this.paintFoot();
@@ -1429,7 +1434,6 @@ class Bench {
     }
     this.resultRow.classList.add("on");
     const name = this.result.path.split("/").pop();
-    const subfolder = this.result.path.split("/").slice(0, -1).join("/");
     const doors = this.doors();
     // The lit one is the door that takes the file exactly as it was written.
     // Where every door wants a frame cut out of a clip, none is lit: there is no
@@ -1451,8 +1455,15 @@ class Bench {
           class: "mmc-up-open", text: t("Look at it"),
           title: t("Open it in the viewer, at its own pixels."),
           onclick: () => openLoupe({
-            source: { path: `${this.result.path} [output]`, kind: this.result.kind },
+            source: { path: resultPath(this.result), kind: this.result.kind },
           }),
+        }),
+        // Written on the machine ComfyUI runs on; this brings it to the one
+        // the browser is on, which through a tunnel is a different computer.
+        el("button", {
+          class: "mmc-up-open", text: t("Download"),
+          title: t("Save it to this computer's Downloads folder."),
+          onclick: () => download(resultPath(this.result)),
         }),
       ]),
     );
@@ -1466,7 +1477,8 @@ class Bench {
       ? (this.trim ? this.trim.end - this.trim.start : this.cutter?.media?.duration ?? 0)
       : 0;
     if (span > 0) parts.push(formatTime(span));
-    parts.push(`output/${this.result.path.split("/").slice(0, -1).join("/")}`);
+    const root = this.result.continuity_output === true ? "user_data/output" : "output";
+    parts.push(`${root}/${this.result.path.split("/").slice(0, -1).join("/")}`);
     return parts.join(" · ");
   }
 }

@@ -43,14 +43,13 @@ it is the file that knows what an encode depended on.
 """
 
 import hashlib
+from copy import deepcopy
 import json
 import os
 import time
 import uuid
 
-# Where entries live under the user directory, beside the previews cache that
-# is keyed the same way and kept for the same reason.
-DIR_NAME = os.path.join("continuity", "latents")
+from . import storage
 
 # How long an entry nobody has read is kept, when nothing has been set. Counted
 # from the last read (see `_touch`), not from the write: what makes an entry
@@ -90,29 +89,8 @@ _memory = {}        # key -> (tensors, meta, bytes); insertion order is read ord
 
 
 def directory():
-    """Where entries live. Created on demand.
-
-    Under ComfyUI's user directory — the same place the settings file and the
-    picker's thumbnail cache already sit — and deliberately *not* under temp,
-    which core empties on startup and on exit. A store wiped by a restart is a
-    store that pays for `ref_size: max` again every morning, and the argument
-    for caching at all is that the reference has not changed. On a rented box
-    the user directory is on the volume that persists; the render's own
-    scratch, which genuinely should not survive, is `spill.py`.
-
-    Nothing wipes this, so the ageing in `prune` is the only thing that does,
-    and both of its numbers are the settings page's: how long an unread entry is
-    kept, and how large the store may get.
-
-    Two files beside each other under `previews/` and `latents/` for one clip,
-    keyed by the same (path, mtime, size) identity — `preview._cache_path`
-    builds its name the same way `media.stamp` builds this one's.
-    """
-    import folder_paths
-
-    path = os.path.join(folder_paths.get_user_directory(), DIR_NAME)
-    os.makedirs(path, exist_ok=True)
-    return path
+    """The persistent reference cache in the selected Continuity data root."""
+    return storage.cache_directory("references")
 
 
 def enabled():
@@ -245,7 +223,7 @@ def _remember(name, tensors, meta):
         # itself on the next store. It stays on disk, where it fits.
         return
     _memory.pop(name, None)
-    _memory[name] = (tensors, meta, total)
+    _memory[name] = (tensors, deepcopy(meta), total)
     held = sum(entry[2] for entry in _memory.values())
     for oldest in list(_memory):
         if held <= MEMORY_BYTES:
@@ -253,6 +231,7 @@ def _remember(name, tensors, meta):
         held -= _memory.pop(oldest)[2]
 
 
+@storage.serialized
 def prune(now=None, ceiling=None, keep=False):
     """Delete what has aged out, then the least recently read until it fits.
 
@@ -311,6 +290,7 @@ def prune(now=None, ceiling=None, keep=False):
     return freed
 
 
+@storage.serialized
 def fetch(name):
     """-> (tensors, meta, where) for `name`, or None. Tensors are the caller's.
 
@@ -338,7 +318,7 @@ def fetch(name):
         # Without this the hottest references are the ones that age off disk.
         _touch(path)
         return ({field: value.clone() for field, value in tensors.items()},
-                dict(meta), "memory")
+                deepcopy(meta), "memory")
 
     if not os.path.isfile(path):
         return None
@@ -365,6 +345,7 @@ def fetch(name):
             dict(meta), "disk")
 
 
+@storage.serialized
 def store(name, tensors, meta):
     """Keep an encode under `name`. -> the CPU copies it kept.
 
@@ -376,7 +357,11 @@ def store(name, tensors, meta):
     it into a failed one would be the cache deciding that a render it exists to
     speed up may not happen at all.
     """
-    tensors = {field: value.detach().to("cpu").contiguous()
+    import torch
+
+    # CPU encoders may return a reusable output buffer. Give the cache its
+    # own contiguous storage even when the source is already a CPU tensor.
+    tensors = {field: value.detach().to("cpu", copy=True, memory_format=torch.contiguous_format)
                for field, value in tensors.items()}
     _remember(name, tensors, meta)
     # Clones, for the reason `fetch` hands out clones: what the memory tier
@@ -414,6 +399,7 @@ def forget():
     _memory.clear()
 
 
+@storage.serialized
 def usage():
     """-> (entries, bytes) on disk. What the settings page reports."""
     count = total = 0
@@ -431,6 +417,7 @@ def usage():
     return count, total
 
 
+@storage.serialized
 def clear():
     """Delete every entry. -> how many bytes went.
 

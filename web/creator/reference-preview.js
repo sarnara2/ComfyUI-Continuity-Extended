@@ -66,7 +66,7 @@ let activeClose = null;
  *  Video playback uses the original file, not a simulation of render framing. */
 export function openReferencePreview(assets, {
   initial = 0, caption = "", returnFocus = null, includeAudio = false, onClose = null,
-  playback = null, details = null, emptyMessage = "", originalImages = false, onShow = null,
+  playback = null, details = null, emptyMessage = "", originalImages = false, onShow = null, large = false,
 } = {}) {
   const files = (assets ?? []).filter((asset) => isVisualReference(asset)
     || includeAudio && Boolean(asset?.filename)
@@ -123,7 +123,7 @@ export function openReferencePreview(assets, {
   const navigation = el("div", { class: "mmc-reference-preview-nav", hidden: files.length < 2 },
     [previous, count, next]);
   const dialog = el("div", {
-    class: `mmc-reference-preview${files.length ? "" : " mmc-reference-preview-empty"}`,
+    class: `mmc-reference-preview${files.length ? "" : " mmc-reference-preview-empty"}${large ? " mmc-reference-preview-large" : ""}`,
     role: "dialog", "aria-modal": true,
     "aria-label": caption || t("Reference preview"), tabindex: "-1",
   }, [
@@ -153,7 +153,8 @@ export function openReferencePreview(assets, {
     onShow?.(asset);
     const audio = includeAudio && (asset.kind === "audio" || asset.track === "sound");
     const playable = asset.kind === "video" && !audio && !S.isRefMod(asset);
-    name.textContent = asset.handle ? `@${asset.handle} · ${asset.filename}` : asset.filename;
+    const label = asset.previewLabel || asset.filename;
+    name.textContent = asset.handle ? `@${asset.handle} · ${label}` : label;
     // Opt-in only for delivered card previews. Ordinary reference viewing
     // below deliberately retains its original, unframed file behavior.
     if (playable && playback?.source?.filename === asset.filename) {
@@ -162,8 +163,11 @@ export function openReferencePreview(assets, {
       status.hidden = true;
       playbackController = createCardPreview(playback.source, {
         key: playback.key, label: playback.label || name.textContent, hover: false,
-        onError: () => {
-          status.textContent = t("Preview unavailable. The file may be missing, or this browser may not support its format.");
+        initialTime: playback.initialTime, onUseFrame: playback.onUseFrame,
+        onError: ({ missing } = {}) => {
+          status.textContent = missing && playback.source.segment
+            ? t("Segment {n} · The generated file does not exist.", { n: playback.source.segment })
+            : t("Preview unavailable. The file may be missing, or this browser may not support its format.");
           status.hidden = false;
         },
       });

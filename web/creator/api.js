@@ -1,10 +1,13 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // Talking to the server: list the input folder, upload into it, build view URLs.
 
 import { api } from "../../../scripts/api.js";
+import { userData, storageProblem } from "./userdata.js";
 import { run as runJob } from "./queue.js";
-import { t } from "./i18n.js";
+import { t, setUiLocale } from "./i18n.js";
 import { atlasUrl, isAtlasRef } from "./presets/atlasref.js";
-import { applyTextScale, applySurfaceLift, applyTheme } from "./styles.js";
+import { applyTextScale, applySurfaceLift, applyTheme, applyPromptAccent } from "./styles.js";
+import { isLegacyMediaPath, parseMediaPath } from "./output-path.js";
 
 /** Every POST to this pack's routes must be one a browser will not send
  *  cross-site without a preflight (`creator/guard.py`): a JSON body says so
@@ -13,19 +16,45 @@ import { applyTextScale, applySurfaceLift, applyTheme } from "./styles.js";
 export const JSON_HEADERS = { "Content-Type": "application/json" };
 export const FORM_HEADERS = { "X-Continuity-Request": "1" };
 
-const cache = new Map();   // root -> {at, assets, folders}
+const cache = new Map();
+const listingKey = (root, owner = api.user) => JSON.stringify([owner || "default", root]);
 const CACHE_MS = 4000;
+let managedOutputAvailable = false;
+const videoGrants = new Map();
+
+export function noteProjectVideoAccess(grants = []) {
+  for (const grant of grants) {
+    if (grant?.project && grant.owner === api.user && grant.access)
+      videoGrants.set(listingKey(grant.project, grant.owner), grant.access);
+  }
+}
+
+function projectVideoParams(path, params) {
+  if (!path.startsWith("project-video/")) return;
+  const owner = api.user;
+  if (!owner || owner === "default") return;
+  params.set("owner", owner);
+  const access = videoGrants.get(listingKey(path.split("/")[1], owner));
+  if (access) params.set("access", access);
+}
+export const outputRootLabel = () => managedOutputAvailable ? "user_data/output/" : "output/";
 
 /** The media listing: `root: "input"` (the default) is the upload folder,
  *  `root: "output"` is finished renders — the picker's gallery tab. */
 export async function listAssets({ force = false, root = "input" } = {}) {
-  const hit = cache.get(root);
+  const owner = api.user;
+  const key = listingKey(root, owner);
+  const hit = cache.get(key);
   if (!force && hit && Date.now() - hit.at < CACHE_MS) return hit.assets;
   const response = await api.fetchApi(`/continuity/assets?root=${encodeURIComponent(root)}`);
-  if (!response.ok) throw new Error(t("asset listing failed ({status})", { status: response.status }));
+  if (!response.ok) throw Object.assign(new Error(t("asset listing failed ({status})", { status: response.status })),
+    { status: response.status });
   const body = await response.json();
+  if (api.user !== owner) return [];
+  if (body.managed_output === true) managedOutputAvailable = true;
   const assets = body.assets ?? [];
-  cache.set(root, { at: Date.now(), assets, folders: body.folders ?? [],
+  noteProjectVideoAccess(assets.map(row => row.video_access).filter(Boolean));
+  cache.set(key, { at: Date.now(), assets, folders: body.folders ?? [],
                     truncated: body.truncated === true });
   return assets;
 }
@@ -37,19 +66,20 @@ export async function listAssets({ force = false, root = "input" } = {}) {
  *  media has no row and is still a place, and a listing capped at MAX_ASSETS
  *  still names every folder the files it dropped were in. */
 export function listedFolders(root = "input") {
-  return cache.get(root)?.folders ?? [];
+  return cache.get(listingKey(root))?.folders ?? [];
 }
 
 // External paths exist only while browsing. Accepting a file imports it into
-// input/ or models/refmods/, so no execution-time path resolver is changed.
+// the active project, or into input/ or models/refmods/ for legacy pickers.
 let externalUser = null;
 
 async function folderPost(action, body = {}) {
   const response = await api.fetchApi(`/continuity/folders/${action}`, {
     method: "POST", headers: JSON_HEADERS, body: JSON.stringify(body),
   });
-  const answer = await response.json();
-  if (!response.ok) throw new Error(answer.error || t("could not read the folder ({status})", { status: response.status }));
+  const answer = await response.json().catch(() => ({}));
+  if (!response.ok) throw Object.assign(new Error(answer.error || t("could not read the folder ({status})", { status: response.status })),
+    { status: response.status, code: answer.code, detail: answer.detail });
   return answer;
 }
 
@@ -59,14 +89,21 @@ export async function listExternalFolders() {
   return answer;
 }
 export const chooseExternalFolder = () => folderPost("choose");
+export const relinkExternalFolder = (folder, paths) => folderPost("relink", { folder, paths });
+export const rememberExternalFile = (path) => folderPost("remember", { path });
 export const removeExternalFolder = (folder) => folderPost("remove", { folder });
 export const revealExternalFolder = async (folder) => (await folderPost("reveal", { folder })).path;
 export const listExternalAssets = ({ folder, kind, directory }) => folderPost("assets", {
   folder, kind, ...(directory === undefined ? {} : { directory }),
 });
+export const listExternalFolderSummaries = ({ folder, directories }) => folderPost("summaries", {
+  folder, directories,
+});
 // Read-only validation of remembered checks, even outside the visible folder.
 // Restoring UI selection never calls importExternalAssets or an attachment.
-export const checkExternalAssets = ({ paths, kind }) => folderPost("metadata", { paths, kind });
+export const checkExternalAssets = ({ paths, kind, rememberFavorites = false }) => folderPost("metadata", {
+  paths, kind, ...(rememberFavorites ? { rememberFavorites: true } : {}),
+});
 export async function importExternalAssets(assets) {
   if (!assets.some((row) => isExternalFile(row?.path))) return assets;
   const answer = await folderPost("import", { assets });
@@ -131,21 +168,21 @@ export async function removeFolder(root, subfolder) {
 /** Whether the last listing of `root` hit the server's cap — the folder holds
  *  more files than came back. Read after listAssets; false before any call. */
 export function listingTruncated(root = "input") {
-  return cache.get(root)?.truncated === true;
+  return cache.get(listingKey(root))?.truncated === true;
 }
 
 /** Drop a cached listing. One root by name, or all of them when called bare —
  *  which is what a move or a delete wants, since an annotated filename can name
  *  either folder and the caller does not unpack it to find out. */
 export function invalidate(root) {
-  if (root) cache.delete(root); else cache.clear();
+  if (root) cache.delete(listingKey(root)); else cache.clear();
 }
 
 /** Put a row into a cached listing without asking the server for it again.
  *  A no-op when that root has not been listed yet: there is no listing to be
  *  newest in, and the next real one will find the file on disk anyway. */
 function remember(root, asset) {
-  const hit = cache.get(root);
+  const hit = cache.get(listingKey(root));
   if (!hit) return;
   hit.assets = [asset, ...hit.assets.filter((a) => a.path !== asset.path)];
 }
@@ -182,6 +219,32 @@ export async function deleteAsset(filename) {
   invalidate();
 }
 
+/** A transport failure in a later batch must not erase earlier receipts. */
+export async function removeMediaFiles(paths, projectId = null, { detached = false } = {}) {
+  const unique = [...new Set(paths)];
+  const result = { removed: [], retained: [], failed: [] };
+  for (let i = 0; i < unique.length; i += 128) {
+    const batch = unique.slice(i, i + 128);
+    try {
+      const response = await api.fetchApi("/continuity/media/remove", {
+        method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ paths: batch, mode: "local", project_id: projectId, detached }),
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || t("delete failed ({status})", { status: response.status }));
+      const reported = [...body.removed, ...body.retained.map(r => r.path), ...body.failed.map(r => r.path)];
+      if (reported.length !== batch.length || new Set(reported).size !== batch.length || !batch.every(p => reported.includes(p))) {
+        throw new Error(t("The server did not confirm which files were removed."));
+      }
+      for (const key of Object.keys(result)) result[key].push(...body[key]);
+    } catch (error) {
+      result.failed.push(...unique.slice(i).map(path => ({ path, error: error.message })));
+      break;
+    }
+  }
+  invalidate();
+  return result;
+}
+
 // ---- picker preferences -----------------------------------------------------
 //
 // Favorites and the folder each root was last left in. Stored per ComfyUI user
@@ -209,11 +272,32 @@ const LEGACY_PREFS_KEY = "mmc-picker-prefs";
 let prefsCache = null;
 
 const names = (value) => (Array.isArray(value) ? value.filter((p) => typeof p === "string") : []);
+export const pickerMediaKey = asset => JSON.stringify([asset.path, asset.size ?? 0, asset.mtime ?? 0]);
 const shelfName = (value) => (typeof value === "string" ? value : "all");
+const folderFavorites = (value) => {
+  const seen = new Set(), folders = [];
+  for (const folder of Array.isArray(value) ? value : []) {
+    if (!folder || typeof folder !== "object" || Array.isArray(folder)) continue;
+    const { source, root, path } = folder;
+    if (source !== "builtin" && source !== "external") continue;
+    if (source === "builtin" ? !["input", "output", "refmods", "meshes"].includes(root)
+      : typeof root !== "string" || !root || root.length > 64 || /[/:\\\u0000-\u001f\u007f]/.test(root)) continue;
+    if (typeof path !== "string" || path.length > 1024 || /[\\\u0000-\u001f\u007f]/.test(path)
+      || path.startsWith("/") || path && path.split("/").some((part) => !part || part === "." || part === "..")) continue;
+    const key = `${source}:${root}:${path}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    folders.push({ source, root, path });
+    if (folders.length === 256) break;
+  }
+  return folders;
+};
 
 function normalizePrefs(raw) {
   return {
     favorites: names(raw?.favorites),
+    hiddenMedia: names(raw?.hiddenMedia),
+    folderFavorites: folderFavorites(raw?.folderFavorites),
     // Where the picker was last left, one per root. The picker checks the
     // folder is still there before opening on it — a remembered place can be
     // renamed or emptied between sessions.
@@ -230,7 +314,7 @@ export async function loadPickerPrefs() {
   let raw = null;
   try {
     for (const file of [PREFS_FILE, LEGACY_PREFS_FILE]) {
-      const response = await api.getUserData(file);
+      const response = await userData.getUserData(file);
       if (response.status === 200) { raw = await response.json(); break; }
     }
   } catch {
@@ -243,24 +327,43 @@ export async function loadPickerPrefs() {
   return prefsCache;
 }
 
-export function savePickerPrefs(prefs) {
-  prefsCache = normalizePrefs(prefs);
+let pickerWrite = Promise.resolve();
+export function savePickerPrefs(prefs, { visibility = false } = {}) {
+  prefsCache = normalizePrefs(visibility || !prefsCache ? prefs : { ...prefs, hiddenMedia: prefsCache.hiddenMedia });
+  const current = prefsCache;
   const body = JSON.stringify(prefsCache);
-  try { localStorage.setItem(PREFS_KEY, body); } catch { /* quota; userdata still tries */ }
-  // Fire and forget: a star should feel instant, and losing one write is
-  // recoverable in a way a blocked click is not.
-  try { api.storeUserData(PREFS_FILE, prefsCache, { stringify: true }); } catch { /* offline */ }
+  let mirrored = false;
+  try { localStorage.setItem(PREFS_KEY, body); mirrored = true; } catch { /* userdata still tries */ }
+  pickerWrite = pickerWrite.then(() => userData.storeUserData(PREFS_FILE, current, { stringify: true }))
+    .then(() => true, () => mirrored);
+  return pickerWrite;
+}
+
+export async function setPickerMediaHidden(keys, hidden) {
+  await loadPickerPrefs();
+  const prefs = prefsCache;
+  const held = new Set(prefs.hiddenMedia);
+  for (const key of keys) { if (hidden) held.add(key); else held.delete(key); }
+  const next = { ...prefs, hiddenMedia: [...held] };
+  if (!await savePickerPrefs(next, { visibility: true })) {
+    if (JSON.stringify(prefsCache?.hiddenMedia) === JSON.stringify(next.hiddenMedia)) {
+      prefsCache = { ...prefsCache, hiddenMedia: prefs.hiddenMedia };
+    }
+    throw new Error(t("Could not save the removed items list."));
+  }
+  return prefsCache;
 }
 
 /** Forget the stars and the remembered shelves. The folders themselves are on
  *  the disk and are not this function's business — see `listedFolders`. */
 export async function clearPickerPrefs() {
+  await pickerWrite;
   prefsCache = null;
   for (const key of [PREFS_KEY, LEGACY_PREFS_KEY]) {
     try { localStorage.removeItem(key); } catch { /* nothing to remove */ }
   }
   for (const file of [PREFS_FILE, LEGACY_PREFS_FILE]) {
-    try { await api.deleteUserData?.(file); } catch { /* already gone, or no API */ }
+    try { await userData.deleteUserData?.(file); } catch { /* already gone, or no API */ }
   }
 }
 
@@ -270,7 +373,8 @@ export async function pickerPrefsHeld() {
   const prefs = await loadPickerPrefs();
   // Remembered folders are records too: an empty star list must not disable
   // the only control that clears where the picker was left.
-  return prefs.favorites.length
+  return prefs.favorites.length + prefs.hiddenMedia.length
+    + prefs.folderFavorites.length
     + Object.values(prefs.lastShelf).filter((shelf) => shelf !== "all").length
     + (prefs.externalFolder ? 1 : 0);
 }
@@ -282,33 +386,94 @@ export async function pickerPrefsHeld() {
 // request behind it and so no ComfyUI user. `settings.py` owns the one file both
 // ends read, and these two routes are the only way in from here.
 
-/** Every setting, with the keys this build does not know about dropped. */
-export async function loadSettings() {
-  const response = await api.fetchApi("/continuity/settings");
-  if (!response.ok) throw new Error(t("settings failed ({status})", { status: response.status }));
-  return (await response.json()).settings ?? {};
+// The server returns the entire preferences file. Preserve input order across
+// the settings dialog, node pills, refiner and a dialog reopened during a write.
+let settingsIO = Promise.resolve();
+const pendingSettings = [];
+let confirmedSettings = null;
+let settingsRevision = 0;
+function inSettingsOrder(action) {
+  const request = settingsIO.then(action);
+  settingsIO = request.catch(() => {});
+  return request;
 }
+export function loadSettings() {
+  return inSettingsOrder(async () => {
+    const revision = settingsRevision;
+    const response = await api.fetchApi("/continuity/settings");
+    if (!response.ok) throw new Error(t("settings failed ({status})", { status: response.status }));
+    const body = await response.json();
+    if (body.managed_output === true) managedOutputAvailable = true;
+    const loaded = body.settings ?? {};
+    return revision === settingsRevision ? loaded : confirmedSettings ?? {};
+  });
+}
+
+async function storageRequest(action = "", body) {
+  const response = await api.fetchApi(`/continuity/storage${action}`, body === undefined ? undefined : {
+    method: "POST", headers: JSON_HEADERS, body: JSON.stringify(body),
+  });
+  const answer = await response.json().catch(() => ({}));
+  if (!response.ok) throw Object.assign(new Error(response.status === 404 && !response.headers?.get?.("Content-Type")?.includes("application/json")
+    ? t("Restart ComfyUI to enable the saved data folder.") : storageProblem(answer, response.status)),
+  { status: response.status, code: answer.code, detail: answer.detail });
+  return answer;
+}
+
+export const loadStorageLocation = () => storageRequest();
+export const changeStorageLocation = (root) => storageRequest("", { root });
+export const chooseStorageLocation = () => storageRequest("/choose", {});
+export const revealStorageLocation = (target) => storageRequest("/reveal", { target });
 
 /** Store some settings and resolve to the whole stored object — what the server
  *  actually wrote, which is what the page then shows. */
-export async function saveSettings(patch) {
-  const response = await api.fetchApi("/continuity/settings", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(patch),
+export function saveSettings(patch) {
+  const edit = structuredClone(patch);
+  pendingSettings.push(edit);
+  const request = inSettingsOrder(async () => {
+    try {
+      const response = await api.fetchApi("/continuity/settings", {
+        method: "POST", headers: JSON_HEADERS, body: JSON.stringify(edit),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw Object.assign(new Error(body.error || t("settings failed ({status})", {status: response.status})),
+        { status: response.status, code: body.code, detail: body.detail });
+      confirmedSettings = body.settings ?? {};
+      settingsRevision++;
+    } finally {
+      pendingSettings.shift();
+      publishSettings();
+    }
+    return uiSettings;
   });
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || t("settings failed ({status})", { status: response.status }));
-  return body.settings ?? {};
+  publishSettings();
+  return request;
+}
+
+/** Restore one Settings section or all editable preferences in write order. */
+export function restoreSettingsPreferences(section) {
+  return inSettingsOrder(async () => {
+    const response = await api.fetchApi("/continuity/settings/defaults", {
+      method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ section }),
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw Object.assign(new Error(body.error || t("settings failed ({status})", { status: response.status })),
+      { status: response.status, code: body.code, detail: body.detail });
+    noteSettings(body.settings ?? {});
+    return uiSettings;
+  });
 }
 
 /** Put every setting back to what this pack ships with -> the whole stored
  *  object, which is what the page then shows. */
-export async function resetSettings() {
-  const response = await api.fetchApi("/continuity/settings/reset", { method: "POST", headers: JSON_HEADERS });
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || t("settings failed ({status})", { status: response.status }));
-  return body.settings ?? {};
+export function resetSettings() {
+  return inSettingsOrder(async () => {
+    const response = await api.fetchApi("/continuity/settings/reset", { method: "POST", headers: JSON_HEADERS });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error || t("settings failed ({status})", {status: response.status}));
+    noteSettings(body.settings ?? {});
+    return uiSettings;
+  });
 }
 
 /** What the reference cache is holding on disk: `{ entries, bytes }`.
@@ -347,7 +512,8 @@ export function uiSetting(key, fallback) {
 /** Whether the file's settings have landed at all — as distinct from a key
  *  they do not hold. A caller that writes a whole block has to wait for the
  *  first and must not wait for the second: see `refine.saveSettings`. */
-export const settingsPrimed = () => uiSettings !== null;
+export const settingsPrimed = () => confirmedSettings !== null;
+export const currentSettings = () => uiSettings;
 
 /** The settings page's replies come through here, so the cache is never older
  *  than the last thing the page showed.
@@ -359,10 +525,33 @@ export const settingsPrimed = () => uiSettings !== null;
  *  page, the shortcut below — and the alternative is three call sites that have
  *  to agree. */
 export function noteSettings(settings) {
+  if (settings !== uiSettings && settings !== confirmedSettings) {
+    confirmedSettings = settings;
+    settingsRevision++;
+  }
+  publishSettings();
+}
+
+function publishSettings() {
+  const settings = pendingSettings.reduce((base, patch) => {
+    const merged = { ...base, ...patch };
+    for (const key of ["weights", "upscale_weights", "control_weights", "accel", "video_prefix", "image_prefix",
+      "seam_defaults", "joint_upscale", "hunter_defaults", "sheet_defaults", "loop_defaults", "system_monitor", "h3_vsa"]) {
+      if (patch[key] && typeof patch[key] === "object" && !Array.isArray(patch[key])) {
+        merged[key] = { ...base?.[key], ...patch[key] };
+      }
+    }
+    return merged;
+  }, confirmedSettings);
   uiSettings = settings;
+  setUiLocale(settings?.ui_locale);
   applyTextScale(settings?.text_scale);
   applySurfaceLift(settings?.surface_lift);
   applyTheme(settings?.theme);
+  applyPromptAccent(settings?.prompt_accent);
+  if (typeof CustomEvent !== "undefined") {
+    globalThis.document?.dispatchEvent?.(new CustomEvent("continuity-settings-changed", { detail: settings }));
+  }
 }
 
 /**
@@ -378,22 +567,18 @@ export function noteSettings(settings) {
  * second store: other open nodes read the new value the next time they redraw.
  */
 export async function patchSettings(patch) {
-  const previous = uiSettings;
-  noteSettings({ ...(uiSettings ?? {}), ...patch });
   try {
-    noteSettings(await saveSettings(patch));
+    await saveSettings(patch);
     return true;
   } catch {
-    uiSettings = previous;
     return false;
   }
 }
 
-/** Fetch the settings once, ever; `onReady` fires when the cache holds them —
- *  immediately, after the first caller's fetch has already landed. */
+/** Share the first successful read. A later request may retry after a failed read. */
 export function primeSettings(onReady) {
-  uiSettingsPrimed = uiSettingsPrimed ?? loadSettings().then(noteSettings).catch(() => {});
-  if (onReady) uiSettingsPrimed.then(onReady);
+  const pending = uiSettingsPrimed ??= loadSettings().then(noteSettings).catch(() => { uiSettingsPrimed = null; });
+  return onReady ? pending.then(onReady) : pending;
 }
 
 let modelsAt = 0;
@@ -451,16 +636,65 @@ export async function listVdnStages({ force = false } = {}) {
   return vdnInFlight;
 }
 
-/** Core's /view, pointed at output rather than input — how a finished render is
- *  played back in the node body. Takes a `SavedResult` verbatim, which is what
- *  the `executed` message carries. */
-export function outputUrl({ filename, subfolder = "", type = "output" }) {
-  return api.apiURL(`/view?${new URLSearchParams({ filename, subfolder, type })}`);
+/** Stream a saved result from the root identified by its storage marker. */
+export function outputUrl({ filename, subfolder = "", type = "output", continuity_output = false }) {
+  const params = new URLSearchParams({ filename, subfolder, type });
+  if (type !== "output" || (!managedOutputAvailable && continuity_output !== true)) return api.apiURL(`/view?${params}`);
+  if (continuity_output === true) {
+    params.set("scope", "managed");
+    projectVideoParams(subfolder, params);
+  }
+  return api.apiURL(`/continuity/output/view?${params}`);
+}
+
+/** A forge project's file as a picker path, for `download`: the forge keeps
+ *  its projects under output/ (`outputs.FORGE`), so a `project/path` pair is
+ *  one more output path. `path` "" is the whole project. */
+export function forgePath(project, path = "") {
+  return `${["continuity/forge", project, path].filter(Boolean).join("/")} [output]`;
+}
+
+/**
+ * Save files to the browser's own Downloads folder — the machine the browser
+ * is on, which is not always the one ComfyUI writes to (`creator/downloads.py`).
+ * `paths` is one picker path or several, files or folders; one file arrives as
+ * itself (`name` ignored), anything more as a zip named `name` when given.
+ *
+ * Always by ticket, even for one file: the POST checks every path resolves, so
+ * a file that has gone since it was drawn is a toast here rather than a saved
+ * JSON error the browser named `download`. The GET then goes on an anchor, so
+ * the browser streams the bytes to disk and the page never holds them.
+ */
+export async function download(paths, { name, signal, isCurrent = () => true } = {}) {
+  try {
+    if (signal?.aborted || !isCurrent()) return;
+    const response = await api.fetchApi("/continuity/download", {
+      method: "POST", signal,
+      headers: JSON_HEADERS,
+      body: JSON.stringify({ paths: [paths].flat(), name }),
+    });
+    const body = await response.json().catch(() => ({}));
+    if (signal?.aborted || !isCurrent()) return;
+    if (!response.ok) throw new Error(body.error || t("download failed ({status})", { status: response.status }));
+    const anchor = document.createElement("a");
+    anchor.href = api.apiURL(`/continuity/download?${new URLSearchParams({ ticket: body.ticket })}`);
+    anchor.download = "";
+    anchor.click();
+  } catch (error) {
+    if (signal?.aborted || !isCurrent()) return;
+    // Reported here rather than at each of the buttons that call this: a
+    // download has nowhere of its own to fail into, and every caller would
+    // say the same sentence.
+    globalThis.app?.extensionManager?.toast?.add({
+      severity: "error", summary: t("Download"), detail: localizeDiagnostic(error.message || error), life: 6000,
+    });
+  }
 }
 
 // Keyed by folder: switching between two folders and back is a normal thing to
 // do while hunting for a LoRA, and re-walking a few thousand files for it is not.
 const loraCache = new Map();   // folder -> {at, body}
+const loraListings = new Map(); // folder -> newest in-flight lookup
 
 /**
  * One folder of models/loras, each row carrying whatever the sidecars beside it
@@ -484,17 +718,33 @@ export async function listLoraNames() {
   return (await response.json()).names ?? [];
 }
 
+/** Read-only identity lookup; the server caches hashes by file identity. */
+export async function identifyPika(name) {
+  const response = await api.fetchApi(`/continuity/pika?name=${encodeURIComponent(name)}`);
+  if (!response.ok) throw new Error(t("Could not identify the turbo LoRA ({status}).", { status: response.status }));
+  return response.json();
+}
+
 export async function listLoras({ folder = "", force = false } = {}) {
   const hit = loraCache.get(folder);
   if (!force && hit && Date.now() - hit.at < CACHE_MS) return hit.body;
+  if (force) {
+    loraCache.clear();
+    loraListings.clear();
+  }
+  const request = {};
+  loraListings.set(folder, request);
   const query = new URLSearchParams({ folder });
   if (force) query.set("refresh", "1");
-  const response = await api.fetchApi(`/continuity/loras?${query}`);
-  if (!response.ok) throw new Error(t("LoRA listing failed ({status})", { status: response.status }));
-  const body = await response.json();
-  if (force) loraCache.clear();
-  loraCache.set(folder, { at: Date.now(), body });
-  return body;
+  try {
+    const response = await api.fetchApi(`/continuity/loras?${query}`);
+    if (!response.ok) throw new Error(t("LoRA listing failed ({status})", { status: response.status }));
+    const body = await response.json();
+    if (loraListings.get(folder) === request) loraCache.set(folder, { at: Date.now(), body });
+    return body;
+  } finally {
+    if (loraListings.get(folder) === request) loraListings.delete(folder);
+  }
 }
 
 /**
@@ -512,7 +762,7 @@ export async function listLoras({ folder = "", force = false } = {}) {
  *                    folders: {path: string, count: number}[]}>}
  */
 export async function listLorasNamed(names) {
-  if (!names.length) return { loras: [], missing: [], folders: [] };
+  // Empty shelves still need the folder inventory from this endpoint.
   const response = await api.fetchApi("/continuity/loras_named", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -587,6 +837,8 @@ function normalizeUsed(raw) {
       scale: Number.isInteger(memo.scale) && memo.scale >= 0 ? memo.scale : null,
       on: words(memo.on),
       custom: words(memo.custom),
+      ...(Number.isFinite(memo.audio) ? { audio: memo.audio } : {}),
+      ...(Number.isFinite(memo.uncond) ? { uncond: memo.uncond } : {}),
       modes,
       at: Number.isFinite(memo.at) ? memo.at : 0,
     };
@@ -638,11 +890,22 @@ function normalizeGuide(raw) {
   return { role: typeof raw?.role === "string" ? raw.role : "", files };
 }
 
+function normalizeLoraFamilyMemory(raw) {
+  if (!raw || typeof raw !== "object") return {};
+  return Object.fromEntries(Object.entries(raw)
+    .filter(([family, entries]) => /^[a-z0-9_-]{1,40}$/i.test(family)
+      && entries && typeof entries === "object" && !Array.isArray(entries))
+    .slice(0, 32)
+    .map(([family, entries]) => [family, normalizeUsed(entries)]));
+}
+
 function normalizeLoraPrefs(raw) {
   return {
     folder: typeof raw?.folder === "string" ? raw.folder : "",
     favorites: names(raw?.favorites),
+    // Legacy records do not identify which family set their strength or words.
     used: normalizeUsed(raw?.used),
+    usedByFamily: normalizeLoraFamilyMemory(raw?.usedByFamily),
     pinned: normalizePinned(raw?.pinned),
     wears: normalizeWears(raw?.wears),
     guide: normalizeGuide(raw?.guide),
@@ -657,12 +920,14 @@ export const loraPrefsNow = () => loraPrefsCache;
 export async function loadLoraPrefs() {
   if (loraPrefsCache) return loraPrefsCache;
   let raw = null;
+  let available = true;
   try {
     for (const file of [LORA_PREFS_FILE, LEGACY_LORA_PREFS_FILE]) {
-      const response = await api.getUserData(file);
+      const response = await userData.getUserData(file);
       if (response.status === 200) { raw = await response.json(); break; }
     }
   } catch {
+    available = false;
     for (const key of [LORA_PREFS_KEY, LEGACY_LORA_PREFS_KEY]) {
       try { raw = JSON.parse(localStorage.getItem(key) ?? "null"); } catch { /* fresh */ }
       if (raw) break;
@@ -672,7 +937,7 @@ export async function loadLoraPrefs() {
   // The one thing that was remembered before this file existed. Carried over on
   // the first read so that an update does not read as the manager forgetting
   // where you were, and left where it was — nothing writes it any more.
-  if (!raw) {
+  if (!raw && !available) {
     try { loraPrefsCache.folder = localStorage.getItem(LEGACY_FOLDER_KEY) || ""; } catch { /* denied */ }
   }
   return loraPrefsCache;
@@ -684,7 +949,7 @@ export function saveLoraPrefs(prefs) {
   try { localStorage.setItem(LORA_PREFS_KEY, body); } catch { /* quota; userdata still tries */ }
   // Fire and forget, the same deal the picker's stars have: a star should feel
   // instant, and losing one write is recoverable in a way a blocked click is not.
-  try { api.storeUserData(LORA_PREFS_FILE, loraPrefsCache, { stringify: true }); } catch { /* offline */ }
+  userData.storeUserData(LORA_PREFS_FILE, loraPrefsCache, { stringify: true }).catch(() => {});
   return loraPrefsCache;
 }
 
@@ -697,7 +962,7 @@ export async function clearLoraPrefs() {
     try { localStorage.removeItem(key); } catch { /* nothing to remove */ }
   }
   for (const file of [LORA_PREFS_FILE, LEGACY_LORA_PREFS_FILE]) {
-    try { await api.deleteUserData?.(file); } catch { /* already gone, or no API */ }
+    try { await userData.deleteUserData?.(file); } catch { /* already gone, or no API */ }
   }
 }
 
@@ -705,7 +970,8 @@ export async function clearLoraPrefs() {
  *  danger zone counts before offering to forget them. */
 export async function loraPrefsHeld() {
   const prefs = await loadLoraPrefs();
-  return new Set([...prefs.favorites, ...Object.keys(prefs.used),
+  const modelFiles = Object.values(prefs.usedByFamily).flatMap((entries) => Object.keys(entries));
+  return new Set([...prefs.favorites, ...Object.keys(prefs.used), ...modelFiles,
                   ...Object.values(prefs.pinned), ...Object.values(prefs.guide.files),
                   ...Object.values(prefs.wears).flat().map((entry) => entry.name)]).size;
 }
@@ -757,8 +1023,8 @@ const PROBES = new Map();   // path -> Promise<{hasAudio, duration, width, heigh
  * which a clip card stores so the timeline's aspect can come off the footage
  * without the backend opening the file.
  */
-export function probe(path) {
-  if (!PROBES.has(path)) PROBES.set(path, ask(path));
+export function probe(path, { force = false } = {}) {
+  if (force || !PROBES.has(path)) PROBES.set(path, ask(path, { force }));
   return PROBES.get(path);
 }
 
@@ -767,10 +1033,10 @@ export async function probeAudio(path) {
   return (await probe(path)).hasAudio;
 }
 
-async function ask(path) {
+async function ask(path, { force = false } = {}) {
   try {
     const response = await api.fetchApi(isExternalFile(path) ? externalRoute("probe", path)
-      : `/continuity/probe?filename=${encodeURIComponent(path)}`);
+      : `/continuity/probe?filename=${encodeURIComponent(path)}`, force ? { cache: "no-store" } : undefined);
     const body = await response.json();
     return {
       hasAudio: typeof body.has_audio === "boolean" ? body.has_audio : null,
@@ -793,21 +1059,28 @@ async function ask(path) {
  * chunks — so that a render dropped onto the canvas rebuilds the node that made
  * it. Nothing in the browser can read either, hence the route.
  *
- * Resolves to `{prompt, workflow}`, both parsed and either possibly null. The
+ * Returns the parsed graph and any directly recorded producer, model prompt or
+ * joint lineage. A damaged provenance tag is identified separately. The
  * useful one is `prompt`: it is the API form, whose inputs are keyed by *name*,
  * where `workflow.nodes[].widgets_values` is a positional array that shifts
  * under the node whenever a widget is added. Not cached — this is one request
  * when a render is picked, and it is read for its exact bytes on disk.
+ * `takeSettings` also asks for metadata linked to an exact saved take; multiple
+ * verified candidates are returned for the caller to match against its stamp.
  */
-export async function renderMeta(path) {
+export async function renderMeta(path, { takeSettings = false } = {}) {
   const response = await api.fetchApi(
-    `/continuity/render_meta?filename=${encodeURIComponent(path)}`);
+    `/continuity/render_meta?filename=${encodeURIComponent(path)}${takeSettings ? "&take_settings=1" : ""}`);
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
     throw new Error(body.error || t("could not read that render ({status})", { status: response.status }));
   }
   if (body.error) throw new Error(body.error);
-  return { prompt: body.prompt ?? null, workflow: body.workflow ?? null };
+  return { prompt: body.prompt ?? null, workflow: body.workflow ?? null,
+    producer: body.producer ?? null, joint_upscale: body.joint_upscale ?? null,
+    invalid_provenance: body.invalid_provenance ?? null,
+    take_prompt: typeof body.take_prompt === "string" && body.take_prompt.trim() ? body.take_prompt : null,
+    ...(takeSettings && Array.isArray(body.candidates) ? { candidates: body.candidates } : {}) };
 }
 
 // A framing blob's slack: `picture.js` WHOLE_SLACK — a window this close to the
@@ -839,13 +1112,18 @@ export function cropQuery(crop) {
 }
 
 /**
- * Core's /view, the same URL LoadImage previews use.
+ * Core's viewer for input/temp files, and Continuity's for saved outputs.
  *
  * Takes the input-relative path ("3d/foo.png"), not an asset row: only the path
  * survives into creator_data, so a reloaded workflow has nothing else to go on.
  * `crop` is the asset's framing blob, and a framed picture is served framed.
  */
 export function viewUrl(path, { preview = false, version = null, crop = null } = {}) {
+  if (String(path).startsWith("project-ref:")) {
+    if (preview || isFramed(crop)) return thumbUrl(path, version, cropQuery(crop), { full: !preview });
+    const id = path.slice("project-ref:".length).split("/")[0];
+    return api.apiURL(`/continuity/projects/${encodeURIComponent(id)}/references?${new URLSearchParams({ path })}`);
+  }
   if (isExternalFile(path)) {
     if (preview || isFramed(crop)) return thumbUrl(path, version, cropQuery(crop), { full: !preview });
     const params = new URLSearchParams();
@@ -858,6 +1136,12 @@ export function viewUrl(path, { preview = false, version = null, crop = null } =
   // the other side — one door in, so a second species of path costs two
   // branches instead of thirty. See `presets/atlasref.js`.
   if (isAtlasRef(path)) return atlasUrl(path);
+  const source = parseMediaPath(path);
+  if (source.type === "output") source.path = source.path.replaceAll("\\", "/");
+  if (!preview && !isFramed(crop) && (source.type !== "output" || !managedOutputAvailable)
+      && isLegacyMediaPath(source)) {
+    return api.apiURL("/continuity/legacy-media?" + new URLSearchParams({ filename: path, ...(version ? { v: version } : {}) }));
+  }
   // A saved reference (`refmod:<name>`) lives in the model folders and has no
   // pixels to view — only the picture kept beside it, which the thumb route
   // serves. The same one door, for the same reason. See `creator/refmod.py`.
@@ -866,24 +1150,71 @@ export function viewUrl(path, { preview = false, version = null, crop = null } =
   // the file as it is on disk, and the framing is not on the disk. The thumb
   // route draws the window the render will read (`preview._render_thumb`).
   if (isFramed(crop)) return thumbUrl(path, version, cropQuery(crop), { full: !preview });
-  // A gallery path carries ComfyUI's folder annotation ("clip.mp4 [output]").
-  // The servers that take a filename parse it themselves; core's /view takes
-  // the folder as a parameter instead, so it is split off here.
-  const annotated = /^(.*) \[(input|output|temp)\]$/.exec(String(path));
-  const clean = annotated ? annotated[1] : String(path);
-  const at = clean.lastIndexOf("/");
-  const params = new URLSearchParams({
-    filename: at < 0 ? clean : clean.slice(at + 1),
-    subfolder: at < 0 ? "" : clean.slice(0, at),
-    type: annotated ? annotated[2] : "input",
-  });
   // A preview is this pack's thumb route, not core's `/view?preview=`: core
   // re-encodes without the picture's orientation tag, so a phone photo stored
   // sideways came back sideways in every cell beside a full picture the
   // browser had turned upright. Ours applies the tag and downscales — a picker
   // showing thirty 4000px PNGs at 140px has no use for the originals.
   if (preview) return thumbUrl(path, version);
-  return api.apiURL(`/view?${params}`);
+  const at = source.path.lastIndexOf("/");
+  return outputUrl({
+    filename: at < 0 ? source.path : source.path.slice(at + 1),
+    subfolder: at < 0 ? "" : source.path.slice(0, at),
+    type: source.type,
+    continuity_output: source.managed,
+  });
+}
+
+/** Confirm a failed player's file against the server, not the media cache.
+ * A codec failure is not evidence that a user's saved take should be removed. */
+export async function previewFileStatus(filename, { signal } = {}) {
+  try {
+    const response = await fetch(viewUrl(filename), { method: "HEAD", cache: "no-store", signal });
+    const missing = response.status === 404 || response.status === 410;
+    return { missing, network: !response.ok && !missing, status: response.status };
+  } catch (error) {
+    if (error?.name === "AbortError" || signal?.aborted) throw error;
+    return { missing: false, network: true, status: null };
+  }
+}
+
+/** Find already saved whole renders. This never creates or queues media. */
+export async function prepareWholePreview(data, { signal, outputPrefix } = {}) {
+  const response = await api.fetchApi("/continuity/whole_preview", {
+    method: "POST", headers: JSON_HEADERS,
+    body: JSON.stringify({ data, ...(outputPrefix ? { output_prefix: outputPrefix } : {}) }), signal,
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok && !(response.status === 404 && body?.error === "missing_files")) {
+    const error = new Error(body?.error || `whole_preview (${response.status})`);
+    error.status = response.status;
+    throw error;
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)
+      || !(Array.isArray(body.candidates) || body.error === "missing_files")) {
+    const error = new Error("invalid_whole_preview");
+    error.code = "invalid_whole_preview";
+    error.status = response.status;
+    throw error;
+  }
+  return body;
+}
+
+export async function adoptedPreview(operation, { data, ticket, segment, segments, signal, disposable, repeatCount, scale } = {}) {
+  const response = await api.fetchApi("/continuity/adopted_preview", {
+    method: "POST", headers: JSON_HEADERS, signal,
+    body: JSON.stringify({ operation, data, ticket, segment, segments, disposable, repeat_count: repeatCount, scale }),
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok || !body || typeof body !== "object") {
+    const error = new Error(body?.error || "preview_processing_failed");
+    error.code = body?.code ?? body?.error;
+    error.detail = body?.detail;
+    error.status = response.status;
+    error.missing = body?.missing;
+    throw error;
+  }
+  return body;
 }
 
 /** Whether a path names a saved reference rather than a file in input/. The
@@ -917,9 +1248,17 @@ export async function remakeRefMod(body, options) {
   return answer;
 }
 
-/** Where a mod's own file is handed out. A plain URL rather than a fetch: it
- *  goes on an anchor with `download`, so the browser saves it under the mod's
- *  name and the page never holds the bytes. */
+/** Where several mods are handed out as one of the sibling pack's bundles. A
+ *  plain URL rather than a fetch: it goes on an anchor with `download`, so the
+ *  browser saves it under the bundle's name and the page never holds the
+ *  bytes. */
+export function refmodBundleUrl(paths, name) {
+  const query = new URLSearchParams({ name: name || "bundle" });
+  for (const path of paths) query.append("mod", path);
+  return api.apiURL(`/continuity/refmod/bundle?${query}`);
+}
+
+/** One mod's own file, the same way. */
 export function refmodFileUrl(path) {
   return api.apiURL(`/continuity/refmod/file?filename=${encodeURIComponent(path)}`);
 }
@@ -970,6 +1309,7 @@ export const describeRefMod = (filename, description) =>
  */
 export function thumbUrl(path, version, crop = null, { full = false } = {}) {
   const params = new URLSearchParams({ filename: path });
+  projectVideoParams(path, params);
   if (version) params.set("v", String(version));
   // The framing, positional — see `crop.cropQuery` and the route's `_query_crop`.
   // `full` keeps the source's size: the subject view clicks on every pixel.
@@ -993,7 +1333,11 @@ export function thumbUrl(path, version, crop = null, { full = false } = {}) {
  * anything storing a reference to one should keep it in.
  */
 export function stillUrl(asset) {
-  if (!asset?.path) return null;
+  if (typeof asset?.path !== "string" || !asset.path) return null;
+  if (asset.path.startsWith("project-cover:")) {
+    const match = /^project-cover:([0-9a-f-]{36})\/([0-9a-f]{64})$/.exec(asset.path);
+    return match ? api.apiURL(`/continuity/projects/${match[1]}/covers/${match[2]}/content`) : null;
+  }
   // A mesh's picture is the cut-out it was lifted from, kept beside it.
   if (asset.kind === "mesh") return asset.lift?.picture ? outputUrl(asset.lift.picture) : null;
   if (asset.kind !== "video" && asset.kind !== "image") return null;
@@ -1028,7 +1372,7 @@ const EXTENSIONS = {
   audio: ["mp3", "wav", "flac", "ogg", "opus", "m4a", "aac", "wma"],
 };
 
-function kindOf(file, name) {
+export function kindOf(file, name) {
   const top = (file.type || "").split("/")[0];
   if (top === "image" || top === "video" || top === "audio") return top;
   const extension = name.slice(name.lastIndexOf(".") + 1).toLowerCase();
@@ -1151,7 +1495,8 @@ export async function buildPlate(body, options) {
  * @param {object} creatorData  the node's blob, exactly as it is saved
  * @returns {Promise<{passes: object[], cards?: object, problem?: string}>}
  */
-export async function compiledPrompt(creatorData, seed = null) {
+export async function compiledPrompt(creatorData, seed = null, card = null,
+                                     { referenceCapacity = false, signal } = {}) {
   let body;
   try {
     const response = await api.fetchApi("/continuity/compiled_prompt", {
@@ -1160,7 +1505,10 @@ export async function compiledPrompt(creatorData, seed = null) {
       // The seed the node will queue, so a `{day|night}` in the piece is shown
       // chosen the way the render will choose it. See `compile.varied_piece`.
       body: JSON.stringify({ creator_data: creatorData,
-                             ...(seed === null ? {} : { seed }) }),
+                             ...(seed === null ? {} : { seed }),
+                             ...(card === null ? {} : { card }),
+                             ...(referenceCapacity ? { reference_capacity: true } : {}) }),
+      signal,
     });
     body = await response.json().catch(() => ({}));
     if (!response.ok) {
@@ -1423,9 +1771,10 @@ export async function neuralExtract(path) {
  * index, so batches can land in any order and a retried batch overwrites
  * instead of duplicating.
  */
-export async function blockoutFrames(token, frames) {
+export async function blockoutFrames(token, frames, { managed = false } = {}) {
   const form = new FormData();
   form.append("token", token);
+  if (managed) form.append("managed", "1");
   for (const { index, blob } of frames) {
     form.append(String(index), blob, `${index}.png`);
   }
@@ -1436,7 +1785,7 @@ export async function blockoutFrames(token, frames) {
 }
 
 /**
- * Encode the staged frames into the input folder. -> `{path, kind}`.
+ * Write the staged frames to their input or managed output shelf. -> `{path, kind}`.
  *
  * The scene rides along and is written beside the clip as a sidecar, so a
  * saved set can be put back on the bench later.
@@ -1451,6 +1800,50 @@ export async function blockoutWrite(body) {
   if (!response.ok) throw new Error(answer.error || t("the clip could not be written ({status})", { status: response.status }));
   // The file is new and the picker's listing is a few seconds stale — without
   // this the guide is missing from the grid it was just written into.
-  invalidate("input");
+  invalidate(body.managed ? "output" : "input");
   return answer;
+}
+
+export async function blockoutScene(path) {
+  const query = new URLSearchParams({ path });
+  const response = await api.fetchApi(`/continuity/blockout/scene?${query}`, { headers: FORM_HEADERS });
+  if (!response.ok) return null;
+  return (await response.json()).scene ?? null;
+}
+
+// ---- Game Forge -------------------------------------------------------------
+
+/** A forge route's refusal: the server's sentence, and the code an agent (or
+ *  this bench) branches on. See `creator/forge/problems.py`. */
+export class ForgeRefusal extends Error {
+  constructor(answer, status) {
+    super(answer?.problem || answer?.error || t("the forge refused ({status})", { status }));
+    this.code = answer?.code ?? `http.${status}`;
+    this.answer = answer ?? {};
+  }
+}
+
+/**
+ * Call `/continuity/forge/<route>`. Reads are GETs with a query, everything
+ * that writes is a JSON POST — the same table `creator/forge/api.py` serves
+ * and the CLI is held against, so the bench can do nothing the CLI cannot.
+ */
+export async function forgeCall(route, params = {}, { get = false } = {}) {
+  const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v != null));
+  const response = get
+    ? await api.fetchApi(`/continuity/forge${route}?${query}`)
+    : await api.fetchApi(`/continuity/forge${route}`, {
+        method: "POST", headers: JSON_HEADERS, body: JSON.stringify(params),
+      });
+  const body = await response.json().catch(() => null);
+  if (!response.ok) throw new ForgeRefusal(body, response.status);
+  return body;
+}
+
+/** A project file as a URL for an `<img>`. `version` busts the cache: a
+ *  contact sheet is rewritten under the same name every time it is drawn. */
+export function forgeFileUrl(project, path, version = null) {
+  const query = new URLSearchParams({ project, path });
+  if (version != null) query.set("v", String(version));
+  return api.apiURL(`/continuity/forge/file?${query}`);
 }

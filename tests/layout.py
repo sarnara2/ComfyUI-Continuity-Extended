@@ -27,6 +27,7 @@ import contextlib
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -61,7 +62,7 @@ MODULES = {
     "truncate": "families.h3.truncate",
     "refine": "families.h3.refine",
     "ltx25_refine": "families.ltx25.refine",
-    "still": "families.h3.still",
+    "h3image_still": "families.h3image.still",
     "ltx25_models": "families.ltx25.models",
     "ltx25_sampling": "families.ltx25.sampling",
     "krea2_still": "families.krea2.still",
@@ -69,7 +70,9 @@ MODULES = {
     "ideogram4_magic": "families.ideogram4.magic",
     "qwenedit_still": "families.qwenedit.still",
     "flux2klein_still": "families.flux2klein.still",
+    "flux3klein_still": "families.flux3klein.still",
     "qwen21_still": "families.qwen21.still",
+    "moss_still": "families.moss.still",
     "h3_declare": "families.h3.declare",
     "guidelora": "families.h3.guidelora",
     "h3_models": "families.h3.models",
@@ -272,6 +275,10 @@ def run(script, *args, catalog=None):
     a broken file, and reporting it as one failure among twenty buries it.
     """
     argv = [a if isinstance(a, str) else json.dumps(a) for a in args]
+    if os.name == "nt":
+        script = re.sub(r'import\((process\.argv\[\d+\])\)', r'import(__mmcFileUrl(\1))', script)
+        script = ('import { pathToFileURL as __mmcPathToUrl } from "node:url";\n'
+                  'const __mmcFileUrl = (s) => s.startsWith("file:") ? s : __mmcPathToUrl(s);\n' + script)
     served = catalog_json() if catalog is None else json.dumps(catalog)
     proc = subprocess.run(
         ["node", "--input-type=module", "--eval", _PRELUDE + script, "--", *argv],
@@ -301,6 +308,20 @@ export const api = {
   apiURL: (u) => u,
   addEventListener() {}, removeEventListener() {},
   async fetchApi(url, options = {}) {
+    if (String(url).startsWith("/continuity/storage/userdata/")) {
+      const file = decodeURIComponent(String(url).split("/userdata/")[1]);
+      if (options.method === "POST") {
+        await api.storeUserData(file, JSON.parse(options.body));
+        return new Response(JSON.stringify({ saved: true }), { headers: { "Content-Type": "application/json" } });
+      }
+      if (options.method === "DELETE") {
+        await api.deleteUserData(file);
+        return new Response(JSON.stringify({ deleted: true }), { headers: { "Content-Type": "application/json" } });
+      }
+      return new Response(store.has(file) ? store.get(file) : JSON.stringify({ code: "storage_missing" }), {
+        status: store.has(file) ? 200 : 404, headers: { "Content-Type": "application/json" },
+      });
+    }
     // The one route with a real body: the family catalog, written beside this
     // stub by layout.pack() — so the packed suites take the same load path the
     // browser does instead of leaning on the __MMC_FAMILIES injection.
@@ -361,9 +382,11 @@ def in_pack(script, target, *args):
     """Run `script` with `target` as the working directory, so its relative
     imports of `./web/creator/…` resolve against the copied tree."""
     argv = [a if isinstance(a, str) else json.dumps(a) for a in args]
+    # Windows caps command lines at 32,767 UTF-16 code units. Passing the
+    # module over stdin keeps the same relative import base at any fixture size.
     proc = subprocess.run(
-        ["node", "--input-type=module", "--eval", script, "--", *argv],
-        capture_output=True, text=True, cwd=target)
+        ["node", "--input-type=module", "-", *argv], input="process.argv.splice(1, 1);\n" + script,
+        capture_output=True, encoding="utf-8", cwd=target)
     if proc.returncode != 0:
         harness.died(f"node failed:\n{proc.stderr}")
     return json.loads(proc.stdout)

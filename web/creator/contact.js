@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // A strip of footage as one picture, and back again.
 //
 // An edit model reads a picture, so the way to ask one about a *shot* is to
@@ -180,7 +181,7 @@ class SheetCard {
   say(message) { this.note.textContent = message; }
 
   fail(error) {
-    this.act.textContent = t("failed — {error}", { error: String(error?.message || error) });
+    this.act.textContent = t("failed — {error}", { error: localizeDiagnostic(error) });
     this.act.disabled = false;
     this.busy = false;
   }

@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // Visual workspace only. The installed Builder owns vocabulary, presets and rendering.
 import { el, icon } from "./dom.js";
 import { viewUrl } from "./api.js";
@@ -529,7 +530,7 @@ export class SheetStudio {
           el("div", { class: "mmc-sheet-cell-plan" }, [el("pre", { text: cell.prompt ?? "" })]),
         ], true)));
         if (!answer.cells?.length) output.appendChild(el("p", { class: "mmc-sheet-note", text: st("No enabled cells.") }));
-      } catch (error) { if (room.alive() && this.tab === "cells" && version === this.planVersion) output.replaceChildren(el("p", { class: "mmc-sheet-error", text: error.message })); }
+      } catch (error) { if (room.alive() && this.tab === "cells" && version === this.planVersion) output.replaceChildren(el("p", { class: "mmc-sheet-error", text: localizeDiagnostic(error) })); }
       finally { if (room.alive() && version === this.planVersion) refresh.disabled = false; }
     });
     this.promptPlanOutput = output;

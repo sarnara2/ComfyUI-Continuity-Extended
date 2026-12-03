@@ -52,7 +52,10 @@
 // perform (`keep` and `library` below): a shelf does not know where a roster
 // lives, and there are two hosts.
 
+import { removeReferenceFiles } from "./delete-choice.js";
+import { attachedFilenames, referenceMediaPaths } from "./reference-files.js";
 import { refmodFileUrl, viewUrl } from "./api.js";
+import { missingProjectReference, projectReferenceBadge, watchProjectReferenceReadout } from "./project-reference-status.js";
 import { dismissable, el, icon, placeNear, closeOwnedPopovers, mountOverlay } from "./dom.js";
 import { createDisclosure } from "./disclosure.js";
 import { clearButton } from "./clear.js";
@@ -61,12 +64,15 @@ import { isVisualReference, previewable, openReferencePreview } from "./referenc
 import { t } from "./i18n.js";
 import { localizeDiagnostic } from "./server-messages.js";
 import { loraBase, openLoras } from "./loras.js";
-import { DEFAULT_SPACE, costMark, keepable, looks, modIn, modRow, remakeRows, remakeMods } from "./refmod.js";
+import { DEFAULT_SPACE, costMark, forgetMods, keepCount, looks, modIn, modRow, remakeRows, remakeMods } from "./refmod.js";
 import * as S from "./state.js";
 import { WearsPanel } from "./wears.js";
 import { openReplacementAnnotation } from "./replacement-annotation.js";
 import { openCastPresets } from "./cast-presets.js";
-import { openReferenceFieldHelp } from "./reference-fields.js";
+import { openCastVoice, isCastVoiceReference } from "./cast-voice.js";
+import { openReferenceFieldHelp, referencePromptRow } from "./reference-fields.js";
+import { personalPromptField } from "./personal-prompt-field.js";
+import { unwrapTechniques } from "./technique-syntax.js";
 import { BUILTIN_CAST_PRESETS, appendCastPreset, CAST_REFERENCE_FIELD_HELP } from "./cast-preset-data.js";
 
 /** The four things a file can lend a subject, and what tells them apart on
@@ -130,7 +136,20 @@ export function referenceRole(asset) {
     ?? ROLES.find((role) => role.fits(asset)))?.key ?? "from";
 }
 
-/** The three roles that hold several files rather than one.
+/** Validate picker results before their host attaches or persists any files. */
+export function validateCastReferenceSelection(subject, assets, { replacement = false, voiceOnly = false } = {}) {
+  if (!subject || replacement) return;
+  const voices = new Set(S.voiceOf(subject));
+  for (const asset of assets) {
+    const reference = asset.kind === "video"
+      ? { ...asset, track: voiceOnly ? "sound" : S.trackFor(asset) } : asset;
+    if (referenceRole(reference) === "voice") voices.add(asset.handle ?? asset);
+  }
+  if (voices.size > S.CAST_VOICE_LIMIT) throw new Error(t(
+    "Up to {max} voice references can be registered for one cast member.", { max: S.CAST_VOICE_LIMIT }));
+}
+
+/** The roles that hold several files rather than one.
  *
  *  Their looks, obviously — several pictures of one person are one person. The
  *  place they take: the same role in a medium shot and a close-up is one
@@ -138,8 +157,8 @@ export function referenceRole(asset) {
  *  clip could only be attached and left saying nothing. And their actions,
  *  since #72: the swing on one clip and the smoking gesture on a sheet are two
  *  things one person does, and while this held one handle hanging the second
- *  evicted the first. Their voice is genuinely singular. */
-const LIST_ROLES = new Set(["from", "motion", "replaces"]);
+ *  evicted the first. Several recordings may guide the same voice. */
+const LIST_ROLES = new Set(["from", "motion", "replaces", "voice"]);
 
 export const REFERENCE_FIELD_HELP = CAST_REFERENCE_FIELD_HELP;
 
@@ -148,6 +167,7 @@ const inRole = (subject, role) =>
   role === "from" ? [...(subject.from ?? [])]
     : role === "motion" ? S.motionOf(subject)
       : role === "replaces" ? S.replacesOf(subject)
+        : role === "voice" ? S.voiceOf(subject)
         : subject[role] ? [subject[role]] : [];
 
 /** What stands in for a face where no picture can supply one. Follows `takes`,
@@ -355,12 +375,23 @@ export function openMenu(anchor, { title, lead = null, sections, sizes = [], onC
     pop.closePreview = null;
     closePreview?.();
     onClose?.();
-  }, { suspended: () => pop.dataset.previewing === "1" });
+  }, { suspended: () => pop.dataset.previewing === "1"
+    || Boolean(pop.querySelector('.mmc-personal-prompt-launch[aria-expanded="true"]')) });
 }
 
-/** Hand a mod's file to the browser under its own name. An anchor rather than
- *  a fetch, so the page never holds the bytes; exported for the library's
- *  panel, which offers the same file. */
+/** Report unmentioned cast and muted cast files while the shelf is folded. */
+export function castLook(cast, named, assets) {
+  if (!cast.length) return "";
+  const away = cast.filter((subject) => !named.has(subject.handle)).length;
+  const theirs = new Set(cast.flatMap((subject) => S.subjectFiles(subject)));
+  const muted = assets.filter((asset) => theirs.has(asset.handle) && S.muted(asset)).length;
+  return [
+    away ? t("{count} not in the prompt", { count: away }) : "",
+    muted ? t("{count} of their files muted", { count: muted }) : "",
+  ].filter(Boolean).join(", ");
+}
+
+/** Hand a mod's file to the browser without buffering its bytes on the page. */
 export function downloadMod(path) {
   const anchor = el("a", { href: refmodFileUrl(path), download: "" });
   document.body.appendChild(anchor);
@@ -420,7 +451,22 @@ export function sizeRows(file, pick) {
  *  `write` is called on every keystroke and `done` on Enter, so the words are
  *  on the blob before the menu goes and the tile can wear its dot. */
 export function noteField({ value, write, done, placeholder = null, title = null,
-                            className = "" }) {
+                            className = "", modelText = false, plainValue = false, available = () => true }) {
+  if (modelText) {
+    const hint = placeholder ?? t("what it shows of them — her face, front-lit; the golf swing");
+    const field = personalPromptField(value, text => { if (available()) write(text.trim()); }, {
+      className: "mmc-cast-menu-field", rows: 1, singleLine: true, plainValue,
+      disabled: !available(), placeholder: hint, ariaLabel: hint,
+    });
+    field.title = title ?? t("Written after this file's label in their definition, so the model "
+      + "knows which picture is the face and which is the coat, and what the clip is of.");
+    field.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.isComposing && available()) {
+        event.preventDefault(); event.stopPropagation(); done();
+      }
+    });
+    return el("div", { class: `mmc-cast-menu-lead ${className}` }, [referencePromptRow(field)]);
+  }
   const field = el("input", {
     class: "mmc-cast-menu-field",
     value,
@@ -456,9 +502,10 @@ export function triggerField({ value, write, done }) {
 }
 
 /** The two fields together, for the menus that hold both. */
-export function wordsLead({ subject, handle, touch, done }) {
+export function wordsLead({ subject, handle, touch, done, available }) {
   return (close) => el("div", { class: "mmc-cast-menu-words" }, [
     noteField({
+      modelText: true, available,
       value: S.subjectNotes(subject)[handle] ?? "",
       write: (text) => {
         subject.notes = { ...S.subjectNotes(subject), [handle]: text };
@@ -532,6 +579,7 @@ export function openLoraMenu(anchor, { handle, entry, family, touch, done, settl
  *  LoRA's glyph inside its edge where that one wears the ring. */
 function wordsField({ handle, entry, touch, done }) {
   const field = noteField({
+    modelText: true, plainValue: true,
     value: (entry.triggers ?? []).join(", "),
     write: (text) => {
       entry.triggers = text.split(",").map((w) => w.trim()).filter(Boolean);
@@ -596,8 +644,8 @@ function weightField({ entry, touch, done }) {
  *                       node face that is the shot's own attachments; in the
  *                       Timeline window it is the piece's pool.
  * `addAsset`            open the picker and attach what comes back, returning
- *                       the new entry — so casting somebody never requires
- *                       having attached their pictures first.
+ *                       new entries. Call options.onAttach before committing
+ *                       so their cast bindings are saved at the same time.
  * `whereCited`          `{ text, cited }` — where this subject walks on. Only
  *                       the host knows whether there are shots to count.
  * `cite`                write `@name` into the prompt. The one-click answer to
@@ -647,13 +695,16 @@ export class CastShelf {
                 keep = null, library = null, mod = null, vae = null, families = null, rename = null,
                 dropAssets = null, canvas = null, family = null, disclosure = false,
                 initialOpen = true, onOpenChange, actionsBeforeHint = false,
-                addReplacementAsset = null, onNameChange = null }) {
+                addReplacementAsset = null, onNameChange = null, canEdit = null, voiceFileIntake = true }) {
     this.getCast = getCast;
     this.family = family ?? (() => S.DEFAULT_VIDEO_FAMILY);
     this.dropAssets = dropAssets;
     this.setCast = setCast;
     this.getAssets = getAssets;
     this.addAsset = addAsset;
+    this.voiceFileIntake = voiceFileIntake;
+    this.destroyed = false;
+    this.canEdit = () => !this.destroyed && canEdit?.() !== false;
     this.addReplacementAsset = addReplacementAsset;
     this.whereCited = whereCited;
     this.cite = cite;
@@ -677,6 +728,8 @@ export class CastShelf {
     // its two buttons is waiting and a second press cannot start a second one.
     this.swapping = null;
     this.referenceRequests = new WeakMap();
+    this.referenceSession = 0;
+    this.voiceClose = null;
     // Which member is open, by reference rather than by name: a name is the one
     // field being typed into while the card is open, and a shelf that tracked it
     // by name would close them on the first keystroke.
@@ -702,10 +755,15 @@ export class CastShelf {
       looks: (subject) => this.looks(subject),
       canvas: () => this.canvas?.() ?? null,
       busy: () => this.encoding,
-      note: (subject) => (this.modNote?.subject === subject ? this.modNote.text : null),
+      note: (subject) => (this.modNote?.subject === subject ? localizeDiagnostic(this.modNote.text) : null),
       canSave: () => Boolean(this.mod && this.vae),
       save: (subject, mode, family) => this.keepAsMod(subject, mode, family),
       remake: (subject, mode, mods, family) => this.remake(subject, mode, mods, family),
+      clear: (subject, family, paths) => {
+        if (this.encoding) return;
+        if (forgetMods(this.looks(subject), family.space, paths)) this.save();
+        this.renderSoon();
+      },
       library: this.library ? (path) => this.library({ reveal: path }) : null,
       hangLora: (subject, family, reveal) => this.addLora(subject, family, reveal),
       loraMenu: (anchor, subject, family, entry) => this.pickLora(anchor, subject, family, entry),
@@ -757,8 +815,22 @@ export class CastShelf {
     const value = () => JSON.stringify(ROLES.map(({ key }) => inRole(subject, key)).map((handles) =>
       handles.map((handle) => [handle, this.getAssets().find((asset) => asset.handle === handle)?.filename])));
     const before = value();
-    return () => this.getCast().includes(subject) && this.referenceRequests.get(subject) === request
+    return () => !this.destroyed && this.getCast().includes(subject) && this.referenceRequests.get(subject) === request
       && value() === before;
+  }
+
+  closeReferences() {
+    this.referenceSession += 1;
+    this.referenceRequests = new WeakMap();
+    this.voiceClose?.(false);
+    this.voiceClose = null;
+    clearTimeout(this.pending);
+    closeOwnedPopovers(this.root);
+  }
+
+  destroy() {
+    this.destroyed = true;
+    this.closeReferences();
   }
 
   /**
@@ -778,6 +850,7 @@ export class CastShelf {
    * catches up the moment the field is left.
    */
   typing() {
+    if (this.root.querySelector('.mmc-personal-prompt-launch[aria-expanded="true"]')) return true;
     const active = this.root.ownerDocument?.activeElement
                 ?? globalThis.document?.activeElement;
     if (!active || !this.root.contains?.(active)) return false;
@@ -814,7 +887,26 @@ export class CastShelf {
     return S.subjectProblem({ subjects: this.getCast(), assets: this.getAssets() }, subject);
   }
 
+  refreshHeaderActions() {
+    if (!this.headerActions) return;
+    const add = this.headerActions[0];
+    add.children[add.children.length - 1].textContent = t("Add someone");
+    add.title = t("Cast somebody — a person, an object, a place or a look. Give them "
+      + "pictures to be built out of, or just describe them: a name with a "
+      + "description behind it is what keeps them the same person in shot 1 "
+      + "and in shot 9.");
+    if (this.library) {
+      const library = this.headerActions[1];
+      library.children[library.children.length - 1].textContent = t("Library");
+      library.title = t("Take somebody out of the cast library — they arrive with their "
+        + "pictures, and they are attached as they land.");
+    }
+  }
+
   render() {
+    if (this.destroyed) return;
+    // These cached targets can relabel even while a cast input owns the caret.
+    this.refreshHeaderActions();
     // Never under the caret — see `typing`. The state is already current; the
     // card catches up when the field is left.
     if (this.typing()) return;
@@ -888,7 +980,7 @@ export class CastShelf {
       // outside the folded list; all validation still comes from the same state.
       const problems = cast.map((subject) => {
         const message = this.problem(subject);
-        return message ? `@${subject.handle || t("unnamed")}: ${t(message)}` : "";
+        return message ? `@${subject.handle || t("unnamed")}: ${localizeDiagnostic(message)}` : "";
       }).filter(Boolean);
       this.sectionWarning.textContent = problems.join("\n");
       this.sectionWarning.hidden = !problems.length;
@@ -966,6 +1058,7 @@ export class CastShelf {
         // cannot queue is the thing to deal with first, and it is the reason
         // this line is not the same colour as the others.
         el("span", { class: "mmc-cast-line-group mmc-cast-line-status" }, [
+          projectReferenceBadge(...files.map(file => file.filename)),
           el("span", {
             class: `mmc-cast-line-state${problem ? " bad" : ""}`,
             // Titled as well as printed: a refusal is a sentence and the line has
@@ -985,7 +1078,7 @@ export class CastShelf {
         title: where.cited
           ? t("Remove @{handle} — written tags stay and show a missing connection until this handle is reattached.", { handle: subject.handle })
           : t("Remove @{handle}", { handle: subject.handle }),
-        onclick: () => this.remove(subject),
+        onclick: () => this.requestMemberRemoval(subject),
       }),
     ]);
   }
@@ -1024,6 +1117,7 @@ export class CastShelf {
    *  it, and the way to keep them, on the end of its own top line. */
   openCard(subject, problem, where) {
     const hue = `mmc-tag-${S.tagIndex(subject.handle || "x")}`;
+    const files = resolvedReferenceFiles([...S.subjectFiles(subject), ...S.replacesOf(subject)], this.getAssets());
     const closeTitle = t("Close @{handle}", { handle: subject.handle });
     const close = () => {
       this.opened = null;
@@ -1047,6 +1141,7 @@ export class CastShelf {
             }),
             this.primarySizeButton(subject),
             this.markerButton(subject),
+            projectReferenceBadge(...files.map(file => file.filename)),
             // Only the unused first-line space is a second way out. Keeping
             // this a sibling button leaves inputs, pictures and menus alone.
             el("button", {
@@ -1056,6 +1151,7 @@ export class CastShelf {
             }),
           ]),
           this.refStrip(subject),
+          this.voiceReferenceRow(subject),
           el("div", { class: "mmc-cast-field-group mmc-cast-reference-group" }, [
             this.descriptionField(subject),
             this.usageRulesField(subject),
@@ -1075,7 +1171,7 @@ export class CastShelf {
             title: where.cited
               ? t("Remove @{handle} — written tags stay and show a missing connection until this handle is reattached.", { handle: subject.handle })
               : t("Remove @{handle}", { handle: subject.handle }),
-            onclick: () => this.remove(subject),
+            onclick: () => this.requestMemberRemoval(subject),
           }),
         ]),
       ]),
@@ -1087,7 +1183,7 @@ export class CastShelf {
       this.featureBlock(subject),
       ...(problem ? [el("div", { class: "mmc-cast-bad", text: localizeDiagnostic(problem) })] : []),
       ...(this.note?.subject === subject
-        ? [el("div", { class: "mmc-cast-bad", text: this.note.text })] : []),
+        ? [el("div", { class: "mmc-cast-bad", text: localizeDiagnostic(this.note.text) })] : []),
       ...this.footRow(subject),
     ];
   }
@@ -1160,6 +1256,39 @@ export class CastShelf {
    * ownership are answered outside this method — see `state.soleClaims` and
    * the host's own `dropAssets`.
    */
+  chooseFilesRemoval(handles, label, detach) {
+    const selectedFiles = () => {
+      const assets = this.getAssets();
+      return attachedFilenames(handles.flatMap(handle => {
+        const row = assets.find(asset => asset.handle === handle)
+          ?? assets.flatMap(asset => asset.panels ?? []).find(panel => panel.handle === handle);
+        return row ? [row] : [];
+      }));
+    };
+    const files = selectedFiles();
+    return removeReferenceFiles({
+      files, label, scope: this.root, isCurrent: () => this.canEdit()
+        && JSON.stringify(selectedFiles()) === JSON.stringify(files),
+      keepPaths: () => referenceMediaPaths(this.getAssets()),
+      detach,
+    });
+  }
+
+  requestMemberRemoval(subject) {
+    return this.chooseFilesRemoval(S.subjectFiles(subject), subject.name || `@${subject.handle}`, () => {
+      if (!this.getCast().includes(subject)) return false;
+      this.remove(subject);
+    });
+  }
+
+  requestRoleRemoval(subject, handle, role) {
+    return this.chooseFilesRemoval([handle], `@${handle}`, () => {
+      if (!this.getCast().includes(subject) || !inRole(subject, role).includes(handle)) return false;
+      this.clearRole(subject, handle, role);
+      this.save();
+    });
+  }
+
   remove(subject) {
     if (!this.getCast().includes(subject)) return;
     closeOwnedPopovers(this.root);
@@ -1173,23 +1302,28 @@ export class CastShelf {
 
   clearCastButton() {
     const button = clearButton({
-      compact: true,
+      compact: true, opensDialog: true,
       written: this.getCast().length > 0,
-      what: t("Clear the cast and its appearance, motion and voice files. Written prompt tags remain and show missing connections."),
+      what: () => t("Clear the cast and its appearance, motion and voice files. Written prompt tags remain and show missing connections."),
       getOwner: () => this.getCast(),
       getValue: () => ({ cast: this.getCast(), assets: this.getAssets() }),
       run: () => {
         const cast = this.getCast();
         const sources = new Set(cast.flatMap(S.replacesOf));
         const handles = [...new Set(cast.flatMap(S.subjectFiles))].filter((handle) => !sources.has(handle));
-        closeOwnedPopovers(this.root);
-        for (const subject of cast) this.referenceRequests.delete(subject);
-        this.setCast([]);
-        this.opened = null;
-        this.kept = null;
-        this.note = null;
-        if (handles.length) this.dropAssets?.(handles);
-        this.save();
+        const before = JSON.stringify([cast, this.getAssets()]);
+        return this.chooseFilesRemoval(handles, t("Cast"), () => {
+          const current = this.getCast();
+          if (before !== JSON.stringify([current, this.getAssets()])) return false;
+          closeOwnedPopovers(this.root);
+          for (const subject of cast) this.referenceRequests.delete(subject);
+          this.setCast([]);
+          this.opened = null;
+          this.kept = null;
+          this.note = null;
+          if (handles.length) this.dropAssets?.(handles);
+          this.save();
+        });
       },
     });
     button.classList.add("mmc-cast-clear");
@@ -1282,7 +1416,7 @@ export class CastShelf {
   async keepSubject(subject) {
     const problem = this.problem(subject);
     if (problem) {
-      this.note = { subject, text: localizeDiagnostic(problem) };
+      this.note = { subject, text: problem };
       this.render();
       return;
     }
@@ -1292,7 +1426,7 @@ export class CastShelf {
       this.note = null;
     } catch (error) {
       this.note = { subject, text: t("Could not keep them — {error}",
-                                     { error: error.message ?? error }) };
+                                     { error: localizeDiagnostic(error) }) };
     }
     this.render();
   }
@@ -1317,7 +1451,7 @@ export class CastShelf {
       this.touch?.();
     } catch (error) {
       this.modNote = { subject, text: t("Could not re-encode @{handle} — {error}",
-                                        { handle: subject.handle, error: error.message ?? error }) };
+                                        { handle: subject.handle, error: localizeDiagnostic(error) }) };
     }
     this.encoding = null;
     this.render();
@@ -1331,13 +1465,14 @@ export class CastShelf {
     if (!this.mod || this.encoding) return;
     const families = Array.isArray(family) ? family : [family];
     const count = families.reduce((sum, one) =>
-      sum + keepable(subject, this.getAssets(), mode, one?.space ?? DEFAULT_SPACE).length, 0);
+      sum + keepCount(subject, this.getAssets(), mode, one), 0);
+    if (!count) return;
     this.encoding = { subject, mode, count, progress: 0, family: families.length > 1 ? null : family };
     this.modNote = null;
     this.render();
     try {
       for (const [index, one] of families.entries()) {
-        if (!keepable(subject, this.getAssets(), mode, one?.space ?? DEFAULT_SPACE).length) continue;
+        if (!keepCount(subject, this.getAssets(), mode, one)) continue;
         await this.mod(subject, this.getAssets(), mode, (fraction) => {
           if (this.encoding?.subject !== subject) return;
           this.encoding.progress = (index + fraction) / families.length;
@@ -1346,7 +1481,7 @@ export class CastShelf {
       }
     } catch (error) {
       this.modNote = { subject, text: t("Could not save @{handle} — {error}",
-                                        { handle: subject.handle, error: error.message ?? error }) };
+                                        { handle: subject.handle, error: localizeDiagnostic(error) }) };
     }
     this.encoding = null;
     this.render();
@@ -1486,10 +1621,8 @@ export class CastShelf {
 
   descriptionField(subject) {
     const bare = !S.subjectFiles(subject).length && !S.replacesOf(subject).length;
-    const field = el("textarea", {
-      class: "mmc-cast-desc",
-      rows: "1",
-      value: subject.description ?? "",
+    const field = this.castText(subject, subject.description, text => { subject.description = text; }, {
+      className: "mmc-cast-desc",
       // Two placeholders, because the field is doing two different jobs. With
       // pictures behind them it fills in what a picture cannot say; with nothing
       // behind them it *is* the definition, and the box has to ask for enough.
@@ -1501,46 +1634,37 @@ export class CastShelf {
           + "into the prompt as what @{handle} is.", { handle: subject.handle })
         : t("Describe the identity, source or visible features shown by the reference. "
           + "This defines the subject; put requests to keep or change features in Reference usage rules."),
-      oninput: (event) => {
-        subject.description = event.target.value;
-        this.fitReferenceField(event.target);
-        this.touch?.();
-      },
-      onfocus: (event) => this.fitReferenceField(event.target),
-      onblur: () => this.renderSoon(),
     });
-    field.addEventListener("pointerdown", (event) => event.stopPropagation());
-    field.value = subject.description ?? "";
-    requestAnimationFrame(() => { if (field.isConnected) this.fitReferenceField(field); });
     return el("div", { class: "mmc-cast-description" }, [
       this.referenceFieldLabel("description", field, subject),
-      field,
+      referencePromptRow(field),
       this.referenceFieldDestination("description"),
     ]);
   }
 
   usageRulesField(subject) {
-    const field = el("textarea", {
-      class: "mmc-cast-desc mmc-cast-usage", rows: "1",
+    const field = this.castText(subject, subject.usage_rules, text => { subject.usage_rules = text; }, {
+      className: "mmc-cast-desc mmc-cast-usage",
       placeholder: t("What to keep, change or transfer from this reference"),
-      "aria-label": t("Reference usage rules"),
       title: t("State what the generated result should keep, change or borrow. Written into retention_analysis."),
-      oninput: (event) => { subject.usage_rules = event.target.value; this.fitReferenceField(event.target); this.touch?.(); },
-      onfocus: (event) => this.fitReferenceField(event.target),
-      onblur: () => this.renderSoon(),
-      onpointerdown: (event) => event.stopPropagation(),
     });
-    field.value = subject.usage_rules ?? "";
-    requestAnimationFrame(() => { if (field.isConnected) this.fitReferenceField(field); });
     return el("div", { class: "mmc-cast-description mmc-cast-usage-row" }, [
-      this.referenceFieldLabel("usage_rules", field, subject), field,
+      this.referenceFieldLabel("usage_rules", field, subject), referencePromptRow(field),
       this.referenceFieldDestination("usage_rules"),
     ]);
   }
 
-  fitReferenceField(field) {
-    field.style.height = "auto";
-    field.style.height = `${field.scrollHeight + 2}px`;
+  castText(subject, value, write, { title, onBlur = () => this.renderSoon(), ...options }) {
+    const available = () => this.canEdit() && this.getCast().includes(subject);
+    const field = personalPromptField(value ?? "", text => {
+      if (available()) { write(text); this.touch?.(); }
+    }, { rows: 1, disabled: !available(), ariaLabel: options.placeholder, ...options });
+    field.title = title;
+    field.addEventListener("blur", event => {
+      if (event.relatedTarget === field.libraryButton || field.libraryButton.getAttribute("aria-expanded") === "true") return;
+      if (available()) onBlur();
+    });
+    return field;
   }
 
   referenceFieldLabel(key, field, subject) {
@@ -1596,7 +1720,7 @@ export class CastShelf {
     }
     const value = subject[key] ?? "";
     const folded = (text) => String(text).normalize("NFKC").toLowerCase().replace(/\s+/g, " ");
-    const current = folded(value);
+    const current = folded(unwrapTechniques(value));
     if (current.includes(folded(preset.text).trim())) {
       return { ok: false, blocked: true, message: t("This phrase is already in the field.") };
     }
@@ -1691,20 +1815,14 @@ export class CastShelf {
    */
   featureRow(subject, feature, index) {
     const changing = feature.instead || this.changing?.has(feature);
-    const write = (key, value) => {
-      feature[key] = value;
-      this.touch?.();
-    };
     const field = (key, placeholder, title) => {
-      const box = el("input", {
-        class: `mmc-cast-feature-${key === "is" ? "is" : "instead"}`,
-        value: feature[key] ?? "", placeholder: t(placeholder), title: t(title),
-        oninput: (event) => write(key, event.target.value),
+      const box = this.castText(subject, feature[key], text => { feature[key] = text; }, {
+        className: `mmc-cast-feature-${key}`, singleLine: true, placeholder: t(placeholder), title: t(title),
         // An empty `is` is a row nobody filled in — dropped on the way out, the
         // same as `subjects._parse_features` drops it on the way in. An empty
         // `instead` is a change somebody thought better of, so the row goes back
         // to being kept rather than disappearing.
-        onblur: () => {
+        onBlur: () => {
           // An emptied box is a row nobody filled in — except on a seeded one,
           // where the attribute's own name is still what it says. Clearing the
           // words on "hair" leaves "hair"; dropping it is the ✕.
@@ -1720,8 +1838,7 @@ export class CastShelf {
           this.renderSoon();
         },
       });
-      box.addEventListener("pointerdown", (event) => event.stopPropagation());
-      return box;
+      return referencePromptRow(box);
     };
     return el("div", { class: `mmc-cast-feature${changing ? " changed" : ""}`
                               + (feature.attr ? " attr" : "") }, [
@@ -1886,15 +2003,11 @@ export class CastShelf {
     const clips = this.getAssets().filter((asset) => ROLE.replaces.fits(asset));
     if (!held.length && !clips.length && !this.addAsset) return [];
 
-    const field = el("input", {
-      class: "mmc-cast-desc mmc-cast-replaces",
-      value: subject.replaces_what ?? "",
+    const field = this.castText(subject, subject.replaces_what, text => { subject.replaces_what = text; }, {
+      className: "mmc-cast-desc mmc-cast-replaces", singleLine: true,
       placeholder: t("who or what they replace — the person at the counter"),
       title: t("Written into the retention line, so the model knows who is going."),
-      oninput: (event) => { subject.replaces_what = event.target.value; this.touch?.(); },
-      onblur: () => this.renderSoon(),
     });
-    field.addEventListener("pointerdown", (event) => event.stopPropagation());
 
     const choose = el("button", {
       class: "mmc-cast-place-clip",
@@ -1905,7 +2018,7 @@ export class CastShelf {
     return [el("div", { class: `mmc-cast-field-group mmc-cast-replacement-group${held.length ? " on" : ""}` }, [
       el("div", { class: "mmc-cast-description mmc-cast-place" }, [
         this.referenceFieldLabel("replaces_what", field, subject),
-        field,
+        referencePromptRow(field),
         this.referenceFieldDestination("replaces_what"),
       ]),
       el("div", { class: "mmc-cast-place-controls" }, [
@@ -1939,7 +2052,7 @@ export class CastShelf {
             onclick: () => { close(); this.markReplacement(subject, asset); },
           })] : null,
           onPick: () => {
-            if (held.has(asset.handle)) this.clearRole(subject, asset.handle, "replaces");
+            if (held.has(asset.handle)) return this.requestRoleRemoval(subject, asset.handle, "replaces");
             else {
               subject.replacement_reference_only = true;
               this.addRole(subject, asset.handle, "replaces");
@@ -1968,20 +2081,31 @@ export class CastShelf {
     return this.attachReference(subject, { replacement: true });
   }
 
-  async attachReference(subject, { replacement = false } = {}) {
+  async attachReference(subject, { replacement = false, voiceOnly = false, voicePick = null, isAllowed = () => true } = {}) {
     if (!this.addAsset) throw new Error(t("Reference import is unavailable in this view."));
-    const isCurrent = this.referenceRequest(subject);
+    if (this.canEdit() === false || !isAllowed()) return;
+    const referenceCurrent = this.referenceRequest(subject);
+    const isCurrent = () => referenceCurrent() && this.canEdit() !== false && isAllowed();
     if (!isCurrent()) return;
-    const picked = await this.addAsset(subject, { replacement, isCurrent });
-    if (!isCurrent()) return;
-    for (const asset of (Array.isArray(picked) ? picked : picked ? [picked] : [])) {
-      if (replacement && !ROLE.replaces.fits(asset)) continue;
-      if (replacement) subject.replacement_reference_only = true;
-      const key = replacement ? "replaces" : referenceRole(asset);
-      this.addRole(subject, asset.handle, key);
-      S.inheritTake(subject, key, asset);
-    }
-    this.save();
+    let bound = false;
+    // Hosts bind before their first commit; later video probes may outlive this view.
+    const onAttach = (picked) => {
+      if (!isCurrent()) return false;
+      const assets = Array.isArray(picked) ? picked : picked ? [picked] : [];
+      if (!assets.length) return false;
+      if (voiceOnly) return bound = this.addVoiceReferences(subject, assets, { commit: false });
+      validateCastReferenceSelection(subject, assets, { replacement });
+      for (const asset of assets) {
+        if (replacement && !ROLE.replaces.fits(asset)) continue;
+        if (replacement) subject.replacement_reference_only = true;
+        const key = replacement ? "replaces" : referenceRole(asset);
+        this.addRole(subject, asset.handle, key);
+        S.inheritTake(subject, key, asset);
+      }
+      return bound = true;
+    };
+    const picked = await this.addAsset(subject, { replacement, voiceOnly, voicePick, isCurrent, onAttach });
+    if (!bound && onAttach(picked)) this.save();
   }
 
   referencePresetAction(subject, action) {
@@ -2068,14 +2192,15 @@ export class CastShelf {
 
   // ---- the references --------------------------------------------------------
 
-  /** Supplementary looks, then motion and voice. The first appearance lives in
+  /** Supplementary looks and motion. Voice has its own compact reference row.
+   *  The first appearance lives in
    *  the representative above, with its full menu. A handle in another role is
    *  still shown because it lends a different thing. Replacement has its own row. */
   refStrip(subject) {
     const assets = this.getAssets();
     const primary = this.primaryReference(subject);
     const tiles = [];
-    for (const role of ROLES.filter((row) => row.key !== "replaces")) {
+    for (const role of ROLES.filter((row) => !["replaces", "voice"].includes(row.key))) {
       for (const handle of inRole(subject, role.key)) {
         if (role.key === "from" && handle === primary?.handle) continue;
         tiles.push(this.refTile(subject, handle, role.key, assets));
@@ -2090,11 +2215,94 @@ export class CastShelf {
                + "somebody's place in.", { handle: subject.handle }),
         onclick: (event) => this.pickReference(event.currentTarget, subject),
       }, [el("span", { text: "+" })]),
-      ...(tiles.length || primary ? [] : [el("span", {
+      ...(tiles.length || primary || subject.voice ? [] : [el("span", {
         class: "mmc-cast-refs-none",
         text: t("no files — described in words alone"),
       })]),
     ]);
+  }
+
+  voiceReferenceRow(subject) {
+    const voices = S.voiceOf(subject);
+    const asset = this.getAssets().find((row) => row.handle === voices[0]);
+    const valid = isCastVoiceReference(asset);
+    return el("div", { class: "mmc-cast-voice-row" }, [
+      el("button", {
+        type: "button", class: `mmc-cast-voice-pill${subject.voice ? " has-reference" : ""}`,
+        onclick: (event) => this.openVoiceReference(subject, event.currentTarget),
+      }, [icon("audio", 14), el("span", { text: t("Voice reference") })]),
+      el("span", {
+        class: "mmc-cast-voice-summary", title: valid ? asset.filename : "",
+        text: voices.length > 1 ? t("{count} voice references", { count: voices.length })
+          : valid ? asset.filename.split(/[\\/]/).at(-1)
+          : subject.voice ? t("Voice reference unavailable") : t("No voice reference"),
+      }),
+    ]);
+  }
+
+  setVoiceReference(subject, asset) {
+    if (this.canEdit() === false || !this.getCast().includes(subject)
+        || !this.getAssets().includes(asset) || !isCastVoiceReference(asset)) return false;
+    const old = S.voiceOf(subject);
+    this.referenceRequests.delete(subject);
+    subject.voice = asset.handle;
+    S.inheritTake(subject, "voice", asset);
+    // Bind first; releasing the old claim cannot remove the new voice. The
+    // host preserves explicit project files and other cast members' claims.
+    for (const handle of old) if (handle !== asset.handle) this.clearRole(subject, handle, "voice");
+    subject.voice = asset.handle;
+    this.save();
+    return true;
+  }
+
+  addVoiceReferences(subject, assets, { commit = true } = {}) {
+    if (this.canEdit() === false || !this.getCast().includes(subject)) return false;
+    const usable = assets.filter((asset) => this.getAssets().includes(asset) && isCastVoiceReference(asset));
+    if (!usable.length) return false;
+    const held = new Set([...S.voiceOf(subject), ...usable.map((asset) => asset.handle)]);
+    if (held.size > S.CAST_VOICE_LIMIT) throw new Error(t(
+      "Up to {max} voice references can be registered for one cast member.", { max: S.CAST_VOICE_LIMIT }));
+    for (const asset of usable) {
+      this.addRole(subject, asset.handle, "voice");
+      S.inheritTake(subject, "voice", asset);
+    }
+    subject.voice = S.voiceValue(S.voiceOf(subject));
+    if (commit) this.save();
+    return true;
+  }
+
+  openVoiceReference(subject, anchor) {
+    if (this.destroyed || !this.getCast().includes(subject)) return;
+    this.voiceClose?.(false);
+    const session = this.referenceSession;
+    this.voiceClose = openCastVoice({
+      subject, getAssets: () => this.getAssets(), returnFocus: anchor,
+      isCurrent: () => !this.destroyed && this.referenceSession === session && this.getCast().includes(subject),
+      canEdit: () => this.canEdit() !== false,
+      onClose: () => { this.voiceClose = null; },
+      canApplyCandidate: Boolean(this.addAsset && this.voiceFileIntake),
+      onSelect: (asset, isAllowed) => asset.handle ? this.addVoiceReferences(subject, [asset])
+        : this.voiceFileIntake && this.attachReference(subject, {
+          voiceOnly: true, voicePick: { ...asset, path: asset.filename }, isAllowed }),
+      onRemove: (handle) => {
+        if (this.canEdit() === false || !this.getCast().includes(subject)) return;
+        if (!S.voiceOf(subject).includes(handle)) return;
+        const asset = this.getAssets().find(row => row.handle === handle);
+        if (isCastVoiceReference(asset)) {
+          subject.voice_candidates = S.voiceCandidates([...(subject.voice_candidates ?? []), asset]);
+        }
+        this.clearRole(subject, handle, "voice");
+        this.save();
+      },
+      onImport: this.addAsset && this.voiceFileIntake ? async (isAllowed, signal) => {
+        const request = this.referenceRequest(subject);
+        const isCurrent = () => isAllowed() && this.canEdit() && request();
+        const files = await this.addAsset(subject, { voiceOnly: true, voiceCandidatesOnly: true, isCurrent, signal });
+        if (!files?.length || !isCurrent()) return;
+        subject.voice_candidates = S.voiceCandidates([...(subject.voice_candidates ?? []), ...files]);
+        this.save();
+      } : null,
+    });
   }
 
   refTile(subject, handle, role, assets) {
@@ -2102,7 +2310,7 @@ export class CastShelf {
     const off = asset && S.muted(asset);
     const note = S.subjectNotes(subject)[handle] ?? "";
     const wake = S.subjectTriggers(subject)[handle] ?? "";
-    return el("button", {
+    const tile = el("button", {
       class: `mmc-cast-ref${asset ? "" : " missing"}${off ? " off" : ""}${wake ? " wakes" : ""}`,
       title: asset
         ? (off ? t("{name} — muted, and kept as it was set up.\n", { name: `@${handle}` }) : "")
@@ -2136,6 +2344,12 @@ export class CastShelf {
         class: `mmc-cast-badge mmc-cast-badge-${role}`,
       }, [icon(ROLE[role].glyph, 11)])]),
     ]);
+    const title = tile.title;
+    return watchProjectReferenceReadout(tile, [asset?.filename], () => {
+      const pending = missingProjectReference(asset?.filename);
+      tile.classList.toggle("missing", !asset || pending);
+      tile.title = pending ? `${t("Missing file · awaiting reconnection")} — ${title}` : title;
+    });
   }
 
   /** The menu behind a tile: the roles this file can play, and the way off them.
@@ -2149,11 +2363,11 @@ export class CastShelf {
         label: t(role.lead),
         note: t(role.note),
         checked: role.key === current,
-        onPick: () => { this.setRole(subject, handle, current, role.key); },
+        onPick: () => this.referenceActionGuard(subject, () => this.setRole(subject, handle, current, role.key)),
       }));
     rows.push({
       label: t("Take it off @{handle}", { handle: subject.handle }),
-      onPick: () => { this.clearRole(subject, handle, current); this.save(); },
+      onPick: () => this.requestRoleRemoval(subject, handle, current),
     });
     if (current === "replaces" && asset && ROLE.replaces.fits(asset) && this.addReplacementAsset) {
       rows.unshift({
@@ -2191,6 +2405,7 @@ export class CastShelf {
       preview: asset?.filename && (isVisualReference(asset) || asset.kind === "audio"
         || asset.kind === "video" && asset.track === "sound") ? (pop) => this.rolePreview(asset, pop) : null,
       lead: wordsLead({ subject, handle, touch: () => this.touch?.(),
+                        available: () => this.canEdit() && this.getCast().includes(subject),
                         done: () => this.save() }),
       sections: [{ rows },
                  ...(modes.length ? [{ head: t("Encoded as"), rows: modes }] : []),
@@ -2239,12 +2454,9 @@ export class CastShelf {
     });
   }
 
-  /** Move a handle between slots. Their looks, their actions and the place
-   *  they take are lists and a file joins them; their voice holds one, so
-   *  taking it over displaces whatever was in it — which is the truthful
-   *  outcome: they have one voice. */
+  /** Move a handle between slots without dropping the member's other files. */
   setRole(subject, handle, current, next) {
-    if (current === next || !this.getCast().includes(subject)) return;
+    if (this.canEdit() === false || current === next || !this.getCast().includes(subject)) return;
     // Into the new slot before out of the old: `clearRole` drops the words on a
     // file the moment it is on none of their slots, and a file changing slots
     // is never off them (issue #70 — the note vanished with every switch).
@@ -2261,6 +2473,9 @@ export class CastShelf {
   /** Put a handle in a slot, joining whatever is there where the slot is a list. */
   addRole(subject, handle, role) {
     if (!this.getCast().includes(subject)) return;
+    if (role === "voice" && !S.voiceOf(subject).includes(handle)
+        && S.voiceOf(subject).length >= S.CAST_VOICE_LIMIT) throw new Error(t(
+      "Up to {max} voice references can be registered for one cast member.", { max: S.CAST_VOICE_LIMIT }));
     this.referenceRequests.delete(subject);
     if (!LIST_ROLES.has(role)) { subject[role] = handle; return; }
     const held = inRole(subject, role);
@@ -2275,6 +2490,10 @@ export class CastShelf {
     if (!this.getCast().includes(subject)) return;
     this.referenceRequests.delete(subject);
     S.releaseClaim(subject, handle, role);
+    if (!this.getCast().some((member) =>
+      [...S.subjectFiles(member), ...S.replacesOf(member)].includes(handle))) {
+      this.dropAssets?.([handle]);
+    }
   }
 
   /** The "+" tile: everything attached that is not already on them, then the way
@@ -2290,7 +2509,7 @@ export class CastShelf {
         label: `@${asset.handle}`,
         note: asset.filename,
         path: true,
-        onPick: () => {
+        onPick: () => this.referenceActionGuard(subject, () => {
           const key = referenceRole(asset);
           this.addRole(subject, asset.handle, key);
           // Hung on somebody, so narrowed to what they are — a picture of @anna is
@@ -2298,7 +2517,7 @@ export class CastShelf {
           // model is handed. See `state.inheritTake`.
           S.inheritTake(subject, key, asset);
           this.save();
-        },
+        }),
       }));
     const sections = [{ head: rows.length ? t("Attached here") : "", rows }];
     if (this.addAsset) {

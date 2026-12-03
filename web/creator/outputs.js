@@ -1,4 +1,4 @@
-// Where a render lands under ComfyUI/output — the mirror of `outputs.py`.
+// Names relative to the render output root, mirrored from `outputs.py`.
 //
 // The duplication is the same deal `canvas.js` has with `canvas.py`: the field
 // tells you what is wrong while you are typing, and shows the folder the files
@@ -96,8 +96,7 @@ export function cleanPrefix(raw, fallback) {
   if (!text) return { prefix: fallback };
 
   if (text.startsWith("/") || /^[A-Za-z]:/.test(text)) {
-    return { error: t("Absolute paths are not allowed — this is relative to ComfyUI's "
-                    + "output folder. Use --output-directory to move that.") };
+    return { error: t("Use a path relative to the output folder.") };
   }
 
   // A trailing slash names a folder; keep the default's filename stem.

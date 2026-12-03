@@ -54,8 +54,25 @@ export function family(id) {
   return found;
 }
 
+/** A family may share Cast settings with another family using the same model. */
+export const castFamily = (id) => FAMILIES.find((entry) => entry.id === id)?.cast_as ?? id;
+
 /** The family a pre-stage arch resolves to. */
 export const stillFamily = (arch) => family(STILL_ARCHES[arch]);
+
+const legacyImageRowUpgrade = {
+  version: 1,
+  previous: { steps: 20, cfg: 1, sampler_name: "res_multistep", scheduler: "simple" },
+};
+
+export function stillPreStageSampling(arch) {
+  if (!Object.hasOwn(STILL_ARCHES, arch)) return undefined;
+  const id = STILL_ARCHES[arch];
+  const sampling = family(id).capabilities?.prestage_sampling;
+  // A refreshed frontend may receive the previous catalog until ComfyUI reloads.
+  return id === "h3image" && sampling && !sampling.row_upgrade
+    ? { ...sampling, row_upgrade: legacyImageRowUpgrade } : sampling;
+}
 
 /** Which families render video, and which one a piece that names none is.
  *  Both served rather than worked out here: the compiler validates a piece's
@@ -75,6 +92,14 @@ export const DEFAULT_VIDEO_FAMILY = catalog.default_video_family;
  *  itself produced. */
 export const videoFamily = (id) =>
   family(VIDEO_FAMILIES.includes(id) ? id : DEFAULT_VIDEO_FAMILY);
+
+const legacyCitationSections = ["subject_definitions", "summary", "retention_analysis"];
+export function cardCitationSections(id) {
+  if (!VIDEO_FAMILIES.includes(id)) return [];
+  const sections = videoFamily(id).prompt.card_citation_sections;
+  // A still-running backend may serve its previous family catalog after the UI reloads.
+  return Array.isArray(sections) ? sections : id === "h3" ? legacyCitationSections : [];
+}
 
 /** The default video family's manifest, under the name every reader bound to
  *  the one video family this pack shipped still imports. Family-aware readers

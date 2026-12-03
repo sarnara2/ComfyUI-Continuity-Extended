@@ -26,6 +26,7 @@ from comfy_extras.nodes_minimax_h3 import align_frame_count
 from . import crop as framing
 from . import mux
 from . import refmod
+from .file_identity import version_for_file
 
 TARGET_FPS = 24
 
@@ -54,6 +55,15 @@ ATLAS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 _ATLAS_CLIP = re.compile(r"\A\d+\Z")
 
 
+def uses_scoped_image_loader(filename):
+    """Check whether an image locator needs Continuity's resolver."""
+    from . import legacy_media, lift
+
+    return isinstance(filename, str) and (
+        lift.scoped_source(filename) or legacy_media.resolve(filename) is not None
+    )
+
+
 def resolve(filename):
     """Filename from the picker -> absolute path, honouring ComfyUI annotations.
 
@@ -61,6 +71,12 @@ def resolve(filename):
     path under input/ (or output/, annotated) exactly as before.
     """
     name = str(filename)
+    if name.startswith("project-ref:"):
+        from . import projects
+        try:
+            return os.fspath(projects.resolve_runtime_reference(name))
+        except projects.ProjectError as exc:
+            raise MediaError(str(exc)) from exc
     if name.startswith(ATLAS_SCHEME):
         clip = name[len(ATLAS_SCHEME):]
         if not _ATLAS_CLIP.match(clip):
@@ -77,28 +93,27 @@ def resolve(filename):
             return refmod.resolve(name)
         except refmod.RefModError as exc:
             raise MediaError(str(exc)) from exc
+    from . import legacy_media, outputs
+    migrated = legacy_media.resolve(name)
+    if migrated is not None:
+        return migrated
+    if name.endswith((outputs.MANAGED_SUFFIX, outputs.LEGACY_SUFFIX)):
+        path = outputs.locator(name)
+        if path is not None:
+            return path
+        raise MediaError(f"{name!r} is no longer an available output")
     if not folder_paths.exists_annotated_filepath(filename):
         raise MediaError(f"{filename!r} is not in the input folder any more")
     return folder_paths.get_annotated_filepath(filename)
 
 
 def stamp(filename):
-    """A file's identity for a cache key -> (absolute path, mtime_ns, size).
-
-    Content addressing without reading the content: a reference file is a video
-    somebody may have replaced in place under the same name, and a cache that
-    keyed on the name alone would hand back the old clip's latents forever.
-    The same reasoning `timeline.stamps` uses to invalidate the segment node,
-    said about one file instead of a whole request — and like it, mtime rather
-    than a hash, because hashing a gigabyte of source to save one encode is the
-    wrong way round.
-    """
+    """Identity of the resolved file for the reference and panel caches."""
     path = resolve(filename)
     try:
-        info = os.stat(path)
+        return path, version_for_file(path)
     except OSError as exc:
         raise MediaError(f"{filename!r} could not be read: {exc}") from exc
-    return path, int(info.st_mtime_ns), int(info.st_size)
 
 
 class Deferred(dict):

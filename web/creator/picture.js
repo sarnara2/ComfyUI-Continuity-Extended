@@ -1,3 +1,4 @@
+import { localizeDiagnostic, renderDiagnostic } from "./server-messages.js";
 // The picture editor: one door onto everything that can be done to an
 // attached picture or clip without touching the file — a window on the
 // picture (crop), which way up it is (turn, mirror), and on a picture whose
@@ -27,12 +28,23 @@
 // the aspect to match" note was asking for.
 
 import { el, icon, mountOverlay } from "./dom.js";
-import { viewUrl, isFramed, isWindowed, cutPanel, buildPlate } from "./api.js";
+import { viewUrl, isFramed, isWindowed, cutPanel, buildPlate, probe } from "./api.js";
 import { greyField } from "./subject.js";
 import { saveFrame } from "./framegrab.js";
 import { t } from "./i18n.js";
+import { mountTrim } from "./trim.js";
+import { pictureColor, rgbHex } from "./picture-color.js";
 
 export { isFramed } from "./api.js";
+
+/** The baked sheet's canvas, not the current shot's shape or a source panel's size. */
+export async function savedPlateSize(asset) {
+  if (!asset?.panels?.length) return null;
+  const valid = ({ width, height }) => Number.isSafeInteger(width) && width > 0
+    && Number.isSafeInteger(height) && height > 0;
+  const size = valid(asset) ? asset : await probe(asset.filename);
+  return valid(size) ? { width: size.width, height: size.height, keepSize: true } : null;
+}
 
 // The longest edge the picture is decoded to for the stage. A 6000 px sheet
 // drawn at 6000 px is a 100 MB canvas for a 700 px view; the box is measured
@@ -89,7 +101,15 @@ export function cropLabel(crop) {
  *   where `cutout` was offered
  */
 export function openPicture(options) {
-  return new Promise((resolve) => new Picture(options, resolve).mount());
+  return new Promise((resolve) => {
+    if (options.signal?.aborted) { resolve(null); return; }
+    new Picture(options, resolve).mount();
+  });
+}
+
+/** One video decoder and one draft for both the play range and the crop. */
+export function openVideoEdit(options) {
+  return openPicture({ ...options, kind: "video", editRange: true });
 }
 
 /**
@@ -176,6 +196,7 @@ class Picture {
   constructor(options, resolve) {
     this.options = options;
     this.resolve = resolve;
+    this.closed = false;
     const given = options.crop ?? {};
     this.turn = Number(given.turn) || 0;
     this.mirror = String(given.mirror ?? "");
@@ -201,6 +222,12 @@ class Picture {
     this.matteUrl = null;
     this.fetching = null;
     this.error = "";
+    if (options.paint) {
+      this.paintTool = "crop";
+      this.paintZoom = 1;
+      this.paintLayer = document.createElement("canvas");
+      this.cancelOnAbort = () => this.close(null);
+    }
   }
 
   // ---- mount ---------------------------------------------------------------
@@ -232,7 +259,7 @@ class Picture {
 
     // The transport, for a clip: the framing has to hold across the segment,
     // not just on the frame it happened to open on.
-    if (isVideo) {
+    if (isVideo && !options.editRange) {
       this.playButton = el("button", {
         class: "mmc-trim-play", title: t("Play the segment"),
         onclick: () => this.togglePlay(),
@@ -259,12 +286,15 @@ class Picture {
 
     this.readout = el("div", { class: "mmc-trim-read" });
 
-    const turns = el("div", { class: "mmc-seg", role: "group", "aria-label": t("Turn or mirror") }, [
+    const turns = el("div", { class: "mmc-crop-turns", role: "group", "aria-label": t("Turn or mirror") }, [
       this.tool("turnLeft", t("Turn a quarter anticlockwise"), () => this.turnBy(270)),
       this.tool("turnRight", t("Turn a quarter clockwise"), () => this.turnBy(90)),
       this.tool("mirrorH", t("Mirror left to right"), () => this.flip("h")),
       this.tool("mirrorV", t("Mirror top to bottom"), () => this.flip("v")),
     ]);
+
+    this.frame = el("div", { class: "mmc-crop-frame" }, [this.stage]);
+    const paintTools = options.paint ? this.paintControls() : null;
 
     const aspects = [...ASPECTS];
     if (options.aspect?.ratio) {
@@ -284,7 +314,7 @@ class Picture {
     }));
 
     this.wholeButton = el("button", {
-      class: "mmc-ghost", text: t("Whole picture"),
+      class: "mmc-pill mmc-plate-tool", text: t("Whole picture"),
       title: t("Take the whole picture again — the turn and the mirror stay"),
       onclick: () => { this.setBox(0, 0, this.pw, this.ph); this.changed(); },
     });
@@ -294,24 +324,24 @@ class Picture {
     // the framing's, because it is a second decision about the same window.
     if (this.cutout) {
       this.cutButton = el("button", {
-        class: "mmc-ghost mmc-crop-cut",
+        class: "mmc-pill mmc-plate-tool mmc-crop-cut",
         title: t("Lift the subject off its background, onto the flat field the model reads "
                + "references against. The room it was photographed in stops conditioning "
                + "the render alongside it."),
         onclick: () => { this.cut = !this.cut; this.changed(); },
       }, [icon("scissors", 13), el("span", { text: t("Cut out") })]);
       this.keepButton = el("button", {
-        class: "mmc-ghost mmc-tool", text: t("Keep"),
+        class: "mmc-pill mmc-plate-tool", text: t("Keep"),
         title: t("Clicks mark the subject to keep"),
         onclick: () => { this.keeping = true; this.paint(); },
       });
       this.dropButton = el("button", {
-        class: "mmc-ghost mmc-tool", text: t("Drop"),
+        class: "mmc-pill mmc-plate-tool", text: t("Drop"),
         title: t("Clicks mark what to leave out — shift-click does one without switching"),
         onclick: () => { this.keeping = false; this.paint(); },
       });
       this.resetButton = el("button", {
-        class: "mmc-ghost", text: t("Start over"),
+        class: "mmc-pill mmc-plate-tool", text: t("Start over"),
         title: t("Forget every click and go back to the whole-subject cut"),
         onclick: () => { this.points = []; this.keeping = true; this.changed(); },
       });
@@ -324,16 +354,32 @@ class Picture {
       this.wholeButton,
       el("span", { class: "mmc-trim-spacer" }),
       el("button", { class: "mmc-ghost", text: t("Cancel"), onclick: () => this.close(null) }),
-      el("button", { class: "mmc-add", text: t("Use"), onclick: () => this.commit() }),
+      this.useButton = el("button", { class: "mmc-add", type: "button", text: t("Use"), onclick: () => this.commit() }),
     ]);
+    if (options.editRange) {
+      this.trim = mountTrim({ path: options.path, kind: "video", trim: options.trim,
+        showTrack: false, picture: false, initialSeek: true, onFrame: video => {
+          if (video.readyState >= 2 && !video.seeking) this.arrived(video, [video.videoWidth, video.videoHeight]);
+        }, });
+    }
 
-    this.modal = el("div", { class: "mmc-trim mmc-crop" }, [
+    this.modal = el("div", options.editRange ? { class: "mmc-trim mmc-crop mmc-video-edit",
+      role: "dialog", "aria-modal": "true", "aria-label": t("Edit video") }
+      : options.paint ? { class: "mmc-trim mmc-crop mmc-reference-paint", role: "dialog", "aria-modal": "true",
+        "aria-label": options.paint("Edit reference photo") } : { class: "mmc-trim mmc-crop" }, [
       el("div", { class: "mmc-trim-head-row" }, [
+        options.editRange ? el("strong", { text: t("Edit video") })
+          : options.paint ? el("strong", { text: options.paint("Edit reference photo") }) : null,
         el("span", { class: "mmc-trim-name", text: options.path.split("/").pop() }),
-        el("button", { class: "mmc-close", text: "✕", onclick: () => this.close(null) }),
+        el("button", { class: "mmc-close", type: "button", "aria-label": t("Close"), onclick: () => this.close(null) }, [icon("close")]),
       ]),
-      el("div", { class: "mmc-crop-frame" }, [this.stage]),
-      ...(isVideo ? [el("div", { class: "mmc-trim-bar" },
+      options.editRange ? el("strong", { class: "mmc-video-edit-crop-label", text: t("Crop") }) : null,
+      paintTools,
+      this.frame,
+      ...(this.trim ? [el("section", { class: "mmc-video-edit-range", "aria-label": t("Trim") }, [
+        el("strong", { text: t("Trim") }), this.trim.root,
+      ])] : []),
+      ...(isVideo && !this.trim ? [el("div", { class: "mmc-trim-bar" },
                       [this.playButton, this.scrub, ...(this.frameButton ? [this.frameButton] : [])])] : []),
       this.readout,
       ...(this.cutout ? [el("div", { class: "mmc-crop-cutrow" }, [
@@ -345,20 +391,38 @@ class Picture {
       foot,
     ]);
     this.overlay = el("div", {
-      class: "mmc-overlay",
+      class: "mmc-overlay" + (options.editRange ? " mmc-video-edit-overlay" : options.paint ? " mmc-reference-paint-overlay" : ""),
       onpointerdown: (event) => { if (event.target === this.overlay) this.close(null); },
       // Same seal as the picker's overlays: nothing dropped here may fall
       // through to ComfyUI's file-import drop handler.
       ondragover: (event) => event.preventDefault(),
       ondrop: (event) => { event.preventDefault(); event.stopPropagation(); },
     }, [this.modal]);
-    this.unmount = mountOverlay(this.overlay, () => this.close(null));
+    this.unmount = mountOverlay(this.overlay, () => {
+      if (this.paintColor?.close()) return;
+      if (this.paintTool === "sample") { this.setPaintTool("paint"); return; }
+      this.close(null);
+    });
+    if (options.paint) {
+      this.overlay.addEventListener("pointerdown", event => {
+        if (this.modal.contains(event.target) && !this.paintColor.root.contains(event.target)) this.paintColor.close();
+      }, true);
+      options.signal?.addEventListener("abort", this.cancelOnAbort, { once: true });
+      this.zoomObserver = new ResizeObserver(() => this.sizePaintView());
+      this.zoomObserver.observe(this.frame);
+      this.modal.querySelector(".mmc-close").focus({ preventScroll: true });
+    }
     this.paint();
-    this.load();
+    if (!this.trim) this.load();
+    else {
+      this.modal.querySelector(".mmc-close").focus({ preventScroll: true });
+      this.trim.media.addEventListener("error", () => this.fail(this.trim.media.error));
+    }
   }
 
   tool(name, title, onclick) {
-    return el("button", { class: "mmc-seg-opt mmc-crop-tool", title, onclick }, [icon(name, 15)]);
+    return el("button", { class: "mmc-pill mmc-plate-tool mmc-crop-tool", type: "button", title, "aria-label": title, onclick },
+              [icon(name, 15), this.paintLayer ? null : el("span", { text: title })]);
   }
 
   handle(where) {
@@ -414,10 +478,16 @@ class Picture {
   }
 
   arrived(source, size) {
-    if (this.sourceSize) { this.draw(); return; }
+    if (this.closed) return;
     if (!size[0] || !size[1]) return this.fail();
+    this.source = source;
+    if (this.sourceSize) { this.draw(); return; }
     this.sourceSize = size;
     this.stageScale = Math.min(1, STAGE_EDGE / Math.max(...size));
+    if (this.paintLayer) {
+      this.paintLayer.width = Math.round(size[0] * this.stageScale);
+      this.paintLayer.height = Math.round(size[1] * this.stageScale);
+    }
     this.layout();
     // The window the asset came in with, now in pixels of the stage — and
     // the clicks, which were fractions of that window.
@@ -430,8 +500,10 @@ class Picture {
     this.changed();
   }
 
-  fail() {
-    this.status = t("This browser cannot show this file, so there is nothing to draw the window on.");
+  fail(error) {
+    if (this.closed) return;
+    if (this.options.editRange) this.videoError = error || new Error("No video frame available");
+    else this.status = t("This browser cannot show this file, so there is nothing to draw the window on.");
     this.paint();
   }
 
@@ -446,6 +518,7 @@ class Picture {
       this.canvas.height = this.ph;
     }
     this.draw();
+    if (this.paintLayer) this.sizePaintView();
   }
 
   /** The picture as the blob describes it: turned, then mirrored. Set up in
@@ -455,6 +528,7 @@ class Picture {
    *  on the family's field instead of the picture: the promise, kept. */
   draw() {
     if (!this.sourceSize || !this.source) return;
+    if (this.options.kind === "video" && (this.source.readyState < 2 || this.source.seeking)) return;
     const ctx = this.canvas.getContext("2d");
     const [w, h] = this.sourceSize;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -465,6 +539,7 @@ class Picture {
     else if (this.turn === 180) { ctx.translate(this.pw, this.ph); ctx.rotate(Math.PI); }
     else if (this.turn === 270) { ctx.translate(0, this.ph); ctx.rotate(-Math.PI / 2); }
     ctx.drawImage(this.source, 0, 0, w * this.stageScale, h * this.stageScale);
+    if (this.paintLayer) ctx.drawImage(this.paintLayer, 0, 0, w * this.stageScale, h * this.stageScale);
     if (this.cut && this.matte && this.matteKey === this.key() && this.box) {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       const { x, y, w: bw, h: bh } = this.box;
@@ -472,6 +547,128 @@ class Picture {
       ctx.fillRect(x, y, bw, bh);
       ctx.drawImage(this.matte, x, y, bw, bh);
     }
+  }
+
+  paintControls() {
+    const label = this.options.paint;
+    const tool = (mode, name, glyph) => el("button", { class: "mmc-ghost", type: "button",
+      "aria-pressed": mode === this.paintTool, "data-reference-tool": mode, title: label(name), "aria-label": label(name),
+      onclick: () => this.setPaintTool(mode === "sample" && this.paintTool === mode ? "paint" : mode),
+    }, [icon(glyph, 14), el("span", { text: label(name) })]);
+    const tools = [tool("crop", "Crop", "crop"), tool("paint", "Brush", "pen"), tool("erase", "Eraser", "eraser")];
+    const sample = tool("sample", "Eyedropper", "pipette");
+    this.paintButtons = [...tools, sample];
+    this.brushSize = el("input", { type: "range", min: 2, max: 240, value: 48, "aria-label": label("Brush size") });
+    this.paintColor = pictureColor(label, "#1c1c1c");
+    this.sampleHint = el("span", { class: "mmc-picture-sample-hint", role: "status", hidden: true,
+      text: label("Click the photo to pick a color.") });
+    const zoomValue = el("output", { text: "100%" });
+    const zoom = delta => {
+      this.paintZoom = clamp(this.paintZoom + delta, 1, 4);
+      zoomValue.textContent = Math.round(this.paintZoom * 100) + "%";
+      this.sizePaintView();
+      this.frame.scrollLeft = (this.frame.scrollWidth - this.frame.clientWidth) / 2;
+      this.frame.scrollTop = (this.frame.scrollHeight - this.frame.clientHeight) / 2;
+    };
+    this.resetPaintButton = el("button", { class: "mmc-ghost mmc-reference-paint-reset", type: "button",
+      title: label("Clear brush strokes"), "aria-label": label("Clear brush strokes"),
+      onclick: () => {
+        this.paintLayer.getContext("2d").clearRect(0, 0, this.paintLayer.width, this.paintLayer.height);
+        this.paintChanged = false;
+        this.draw();
+        this.paint();
+      },
+    }, [icon("turnLeft", 14), el("span", { text: label("Clear brush strokes") })]);
+    const zoomButton = (title, glyph, delta) => el("button", { class: "mmc-ghost", type: "button",
+      title: label(title), "aria-label": label(title), onclick: () => zoom(delta) }, [icon(glyph, 14)]);
+    return el("div", { class: "mmc-reference-paint-tools" }, [
+      el("div", { class: "mmc-reference-paint-group", role: "group", "aria-label": label("Photo tools") }, tools),
+      el("label", {}, [el("span", { text: label("Brush size") }), this.brushSize]),
+      el("div", { class: "mmc-reference-paint-group mmc-reference-color-tools" }, [this.paintColor.root, sample]),
+      this.resetPaintButton,
+      el("div", { class: "mmc-reference-paint-group" }, [
+        zoomButton("Zoom out", "zoomOut", -.25), zoomValue, zoomButton("Zoom in", "zoomIn", .25),
+      ]), this.sampleHint,
+    ]);
+  }
+
+  setPaintTool(mode) {
+    this.paintColor.close();
+    this.paintTool = mode;
+    this.sampleHint.hidden = mode !== "sample";
+    this.stage.classList.toggle("painting", mode !== "crop");
+    this.stage.classList.toggle("sampling-color", mode === "sample");
+    this.window.inert = mode !== "crop";
+    for (const button of this.paintButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.referenceTool === mode));
+    }
+  }
+
+  samplePaintColor(event) {
+    if (!this.box || event.target !== this.canvas || event.button !== 0) return;
+    event.preventDefault();
+    const { x, y } = this.point(event);
+    try {
+      const data = this.canvas.getContext("2d").getImageData(
+        Math.min(Math.floor(x), this.pw - 1), Math.min(Math.floor(y), this.ph - 1), 1, 1).data;
+      if (!data[3]) return;
+      this.paintColor.value = rgbHex(data[0], data[1], data[2]);
+      this.setPaintTool("paint");
+    } catch {
+      this.sampleHint.textContent = this.options.paint("Could not pick a color from this photo.");
+    }
+  }
+
+  sizePaintView() {
+    if (!this.pw) return;
+    const zoomed = this.paintZoom > 1;
+    this.frame.classList.toggle("is-zoomed", zoomed);
+    const fit = Math.min(this.frame.clientWidth / this.pw, this.frame.clientHeight / this.ph);
+    if (fit > 0) this.canvas.style.width = Math.max(1, Math.floor(this.pw * fit * this.paintZoom)) + "px";
+  }
+
+  beginPaintStroke(event) {
+    if (!this.box || event.target !== this.canvas || event.button !== 0 || this.saving) return;
+    event.preventDefault();
+    const transform = this.canvas.getContext("2d").getTransform().inverse();
+    const ctx = this.paintLayer.getContext("2d");
+    const width = Number(this.brushSize.value);
+    const point = e => transform.transformPoint(this.point(e));
+    let previous = point(event);
+    const erase = this.paintTool === "erase";
+    if (erase && !this.paintChanged) return;
+    const stroke = next => {
+      ctx.save();
+      ctx.globalCompositeOperation = erase ? "destination-out" : "source-over";
+      ctx.strokeStyle = ctx.fillStyle = this.paintColor.value;
+      ctx.lineWidth = width;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      if (next.x === previous.x && next.y === previous.y) {
+        ctx.arc(next.x, next.y, width / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.moveTo(previous.x, previous.y);
+        ctx.lineTo(next.x, next.y);
+        ctx.stroke();
+      }
+      ctx.restore();
+      previous = next;
+      this.draw();
+    };
+    this.paintChanged = true;
+    this.paint();
+    stroke(previous);
+    const pointer = event.pointerId;
+    this.stage.setPointerCapture(pointer);
+    const move = e => { if (e.pointerId === pointer) stroke(point(e)); };
+    const stop = e => {
+      if (e.pointerId !== pointer) return;
+      this.stage.removeEventListener("pointermove", move);
+      this.stage.removeEventListener("lostpointercapture", stop);
+    };
+    this.stage.addEventListener("pointermove", move);
+    this.stage.addEventListener("lostpointercapture", stop);
   }
 
   // ---- the window ----------------------------------------------------------
@@ -560,6 +757,8 @@ class Picture {
    *  the scissors on, the picture outside the window is nothing the matte
    *  sees, so a press there does nothing at all. */
   beginDraw(event) {
+    if (this.paintTool === "sample") { this.samplePaintColor(event); return; }
+    if (this.paintLayer && this.paintTool !== "crop") { this.beginPaintStroke(event); return; }
     if (!this.box || event.target !== this.canvas || this.cut) return;
     event.preventDefault();
     const origin = this.point(event);
@@ -744,12 +943,14 @@ class Picture {
    *  stage's panels are; nothing is written. */
   askMatte() {
     clearTimeout(this.matteTimer);
-    if (!this.cut || !this.box) return;
+    if (this.closed || !this.cut || !this.box) return;
     const want = this.key();
-    if (want === this.matteKey || want === this.fetching) return;
+    if (want === this.matteKey || want === this.fetching?.key) return;
     this.matteTimer = setTimeout(() => {
-      if (!this.overlay.isConnected) return;
-      this.fetching = want;
+      if (this.closed || !this.overlay.isConnected) return;
+      const request = { key: want };
+      this.fetching = request;
+      const current = () => this.fetching === request && this.overlay.isConnected;
       this.paint();
       const { plate } = this.cutout;
       const crop = this.value().crop;
@@ -758,9 +959,10 @@ class Picture {
                             ...(this.clicks().length ? { points: this.clicks() } : {}),
                             ...(crop ? { crop } : {}) }] })
         .then((url) => {
-          if (this.fetching !== want) { URL.revokeObjectURL(url); return; }
+          if (!current()) { URL.revokeObjectURL(url); return; }
           const image = new Image();
           image.onload = () => {
+            if (!current()) { URL.revokeObjectURL(url); return; }
             if (this.matteUrl) URL.revokeObjectURL(this.matteUrl);
             this.matte = image;
             this.matteUrl = url;
@@ -772,10 +974,17 @@ class Picture {
             // The window may have moved while the matte was on its way.
             this.askMatte();
           };
+          image.onerror = () => {
+            URL.revokeObjectURL(url);
+            if (!current()) return;
+            this.fetching = null;
+            this.error = t("Preview unavailable");
+            this.paint();
+          };
           image.src = url;
         })
         .catch((problem) => {
-          if (this.fetching !== want) return;
+          if (!current()) return;
           this.fetching = null;
           this.error = problem.message;
           this.paint();
@@ -871,6 +1080,10 @@ class Picture {
   }
 
   paint() {
+    if (this.paintLayer) {
+      this.useButton.disabled = !this.sourceSize || Boolean(this.saving);
+      this.resetPaintButton.disabled = !this.paintChanged;
+    }
     this.aspectButtons.forEach((button, index) => {
       button.setAttribute("aria-pressed", this.aspectEntries[index].key === this.aspectKey);
     });
@@ -891,7 +1104,7 @@ class Picture {
       this.dropButton.setAttribute("aria-pressed", String(this.cut && !this.keeping));
       this.resetButton.disabled = !this.cut || !this.points.length || undefined;
       const clicks = this.clicks().length;
-      this.say.textContent = this.error || (!this.cut
+      this.say.textContent = localizeDiagnostic(this.error) || (!this.cut
         ? t("Used whole, background and all.")
         : clicks
           ? t("Click anything else that should go — or press a dot to take it back.")
@@ -900,6 +1113,10 @@ class Picture {
       // The sweep on the window while a matte is on its way.
       if (this.fetching && this.cut) this.window.appendChild(this.scan);
       else this.scan.remove();
+    }
+    if (this.videoError) {
+      renderDiagnostic(this.readout, this.videoError, { action: "Could not load the video preview." });
+      return;
     }
     if (!this.sourceSize) {
       this.readout.textContent = this.status || t("Reading the picture…");
@@ -941,8 +1158,29 @@ class Picture {
     return result;
   }
 
-  commit() {
-    this.close(this.value());
+  async commit() {
+    if (this.saving || (this.paintLayer && !this.sourceSize)) return;
+    const result = this.value();
+    if (this.trim) result.trim = this.trim.duration() ? this.trim.value().trim : this.options.trim ?? null;
+    if (this.paintChanged) {
+      this.saving = true;
+      this.paint();
+      try {
+        const canvas = document.createElement("canvas");
+        [canvas.width, canvas.height] = this.sourceSize;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(this.source, 0, 0);
+        ctx.drawImage(this.paintLayer, 0, 0, canvas.width, canvas.height);
+        result.paint = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (!result.paint) throw new Error(this.options.paint("Could not save the edited photo."));
+      } catch {
+        this.saving = false;
+        this.paint();
+        this.readout.textContent = this.options.paint("Could not save the edited photo.");
+        return;
+      }
+    }
+    this.close(result);
   }
 
   /** The frame on the playhead, saved, and handed back with the window. */
@@ -959,7 +1197,7 @@ class Picture {
       const saved = await saveFrame(video, this.options.path);
       this.close({ ...this.value(), frame: { path: saved.path, time: video.currentTime || 0 } });
     } catch (error) {
-      label.textContent = t("failed — {error}", { error: String(error.message || error) });
+      label.textContent = t("failed — {error}", { error: localizeDiagnostic(error) });
       this.frameButton.disabled = false;
       this.saving = false;
       setTimeout(() => { if (!this.saving) label.textContent = was; }, 4000);
@@ -967,15 +1205,21 @@ class Picture {
   }
 
   close(result) {
+    if (this.closed) return;
+    this.closed = true;
+    this.options.signal?.removeEventListener("abort", this.cancelOnAbort);
+    this.zoomObserver?.disconnect();
     clearTimeout(this.matteTimer);
     this.fetching = null;
     if (this.matteUrl) URL.revokeObjectURL(this.matteUrl);
     if (this.frameTimer) cancelAnimationFrame(this.frameTimer);
-    if (this.source?.pause) {
+    if (this.trim) this.trim.destroy();
+    else if (this.source?.pause) {
       this.source.pause();
       this.source.removeAttribute("src");
     }
     this.unmount?.();
+    this.options.returnFocus?.focus({ preventScroll: true });
     this.resolve?.(result);
   }
 }

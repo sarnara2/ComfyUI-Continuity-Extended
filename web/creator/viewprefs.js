@@ -6,6 +6,7 @@ const MAX_RECORDS = 64;
 const MAX_BYTES = 65536;
 const KINDS = ["image", "video", "audio", "renders", "guides", "refmods", "meshes"];
 const SCOPES = ["piece", "shot", "prestage", "cast", "style"];
+export const REEL_ZOOM_SCALES = Object.freeze({ fit: 1, near: 1.35, close: 1.8, closer: 2.45, detail: 3.4 });
 const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
 const plain = (value) => value && typeof value === "object" && !Array.isArray(value)
   && [Object.prototype, null].includes(Object.getPrototypeOf(value));
@@ -18,13 +19,22 @@ function fields(context) {
     return { kind: KINDS, sort: ["recent", "name"], query: 512,
       view: ["large", "small", "details"], externalFolder: 64, directory: 1024 };
   }
-  if (["loras:normal", "loras:swap"].includes(context)) {
-    return { tab: context === "loras:swap" ? ["loras"] : ["loras", "library", "stacks"], query: 512, folder: 256 };
+  if (["loras:normal", "loras:swap", "loras:sheet", "loras:prestage"].includes(context)) {
+    return { tab: context === "loras:swap" ? ["loras"] : ["loras", "library", "stacks"],
+      query: 512, folder: 256, cardSize: ["compact", "medium", "large"] };
   }
   if (context === "presets:browse") return { scope: SCOPES };
   if (SCOPES.some((scope) => context === `presets:scope:${scope}`)) return { query: 512, shelf: 256 };
   if (context === "wears:family") return { family: 96 };
+  if (context === "card-import:projects" || context.startsWith("prompt-library:view:")) {
+    return { view: ["small", "large", "details"] };
+  }
+  if (context === "blockout:view") return { width: 8 };
   if (context === "timeline:preview") return { preview: ["on", "off"] };
+  if (/^timeline:layout:(?:default|[a-f0-9-]{36})$/i.test(context)) {
+    return { view: ["cards", "reel"], split: 8, railCollapsed: ["true", "false"],
+      zoom: Object.keys(REEL_ZOOM_SCALES), cardsExpanded: ["true", "false"] };
+  }
   return null;
 }
 

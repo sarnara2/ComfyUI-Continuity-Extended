@@ -1,5 +1,5 @@
 // Personal phrase presets have their own userdata file, never a workflow field.
-import { api } from "../../../scripts/api.js";
+import { userData } from "./userdata.js";
 
 export const CAST_PRESET_FILE = "continuity.cast-presets.json";
 const KEY = "continuity-cast-preset-prefs";
@@ -27,7 +27,7 @@ export async function loadCastPresetPrefs() {
   if (cache) return cache;
   if (loading) return loading;
   loading = (async () => {
-    let raw = null;
+    let raw = null, missing = false;
     // A browser-only save must not be replaced by an older server copy when
     // connectivity returns. A later successful write clears this marker.
     try {
@@ -35,11 +35,12 @@ export async function loadCastPresetPrefs() {
     } catch { /* userdata can still load */ }
     try {
       if (!raw) {
-        const response = await api.getUserData(CAST_PRESET_FILE);
+        const response = await userData.getUserData(CAST_PRESET_FILE);
         if (response.status === 200) raw = await response.json();
+        else if (response.status === 404) missing = true;
       }
     } catch { /* browser copy below also works offline */ }
-    if (!raw) {
+    if (!raw && !missing) {
       try { raw = JSON.parse(localStorage.getItem(KEY) ?? "null"); } catch { /* fresh browser */ }
     }
     cache = normalizeCastPresetPrefs(raw);
@@ -62,7 +63,7 @@ export function saveCastPresetPrefs(prefs) {
   // Serialize writes so a slow star update cannot overwrite a newer custom preset.
   const saved = writing.catch(() => {}).then(async () => {
     try {
-      const response = await api.storeUserData(CAST_PRESET_FILE, snapshot, { stringify: true });
+      const response = await userData.storeUserData(CAST_PRESET_FILE, snapshot, { stringify: true });
       if (response?.ok === false || response?.status >= 400) throw new Error("Preset save failed");
       if (ownRevision >= cacheRevision) { cache = snapshot; cacheRevision = ownRevision; }
       // A queued older snapshot must not clear the newer pending browser copy.

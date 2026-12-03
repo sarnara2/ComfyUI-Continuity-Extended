@@ -53,7 +53,7 @@ import latent_preview
 import node_helpers
 from comfy_api.latest import io
 
-from ... import lora, media, spill
+from ... import lora, media, model_loading, spill
 from ...timeline import REEL_TYPE
 from . import guidelora
 
@@ -225,6 +225,7 @@ class MiniMaxH3GuidePass(io.ComfyNode):
             conditioning = node_helpers.conditioning_set_values(
                 conditioning, {"minimax_refs": blocks})
 
+        model = model_loading.observe_sampling_model(model)
         out = list(parts)
         for position, index in enumerate(passes):
             comfy.model_management.throw_exception_if_processing_interrupted()
@@ -276,11 +277,12 @@ class MiniMaxH3GuidePass(io.ComfyNode):
 
         samples = latent["samples"]
         noise = comfy.sample.prepare_noise(samples, seed)
-        sampled = comfy.sample.sample(
-            model, noise, steps, cfg, sampler_name, scheduler, positive, negative,
-            samples, denoise=1.0, seed=seed,
-            callback=latent_preview.prepare_callback(model, steps),
-            disable_pbar=not comfy.utils.PROGRESS_BAR_ENABLED)
+        with model_loading.sampling_phase():
+            sampled = comfy.sample.sample(
+                model, noise, steps, cfg, sampler_name, scheduler, positive, negative,
+                samples, denoise=1.0, seed=seed,
+                callback=latent_preview.prepare_callback(model, steps),
+                disable_pbar=not comfy.utils.PROGRESS_BAR_ENABLED)
         del guide, positive, negative, noise
 
         # Core's decoder takes the AV pair and decodes the picture half; the

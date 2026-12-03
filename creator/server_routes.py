@@ -26,8 +26,11 @@ it runs the real compiler to do it — see the route.
 
 import asyncio
 import json
+import logging
+import math
 import os
 import re
+import threading
 
 from aiohttp import web
 
@@ -35,9 +38,11 @@ import folder_paths
 from server import PromptServer
 
 from . import (assets, compile as compiler, crop as framing, latents, lift, lorameta, media,
-               models, refmod, preview, settings, vdn)
-from .guard import same_origin
+               models, outputs, pika, refmod, preview, settings, vdn, whole_preview, reference_inputs, model_loading, take_settings)
+from .guard import _same_origin, same_origin
+from . import translate_routes  # registers the separate literal translation endpoint
 from .families import registry
+from .routes.diagnostics import io_error_response
 from .screens import spec as screen_spec
 
 # The picker builds its grid lazily and paginates, so the cap only bounds the
@@ -51,6 +56,24 @@ MAX_ASSETS = 20000
 # for every one of them is seconds of work — so only the newest MAX_LORAS are
 # described, and the manager says so and offers the folder picker instead.
 MAX_LORAS = 600
+_log = logging.getLogger(__name__)
+_output_migration_job = None
+
+
+def _finish_output_migration(job):
+    try:
+        job.result()
+    except asyncio.CancelledError:
+        pass
+    except Exception:
+        _log.exception("Could not finalize Continuity output storage")
+
+
+def _start_output_migration(loop):
+    global _output_migration_job
+    if _output_migration_job is None:
+        _output_migration_job = loop.run_in_executor(None, outputs.ensure_library)
+        _output_migration_job.add_done_callback(_finish_output_migration)
 
 
 # What is answered by opening a picture rather than a container. Extensions
@@ -140,7 +163,7 @@ async def probe_asset(request):
         return web.json_response({"has_audio": False, "width": meta["latent_w"] * 16,
                                   "height": meta["latent_h"] * 16, "mod": True,
                                   "tokens": meta["tokens"], "mode": meta["mode"]})
-    path = assets.input_path(request)
+    path = await asyncio.to_thread(assets.input_path, request)
     if path is None:
         return web.json_response({"has_audio": None, "error": "not in the input folder"}, status=404)
     try:
@@ -154,6 +177,7 @@ async def probe_asset(request):
 
 
 @PromptServer.instance.routes.get("/continuity/render_meta")
+@outputs.project_video_outputs.for_request
 async def render_meta(request):
     """The workflow embedded in one render, so a preset can be taken from it.
 
@@ -167,12 +191,12 @@ async def render_meta(request):
     200: a file saved under `--disable-metadata` is an ordinary file and not an
     error, and the caller says so in words the user can act on.
     """
-    path = assets.input_path(request)
+    path = await asyncio.to_thread(assets.input_path, request)
     if path is None:
         return web.json_response({"error": "not in the input or output folder"}, status=404)
     try:
-        loop = asyncio.get_running_loop()
-        return web.json_response(await loop.run_in_executor(None, assets.read_embedded, path))
+        reader = take_settings.read if request.query.get("take_settings") == "1" else assets.render_metadata
+        return web.json_response(await asyncio.to_thread(reader, path))
     except Exception as exc:  # noqa: BLE001 — an unreadable file is the caller's problem
         return web.json_response({"prompt": None, "workflow": None, "error": str(exc)})
 
@@ -218,7 +242,7 @@ async def asset_thumb(request):
         except refmod.RefModError:
             path = None
     else:
-        path = assets.input_path(request)
+        path = await asyncio.to_thread(assets.input_path, request)
     if path is None:
         return web.Response(status=404)
     # `crop=x,y,w,h[,turn[,mirror]]` draws the framed picture — the same
@@ -238,7 +262,8 @@ async def asset_thumb(request):
     versioned = bool(request.query.get("v"))
     return web.FileResponse(thumb, headers={
         "Content-Type": "image/webp",
-        "Cache-Control": "public, max-age=31536000, immutable" if versioned else "no-cache",
+        "Cache-Control": ("private, no-store" if filename.startswith("project-ref:") else
+                          "public, max-age=31536000, immutable" if versioned else "no-cache"),
     })
 
 
@@ -250,7 +275,7 @@ async def asset_peaks(request):
     that decoded to silence — and the timeline stays plain, which is exactly what
     it does when this is unavailable altogether.
     """
-    path = assets.input_path(request)
+    path = await asyncio.to_thread(assets.input_path, request)
     if path is None:
         return web.json_response({"peaks": None}, status=404)
     result = await preview.waveform(path)
@@ -259,6 +284,307 @@ async def asset_peaks(request):
     # Not cached by the browser: the answer is keyed by mtime server-side, and
     # this is one small request per editor opening rather than one per cell.
     return web.json_response(result, headers={"Cache-Control": "no-cache"})
+
+
+def _preview_output_path(report):
+    if not isinstance(report, dict) or report.get("type") != "output":
+        return None
+    filename, subfolder = report.get("filename"), report.get("subfolder", "")
+    if not isinstance(filename, str) or not filename.lower().endswith(".mp4") \
+            or "/" in filename or "\\" in filename or not isinstance(subfolder, str):
+        return None
+    parts = subfolder.replace("\\", "/").split("/") if subfolder else []
+    parts.append(filename)
+    if any(not part or part in (".", "..") or "\0" in part or ":" in part for part in parts):
+        return None
+    suffix = outputs.MANAGED_SUFFIX if report.get("continuity_output") is True else " [output]"
+    return "/".join(parts) + suffix
+
+
+def _preview_history_pair(job):
+    """Project one completed job into a whole file and its reported take files."""
+    status = job.get("status") or {}
+    prompt = job.get("prompt") or ()
+    if status.get("status_str") != "success" or not status.get("completed") \
+            or len(prompt) < 3 or not isinstance(prompt[2], dict):
+        return None
+    owners = [str(node_id) for node_id, node in prompt[2].items()
+              if isinstance(node, dict) and node.get("class_type") in whole_preview.PRODUCERS]
+    if len(owners) != 1:
+        return None
+    owner = owners[0]
+    meta = job.get("meta") or {}
+    files, takes = set(), {}
+    for node_id, report in (job.get("outputs") or {}).items():
+        display = (meta.get(node_id) or {}).get("display_node")
+        if display is not None:
+            belongs = str(display) == owner
+        else:
+            node_id = str(node_id)
+            belongs = node_id == owner or node_id.startswith(owner + ".")
+        if not belongs or not isinstance(report, dict):
+            continue
+        for video in report.get("mmc_video") or ():
+            if path := _preview_output_path(video):
+                files.add(path)
+        for take in report.get("mmc_takes") or ():
+            if not (path := _preview_output_path(take)):
+                continue
+            segment = take.get("segment")
+            if type(segment) is not int or segment < 1:
+                continue
+            if segment in takes and takes[segment] != path:
+                return None
+            takes[segment] = path
+    if len(files) != 1:
+        return None
+    finished_ms = None
+    for event in reversed(status.get("messages") or ()):
+        if len(event) == 2 and event[0] == "execution_success" and isinstance(event[1], dict) \
+                and event[1].get("prompt_id") == prompt[1]:
+            stamp = event[1].get("timestamp")
+            if type(stamp) in (int, float) and stamp > 0 and math.isfinite(stamp):
+                finished_ms = stamp
+                break
+    return next(iter(files)), {"takes": takes, "finished_ms": finished_ms}
+
+
+def _whole_preview_history():
+    queue = getattr(PromptServer.instance, "prompt_queue", None)
+    if queue is None:
+        return {}
+    # Project under the queue lock so no prompt text or unrelated UI data is copied.
+    jobs = queue.get_history(max_items=256, map_function=_preview_history_pair)
+    found, conflicting = {}, set()
+    for pair in jobs.values():
+        if pair is None:
+            continue
+        path, entry = pair
+        if path in conflicting:
+            continue
+        old = found.get(path)
+        if old is not None:
+            if old["takes"] != entry["takes"]:
+                del found[path]
+                conflicting.add(path)
+                continue
+            # An output replayed from cache retains the first known finish time.
+            stamps = [stamp for stamp in (old["finished_ms"], entry["finished_ms"]) if stamp is not None]
+            entry["finished_ms"] = min(stamps) if stamps else None
+        found[path] = entry
+    return found
+
+
+@PromptServer.instance.routes.post("/continuity/whole_preview")
+@same_origin
+@outputs.project_video_outputs.for_request
+async def whole_preview_route(request):
+    """Find an existing whole render; never write, join or transcode media."""
+    try:
+        body = await request.json()
+        if not isinstance(body, dict):
+            raise whole_preview.PreviewError("a JSON object is required")
+        store = None
+
+        def resolve_project_reference(locator):
+            from . import projects
+
+            nonlocal store
+            if store is None:
+                store = projects.for_request(request, migrate=False)
+            return store.resolve_reference(locator)
+
+        result = await whole_preview.find_existing(body.get("data"), history=_whole_preview_history(),
+                                                   output_prefix=body.get("output_prefix"),
+                                                   project_reference=resolve_project_reference)
+    except whole_preview.MissingFiles as exc:
+        return web.json_response({"error": "missing_files", "missing": exc.missing}, status=404)
+    except (ValueError, TypeError) as exc:
+        return web.json_response({"error": str(exc)}, status=400)
+    except Exception as exc:  # A saved file may change while its metadata is read.
+        return web.json_response({"error": str(exc)}, status=500)
+    return web.json_response(result)
+
+
+_preview_jobs = {}
+_preview_cancellations = {}
+
+
+@PromptServer.instance.routes.post("/continuity/adopted_preview")
+@same_origin
+@outputs.project_video_outputs.for_request
+async def adopted_preview_route(request):
+    from . import adopted_cache, adopted_media, adopted_preview, projects
+
+    try:
+        body = await request.json()
+        if not isinstance(body, dict):
+            raise ValueError("a JSON object is required")
+        operation = body.get("operation")
+        repeat_count = adopted_preview.validate_repeat_count(operation, body.get("repeat_count", 1))
+        store = projects.for_request(request, migrate=False)
+        ticket = body.get("ticket")
+        if operation in ("inspect", "assemble", "cancel"):
+            if not isinstance(ticket, str) or not re.fullmatch(r"[a-zA-Z0-9-]{16,72}", ticket):
+                raise ValueError("invalid_preview_ticket")
+        user = request.headers.get("Comfy-User", "default")
+        key = (user, ticket)
+        now = asyncio.get_running_loop().time()
+        for expired in [entry for entry, at in _preview_cancellations.items() if now - at > 60]:
+            _preview_cancellations.pop(expired, None)
+        if operation == "cancel":
+            if active := _preview_jobs.get(key):
+                active.set()
+            else:
+                if len(_preview_cancellations) >= 128:
+                    _preview_cancellations.pop(next(iter(_preview_cancellations)))
+                _preview_cancellations[key] = now
+            return web.json_response({"cancelled": True})
+        if operation == "playlist":
+            result = await asyncio.to_thread(adopted_preview.playlist, body.get("data"),
+                                             project_reference=store.resolve_reference)
+        elif operation == "bind":
+            result = await asyncio.to_thread(adopted_preview.bind, body.get("data"), body.get("segments"),
+                                             project_reference=store.resolve_reference)
+        elif operation == "joint":
+            from . import joint_upscale
+
+            data = body.get("data")
+            options = dict(settings.load()["joint_upscale"])
+            if "scale" in body:
+                options["scale"] = body["scale"]
+            result = await asyncio.to_thread(joint_upscale.inspect, data, project_reference=store.resolve_reference,
+                                             project_store=store, options=options)
+            if isinstance(data, dict) and (project_id := data.get("project_id")) and store.owner != "default":
+                # Range requests from a native video element cannot pass a custom user header.
+                await asyncio.to_thread(store.path_for_id, project_id)
+                result["video_access"] = outputs.project_video_outputs.stream_grant(store.owner, project_id)
+        elif operation in ("inspect", "assemble"):
+            segment = body.get("segment")
+            if segment is not None and (type(segment) is not int or segment < 1):
+                raise ValueError("invalid_preview_segment")
+            if _preview_cancellations.pop(key, None) is not None:
+                return web.json_response({"error": "preview_cancelled"}, status=409)
+            if key in _preview_jobs or any(owner == user and not task.is_set()
+                                           for (owner, _), task in _preview_jobs.items()):
+                return web.json_response({"error": "preview_already_processing"}, status=409)
+            cancel = _preview_jobs[key] = threading.Event()
+            try:
+                result = await asyncio.to_thread(adopted_preview.process, body.get("data"), operation,
+                                                 project_reference=store.resolve_reference, segment=segment,
+                                                 should_cancel=cancel.is_set, repeat_count=repeat_count,
+                                                 **({"cache_owner": store.owner} if operation == "assemble"
+                                                     and body.get("disposable") is True else {}))
+                if operation == "assemble" and result.get("filename", "").startswith("preview-cache:"):
+                    cache_key = result["filename"].split(":", 1)[1]
+                    result["stream"] = {"owner": store.owner, "access": adopted_cache.stream_access(store.owner, cache_key)}
+            finally:
+                cancel.set()
+                _preview_jobs.pop(key, None)
+        else:
+            raise ValueError("invalid_preview_operation")
+    except whole_preview.MissingFiles as exc:
+        return web.json_response({"error": "missing_files", "missing": exc.missing}, status=409)
+    except adopted_media.MediaAssemblyCancelled:
+        return web.json_response({"error": "preview_cancelled"}, status=409)
+    except (whole_preview.SourceChangedError, adopted_media.MediaSourceChanged):
+        return web.json_response({"error": "preview_sources_changed"}, status=409)
+    except (ValueError, TypeError, adopted_media.MediaAssemblyError) as exc:
+        return web.json_response({"error": str(exc)}, status=400)
+    except OSError as exc:
+        filesystem = io_error_response(exc)
+        if filesystem is not None:
+            return filesystem
+        _log.exception("Could not access the selected takes")
+        return web.json_response({"error": "preview_processing_failed"}, status=500)
+    except Exception:
+        _log.exception("Could not process the selected takes")
+        return web.json_response({"error": "preview_processing_failed"}, status=500)
+    return web.json_response(result)
+
+
+async def _adopted_cache_call(request, operation, *, stream_owner=None):
+    from . import adopted_cache, projects
+
+    try:
+        store = (projects.for_owner(stream_owner, migrate=False) if stream_owner is not None
+                 else projects.for_request(request, migrate=False))
+        result = await operation(adopted_cache, store.owner)
+        if isinstance(result, web.StreamResponse):
+            return result
+        return web.json_response(result, headers={"Cache-Control": "no-store"})
+    except projects.ProjectError as exc:
+        return web.json_response({"error": str(exc)}, status=exc.status)
+    except adopted_cache.CacheChanged as exc:
+        return web.json_response({"error": str(exc)}, status=409)
+    except FileNotFoundError:
+        return web.json_response({"error": "This exact preview was cleared. Assemble it again."}, status=404)
+    except (ValueError, TypeError):
+        return web.json_response({"error": "Invalid exact preview."}, status=400)
+    except OSError as exc:
+        filesystem = io_error_response(exc)
+        if filesystem is not None:
+            return filesystem
+        return web.json_response({"error": "Could not access exact preview files."}, status=409)
+
+
+@PromptServer.instance.routes.get("/continuity/adopted-preview-cache")
+@same_origin
+async def adopted_cache_status(request):
+    async def run(cache, owner):
+        return await asyncio.to_thread(cache.inventory, owner)
+
+    return await _adopted_cache_call(request, run)
+
+
+@PromptServer.instance.routes.post("/continuity/adopted-preview-cache/clear")
+@same_origin
+async def adopted_cache_clear(request):
+    async def run(cache, owner):
+        body = await request.json()
+        revision = body.get("revision") if isinstance(body, dict) else None
+        return await asyncio.to_thread(cache.clear, owner, revision)
+
+    return await _adopted_cache_call(request, run)
+
+
+@PromptServer.instance.routes.get("/continuity/adopted-preview-cache/view")
+async def adopted_cache_view(request):
+    from . import adopted_cache
+
+    origin = request.headers.get("Origin")
+    if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none") or (
+            origin is not None and not _same_origin(origin, request.headers.get("Host", ""))):
+        return web.Response(status=403)
+    owner = request.query.get("owner")
+    if owner is not None and (not adopted_cache.allows_stream(owner, request.query.get("key"), request.query.get("access"))
+                              or request.headers.get("comfy-user", owner) != owner):
+        return web.Response(status=403)
+
+    async def run(cache, owner):
+        filename = await asyncio.to_thread(cache.resolve, owner, request.query.get("key"))
+        return web.FileResponse(filename, headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
+                                                   "Cross-Origin-Resource-Policy": "same-origin",
+                                                   "Content-Security-Policy": "sandbox; default-src 'none'"})
+
+    return await _adopted_cache_call(request, run, stream_owner=owner)
+
+
+@PromptServer.instance.routes.post("/continuity/adopted-preview-cache/export")
+@same_origin
+@outputs.project_video_outputs.for_request
+async def adopted_cache_export(request):
+    async def run(cache, owner):
+        from . import compile as compiler
+
+        body = await request.json()
+        family = body.get("family") if isinstance(body, dict) else None
+        if not isinstance(family, str) or compiler.piece_family({"family": family}) != family:
+            raise ValueError("Invalid preview family.")
+        filename = await asyncio.to_thread(cache.export, owner, body.get("key"), family, body.get("project_id"))
+        return {"filename": filename}
+
+    return await _adopted_cache_call(request, run)
 
 
 def _lora_names():
@@ -445,6 +771,31 @@ async def lora_detail(request):
     return web.json_response(await loop.run_in_executor(None, lorameta.detail, name, path))
 
 
+@PromptServer.instance.routes.get("/continuity/pika")
+async def pika_identity(request):
+    """Identify one selected adapter without hashing the library or blocking UI."""
+    name = request.query.get("name", "")
+    loop = asyncio.get_running_loop()
+    identity = await loop.run_in_executor(None, pika.identify, name)
+    return web.json_response({"profile": "pika" if identity else None,
+                              "pika": False, "task": None, "verified": False,
+                              "source": None, **(identity or {})})
+
+
+@PromptServer.instance.routes.get("/continuity/model-loading")
+async def model_loading_snapshot(request):
+    """Reconnect to one exact prompt/owner; never return another run's time."""
+    prompt_id = request.query.get("prompt_id", "")
+    node = request.query.get("node", "")
+    if not prompt_id or not node or len(prompt_id) > 512 or len(node) > 512:
+        return web.json_response({"error": "A prompt ID and node ID are required."}, status=400)
+    report = model_loading.runtime_snapshot(prompt_id, node)
+    return web.json_response(report or {"node": node, "prompt_id": prompt_id,
+        "elapsed_ms": None, "status": "unknown", "scope": model_loading.SCOPE,
+        "completed": 0, "total": 0, "observed": 0, "cached": 0, "unknown": 0,
+        "pending": 0, "loading": 0, "samplers": [], "sampling": None})
+
+
 @PromptServer.instance.routes.get("/continuity/lora_showcase")
 async def lora_showcase(request):
     """Serve one showcase file by its index in the detail's showcase list.
@@ -509,6 +860,58 @@ async def list_vdn(request):
     return web.json_response({"checkpoints": names})
 
 
+@PromptServer.instance.routes.get("/continuity/output/view")
+async def view_output(request):
+    """Stream one scoped output file, with FileResponse's HEAD/range support."""
+    origin = request.headers.get("Origin")
+    if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none") or (
+            origin is not None and not _same_origin(origin, request.headers.get("Host", ""))):
+        return web.Response(status=403)
+    filename = request.query.get("filename", "")
+    subfolder = request.query.get("subfolder", "").replace("\\", "/")
+    scope = request.query.get("scope", "legacy")
+    if (request.query.get("type") != "output" or scope not in {"managed", "legacy"}
+            or not filename or "/" in filename or "\\" in filename):
+        return web.Response(status=404)
+    suffix = outputs.MANAGED_SUFFIX if scope == "managed" else " [output]"
+    relative = f"{subfolder}/{filename}" if subfolder else filename
+    if not assets.classify(filename) and not outputs.is_mesh_path(relative, managed=scope == "managed"):
+        return web.Response(status=404)
+    path = await asyncio.to_thread(assets.output_path, request, relative + suffix)
+    if path is None:
+        return web.Response(status=404)
+    return web.FileResponse(path, headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff",
+                                           "Content-Security-Policy": "sandbox; default-src 'none'",
+                                           "Cross-Origin-Resource-Policy": "same-origin"})
+
+
+def _scan_output(root_name, request=None):
+    managed, legacy = outputs.output_roots()
+    legacy_rows = (legacy, " [output]", "legacy")
+    managed_rows = (managed, outputs.MANAGED_SUFFIX, "managed")
+    same_root = os.path.normcase(os.path.realpath(legacy)) == os.path.normcase(os.path.realpath(managed))
+    # A move publishes the managed copy before retiring the old file. Reading
+    # the old root first means a concurrent move can't disappear from both scans.
+    sources = (legacy_rows,)
+    if root_name != "legacy-output":
+        sources = (managed_rows,) if same_root else (legacy_rows, managed_rows)
+    found, folders = [], set()
+    for root, suffix, scope in sources:
+        rows, subfolders = assets.scan(root, suffix, allow_file_links=False, skip_projects=True)
+        for row in rows:
+            relative = outputs.valid_relative(row["path"].removesuffix(suffix))
+            if relative is not None:
+                found.append({**row, "output_scope": scope})
+        folders.update(sub for sub in subfolders if outputs.valid_relative(sub) is not None)
+    if request is not None and root_name != "legacy-output":
+        from . import projects
+        studio = projects.for_request(request, migrate=False)
+        rows, subfolders = outputs.project_video_outputs.gallery(studio)
+        found.extend(rows)
+        folders.update(subfolders)
+    return found, folders
+
+
 @PromptServer.instance.routes.get("/continuity/assets")
 async def list_assets(request):
     """The picker's grid: `?root=input` (the default) or `?root=output` — or one
@@ -532,18 +935,17 @@ async def list_assets(request):
         loop = asyncio.get_running_loop()
         rows, folders = await loop.run_in_executor(None, lift.shelf)
         rows.sort(key=lambda a: a["mtime"], reverse=True)
-        return web.json_response({"assets": rows, "folders": folders, "truncated": False})
-    if request.query.get("root") == "output":
-        root, annotation = folder_paths.get_output_directory(), " [output]"
-    else:
-        root, annotation = folder_paths.get_input_directory(), ""
-    if not os.path.isdir(root):
-        return web.json_response({"assets": [], "folders": [], "truncated": False})
-
+        return web.json_response({"assets": rows, "folders": folders, "truncated": False,
+                                  "managed_output": True})
     # A walk with two stat calls per file is nothing on a local disk and minutes
     # on a network share, and the event loop is also the prompt queue.
-    loop = asyncio.get_running_loop()
-    found, folders = await loop.run_in_executor(None, assets.scan, root, annotation)
+    root_name = request.query.get("root")
+    is_output = root_name in {"output", "legacy-output"}
+    if is_output:
+        _start_output_migration(asyncio.get_running_loop())
+        found, folders = await asyncio.to_thread(_scan_output, root_name, request)
+    else:
+        found, folders = await asyncio.to_thread(assets.scan, folder_paths.get_input_directory())
     found.sort(key=lambda a: a["mtime"], reverse=True)
     truncated = len(found) > MAX_ASSETS
     # Not capped with the files. `MAX_ASSETS` is there so a folder of ten
@@ -551,7 +953,7 @@ async def list_assets(request):
     # row is the one part of a truncated listing that must still be whole:
     # dropping folders would hide the places the missing files are in.
     return web.json_response({"assets": found[:MAX_ASSETS], "folders": sorted(folders),
-                              "truncated": truncated})
+                              "truncated": truncated, **({"managed_output": True} if is_output else {})})
 
 
 def _rooted(filename):
@@ -563,7 +965,10 @@ def _rooted(filename):
     path is an input path, which is the shape every caller used before the
     gallery could be organized at all.
     """
-    name, base = folder_paths.annotated_filepath(str(filename))
+    filename = str(filename)
+    if filename.endswith(outputs.MANAGED_SUFFIX):
+        return outputs.directory(), filename.removesuffix(outputs.MANAGED_SUFFIX), outputs.MANAGED_SUFFIX
+    name, base = folder_paths.annotated_filepath(filename)
     if base is None:
         base, annotation = folder_paths.get_input_directory(), ""
     else:
@@ -596,17 +1001,18 @@ async def move_asset(request):
                                  status=400)
     root, filename, annotation = rooted
 
-    source = os.path.realpath(os.path.join(root, filename))
-    if not folder_paths.is_within_directory(root, source) or not os.path.isfile(source):
+    output = annotation in (" [output]", outputs.MANAGED_SUFFIX)
+    source = assets.picker_path(root, filename, output=output)
+    if source is None or not os.path.isfile(source):
         return web.json_response({"error": "no such file"}, status=404)
 
-    target_dir = os.path.realpath(os.path.join(root, subfolder)) if subfolder else root
-    if target_dir != root and not folder_paths.is_within_directory(root, target_dir):
+    target_dir = assets.picker_path(root, subfolder, output=output)
+    if target_dir is None:
         return web.json_response({"error": "bad folder name"}, status=400)
     target = os.path.join(target_dir, os.path.basename(source))
-    if os.path.realpath(target) == source:
+    if os.path.normcase(os.path.normpath(target)) == os.path.normcase(os.path.normpath(source)):
         return web.json_response({"path": filename + annotation})  # already there
-    if os.path.exists(target):
+    if os.path.lexists(target):
         return web.json_response({"error": "a file with that name is already there"}, status=409)
 
     os.makedirs(target_dir, exist_ok=True)
@@ -638,9 +1044,9 @@ async def delete_asset(request):
     if rooted is None:
         return web.json_response({"error": "that file is not in a folder the picker browses"},
                                  status=400)
-    root, filename, _ = rooted
-    path = os.path.realpath(os.path.join(root, filename))
-    if not folder_paths.is_within_directory(root, path) or not os.path.isfile(path):
+    root, filename, annotation = rooted
+    path = assets.picker_path(root, filename, output=annotation in (" [output]", outputs.MANAGED_SUFFIX))
+    if path is None or not os.path.isfile(path):
         return web.json_response({"error": "no such file"}, status=404)
     os.remove(path)
     return web.json_response({"ok": True})
@@ -662,14 +1068,15 @@ async def make_folder(request):
     nothing is remembered anywhere else.
     """
     body = await request.json()
-    root = assets.picker_root(body.get("root"))
+    root_name = body.get("root")
+    root = assets.picker_root(root_name)
     if root is None:
         return web.json_response({"error": "not a folder the picker browses"}, status=400)
     subfolder = assets.clean_subfolder(body.get("subfolder", ""))
     if not subfolder:
         return web.json_response({"error": "bad folder name"}, status=400)
-    target = os.path.realpath(os.path.join(root, subfolder))
-    if not folder_paths.is_within_directory(root, target):
+    target = assets.picker_path(root, subfolder, output=root_name in {"output", "legacy-output"})
+    if target is None:
         return web.json_response({"error": "bad folder name"}, status=400)
     if os.path.isfile(target):
         return web.json_response({"error": "a file with that name is already there"}, status=409)
@@ -692,14 +1099,15 @@ async def remove_folder(request):
     is a directory on the disk.
     """
     body = await request.json()
-    root = assets.picker_root(body.get("root"))
+    root_name = body.get("root")
+    root = assets.picker_root(root_name)
     if root is None:
         return web.json_response({"error": "not a folder the picker browses"}, status=400)
     subfolder = assets.clean_subfolder(body.get("subfolder", ""))
     if not subfolder:
         return web.json_response({"error": "bad folder name"}, status=400)
-    target = os.path.realpath(os.path.join(root, subfolder))
-    if not folder_paths.is_within_directory(root, target) or not os.path.isdir(target):
+    target = assets.picker_path(root, subfolder, output=root_name in {"output", "legacy-output"})
+    if target is None or not os.path.isdir(target):
         return web.json_response({"error": "no such folder"}, status=404)
     try:
         os.rmdir(target)
@@ -711,7 +1119,10 @@ async def remove_folder(request):
 @PromptServer.instance.routes.get("/continuity/settings")
 async def read_settings(request):
     """What the settings page shows: every key, filled in. See `settings.py`."""
-    return web.json_response({"settings": settings.load()})
+    loop = asyncio.get_running_loop()
+    _start_output_migration(loop)
+    stored = await loop.run_in_executor(None, settings.load)
+    return web.json_response({"settings": stored, "managed_output": True})
 
 
 @PromptServer.instance.routes.post("/continuity/settings")
@@ -724,10 +1135,34 @@ async def write_settings(request):
     has to be visibly not written, not left on screen looking chosen.
     """
     try:
-        stored = settings.save(await request.json())
+        raw = await request.json()
+        stored = await asyncio.get_running_loop().run_in_executor(None, settings.save, raw)
     except ValueError as problem:
         return web.json_response({"error": str(problem)}, status=400)
     except OSError as problem:
+        filesystem = io_error_response(problem)
+        if filesystem is not None:
+            return filesystem
+        return web.json_response({"error": f"could not write the settings file: {problem}"},
+                                 status=500)
+    return web.json_response({"settings": stored})
+
+
+@PromptServer.instance.routes.post("/continuity/settings/defaults")
+@same_origin
+async def restore_settings_preferences(request):
+    try:
+        raw = await request.json()
+        if not isinstance(raw, dict):
+            raise ValueError("settings must be an object")
+        stored = await asyncio.get_running_loop().run_in_executor(
+            None, settings.reset_preferences, raw.get("section"))
+    except ValueError as problem:
+        return web.json_response({"error": str(problem)}, status=400)
+    except OSError as problem:
+        filesystem = io_error_response(problem)
+        if filesystem is not None:
+            return filesystem
         return web.json_response({"error": f"could not write the settings file: {problem}"},
                                  status=500)
     return web.json_response({"settings": stored})
@@ -742,7 +1177,7 @@ async def reset_settings(request):
     it as one more write: what comes back is what is now in force.
     """
     try:
-        stored = settings.reset()
+        stored = await asyncio.get_running_loop().run_in_executor(None, settings.reset)
     except OSError as problem:
         return web.json_response({"error": f"could not remove the settings file: {problem}"},
                                  status=500)
@@ -842,7 +1277,7 @@ def compiled_tag_bindings(compiled, bindings, prompt=None):
                "assets": []}
         claims = [(handle, "appearance") for handle in subject.sources]
         claims += [(handle, "motion") for handle in subject.motion]
-        claims += [(subject.voice, "voice")] if subject.voice else []
+        claims += [(handle, "voice") for handle in subject.voices]
         claims += [(handle, "replacement") for handle in subject.replaces]
         for handle, purpose in claims:
             for source in files(handle):
@@ -878,10 +1313,41 @@ def compiled_tag_bindings(compiled, bindings, prompt=None):
             bare = label[1:-1]
             if re.search(r"(?<![<\w])" + re.escape(bare) + r"(?![>\w])", text):
                 tags[bare] = {**row, "label": bare}
+    # Identity only: opening the prompt never encodes or writes a record.
+    if compiled.mode in ("T2VA", "I2VA", "L2VA", "FL2VA", "REF2VA"):
+        prepared_key = reference_inputs.safe_key(compiled)
+        if prepared_key:
+            for row in tags.values():
+                row["prepared_key"] = prepared_key
     return list(tags.values())
 
 
-def compiled_passes(blob, seed=None):
+def _reference_capacity_problem(problem):
+    """Describe the H3 compiler's actual image-slot refusal, not a second count."""
+    text = str(problem)
+    match = re.fullmatch(r"at most (\d+) reference images \((\d+) given\)", text)
+    if match:
+        limit, used = map(int, match.groups())
+        kind = "image"
+    else:
+        match = re.fullmatch(
+            r"this shot already cites (\d+) pictures, and its \d+ screens? needs? "
+            r"(\d+) more of the (\d+) — take a picture off it, or a screen", text)
+        if match:
+            base, extra, limit = map(int, match.groups())
+            used, kind = base + extra, "screen"
+        else:
+            match = re.fullmatch(
+                r"this shot already cites (\d+) pictures, and the storyboard of earlier shots "
+                r"needs one of the (\d+) — take a picture off it, or turn the storyboard off for this shot", text)
+            if not match:
+                return None
+            base, limit = map(int, match.groups())
+            used, kind = base + 1, "storyboard"
+    return {"kind": kind, "used": used, "max": limit, "problem": text}
+
+
+def compiled_passes(blob, seed=None, *, card=None, reference_capacity=False, reference_store=None):
     """The prompt each pass of `blob` will read: `{"passes": [...], "cards": {...}}`.
 
     The body of the route below, lifted out so that the chat room can run the
@@ -890,7 +1356,12 @@ def compiled_passes(blob, seed=None):
     before any GPU time — and a second copy of it in another module would be a
     second opinion that agrees until the disagreement is what mattered.
 
-    Raises: `COMPILE_FAILURES`. Both callers turn that into a sentence; neither
+    With a card index, only its pass is compiled. Other entries keep their
+    positions so the inspector still knows the pass count and merged scope.
+    The capacity view instead reports image-slot refusals by pass and does not
+    return prompt text. Unrelated per-pass failures do not mark a thumbnail.
+
+    Raises: `COMPILE_FAILURES`. Callers turn that into a sentence; none
     treats it as an error, because a blob that does not compile yet is the
     ordinary state of one being typed and of one a chat model just wrote.
     """
@@ -901,13 +1372,35 @@ def compiled_passes(blob, seed=None):
     # node will queue — passed in so the panel shows the take this seed
     # would shoot rather than the braces as typed. An older frontend
     # sends none, and the braces are shown as they stand.
+    from . import projects
+    blob = projects.without_deleted_references(blob, reference_store)
     if isinstance(seed, (int, float)) and not isinstance(seed, bool):
         blob = compiler.varied_piece(blob, int(seed))
     # The screens' trackers as this machine draws them, which is what the node
     # will stamp on before it compiles (`creator_node._render`).
     blob = screen_spec.stamp_piece(compiler.as_piece(blob), settings.screen_tracker())
+    if reference_capacity:
+        # Slot counts are independent of the canvas. Do not compile pass 1
+        # early just to choose an aspect, before we can mark its own card.
+        blob = {**blob, "aspect_source": "pill"}
     reference_bindings = []
-    payloads = compiler._timeline_payloads(blob, media.image_size, reference_bindings)
+    try:
+        payloads = compiler._timeline_payloads(blob, media.image_size, reference_bindings)
+    except compiler.CompileError as problem:
+        # Auto canvas compiles pass 1 before the selected pass. A reference
+        # overflow there must not hide a later prompt that we can still show.
+        message = str(problem)
+        prefix = "segment 1: "
+        if (card is None or card <= 0 or blob.get("aspect_source") not in (None, "", "auto")
+                or not message.startswith(prefix)
+                or not _reference_capacity_problem(message[len(prefix):])):
+            raise
+        runs = compiler.timeline_runs(blob)
+        if not any(start <= card < end for start, end in runs[1:]):
+            raise
+        reference_bindings.clear()
+        payloads = compiler._timeline_payloads({**blob, "aspect_source": "pill"},
+                                               media.image_size, reference_bindings)
     # Which pass each card ended up in. A run of merged cards is one
     # generation with one prompt, so the box has to be able to ask "the pass
     # holding card 4" rather than "pass 4" — they are only the same number
@@ -923,20 +1416,50 @@ def compiled_passes(blob, seed=None):
     runs = compiler.timeline_runs(piece, segments)
     card_pass = {}
     for position, (start, end) in enumerate(runs):
-        for card in range(start, end):
-            card_pass[card] = position
+        for index in range(start, end):
+            card_pass[index] = position
+    selected = card_pass.get(card)
+    if card is not None and selected is None:
+        return {"passes": [], "cards": card_pass}
+
+    from . import compiled_speech_ranges
 
     passes = []
     for index, payload in enumerate(payloads):
+        if selected is not None and index != selected:
+            passes.append({"index": index, "skipped": True})
+            continue
         if payload.get("clip"):
             # Supplied footage. There is nothing to compile and nothing the
             # model reads, and saying so is better than showing an empty box.
-            passes.append({"index": index, "clip": True, "prompt": "",
+            passes.append({"index": index} if reference_capacity else
+                          {"index": index, "clip": True, "prompt": "",
                            "mode": "", "checkpoint": "", "tags": []})
             continue
-        compiled = compiler.compile_segment(payload, media.image_size,
-                                            family=compiler.piece_family(blob))
+        try:
+            compiled = compiler.compile_segment(payload, media.image_size,
+                                                family=compiler.piece_family(blob))
+        except COMPILE_FAILURES as problem:
+            if not reference_capacity:
+                raise
+            refusal = (_reference_capacity_problem(problem)
+                       if isinstance(problem, compiler.CompileError) else None)
+            row = {"index": index}
+            if refusal:
+                row["reference_capacity"] = refusal
+            passes.append(row)
+            continue
+        if reference_capacity:
+            passes.append({"index": index})
+            continue
         prompt = payload.get("prompt_override") or compiled.prompt
+        tags = compiled_tag_bindings(compiled, reference_bindings[index], prompt)
+        start, end = runs[index]
+        # Display metadata only: never feed editor selections into the model
+        # prompt or infer ownership by finding the first repeated utterance.
+        selected_speech = (None if payload.get("prompt_override") else
+            compiled_speech_ranges.project(piece, segments[start:end], prompt, tags,
+                compiled=compiled, request=payload["request"]))
         passes.append({
             "index": index,
             "clip": False,
@@ -951,11 +1474,32 @@ def compiled_passes(blob, seed=None):
             "prompt_binding": compiler.prompt_binding(compiled),
             "loras": compiler.active_loras(payload["request"].get("loras"), compiled.checkpoint,
                                            compiler.piece_family(blob)),
-            "tags": compiled_tag_bindings(compiled, reference_bindings[index], prompt),
+            "tags": tags,
+            **({"speech_ranges": selected_speech} if selected_speech is not None else {}),
             "overridden": bool(payload.get("prompt_override")),
             **({"warnings": list(compiled.warnings)} if getattr(compiled, "warnings", None) else {}),
         })
     return {"passes": passes, "cards": card_pass}
+
+
+@PromptServer.instance.routes.get("/continuity/legacy-media")
+async def legacy_media_file(request):
+    from . import legacy_media
+    filename = request.query.get("filename", "").strip()
+    output = filename.endswith((" [output]", outputs.MANAGED_SUFFIX))
+    resolver = assets.output_path if output else legacy_media.for_request
+    path = await asyncio.to_thread(resolver, request, filename)
+    if path is None:
+        relative = legacy_media._relative(filename.removesuffix(" [input]"))
+        if output or relative is None or relative.parts[0] != "continuity":
+            return web.Response(status=404)
+        root = folder_paths.get_input_directory()
+        path = os.path.realpath(os.path.join(root, *relative.parts))
+        if not folder_paths.is_within_directory(os.path.realpath(root), path) or not os.path.isfile(path):
+            return web.Response(status=404)
+    return web.FileResponse(path, headers={"X-Content-Type-Options": "nosniff",
+                                           "Content-Security-Policy": "sandbox; default-src 'none'",
+                                           "Cross-Origin-Resource-Policy": "same-origin"})
 
 
 @PromptServer.instance.routes.post("/continuity/compiled_prompt")
@@ -991,9 +1535,17 @@ async def compiled_prompt(request):
     blob = data.get("creator_data")
     if not isinstance(blob, dict):
         return web.json_response({"error": "creator_data must be a JSON object"}, status=400)
+    card = data.get("card")
+    if card is not None and type(card) is not int:
+        return web.json_response({"error": "card must be a segment index"}, status=400)
+    capacity = data.get("reference_capacity") is True
+    if capacity and card is not None:
+        return web.json_response({"error": "reference capacity is reported for the whole timeline"}, status=400)
 
     try:
-        compiled = compiled_passes(blob, data.get("seed"))
+        from . import projects
+        compiled = compiled_passes(blob, data.get("seed"), card=card, reference_capacity=capacity,
+                                   reference_store=lambda: projects.for_request(request))
     except COMPILE_FAILURES as problem:
         return web.json_response({"passes": [], "problem": str(problem)})
 

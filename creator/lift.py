@@ -61,7 +61,7 @@ import re
 
 # Where finished meshes land, under the output folder. Named in `outputs.py`
 # with the other shelves; re-exported here because this module is its reader.
-from .outputs import MESHES  # noqa: F401  (re-exported)
+from . import outputs, storage
 
 
 class LiftError(ValueError):
@@ -186,7 +186,7 @@ def stem(name):
     """
     # A gallery path carries ComfyUI's folder annotation ("take.png [output]"),
     # which is where the file is, not what it is called.
-    bare = re.sub(r"\s*\[(input|output|temp)\]$", "", str(name))
+    bare = re.sub(r"\s*\[(input|output|continuity-output|temp)\]$", "", str(name))
     base = re.sub(r"\.[A-Za-z0-9]+$", "", bare.replace("\\", "/").split("/")[-1])
     clean = re.sub(r"[^A-Za-z0-9_-]+", "_", base).strip("_")
     return clean[:80] or "mesh"
@@ -277,6 +277,11 @@ def _out(key, slot=0):
     return [key, slot]
 
 
+def scoped_source(filename):
+    return (filename.startswith(("project-ref:", "atlas:"))
+            or filename.endswith((outputs.MANAGED_SUFFIX, outputs.LEGACY_SUFFIX)))
+
+
 def _cutout(graph, side, filename, settings, pad):
     """One picture -> the square crop the conditioning reads, plus its mask.
 
@@ -285,7 +290,8 @@ def _cutout(graph, side, filename, settings, pad):
     `LoadImage` hands over inverted (transparent is 1), so it is turned back
     the right way up before the crop reads it.
     """
-    image = graph.add(f"{side}-image", "LoadImage", "cutout", image=filename)
+    loader = "ContinuityLiftLoadImage" if scoped_source(filename) else "LoadImage"
+    image = graph.add(f"{side}-image", loader, "cutout", image=filename)
     if settings["background"] == "remove":
         mask = graph.add(f"{side}-matte", "RemoveBackground", "cutout",
                          bg_removal_model=_out("lift-cutout-model"), image=_out(image))
@@ -537,44 +543,55 @@ def shelf():
     """
     import folder_paths
 
-    output = folder_paths.get_output_directory()
-    root = os.path.join(output, *MESHES.split("/"))
-    rows, folders = [], []
-    pending = [root]
+    managed, legacy = outputs.output_roots()
+    rows, folders = [], set()
+    roots = [(managed, True)]
+    if os.path.normcase(os.path.realpath(legacy)) != os.path.normcase(os.path.realpath(managed)):
+        roots.append((legacy, False))
+    for output, scoped in roots:
+        for shelf_name in outputs.mesh_shelves(scoped):
+            _scan_shelf(output, shelf_name, scoped, folder_paths, rows, folders)
+    return rows, sorted(folders)
+
+
+def _scan_shelf(output, shelf_name, managed, folder_paths, rows, folders):
+    pending = [(shelf_name, "")]
     while pending:
-        directory = pending.pop(0)
+        where, inside = pending.pop(0)
         try:
+            directory = storage._safe(output, where)
             with os.scandir(directory) as scan:
                 entries = sorted(scan, key=lambda e: e.name)
-        except OSError:
+        except (OSError, storage.StorageError):
             continue
-        inside = os.path.relpath(directory, root).replace(os.sep, "/")
-        inside = "" if inside == "." else inside
         if inside:
-            folders.append(inside)
-        where = os.path.relpath(directory, output).replace(os.sep, "/")
+            folders.add(inside)
         for entry in entries:
-            if entry.name.startswith("."):
-                continue
-            if entry.is_dir(follow_symlinks=False):
-                pending.append(entry.path)
-                continue
-            if not entry.name.lower().endswith(".glb"):
+            name = f"{where}/{entry.name}"
+            if outputs.valid_relative(name) is None:
                 continue
             try:
-                stat = entry.stat()
-            except OSError:
+                storage._safe(output, name)
+                if entry.is_dir(follow_symlinks=False):
+                    pending.append((name, f"{inside}/{entry.name}" if inside else entry.name))
+                    continue
+                if not outputs.is_mesh_path(name, managed=managed) or not entry.is_file(follow_symlinks=False):
+                    continue
+                stat = entry.stat(follow_symlinks=False)
+            except (OSError, storage.StorageError):
                 continue
+            mesh = {"filename": entry.name, "subfolder": where, "type": "output"}
+            if managed:
+                mesh["continuity_output"] = True
             rows.append({
-                "path": f"{where}/{entry.name} [output]", "name": entry.name,
+                "path": outputs.report_reference(mesh), "name": entry.name,
                 "subfolder": inside, "kind": "mesh", "size": stat.st_size, "mtime": stat.st_mtime,
-                "mesh": {"filename": entry.name, "subfolder": where, "type": "output"},
-                "lift": kept(directory, where, entry.name[:-4], folder_paths),
+                "mesh": mesh, "output_scope": "managed" if managed else "legacy",
+                "lift": kept(directory, where, entry.name[:-4], folder_paths, managed=managed),
             })
-    return rows, folders
 
 
-def kept(directory, where, stem, folder_paths):
+def kept(directory, where, stem, folder_paths, *, managed=False):
     """A mesh's papers, as the tool reads them back, or None if it has none.
 
     The file names inside become `/view` records, and the pictures it was
@@ -583,23 +600,50 @@ def kept(directory, where, stem, folder_paths):
     pointing at one that is gone.
     """
     try:
-        with open(kept_file(directory, stem, ".json"), encoding="utf-8") as handle:
+        papers_path = storage._safe(directory, f"{KEPT}/{stem}.json")
+        with open(papers_path, encoding="utf-8") as handle:
             record = json.load(handle)
     except (OSError, ValueError):
         return None
     if not isinstance(record, dict):
         return None
     papers = f"{where}/{KEPT}"
-    view = lambda name: {"filename": name, "subfolder": papers, "type": "output"}  # noqa: E731
+
+    def view(name, expected):
+        if name != expected or outputs.locate(f"{papers}/{expected}", managed=managed) is None:
+            return None
+        result = {"filename": name, "subfolder": papers, "type": "output"}
+        if managed:
+            result["continuity_output"] = True
+        return result
+
     out = {key: record.get(key) for key in ("settings", "seed", "camera", "model", "stage",
                                             "faces", "bytes")}
-    out["picture"] = view(record["picture"]) if record.get("picture") else None
-    out["maps"] = {name: view(file) for name, file in (record.get("maps") or {}).items()}
-    sides = {side: path for side, path in (record.get("views") or {}).items()
+    out["picture"] = view(record.get("picture"), f"{stem}.png")
+    maps = record.get("maps")
+    out["maps"] = {}
+    if isinstance(maps, dict):
+        for key in outputs.MESH_MAPS:
+            item = view(maps.get(key), f"{stem}.{key}.png")
+            if item is not None:
+                out["maps"][key] = item
+    views = record.get("views")
+    sides = {side: path for side, path in (views.items() if isinstance(views, dict) else ())
              if side in VIEWS and isinstance(path, str)}
     # How many pictures it was built from, whether or not they are still there:
     # one picture and a rig of them ran different stages.
     out["sides"] = len(sides)
     out["views"] = {side: path for side, path in sides.items()
-                    if folder_paths.exists_annotated_filepath(path)}
+                    if _view_exists(path, folder_paths)}
     return out
+
+
+def _view_exists(filename, folder_paths):
+    if not scoped_source(filename):
+        return folder_paths.exists_annotated_filepath(filename)
+    from . import media
+
+    try:
+        return os.path.isfile(media.resolve(filename))
+    except (ValueError, OSError):
+        return False

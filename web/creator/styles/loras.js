@@ -1,10 +1,44 @@
 // The LoRA manager grid.
 // No backticks or ${} anywhere in the CSS: each chunk is one template literal.
 export const css = `
+/* Resource libraries use the available canvas without shrinking their cards.
+   Scope both rules to this owner so settings and single-file dialogs keep
+   their existing dimensions. */
+.mmc-overlay:has(> .mmc-lora-manager) {
+  padding: 16px; box-sizing: border-box;
+}
+.mmc-modal.mmc-lora-manager {
+  width: min(1680px, 100%); height: min(960px, 100%);
+  max-width: 100%; max-height: 100%; min-width: 0; min-height: 0;
+  box-sizing: border-box;
+}
+
 /* --- lora manager --------------------------------------------------------- */
 /* Wider cells than the asset grid: a card carries a name, a base model, trigger
    words and, once active, three controls. */
-.mmc-lora-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.mmc-lora-grid { grid-template-columns: repeat(auto-fill, minmax(min(var(--mmc-lora-card-width, 230px), 100%), 1fr)); }
+.mmc-lora-manager[data-card-size="compact"] { --mmc-lora-card-width: 230px; --mmc-lora-thumb-min: 128px; }
+.mmc-lora-manager[data-card-size="medium"] { --mmc-lora-card-width: 300px; --mmc-lora-thumb-min: 180px; }
+.mmc-lora-manager[data-card-size="large"] { --mmc-lora-card-width: 380px; --mmc-lora-thumb-min: 224px; }
+.mmc-lora-card-size {
+  display: inline-flex; align-items: center; flex: none; gap: 3px; margin-left: auto; margin-right: 8px;
+  min-height: 30px; padding: 0 4px; border: 1px solid var(--mmc-line); border-radius: 999px;
+  background: var(--mmc-surface-2); color: var(--mmc-text);
+}
+.mmc-lora-card-size[hidden] { display: none; }
+.mmc-lora-swap-title {
+  flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  color: var(--mmc-strong); font-weight: 500; cursor: default;
+}
+.mmc-lora-manager .mmc-modal-head .mmc-close { flex-shrink: 0; }
+.mmc-lora-card-size > button {
+  width: 26px; height: 28px; padding: 0; border: 0; border-radius: 999px;
+  background: none; color: inherit; font: inherit; cursor: pointer;
+}
+.mmc-lora-card-size > button:hover:not(:disabled) { background: var(--mmc-wash); }
+.mmc-lora-card-size > button:disabled { color: var(--mmc-off); cursor: default; }
+.mmc-lora-card-size > button:focus-visible { outline: 2px solid var(--mmc-blue); outline-offset: -2px; }
+.mmc-lora-size-read { min-width: 5em; text-align: center; font-size: calc(11px * var(--mmc-type)); }
 /* Which folder under models/loras is being browsed. A native select: the list
    is as deep as the user's collection and the browser's own scrolling popup
    handles a hundred entries better than anything built here would. */
@@ -40,7 +74,7 @@ export const css = `
 .mmc-lora-art img, .mmc-lora-art canvas, .mmc-lora-art video, .mmc-lora-art .mmc-cell-fallback {
   position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box;
 }
-.mmc-lora-art img, .mmc-lora-art canvas, .mmc-lora-art video { object-fit: cover; display: block; }
+.mmc-lora-art img, .mmc-lora-art canvas, .mmc-lora-art video { object-fit: contain; display: block; }
 .mmc-lora-art:focus-visible { outline: 2px solid var(--mmc-edge-2); outline-offset: -2px; }
 .mmc-lora[aria-selected="true"] .mmc-check { display: flex; }
 .mmc-lora-body { display: flex; flex-direction: column; gap: 4px; padding: 10px 11px 11px; }
@@ -245,7 +279,7 @@ export const css = `
   color: var(--mmc-text); cursor: pointer; padding: 0;
 }
 .mmc-lora-art:hover .mmc-lora-star,
-.mmc-lora-art:focus-visible .mmc-lora-star,
+.mmc-lora-art:focus-within .mmc-lora-star,
 .mmc-lora-star.on { display: flex; }
 .mmc-lora-star.on { color: var(--mmc-accent); }
 .mmc-lora-star.on svg { fill: currentColor; }
@@ -308,11 +342,14 @@ export const css = `
   position: absolute; margin: 0; right: 24px; top: 50%; transform: translateY(-50%);
 }
 .mmc-lora-unified .mmc-modal-head .mmc-tab { max-width: 100%; }
+.mmc-lora-unified .mmc-modal-head > .mmc-pill {
+  max-width: 100%; min-width: 0; box-sizing: border-box;
+  white-space: normal; overflow-wrap: anywhere;
+}
 .mmc-lora-added {
   flex: 1; min-height: 0;
   display: flex; flex-direction: column; gap: 8px;
   padding: 14px 24px 0;
-  container-type: inline-size;
 }
 .mmc-lora-section-head { display: flex; align-items: center; gap: 8px; flex: none; }
 .mmc-lora-section-head h3 {
@@ -328,7 +365,7 @@ export const css = `
 }
 .mmc-lora-added-grid {
   flex: 1;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--mmc-lora-card-width, 230px), 100%), 1fr));
   gap: 10px; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 3px 96px 0;
   align-content: start; grid-auto-rows: max-content;
 }
@@ -355,7 +392,7 @@ export const css = `
 }
 .mmc-lora-added-card.muted { border-style: dashed; }
 .mmc-lora-added-thumb {
-  position: relative; display: block; width: 100%; min-height: 224px; aspect-ratio: 4 / 3;
+  position: relative; display: block; width: 100%; min-height: var(--mmc-lora-thumb-min, 128px); aspect-ratio: 4 / 3;
   margin-top: 8px; padding: 0; box-sizing: border-box; border: 1px solid var(--mmc-line); border-radius: 12px;
   overflow: hidden; background: var(--mmc-float); color: var(--mmc-dim); cursor: pointer;
 }
@@ -392,7 +429,7 @@ export const css = `
 .mmc-lora-unified .mmc-modal-bar { flex: none; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
 .mmc-lora-unified .mmc-search { min-width: 0; flex: 1 1 180px; box-sizing: border-box; }
 .mmc-lora-unified .mmc-folder { min-width: 0; max-width: 100%; box-sizing: border-box; flex: 0 1 260px; }
-.mmc-lora-unified .mmc-lora-grid { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
+.mmc-lora-unified .mmc-lora-grid { grid-template-columns: repeat(auto-fill, minmax(min(var(--mmc-lora-card-width, 230px), 100%), 1fr)); }
 .mmc-lora-library-state { color: var(--mmc-dim); font-size: calc(11px * var(--mmc-type)); margin-top: 4px; }
 .mmc-lora-library-state.on { color: var(--mmc-accent); }
 .mmc-lora-pin-notice {
@@ -403,12 +440,6 @@ export const css = `
   color: var(--mmc-warn); font-size: calc(12px * var(--mmc-type)); line-height: 1.4;
   box-shadow: 0 8px 24px var(--mmc-shadow-soft);
 }
-@container (max-width: 980px) {
-  .mmc-lora-added-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@container (max-width: 650px) {
-  .mmc-lora-added-grid { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 640px) {
   .mmc-lora-unified .mmc-modal-head { gap: 8px 14px; padding: 12px; padding-right: calc(54px * var(--mmc-type)); }
   .mmc-lora-unified .mmc-modal-head .mmc-close { right: 12px; }
@@ -417,10 +448,10 @@ export const css = `
   .mmc-lora-unified .mmc-modal-bar { gap: 8px; padding: 8px 12px; }
   .mmc-lora-unified .mmc-grid { padding-left: 12px; padding-right: 12px; }
   .mmc-lora-unified .mmc-folder { flex-basis: 100%; }
-  .mmc-lora-unified .mmc-stacks { padding-left: 12px; padding-right: 12px; }
-  .mmc-lora-unified .mmc-stack, .mmc-lora-unified .mmc-stack-save { flex-wrap: wrap; gap: 8px; padding: 10px; }
-  .mmc-lora-unified .mmc-stack-save-what, .mmc-lora-unified .mmc-stack-what { flex-basis: 100%; }
-  .mmc-lora-unified .mmc-stack-name { width: 100%; min-width: 0; box-sizing: border-box; }
+  .mmc-lora-manager .mmc-stacks { padding-left: 12px; padding-right: 12px; }
+  .mmc-lora-manager .mmc-stack, .mmc-lora-manager .mmc-stack-save { flex-wrap: wrap; gap: 8px; padding: 10px; }
+  .mmc-lora-manager .mmc-stack-save-what, .mmc-lora-manager .mmc-stack-what { flex-basis: 100%; }
+  .mmc-lora-manager .mmc-stack-name { width: 100%; min-width: 0; box-sizing: border-box; }
   .mmc-lora-unified .mmc-modal-foot { left: 12px; right: 12px; gap: 8px; padding: 10px; max-width: calc(100% - 24px); box-sizing: border-box; }
   .mmc-lora-unified .mmc-modal-foot .mmc-slots { flex: 1; min-width: 0; }
   .mmc-lora-unified .mmc-modal-foot .mmc-add { flex: none; white-space: nowrap; }

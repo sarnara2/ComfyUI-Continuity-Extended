@@ -1,11 +1,9 @@
 // Every word this UI says, said in the viewer's language.
 //
-// The language is not a setting of this pack. ComfyUI already asks the question
-// — Settings → Comfy → Locale — and a second dropdown that could disagree with
-// the first would make "which language am I in" a two-part answer. So this
-// reads the frontend's own `Comfy.Locale` and follows it, falling back to the
-// browser's tongue when the setting store has no answer (a fresh install, or
-// the test harness's stub `app`).
+// A fresh install follows ComfyUI's `Comfy.Locale`, then the browser's language
+// when that store has no answer. A viewer can choose this node's UI language
+// separately in Interface preferences. That choice changes lookup only: it
+// never writes ComfyUI's locale, authored prompts or model-language settings.
 //
 // The key *is* the English sentence. Not `settings.done` or `editor.addImage`:
 // the string the code always carried, looked up verbatim in a per-language
@@ -47,10 +45,46 @@ import { zh } from "./locales/zh.js";
 // than English.
 const DICTIONARIES = { ja, ko, zh, "zh-TW": zh };
 
-/** The dictionary for the frontend's current locale, or null for English.
- *  Read per call rather than cached: the setting can change under a running
- *  page, and everything this pack draws is rebuilt often enough to follow. */
-function dictionary() {
+// Labels of explicit languages are native names so the way back stays legible
+// after a viewer chooses an unfamiliar language. `auto` alone is translated.
+export const UI_LOCALES = Object.freeze([
+  { id: "auto", label: "Follow system" },
+  { id: "en", label: "English" },
+  { id: "ko", label: "한국어" },
+  { id: "ja", label: "日本語" },
+  { id: "zh", label: "简体中文" },
+].map(Object.freeze));
+
+let selectedLocale = "auto";
+const localeViews = new Set();
+
+/** Explicit UI owners only. Authored text is never searched or translated.
+ * Weak references let detached controls disappear without global DOM hooks. */
+export function watchUiLocale(view) {
+  const entry = { view: new WeakRef(view), locale: uiLocale() };
+  localeViews.add(entry);
+  return () => localeViews.delete(entry);
+}
+
+/** Called by the preferences owner. Unknown/missing values keep auto safe. */
+export function setUiLocale(value) {
+  selectedLocale = UI_LOCALES.some(entry => entry.id === value) ? value : "auto";
+  const locale = uiLocale();
+  for (const entry of [...localeViews]) {
+    const view = entry.view.deref();
+    if (!view) { localeViews.delete(entry); continue; }
+    if (entry.locale === locale) continue;
+    entry.locale = locale;
+    try { view.refreshLocale(); }
+    catch (error) { console.warn("Continuity UI language refresh failed", error); }
+  }
+  return selectedLocale;
+}
+
+/** Effective supported language, shared with tools that have a small catalog.
+ *  Read per call: when auto is selected a ComfyUI locale change still follows. */
+export function uiLocale() {
+  if (selectedLocale !== "auto") return selectedLocale;
   let locale;
   try {
     locale = globalThis.app?.extensionManager?.setting?.get?.("Comfy.Locale");
@@ -58,7 +92,25 @@ function dictionary() {
     locale = null;
   }
   locale ||= (typeof navigator !== "undefined" && navigator.language) || "en";
-  return DICTIONARIES[locale] ?? DICTIONARIES[locale.split("-")[0]] ?? null;
+  if (typeof locale !== "string") return "en";
+  const language = locale.split("-")[0];
+  return Object.hasOwn(DICTIONARIES, language) ? language : "en";
+}
+
+/** The chosen dictionary, or null for the English source wording. */
+function dictionary() {
+  return DICTIONARIES[uiLocale()] ?? null;
+}
+
+const localizedWording = new WeakMap();
+
+/** Diagnostics may arrive as an English key or an already translated UI message. */
+export function hasUiWording(text) {
+  if (Object.hasOwn(ko, text)) return true;
+  const catalog = dictionary();
+  if (!catalog) return false;
+  if (!localizedWording.has(catalog)) localizedWording.set(catalog, new Set(Object.values(catalog)));
+  return localizedWording.get(catalog).has(text);
 }
 
 /**
@@ -69,8 +121,9 @@ function dictionary() {
  *                          the translation orders them as its grammar wants
  */
 export function t(text, params) {
-  const translated = dictionary()?.[text] ?? text;
+  const catalog = dictionary();
+  const translated = catalog && Object.hasOwn(catalog, text) ? catalog[text] : text;
   if (!params) return translated;
   return translated.replace(/\{(\w+)\}/g, (slot, name) =>
-    name in params ? String(params[name]) : slot);
+    Object.hasOwn(params, name) ? String(params[name]) : slot);
 }

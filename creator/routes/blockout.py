@@ -1,14 +1,13 @@
 """`/continuity/blockout/*`: the blockout bench, served.
 
-Two routes, and neither is a job. The other benches queue their runs because a
+These routes do not queue a job. The other benches queue their runs because a
 run is a model on the GPU; a blockout's run happened in the browser — the
 frames arrive already drawn — and all the server does is hold them and then
 encode them, which is CPU work the render queue should never make wait (see
-`creator/blockout.py` for the whole argument). The still path has no route
-here at all: one frame goes through core's own `/upload/image`.
+`creator/blockout.py` for the whole argument).
 
 `frames` takes a multipart batch against a token the client minted; `write`
-turns whatever is staged under that token into an mp4 in the input folder.
+turns whatever is staged under that token into an image or clip.
 The validation lives here, the way it does in the other route modules: a bad
 token or a frameless write is knowable now and worth a sentence, where the
 same thing discovered inside the encoder would be a stack trace.
@@ -41,12 +40,16 @@ async def take_frames(request):
     if request.content_length and request.content_length > MOST_BATCH_BYTES:
         return web.json_response({"error": "that batch is too large"}, status=413)
     token = ""
+    managed = False
     frames = []
     try:
         reader = await request.multipart()
         async for part in reader:
             if part.name == "token":
                 token = (await part.text()).strip()
+                continue
+            if part.name == "managed":
+                managed = (await part.text()).strip() == "1"
                 continue
             try:
                 index = int(part.name or "")
@@ -59,7 +62,7 @@ async def take_frames(request):
         return web.json_response({"error": "the batch carried no frames"}, status=400)
     try:
         loop = asyncio.get_running_loop()
-        held = await loop.run_in_executor(None, blockout.take_frames, token, frames)
+        held = await loop.run_in_executor(None, lambda: blockout.take_frames(token, frames, managed=managed))
     except blockout.BlockoutError as exc:
         return web.json_response({"error": str(exc)}, status=400)
     return web.json_response({"held": held})
@@ -68,10 +71,12 @@ async def take_frames(request):
 @PromptServer.instance.routes.post("/continuity/blockout/write")
 @same_origin
 async def write_clip(request):
-    """Encode the staged frames into the input folder. -> `{path, kind}`."""
+    """Write the staged frames in the chosen shelf. -> `{path, kind}`."""
     try:
         body = await request.json()
     except (json.JSONDecodeError, ValueError):
+        return web.json_response({"error": "expected a JSON body"}, status=400)
+    if not isinstance(body, dict):
         return web.json_response({"error": "expected a JSON body"}, status=400)
     scene = body.get("scene")
     if scene is not None and not isinstance(scene, dict):
@@ -80,9 +85,18 @@ async def write_clip(request):
         loop = asyncio.get_running_loop()
         answer = await loop.run_in_executor(
             None, blockout.write,
-            body.get("token", ""), body.get("fps", 24), body.get("op", "guide"), scene)
+            body.get("token", ""), body.get("fps", 24), body.get("op", "guide"), scene,
+            body.get("managed") is True)
     except blockout.BlockoutError as exc:
         return web.json_response({"error": str(exc)}, status=400)
     except Exception as exc:  # noqa: BLE001 — an encoder failure is worth the sentence
         return web.json_response({"error": str(exc)}, status=500)
     return web.json_response(answer)
+
+
+@PromptServer.instance.routes.get("/continuity/blockout/scene")
+@same_origin
+async def load_scene(request):
+    loop = asyncio.get_running_loop()
+    scene = await loop.run_in_executor(None, blockout.load_scene, request.query.get("path"))
+    return web.json_response({"scene": scene})

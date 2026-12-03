@@ -1,3 +1,4 @@
+import { localizeDiagnostic } from "./server-messages.js";
 // Grab one frame of a video as an image file.
 //
 // The PreStage takes images — an init to restyle, a style reference — and the
@@ -12,6 +13,7 @@
 import { el, icon, drawFrame, mountOverlay } from "./dom.js";
 import { viewUrl, upload } from "./api.js";
 import { t } from "./i18n.js";
+import { capturePreviewFrame } from "./preview-frame.js";
 
 /** Where grabbed frames land under input/ — a shelf of their own, so the picker
  *  does not mix them into the root. */
@@ -36,14 +38,9 @@ export function openFrameGrab({ path }) {
  * the other place somebody scrubs to the frame they mean (#81).
  */
 export async function saveFrame(video, path) {
-  if (!video?.videoWidth) throw new Error(t("could not read the frame"));
-  const canvas = document.createElement("canvas");
-  drawFrame(canvas, video, video.videoHeight);
-  const blob = await new Promise((done) => canvas.toBlob(done, "image/png"));
-  if (!blob) throw new Error(t("could not read the frame"));
-  const stem = path.split("/").pop().replace(/\.[^.]+$/, "");
-  const name = `${stem}_t${(video.currentTime || 0).toFixed(2)}s.png`;
-  return upload(new File([blob], name, { type: "image/png" }), SUBFOLDER);
+  const file = await capturePreviewFrame(video, { filename: path, precision: 2 });
+  if (!file) throw new Error(t("could not read the frame"));
+  return upload(file, SUBFOLDER);
 }
 
 class FrameGrab {
@@ -141,7 +138,7 @@ class FrameGrab {
       const saved = await saveFrame(this.media, this.path);
       this.close({ path: saved.path });
     } catch (error) {
-      this.use.textContent = t("failed — {error}", { error: String(error.message || error) });
+      this.use.textContent = t("failed — {error}", { error: localizeDiagnostic(error) });
       this.use.disabled = false;
       this.busy = false;
     }

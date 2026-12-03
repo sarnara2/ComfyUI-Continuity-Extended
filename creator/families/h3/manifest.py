@@ -9,9 +9,9 @@ strings are the node schema's own (`creator_node._schema`), under the same
 English keys the i18n dictionaries already carry.
 """
 
-from ... import accel, canvas, compile, guide, models as core, sampling, settings
+from ... import accel, canvas, compile, guide, models as core, pika, sampling, settings
 from .. import manifest as m
-from . import contextir, declare, grammar, guidelora, models as slots, refine, still
+from . import contextir, declare, grammar, guidelora, models as slots, refine
 
 
 def _widgets():
@@ -89,7 +89,7 @@ _UI = {
     },
     "vae": {
         "title": "Video VAE",
-        "help": "Decodes the picture — a shot's, and a pre-stage still's.",
+        "help": "Decodes a shot's picture.",
         "hints": ["minimax", "h3"],
         "avoid": ["t1[_-]?image", "image[_-]vae", "audio"],
     },
@@ -229,7 +229,16 @@ TURBO = {
     # at six steps is a different schedule and the file quietly
     # stops being what it was trained as, so the switch sets what
     # the file needs rather than what the family usually wants.
-    "presets": [{"match": "lightx2v", "strength": 0.6,
+    "presets": [{"match": "pika|피카", "kind": "pika_h3_flex",
+                 "strength": pika.RECIPE["strength"],
+                 "shift_video": pika.RECIPE["shift_video"],
+                 "shift_audio": pika.RECIPE["shift_audio"],
+                 "row": {"sampler_name": pika.RECIPE["sampler"], "scheduler": "simple"},
+                 "steps": {quality: pika.RECIPE["steps"] for quality in ("draft", "medium", "good")},
+                 "sigmas": list(pika.SIGMAS), "fixed": True,
+                 "note": "Pika H3 Flex uses LCM, CFG 1 and six steps on its fixed sigma schedule. "
+                         "The effective schedule applies only while this adapter is active."},
+                {"match": "lightx2v", "strength": 0.6,
                  "shift_video": 6, "shift_audio": 3},
                 {"match": r"pdd|acc[-_]?8step", "strength": 1.0,
                  "shift_video": sampling.DEFAULTS["shift_video"],
@@ -266,9 +275,8 @@ def manifest():
         "id": declare.ID,
         "label": declare.LABEL,
         # What the arch pill's tooltip says this family is.
-        "description": "MiniMax H3 — experimental. The still is a video generation with one latent "
-                       "frame decoded as a picture, on the weights, the VAE and the canvas your render "
-                       "already uses. No second model family is loaded, and no extra file to fetch.",
+        "description": "MiniMax H3 — experimental. Video with sound from prose, keyframes and "
+                       "references; its stills are MiniMax H3 Image's.",
         "produces": sorted(declare.PRODUCES),
         "widgets": _widgets(),
         "weights": _weights(),
@@ -355,6 +363,7 @@ def manifest():
             # (`seamrestore.py`); a family declaring nothing here draws no
             # switch and the compiler's value is ignored by its loop.
             "seam_restore": True,
+            "seam_options": True,
             # Whether a card can have its fast motion slowed, re-drawn and put
             # back on the clock after it renders — `Compiled.motion_fix`. H3's
             # own pass (`motionfix.py`, planned by `derope.py`); a family
@@ -474,6 +483,7 @@ def manifest():
             # the compiler did another would be a UI describing a prompt nobody
             # was sent.
             "pipeline": declare.PROMPT_PIPELINE,
+            "card_citation_sections": list(contextir.REF_SECTIONS),
             "ordinal": "<Picture N>",
             # What the refiner's template pill offers, and what each choice is
             # for. The names are the prompting's own — a pin is sent back to
@@ -485,22 +495,5 @@ def manifest():
                 {"name": name, "help": _TEMPLATE_HELP[name]}
                 for name in refine.PROMPTING.templates
             ],
-        },
-        # The pre-stage branch: a still is a video generation whose first
-        # latent frame is decoded as a picture.
-        "still": {
-            "arch": still.ARCH,
-            "lengths": m.value_list(still.STILL_LENGTHS),
-            "default_frames": still.DEFAULT_FRAMES,
-            "default_index": still.DEFAULT_LATENT_INDEX,
-            "prompt_modes": m.value_list(still.PROMPT_MODES),
-            # The VAE's temporal packing: `base_frames` frames land in
-            # `base_latent` latent frames, and each further `frame_step`
-            # (the canvas grid's own) adds `latent_step`. Mirrors
-            # `still.latent_frames`; test_families holds the two together.
-            "latent": {"base_frames": declare.RULES.frame_offset,
-                       "base_latent": still.latent_frames(declare.RULES.frame_offset),
-                       "frame_step": declare.RULES.frame_step,
-                       "latent_step": 5},
         },
     }

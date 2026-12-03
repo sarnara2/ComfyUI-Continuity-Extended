@@ -34,11 +34,12 @@ what `entries` builds: the piece's turbo entry as it sits in the piece's stack
 turbo off wears the guide file alone, at the piece's own sampler row, which is
 the honest reading of "run this pass the way this piece samples".
 
-No torch, no ComfyUI: `guidepass.py` is what loads the file.
+`guidepass.py` loads the weights; this module only resolves distillation identity.
 """
 
 import re
 
+from ... import pika
 from . import declare
 
 # The blob key. One block on the piece, like `neural`; absent while off, so a
@@ -108,7 +109,7 @@ STYLE = next({key: role[key] for key in ("match", "prefix", "picture_form")}
 # checkpoints' own shifts. So the pass looks for that file in models/loras and
 # wears it when it is there; without it the piece's own turbo entry is the
 # fallback, half-driven and said so by the pill.
-DISTILL_MATCH = r"ref2v.*turbo"
+DISTILL_MATCH = r"ref2v.*turbo.*(?<!\d)4[\s_-]*steps?(?![a-z0-9])"
 DISTILL_STRENGTH = 1.0
 ROW = {"steps": 8, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple",
        "shift_video": 12.0, "shift_audio": 3.0}
@@ -118,7 +119,9 @@ def pick_distill(installed):
     """The published distill file among `installed` (models/loras), or ""."""
     pattern = re.compile(DISTILL_MATCH, re.IGNORECASE)
     for name in installed or ():
-        if pattern.search(str(name).split("/")[-1]):
+        if pattern.search(str(name).replace("\\", "/").rsplit("/", 1)[-1]):
+            if pika.named(name) or pika.identify(str(name)):
+                continue
             return str(name)
     return ""
 
@@ -240,6 +243,11 @@ def entries(data, request, run=None, installed=()):
         for entry in (data.get("loras") or []):
             if isinstance(entry, dict) and entry.get("name") == distill \
                     and entry.get("enabled") is not False:
+                if _number(entry.get("strength", 1.0), -100.0, 100.0, 1.0) != 0 \
+                        and (pika.named(distill) or pika.identify(distill)):
+                    raise ValueError(
+                        "The guide LoRA pass needs a compatible Ref2VA turbo LoRA. "
+                        "Pika uses a different sampler and sigma schedule.")
                 stack.append(dict(entry))
                 break
     stack.append({"name": request.lora, "strength": request.strength})

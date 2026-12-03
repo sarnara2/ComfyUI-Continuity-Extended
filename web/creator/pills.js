@@ -1,3 +1,4 @@
+import { personalPromptControl, personalPromptField } from "./personal-prompt-field.js";
 // The pill popovers — aspect ratio, short edge, and the output folder.
 //
 // They live here rather than on CreatorEditor because each is a property of a
@@ -6,6 +7,7 @@
 // output one too, over its own default.
 
 import { el, icon, dismissable, placeNear } from "./dom.js";
+import { restrictionNote } from "./option-notes.js";
 import { t } from "./i18n.js";
 import { rulesFor } from "./canvas.js";
 import { UPSCALE_MODES, DEFAULT_REFINE_DENOISE, MIN_REFINE_DENOISE, MAX_REFINE_DENOISE,
@@ -71,7 +73,7 @@ export const accelClass = (seg, on) => pillClass(seg, on ? " accel-on" : "");
  */
 export function stepperPill({ value, onChange, min = -Infinity, max = Infinity, step = 1,
                               iconName, format = String, title, width = "34px",
-                              className = "", seg = false }) {
+                              className = "", seg = false, onValueClick }) {
   const clamp = (next) => Math.min(max, Math.max(min, Math.round(next * 1e6) / 1e6));
   const arrow = (label, delta) => el("button", {
     class: "mmc-step", text: label,
@@ -82,7 +84,12 @@ export function stepperPill({ value, onChange, min = -Infinity, max = Infinity, 
   return el("div", { class: `${base}${className ? ` ${className}` : ""}`, title }, [
     arrow("−", -step),
     ...(iconName ? [icon(iconName, 16)] : []),
-    el("span", { text: format(value), style: { minWidth: width, textAlign: "center" } }),
+    el(onValueClick ? "button" : "span", {
+      class: onValueClick ? "mmc-step-value" : undefined,
+      type: onValueClick ? "button" : undefined,
+      text: format(value), style: { minWidth: width, textAlign: "center" },
+      onclick: onValueClick,
+    }),
     arrow("+", step),
   ]);
 }
@@ -144,11 +151,11 @@ function lit(text, ranges) {
 
 export function openChoicePopover(anchor, { title, options, value, onPick, extra,
                                             label = String, sub = () => null,
-                                            find = options.length >= FILTER_FROM }) {
+                                            find = options.length >= FILTER_FROM, className = "" }) {
   // Capturing the wheel is the frontend's contract for a DOM widget holding
   // focus (see creator.js): with the find line focused, a scroll over the
   // list would otherwise zoom the canvas under the popover.
-  const pop = el("div", { class: "mmc-pop mmc-pop-scroll", "data-capture-wheel": "true" });
+  const pop = el("div", { class: `mmc-pop mmc-pop-scroll ${className}`.trim(), "data-capture-wheel": "true" });
   // `find` is the caller's say: a picker of files gets the line however few
   // are on disk today, since a folder fills up and a list that changes shape
   // at eight is a list that changes shape. Anything else gets it by length.
@@ -346,7 +353,7 @@ function aspectShapes(presets) {
  *   needs naming — it does not when the popover's own title is the only thing
  *   above it
  */
-export function aspectGrid(presets, checked, facing, apply, title = null) {
+export function aspectGrid(presets, checked, facing, apply, title = null, { persistent = false } = {}) {
   const shapes = aspectShapes(presets);
   const grid = el("div", { class: "mmc-aspect-grid", role: "radiogroup" });
   const ratioOf = (label) => presets.find(([other]) => other === label)?.[1] ?? 1;
@@ -383,9 +390,19 @@ export function aspectGrid(presets, checked, facing, apply, title = null) {
           ? t("{missing} is outside this family's aspect range. {have} is the only way up "
               + "this shape is offered.", { missing: flipped(label), have: label })
           : null,
-        onclick: () => { chosen = label; apply(label, true); },
+        onclick: () => {
+          chosen = label;
+          if (persistent) paintChoice();
+          apply(label, true);
+        },
       }, [aspectGlyph(ratio, 26), el("span", { class: "mmc-aspect-num", text: label })]);
     }));
+  };
+
+  const paintChoice = () => {
+    for (const tile of grid.children) {
+      tile.setAttribute("aria-checked", String(tile.textContent === chosen));
+    }
   };
 
   const switcher = el("div", { class: "mmc-aspect-flip" }, [
@@ -418,13 +435,22 @@ export function aspectGrid(presets, checked, facing, apply, title = null) {
 
   draw();
   turn();
-  return el("div", { class: "mmc-aspect-picker" }, [
+  const picker = el("div", { class: "mmc-aspect-picker" }, [
     el("div", { class: "mmc-aspect-head" }, [
       ...(title ? [el("span", { class: "mmc-pop-title mmc-aspect-title", text: title })] : []),
       switcher,
     ]),
     grid,
   ]);
+  if (persistent) picker.setSelectedAspect = label => {
+    chosen = label;
+    if (label && ratioOf(label) !== 1 && (ratioOf(label) < 1) !== tall) {
+      tall = !tall;
+      turn();
+      draw();
+    } else paintChoice();
+  };
+  return picker;
 }
 
 /**
@@ -437,8 +463,9 @@ export function aspectGrid(presets, checked, facing, apply, title = null) {
  *   `target.aspect_source`; a preset writes `"pill"`; Auto removes the field.
  *   `ratio` may be null while a probe is still out — the glyph then draws the
  *   frame square and says nothing it does not know.
+ * @param {{className?: string}} [options]  optional layout class for the caller
  */
-export function openAspectPopover(anchor, target, commit, sources = null) {
+export function openAspectPopover(anchor, target, commit, sources = null, { className = "" } = {}) {
   // The ratios this family offers. The same set today for both, and read off
   // the piece anyway: an aspect envelope is a property of what the weights saw,
   // and the list is the manifest's to declare.
@@ -455,7 +482,7 @@ export function openAspectPopover(anchor, target, commit, sources = null) {
     commit();
   };
 
-  const pop = el("div", { class: "mmc-pop" },
+  const pop = el("div", { class: `mmc-pop ${className}`.trim() },
     [el("div", { class: "mmc-pop-title", text: t("Aspect Ratio") })]);
 
   if (donors) {
@@ -536,7 +563,7 @@ export function openAspectPopover(anchor, target, commit, sources = null) {
  * @param {() => {size:string, note:string, warn?:boolean}} spec.describe
  * @param {() => void} spec.commit    called on release, not on every pixel
  */
-export function edgeSlider({ min, max, step, value, mark, markLabel, apply, describe, commit }) {
+export function edgeSlider({ min, max, step, value, mark, markLabel, apply, describe, commit, coerceInitial = true }) {
   const edge = el("span", { class: "mmc-edge" });
   const size = el("span");
   const note = el("div", { class: "mmc-native" });
@@ -599,7 +626,7 @@ export function edgeSlider({ min, max, step, value, mark, markLabel, apply, desc
   // A hand-edited creator_data can hold an edge off the step grid; the input
   // silently snaps it, and the readout would otherwise disagree with the size
   // beside it. Written back without committing — the next change carries it.
-  if (Number(slider.value) !== value) apply(Number(slider.value));
+  if (coerceInitial && Number(slider.value) !== value) apply(Number(slider.value));
 
   const body = el("div", { class: "mmc-slider-body" }, [
     read,
@@ -613,7 +640,10 @@ export function edgeSlider({ min, max, step, value, mark, markLabel, apply, desc
   // For content living under the slider in the same popover: repainting the
   // readout is the only way it can react to its own edits, because `describe`
   // is where the caller redraws it.
-  body.repaint = paint;
+  body.repaint = (next) => {
+    if (next !== undefined) slider.value = String(snap(next));
+    paint();
+  };
   paint();
   return body;
 }
@@ -662,7 +692,7 @@ export function resolutionPillText(target, geometry) {
  * @param {() => {width:number, height:number}} geometry  recomputed as the slider moves
  * @param {() => void} commit         called on release, not on every pixel
  */
-export function openResolutionPopover(anchor, target, geometry, commit) {
+export function resolutionControls(target, geometry, commit, { coerceInitial = true } = {}) {
   // Every number on this slider is the piece's family's — where native sits,
   // where the ceiling is, what the axes snap to. They were H3's constants,
   // which was right while there was one family and is a slider marked "native"
@@ -715,13 +745,13 @@ export function openResolutionPopover(anchor, target, geometry, commit) {
         "aria-checked": checked ?? target.upscale === mode,
         onclick: () => {
           (pick ?? (() => { target.upscale = mode; }))();
-          body.repaint();          // redraws this section and the note above it
+          body.repaint(target.short_edge);
           commit();
         },
       }, [
         el("span", { class: "mmc-opt-label mmc-opt-col" }, [
           el("span", { text: label }),
-          el("span", { class: "mmc-opt-sub", text: sub }),
+          disabled ? restrictionNote(sub) : el("span", { class: "mmc-opt-sub", text: sub }),
         ]),
         el("span", { class: "mmc-radio" }),
       ]);
@@ -738,22 +768,17 @@ export function openResolutionPopover(anchor, target, geometry, commit) {
         option("direct", t("direct"),
                t("one pass at {width} × {height} — off-distribution", { width, height })));
     } else if (backend) {
-      // Under native the two family modes deliver the same picture — the slider
-      // is reachable in one pass — so offering both would be two names for one
-      // thing. What is worth contrasting here is the render against the
-      // backend, and the row keeps whichever of the two the blob already holds.
-      rows.push(option(UPSCALE_MODES[0],
-                       twoPass(target) ? t("two passes") : t("one pass"),
-                       twoPass(target)
+      // Select the mode named by the row. ReDetail suppresses twoPass(), even
+      // with a lower sample_edge stored, so leaving it must explicitly pick
+      // direct when the row offers one pass.
+      const familyMode = twoPass(target) ? UPSCALE_MODES[0] : "direct";
+      rows.push(option(familyMode,
+                       familyMode === "two_pass" ? t("two passes") : t("one pass"),
+                       familyMode === "two_pass"
                          ? t("{edge} px first, refined up to {width} × {height}",
                              { edge: sampleEdge(target), width, height })
                          : t("{width} × {height}, as sampled", { width, height }),
-                       { checked: target.upscale !== "redetail",
-                         pick: () => {
-                           if (target.upscale === "redetail") {
-                             target.upscale = UPSCALE_MODES[0];
-                           }
-                         } }));
+                       { checked: target.upscale !== "redetail" }));
     }
     if (backend) {
       const target_size = finish(backend);
@@ -791,7 +816,7 @@ export function openResolutionPopover(anchor, target, geometry, commit) {
       rows.push(el("div", { class: "mmc-refine-row" }, [
         el("span", { class: "mmc-refine-label", text: t("sampled at") }),
         stepperPill({
-          value: sampleEdge(target),
+          value: target.upscale === "direct" ? cap : sampleEdge(target),
           min: MIN_SHORT_EDGE, max: cap, step: CANVAS_MULTIPLE, width: "56px",
           title: t("The short edge the first pass samples at. At the slider's size it is "
                + "the only pass; under it, a second pass refines up to the slider."),
@@ -841,8 +866,7 @@ export function openResolutionPopover(anchor, target, geometry, commit) {
           ]),
         ]));
         if (!picked) {
-          rows.push(el("div", { class: "mmc-twopass-hint",
-                               text: t("no latent upscaler under weights") }));
+          rows.push(restrictionNote(t("Pick a latent upscaler under weights first.")));
         }
       }
       rows.push(el("div", { class: "mmc-refine-row" }, [
@@ -885,7 +909,7 @@ export function openResolutionPopover(anchor, target, geometry, commit) {
 
   const body = edgeSlider({
     min: MIN_SHORT_EDGE, max: MAX_SHORT_EDGE, step: CANVAS_MULTIPLE,
-    value: target.short_edge, mark: NATIVE_SHORT_EDGE, markLabel: "native",
+    value: target.short_edge, mark: NATIVE_SHORT_EDGE, markLabel: "native", coerceInitial,
     apply: (edge) => { target.short_edge = edge; },
     describe: () => {
       renderSection();
@@ -937,6 +961,11 @@ export function openResolutionPopover(anchor, target, geometry, commit) {
     },
     commit,
   });
+  return { body, section };
+}
+
+export function openResolutionPopover(anchor, target, geometry, commit) {
+  const { body, section } = resolutionControls(target, geometry, commit);
   const pop = el("div", { class: "mmc-pop mmc-slider" }, [body, section]);
   document.body.appendChild(pop);
   placeNear(pop, anchor);
@@ -1075,8 +1104,8 @@ export function openFacesPopover(anchor, { target, piece = target, commit, valid
         }),
       ]));
       rows.push(el("div", { class: "mmc-pop-note",
-                            text: t("Costs a second, smaller generation per pass, and "
-                                  + "needs a SAM3 checkpoint picked under weights.") }));
+                            text: t("Costs a second, smaller generation per pass.") }),
+        restrictionNote(t("Pick a SAM3 checkpoint under weights to use the face pass.")));
     }
     body.replaceChildren(...rows);
   };
@@ -1209,13 +1238,11 @@ export function openNeuralPopover(anchor, { target, commit, still = false, geome
       const gigabytes = size
         ? neuralEstimateGb(size.width, size.height, still ? block.scale : 1, block.precision)
         : null;
-      rows.push(el("div", { class: "mmc-pop-note", text: [
-        gigabytes != null
+      rows.push(el("div", { class: "mmc-pop-note", text: gigabytes != null
           ? t("About {gb} GB of VRAM per frame at {width} × {height}.",
               { gb: gigabytes.toFixed(1), width: size.width, height: size.height })
-          : t("About a gigabyte of VRAM per megapixel."),
-        ready ? "" : t("Not set up on this machine: the settings page's 'Neural refiner' section says what is missing."),
-      ].filter(Boolean).join(" ") }));
+          : t("About a gigabyte of VRAM per megapixel.") }));
+      if (!ready) rows.push(restrictionNote(t("Not set up on this machine: the settings page's 'Neural refiner' section says what is missing.")));
       const shot = picture?.();
       if (shot) {
         rows.push(el("button", {
@@ -1227,8 +1254,7 @@ export function openNeuralPopover(anchor, { target, commit, still = false, geome
         }, [icon("swap", 14), el("span", { text: t("See what it does") })]));
       }
     } else if (!ready) {
-      rows.push(el("div", { class: "mmc-pop-note",
-                            text: t("Not set up on this machine: the settings page's 'Neural refiner' section says what is missing.") }));
+      rows.push(restrictionNote(t("Not set up on this machine: the settings page's 'Neural refiner' section says what is missing.")));
     }
     body.replaceChildren(...rows);
     if (naming) body.querySelector(".mmc-neural-name")?.focus();
@@ -1549,15 +1575,9 @@ export function openGuideLoraPopover(anchor, { target, commit, onPickLook = null
     }
     rows.push(el("div", { class: "mmc-glora-prompt" }, [
       el("span", { class: "mmc-nr-label", text: t("told") }),
-      // `text`, not `value`: a textarea's content is its text node, and a
-      // value attribute on one is ignored.
-      el("textarea", {
-        class: "mmc-glora-text", rows: "3", spellcheck: "false",
-        placeholder: t("The file's trigger caption"),
-        text: block.prompt,
-        oninput: (event) => { block.prompt = event.target.value; commit(); },
-        onkeydown: (event) => event.stopPropagation(),
-      }),
+      personalPromptControl(personalPromptField(block.prompt, text => { block.prompt = text; commit(); },
+        { className: "mmc-glora-text", rows: 3, plainValue: true,
+          ariaLabel: t("The file's trigger caption"), placeholder: t("The file's trigger caption") })),
     ]));
     return rows;
   };

@@ -15,12 +15,10 @@ another machine carried someone else's folder names along with it.
 So it is not in `creator_data` and it is not a widget. It is one small JSON file
 that the settings page writes and the save node reads.
 
-**Where it lives, and why not under `user/default/`.** The picker's favorites go
-through the frontend's userdata API, which files them per ComfyUI user. This
-cannot: it is read while a queued prompt executes, and an execution has no
-request behind it and therefore no user. A file that the settings page wrote to
-one place and the node read from another would be a setting that silently does
-nothing. One file beside `user/`, read the same way by both.
+**Where it lives.** The selected Continuity data root keeps this in `machine/`
+and the user's libraries in `users/<user>/`. Queued execution has no request
+user, so machine preferences keep one shared path. `storage.py` migrates the
+old ComfyUI user paths before changing that root.
 
 This file decides what a setting is *allowed* to be; `web/creator/
 settings.js` decides what the page *offers*. They are not mirrors and there is
@@ -33,9 +31,10 @@ runs it standalone, the same way `outputs.py` is tested.
 """
 
 import json
+import math
 import os
 
-from . import outputs, sampling
+from . import outputs, sampling, storage
 from .families.h3 import derope
 from .families import registry
 from .screens import spec as screen_spec
@@ -79,11 +78,36 @@ def default_prefixes():
 
 
 # The roads a blended seam can take, see `DEFAULTS["seam_handoff"]`.
-SEAM_HANDOFFS = ("frames", "latent", "levelled", "masked")
+SEAM_HANDOFFS = ("frames", "latent", "levelled", "masked", "clown")
+# Copied onto newly created cards, never read as a live rendering override.
+SEAM_DEFAULTS = {"audio_handoff": "pcm", "audio_frames": 0,
+                 "join_match": False, "diagnostics": False, "video_handoff": "latent",
+                 "level_lock": "auto"}
 # Which loader puts H3's LoRAs on, see `DEFAULTS["lora_loader"]`.
 LORA_LOADERS = ("vendored", "core")
 PREVIEW_AUDIO_MODES = ("muted", "hover")
+JOINT_DEFAULTS = {"scale": 2.0, "steps": 6, "denoise": 0.2, "window_seconds": 5.0, "overlap_seconds": 1.25}
+HUNTER_DEFAULTS = {"count": 3, "short_edge": 0, "candidate_steps": 6, "final_steps": 2,
+                   "final_audio_mode": "original"}
+SHEET_SIZES = (4, 8, 16)
+SHEET_DEFAULTS = {"megapixels": 16, "steps": 8}
+LOOP_DEFAULTS = {"duration_s": 3.0, "prompt_mode": "manual"}
+SYSTEM_MONITOR_INTERVALS = (0.5, 1, 1.5, 2)
+SYSTEM_MONITOR_FLAGS = ("enabled", "cpu", "ram", "gpu", "vram", "temperature", "power")
+SYSTEM_MONITOR_DEFAULTS = {**dict.fromkeys(SYSTEM_MONITOR_FLAGS, True), "style": "bars", "interval": 0.5}
+
 DEFAULTS = {
+    "joint_capture": True,
+    "joint_upscale": dict(JOINT_DEFAULTS),
+    "hunter_defaults": dict(HUNTER_DEFAULTS),
+    "sheet_defaults": dict(SHEET_DEFAULTS),
+    "loop_defaults": dict(LOOP_DEFAULTS),
+    "system_monitor": dict(SYSTEM_MONITOR_DEFAULTS),
+    "h3_manual_sigmas_enabled": False,
+    "h3_manual_sigmas": "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0",
+    "h3_vsa": {"enabled": False, "gate": "", "keep_percent": 10,
+               "start_percent": 0.2, "end_percent": 1.0,
+               "min_tokens": 12288, "dense_blocks": ""},
     "video_crf": DEFAULT_CRF,
     # `{family: prefix}` apiece — see `default_prefixes` above. Asked of the
     # registry rather than written out, so the tree has one author; asked once,
@@ -117,6 +141,10 @@ DEFAULTS = {
     "autoplay_previews": True,
     # Finished node previews and fullscreen take reviews; card volume is separate.
     "preview_audio": "muted",
+    "timeline_card_density": "full",
+    "timeline_header_visibility": "hover",
+    "whole_preview_initial": "saved",
+    "prestage_default_arch": None,
     # Card labels only; loading and the detail sheet keep their model metadata.
     "lora_skip_metadata": False,
     # How many of a turbo render's opening steps run on the un-distilled
@@ -149,6 +177,7 @@ DEFAULTS = {
     # again — the road every render took before any of these existed, kept so
     # the four can be compared on the same strip.
     "seam_handoff": "latent",
+    "seam_defaults": dict(SEAM_DEFAULTS),
     # What a screen's tracker looks like: `{"pattern", "colour"}`, from
     # `screens.spec.PATTERNS` and `COLOURS`. The first screen on a shot takes
     # this colour and a second the next free one. It reaches the render — the
@@ -232,6 +261,7 @@ DEFAULTS = {
     # with the rest. The URL and the key are not in it: `refine_remote.py` keeps
     # those, and only the backend's *name* and the model's travel.
     "refiner": {},
+    "translator": {},
     # The DLSS refiner's saved setups, in the order they were saved:
     # `[{"name": "...", "block": {...}}]`. Six numbers is not much to keep, and
     # keeping them is the difference between a profile somebody found by eye and
@@ -273,6 +303,11 @@ DEFAULTS = {
     #
     # UI-only, like the pills and the text scale above.
     "theme": "follow",
+    "prompt_accent": "amber",
+    # A UI dictionary override for this pack alone. Fresh installs keep reading
+    # ComfyUI's locale (then the browser's language) until a language is chosen.
+    # Neither authored prompts nor the model's translation language read it.
+    "ui_locale": "auto",
     # How far this pack's surfaces step off the ground beneath them.
     #
     # The four surfaces are each a mix of the palette's ground and its ink; this
@@ -346,6 +381,8 @@ MAX_TEXT_SCALE = 1.6
 # What the pack may wear. "follow" reads ComfyUI's palette; "dark" pins a dark
 # ground regardless of it. No "light": see the note on the setting itself.
 THEMES = ("follow", "dark")
+PROMPT_ACCENTS = ("amber", "sage", "teal", "blue", "lavender", "rose", "clay", "slate")
+UI_LOCALES = ("auto", "en", "ko", "ja", "zh")
 
 # How far the surface ladder may be pushed. The floor is where the four surfaces
 # stop being four; the ceiling is where the cards stop looking like they belong
@@ -390,6 +427,31 @@ def clean(raw):
     if not isinstance(raw, dict):
         raise ValueError("settings must be an object")
     clean_settings = dict(DEFAULTS)
+    enabled = raw.get("h3_manual_sigmas_enabled", False)
+    if not isinstance(enabled, bool):
+        raise ValueError("Manual sigmas enabled must be true or false.")
+    custom_sigmas = raw.get("h3_manual_sigmas", DEFAULTS["h3_manual_sigmas"])
+    if not isinstance(custom_sigmas, str):
+        raise ValueError("Manual sigmas must be a comma-separated list of numbers.")
+    if enabled:
+        from .sigma_schedule import parse
+        parse(custom_sigmas)
+    clean_settings["h3_manual_sigmas_enabled"] = enabled
+    clean_settings["h3_manual_sigmas"] = custom_sigmas.strip()
+    clean_settings["h3_vsa"] = clean_vsa(raw.get("h3_vsa"))
+    clean_settings["joint_upscale"] = clean_joint_upscale(raw.get("joint_upscale"))
+    for key, defaults, validate in (
+            ("hunter_defaults", HUNTER_DEFAULTS, _valid_hunter_defaults),
+            ("sheet_defaults", SHEET_DEFAULTS, _valid_sheet_defaults),
+            ("loop_defaults", LOOP_DEFAULTS, _valid_loop_defaults),
+            ("system_monitor", SYSTEM_MONITOR_DEFAULTS, _valid_system_monitor)):
+        supplied = raw.get(key, {})
+        if not isinstance(supplied, dict):
+            raise ValueError(f"{key} must be an object")
+        profile = {field: supplied.get(field, default) for field, default in defaults.items()}
+        if not validate(profile):
+            raise ValueError(f"Invalid {key.replace('_', ' ')}.")
+        clean_settings[key] = profile
     if "video_crf" in raw and raw["video_crf"] is not None:
         crf = raw["video_crf"]
         # `True` is an int in Python and would sail through as crf 1.
@@ -456,6 +518,16 @@ def clean(raw):
         if theme not in THEMES:
             raise ValueError("theme must be one of: " + ", ".join(THEMES))
         clean_settings["theme"] = theme
+    if "prompt_accent" in raw and raw["prompt_accent"] is not None:
+        accent = raw["prompt_accent"]
+        if accent not in PROMPT_ACCENTS:
+            raise ValueError("prompt_accent must be one of: " + ", ".join(PROMPT_ACCENTS))
+        clean_settings["prompt_accent"] = accent
+    if "ui_locale" in raw and raw["ui_locale"] is not None:
+        locale = raw["ui_locale"]
+        if locale not in UI_LOCALES:
+            raise ValueError("ui_locale must be one of: " + ", ".join(UI_LOCALES))
+        clean_settings["ui_locale"] = locale
     if "latent_cache_gb" in raw and raw["latent_cache_gb"] is not None:
         size = raw["latent_cache_gb"]
         # `True` is an int in Python and would sail through as one gigabyte,
@@ -501,6 +573,8 @@ def clean(raw):
         clean_settings["chat"] = clean_chat(raw["chat"])
     if "refiner" in raw and raw["refiner"] is not None:
         clean_settings["refiner"] = clean_refiner(raw["refiner"])
+    if "translator" in raw and raw["translator"] is not None:
+        clean_settings["translator"] = clean_translator(raw["translator"])
     if "neural_profiles" in raw and raw["neural_profiles"] is not None:
         clean_settings["neural_profiles"] = clean_neural_profiles(raw["neural_profiles"])
     if "neural_start" in raw and raw["neural_start"] is not None:
@@ -509,6 +583,8 @@ def clean(raw):
         if raw["seam_handoff"] not in SEAM_HANDOFFS:
             raise ValueError(f"seam_handoff must be one of {', '.join(SEAM_HANDOFFS)}")
         clean_settings["seam_handoff"] = raw["seam_handoff"]
+    clean_settings["seam_defaults"] = clean_seam_defaults(
+        raw.get("seam_defaults"), video_handoff=clean_settings["seam_handoff"])
     if "lora_loader" in raw and raw["lora_loader"] is not None:
         if raw["lora_loader"] not in LORA_LOADERS:
             raise ValueError(f"lora_loader must be one of {', '.join(LORA_LOADERS)}")
@@ -517,8 +593,26 @@ def clean(raw):
         if raw["preview_audio"] not in PREVIEW_AUDIO_MODES:
             raise ValueError(f"preview_audio must be one of {', '.join(PREVIEW_AUDIO_MODES)}")
         clean_settings["preview_audio"] = raw["preview_audio"]
+    if "timeline_card_density" in raw:
+        if raw["timeline_card_density"] not in ("full", "hover", "manual"):
+            raise ValueError("timeline_card_density must be full, hover or manual")
+        clean_settings["timeline_card_density"] = raw["timeline_card_density"]
+    if "timeline_header_visibility" in raw:
+        if raw["timeline_header_visibility"] not in ("always", "hover"):
+            raise ValueError("timeline_header_visibility must be always or hover")
+        clean_settings["timeline_header_visibility"] = raw["timeline_header_visibility"]
+    preview_initial = raw.get("whole_preview_initial")
+    if preview_initial is not None:
+        if preview_initial not in ("saved", "quick"):
+            raise ValueError("whole_preview_initial must be saved or quick")
+        clean_settings["whole_preview_initial"] = preview_initial
+    prestage_arch = raw.get("prestage_default_arch")
+    if prestage_arch is not None:
+        if not isinstance(prestage_arch, str) or prestage_arch not in registry.STILL_ARCHES:
+            raise ValueError("prestage_default_arch must name a supported still architecture")
+        clean_settings["prestage_default_arch"] = prestage_arch
     for flag in ("show_shift_pills", "autoplay_previews", "advanced", "latent_cache",
-                 "lora_skip_metadata"):
+                 "lora_skip_metadata", "joint_capture"):
         if flag in raw and raw[flag] is not None:
             if not isinstance(raw[flag], bool):
                 raise ValueError(f"{flag} must be true or false")
@@ -530,6 +624,77 @@ def clean(raw):
         clean_settings[key] = clean_prefixes(
             key, raw.get(key), dict(defaults[kind]), legacy)
     return clean_settings
+
+
+def clean_joint_upscale(raw):
+    if raw is None:
+        return dict(JOINT_DEFAULTS)
+    if not isinstance(raw, dict):
+        raise ValueError("Invalid joint upscale settings.")
+    options = {key: raw.get(key, default) for key, default in JOINT_DEFAULTS.items()}
+    if (any(type(v) not in (float, int) or not math.isfinite(v) for v in options.values())
+            or options["scale"] not in (1.5, 2)
+            or type(options["steps"]) is not int or not 1 <= options["steps"] <= 200
+            or not 0 < options["denoise"] < 1
+            or not 0 < options["overlap_seconds"] < options["window_seconds"] <= 60):
+        raise ValueError("Invalid joint upscale settings.")
+    return options
+
+
+def _valid_hunter_defaults(profile):
+    return (type(profile["count"]) is int and 1 <= profile["count"] <= 3
+            and type(profile["short_edge"]) is int and profile["short_edge"] in (0, 384, 480, 640, 768)
+            and all(type(profile[key]) is int and 1 <= profile[key] <= 200
+                    for key in ("candidate_steps", "final_steps"))
+            and profile["final_audio_mode"] in ("original", "refine"))
+
+
+def _valid_sheet_defaults(profile):
+    return (type(profile["megapixels"]) is int and profile["megapixels"] in SHEET_SIZES
+            and type(profile["steps"]) is int and 1 <= profile["steps"] <= 200)
+
+
+def _valid_loop_defaults(profile):
+    duration = profile["duration_s"]
+    return (type(duration) in (int, float) and 1 <= duration <= 15
+            and profile["prompt_mode"] in ("manual", "auto"))
+
+
+def _valid_system_monitor(profile):
+    interval = profile["interval"]
+    return (all(isinstance(profile[key], bool) for key in SYSTEM_MONITOR_FLAGS)
+            and profile["style"] in ("bars", "numbers")
+            and type(interval) in (int, float) and interval in SYSTEM_MONITOR_INTERVALS)
+
+
+def clean_vsa(raw):
+    import math
+    import re
+
+    if raw is None:
+        return dict(DEFAULTS["h3_vsa"])
+    if not isinstance(raw, dict):
+        raise ValueError("VSA settings must be an object.")
+    out = {**DEFAULTS["h3_vsa"], **{k: v for k, v in raw.items() if k in DEFAULTS["h3_vsa"]}}
+    if not isinstance(out["enabled"], bool):
+        raise ValueError("VSA enabled must be true or false.")
+    for key in ("gate", "dense_blocks"):
+        if not isinstance(out[key], str):
+            raise ValueError("VSA gate and dense blocks must be text.")
+        out[key] = out[key].strip()
+    for key, low, high in (("keep_percent", 0.5, 95), ("start_percent", 0, 1),
+                           ("end_percent", 0, 1), ("min_tokens", 0, 1048576)):
+        value = out[key]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not low <= value <= high:
+            raise ValueError("VSA numeric settings are outside their supported range.")
+    if out["min_tokens"] != int(out["min_tokens"]):
+        raise ValueError("VSA minimum tokens must be a whole number.")
+    out["min_tokens"] = int(out["min_tokens"])
+    if out["start_percent"] >= out["end_percent"]:
+        raise ValueError("VSA start must be earlier than end, between 0 and 1.")
+    if out["dense_blocks"] and not re.fullmatch(r"\s*\d+(?:\s*-\s*\d+)?(?:\s*,\s*\d+(?:\s*-\s*\d+)?)*\s*", out["dense_blocks"]):
+        raise ValueError("VSA dense blocks must be numbers or ranges, for example: 0, 1, 47-49.")
+    return out
 
 
 def clean_prefixes(key, raw, defaults, legacy):
@@ -566,7 +731,8 @@ def clean_prefixes(key, raw, defaults, legacy):
     if isinstance(raw, str):
         typed = cleaned(raw, legacy)
         if typed != legacy:
-            return {family: typed for family in defaults}
+            return {family: outputs.image_prefix_for_family(typed, family) if key == "image_prefix" else typed
+                    for family in defaults}
         return defaults
     if not isinstance(raw, dict):
         raise ValueError(f"{key} must map a family id to a folder")
@@ -575,13 +741,57 @@ def clean_prefixes(key, raw, defaults, legacy):
             raise ValueError(f"{key}: a family id must be a string")
         if value is None:
             continue
-        defaults[family] = cleaned(value, defaults.get(family, legacy))
+        current = defaults.get(family, legacy)
+        prefix = cleaned(value, current)
+        if key == "image_prefix" and family in defaults:
+            prefix = outputs.image_prefix_for_family(prefix, family)
+        if family in defaults and "/" in current:
+            stem = current.rsplit("/", 1)[-1]
+            previous = f"{outputs.RENDERS if key == 'video_prefix' else outputs.STILLS}/{family}/{stem}"
+            if prefix == previous or prefix == legacy:
+                continue
+        defaults[family] = prefix
     return defaults
 
 
 # The settings that map a family or backend id to a block of its own, which
 # `save` merges per id rather than replacing whole.
-KEYED_MAPS = ("weights", "upscale_weights", "control_weights", "accel")
+def clean_seam_defaults(raw, *, video_handoff="latent"):
+    """One complete, independent starting profile for future blank segments."""
+    out = {**SEAM_DEFAULTS, "video_handoff": video_handoff}
+    if raw is None:
+        return out
+    if not isinstance(raw, dict):
+        raise ValueError("seam_defaults must be an object")
+    if "video_handoff" in raw:
+        if raw["video_handoff"] not in SEAM_HANDOFFS:
+            raise ValueError(f"seam_defaults.video_handoff must be one of {', '.join(SEAM_HANDOFFS)}")
+        out["video_handoff"] = raw["video_handoff"]
+    if "audio_handoff" in raw:
+        if raw["audio_handoff"] not in ("pcm", "latent"):
+            raise ValueError("seam_defaults.audio_handoff must be pcm or latent")
+        out["audio_handoff"] = raw["audio_handoff"]
+    if "audio_frames" in raw:
+        frames = raw["audio_frames"]
+        if (isinstance(frames, bool) or not isinstance(frames, (int, float))
+                or not math.isfinite(frames) or frames != int(frames)):
+            raise ValueError("seam_defaults.audio_frames must be a whole number")
+        if not 0 <= frames <= 96:
+            raise ValueError("seam_defaults.audio_frames must be between 0 and 96")
+        out["audio_frames"] = int(frames)
+    if "level_lock" in raw:
+        if raw["level_lock"] not in ("auto", "off"):
+            raise ValueError("seam_defaults.level_lock must be auto or off")
+        out["level_lock"] = raw["level_lock"]
+    for key in ("join_match", "diagnostics"):
+        if key in raw:
+            if not isinstance(raw[key], bool):
+                raise ValueError(f"seam_defaults.{key} must be true or false")
+            out[key] = raw[key]
+    return out
+
+
+KEYED_MAPS = ("weights", "upscale_weights", "control_weights", "accel", "video_prefix", "image_prefix")
 
 
 def clean_accel(raw):
@@ -668,6 +878,10 @@ CHAT_COUNTS = (("short_edge", 1), ("still_edge", 1), ("video_edge", 1), ("seed",
 SEED_POLICIES = ("fixed", "random")
 # The verbosity dial, 0 to 1: a fraction, not a count, so it has its own check.
 CHAT_DIALS = ("verbosity",)
+# How many model calls Director plans a piece in (`director_calls.STEPS`):
+# many small ones, which hold on every model, or two large ones for a model
+# that can carry a whole brief at once.
+PLAN_STEPS = ("small", "large")
 
 
 def clean_chat(raw):
@@ -719,13 +933,48 @@ def clean_chat(raw):
         if raw["seed_policy"] not in SEED_POLICIES:
             raise ValueError("chat.seed_policy must be one of " + ", ".join(SEED_POLICIES))
         kept["seed_policy"] = raw["seed_policy"]
+    if raw.get("plan_steps") is not None:
+        if raw["plan_steps"] not in PLAN_STEPS:
+            raise ValueError("chat.plan_steps must be one of " + ", ".join(PLAN_STEPS))
+        kept["plan_steps"] = raw["plan_steps"]
     return kept
 
 
 REFINER_BACKENDS = ("local", "remote")
-REFINER_NAMES = ("model", "remoteModel", "language", "skill")
-REFINER_FLAGS = ("eject", "reference_images")
+REFINER_NAMES = ("model", "remoteModel", "promptLocalModel", "promptRemoteModel", "chatgptModel",
+                 "language", "skill", "chatDevice")
+REFINER_FLAGS = ("eject", "reference_images", "reasoning")
 REFINER_TABLES = ("skillModes", "templates")
+
+
+def clean_translator(raw):
+    """A translation model choice never changes the refiner's profile."""
+    if not isinstance(raw, dict):
+        raise ValueError("translator must be an object")
+    clean = {}
+    if "backend" in raw:
+        if raw["backend"] not in REFINER_BACKENDS:
+            raise ValueError("translator.backend must be local or remote")
+        clean["backend"] = raw["backend"]
+    for key in ("model", "remoteModel", "language"):
+        if key in raw:
+            if not isinstance(raw[key], str):
+                raise ValueError(f"translator.{key} must be a name")
+            clean[key] = raw[key]
+    if "source" in raw:
+        if raw["source"] not in ("auto", "original", "refined"):
+            raise ValueError("translator.source must be auto, original or refined")
+        clean["source"] = raw["source"]
+    for key in ("temperature", "seed", "maxTokens"):
+        if key in raw:
+            if isinstance(raw[key], bool) or not isinstance(raw[key], (int, float)):
+                raise ValueError(f"translator.{key} must be a number")
+            clean[key] = raw[key]
+    if "eject" in raw:
+        if not isinstance(raw["eject"], bool):
+            raise ValueError("translator.eject must be true or false")
+        clean["eject"] = raw["eject"]
+    return clean
 
 
 def clean_refiner(raw):
@@ -745,6 +994,10 @@ def clean_refiner(raw):
         if raw["backend"] not in REFINER_BACKENDS:
             raise ValueError("refiner.backend must be one of " + ", ".join(REFINER_BACKENDS))
         kept["backend"] = raw["backend"]
+    if raw.get("promptBackend") is not None:
+        if raw["promptBackend"] not in ("", *REFINER_BACKENDS, "chatgpt"):
+            raise ValueError("refiner.promptBackend must be default, local, remote or chatgpt")
+        kept["promptBackend"] = raw["promptBackend"]
     for key in REFINER_NAMES:
         if raw.get(key) is None:
             continue
@@ -764,6 +1017,11 @@ def clean_refiner(raw):
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError(f"refiner.{key} must be a number")
         kept[key] = value
+    reply_tokens = raw.get("promptReplyTokens")
+    if reply_tokens is not None:
+        if type(reply_tokens) is not int or not 256 <= reply_tokens <= 8192:
+            raise ValueError("refiner.promptReplyTokens must be an integer between 256 and 8192")
+        kept["promptReplyTokens"] = reply_tokens
     for key in REFINER_TABLES:
         if raw.get(key) is None:
             continue
@@ -842,43 +1100,60 @@ def clean_neural_profiles(raw):
 
 
 def path():
-    """The settings file. Imported lazily so this module stays standalone."""
-    import folder_paths
-
-    return os.path.join(folder_paths.get_user_directory(), FILE)
+    """The shared machine settings at the selected Continuity data root."""
+    return storage.machine_path(FILE)
 
 
 def legacy_path():
-    """Where the same settings sat under the old name. See `LEGACY_FILE`.
-
-    Off `path()` rather than off `folder_paths` a second time: this module keeps
-    exactly one ComfyUI import, in `path`, so that it runs standalone under
-    `tests/test_settings.py` — and a second one here would be a second thing a
-    caller has to know to replace.
-    """
+    """The migrated settings under the pack's previous name."""
     return os.path.join(os.path.dirname(path()), LEGACY_FILE)
 
 
-def load():
-    """The stored settings, with every key filled in.
+def _stored_settings(raw):
+    try:
+        return clean(raw)
+    except (ValueError, TypeError, OverflowError):
+        if not isinstance(raw, dict):
+            raise ValueError("settings must be an object") from None
+    # Old or hand-edited preferences can contain one invalid value. Validate
+    # interdependent fields together and preserve the other settings.
+    groups = [("h3_manual_sigmas", "h3_manual_sigmas_enabled"), ("seam_defaults", "seam_handoff")]
+    paired = {key for group in groups for key in group}
+    groups.extend((key,) for key in DEFAULTS if key in raw and key not in paired)
+    valid = {}
+    for group in groups:
+        fields = {key: raw[key] for key in group if key in raw}
+        try:
+            clean(fields)
+        except (ValueError, TypeError, OverflowError):
+            continue
+        valid.update(fields)
+    return clean(valid)
 
-    A file that cannot be read or cannot be understood reads as the defaults —
-    which is what this pack did before anyone opened the settings page, and what
-    the page will show, so a value that did not survive is visibly gone rather
-    than quietly in force.
-    """
+
+def _load(*, for_write=False):
     for candidate in (path(), legacy_path()):
         try:
             with open(candidate, "r", encoding="utf-8") as handle:
-                return clean(json.load(handle))
-        except (OSError, ValueError):
+                return _stored_settings(json.load(handle))
+        except FileNotFoundError:
             continue
+        except (ValueError, OSError):
+            if for_write:
+                raise
     # Through `clean` rather than a copy of DEFAULTS, so the per-family
     # folder blocks come back as this file's own dicts and no caller can
     # reach the defaults through them.
     return clean({})
 
 
+@storage.serialized
+def load():
+    """Read usable preferences and fill missing or invalid groups with defaults."""
+    return _load()
+
+
+@storage.serialized
 def save(raw):
     """Store a settings patch and hand back the whole stored file. Raises
     ValueError on a value this pack will not write.
@@ -891,7 +1166,7 @@ def save(raw):
     """
     if not isinstance(raw, dict):
         raise ValueError("settings must be an object")
-    current = load()
+    current = _load(for_write=True)
     merged = {**current, **raw}
     # The per-family (per-backend) maps merge one level down: a patch
     # naming Krea 2's files says nothing about H3's. Every writer of these
@@ -900,10 +1175,14 @@ def save(raw):
     # primed at all — put an empty map over every other family's picks. The
     # block a patch does name replaces that family's whole block: a node
     # writes only what is picked, so a slot it cleared is cleared here too.
-    for key in KEYED_MAPS:
-        if isinstance(raw.get(key), dict) and isinstance(current.get(key), dict):
+    for key in (*KEYED_MAPS, "seam_defaults", "joint_upscale", "hunter_defaults", "sheet_defaults",
+                "loop_defaults", "system_monitor", "h3_vsa"):
+        if isinstance(raw.get(key), dict):
             merged[key] = {**current[key], **raw[key]}
-    stored = clean(merged)
+    return _write(clean(merged))
+
+
+def _write(stored):
     target = path()
     os.makedirs(os.path.dirname(target), exist_ok=True)
     # Written whole and moved into place: the save node reads this file while
@@ -915,6 +1194,61 @@ def save(raw):
     return stored
 
 
+# These are editable preferences from the Settings page. Installed resources,
+# model libraries, authentication and storage records have separate owners.
+PREFERENCE_SECTIONS = {
+    "Video": ("video_crf",),
+    "Renders": ("video_prefix",),
+    "Stills": ("image_prefix",),
+    "Seams": ("seam_defaults.video_handoff", "seam_defaults.join_match",
+              "seam_defaults.level_lock", "turbo_lead_in"),
+    "New segment defaults": ("seam_defaults.audio_handoff", "seam_defaults.audio_frames",
+                             "seam_defaults.diagnostics"),
+    "Joint upscale": ("joint_capture", "joint_upscale"),
+    "Seed Hunter": ("hunter_defaults",),
+    "Character sheets": ("sheet_defaults",),
+    "New loop cards": ("loop_defaults",),
+    "H3 sampling schedule": ("h3_manual_sigmas_enabled", "h3_manual_sigmas"),
+    "H3 sparse video attention": ("h3_vsa",),
+    "Passes": ("motion_fix_abstain", "lora_loader", "neural_dll"),
+    "Screens": ("screen_tracker", "screen_debug"),
+    "Nodes": ("advanced", "show_shift_pills", "autoplay_previews", "preview_audio",
+              "preview_max_px", "preview_quality", "timeline_card_density", "timeline_header_visibility",
+              "system_monitor"),
+    "Node controls": ("advanced", "show_shift_pills"),
+    "Preview": ("autoplay_previews", "preview_audio", "preview_max_px", "preview_quality",
+                "timeline_card_density", "timeline_header_visibility"),
+    "System monitor": ("system_monitor",),
+    "New pre-stage": ("prestage_default_arch",),
+    "Language": ("ui_locale",),
+    "Appearance": ("lora_skip_metadata", "text_scale", "theme", "surface_lift", "prompt_accent"),
+    "Workspace": ("whole_preview_initial",),
+    "Models and instructions": ("refiner",),
+    "Reference cache": ("latent_cache", "latent_cache_days", "latent_cache_gb"),
+}
+
+
+@storage.serialized
+def reset_preferences(section):
+    """Restore Settings-page preferences without deleting any store."""
+    if not isinstance(section, str) or section not in ("all", *PREFERENCE_SECTIONS):
+        raise ValueError("Unknown settings section.")
+    paths = (tuple(path for paths in PREFERENCE_SECTIONS.values() for path in paths)
+             if section == "all" else PREFERENCE_SECTIONS[section])
+    current, defaults = _load(for_write=True), clean({})
+    for path in paths:
+        key, separator, item = path.partition(".")
+        if separator:
+            current[key] = {**current[key], item: defaults[key][item]}
+        else:
+            current[key] = defaults[key]
+    if "refiner" in paths:
+        # An explicit default supersedes a pre-migration browser profile.
+        current["refiner"] = {"backend": "local"}
+    return _write(current)
+
+
+@storage.serialized
 def reset():
     """Throw the settings file away and hand back the defaults.
 
@@ -958,8 +1292,9 @@ def turbo_lead_in():
 
 
 def seam_handoff():
-    """What a blended seam hands the next shot: one of `SEAM_HANDOFFS`."""
-    return load()["seam_handoff"]
+    """Runtime fallback for unconfigured seams. Explicit old cards still own Clown."""
+    handoff = load()["seam_handoff"]
+    return "latent" if handoff == "clown" else handoff
 
 
 def lora_loader():

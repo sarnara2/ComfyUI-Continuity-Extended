@@ -1,6 +1,38 @@
 // Popovers: output prefix, chips, short-edge slider.
 // No backticks or ${} anywhere in the CSS: each chunk is one template literal.
 export const css = `
+.mmc-pop.mmc-vsa-pop {
+  width: min(700px, calc(100vw - 32px)); box-sizing: border-box;
+  max-height: none; overflow: visible; padding: 16px 18px;
+}
+.mmc-vsa-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mmc-vsa-header strong { font-size: calc(14px * var(--mmc-type)); }
+.mmc-vsa-shared, .mmc-vsa-help, .mmc-vsa-note, .mmc-vsa-error {
+  font-size: calc(11.5px * var(--mmc-type)); line-height: 1.5; color: var(--mmc-dim);
+  margin: 0; overflow-wrap: anywhere;
+}
+.mmc-vsa-shared { margin: 8px 0 14px; }
+.mmc-vsa-help { border-top: 1px solid var(--mmc-line); margin-top: 14px; padding-top: 12px; }
+.mmc-vsa-error { color: var(--mmc-warn); padding: 0 0 10px; }
+.mmc-vsa-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.mmc-vsa-field { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; min-width: 0; }
+.mmc-vsa-wide { grid-column: 1 / -1; }
+.mmc-vsa-label { flex: 1 1 120px; font-size: calc(13px * var(--mmc-type)); color: var(--mmc-text); }
+.mmc-vsa-field input { box-sizing: border-box; min-width: 0; padding: 7px 10px; border-radius: 18px;
+  border: 1px solid var(--mmc-line); background: var(--mmc-surface); color: var(--mmc-text);
+  font-family: inherit; font-size: calc(13px * var(--mmc-type)); }
+.mmc-vsa-field input[type="number"] { width: 106px; }
+.mmc-vsa-field input[type="text"] { flex: 1 1 230px; max-width: 100%; }
+.mmc-vsa-field input:focus { outline: 1px solid var(--mmc-blue); outline-offset: 1px; }
+.mmc-vsa-field input:disabled, .mmc-vsa-field button:disabled { opacity: .5; cursor: default; }
+.mmc-vsa-note { flex-basis: 100%; }
+.mmc-vsa-switch { display: inline-flex; gap: 4px; }
+.mmc-vsa-switch .mmc-pill[aria-pressed="true"] { background: var(--mmc-accent); color: var(--mmc-bg); }
+.mmc-vsa-gate { max-width: 100%; flex: 1 1 300px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 620px) {
+  .mmc-vsa-controls { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .mmc-vsa-pop { padding: 12px 14px; }
+}
 /* --- popovers ------------------------------------------------------------- */
 .mmc-pop {
   position: fixed; z-index: 1300; background: var(--mmc-float); border: 1px solid var(--mmc-line);
@@ -229,7 +261,7 @@ export const css = `
 .mmc-slider-mark {
   position: absolute; bottom: 0; height: calc(14px * var(--mmc-type)); width: calc(34px * var(--mmc-type)); padding: 0; border: 0;
   background: none; cursor: pointer; font-family: inherit; font-size: calc(9px * var(--mmc-type));
-  letter-spacing: .04em; color: var(--mmc-off);
+  letter-spacing: .04em; color: var(--mmc-off); white-space: nowrap;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   /* A range thumb is 16px, so the track it travels is inset 8px each side —
      the tick has to land on the value, not on the box. */
@@ -266,10 +298,9 @@ export const css = `
   padding: 0 10px 2px; text-align: right;
 }
 
-/* The face-pass popover: the same option rows and knob rows as the two-pass
-   section above, plus one line saying what it costs. Fixed width so the note
-   does not reflow the popover as the knobs change. */
-.mmc-faces-pop { width: 260px; }
+/* Keep the established outer width while including padding and borders in
+   the inherited viewport height limit. Narrow viewports can shrink the box. */
+.mmc-faces-pop { width: min(278px, calc(100vw - 16px)); min-width: 0; box-sizing: border-box; }
 /* The DLSS 5 refiner's popover.
    A column of the refiner's own dials (styles/neural.js) under a title with a
    switch on it, and its two additions at the foot: the shelf of saved setups,

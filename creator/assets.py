@@ -8,6 +8,7 @@ module stubbed, while `server_routes` drags in the whole install.
 
 import json
 import os
+import stat
 import sys
 
 import folder_paths
@@ -20,7 +21,7 @@ def classify(filename):
     return None
 
 
-def scan(root, annotation=""):
+def scan(root, annotation="", *, allow_file_links=True, skip_projects=False):
     """Walk one media folder -> `(assets, folders)`.
 
     `annotation` is ComfyUI's ` [output]` suffix.
@@ -62,6 +63,11 @@ def scan(root, annotation=""):
                 entries = sorted(scan, key=lambda e: e.name)
         except OSError:
             continue
+        if skip_projects and directory != root:
+            names = {entry.name for entry in entries}
+            if {"recovery", "references"} <= names and ("project.json" in names
+                    or os.path.isfile(os.path.join(directory, "recovery", "previous.json"))):
+                continue
         subfolder = os.path.relpath(directory, root)
         subfolder = "" if subfolder == "." else subfolder.replace(os.sep, "/")
         if subfolder:
@@ -70,9 +76,11 @@ def scan(root, annotation=""):
             if entry.name.startswith("."):
                 continue
             try:
-                # follow_symlinks=False is os.walk's own default: a link to a
-                # directory is listed, not descended into.
                 if entry.is_dir(follow_symlinks=False):
+                    # Windows reports a junction as a directory even in a
+                    # no-follow query. Only descend into actual child folders.
+                    if os.name == "nt" and entry.stat(follow_symlinks=False).st_reparse_tag == stat.IO_REPARSE_TAG_MOUNT_POINT:
+                        continue
                     pending.append(entry.path)
                     continue
             except OSError:
@@ -93,11 +101,13 @@ def scan(root, annotation=""):
             #
             # `is_symlink` reads the type the enumeration already returned, so
             # what cost a syscall per file now costs one per symlink.
-            if entry.is_symlink() and not folder_paths.is_within_directory(root, entry.path):
+            if entry.is_symlink() and (not allow_file_links or not folder_paths.is_within_directory(root, entry.path)):
                 continue
             try:
-                stat = entry.stat()
+                info = entry.stat()
             except OSError:
+                continue
+            if not stat.S_ISREG(info.st_mode):
                 continue
             relative = f"{subfolder}/{entry.name}" if subfolder else entry.name
             assets.append({
@@ -105,21 +115,52 @@ def scan(root, annotation=""):
                 "name": entry.name,
                 "subfolder": subfolder,
                 "kind": kind,
-                "size": stat.st_size,
-                "mtime": stat.st_mtime,
+                "size": info.st_size,
+                "mtime": info.st_mtime,
             })
     return assets, folders
+
+
+def output_path(request, filename):
+    """Resolve a scoped render locator without confusing equal relative names."""
+    from . import legacy_media, outputs
+
+    if filename.endswith(outputs.MANAGED_SUFFIX):
+        relative = filename.removesuffix(outputs.MANAGED_SUFFIX)
+        if relative.startswith(outputs.project_video_outputs.PREFIX):
+            from . import projects
+            try:
+                return outputs.locate(relative, managed=True, project_store=outputs.project_video_outputs.media_store(request, relative))
+            except (ValueError, OSError):
+                return None
+        return outputs.locate(relative, managed=True)
+    if filename.endswith(" [output]"):
+        return (outputs.locate(filename.removesuffix(" [output]"))
+                or legacy_media.for_request(request, filename))
+    return None
 
 
 def input_path(request):
     """The absolute path behind a `?filename=` query, or None if it is not ours."""
     filename = request.query.get("filename", "")
+    if filename.startswith("project-ref:"):
+        from . import projects
+        try:
+            return os.fspath(projects.for_request(request).resolve_reference(filename))
+        except (projects.ProjectError, OSError):
+            return None
+    if filename.endswith((" [continuity-output]", " [output]")):
+        return output_path(request, filename)
+    from . import legacy_media
+    migrated = legacy_media.for_request(request, filename)
+    if migrated is not None:
+        return migrated
     if not filename or not folder_paths.exists_annotated_filepath(filename):
         return None
     return folder_paths.get_annotated_filepath(filename)
 
 
-def read_embedded(path, keys=("prompt", "workflow")):
+def read_embedded(path, keys=("prompt", "workflow"), *, present_only=False):
     """The `prompt` and `workflow` a finished render carries in its own file.
 
     Both save nodes write them — `MiniMaxH3Save` into the MP4's container tags,
@@ -134,31 +175,65 @@ def read_embedded(path, keys=("prompt", "workflow")):
     reader" into "no metadata", which is the same answer for a file that has
     none and a file we failed to read.
 
-    A value that is not JSON comes back as None rather than raising. These tags
-    are written by whoever wrote the file, which is not always this pack — a
-    render remuxed by ffmpeg keeps the tag and can lose the end of it.
-
-    Callers needing producer provenance opt into that key; preset/workflow
-    readers retain the original two-field response by default.
+    By default each requested field is returned, including missing fields as
+    None. present_only preserves the distinction between absent and damaged
+    tags. A present but unreadable producer is an invalid descriptor, so older
+    consumers that fall back on None also refuse to guess its identity.
     """
     if os.path.splitext(path)[1].lower() in (".png", ".webp"):
         from PIL import Image
 
         with Image.open(path) as image:
-            raw = {key: image.info.get(key) for key in keys}
+            raw = {key: image.info[key] for key in keys if key in image.info}
     else:
         import av  # ComfyUI's own decoder stack, as `server_routes._read_header`.
 
         with av.open(path) as container:
-            raw = {key: container.metadata.get(key) for key in keys}
+            raw = {key: container.metadata[key] for key in keys if key in container.metadata}
 
-    out = {}
+    out = {} if present_only else dict.fromkeys(keys)
     for key, value in raw.items():
         try:
             out[key] = json.loads(value) if value else None
         except (TypeError, ValueError):
             out[key] = None
+        # A caller reading a tagged file must never mistake an unreadable
+        # producer for a legacy file and fall back to another graph node.
+        if key == "continuity_producer" and out[key] is None:
+            out[key] = {}
     return out
+
+
+def render_metadata(path):
+    """Return the producing node for regular renders and lineage for joint ones."""
+    from .card_take_metadata import DETAILS_TAG
+    from .neuraltwin import PRODUCER_KEY
+
+    joint_key = "mmc_joint_upscale"
+    values = read_embedded(path, ("prompt", "workflow", PRODUCER_KEY, joint_key, DETAILS_TAG), present_only=True)
+    producer = values.get(PRODUCER_KEY)
+    identity = None
+    if isinstance(producer, dict):
+        node = producer.get("node")
+        index = producer.get("index", 0)
+        valid_node = (isinstance(node, str) and bool(node.strip())) or (type(node) is int and node >= 0)
+        if valid_node and type(index) is int and index >= 0:
+            identity = {"node": str(node), "index": index}
+    joint = values.get(joint_key)
+    valid_joint = isinstance(joint, dict) and isinstance(joint.get("takes"), list) and bool(joint["takes"])
+    invalid = None
+    if joint_key in values and not valid_joint:
+        invalid = "joint_upscale"
+    elif PRODUCER_KEY in values and identity is None:
+        invalid = "producer"
+    details = values.get(DETAILS_TAG)
+    take_prompt = details.get("model_prompt") if isinstance(details, dict) else None
+    if not isinstance(take_prompt, str) or len(take_prompt) > 128_000 or not take_prompt.strip():
+        take_prompt = None
+    return {"prompt": values.get("prompt"), "workflow": values.get("workflow"),
+            "producer": identity, "take_prompt": take_prompt,
+            "joint_upscale": joint if valid_joint else None,
+            **({"invalid_provenance": invalid} if invalid else {})}
 
 
 def picker_root(name):
@@ -168,10 +243,35 @@ def picker_root(name):
     directory and a directory has no ` [output]` suffix to read a root out of. Same two roots either way — nothing here rearranges `[temp]`.
     """
     if name == "output":
+        from . import outputs
+        return os.path.realpath(outputs.directory())
+    if name == "legacy-output":
         return os.path.realpath(folder_paths.get_output_directory())
     if name in ("input", "", None):
         return os.path.realpath(folder_paths.get_input_directory())
     return None
+
+
+def picker_path(root, relative, *, output=False):
+    """Safe actual path for picker actions. Actions never follow output aliases."""
+    if output and relative:
+        from . import outputs, storage
+
+        relative = outputs.valid_relative(relative)
+        if relative is None:
+            return None
+        try:
+            path = storage._safe(root, relative)
+            if outputs.project_video_outputs.in_nested_project(path, root):
+                return None
+            return path
+        except (storage.StorageError, OSError):
+            return None
+    try:
+        target = os.path.realpath(os.path.join(root, relative))
+        return target if folder_paths.is_within_directory(root, target) else None
+    except (OSError, ValueError):
+        return None
 
 
 def clean_subfolder(raw):

@@ -19,8 +19,8 @@ import time
 
 import node_helpers
 import torch
-from comfy.ldm.minimax.model import FRAME_PER_TOKEN
-from ... import audiolatent, latents, media, refmod
+from comfy.ldm.minimax.model import FRAME_PER_TOKEN, FRAME_RESCALE
+from ... import audiolatent, keystone as keystones, latents, media, refmod, reference_inputs
 from . import payload as payload_repair
 from .payload import AUDIO_END_KEY, CORE_ANCHORS_ANYWHERE, FRAME_INDEX_KEY
 from comfy_extras.nodes_minimax_h3 import (
@@ -62,6 +62,7 @@ ANCHOR_LATENT = "__anchor_latent__"
 # written into the target latent by `_masked_prefix` and the head seam pins no
 # guides for it. Set by `encode`, read by `_inherited_run`.
 MASKED_RUN = "__masked_run__"
+KEYSTONE_LATENT = "__keystone_latent__"
 
 # Where time is on an H3 audio latent, and the rate its VAE is assumed to run at
 # when it does not name one. `_empty_av_latent` builds `[B, 32, 2, audio_t]`, so
@@ -73,6 +74,7 @@ AUDIO_LAYOUT = audiolatent.Layout(time_dim=3, sample_rate=32000)
 # PREV_FRAME: it is the previous segment's *generated* sound, so there is no file
 # and no handle behind it.
 PREV_AUDIO = "__prev_audio__"
+PREV_AUDIO_LATENT = "__prev_audio_latent__"
 
 # The same two, at the other end of the segment: the opening of the supplied
 # clip this generation runs into. Reserved keys for the same reason — they are
@@ -157,15 +159,18 @@ class Tally:
         self.encoded = 0
         self.seconds = 0.0
         self.saved = 0
+        self.events = []  # display-only cache provenance, in reference plan order
 
-    def hit(self, size):
+    def hit(self, size, where="unknown"):
         self.reused += 1
+        self.events.append(where)
         # What the encode would have cost is not knowable on a hit, so this is
         # bytes served rather than time saved. Time is on the miss lines.
         self.saved += size
 
     def miss(self, seconds):
         self.encoded += 1
+        self.events.append("encoded")
         self.seconds += seconds
 
     def say(self):
@@ -218,7 +223,7 @@ def _cached(label, parts, produce, tally=None):
         size = latents.size_of(tensors)
         logging.info("[MiniMax] %s: reused from %s (%s)", label, where, _said(size))
         if tally is not None:
-            tally.hit(size)
+            tally.hit(size, where)
         return tensors, meta
 
     logging.info("[MiniMax] %s: encoding, nothing cached", label)
@@ -492,8 +497,10 @@ def _video(latent):
     return video
 
 
-def _level(run, anchor):
+def _level(run, anchor, *, context=None):
     """`run` with each channel's mean and spread moved to `anchor`'s.
+
+    `context` applies those same statistics to additional measurement tokens.
 
     Every continued pass comes out a little brighter and a little harder than
     the pass it continues — measured at about 1.5/255 of luma per pass on raw
@@ -513,13 +520,57 @@ def _level(run, anchor):
     dims = (0, 2, 3, 4)
     run_mean, run_std = run.mean(dim=dims, keepdim=True), run.std(dim=dims, keepdim=True)
     anchor_mean, anchor_std = anchor.mean(dim=dims, keepdim=True), anchor.std(dim=dims, keepdim=True)
-    levelled = (run - run_mean) / run_std.clamp(min=1e-6) * anchor_std + anchor_mean
+    values = run if context is None else context
+    levelled = (values - run_mean) / run_std.clamp(min=1e-6) * anchor_std + anchor_mean
     logging.info(
         "[MiniMax] seam: levelled the inherited run to the first pass — channel "
         "mean moved %.3f on average, spread x%.4f",
         float((anchor_mean - run_mean).abs().mean()),
         float(anchor_std.mean() / run_std.mean().clamp(min=1e-6)))
     return levelled
+
+
+def levelled_join_context(context_latent, level_source_latent, level_anchor_latent,
+                          context_frames, target_latent):
+    """Measure a levelled seam in the same tone as its final conditioning.
+
+    Reuse the encoder's actual run selection at the final sampled canvas. A
+    frame fallback or a short anchor leaves the existing measurement alone.
+    The delivered context can differ from the guiding source after seam
+    restoration, so match its own tail to the effective guide, rather than
+    applying the restoration's affine coefficients to unrelated pixels.
+    """
+    if context_latent is None or level_source_latent is None or level_anchor_latent is None:
+        return context_latent
+    try:
+        context = _video(context_latent["samples"])
+        source = _video(level_source_latent["samples"])
+        anchor = _video(level_anchor_latent["samples"])
+        target = _video(target_latent["samples"])
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return context_latent
+    if (context_frames < 5 or (context_frames - 5) % 17
+            or not all(x.is_floating_point() for x in (context, source, anchor, target))
+            or tuple(context.shape[:2] + context.shape[-2:])
+                != tuple(target.shape[:2] + target.shape[-2:])
+            or tuple(source.shape[:2]) != tuple(anchor.shape[:2])):
+        return context_latent
+    run = _context_run(source, context_frames, int(target.shape[-1]) * 16,
+                       int(target.shape[-2]) * 16, anchor=anchor)
+    if run is None or int(anchor.shape[2]) < int(run.shape[2]):
+        return context_latent
+    steps = int(run.shape[2])
+    count = max(steps, 7)
+    if context.shape[2] < count or context.shape[2] % 5 != 2:
+        return context_latent
+    context = context[:, :, -count:].float()
+    # Five pixel frames have only two guiding tokens. Keep seven measurement
+    # tokens so the original motion/scene guard still has two aligned moments.
+    measured = _level(context[:, :, -steps:], run.to(context.device), context=context)
+    # Restoration may change temporal statistics too. The measured seam itself
+    # must be the exact guide; the extra five-frame history is only evidence.
+    measured[:, :, -steps:] = run.to(context.device)
+    return {"samples": measured}
 
 
 def _inherited_run(vae, compiled, loaded, tail):
@@ -540,21 +591,57 @@ def _inherited_run(vae, compiled, loaded, tail):
     return _context_keyframes(vae, tail[-compiled.feather:], compiled.feather)
 
 
-def _seam_audio(audio_vae, audio, ends_at=None):
+def _latent_audio_tail(latent, audio, seconds):
+    """A source's native audio tail and signed grid overhang, or None.
+
+    Only the emitter's unchanged AV sources reach here. The delivered PCM tail
+    bounds the window after head trimming; the AV grid check rejects a missing
+    or mismatched stream rather than silently placing it on the wrong clock.
+    """
+    if latent is None or not getattr(latent, "is_nested", False):
+        return None
+    streams = latent.unbind()
+    if len(streams) != 2:
+        return None
+    video, native = streams
+    if (video.ndim != 5 or native.ndim != 4 or native.shape[2] != 2
+            or video.shape[0] != native.shape[0] or video.shape[0] != 1):
+        return None
+    frames = _frames_covered(int(video.shape[2]))
+    total = int(native.shape[-1])
+    overhang = total - FRAME_RESCALE * frames
+    if not (-0.5 < overhang < 0.5):
+        return None
+    available = audio["waveform"].shape[-1] / float(audio["sample_rate"])
+    count = min(total, int(round(min(float(seconds), available) * FPS * FRAME_RESCALE)))
+    if count < 1:
+        return None
+    return native[..., -count:].clone(), count, overhang
+
+
+def _seam_audio(audio_vae, audio, ends_at=None, latent=None, seconds=None):
     """One seam's sound as an audio reference block.
 
     Unpinned it sits where core puts reference audio — the span before the
     clip, which the model imitates. Pinned (`ends_at`, a pixel-frame
     coordinate) it is placed end-aligned on this segment's own timeline
     instead, so the model reads it as this clip's sound at that moment and
-    carries it phase-locked; `compile` sets the length from the blend so the
-    sound and the frames cover the same instants.
+    carries it phase-locked. The default length follows the blend; a separate
+    audio window still ends at the same picture boundary.
 
     Both seams use it. The inherited run ends at frame `feather`, at the head;
     the run into a supplied clip ends at the last frame, so the generated
     soundtrack arrives already on the clip's.
     """
-    audio_latent, ref_audio_t = _encode_ref_audio(audio_vae, audio)
+    direct = _latent_audio_tail(latent, audio, seconds) if latent is not None else None
+    if direct is None:
+        if latent is not None:
+            logging.info("[MiniMax] seam: source audio latent is not aligned; using PCM")
+        audio_latent, ref_audio_t = _encode_ref_audio(audio_vae, audio)
+    else:
+        audio_latent, ref_audio_t, overhang = direct
+        if ends_at is not None:
+            ends_at += overhang / FRAME_RESCALE
     seam = {"kind": "audio", "ref_audio_t": ref_audio_t, "audio_latent": audio_latent}
     if ends_at is not None:
         seam[AUDIO_END_KEY] = ends_at
@@ -573,7 +660,10 @@ def _seam_blocks(audio_vae, compiled, loaded, frame_count):
     if compiled.continues_audio:
         blocks.append(_seam_audio(
             audio_vae, loaded[PREV_AUDIO]["audio"],
-            compiled.feather if compiled.feather > 1 else None))
+            compiled.feather if compiled.feather > 1 else None,
+            latent=loaded.get(PREV_AUDIO_LATENT, {}).get("latent")
+                if compiled.seam_audio_handoff == "latent" else None,
+            seconds=compiled.audio_tail_s))
     if compiled.ends_on_audio:
         blocks.append(_seam_audio(
             audio_vae, loaded[NEXT_AUDIO]["audio"],
@@ -617,7 +707,8 @@ def _native_audio_seams(conditioning):
 
 
 def encode(clip, vae, audio_vae, compiled, loaded, checkpoints=None, sound=None,
-           masked_seam=False, native_audio_seams=False):
+           masked_seam=False, native_audio_seams=False, clown_seam=False,
+           keystone=None):
     """-> (conditioning, latent). `loaded` maps asset handle -> decoded media.
 
     `masked_seam` is the third seam road (`settings.seam_handoff = "masked"`):
@@ -625,6 +716,11 @@ def encode(clip, vae, audio_vae, compiled, loaded, checkpoints=None, sound=None,
     rather than pinned guides — `_masked_prefix`. Only where the run fits this
     canvas; otherwise the seam falls back to the guides, as the latent road
     does, and says so in the log.
+
+    `clown_seam` also holds a real inherited prefix, including a one-frame
+    boundary. Its stable source anchors live only in the model wrapper, not in
+    this latent or the audio timeline. Missing native context is encoded from
+    the actual inherited frames before it is masked.
 
     `native_audio_seams` is selected only by the Raylight backend. Its workers
     cannot receive the local payload repair, so blended audio travels as public
@@ -655,8 +751,16 @@ def encode(clip, vae, audio_vae, compiled, loaded, checkpoints=None, sound=None,
             "Raylight sound seams require ComfyUI native audio timeline anchors. "
             "Update ComfyUI, switch the sound seam off, or use single-GPU.")
     inherited = loaded.get(PREV_LATENT, {}).get("latent")
-    if masked_seam and compiled.continues and compiled.feather > 1 and inherited is not None:
-        run = _context_run(inherited, compiled.feather, compiled.width, compiled.height)
+    if compiled.continues and (clown_seam or
+            masked_seam and compiled.feather > 1 and inherited is not None):
+        run = (_context_run(inherited, compiled.feather, compiled.width, compiled.height)
+               if inherited is not None and compiled.feather > 1 else None)
+        if run is None and clown_seam:
+            tail = _resize(loaded[PREV_FRAME]["image"][-compiled.feather:],
+                           compiled.width, compiled.height, "center")
+            run = vae.encode(tail)
+            if getattr(run, "ndim", 0) != 5 or _frames_covered(int(run.shape[2])) != compiled.feather:
+                raise ValueError("The real Clown seam prefix does not match the H3 frame grid.")
         if run is not None:
             loaded = {**loaded, MASKED_RUN: {"latent": run}}
         else:
@@ -671,6 +775,15 @@ def encode(clip, vae, audio_vae, compiled, loaded, checkpoints=None, sound=None,
         cond = _native_audio_seams(cond)
     if MASKED_RUN in loaded:
         latent = _masked_prefix(latent, loaded[MASKED_RUN]["latent"])
+    if keystone and masked_seam and not clown_seam:
+        root = loaded.get(KEYSTONE_LATENT, {}).get("latent")
+        if MASKED_RUN in loaded and root is not None:
+            latent, note = keystones.graft(latent, root,
+                capstone=bool(keystone.get("capstone")),
+                noise=float(keystone.get("noise", 0.0)))
+            logging.info("[MiniMax] seam: %s", note)
+        else:
+            logging.info("[MiniMax] seam: no masked run; Geiru quality hold skipped")
     return cond, audiolatent.apply_av(latent, audio_vae, sound or [],
                                       compiled.frames, AUDIO_LAYOUT)
 
@@ -700,6 +813,7 @@ def _encode_frames(clip, vae, audio_vae, compiled, loaded):
     """
     latent, frame_count = _empty_av_latent(compiled.width, compiled.height, compiled.frames)
 
+    prepared_key = reference_inputs.safe_key(compiled)
     images = []
     keyframes = []
 
@@ -724,7 +838,7 @@ def _encode_frames(clip, vae, audio_vae, compiled, loaded):
             images.append(tail[-1:])
         if compiled.feather > 1:
             keyframes.extend(_inherited_run(vae, compiled, loaded, tail))
-        else:
+        elif MASKED_RUN not in loaded:
             keyframes.append(_pin({"image": tail[-1:]}, 0))
     elif compiled.first_frame is not None:
         # Geometry anchor: plain stretch when the canvas was derived from this
@@ -805,6 +919,11 @@ def _encode_frames(clip, vae, audio_vae, compiled, loaded):
 
     if seam_audio:
         cond = node_helpers.conditioning_set_values(cond, {"minimax_refs": seam_audio})
+    presented = [{"type": "image", "data": image} for image in images]
+    presented.extend({"type": "audio"} for _ in unpinned)
+    # Blended keyframes span a run while Qwen can see only a boundary still;
+    # do not invent a per-still DiT token count for that presentation.
+    reference_inputs.capture(compiled, presented, prepared_key=prepared_key)
     return cond, latent
 
 
@@ -913,6 +1032,7 @@ def video_canvas(source_w, source_h, gen_w, gen_h, ref_size):
 def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None):
     """REF2VA."""
     checkpoints = checkpoints or {}
+    prepared_key = reference_inputs.safe_key(compiled)
     # Once per generation, not once per reference: it is a file stamp, and every
     # reference in the request is encoded by the same two checkpoints.
     print_of_vae = latents.fingerprint(vae, checkpoints.get("vae"))
@@ -920,6 +1040,7 @@ def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None)
     latent, frame_count = _empty_av_latent(compiled.width, compiled.height, compiled.frames)
 
     items = []   # tokenizer presentation, in request order
+    presented_details = []  # soundtrack items and video blocks have different ordering
     blocks = []  # DiT payload, same order
     pending_soundtrack = None  # set by a 'soundtrack' step, consumed by the 'video' step after it
     tally = Tally()  # what the references cost, for one line at the end
@@ -1056,6 +1177,13 @@ def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None)
         else:
             raise ValueError(f"unknown reference plan step {step['op']!r}")
 
+        if step["op"] == "soundtrack":
+            presented_details.append({"ref_audio_t": pending_soundtrack[1]})
+        elif step["op"] == "video":
+            presented_details.append({**blocks[-1], "ref_audio_t": 0})
+        else:
+            presented_details.append(blocks[-1])
+
     if compiled.encodes_audio():
         # After the user's blocks, so their <Audio N> numbering is untouched.
         # No presentation item and no label: a seam's sound is not a reference
@@ -1074,7 +1202,7 @@ def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None)
         tail = _resize(loaded[PREV_FRAME]["image"], compiled.width, compiled.height, "center")
         if compiled.feather > 1:
             keyframes.extend(_inherited_run(vae, compiled, loaded, tail))
-        else:
+        elif MASKED_RUN not in loaded:
             keyframes.append(_pin({"latent": vae.encode(tail[-1:])}, 0))
     elif compiled.first_frame is not None:
         # The segment's own start frame, riding with references the same way
@@ -1090,6 +1218,7 @@ def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None)
                         compiled.width, compiled.height, crop)
         items.append({"type": "image", "data": image})
         keyframes.append(_pin({"latent": vae.encode(image)}, 0))
+        presented_details.append(keyframes[-1])
 
     if compiled.last_frame is not None:
         # Follower whenever something else set the canvas; its own shape only
@@ -1101,6 +1230,7 @@ def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None)
         items.append({"type": "image", "data": image})
         keyframes.append(_pin({"latent": vae.encode(image)},
                               frame_count - 1, stock=frame_count - 1))
+        presented_details.append(keyframes[-1])
     elif compiled.ends_on:
         # The seam into a supplied clip, alongside references — the mirror of
         # `continues` above, and like it unpresented: the clip's opening frames
@@ -1117,6 +1247,8 @@ def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None)
     tally.say()
     tokens = clip.tokenize(compiled.prompt, minimax_ref_items=items)
     cond = clip.encode_from_tokens_scheduled(tokens)
+    reference_inputs.capture(compiled, items, presented_details, tally.events,
+                             prepared_key=prepared_key)
     if blocks:
         cond = node_helpers.conditioning_set_values(cond, {"minimax_refs": blocks})
     if keyframes:

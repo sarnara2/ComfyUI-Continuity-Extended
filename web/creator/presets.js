@@ -26,10 +26,16 @@
 // condition does not hold and this goes through the userdata API, exactly as the
 // picker's favorites do. There is no Python half of this feature.
 
-import { api } from "../../../scripts/api.js";
+import { userData } from "./userdata.js";
 import { t } from "./i18n.js";
+import { normalizeSpeechRangeMap, normalizeSpeechRangeRecord, transformSpeechRangeMap,
+  sliceSpeechRanges, rebaseSpeechRanges, spliceSpeechRanges } from "./speech-ranges.js";
 import * as S from "./state.js";
 import { rulesFor } from "./canvas.js";
+import { normalizeTranslations } from "./translation-state.js";
+import { parseDialogue } from "./dialogue.js";
+import { outputReference } from "./output-path.js";
+import { rewriteCardGlobalLayers } from "./card-global-result-state.js";
 
 // ---- storage ----------------------------------------------------------------
 //
@@ -67,6 +73,16 @@ const LEGACY_BODY_KEY = (id) => `mmc-preset-${id}`;
 export const PRESET_VERSION = 1;
 
 let indexCache = null;
+let indexRevision = 0;
+
+// One shelf has one index, even when several rooms/cards save at once.
+// Keep the read/modify/write together; a failed write must not block the next.
+let indexWriting = Promise.resolve();
+function changeIndex(operation) {
+  const pending = indexWriting.then(operation, operation);
+  indexWriting = pending.catch(() => {});
+  return pending;
+}
 
 /** An id that cannot collide with a builtin's and does not need a counter kept
  *  anywhere. Time-ordered so a directory listing reads chronologically. */
@@ -75,19 +91,22 @@ function newId() {
 }
 
 async function readUserData(file, key, legacyFile = null, legacyKey = null) {
+  let available = true;
   // A file that never had an old name passes none, and none is skipped.
   for (const name of [file, legacyFile].filter(Boolean)) {
     try {
-      const response = await api.getUserData(name);
+      const response = await userData.getUserData(name);
       if (response.status === 200) return await response.json();
       // 404 is a library nobody has written to yet, which is not an error —
       // and the cue to look under the old name before giving up.
-      if (response.status !== 404) break;
+      if (response.status !== 404) { available = false; break; }
     } catch {
       // No userdata API on this frontend, or it is offline.
+      available = false;
       break;
     }
   }
+  if (available) return null;
   for (const stored of [key, legacyKey].filter(Boolean)) {
     try {
       const found = JSON.parse(localStorage.getItem(stored) ?? "null");
@@ -101,7 +120,7 @@ async function writeUserData(file, key, value) {
   const body = JSON.stringify(value);
   try { localStorage.setItem(key, body); } catch { /* quota; userdata still tries */ }
   try {
-    const response = await api.storeUserData(file, value, { stringify: true });
+    const response = await userData.storeUserData(file, value, { stringify: true });
     if (response && response.status >= 400) {
       throw new Error(t("the server refused it ({status})", { status: response.status }));
     }
@@ -115,23 +134,35 @@ async function writeUserData(file, key, value) {
 
 async function deleteUserData(file, key) {
   try { localStorage.removeItem(key); } catch { /* nothing to remove */ }
-  try { await api.deleteUserData?.(file); } catch { /* already gone, or no API */ }
+  try { await userData.deleteUserData?.(file); } catch { /* already gone, or no API */ }
 }
 
 /** Every stored row, newest first. Cached — the library re-reads on open through
  *  `listPresets({force: true})`, and everything that writes updates the cache. */
 export async function listPresets({ force = false } = {}) {
   if (indexCache && !force) return indexCache;
+  const revision = indexRevision;
   const raw = await readUserData(INDEX_FILE, INDEX_KEY, LEGACY_INDEX_FILE, LEGACY_INDEX_KEY);
-  const rows = Array.isArray(raw?.presets) ? raw.presets : [];
-  indexCache = rows.filter((row) => row && typeof row.id === "string")
+  const rows = (Array.isArray(raw?.presets) ? raw.presets : [])
+    .filter((row) => row && typeof row.id === "string")
     .sort((a, b) => (b.updated ?? 0) - (a.updated ?? 0));
-  return indexCache;
+  // A list opened before/during a save must not replace its newer cache.
+  if (revision === indexRevision) indexCache = rows;
+  return rows;
 }
 
 async function writeIndex(rows) {
-  indexCache = rows.sort((a, b) => (b.updated ?? 0) - (a.updated ?? 0));
-  await writeUserData(INDEX_FILE, INDEX_KEY, { version: PRESET_VERSION, presets: indexCache });
+  const next = rows.sort((a, b) => (b.updated ?? 0) - (a.updated ?? 0));
+  // Reject unserializable patches before they can poison the shared cache.
+  JSON.stringify(next);
+  indexRevision += 1;
+  indexCache = next;
+  try {
+    await writeUserData(INDEX_FILE, INDEX_KEY, { version: PRESET_VERSION, presets: next });
+  } finally {
+    indexRevision += 1;
+    indexCache = next;
+  }
 }
 
 /** The sections of one preset. Builtins carry theirs inline and never hit
@@ -163,9 +194,12 @@ export async function memberFromMod(mod, rows = null) {
   const base = modHandle(mod.name);
   let handle = base;
   for (let n = 2; taken.has(handle); n += 1) handle = `${base}_${n}`;
+  // A bundle of several arrives split (`routes/refmod.upload_refmod`), its
+  // members under `parts`: one character, so one member built of all of them.
+  const parts = Array.isArray(mod.parts) && mod.parts.length ? mod.parts : [mod];
   const body = { cast: {
     handle, takes: "person", description: mod.description ?? "",
-    files: [{ slot: "from", filename: mod.path, kind: mod.kind === "video" ? "video" : "image" }],
+    files: parts.map((part) => ({ slot: "from", filename: part.path, kind: part.kind === "video" ? "video" : "image" })),
     features: S.seedFeatures("person"), seeded: true,
   } };
   const row = await savePreset({ name: handle, scope: "cast", data: body });
@@ -184,8 +218,15 @@ export function modHandle(name) {
  *
  *  The card fields are derived here rather than passed in, so every call site
  *  files the same row and there is one description of what a card needs. */
-export async function savePreset({ name, scope, note = "", folder = "", data, cover = null }) {
+export function savePreset(options) {
+  return changeIndex(() => savePresetNow(options));
+}
+
+async function savePresetNow({ name, scope, note = "", folder = "", data, cover = null, loraFamily = null }) {
   const now = Date.now();
+  const sections = Object.keys(data);
+  const stackFamily = sections.length === 1 && sections[0] === "loras" && typeof loraFamily === "string"
+    ? loraFamily : "";
   const row = {
     id: newId(),
     name: name.trim() || t("Untitled preset"),
@@ -196,7 +237,8 @@ export async function savePreset({ name, scope, note = "", folder = "", data, co
     created: now,
     updated: now,
     version: PRESET_VERSION,
-    sections: Object.keys(data),
+    sections,
+    ...(stackFamily ? { loraFamily: stackFamily } : {}),
     cover,
     ...describe(data, scope, { cover }),
   };
@@ -206,7 +248,11 @@ export async function savePreset({ name, scope, note = "", folder = "", data, co
 }
 
 /** Rename, star, re-shelve, re-cover. Index-only — none of it touches a body. */
-export async function updatePreset(id, patch) {
+export function updatePreset(id, patch) {
+  return changeIndex(() => updatePresetNow(id, patch));
+}
+
+async function updatePresetNow(id, patch) {
   const rows = await listPresets();
   const next = rows.map((row) => (row.id === id
     ? { ...row, ...patch, updated: patch.updated ?? Date.now() }
@@ -215,7 +261,11 @@ export async function updatePreset(id, patch) {
   return next.find((row) => row.id === id);
 }
 
-export async function deletePreset(id) {
+export function deletePreset(id) {
+  return changeIndex(() => deletePresetNow(id));
+}
+
+async function deletePresetNow(id) {
   const rows = await listPresets();
   await writeIndex(rows.filter((row) => row.id !== id));
   await deleteUserData(BODY_FILE(id), BODY_KEY(id));
@@ -232,7 +282,11 @@ export async function deletePreset(id) {
  * carry their sections inline (see `loadBody`). What comes back is how many
  * rows went.
  */
-export async function deletePresets(scope = null) {
+export function deletePresets(scope = null) {
+  return changeIndex(() => deletePresetsNow(scope));
+}
+
+async function deletePresetsNow(scope = null) {
   const rows = await listPresets({ force: true });
   const going = rows.filter((row) => !row.builtin && (!scope || row.scope === scope));
   // The stars on the catalogue go with the styles: they are what the Style
@@ -296,13 +350,48 @@ async function clearStyleStars() {
 }
 
 /** Re-store a body under an existing row — "Save over this preset". */
-export async function replaceBody(id, { data, scope, cover }) {
+export function replaceBody(id, options) {
+  return changeIndex(() => replaceBodyNow(id, options));
+}
+
+async function replaceBodyNow(id, { data, scope, cover }) {
   await writeUserData(BODY_FILE(id), BODY_KEY(id), { version: PRESET_VERSION, id, data });
-  return updatePreset(id, {
+  return updatePresetNow(id, {
     sections: Object.keys(data),
     ...(cover !== undefined ? { cover } : {}),
     ...describe(data, scope, { cover }),
   });
+}
+
+// ---- which sections were left unticked --------------------------------------
+//
+// The ticks are a habit rather than a fact about one preset: somebody who
+// never wants a preset's canvas does not want to say so again on every card.
+// So what is remembered is the sections that were switched *off*, for every
+// preset and every node alike — a section nobody has touched stays ticked,
+// which keeps "everything" the default. localStorage, like the fullscreen
+// view: it is a switch thrown while working, not a setting to go and find.
+
+const TICKS_KEY = "continuity-preset-ticks";
+
+/** The section keys last left unticked. */
+export function sectionsOff() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(TICKS_KEY) ?? "[]");
+    return new Set(Array.isArray(stored) ? stored.filter((key) => typeof key === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+
+/** Remember one section as ticked or not, for the next preset opened. */
+export function rememberSection(key, on) {
+  const off = sectionsOff();
+  if (on) off.delete(key); else off.add(key);
+  try {
+    if (off.size) localStorage.setItem(TICKS_KEY, JSON.stringify([...off]));
+    else localStorage.removeItem(TICKS_KEY);
+  } catch { /* private mode; the ticks still hold for this window */ }
 }
 
 // ---- the sections -----------------------------------------------------------
@@ -438,16 +527,15 @@ export function crossable(key, from, to, { arch = null, targetArch = null,
   // other's. `setFamily` sets both aside per family on a piece for exactly this
   // reason — a preset is the same crossing arriving from outside.
   //
-  // A pre-stage has an arch rather than a family, and only its H3 branch has a
-  // family at all: that branch's `request` *is* a creator request, so its row
-  // and its files are H3's. The image arches answer `null` and are governed by
-  // the arch rule below instead, which is the one they have always been under.
-  const sideFamily = (scope, ownArch, ownFamily) =>
-    (scope === "prestage"
-      ? (ownArch === S.PRESTAGE_STILL_ARCH ? S.DEFAULT_VIDEO_FAMILY : null)
-      : (VIDEO_SCOPES.includes(scope) ? ownFamily : null));
-  const fromFamily = sideFamily(from, arch, family);
-  const toFamily = sideFamily(to, targetArch, targetFamily);
+  // A pre-stage has an arch rather than a family — every arch is an image
+  // family now that MiniMax's still is MiniMax H3 Image's — so it answers
+  // `null`, and the weights rule below is what keeps its files off a piece.
+  // (`arch` and `targetArch` are still passed by callers; nothing here needs
+  // them since the H3 branch, the one arch that shared a piece's files, went.)
+  const sideFamily = (scope, ownFamily) =>
+    (scope === "prestage" ? null : (VIDEO_SCOPES.includes(scope) ? ownFamily : null));
+  const fromFamily = sideFamily(from, family);
+  const toFamily = sideFamily(to, targetFamily);
   if ((key === "speed" || key === "weights")
       && fromFamily && toFamily && fromFamily !== toFamily) {
     return {
@@ -460,15 +548,12 @@ export function crossable(key, from, to, { arch = null, targetArch = null,
     };
   }
   if (from === to) return { ok: true };
-  // The one genuinely awkward crossing. The two node families name different
-  // files: a piece loads FL2VA/Ref2VA/CLIP/two VAEs, a pre-stage loads Krea 2 or
-  // Ideogram 4 — except on its H3 branch, whose `request` *is* a creator request
-  // and whose models block is the same block under the same keys.
+  // The one crossing that never works. The two node families name different
+  // files: a piece loads a video family's checkpoints, a pre-stage an image
+  // family's. The H3 still used to load the piece's own, which is the case
+  // this once let through; MiniMax H3 Image has files of its own.
   if (key === "weights") {
-    const stillBranch = (from === "prestage" ? arch : targetArch) === S.PRESTAGE_STILL_ARCH;
-    if (!stillBranch) {
-      return { ok: false, why: "These are different model families — only a pre-stage on the H3 branch loads the same files a piece does." };
-    }
+    return { ok: false, why: "These are different model families — a pre-stage loads an image model's files and a piece a video model's." };
   }
   return { ok: true };
 }
@@ -568,6 +653,7 @@ function captureRoster(members, assets) {
  */
 export function capturePiece(timeline, io) {
   const blob = JSON.parse(S.serializeTimeline(timeline));
+  const translations = normalizeTranslations(timeline.translations);
   const family = S.pieceFamily(blob);
   return {
     look: pick(blob, ["aspect", "aspect_source", "short_edge", "upscale", "sample_edge", "refine_denoise",
@@ -579,7 +665,8 @@ export function capturePiece(timeline, io) {
     // was could be applied to the other one and quietly change the render.
     // `crossable` is what reads it.
     speed: { turbo: blob.turbo ?? null, family, row: readRow(io, speedNames(family)) },
-    prompt: pick(blob, ["prompt", "prompt_sections", "retention_blocks", "retention_overrides", "soundscape", "music", "refined"]),
+    prompt: { ...pick(blob, ["prompt", "prompt_sections", "retention_blocks", "retention_overrides", "soundscape", "music", "refined", "speech_ranges"]),
+      ...(Object.keys(translations).length ? { translations } : {}) },
     loras: blob.loras ?? [],
     refs: blob.assets ?? [],
     subjects: captureRoster(blob.subjects ?? [], [...(blob.assets ?? []),
@@ -588,7 +675,15 @@ export function capturePiece(timeline, io) {
       render: blob.render,
       audio_tail_s: blob.audio_tail_s,
       ...pick(blob, ["sound", "storyboard", "storyboard_hold", "storyboard_carries"]),
-      segments: (blob.segments ?? []).map(setupSegment),
+      segments: (blob.segments ?? []).map((segment, index) => {
+        const translations = normalizeTranslations(timeline.segments[index]?.translations);
+        const out = setupSegment(segment);
+        if (out.global_overrides) {
+          const local = normalizeTranslations(timeline.segments[index]?.global_overrides?.translations);
+          if (Object.keys(local).length) out.global_overrides.translations = local;
+        }
+        return { ...out, ...(Object.keys(translations).length ? { translations } : {}) };
+      }),
     },
   };
 }
@@ -604,17 +699,28 @@ export function capturePiece(timeline, io) {
 export function captureShot(timeline, index, io) {
   const blob = JSON.parse(S.serializeTimeline(timeline));
   const segment = blob.segments?.[index] ?? {};
+  const translations = normalizeTranslations(timeline.segments?.[index]?.translations);
+  const globals = segment.global_overrides ?? S.cardGlobalOverrides(segment);
+  const local = normalizeTranslations(timeline.segments?.[index]?.global_overrides?.translations);
+  if (Object.keys(local).length) globals.translations = local;
   // The piece's, not the card's: a card has no row of its own, and the row this
   // carries is the one the whole strip runs on.
   const family = S.pieceFamily(blob);
+  const shot = pick(segment, ["duration_s", "auto_duration", "checkpoint", "continue", "continue_audio", "seam_handoff",
+                            "continue_from", "feather", "feather_pin", "seam_restore", "seam_audio_handoff", "seam_audio_frames",
+                            "seam_join_match", "seam_diagnostics", "seam_preferences", "motion_fix", "merge", "face", "screens",
+                            "kind", "filename", "sound", "width", "height", "trim", "crop"]);
+  // The preceding-card rule travels between works; a fixed card id does not.
+  const previous = S.seamPreferences(segment).clown_source === S.CLOWN_PREVIOUS;
+  if (shot.seam_preferences && !previous) shot.seam_preferences = { ...shot.seam_preferences, clown_source: "" };
+  if (previous && segment.seam_clown_source === S.CLOWN_PREVIOUS) shot.seam_clown_source = S.CLOWN_PREVIOUS;
   return {
-    prompt: pick(segment, ["prompt", "prompt_sections", "retention_blocks", "retention_overrides", "soundscape", "music", "refined"]),
+    prompt: { ...pick(segment, ["prompt", "prompt_sections", "retention_blocks", "retention_overrides", "soundscape", "music", "refined", "speech_ranges"]),
+      ...(!S.isClip(segment) ? { global_overrides: globals } : {}),
+      ...(Object.keys(translations).length ? { translations } : {}) },
     refs: segment.assets ?? [],
     loras: segment.loras ?? [],
-    shot: pick(segment, ["duration_s", "auto_duration", "checkpoint", "continue", "continue_audio",
-                         "continue_from", "feather", "feather_pin", "seam_restore", "motion_fix", "merge", "face", "screens",
-                         "kind", "filename",
-                         "sound", "width", "height", "trim", "crop"]),
+    shot,
     speed: { family, row: readRow(io, speedNames(family)) },
   };
 }
@@ -622,48 +728,22 @@ export function captureShot(timeline, index, io) {
 /**
  * A PreStage node as a preset body. `arch` and `quality` ride with the weights
  * because they are what chooses the model, which is what that section is.
- *
- * The H3 branch keeps its files somewhere else, and missing that is a silent way
- * to lose them: `serializePreStage` fills the top-level `models` block for the
- * two *image* architectures only (`PRESTAGE_IMAGE_ARCHES`), while the H3 branch's
- * checkpoints live in `minimax.request.models` — because that request *is* an
- * ordinary creator request. So the still's block is carried alongside its frame
- * settings, and `crossable`'s promise that an H3 pre-stage "loads the same files
- * a piece does" is one this can actually keep.
  */
 export function capturePreStage(state, io) {
   const blob = JSON.parse(S.serializePreStage(state));
-  const still = blob.arch === S.PRESTAGE_STILL_ARCH ? blob[S.PRESTAGE_STILL_ARCH]?.request : null;
+  const row = S.versionPreStageSampling(blob.arch, readRow(io, stillSpeedNames(blob.arch)));
   return {
-    look: { ...pick(blob, ["aspect", "short_edge", "neural"]),
-      ...(still ? { still: pick(still, ["aspect", "short_edge", "upscale", "sample_edge", "refine_denoise",
-        "refine_upscaler", "refine_steps", "face", "neural", "guide_lora", "guide", "upscale_models"]) } : {}) },
-    weights: {
-      arch: blob.arch,
-      quality: blob.quality,
-      models: blob.models ?? {},
-      ...(blob[S.PRESTAGE_STILL_ARCH] ? {
-        [S.PRESTAGE_STILL_ARCH]: {
-          ...pick(blob[S.PRESTAGE_STILL_ARCH], ["frames", "latent_index", "prompt_mode"]),
-          models: blob[S.PRESTAGE_STILL_ARCH].request?.models ?? {},
-        },
-      } : {}),
-    },
-    speed: { turbo: blob.turbo ?? null,
-             ...(still ? { still: pick(still, ["turbo"]) } : {}),
-             row: readRow(io, stillSpeedNames(blob.arch)) },
-    prompt: { ...pick(blob, ["prompt"]),
-      ...(still ? { still: pick(still, ["prompt", "prompt_sections", "retention_blocks", "retention_overrides",
-        "soundscape", "music", "refined"]) } : {}) },
-    loras: (still ?? blob).loras ?? [],
-    refs: {
-      ...(blob.init ? { init: blob.init } : {}),
-      refs: blob.refs ?? [],
-      ...pick(blob, ["ref_method", "ref_lora", "edit_first", "guide", "edition", "screens"]),
-      ...(still ? { still: pick(still, ["assets", "screens"]) } : {}),
-    },
-    subjects: captureRoster((still ?? blob).subjects ?? [], still?.assets
-      ?? (blob.refs ?? []).map((ref) => ({ ...ref, kind: "image", role: ref.role ?? "reference" }))),
+    look: pick(blob, ["aspect", "short_edge", "neural"]),
+    weights: { arch: blob.arch, quality: blob.quality, models: blob.models ?? {} },
+    speed: { turbo: blob.turbo ?? null, row,
+      ...(S.preStageSampling(blob.arch)?.exact_sigmas
+        ? { exact_image_sigmas: state.exact_image_sigmas !== false } : {}) },
+    prompt: pick(blob, ["prompt", "refined", "speech_ranges", "prompt_sections", "retention_blocks", "retention_overrides"]),
+    loras: blob.loras ?? [],
+    refs: { ...(blob.init ? { init: blob.init } : {}), refs: blob.refs ?? [],
+      ...pick(blob, ["ref_method", "ref_lora", "edit_first", "guide", "edition", "screens"]) },
+    subjects: captureRoster(blob.subjects ?? [], (blob.refs ?? []).map((ref) =>
+      ({ ...ref, kind: "image", role: ref.role ?? "reference" }))),
   };
 }
 
@@ -696,9 +776,12 @@ function storedFile(asset, slot, note = "", trigger = "") {
     ...(asset.handle ? { source_handle: asset.handle } : {}),
     filename: asset.filename,
     kind: asset.kind ?? "image",
+    ...(["cast", "project"].includes(asset.reference_owner)
+      ? { reference_owner: asset.reference_owner } : {}),
     ...(asset.track ? { track: asset.track } : {}),
     ...(asset.ref_size ? { ref_size: asset.ref_size } : {}),
     ...(asset.takes ? { takes: asset.takes } : {}),
+    ...(S.referenceRetentionMode(asset) ? { retention_mode: S.referenceRetentionMode(asset) } : {}),
     ...(asset.enabled === false ? { enabled: false } : {}),
     ...pick(asset, ["description", "usage_rules"]),
     // What it lends them, in the user's words — the half of a picture's
@@ -727,6 +810,7 @@ function storedFile(asset, slot, note = "", trigger = "") {
           ...(panel.points?.length
             ? { points: panel.points.map((point) => ({ ...point })) } : {}),
           ...(panel.takes ? { takes: panel.takes } : {}),
+          ...(S.referenceRetentionMode(panel) ? { retention_mode: S.referenceRetentionMode(panel) } : {}),
           ...(panel.crop ? { crop: { ...panel.crop } } : {}),
           ...pick(panel, ["description", "usage_rules"]),
         })) }
@@ -747,28 +831,32 @@ export function captureSubject(subject, assets) {
   const notes = S.subjectNotes(subject);
   const triggers = S.subjectTriggers(subject);
   const files = [];
+  const keep = (handle, slot, note = "", trigger = "") => {
+    if (!handle) return;
+    const direct = byHandle.get(handle);
+    const asset = direct ?? (assets ?? []).find((entry) => entry.panels?.some((panel) => panel.handle === handle));
+    if (!asset?.filename) return;
+    const file = storedFile(asset, slot, note, trigger);
+    // A panel is part of a composite file, but it is the panel the member
+    // claims. Keep the whole composite and the exact claim separately.
+    if (!direct) file.claim_handle = handle;
+    files.push(file);
+  };
   for (const handle of subject.from ?? []) {
-    const asset = byHandle.get(handle);
-    if (asset?.filename) files.push(storedFile(asset, "from", notes[handle], triggers[handle]));
+    keep(handle, "from", notes[handle], triggers[handle]);
   }
   // Several actions, where they have them — see `state.motionOf`.
   for (const handle of S.motionOf(subject)) {
-    const asset = byHandle.get(handle);
-    if (asset?.filename) files.push(storedFile(asset, "motion", notes[handle], triggers[handle]));
+    keep(handle, "motion", notes[handle], triggers[handle]);
   }
-  {
-    const asset = byHandle.get(subject.voice);
-    if (asset?.filename) files.push(storedFile(asset, "voice", notes[subject.voice], triggers[subject.voice]));
-  }
+  for (const handle of S.voiceOf(subject)) keep(handle, "voice", notes[handle], triggers[handle]);
   // Several, where somebody stands in for the same person in more than one clip.
   for (const handle of S.replacesOf(subject)) {
-    const asset = byHandle.get(handle);
-    if (asset?.filename) files.push(storedFile(asset, "replaces"));
+    keep(handle, "replaces");
   }
   const kept = new Set(files.map((file) => file.source_handle));
-  for (const asset of byHandle.values()) {
-    if (asset?.filename && !kept.has(asset.handle)
-        && S.handleWritten([subject.usage_rules], asset.handle)) {
+  for (const asset of captureRoster([subject], assets ?? []).assets) {
+    if (asset?.filename && !kept.has(asset.handle)) {
       files.push(storedFile(asset, "usage")); kept.add(asset.handle);
     }
   }
@@ -892,7 +980,7 @@ export const RENDER_SOURCES = {
 /** A read-only `widgetIO` over an API prompt's `inputs`. A wired input arrives
  *  as a `[nodeId, slot]` pair rather than a value, and is no more a sampler
  *  setting than an empty socket is. */
-function promptIO(inputs, sampling) {
+function promptIO(inputs, sampling, defaults = {}) {
   return {
     value: (name, fallback) => {
       // The blob first, exactly as `sampling.resolve` reads it on the other
@@ -903,6 +991,7 @@ function promptIO(inputs, sampling) {
       // and quietly capture somebody else's step count.
       const stored = sampling?.[name];
       if (stored !== undefined && stored !== null) return stored;
+      if (Object.hasOwn(defaults, name)) return defaults[name];
       const value = inputs?.[name];
       return value === undefined || Array.isArray(value) ? fallback : value;
     },
@@ -911,8 +1000,8 @@ function promptIO(inputs, sampling) {
 }
 
 /**
- * Every node in an embedded prompt that a preset could be taken from, in node-id
- * order, each as `{id, scope, blob, inputs}`.
+ * Recognized node slots in node-id order. Keep missing blobs visible here:
+ * silently skipping a damaged node could assign its render to its neighbour.
  */
 export function renderSources(prompt) {
   const entries = Object.entries(prompt ?? {});
@@ -924,31 +1013,31 @@ export function renderSources(prompt) {
     if (typeof type !== "string" || !Object.hasOwn(RENDER_SOURCES, type)) continue;
     const source = RENDER_SOURCES[type];
     const blob = node?.inputs?.[source.input];
-    if (typeof blob !== "string") continue;
     found.push({ id, scope: source.scope, blob, inputs: node.inputs });
   }
   return found.sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
 }
 
 /**
- * One render, as a preset ready to be saved: `{scope, data, cover, defaultName}`
- * in the shape `savePreset` takes and a `presetTarget`'s `capture()` returns, so
- * the two ways of making a preset end in exactly the same call.
- *
- * `asset` is the picker's own row for the file — `{path, kind, mtime, name}` —
- * which is already the shape a cover is stored in. The cover comes free and it
- * comes right: the render this was taken from *is* the picture of what this
- * setup produces, which is the one thing a cover is for.
- *
- * **Which node, when a workflow holds several.** The render's kind decides
- * first, and it decides most of it: an MP4 came from a piece and a PNG from a
- * pre-stage, so a graph pairing a PreStage with a Creator — the ordinary way
- * these two nodes are used — is never ambiguous at all. Two Creators in one
- * graph is, and there the lowest node id wins and the caller is told, because
- * the tags carry nothing that says which of them wrote this file. Guessing
- * quietly would be the worse half of that.
+ * The recorded producer identifies the node. For older files without that tag
+ * a unique node of the right media type suffices; otherwise the caller asks.
  */
-export function captureFromRender(meta, asset) {
+export function renderCandidates(meta, asset) {
+  if (meta?.joint_upscale || meta?.invalid_provenance === "joint_upscale") {
+    throw new Error(t("Joint upscale combines source takes. Choose an original take to capture its generation preset."));
+  }
+  const producer = meta?.producer;
+  const mismatch = () => new Error(t("The recorded generating node does not match this render."));
+  if (meta?.invalid_provenance) throw mismatch();
+  if (asset?.kind !== "image" && asset?.kind !== "video") {
+    throw new Error(t("That render was not made by these nodes."));
+  }
+  if (producer != null) {
+    const id = producer.node;
+    const index = Object.hasOwn(producer, "index") ? producer.index : 0;
+    if (!((typeof id === "string" && id.trim()) || (Number.isSafeInteger(id) && id >= 0))
+        || !Number.isSafeInteger(index) || index < 0 || (asset?.kind === "video" && index !== 0)) throw mismatch();
+  }
   const sources = renderSources(meta?.prompt);
   if (!sources.length) {
     throw new Error(meta?.prompt || meta?.workflow
@@ -961,13 +1050,35 @@ export function captureFromRender(meta, asset) {
     throw new Error(t("That render's workflow holds no node that could have made a {kind}.",
                       { kind: t(asset?.kind === "image" ? "image" : "video") }));
   }
-  const source = matching[0];
+  if (producer != null) {
+    const recorded = matching.find(source => source.id === String(producer.node));
+    if (!recorded) throw mismatch();
+    return [recorded];
+  }
+  return matching;
+}
 
+/** Build a savePreset payload with the selected asset as its cover. */
+export function captureFromRender(meta, asset, nodeId = null) {
+  const matching = renderCandidates(meta, asset);
+  const source = nodeId != null ? matching.find(row => row.id === String(nodeId))
+    : matching.length === 1 ? matching[0] : null;
+  if (!source) throw new Error(t("Choose the generating node"));
+  let raw;
+  try { if (typeof source.blob === "string") raw = JSON.parse(source.blob); } catch { /* reported below */ }
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error(t("This node's saved generation settings could not be read."));
+  }
   let data;
   if (source.scope === "prestage") {
     const state = S.parsePreStage(source.blob);
-    data = capturePreStage(state, promptIO(source.inputs, state.sampling));
+    data = capturePreStage(state, promptIO(source.inputs, state.sampling, S.preStageSampling(state.arch)?.row));
   } else {
+    // Older joint renders may carry only the action in the producing Creator's payload.
+    const action = raw.joint_upscale_action;
+    if (action && typeof action === "object" && !Array.isArray(action)) {
+      throw new Error(t("Joint upscale combines source takes. Choose an original take to capture its generation preset."));
+    }
     // Through the same normalise-then-serialise path a live node's capture goes
     // through, rather than treating the stored blob as already canonical: the
     // file may have been written by an older build, and `parseTimeline` ->
@@ -984,10 +1095,11 @@ export function captureFromRender(meta, asset) {
     data,
     cover: asset?.path ? { path: asset.path, kind: asset.kind, mtime: asset.mtime } : null,
     defaultName: stem || t("Untitled preset"),
-    // What the caller warns about. Not an error: the preset it made is a real
-    // preset off a real node, it may simply be off the other one.
     ambiguous: matching.length > 1 ? matching.length : 0,
     node: source.id,
+    // The one number a preset never carries and a take always has: what this
+    // file was sampled on. Null where the seed arrived down a wire.
+    seed: Number.isFinite(source.inputs?.seed) ? source.inputs.seed : null,
   };
 }
 
@@ -1206,9 +1318,8 @@ export function describe(data, scope, { cover = null } = {}) {
 export function coverFromResult(result) {
   const saved = result?.saved;
   if (!saved?.filename) return null;
-  const relative = saved.subfolder ? `${saved.subfolder}/${saved.filename}` : saved.filename;
   return {
-    path: `${relative} [output]`,
+    path: outputReference(saved),
     kind: result.isImage ? "image" : "video",
     mtime: Math.floor(Date.now() / 1000),
   };
@@ -1280,6 +1391,30 @@ export function leadWithStyle(text, phrase) {
   return `${descriptor}, ${tail}`;
 }
 
+/** Style changes own the opening clause, not the selected cues in its tail.
+ * Locate that retained tail from the existing style rule, never from a raw-text
+ * search: the same dialogue may appear more than once in a prompt. */
+function applyPromptLead(owner, value, asName = false) {
+  const before = String(owner.prompt ?? ""), body = before.trim();
+  const rest = asName ? body : body.slice(leadLength(body)).replace(/^[\s,.;:—-]+/, "");
+  const next = asName ? leadWithName(before, value) : leadWithStyle(before, value);
+  const record = normalizeSpeechRangeRecord(owner.speech_ranges?.prompt, before);
+  if (record) {
+    const start = before.length - before.trimStart().length + body.length - rest.length;
+    const tail = rest.length ? next.slice(-rest.length) : "";
+    // leadWithStyle/Name only change the retained tail's first letter, if safe.
+    const selected = sliceSpeechRanges(record.ranges, start, start + rest.length);
+    const ranges = rebaseSpeechRanges(rest, tail, selected)?.map(range => ({ ...range,
+      start: range.start + next.length - tail.length,
+      end: range.end + next.length - tail.length }));
+    const mapped = ranges && normalizeSpeechRangeRecord({ version: 1, text: next, ranges });
+    owner.speech_ranges = { ...owner.speech_ranges };
+    if (mapped) owner.speech_ranges.prompt = mapped;
+    else delete owner.speech_ranges.prompt;
+  }
+  owner.prompt = next;
+}
+
 /**
  * Cast somebody into a piece, and where they are a look, take the standing one
  * off first.
@@ -1302,6 +1437,17 @@ export function castIntoPiece(stored, timeline, options = {}) {
   return cast;
 }
 
+/** Keep spoken words and spacing literal during preset citation edits. */
+function replaceOutsideDialogue(text, expression, replacement) {
+  if (typeof text !== "string" || !expression) return text;
+  const dialogue = parseDialogue(text).filter(span => span.complete);
+  return text.replace(expression, (match, ...args) => {
+    const start = args[args.length - 2];
+    return dialogue.some(span => start < span.end && span.start < start + match.length)
+      ? match : replacement(match, ...args);
+  });
+}
+
 /**
  * Take a look off the piece: the subject, its citations, and the picture it
  * alone was built out of.
@@ -1317,15 +1463,38 @@ function dropStyle(subject, timeline) {
   const pattern = S.subjectCitationRe([subject]);
   // The name, and the comma it was leading with — "@claymation, a woman waits"
   // must not become ", a woman waits".
-  const scrub = (text) => String(text ?? "")
-    .replace(pattern, "")
-    .replace(/^[\s,;:—-]+/, "")
-    .replace(/\s+,/g, ",")
-    .replace(/\s{2,}/g, " ")
-    .trim();
+  const scrub = (host, field) => {
+    let text = String(host[field] ?? "");
+    const record = normalizeSpeechRangeRecord(host.speech_ranges?.[field], text);
+    let ranges = record?.ranges ?? null;
+    for (const [expression, replacement] of [[pattern, ""], [/^[\s,;:—-]+/, ""],
+      [/\s+,/g, ","], [/\s{2,}/g, " "], [/^\s+|\s+$/g, ""]]) {
+      const edits = [];
+      const next = replaceOutsideDialogue(text, expression, (match, ...args) => {
+        // Citation patterns may contain captures. The penultimate callback
+        // argument is the UTF-16 match offset for these unnamed regexes.
+        edits.push({ start: args[args.length - 2], end: args[args.length - 2] + match.length });
+        return replacement;
+      });
+      if (expression === pattern && !edits.length) return;
+      if (ranges) for (const edit of edits.reverse()) {
+        ranges = spliceSpeechRanges(text, ranges, edit, replacement);
+        text = text.slice(0, edit.start) + replacement + text.slice(edit.end);
+      }
+      text = next;
+    }
+    if (record) {
+      host.speech_ranges = { ...host.speech_ranges };
+      const mapped = ranges && normalizeSpeechRangeRecord({ version: 1, text, ranges });
+      if (mapped) host.speech_ranges[field] = mapped;
+      else delete host.speech_ranges[field];
+    }
+    host[field] = text;
+  };
   for (const host of [timeline, ...(timeline.segments ?? [])]) {
-    for (const field of ["prompt", "soundscape", "music"]) {
-      if (host[field]) host[field] = scrub(host[field]);
+    for (const field of S.CITING_FIELDS) {
+      if (host[field]) scrub(host, field);
+      if (host.global_overrides?.[field]) scrub(host.global_overrides, field);
     }
   }
   // Its picture, unless something still writes the handle by hand.
@@ -1382,7 +1551,7 @@ export function leadWithName(text, handle) {
 function lookDefaults(family) {
   const empty = S.emptyTimeline();
   S.setFamily(empty, family);
-  return pick(empty, ["aspect", "short_edge", "upscale", "sample_edge", "refine_denoise",
+  return pick(empty, ["aspect", "aspect_source", "short_edge", "upscale", "sample_edge", "refine_denoise",
                       "refine_upscaler", "refine_steps", "face", "neural", "guide_lora", "guide", "upscale_models"]);
 }
 
@@ -1446,11 +1615,10 @@ function freeSubjectHandle(wanted, timeline) {
  * fields outright — applying `look` puts a whole canvas back — but a cast is a
  * list of people and casting somebody has never meant dismissing everybody else.
  *
- * **Their files attach where a file attaches.** A picture of Anna arriving with
- * them is an ordinary image reference and shows up in the reference row as one,
- * under `img-2`, beside anything else attached — because that is what it is, and
- * because a file the node holds and never shows is a file nobody can size, trim
- * or take off again.
+ * Their files stay in the shared internal catalog, with explicit ownership.
+ * A new cast picture is managed on the cast shelf instead of also becoming a
+ * public project-reference tag. Files explicitly shared with a project retain
+ * that visibility; the compiler still sees the same references and handles.
  *
  * Which list is *the* list depends on the piece, and on nothing else:
  *
@@ -1461,53 +1629,78 @@ function freeSubjectHandle(wanted, timeline) {
  *   can cite. A subject lives on the piece; their files cannot live on one card of
  *   it and be there for the rest.
  *
- * A file already attached is *used* rather than attached twice — the same
- * picture under two handles is two references to the model and half a wasted
- * budget.
+ * A file already attached with the same ownership and complete media settings
+ * is reused. The same filename with different crop, purpose or ownership is a
+ * different use; importing a cast preset must not overwrite that other use.
  *
  * `pool` forces the shelf on a one-shot piece. The chat room casts this way:
  * its render replaces the shot's row with the conversation's card, so a file
  * on the row would be gone by the time the name is cited, and its own
  * handles (`img-N`) are minted by the room's ledger rather than the row.
  */
+function castPresetOwner(file) {
+  return ["cast", "project"].includes(file.reference_owner) ? file.reference_owner
+    : ["replaces", "usage"].includes(file.slot) ? "project" : "cast";
+}
+
+// Ignore host-issued handles, not settings. Canonical serialization resolves
+// implicit media defaults, and a stable key order also covers saved mod maps.
+function castPresetSignature(asset) {
+  const canonical = JSON.parse(S.serializeState({ ...S.emptyState(), assets: [asset] })).assets[0];
+  delete canonical.handle;
+  canonical.reference_owner = asset.reference_owner === "cast" ? "cast" : "project";
+  if (canonical.replacement_origin) delete canonical.replacement_origin.handle;
+  for (const panel of canonical.panels ?? []) delete panel.handle;
+  const ordered = (value) => Array.isArray(value) ? value.map(ordered)
+    : value && typeof value === "object" ? Object.fromEntries(Object.keys(value).sort()
+      .map((key) => [key, ordered(value[key])])) : value;
+  return JSON.stringify(ordered(canonical));
+}
+
 export function addSubjectToPiece(stored, timeline, { pool = false } = {}) {
   if (!stored) return null;
   if (!Array.isArray(timeline.assets)) timeline.assets = [];
   if (!Array.isArray(timeline.subjects)) timeline.subjects = [];
-  // No segments at all is the pre-stage's H3 still — a lone generation whose
-  // assets *are* the shot's row — so it takes the one-shot treatment with the
-  // piece as its own host.
+  // No segments at all is a lone generation whose assets *are* the shot's row
+  // (the pre-stage's old H3 still was one), so it takes the one-shot
+  // treatment with the piece as its own host.
   const single = !pool && (timeline.segments ?? []).length <= 1;
   const host = single ? (timeline.segments?.[0] ?? timeline) : timeline;
   if (!Array.isArray(host.assets)) host.assets = [];
-  const slots = { from: [], motion: [], replaces: [] };
+  const slots = { from: [], motion: [], replaces: [], voice: [] };
   const notes = {};
   const triggers = {};
   const renamed = new Map();
   const arrivals = [];
+  const created = new Set();
   for (const file of stored.files ?? []) {
     if (!file?.filename) continue;
     const kind = file.kind ?? "image";
-    // Anywhere the piece already holds it — the shot's row or the pool, since a
-    // subject may cite either and neither is worth a second copy.
-    let asset = [...host.assets, ...(single ? timeline.assets : [])].find(
-      (entry) => entry.filename === file.filename && entry.kind === kind);
-    if (!asset) {
-      if (file.panels?.length) {
+    const referenceOwner = castPresetOwner(file);
+    let incoming;
+    if (file.panels?.length) {
         // A file the library holds as a cutout (or a sheet) lands as the plate
         // it is: one reference whose panels carry the cut, the clicks and the
         // source pictures — the same entry a picker answer becomes. `kept` is
         // the panels themselves, so each keeps the narrowing it was stored with.
-        const panels = file.panels.map((panel) => ({ ...panel }));
-        asset = S.plateEntry(
-          { path: file.filename, panels, takes: file.takes, ref_size: file.ref_size },
-          S.takenHandles(single ? host : timeline),
-          { ...(single ? {} : { plate: "ref", panel: "ref" }),
-            kept: new Map(panels.map((panel) => [panel.path, panel])) });
-        if (file.ref_size) asset.ref_size = file.ref_size;
-      } else {
-        asset = {
-          handle: single ? S.nextHandle(host, kind) : S.nextPoolHandle(timeline),
+        const panels = file.panels.map((panel) => ({ ...panel,
+          ...(panel.source_handle ? { handle: panel.source_handle } : {}) }));
+        const picked = { path: file.filename, panels, takes: file.takes, ref_size: file.ref_size,
+          reference_owner: referenceOwner };
+        incoming = single
+          ? S.plateEntry(picked, S.takenHandles(host), {
+            kept: new Map(panels.filter((panel) => panel.handle).map((panel) => [panel.path, panel])),
+          })
+          : S.poolPlateEntry(picked, timeline);
+        if (file.ref_size) incoming.ref_size = file.ref_size;
+        file.panels.forEach((panel, index) => {
+          for (const key of ["description", "usage_rules"]) {
+            if (panel[key] !== undefined) incoming.panels[index][key] = String(panel[key]);
+          }
+        });
+    } else {
+        incoming = {
+          handle: single ? S.nextHandle(host, kind) : S.nextPoolHandle(timeline, referenceOwner),
           kind,
           role: "reference",
           filename: file.filename,
@@ -1521,49 +1714,43 @@ export function addSubjectToPiece(stored, timeline, { pool = false } = {}) {
           ...(file.replacement_annotation ? { replacement_annotation: structuredClone(file.replacement_annotation) } : {}),
           ...(file.mods ? { mods: { ...file.mods } } : {}),
         };
-      }
-      host.assets.push(asset);
-    } else if (file.ref_size && asset.role === "reference") {
-      // The size is theirs and it was kept on purpose: picture 1 at full
-      // detail and picture 2 at match is a decision about this person, so it
-      // lands on a file the piece already held as much as on a new one.
-      asset.ref_size = file.ref_size;
     }
-    if (S.takeOptions(asset).includes(file.takes)) asset.takes = file.takes;
+    incoming.reference_owner = referenceOwner;
+    if (S.referenceRetentionMode(file)) incoming.retention_mode = S.referenceRetentionMode(file);
     for (const key of ["description", "usage_rules", "enabled", "crop", "replacement_origin", "replacement_annotation"]) {
-      if (file[key] !== undefined) asset[key] = structuredClone(file[key]);
+      if (file[key] !== undefined) incoming[key] = structuredClone(file[key]);
     }
-    // Their renditions land on the file either way — a mod the library knows
-    // of a picture the piece already holds is a mod of that picture.
-    if (file.mods && asset.role === "reference" && !asset.panels?.length) {
-      asset.mods = { ...(asset.mods ?? {}), ...file.mods };
+    S.inheritTake({ ...stored, takes: stored.takes ?? "person" }, file.slot, incoming);
+    if (incoming.takes && incoming.panels?.length === 1 && !incoming.panels[0].takes) {
+      incoming.panels[0].takes = incoming.takes;
     }
-    if (file.note) notes[asset.handle] = String(file.note);
-    if (file.trigger) triggers[asset.handle] = String(file.trigger);
+    const signature = castPresetSignature(incoming);
+    let asset = [...host.assets, ...(single ? timeline.assets : [])].find((entry) =>
+      entry.role === "reference" && entry.filename === file.filename && entry.kind === kind
+      && castPresetSignature(entry) === signature);
+    if (!asset) {
+      asset = incoming;
+      host.assets.push(asset);
+      created.add(asset);
+    }
     if (file.source_handle) renamed.set(file.source_handle, asset.handle);
+    (file.panels ?? []).forEach((panel, index) => {
+      if (panel.source_handle && asset.panels?.[index]?.handle) renamed.set(panel.source_handle, asset.panels[index].handle);
+    });
+    const claim = file.claim_handle ? renamed.get(file.claim_handle) ?? file.claim_handle : asset.handle;
+    if (file.note) notes[claim] = String(file.note);
+    if (file.trigger) triggers[claim] = String(file.trigger);
     arrivals.push(asset);
-    // Their looks, their actions and the place they take hold several files
-    // each; their voice holds one. See `cast.LIST_ROLES`.
-    if (Array.isArray(slots[file.slot])) slots[file.slot].push(asset.handle);
-    else if (SUBJECT_SLOTS.includes(file.slot)) slots[file.slot] = asset.handle;
-    // Narrowed to what the slot says, exactly as hanging it on them by hand
-    // would — a picture that arrives as their looks is a person reference and has
-    // to say so. Over the default only; a file the piece already held under a
-    // narrowing somebody chose keeps it. See `state.inheritTake`.
-    S.inheritTake({ ...stored, takes: stored.takes ?? "person" }, file.slot, asset);
-    // A plate's narrowing is read off its panels at compile time — what the
-    // slot said lands on the one panel a cutout is, unless the panel arrived
-    // already narrowed.
-    if (asset.takes && asset.panels?.length === 1 && !asset.panels[0].takes) {
-      asset.panels[0].takes = asset.takes;
-    }
+    // Each role can retain several files. See `cast.LIST_ROLES`.
+    if (Array.isArray(slots[file.slot])) slots[file.slot].push(claim);
+    else if (SUBJECT_SLOTS.includes(file.slot)) slots[file.slot] = claim;
   }
   const subject = {
     handle: freeSubjectHandle(stored.handle || "subject", timeline),
     takes: S.SUBJECT_TAKES.includes(stored.takes) ? stored.takes : "person",
     from: slots.from,
     ...(slots.motion.length ? { motion: slots.motion } : {}),
-    ...(slots.voice ? { voice: slots.voice } : {}),
+    ...(slots.voice.length ? { voice: S.voiceValue(slots.voice) } : {}),
     ...(slots.replaces.length ? { replaces: slots.replaces } : {}),
     ...(stored.description ? { description: String(stored.description) } : {}),
     ...(stored.usage_rules ? { usage_rules: String(stored.usage_rules) } : {}),
@@ -1578,16 +1765,25 @@ export function addSubjectToPiece(stored, timeline, { pool = false } = {}) {
     ...(S.serializeWears(stored) ? { wears: S.serializeWears(stored) } : {}),
   };
   if (stored.handle) renamed.set(stored.handle, subject.handle);
-  const rename = (text) => String(text ?? "").replace(/@([A-Za-z0-9_-]+)\b/g,
+  const rename = (text) => replaceOutsideDialogue(String(text ?? ""), /@([A-Za-z0-9_-]+)\b/g,
     (match, handle) => renamed.has(handle) ? `@${renamed.get(handle)}` : match);
   for (const key of ["description", "usage_rules", "replaces_what"]) {
     if (subject[key]) subject[key] = rename(subject[key]);
   }
+  for (const key of ["notes", "triggers"]) {
+    if (subject[key]) subject[key] = Object.fromEntries(Object.entries(subject[key])
+      .map(([handle, text]) => [handle, rename(text)]));
+  }
   for (const asset of arrivals) {
+    if (!created.has(asset)) continue;
+    for (const row of [asset, ...(asset.panels ?? [])]) {
+      for (const key of ["description", "usage_rules"]) if (row[key]) row[key] = rename(row[key]);
+    }
     const origin = asset.replacement_origin;
     if (!origin) continue;
-    const source = [...host.assets, ...(single ? timeline.assets : [])]
-      .find((entry) => entry.filename === origin.filename && entry.kind === "video");
+    const available = [...host.assets, ...(single ? timeline.assets : [])];
+    const source = available.find((entry) => entry.handle === renamed.get(origin.handle))
+      ?? available.find((entry) => entry.filename === origin.filename && entry.kind === "video");
     asset.replacement_origin = { ...origin };
     if (source) asset.replacement_origin.handle = source.handle;
     else delete asset.replacement_origin.handle;
@@ -1596,6 +1792,7 @@ export function addSubjectToPiece(stored, timeline, { pool = false } = {}) {
   // piece — the same repair `parseSubjects` does for a piece written then.
   S.seedSubject(subject);
   timeline.subjects.push(subject);
+  S.normalizeReferenceOwners(timeline);
   return subject;
 }
 
@@ -1629,9 +1826,9 @@ function restoreRoster(snapshot, timeline) {
     const tokens = new Map();
     for (const entry of assets) {
       const canonical = JSON.parse(S.serializeState({ ...S.emptyState(), assets: [entry] })).assets[0];
-      tokens.set(entry.handle, JSON.stringify(pick(canonical, ["filename", "kind", "role", "track", "crop", "ref_size", "takes"])));
+      tokens.set(entry.handle, JSON.stringify(pick(canonical, ["filename", "kind", "role", "track", "crop", "ref_size", "takes", "retention_mode"])));
       for (const panel of canonical.panels ?? []) tokens.set(panel.handle,
-        JSON.stringify(pick(panel, ["filename", "crop", "rect", "points", "takes"])));
+        JSON.stringify(pick(panel, ["filename", "crop", "rect", "points", "takes", "retention_mode"])));
     }
     return tokens;
   };
@@ -1640,8 +1837,8 @@ function restoreRoster(snapshot, timeline) {
     const canonical = JSON.parse(S.serializeState({ ...S.emptyState(), assets: [asset] })).assets[0];
     delete canonical.handle;
     if (canonical.replacement_origin) delete canonical.replacement_origin.handle;
-    const rename = (text) => typeof text === "string" ? text.replace(/@([\p{L}\p{N}_-]+)/gu, (word, handle) =>
-      subjects.has(handle) ? `<member:${subjects.get(handle)}>` : tokens.has(handle) ? `<file:${tokens.get(handle)}>` : word) : text;
+    const rename = (text) => replaceOutsideDialogue(text, /@([\p{L}\p{N}_-]+)/gu, (word, handle) =>
+      subjects.has(handle) ? `<member:${subjects.get(handle)}>` : tokens.has(handle) ? `<file:${tokens.get(handle)}>` : word);
     for (const key of ["description", "usage_rules"]) if (canonical[key]) canonical[key] = rename(canonical[key]);
     for (const panel of canonical.panels ?? []) {
       delete panel.handle;
@@ -1686,13 +1883,22 @@ function restoreRoster(snapshot, timeline) {
     names.set(member.handle, handle);
     timeline.subjects.push({ ...member, handle });
   }
-  const rename = (text) => typeof text === "string" ? text.replace(/@([\p{L}\p{N}_-]+)/gu,
-    (token, handle) => names.has(handle) ? `@${names.get(handle)}` : token) : text;
+  const rename = (text) => replaceOutsideDialogue(text, /@([\p{L}\p{N}_-]+)/gu,
+    (token, handle) => names.has(handle) ? `@${names.get(handle)}` : token);
   // Even semantically equivalent annotations belong to the existing target.
   // If their literal text would change after rebinding, use a new copy instead.
+  const reassign = (entry, copy) => {
+    const { original, asset } = entry;
+    used.delete(asset); used.add(copy); entry.seen.add(copy); entry.asset = copy;
+    if (original.handle) names.set(original.handle, copy.handle);
+    (original.panels ?? []).forEach((panel, index) => {
+      if (panel.handle) names.set(panel.handle, copy.panels[index].handle);
+    });
+  };
   let remapped;
   do {
     remapped = false;
+    const pending = [];
     for (const entry of imports) {
       if (!entry.reused) continue;
       const { original, asset } = entry;
@@ -1709,19 +1915,25 @@ function restoreRoster(snapshot, timeline) {
       const equivalent = existing.find((candidate) => !used.has(candidate) && !entry.seen.has(candidate)
         && signature(candidate, tokens, targetNames) === signature(original, incomingTokens, memberNames)
         && unchanged(candidate));
-      let copy = equivalent;
-      if (!copy) {
-        copy = structuredClone(original);
-        copy.handle = reserve(original.handle);
+      if (!equivalent) {
+        // Another imported annotation may still switch to its exact existing
+        // copy later in this pass. Settle those mappings before deciding this
+        // dependency needs a new file, or repeated apply grows needless copies.
+        pending.push(entry);
+        continue;
+      }
+      reassign(entry, equivalent);
+      remapped = true;
+    }
+    if (!remapped) {
+      for (const entry of pending) {
+        const copy = structuredClone(entry.original);
+        copy.handle = reserve(entry.original.handle);
         for (const panel of copy.panels ?? []) panel.handle = reserve(panel.handle);
         host.assets.push(copy); entry.reused = false;
+        reassign(entry, copy);
+        remapped = true;
       }
-      used.delete(asset); used.add(copy); entry.seen.add(copy); entry.asset = copy;
-      if (original.handle) names.set(original.handle, copy.handle);
-      (original.panels ?? []).forEach((panel, index) => {
-        if (panel.handle) names.set(panel.handle, copy.panels[index].handle);
-      });
-      remapped = true;
     }
   } while (remapped);
   for (const subject of timeline.subjects) {
@@ -1729,7 +1941,7 @@ function restoreRoster(snapshot, timeline) {
       if (Array.isArray(subject[slot])) subject[slot] = subject[slot].map((handle) => names.get(handle) ?? handle);
       else if (typeof subject[slot] === "string") subject[slot] = names.get(subject[slot]) ?? subject[slot];
     }
-    if (subject.voice) subject.voice = names.get(subject.voice) ?? subject.voice;
+    if (S.voiceOf(subject).length) subject.voice = S.voiceValue(S.voiceOf(subject).map(handle => names.get(handle) ?? handle));
     for (const key of ["description", "usage_rules", "replaces_what"]) subject[key] = rename(subject[key]);
     for (const key of ["notes", "triggers"]) {
       if (subject[key]) subject[key] = Object.fromEntries(Object.entries(subject[key])
@@ -1748,34 +1960,60 @@ function restoreRoster(snapshot, timeline) {
       if (names.has(original.replacement_origin.handle)) asset.replacement_origin.handle = names.get(original.replacement_origin.handle);
     }
   }
+  S.normalizeReferenceOwners(timeline);
   return names;
 }
 
 // Only text imported in this apply operation is rebound. Roster-only does not
 // rewrite a user's existing prompts or another segment's authored fields.
 function rebindPresetText(host, names) {
-  const rewrite = (text) => typeof text === "string"
-    ? text.replace(/@([\p{L}\p{N}_-]+)/gu, (token, handle) => names.has(handle) ? `@${names.get(handle)}` : token)
-    : text;
-  for (const key of ["prompt", "soundscape", "music"]) {
+  const rewrite = (text) => replaceOutsideDialogue(text, /@([\p{L}\p{N}_-]+)/gu,
+    (token, handle) => names.has(handle) ? `@${names.get(handle)}` : token);
+  for (const key of S.CITING_FIELDS) {
     if (typeof host[key] === "string") host[key] = rewrite(host[key]);
   }
+  rewriteCardGlobalLayers(host.global_overrides, rewrite);
   for (const key of Object.keys(host.prompt_sections ?? {})) host.prompt_sections[key] = rewrite(host.prompt_sections[key]);
   for (const block of host.retention_blocks ?? []) {
     if (block.type === "text") block.text = rewrite(block.text);
     if (block.type === "subject" && names.has(block.handle)) block.handle = names.get(block.handle);
   }
   if (Array.isArray(host.retention_overrides)) host.retention_overrides = host.retention_overrides.map((name) => names.get(name) ?? name);
+  transformSpeechRangeMap(host, rewrite);
+  for (const block of host.retention_blocks ?? []) transformSpeechRangeMap(block, rewrite);
   const refined = host.refined;
-  if (refined?.body) refined.body = rewrite(refined.body);
-  for (const key of Object.keys(refined?.sections ?? {})) refined.sections[key] = rewrite(refined.sections[key]);
+  transformSpeechRangeMap(refined, rewrite);
+  for (const key of ["body", "soundscape", "music", "source"]) {
+    if (typeof refined?.[key] === "string") refined[key] = rewrite(refined[key]);
+  }
+  for (const row of [refined?.sections, refined?.sources, refined?.replaced]) {
+    for (const key of Object.keys(row ?? {})) row[key] = rewrite(row[key]);
+  }
+  for (const translation of Object.values(host.translations ?? {})) {
+    transformSpeechRangeMap(translation, rewrite);
+    translation.source = rewrite(translation.source);
+    translation.text = rewrite(translation.text);
+  }
 }
 
-/** Write the speed row through the widget accessor. Names the target does not
- *  declare are skipped by `widgetIO.set` itself, which is what makes one stored
- *  row applicable to a pre-stage's shorter one. */
+/** The rewrite a preset's prompt section carries, where it may land.
+ *
+ *  A rewrite is written in one model's form — a still's is a description of a
+ *  picture, a shot's is the video family's sections — so it only follows its
+ *  prompt between two nodes of the same kind. Across that line the words land
+ *  alone and the old rewrite goes, because it was of a prompt that is no
+ *  longer in the box. */
+function carriedRewrite(text, from, to = "video") {
+  const side = from === "prestage" ? "prestage" : "video";
+  if (side !== to || !text.refined || typeof text.refined !== "object") return null;
+  return structuredClone(text.refined);
+}
+
+/** The widget accessor skips names the target does not declare. */
 function applyRow(row, io) {
-  for (const [name, value] of Object.entries(row ?? {})) io.set(name, value);
+  for (const [name, value] of Object.entries(row ?? {})) {
+    if (name !== "prestage_row_version") io.set(name, value);
+  }
 }
 
 /**
@@ -1785,29 +2023,23 @@ function applyRow(row, io) {
  */
 export function applyToPiece(body, keys, timeline, io, { from = "piece" } = {}) {
   const chosen = new Set(keys);
+  if (chosen.has("strip") && (timeline.segments ?? []).some(S.isHeld)) {
+    throw new Error(t("Unlock the cards before replacing the timeline."));
+  }
 
   if (chosen.has("look")) {
-    delete timeline.aspect_source;
-    Object.assign(timeline, lookDefaults(S.pieceFamily(timeline)),
-      structuredClone(from === "prestage" ? (body.look?.still ?? body.look ?? {}) : body.look ?? {}));
+    const look = from === "prestage" ? (body.look?.still ?? body.look ?? {}) : body.look ?? {};
+    Object.assign(timeline, lookDefaults(S.pieceFamily(timeline)), structuredClone(look));
+    // Older timeline and rendered-video presets omitted the source to follow the clip or keyframe.
+    if (from === "piece" && !Object.hasOwn(look, "aspect_source")) delete timeline.aspect_source;
   }
   if (chosen.has("weights")) {
     // Through `parseModels` rather than assigned: a stored block omits every
-    // field at its default, and the state wants a full one.
-    //
-    // From a pre-stage this reads the H3 branch's own block — the one inside its
-    // still request, which is where a creator-shaped set of weights lives on that
-    // node. `crossable` has already refused every other architecture.
-    //
-    // Read as the *target's* family, not as the default. The slot ids are the
-    // family's, so a block parsed through H3's table onto an LTX 2.5 piece
-    // comes back empty — every file the preset was keeping, dropped. From a
-    // pre-stage it is the H3 branch's block by construction, which `crossable`
-    // has already refused every other case of.
-    timeline.models = S.parseModels(from === "prestage"
-      ? (body.weights?.[S.PRESTAGE_STILL_ARCH]?.models ?? {})
-      : (body.weights ?? {}),
-      from === "prestage" ? S.DEFAULT_VIDEO_FAMILY : S.pieceFamily(timeline));
+    // field at its default, and the state wants a full one. Read as the
+    // *target's* family: the slot ids are the family's, so a block parsed
+    // through H3's table onto an LTX 2.5 piece comes back empty. A pre-stage's
+    // weights never reach here — `crossable` refuses the crossing.
+    timeline.models = S.parseModels(body.weights ?? {}, S.pieceFamily(timeline));
   }
   if (chosen.has("speed")) {
     timeline.turbo = S.parseTurbo(body.speed?.turbo ?? null);
@@ -1818,14 +2050,15 @@ export function applyToPiece(body, keys, timeline, io, { from = "piece" } = {}) 
     timeline.prompt = text.prompt ?? "";
     timeline.soundscape = text.soundscape ?? "";
     timeline.music = text.music ?? "";
-    timeline.refined = structuredClone(text.refined ?? null);
-    for (const key of ["prompt_sections", "retention_blocks", "retention_overrides"]) {
+    timeline.refined = carriedRewrite(text, from);
+    timeline.translations = normalizeTranslations(text.translations);
+    for (const key of ["prompt_sections", "retention_blocks", "retention_overrides", "speech_ranges"]) {
       if (text[key] !== undefined) timeline[key] = structuredClone(text[key]);
       else delete timeline[key];
     }
   }
   if (chosen.has("style")) {
-    timeline.prompt = leadWithStyle(timeline.prompt, body.style?.text);
+    applyPromptLead(timeline, body.style?.text);
   }
   if (chosen.has("loras")) {
     timeline.loras = JSON.parse(JSON.stringify(body.loras ?? []));
@@ -1862,7 +2095,7 @@ export function applyToPiece(body, keys, timeline, io, { from = "piece" } = {}) 
       // a lone shot's prompt is the node's face, while the standing prompt of a
       // strip is the one every segment inherits.
       const host = (timeline.segments ?? []).length === 1 ? timeline.segments[0] : timeline;
-      host.prompt = leadWithName(host.prompt, cast.handle);
+      applyPromptLead(host, cast.handle, true);
     }
   }
   if (chosen.has("strip")) {
@@ -1880,6 +2113,9 @@ export function applyToPiece(body, keys, timeline, io, { from = "piece" } = {}) 
       segments: (strip.segments ?? []).map(setupSegment),
     }));
     timeline.segments = parsed.segments;
+    timeline.segments.forEach((segment, index) => {
+      segment.translations = normalizeTranslations(strip.segments?.[index]?.translations);
+    });
   }
   if (chosen.has("subjects") && from === "piece" && Array.isArray(body.subjects?.members)) {
     const names = restoreRoster(body.subjects, timeline);
@@ -1892,20 +2128,45 @@ export function applyToPiece(body, keys, timeline, io, { from = "piece" } = {}) 
 /** Apply to one card of a strip, in place. The caller commits. */
 export function applyToShot(body, keys, segment, io, { from = "shot", piece } = {}) {
   const chosen = new Set(keys);
+  if (chosen.has("shot") && S.isHeld(segment) && S.isClip(body.shot)) {
+    throw new Error(t("Unlock this card before replacing it with a clip."));
+  }
+  // A piece of one shot keeps its sentence, its files and its LoRAs on that
+  // shot — the piece's own fields are the standing ones a strip shares, and on
+  // a lone shot they are empty. Landing on a card, the lone shot is what the
+  // piece *was*, so its fields stand in wherever the piece's say nothing;
+  // without this a render taken back onto a card blanked the card's prompt.
+  const lone = from === "piece" && body.strip?.segments?.length === 1 ? body.strip.segments[0] : null;
+  if (lone && !S.isClip(lone)) {
+    const said = (text) => Boolean((text?.prompt ?? "").trim() || text?.refined?.body);
+    body = {
+      ...body,
+      prompt: said(body.prompt) ? body.prompt
+        : pick(lone, ["prompt", "soundscape", "music", "refined", "translations",
+          "prompt_sections", "retention_blocks", "retention_overrides", "speech_ranges"]),
+      refs: (body.refs ?? []).length ? body.refs : (lone.assets ?? []),
+      loras: [...(body.loras ?? []), ...(lone.loras ?? [])],
+    };
+  }
 
   if (chosen.has("prompt")) {
     const text = from === "prestage" ? (body.prompt?.still ?? body.prompt ?? {}) : body.prompt ?? {};
     segment.prompt = text.prompt ?? "";
     segment.soundscape = text.soundscape ?? "";
     segment.music = text.music ?? "";
-    segment.refined = structuredClone(text.refined ?? null);
-    for (const key of ["prompt_sections", "retention_blocks", "retention_overrides"]) {
+    segment.refined = carriedRewrite(text, from);
+    segment.translations = normalizeTranslations(text.translations);
+    if (from === "shot" && Object.hasOwn(text, "global_overrides")) {
+      delete segment.global_overrides;
+      S.setCardGlobalOverrides(segment, text.global_overrides);
+    }
+    for (const key of ["prompt_sections", "retention_blocks", "retention_overrides", "speech_ranges"]) {
       if (text[key] !== undefined) segment[key] = structuredClone(text[key]);
       else delete segment[key];
     }
   }
   if (chosen.has("style")) {
-    segment.prompt = leadWithStyle(segment.prompt, body.style?.text);
+    applyPromptLead(segment, body.style?.text);
   }
   if (chosen.has("loras")) {
     segment.loras = JSON.parse(JSON.stringify(body.loras ?? []));
@@ -1928,7 +2189,8 @@ export function applyToShot(body, keys, segment, io, { from = "shot", piece } = 
     for (const flag of ["continue", "continue_audio"]) {
       segment[flag] = shot[flag] === true;
     }
-    for (const key of ["continue_from", "feather", "feather_pin", "seam_restore", "motion_fix", "merge",
+    for (const key of ["continue_from", "feather", "feather_pin", "seam_restore", "seam_handoff", "seam_clown_source", "seam_audio_handoff", "seam_audio_frames",
+                       "seam_join_match", "seam_diagnostics", "seam_preferences", "motion_fix", "merge",
                        "auto_duration", "face", "screens", "kind", "filename", "sound", "width", "height", "trim", "crop"]) {
       if (shot[key] === undefined) delete segment[key];
       // The blend is retargeted rather than copied: a preset is family-neutral
@@ -1940,6 +2202,15 @@ export function applyToShot(body, keys, segment, io, { from = "shot", piece } = 
       else if (key === "feather") segment.feather = S.nearestFeather(shot.feather, piece);
       else segment[key] = structuredClone(shot[key]);
     }
+    // An explicit legacy preset owns its off/default values too. It must not
+    // inherit a pending machine-default snapshot from the blank card it fills.
+    if (!segment.seam_preferences && !S.isClip(segment)) {
+      S.applySeamDefaults(segment, S.seamPreferences(segment));
+    }
+    if (!S.isClip(segment)) {
+      const baseline = S.seamPreferences(segment).clown_source;
+      S.setSeamPreference(segment, "clown_source", baseline === S.CLOWN_PREVIOUS ? baseline : "");
+    }
   }
   if (chosen.has("speed")) {
     applyRow(body.speed?.row, io);
@@ -1948,192 +2219,119 @@ export function applyToShot(body, keys, segment, io, { from = "shot", piece } = 
 }
 
 /** Apply to a PreStage state, in place. The caller commits. */
-export function applyToPreStage(body, keys, state, io, { from = "prestage" } = {}) {
+export function applyToPreStage(body, keys, state, io, { from = "prestage", setArch } = {}) {
   const chosen = new Set(keys);
-  // The saved node's active source branch is independent of the current
-  // target's architecture: Weights need not be selected when applying text or
-  // media. Never fall back to the source's hidden inactive image fields.
-  const sourceStill = from === "prestage" && body.weights?.arch === S.PRESTAGE_STILL_ARCH;
-  const targetArch = chosen.has("weights")
-    ? (from === "prestage" ? body.weights?.arch ?? state.arch : S.PRESTAGE_STILL_ARCH) : state.arch;
-  const targetStill = targetArch === S.PRESTAGE_STILL_ARCH;
-  if (sourceStill && ((chosen.has("prompt") && !Object.hasOwn(body.prompt ?? {}, "still"))
-      || (chosen.has("refs") && !Object.hasOwn(body.refs ?? {}, "still"))
-      || (chosen.has("look") && !Object.hasOwn(body.look ?? {}, "still"))
-      || (chosen.has("loras") && !Object.hasOwn(body.prompt ?? {}, "still")))) {
-    // Shipped older captures stored the inactive image fields, not these H3
-    // fields. Their absence is unknown data, never an intentional empty value.
-    // Weights and the sampler row were captured correctly and remain usable.
-    throw new Error(t("This older H3 preset did not save the active H3 prompt, references, LoRAs and look. Load only Weights or Speed, or save a new preset from the H3 branch."));
-  }
-  const sourceMedia = from === "prestage"
-    ? (sourceStill ? body.refs?.still?.assets ?? [] : body.refs?.refs ?? [])
-    : (Array.isArray(body.refs) ? body.refs : []);
-  if (targetStill && from === "prestage" && !sourceStill && chosen.has("refs")
-      && (body.refs?.init?.panels?.length || sourceMedia.some((asset) => asset.role === "guide" && asset.panels?.length))) {
-    // H3 permits a plate only in a reference slot. A framed composite used as
-    // image init/guide cannot become an H3 first-frame/guide plate unchanged.
-    throw new Error(t("This preset includes framing that cannot be transferred to the H3 branch. Apply without References, or use its original image model."));
-  }
-  if (!targetStill && from === "prestage") {
-    const incompatible = (media, roles) => media.some((asset) => (asset.kind && asset.kind !== "image")
-      || !roles.includes(asset.role));
-    if ((chosen.has("refs") && sourceStill && incompatible(sourceMedia, [undefined, "reference", "first_frame"]))
-        || (chosen.has("subjects") && incompatible(body.subjects?.assets ?? [], [undefined, "reference"]))) {
-      // Before mutating any section: unsupported media must not result in a
-      // partial apply, an mp4 disguised as a still, or old target files left on.
-      throw new Error(t("This image model cannot use every reference in this preset. Use the H3 branch, or apply without References and Cast roster."));
+  const legacy = from === "prestage" && (
+    (body.weights?.arch === "minimax" && body.weights.minimax)
+    || ["prompt", "look", "refs"].some((key) => Object.hasOwn(body[key] ?? {}, "still"))
+  );
+  const unsupported = (rows) => rows.some((a) => a.kind && a.kind !== "image");
+  const rejectMedia = () => {
+    throw new Error(t("This image model cannot use every reference in this preset. Apply without References and Cast roster."));
+  };
+  if (legacy) {
+    const activeSection = { prompt: "prompt", refs: "refs", look: "look", loras: "prompt" };
+    if ([...chosen].some((key) => activeSection[key] && !body[activeSection[key]]?.still)) {
+      throw new Error(t("This older H3 preset did not save its active settings. Load only Weights or Speed, or open the original workflow."));
     }
+    if (chosen.has("refs") && unsupported((body.refs?.still?.assets ?? []).filter((a) => a.enabled !== false))) {
+      rejectMedia();
+    }
+    const request = { ...(body.prompt?.still ?? {}), ...(body.look?.still ?? {}),
+      assets: body.refs?.still?.assets ?? [], loras: body.loras ?? [],
+      screens: body.refs?.still?.screens ?? [] };
+    const migrated = S.migratePreStage({ arch: "minimax", minimax: { request } });
+    body = { ...body,
+      look: pick(migrated, ["aspect", "short_edge", "neural"]),
+      prompt: pick(migrated, ["prompt", "refined", "speech_ranges", "prompt_sections", "retention_blocks", "retention_overrides"]),
+      refs: { refs: migrated.refs ?? [], screens: migrated.screens ?? [] },
+    };
   }
-
+  // Validate before applying any section; a video or voice must never be
+  // relabeled as a picture during a cross-family preset import.
+  const sourceMedia = from === "prestage" ? body.refs?.refs ?? [] : (Array.isArray(body.refs) ? body.refs : []);
+  if ((from === "prestage" && chosen.has("refs") && unsupported(sourceMedia))
+      || (chosen.has("subjects") && unsupported(body.subjects?.assets ?? []))
+      || (chosen.has("cast") && unsupported(body.cast?.files ?? []))) {
+    rejectMedia();
+  }
   if (chosen.has("look")) {
-    const look = sourceStill ? body.look?.still ?? {} : body.look ?? {};
-    if (targetStill) {
-      Object.assign(state[S.PRESTAGE_STILL_ARCH].request,
-        lookDefaults(S.DEFAULT_VIDEO_FAMILY), { face: S.emptyFace() }, structuredClone(look));
-    } else {
-      if (look.aspect) state.aspect = look.aspect;
-      if (look.short_edge) state.short_edge = look.short_edge;
-      if (from === "prestage") state.neural = structuredClone(look.neural ?? S.emptyPreStage().neural);
-    }
+    if (body.look?.aspect) state.aspect = body.look.aspect;
+    if (body.look?.short_edge) state.short_edge = body.look.short_edge;
+    if (from === "prestage") state.neural = structuredClone(body.look?.neural ?? S.emptyPreStage().neural);
   }
-  if (chosen.has("weights")) {
-    if (from === "prestage") {
-      if (body.weights?.arch) state.arch = body.weights.arch;
-      if (body.weights?.quality) state.quality = body.weights.quality;
-      state.models = S.parsePreStage(JSON.stringify({ arch: state.arch, models: body.weights?.models ?? {} })).models;
-      const still = body.weights?.[S.PRESTAGE_STILL_ARCH];
-      if (still) {
-        if (still.frames !== undefined) state[S.PRESTAGE_STILL_ARCH].frames = still.frames;
-        if (still.latent_index !== undefined) state[S.PRESTAGE_STILL_ARCH].latent_index = still.latent_index;
-        if (still.prompt_mode !== undefined) state[S.PRESTAGE_STILL_ARCH].prompt_mode = still.prompt_mode;
-        // The H3 branch's checkpoints, which are not in the block above — see
-        // `capturePreStage`. Restored through `parseModels` like any other.
-        state[S.PRESTAGE_STILL_ARCH].request.models = S.parseModels(still.models ?? {});
-      }
-    } else {
-      // A piece's weights only reach the H3 branch, whose request is a creator
-      // request — `crossable` has already refused every other case.
-      state.arch = S.PRESTAGE_STILL_ARCH;
-      state[S.PRESTAGE_STILL_ARCH].request.models = S.parseModels(body.weights ?? {});
+  if (chosen.has("weights") && from === "prestage") {
+    const arch = body.weights?.arch;
+    if (arch && arch !== state.arch) {
+      if (setArch && (S.preStageSampling(state.arch) || S.preStageSampling(arch))) setArch(arch);
+      else state.arch = arch;
     }
+    if (body.weights?.quality) state.quality = body.weights.quality;
+    // Old video checkpoints are intentionally not interpreted as H3 Image weights.
+    const models = body.weights?.models ?? {};
+    state.models = S.parsePreStage(JSON.stringify({ arch: state.arch,
+      models: legacy ? { ...state.models, ...models } : models })).models;
   }
+  if (chosen.has("look") || chosen.has("weights")) state.short_edge = S.preStageEdgeFor(state.arch, state.short_edge);
   if (chosen.has("speed")) {
-    // The pre-stage's switch is per arch and the piece's is not — see
-    // `parsePreStageTurbo`. A preset captured before the split carries the flat
-    // block and lands on Krea 2, which is where it was made.
-    if (S.isStill(state)) {
-      if (Object.hasOwn(body.speed ?? {}, "still") || from === "piece") {
-        state[S.PRESTAGE_STILL_ARCH].request.turbo = S.parseTurbo(
-          body.speed?.still?.turbo ?? (from === "piece" ? body.speed?.turbo : null));
-      }
-    } else state.turbo = S.parsePreStageTurbo(body.speed?.turbo ?? null);
-    applyRow(body.speed?.row, io);
+    if (!legacy) state.turbo = S.parsePreStageTurbo(body.speed?.turbo ?? null);
+    if (from === "prestage" && S.preStageSampling(state.arch)?.exact_sigmas
+        && typeof body.speed?.exact_image_sigmas === "boolean") {
+      state.exact_image_sigmas = body.speed.exact_image_sigmas;
+    }
+    applyRow(S.upgradePreStageSampling(state.arch, body.speed?.row), io);
   }
   if (chosen.has("prompt")) {
-    const text = sourceStill ? body.prompt?.still ?? {} : body.prompt ?? {};
-    if (S.isStill(state)) {
-      const request = state[S.PRESTAGE_STILL_ARCH].request;
-      for (const key of ["prompt", "soundscape", "music"]) request[key] = text[key] ?? "";
-      request.refined = structuredClone(text.refined ?? null);
-      for (const key of ["prompt_sections", "retention_blocks", "retention_overrides"]) {
-        if (text[key] !== undefined) request[key] = structuredClone(text[key]); else delete request[key];
-      }
-    } else state.prompt = text.prompt ?? "";
+    const text = body.prompt ?? {};
+    state.prompt = text.prompt ?? "";
+    state.refined = carriedRewrite(text, from, "prestage");
+    state.speech_ranges = normalizeSpeechRangeMap(text.speech_ranges);
+    for (const key of ["prompt_sections", "retention_blocks", "retention_overrides"]) {
+      if (text[key] !== undefined) state[key] = structuredClone(text[key]); else delete state[key];
+    }
   }
-  if (chosen.has("style")) {
-    const host = S.isStill(state) ? state[S.PRESTAGE_STILL_ARCH].request : state;
-    host.prompt = leadWithStyle(host.prompt, body.style?.text);
-  }
-  if (chosen.has("cast")) {
-    // Onto the still's own lists: its pictures are the `refs`, and a member's
-    // land there under the still's handles. The piece's rule otherwise — a
-    // look leads the sentence, somebody from the roster is written in by
-    // the `@` menu where you asked for them.
-    const host = S.isStill(state) ? state[S.PRESTAGE_STILL_ARCH].request : state;
-    const piece = host === state ? { assets: state.refs, subjects: state.subjects, prompt: state.prompt } : host;
-    const cast = castIntoPiece(body.cast, piece);
-    if (host === state) { state.refs = piece.assets; state.subjects = piece.subjects; }
-    if (cast?.takes === "style") host.prompt = leadWithName(piece.prompt, cast.handle);
-  }
-  if (chosen.has("loras")) {
-    const host = S.isStill(state) ? state[S.PRESTAGE_STILL_ARCH].request : state;
-    host.loras = structuredClone(body.loras ?? []);
-  }
+  if (chosen.has("style")) applyPromptLead(state, body.style?.text);
+  if (chosen.has("loras")) state.loras = structuredClone(body.loras ?? []);
   if (chosen.has("refs")) {
-    if (S.isStill(state)) {
-      const request = state[S.PRESTAGE_STILL_ARCH].request;
-      const incoming = structuredClone(sourceMedia);
-      if (from === "prestage" && !sourceStill) {
-        for (const asset of incoming) {
-          asset.kind = "image"; asset.role = asset.role ?? "reference";
-          if (asset.role === "guide" && asset.guide) { asset.op = asset.guide; delete asset.guide; }
-        }
-        if (body.refs?.init) incoming.unshift({ ...structuredClone(body.refs.init), kind: "image", role: "first_frame",
-          handle: S.nextHandle({ assets: incoming }, "image") });
-        // Image-branch framing stores panels without citable H3 handles.
-        // Allocate those while preserving the parent reference's source name.
-        const taken = S.takenHandles({ assets: incoming });
-        for (const asset of incoming) {
-          for (const row of [asset, ...(asset.panels ?? [])]) {
-            if (row.handle) continue;
-            for (let n = 1; ; n++) {
-              const handle = `img-${n}`;
-              if (!taken.has(handle)) { row.handle = handle; taken.add(handle); break; }
-            }
-          }
-        }
+    const frame = from === "prestage" ? body.refs?.init
+      : sourceMedia.find((a) => a.kind === "image" && a.role === "first_frame");
+    state.init = frame ? { ...structuredClone(frame), denoise: frame.denoise ?? S.PRESTAGE_DEFAULT_DENOISE } : null;
+    state.refs = [];
+    for (const ref of sourceMedia) {
+      // A still preset restores its own list, including guides and references
+      // kept when switching model editions. The editor reports any excess.
+      if (from !== "prestage") {
+        if (ref.role !== "reference" || ref.kind !== "image") continue;
+        if (state.refs.length >= S.preStageMaxRefs(state)) break;
       }
-      request.assets = incoming;
-      const screens = sourceStill ? body.refs?.still?.screens : body.refs?.screens;
-      if (screens !== undefined) request.screens = structuredClone(screens);
-      else delete request.screens;
-    } else if (from === "prestage" && !sourceStill) {
-      state.init = body.refs?.init ? structuredClone(body.refs.init) : null;
-      state.refs = [];
-      for (const ref of (body.refs?.refs ?? []).slice(0, S.preStageMaxRefs(state))) {
-        // Re-issued rather than trusted even here: a body written by an older
-        // build may have none, and a handle-less chip cannot be removed alone.
-        state.refs.push({ ...structuredClone(ref), handle: ref.handle || S.nextPreStageHandle(state),
-          kind: ref.kind ?? "image", role: ref.role ?? "reference" });
-      }
+      state.refs.push({ ...structuredClone(ref), handle: ref.handle || S.nextPreStageHandle(state),
+        kind: ref.kind ?? "image", role: ref.role ?? "reference" });
+    }
+    if (from === "prestage") {
+      const defaults = S.emptyPreStage();
       for (const key of ["ref_method", "ref_lora", "edit_first", "guide", "edition", "screens"]) {
-        const defaults = S.emptyPreStage();
         if (body.refs?.[key] !== undefined) state[key] = structuredClone(body.refs[key]);
         else if (defaults[key] !== undefined) state[key] = structuredClone(defaults[key]);
         else delete state[key];
       }
-    } else {
-      // From a piece or a card: its start frame becomes the init, its reference
-      // images become the style references. Videos and audio have nowhere to go
-      // on an image model and are dropped rather than half-applied.
-      //
-      // Handles are re-issued rather than carried: a pre-stage's are `img-N` from
-      // `nextPreStageHandle`, and a piece's are its own scheme. A ref arriving
-      // without one is not a cosmetic problem — the chip's remove button filters
-      // on `r.handle !== ref.handle`, so one undefined handle deletes every ref
-      // that shares it, which is all of them.
-      const assets = sourceMedia;
-      const frame = assets.find((a) => a.role === "first_frame");
-      state.init = frame ? { ...structuredClone(frame), denoise: state.init?.denoise ?? S.PRESTAGE_DEFAULT_DENOISE } : null;
-      //
-      // Capped at the arch's own slots, because a preset must not be able to
-      // put a node into a state the editor could not have produced — a piece
-      // may hold nine reference images and Krea 2's edit path has room for three.
-      state.refs = [];
-      for (const asset of assets) {
-        if (asset.role !== "reference" || asset.kind !== "image") continue;
-        if (state.refs.length >= S.preStageMaxRefs(state)) break;
-        state.refs.push({ ...structuredClone(asset), handle: asset.handle ?? S.nextPreStageHandle(state) });
-      }
+    }
+  }
+  if (chosen.has("cast")) {
+    const piece = { assets: state.refs, subjects: state.subjects, prompt: state.prompt,
+      ...(state.speech_ranges ? { speech_ranges: state.speech_ranges } : {}) };
+    const cast = castIntoPiece(body.cast, piece);
+    state.refs = piece.assets; state.subjects = piece.subjects;
+    if (cast?.takes === "style") {
+      state.prompt = piece.prompt;
+      if (piece.speech_ranges) state.speech_ranges = piece.speech_ranges;
+      applyPromptLead(state, cast.handle, true);
     }
   }
   if (chosen.has("subjects") && from === "prestage" && Array.isArray(body.subjects?.members)) {
-    const host = S.isStill(state) ? state[S.PRESTAGE_STILL_ARCH].request : state;
-    const piece = host === state ? { assets: state.refs, subjects: state.subjects } : host;
+    const piece = { assets: state.refs, subjects: state.subjects };
     const names = restoreRoster(body.subjects, piece);
-    if (host === state) { state.refs = piece.assets; state.subjects = piece.subjects; }
-    if (chosen.has("prompt")) rebindPresetText(host, names);
+    state.refs = piece.assets; state.subjects = piece.subjects;
+    if (chosen.has("prompt")) rebindPresetText(state, names);
   }
   return state;
 }
@@ -2182,6 +2380,7 @@ export async function importPresets(file) {
       note: entry.note ?? "",
       folder: entry.folder ?? "",
       data: entry.data,
+      loraFamily: entry.loraFamily,
       // The card half is re-derived from the body rather than trusted from the
       // file — an export written by an older build may describe a card this one
       // draws differently, and the body is the part that has to survive.

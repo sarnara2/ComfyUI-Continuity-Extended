@@ -43,6 +43,11 @@ forever.
 
 MODIFIED — local deltas, each marked `# MMC:` at its site:
 
+- Baked AdaLN basis sidecars are captured by Continuity's H3 loader without a
+  global loader hook. Acc/PDD set_weight banks are normalized to this copy's
+  original absolute-head representation. Applied-key diagnostics use the
+  patcher's accepted targets, including config-only adapters.
+
 - `adaln.py` — the dense-target basis is cached per source table rather than
   once per stack (upstream AUDIT_REPORT H1: the second curve LoRA of a stack was
   silently rebased onto the first one's basis), and table-to-table fitting moves

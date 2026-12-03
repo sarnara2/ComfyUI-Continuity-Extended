@@ -1,5 +1,8 @@
 // Payload and file bookkeeping for the optional Builder adapter; no generation logic.
+import { isSheetOutputFolder, managedSheetFolder, outputReference } from "./output-path.js";
+
 export const SHEET_VERSION = 1;
+export const IMAGE_SHEET_VERSION = 2;
 export const copySheet = (value) => JSON.parse(JSON.stringify(value));
 
 export function sheetState(properties) {
@@ -17,6 +20,36 @@ export function sheetState(properties) {
   };
   properties.continuity_sheet = state;
   // Read back the canonical host value: ComfyUI may wrap node properties in Vue.
+  return properties.continuity_sheet;
+}
+
+/** Keep the old Builder archive intact while starting a native image sheet. */
+export function imageSheetState(properties) {
+  const saved = properties.continuity_sheet;
+  if (saved?.version === IMAGE_SHEET_VERSION) return saved;
+
+  const legacy = saved && typeof saved === "object" && !Array.isArray(saved) ? copySheet(saved) : null;
+  const pictures = legacy?.sheet_data?.refs?.pictures;
+  const picture = Array.isArray(pictures) ? pictures.find(row => row?.enabled !== false
+    && typeof (row?.imageFile ?? row?.file) === "string" && (row.imageFile ?? row.file)) : null;
+  const nameOf = run => typeof run?.name === "string" && run.name;
+  const legacyRun = run => ({ ...run, engine: "legacy" });
+  const active = nameOf(legacy?.active) && typeof legacy.active.prompt_id === "string" && legacy.active.prompt_id
+    ? legacyRun(legacy.active) : null;
+  const last = typeof legacy?.last_run === "string" ? legacy.last_run : active?.name;
+  const history = (Array.isArray(legacy?.history) ? legacy.history : []).filter(nameOf).map(legacyRun);
+  for (const name of [last, active?.name]) {
+    if (name && !history.some(run => run.name === name)) history.push({ name, engine: "legacy" });
+  }
+  properties.continuity_sheet = {
+    version: IMAGE_SHEET_VERSION,
+    reference: picture?.imageFile ?? picture?.file ?? "",
+    crop: null, padding: 0,
+    settings: { ...(typeof legacy?.title === "string" && legacy.title ? { title: legacy.title } : {}) },
+    models: {}, history, active,
+    ...(last ? { last_run: last } : {}),
+    ...(legacy ? { legacy } : {}),
+  };
   return properties.continuity_sheet;
 }
 
@@ -66,18 +99,32 @@ export function sheetFile(url, base = "http://localhost/") {
   const filename = parsed.searchParams.get("filename");
   const subfolder = parsed.searchParams.get("subfolder") ?? "";
   const type = parsed.searchParams.get("type") ?? "output";
+  const managed = parsed.searchParams.get("scope") === "managed";
   if (!filename || type !== "output" || !/\.png$/i.test(filename)
-      || /[\\/:*?"<>|\u0000-\u001f]/.test(filename)
-      || !/^minimax_sheets\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)?$/.test(subfolder)) return null;
-  return { filename, subfolder, type: "output", kind: "image" };
+      || /[\\/:*?<>|\x22\u0000-\u001f]/.test(filename) || !isSheetOutputFolder(subfolder, { managed })) return null;
+  return { filename, subfolder, type: "output", kind: "image",
+    ...(managed ? { continuity_output: true } : {}) };
 }
 
 export function sheetCastFile(file) {
-  const path = `${file.subfolder ? `${file.subfolder}/` : ""}${file.filename}`;
-  return { filename: `${path} [output]`, kind: "image" };
+  return { filename: outputReference(file), kind: "image" };
 }
 
-export function rememberSheetRun(state, name) {
-  state.history = [{ name, at: Date.now() }, ...state.history.filter((run) => run.name !== name)].slice(0, 40);
+export function managedSheetUrl(value, files, base) {
+  const legacy = sheetFile(value, base);
+  const subfolder = legacy && managedSheetFolder(legacy.subfolder);
+  if (!subfolder) return value;
+  const file = files.find(item => item.continuity_output === true && item.filename === legacy.filename && item.subfolder === subfolder);
+  if (!file) return value;
+  const url = new URL(value, base);
+  url.searchParams.set("subfolder", subfolder);
+  url.searchParams.set("scope", "managed");
+  return url.href;
+}
+
+export function rememberSheetRun(state, name, engine = null) {
+  state.history = [{ name, at: Date.now(), ...(engine ? { engine } : {}) },
+    ...state.history.filter((run) => run.name !== name)];
+  if (state.version === SHEET_VERSION) state.history = state.history.slice(0, 40);
   state.last_run = name;
 }

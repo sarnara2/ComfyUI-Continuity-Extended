@@ -22,9 +22,10 @@ from dataclasses import dataclass, replace
 import comfy.sample
 
 from ... import (accel, canvas, compile as compiler, guide as guides, media,
-                 models as core, raylight, sampling as sampling_mod, settings)
+                 models as core, pika, raylight, sampling as sampling_mod, settings)
 from .. import base
 from . import declare, derope, guidelora, models as slots
+from .repair_conditioning import repair_request
 
 # Whether this core can start a sampler with the noise switched off on an H3
 # audio+video latent. The lead-in's second sitting does exactly that — the noise
@@ -92,6 +93,7 @@ class LeadIn:
     steps: int = 0
     lora: str = ""
     vdn: bool = False
+    pika: bool = False
 
     @classmethod
     def of(cls, data):
@@ -99,17 +101,23 @@ class LeadIn:
         turbo = data.get("turbo") or {}
         if not turbo.get("on"):
             return cls()
+        from ... import pika
+        is_pika = bool(turbo.get("lora") and pika.identify(turbo["lora"]))
         if sampling_mod.block(data).get("vdn", accel.VDN_OFF) != accel.VDN_OFF:
             return cls(steps=settings.turbo_lead_in(),
-                       lora=str(turbo.get("lora") or ""), vdn=True)
+                       lora=str(turbo.get("lora") or ""), vdn=True, pika=is_pika)
         if not turbo.get("lora"):
             return cls()
+        if is_pika:
+            return cls(lora=str(turbo["lora"]), pika=True)
         return cls(steps=settings.turbo_lead_in(), lora=str(turbo["lora"]))
 
     @property
     def dropped(self):
         """The distill file a VDN run leaves out of the piece, or ""."""
-        return self.lora if self.vdn else ""
+        # Keep Pika visible for the actual-active conflict check. A disabled
+        # or other-task entry must not block a valid VDN-only card.
+        return self.lora if self.vdn and not self.pika else ""
 
     def within(self, sampling, compiled, payload):
         """Whether this payload actually splits — the whole test, in one place.
@@ -121,6 +129,8 @@ class LeadIn:
         not claim). `active_loras` is the same filter the segment node patches
         by, so the two cannot disagree about what is on the model.
         """
+        if sampling.pika_merged or (self.pika and not self.vdn):
+            return False
         if self.steps <= 0 or self.steps >= sampling.steps:
             return False
         # The adapter goes on with the stage, so under VDN it is on every
@@ -178,7 +188,7 @@ def routed(compiled, labels):
     return where
 
 
-def patched(graph, model, sampling, acceleration, weights):
+def patched(graph, model, sampling, acceleration, weights, *, scoped_preview=False):
     """The three patches every sampler in this module runs behind, in order.
 
     The flow shifts first, only when they leave the checkpoints' own values: a
@@ -201,7 +211,30 @@ def patched(graph, model, sampling, acceleration, weights):
             shift_video=sampling.shift_video,
             shift_audio=sampling.shift_audio).out(0)
     model = accel.graph_apply(graph, model, acceleration, sampling.steps)
+    if scoped_preview:
+        # KJ previews can arrive from a previous run without any prompt ID.
+        # Auxiliary render dialogs accept only tagged pictures.
+        return core.builtin_preview(graph, model, declare.RULES.fps)
     return core.graph_preview(graph, model, weights, declare.RULES.fps)
+
+
+def _keystone_model(graph, model, segment, plan, offset, steps):
+    if not plan:
+        return model
+    if plan["attention"] > 1:
+        model = graph.node("ContinuityKeystoneAttention", model=model,
+                           latent=segment.out(2), balance=plan["attention"]).out(0)
+    if plan["capstone"]:
+        model = graph.node("ContinuityKeystoneLock", model=model, latent=segment.out(2),
+                           lock=min(plan["lock"], steps - 1), offset=offset).out(0)
+    return model
+
+
+def _restore_keystone(graph, sampled, segment, plan):
+    if not plan:
+        return sampled
+    return graph.node("ContinuityKeystoneRestore", latent=sampled,
+                      source=segment.out(2)).out(0)
 
 
 def _lora_loader_inputs():
@@ -236,11 +269,7 @@ def face_payload(payload, face):
     links, not blob fields, and they are anchors for the full canvas for the same
     reason a keyframe is.
     """
-    request = {key: value for key, value in payload["request"].items() if key != "face"}
-    assets = [asset for asset in (request.get("assets") or [])
-              if isinstance(asset, dict) and asset.get("role") == "reference"]
-    if assets or "assets" in request:
-        request["assets"] = assets
+    request = repair_request(payload["request"])
     return {"request": request,
             "canvas": {"width": face.width, "height": face.height, "ratio": 1.0,
                        "label": "1:1", "from_image": False, "clamped": False}}
@@ -257,11 +286,7 @@ def restore_payload(payload, compiled):
     is pulling the picture back toward. The canvas is the source's own, since
     the frames are re-drawn at the size they were written.
     """
-    request = {key: value for key, value in payload["request"].items() if key != "face"}
-    assets = [asset for asset in (request.get("assets") or [])
-              if isinstance(asset, dict) and asset.get("role") == "reference"]
-    if assets or "assets" in request:
-        request["assets"] = assets
+    request = repair_request(payload["request"])
     return {"request": request,
             "canvas": {"width": compiled.width, "height": compiled.height,
                        "ratio": compiled.ratio, "label": compiled.ratio_label,
@@ -306,7 +331,23 @@ class H3(base.Family):
         return LeadIn.of(data)
 
     def piece_for_run(self, piece, run):
-        return without_distill(piece, run.dropped)
+        piece = without_distill(piece, run.dropped)
+        if not run.pika:
+            return piece
+        # Only the selected Pika entry uses its trained strength. User style
+        # LoRAs, disabled entries and zero-strength per-card exclusions stay put.
+        def stack(entries):
+            return [dict(entry, strength=1.0) if entry.get("name") == run.lora
+                    and entry.get("enabled") is not False
+                    and float(entry.get("strength", 1.0)) != 0 else entry
+                    for entry in entries]
+        out = dict(piece)
+        if piece.get("loras"):
+            out["loras"] = stack(piece["loras"])
+        if piece.get("segments"):
+            out["segments"] = [dict(card, loras=stack(card["loras"]))
+                               if card.get("loras") else card for card in piece["segments"]]
+        return out
 
     def preflight(self, sampling, acceleration, weights):
         if raylight.enabled(weights):
@@ -359,6 +400,7 @@ class H3(base.Family):
         and from the same seam links — so the refine's copy is byte-identical to
         the pass's, as it was when it copied the dict.
         """
+        payload = pika.without_duplicate_adapter(payload, compiled.checkpoint, weights)
         inputs = {
             "clip": links.clip,
             # sort_keys so an unchanged payload serialises identically every
@@ -416,6 +458,7 @@ class H3(base.Family):
         # Whether this generation's schedule is split — decided here as well as
         # in the sampler hook, from the same inputs, so the two cannot disagree
         # about whether the segment holds the LoRA off a model nothing samples.
+        sampling = sampling_mod.for_payload(sampling, payload, compiled, weights)
         splits = run.within(sampling, compiled, payload)
         if splits and not CORE_EMPTY_NOISE_IS_NESTED:
             # Said here, before a single model is loaded, because the shape it
@@ -530,13 +573,19 @@ class H3(base.Family):
         return guides.Controlled(segment, positive=applied.out(0))
 
     def emit_sampler(self, graph, links, segment, payload, compiled, sampling,
-                     acceleration, weights, seed, run):
+                     acceleration, weights, seed, run, hybrid=None, *, scoped_preview=False, step_override=None):
+        sampling = sampling_mod.for_payload(sampling, payload, compiled, weights)
+        if step_override is not None:
+            sampling = sampling_mod.hunter_steps(sampling, step_override)
+        payload = pika.without_duplicate_adapter(payload, compiled.checkpoint, weights)
         splits = run.within(sampling, compiled, payload)
+        plan = payload.get("keystone")
 
         if raylight.enabled(weights):
-            return self._emit_ray_sampler(graph, links, segment, payload,
-                                          compiled, sampling, acceleration,
-                                          weights, seed, splits)
+            sampled = self._emit_ray_sampler(graph, links, segment, payload,
+                                             compiled, sampling, acceleration,
+                                             weights, seed, splits, scoped_preview=scoped_preview)
+            return _restore_keystone(graph, sampled, segment, plan)
 
         # The distilled H3 checkpoints run at cfg 1.0, where the negative is
         # skipped outright, so there is nothing here worth a socket on the node.
@@ -545,7 +594,18 @@ class H3(base.Family):
         # Patched after the segment node, which is where the LoRAs go on. Off,
         # every one of these adds nothing and this is the segment's model
         # unchanged.
-        model = patched(graph, segment.out(0), sampling, acceleration, weights)
+        model = patched(graph, segment.out(0), sampling, acceleration, weights, scoped_preview=scoped_preview)
+        if hybrid is not None:
+            from ... import hybrid_windows
+
+            model = hybrid_windows.model(graph, model, hybrid)
+        model = _keystone_model(graph, model, segment, plan,
+                                run.steps if splits else 0, sampling.steps)
+        if splits:
+            opening_model = patched(graph, segment.out(3), sampling,
+                                    accel.opening(acceleration), weights, scoped_preview=scoped_preview)
+            opening_model = _keystone_model(graph, opening_model, segment, plan,
+                                            0, sampling.steps)
 
         # What every sampler below this line is handed, whether the schedule is
         # run in one sitting or two. The seed is not in here because the two
@@ -557,6 +617,29 @@ class H3(base.Family):
             sampler_name=sampling.sampler_name, scheduler=sampling.scheduler,
             positive=segment.out(1), negative=against,
         )
+
+        if sampling.custom_sigmas:
+            # Explicit sigmas replace schedule generation. For a conventional
+            # turbo lead-in the same array can still run in two sittings.
+            explicit = dict(common, custom_sigmas=sampling.custom_sigmas,
+                            seed=seed, denoise=1.0)
+            if splits:
+                opening = graph.node("ContinuityH3Sampler",
+                    model=opening_model,
+                    latent_image=segment.out(2), disable_noise=False,
+                    start_step=0, last_step=run.steps, force_full_denoise=False, **explicit)
+                handed = opening.out(0)
+                if payload.get("seam_road") in ("masked", "clown"):
+                    handed = graph.node("ContinuitySeamHold", latent=handed,
+                                        source=segment.out(2)).out(0)
+                sampled = graph.node("ContinuityH3Sampler", model=model, latent_image=handed,
+                    disable_noise=True, start_step=run.steps, last_step=sampling.steps,
+                    force_full_denoise=True, **explicit).out(0)
+            else:
+                sampled = graph.node("ContinuityH3Sampler", model=model,
+                    latent_image=segment.out(2), disable_noise=False, start_step=0,
+                    last_step=sampling.steps, force_full_denoise=True, **explicit).out(0)
+            return _restore_keystone(graph, sampled, segment, plan)
 
         if splits:
             # The split. One schedule, sampled in two sittings: the opening
@@ -573,14 +656,13 @@ class H3(base.Family):
             # is held off, and `opening` is where that is said.
             opening = graph.node(
                 "KSamplerAdvanced",
-                model=patched(graph, segment.out(3), sampling,
-                              accel.opening(acceleration), weights),
+                model=opening_model,
                 latent_image=segment.out(2),
                 add_noise="enable", noise_seed=seed,
                 start_at_step=0, end_at_step=run.steps,
                 return_with_leftover_noise="enable", **common)
             handed = opening.out(0)
-            if payload.get("seam_road") == "masked":
+            if payload.get("seam_road") in ("masked", "clown"):
                 # The masked seam's run, put back under its mask before the
                 # second sitting reads it: the first hands its latent on
                 # scaled for the leftover noise, and the inpaint path would
@@ -600,10 +682,10 @@ class H3(base.Family):
             sampled = graph.node(
                 "KSampler", model=model, latent_image=segment.out(2),
                 seed=seed, denoise=1.0, **common)
-        return sampled.out(0)
+        return _restore_keystone(graph, sampled.out(0), segment, plan)
 
     def _emit_ray_sampler(self, graph, links, segment, payload, compiled,
-                          sampling, acceleration, weights, seed, splits):
+                          sampling, acceleration, weights, seed, splits, *, scoped_preview=False):
         """The same generation, sampled across the cards by Raylight's workers.
 
         The custom-sampler arrangement rather than `XFuserKSamplerAdvanced`,
@@ -652,10 +734,14 @@ class H3(base.Family):
         # adapter refuses a model carrying patches it did not register, which is
         # the second reason `refuse_accel` is not a matter of taste.
         context = None
-        if core.preview_available():
+        display_id = raylight.hunter_preview_display_id() if scoped_preview else None
+        if (not scoped_preview or display_id is not None) and core.preview_available():
             exported = graph.node(raylight.K3U_EXPORT_NODE, ray_actors=actors).out(0)
-            previewed = core.graph_preview(graph, exported, weights,
-                                           declare.RULES.fps)
+            if display_id is not None:
+                exported = graph.node(raylight.HUNTER_PREVIEW_SCOPE_NODE, model=exported,
+                                      display_id=display_id).out(0)
+            previewed = core.graph_preview(graph, exported, weights, declare.RULES.fps,
+                                           display_id=display_id)
             imported = graph.node(raylight.K3U_IMPORT_NODE, model=previewed)
             context, actors = imported.out(0), imported.out(1)
 
@@ -666,17 +752,27 @@ class H3(base.Family):
         # `denoise` is 1.0 for the same reason the single-GPU pass runs a whole
         # schedule: this is the first pass, and the refine that would re-noise
         # partway down one is refused above.
-        sigmas = graph.node(
-            raylight.SCHEDULER_NODE, ray_actors=actors,
-            scheduler=sampling.scheduler, steps=sampling.steps, denoise=1.0).out(0)
+        if sampling.custom_sigmas:
+            sigmas = graph.node("ContinuityH3Sigmas", values=sampling.custom_sigmas).out(0)
+        else:
+            sigmas = graph.node(
+                raylight.SCHEDULER_NODE, ray_actors=actors,
+                scheduler=sampling.scheduler, steps=sampling.steps, denoise=1.0).out(0)
         sampler = graph.node("KSamplerSelect",
                              sampler_name=sampling.sampler_name).out(0)
+        plan = payload.get("keystone")
+        bridge = {"k3u_adapter_context": context} if context is not None else {}
+        if plan and plan["capstone"]:
+            return graph.node(
+                "ContinuityKeystoneRaySample", add_noise=True, noise_seed=seed,
+                guider=guider, sampler=sampler, sigmas=sigmas,
+                latent_image=segment.out(2), keystone=segment.out(2),
+                lock=min(plan["lock"], sampling.steps - 1), **bridge).out(0)
         return graph.node(
             raylight.SAMPLER_NODE,
             add_noise=True, noise_seed=seed,
             guider=guider, sampler=sampler, sigmas=sigmas,
-            latent_image=segment.out(2),
-            **({"k3u_adapter_context": context} if context is not None else {}),
+            latent_image=segment.out(2), **bridge,
         ).out(0)
 
     def _ray_loras(self, payload, compiled):
@@ -712,7 +808,10 @@ class H3(base.Family):
         return loras
 
     def emit_refine(self, graph, links, segment, payload, compiled, weights,
-                    seams, latent, sampling, acceleration, seed, run):
+                    seams, latent, sampling, acceleration, seed, run, *, capture_conditioning=False,
+                    guide=None, resample_audio=False, scoped_preview=False, step_override=None):
+        sampling = sampling_mod.for_payload(sampling, payload, compiled, weights)
+        payload = pika.without_duplicate_adapter(payload, compiled.checkpoint, weights)
         # `segment` is the first pass's node and is deliberately unused: this
         # family's second pass re-encodes the request at the target canvas, so
         # its conditioning is a segment node of its own — see below.
@@ -733,9 +832,19 @@ class H3(base.Family):
                 "clamped": compiled.ratio_clamped}
         refine_inputs = self._segment_inputs(links, payload, compiled, weights,
                                              seams, splits, run)
-        refine_inputs["segment_data"] = json.dumps(
-            {**payload, "canvas": spec}, sort_keys=True)
+        refine_payload = {**payload, "canvas": spec}
+        refine_payload.pop("keystone", None)
+        refine_inputs.pop("keystone_latent", None)
+        if payload.get("seam_road") == "clown":
+            # Stable anchors belong to the first sampling canvas. The finish
+            # pass retains its ordinary seam instead of anchoring a second time.
+            refine_payload["seam_road"] = "masked"
+            refine_inputs.pop("anchor_latent", None)
+        refine_inputs["segment_data"] = json.dumps(refine_payload, sort_keys=True)
         second = graph.node(SEGMENT_NODE, **refine_inputs)
+        if guide is not None and compiled.guide is not None:
+            target = replace(compiled, width=compiled.refine.width, height=compiled.refine.height)
+            second = self.emit_control(graph, links, second, target, weights, guide)
         # Patched the same way as the first pass, because it is the same
         # run at a different size: cfg 1.0 skips the negative, the LoRAs
         # come with the segment node, the accelerators and the preview
@@ -746,8 +855,17 @@ class H3(base.Family):
             "ConditioningZeroOut", conditioning=second.out(1)).out(0)
         # A short refine has its own schedule. TeaCache's final-step protection
         # is relative to that schedule, not the main pass's longer step count.
-        refine_sampling = replace(sampling, steps=compiled.refine.steps or sampling.steps)
-        refine_model = patched(graph, second.out(0), refine_sampling, acceleration, weights)
+        denoise = compiled.refine.denoise
+        if step_override is not None and sampling.custom_sigmas:
+            refine_sampling = sampling_mod.hunter_steps(sampling, step_override, denoise)
+            # The explicit schedule is already tailed at the authored strength.
+            denoise = 1.0
+        else:
+            refine_sampling = replace(sampling, steps=sampling.steps if sampling.custom_sigmas
+                                      else (compiled.refine.steps or sampling.steps))
+            refine_sampling = sampling_mod.partial(refine_sampling, denoise)
+        refine_model = patched(graph, second.out(0), refine_sampling, acceleration, weights,
+                               scoped_preview=scoped_preview)
         # The trained upscaler rides as an input only when the piece asks for
         # it, so a piece on bicubic keeps the cache key it had. Asked here and
         # not in compile because the file is a weight, and the weights are
@@ -765,22 +883,57 @@ class H3(base.Family):
                     "upscaler has been picked. Choose one under the node's 'weights' "
                     "control (models/latent_upscale_models), or set the resolution "
                     "pill's upscaler back to bicubic.")
-        return graph.node(
+        refined = graph.node(
             REFINE_NODE,
             model=refine_model, positive=second.out(1), negative=refine_against,
             latent=latent,
             width=compiled.refine.width, height=compiled.refine.height,
             seed=seed, steps=refine_sampling.steps, cfg=sampling.cfg,
             sampler_name=sampling.sampler_name, scheduler=sampling.scheduler,
-            denoise=compiled.refine.denoise,
+            denoise=denoise,
+            **({"custom_sigmas": refine_sampling.custom_sigmas} if refine_sampling.custom_sigmas else {}),
             **({"upscaler": upscaler} if upscaler else {}),
+            **({"resample_audio_from": second.out(2)} if resample_audio else {}),
         ).out(0)
+        if capture_conditioning:
+            return refined, second.out(1), refine_against
+        return refined
 
     def face_payload(self, payload, face):
         return face_payload(payload, face)
 
+    def emit_seam_quality(self, graph, links, compiled, seams, context_latent,
+                          latent, card, unique_id, *, report=True):
+        if not (compiled.seam_join_match or compiled.seam_diagnostics):
+            return latent
+        if not (compiled.continues or compiled.continues_audio):
+            return latent
+        inputs = {}
+        if context_latent is not None:
+            inputs["context_latent"] = context_latent
+        elif "join_context_image" in seams:
+            inputs.update(context_image=seams["join_context_image"], video_vae=links.vae)
+        if compiled.seam_diagnostics and "prev_audio" in seams:
+            inputs.update(previous_audio=seams["prev_audio"], audio_vae=links.audio_vae)
+        if (compiled.seam_join_match
+                and (compiled.seam_handoff or settings.seam_handoff()) == "levelled"
+                and "anchor_latent" in seams and "prev_latent" in seams):
+            inputs.update(level_source_latent=seams["prev_latent"],
+                          level_anchor_latent=seams["anchor_latent"])
+        node = graph.node(
+            "ContinuityH3SeamQuality", samples=latent, card=card,
+            context_frames=compiled.feather, fps=float(self.rules.fps),
+            tail_frames=compiled.ends_feather if compiled.ends_on
+                else (1 if compiled.last_frame is not None else 0),
+            join_match=compiled.seam_join_match,
+            diagnostics=compiled.seam_diagnostics, **({"report": False} if not report else {}), **inputs)
+        node.set_override_display_id(unique_id)
+        return node.out(0)
+
     def emit_face(self, graph, links, payload, compiled, face, written, weights,
-                  sampling, acceleration, seed):
+                  sampling, acceleration, seed, *, scoped_preview=False):
+        sampling = sampling_mod.for_payload(sampling, payload, compiled, weights)
+        payload = pika.without_duplicate_adapter(payload, compiled.checkpoint, weights)
         # Its conditioning is a second segment node, compiled at the crop
         # canvas so the references are encoded at the size they are seen at.
         # No seam links on it: `prev_image` and the rest anchor the full
@@ -801,7 +954,8 @@ class H3(base.Family):
         # segment node, cfg 1.0 skips the negative, the accelerators and the
         # preview decoder sit in the same places — because it is the same
         # model answering a smaller question.
-        crop_model = patched(graph, crop.out(0), sampling, acceleration, weights)
+        crop_model = patched(graph, crop.out(0), sampling_mod.partial(sampling, face.denoise),
+                             acceleration, weights, scoped_preview=scoped_preview)
         return graph.node(
             FACE_NODE, model=crop_model, positive=crop.out(1),
             negative=graph.node("ConditioningZeroOut",
@@ -812,7 +966,8 @@ class H3(base.Family):
             width=face.width, height=face.height,
             seed=seed, steps=sampling.steps, cfg=sampling.cfg,
             sampler_name=sampling.sampler_name, scheduler=sampling.scheduler,
-            denoise=face.denoise)
+            denoise=face.denoise,
+            **({"custom_sigmas": sampling.custom_sigmas} if sampling.custom_sigmas else {}))
 
 
     restores_seams = True
@@ -836,6 +991,10 @@ class H3(base.Family):
 
     def emit_finish(self, graph, links, weights, sampling, acceleration, compiled,
                     reel, finish, run, seed):
+        if pika.merged(weights.get(finish.checkpoint)):
+            raise ValueError(
+                "The guide LoRA pass cannot use a Pika merged checkpoint. "
+                "Turn the guide LoRA pass off or select an ordinary checkpoint for that pass.")
         if raylight.enabled(weights):
             raise ValueError(
                 "The guide LoRA pass samples on this side of the wire and the "
@@ -859,13 +1018,15 @@ class H3(base.Family):
         return guidepass.emit(graph, model, links, sampling, reel, finish, seed)
 
     def emit_motion_fix(self, graph, links, payload, compiled, written, latent,
-                        head, weights, sampling, acceleration, seed):
+                        head, weights, sampling, acceleration, seed, *, scoped_preview=False):
         # A segment node of its own, compiled from the shot at its delivered
         # canvas, so the references are encoded at the size the frames are
         # re-drawn at. No seam links: the pass is re-drawn in place, and its
         # protected ends are what hold it to its neighbours.
         source = motion_payload(payload, compiled)
         fixed = compiler.compile_segment(source, image_size_lookup=media.image_size)
+        sampling = sampling_mod.for_payload(sampling, source, fixed, weights)
+        source = pika.without_duplicate_adapter(source, fixed.checkpoint, weights)
         inputs = {"clip": links.clip,
                   "segment_data": json.dumps(source, sort_keys=True),
                   **_lora_loader_inputs()}
@@ -883,7 +1044,8 @@ class H3(base.Family):
         # Patched as the passes are — same LoRAs off the segment node, cfg 1.0
         # behind a zeroed negative, the same accelerators. No lead-in: like the
         # refine, this resumes partway down the schedule.
-        model = patched(graph, segment.out(0), sampling, acceleration, weights)
+        model = patched(graph, segment.out(0), sampling_mod.partial(sampling, derope.INJECT),
+                        acceleration, weights, scoped_preview=scoped_preview)
         return graph.node(
             MOTION_FIX_NODE, model=model, positive=segment.out(1),
             negative=graph.node("ConditioningZeroOut",
@@ -892,7 +1054,8 @@ class H3(base.Family):
             seed=seed, steps=sampling.steps, cfg=sampling.cfg,
             sampler_name=sampling.sampler_name, scheduler=sampling.scheduler,
             denoise=float(derope.INJECT),
-            abstain=float(settings.motion_fix_abstain()), reel=written.out(0))
+            abstain=float(settings.motion_fix_abstain()), reel=written.out(0),
+            **({"custom_sigmas": sampling.custom_sigmas} if sampling.custom_sigmas else {}))
 
     def emit_seam_restore(self, graph, links, frames, payload, compiled, denoise,
                           weights, sampling, acceleration, seed):
@@ -902,6 +1065,8 @@ class H3(base.Family):
         # place rather than continued from anything.
         source = restore_payload(payload, compiled)
         restore = compiler.compile_segment(source, image_size_lookup=media.image_size)
+        sampling = sampling_mod.for_payload(sampling, source, restore, weights)
+        source = pika.without_duplicate_adapter(source, restore.checkpoint, weights)
         inputs = {"clip": links.clip,
                   "segment_data": json.dumps(source, sort_keys=True),
                   **_lora_loader_inputs()}
@@ -920,7 +1085,8 @@ class H3(base.Family):
         # behind a zeroed negative, the same accelerators — because it is the
         # same model re-drawing a few frames of its own picture. No lead-in:
         # like the refine, this resumes partway down the schedule.
-        model = patched(graph, segment.out(0), sampling, acceleration, weights)
+        model = patched(graph, segment.out(0), sampling_mod.partial(sampling, denoise),
+                        acceleration, weights)
         restored = graph.node(
             SEAM_RESTORE_NODE, model=model, positive=segment.out(1),
             negative=graph.node("ConditioningZeroOut",
@@ -928,7 +1094,8 @@ class H3(base.Family):
             vae=links.vae, frames=frames,
             seed=seed, steps=sampling.steps, cfg=sampling.cfg,
             sampler_name=sampling.sampler_name, scheduler=sampling.scheduler,
-            denoise=float(denoise))
+            denoise=float(denoise),
+            **({"custom_sigmas": sampling.custom_sigmas} if sampling.custom_sigmas else {}))
         return restored.out(0), restored.out(1)
 
 

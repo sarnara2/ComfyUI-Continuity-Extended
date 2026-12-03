@@ -25,9 +25,11 @@ CLIP_TYPE = "minimax"
 # golden graphs hold — and the order the weights popover lists the fields.
 SLOTS = {
     "fl2va": core.Slot("diffusion_models", "the FL2VA checkpoint",
-                       loader="UNETLoader", input="unet_name", routed=True),
+                       loader="UNETLoader", input="unet_name", routed=True,
+                       postload="MiniMaxH3LoraBasis"),
     "ref2va": core.Slot("diffusion_models", "the Ref2VA checkpoint",
-                        loader="UNETLoader", input="unet_name", routed=True),
+                        loader="UNETLoader", input="unet_name", routed=True,
+                        postload="MiniMaxH3LoraBasis"),
     "clip": core.Slot("text_encoders", "the text encoder",
                       loader="CLIPLoader", input="clip_name",
                       extra={"type": CLIP_TYPE}),

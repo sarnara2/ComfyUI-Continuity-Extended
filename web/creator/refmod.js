@@ -33,7 +33,7 @@
 
 import { isRefMod, listAssets, makeRefMod, remakeRefMod, viewUrl } from "./api.js";
 import { t } from "./i18n.js";
-import { FAMILIES, VIDEO_FAMILIES, family as familyManifest } from "./manifest.js";
+import { FAMILIES, VIDEO_FAMILIES, castFamily, family as familyManifest } from "./manifest.js";
 import * as S from "./state.js";
 
 // ---- which families keep mods ---------------------------------------------------
@@ -66,7 +66,9 @@ export const refmodOf = (id) => familyManifest(id)?.capabilities?.refmod ?? null
  */
 export function castFamilies(pieceId, pieceVae, remembered = {}) {
   const out = [];
+  pieceId = castFamily(pieceId);
   for (const manifest of FAMILIES) {
+    if (castFamily(manifest.id) !== manifest.id) continue;
     const own = manifest.id === pieceId;
     const video = VIDEO_FAMILIES.includes(manifest.id);
     const max = manifest.reference?.max ?? {};
@@ -127,12 +129,18 @@ export const FULL_TOKENS = 1024;
 export const KLEIN_FULL_TOKENS = 4096;
 export const KLEIN_COMPRESSED_TOKENS = 1024;
 /** Tokens a clip kept on its own costs per latent frame, at the 768 reference
- *  canvas: a 48x27 grid is 24x14 tokens for a 16:9 clip. Compressed to the
- *  family's grid it is what a stack frame is. */
+ *  canvas: a 48x27 grid is 24x14 tokens for a 16:9 clip. */
 export const CLIP_FRAME_TOKENS = 336;
+/** The same, compressed for its look: the 32-grid `routes/refmod.CLIP_USES`
+ *  pools a kept clip's look to, 16x9 tokens for a 16:9 clip. */
+export const CLIP_COMPRESSED_FRAME_TOKENS = 144;
 /** Latent frames a clip mod holds at the maker's defaults: 22 source frames
- *  read as six. */
+ *  read as six. Before held frames are dropped, so an upper bound. */
 export const CLIP_FRAMES = 6;
+/** A clip kept for its motion (`CLIP_USES.motion`): 56 source frames read as
+ *  fourteen, each pooled to a 16-grid — 8x4 tokens for a 16:9 clip. */
+export const MOTION_FRAMES = 14;
+export const MOTION_FRAME_TOKENS = 32;
 /** Where a member's mods are written, under models/refmods/. */
 export const SUBFOLDER = "cast";
 // The canvas assumed for a `match` estimate where no host can say — the
@@ -171,17 +179,59 @@ export const MODES = [
   },
   {
     key: "clip", label: "Each clip — its own file",
-    note: "A clip encoded whole at the 768 reference canvas, up to a minute of "
-        + "it, and kept as one video RefMod: long motion for a few hundred "
-        + "tokens a frame, read off the file instead of decoded every render.",
+    note: "A clip encoded whole at the 768 reference canvas and kept as one video "
+        + "RefMod, for how they look in it: six frames at full size, read off the "
+        + "file instead of decoded every render. Frames that repeat the one before "
+        + "are left out.",
+  },
+  {
+    key: "motion", label: "Each clip — for its motion",
+    note: "Fifty-six frames over up to fifteen seconds, each pooled to a 16-grid "
+        + "and fitted closest where things move: how they move, for a few hundred "
+        + "tokens. The look goes soft; their pictures carry that.",
   },
 ];
+
+/** The modes that keep clips, one file each. */
+const CLIP_MODES = ["clip", "motion"];
+
+/**
+ * The jobs one pick of the menu runs, in order: `[{mode, body}]`, `body`
+ * being what goes to `/continuity/refmod/make` beside the sources.
+ *
+ * Compressed and Full are per picture, and a member's looks are often a clip
+ * as well as stills: those rows keep the clips first, each as its own file in
+ * the same spirit (compressed for its look, or whole), and then the stills.
+ * Clips first because the stills were the part the ledger counted — saving
+ * them alone used to read as "saved" and leave the clip to be encoded every
+ * render with no button left to save it. Where the family keeps no clips the
+ * stills are all there is.
+ */
+export function keepSteps(mode, family = null) {
+  const clips = family?.clips ?? (family?.space ?? DEFAULT_SPACE) === DEFAULT_SPACE;
+  if (mode === "stack") return [{ mode, body: { mode: "stack" } }];
+  if (mode === "clip") return [{ mode, body: { mode: "clip", use: "look" } }];
+  if (mode === "motion") return [{ mode, body: { mode: "clip", use: "motion" } }];
+  const stills = { mode, body: { mode: mode === "full" ? "full" : "compressed" } };
+  if (!clips) return [stills];
+  return [{ mode: "clip", body: { mode: "clip", use: "look", compressed: mode !== "full" } }, stills];
+}
 // The notes above are H3's; Klein's numbers differ and the menu says so.
 const KLEIN_NOTES = {
   compressed: "Pooled to a 32-grid on the long edge and refined against the full "
             + "encode — a quarter of the tokens. Unmeasured against the picture yet.",
   full: "The encode at 1 MP, as Klein reads a reference, saved so it is never redone.",
 };
+
+/** The mod table of the family that keeps `space` (`capabilities.refmod`),
+ *  or null — what a still's mod is sized by, and the notes a family words
+ *  its own modes in. */
+const tableOf = (space) =>
+  FAMILIES.map((manifest) => manifest.capabilities?.refmod).find((table) => table?.space === space) ?? null;
+
+/** What the menu says under a mode's row, in `space`. */
+const noteOf = (mode, space) => tableOf(space)?.notes?.[mode.key]
+  ?? (space === "flux2" ? KLEIN_NOTES[mode.key] : null) ?? mode.note;
 
 // A picture's aspect (long over short), measured off its thumbnail the first
 // time the ledger asks. The measure is asynchronous; the caller is told when it
@@ -214,34 +264,122 @@ export function pictureTokens(entry, canvas, onKnown) {
 /** What one picture would cost as a mod of `mode`, in `space`. */
 export function modTokens(entry, mode, onKnown, space = DEFAULT_SPACE) {
   if (entry.kind === "video") {
-    return CLIP_FRAMES * (mode === "compressed" ? STACK_FRAME_TOKENS : CLIP_FRAME_TOKENS);
+    if (mode === "motion") return MOTION_FRAMES * MOTION_FRAME_TOKENS;
+    return CLIP_FRAMES * (mode === "compressed" ? CLIP_COMPRESSED_FRAME_TOKENS : CLIP_FRAME_TOKENS);
   }
-  const aspect = aspectOf(entry.filename, onKnown) ?? 1;
+  return stillTokens(mode, space, aspectOf(entry.filename, onKnown) ?? 1);
+}
+
+/** A still's mod of `mode` in `space`, for a picture of `aspect` (long over short). */
+function stillTokens(mode, space, aspect) {
   if (space === "flux2") {
     // Sized to an area, so the aspect changes nothing but the grid's shape.
     return mode === "compressed" ? KLEIN_COMPRESSED_TOKENS : KLEIN_FULL_TOKENS;
   }
   // Full is sized on the short edge, so a wide picture costs more; the
   // compressed grid sits on the long edge, so a wide picture costs less.
-  if (mode === "compressed") return Math.round(COMPRESSED_TOKENS / aspect);
-  return Math.round(FULL_TOKENS * aspect);
+  // Both off the family's own table: a token is 2x2 cells of 16 px, so a
+  // square at `edge` is (edge / 32)² and one pooled to `grid` is (grid / 2)².
+  const table = tableOf(space);
+  if (mode === "compressed") {
+    return Math.round((table?.grid ? (table.grid / 2) ** 2 : COMPRESSED_TOKENS) / aspect);
+  }
+  return Math.round((table?.edge ? (table.edge / 32) ** 2 : FULL_TOKENS) * aspect);
 }
 
 // The listing of every mod on the machine, by path. `listAssets` caches it and
 // `makeRefMod` and friends invalidate that cache, so asking again is cheap and
 // always current; what is kept here is the synchronous view a redraw reads.
 let known = new Map();
-export async function modRows() {
-  const rows = await listAssets({ root: "refmods" });
-  known = new Map(rows.map((row) => [row.path, row]));
-  return known;
+let knownAt = 0;
+let attemptedAt = 0;
+let listing = null;
+export function modRows({ force = false } = {}) {
+  if (listing) return force ? listing.then(() => modRows({ force: true })) : listing;
+  attemptedAt = Date.now();
+  listing = listAssets({ root: "refmods", force }).then((rows) => {
+    known = new Map(rows.map((row) => [row.path, row]));
+    knownAt = Date.now();
+    return known;
+  }).finally(() => { listing = null; });
+  return listing;
 }
+// A listing that changes no visible detail does not trigger a redraw.
+const rowKey = (row) => row ? JSON.stringify([row.mode, row.tokens, row.size,
+  row.source_present, row.source_changed, row.source_file, row.source_crop_known, row.source_crop]) : String(row);
 /** The listing row of one mod, or undefined while the listing is on its way
- *  (`onKnown` fires when it lands) — or null for a mod the listing lacks. */
+ *  — or null for a mod the listing lacks: its file is gone.
+ *
+ *  `onKnown` fires only when what the answer would be has changed. It used to
+ *  fire after every listing a missing mod asked for, so a member whose file
+ *  had been deleted asked again on the redraw that drew it, forever: the
+ *  listing endpoint hammered and the card redrawn under the cursor too fast
+ *  to open, edit or delete (issue #121). */
 export function modRow(path, onKnown) {
-  if (known.has(path)) return known.get(path);
-  modRows().then(() => onKnown?.(), () => {});
-  return known.size ? null : undefined;
+  const now = known.has(path) ? known.get(path) : knownAt ? null : undefined;
+  const request = listing ?? ((!knownAt || Date.now() - knownAt > 4000)
+    && Date.now() - attemptedAt > 4000 ? modRows() : null);
+  request?.then(() => {
+    if (rowKey(known.get(path) ?? null) !== rowKey(now)) onKnown?.();
+  }, () => {});
+  return now;
+}
+
+/** Remove only missing renditions. Source assets, written handles and explicit
+ * project/cast relationships keep their identity and original file. */
+export function detachMissingMods(entries, space = DEFAULT_SPACE, paths = null) {
+  if (!knownAt) return 0;
+  let detached = 0;
+  for (const entry of entries ?? []) {
+    const path = entry?.mods?.[space];
+    if (!path || known.has(path) || isRefMod(entry.filename) || paths && !paths.has(path)) continue;
+    const mods = { ...entry.mods };
+    delete mods[space];
+    if (Object.keys(mods).length) entry.mods = mods;
+    else delete entry.mods;
+    detached++;
+  }
+  return detached;
+}
+
+const cropKey = (raw) => [raw?.x ?? 0, raw?.y ?? 0, raw?.w ?? 1,
+  raw?.h ?? 1, raw?.turn ?? 0, raw?.mirror ?? ""].map(String).join("|");
+
+/** A replacement photo keeps its handle but is no longer represented by the
+ * old saved rendition. Only these affected files join the next save job. */
+export function modNeedsUpdate(entry, space = DEFAULT_SPACE, onKnown = null) {
+  const path = modIn(entry, space);
+  if (!path || isRefMod(entry.filename)) return false;
+  const row = modRow(path, onKnown);
+  return row === null || Boolean(row && (row.source_changed
+    || row.source_file && row.source_file !== entry.filename
+    || row.source_crop_known && cropKey(row.source_crop) !== cropKey(entry.crop)));
+}
+
+/**
+ * Take `space`'s renditions off `files` — every one, or only those in `paths`
+ * — so the pictures are pictures again for that family and can be saved
+ * afresh. -> how many were taken off.
+ *
+ * Only the reference is forgotten; the file stays in models/refmods, where
+ * another piece or a workflow may still cite it, and the library's Saved
+ * references column is where it is deleted. A rendition whose file has gone
+ * is the case this exists for: the render refuses it by name (`encode._mod_of`)
+ * and nothing else in the card could take it off.
+ */
+export function forgetMods(files, space = DEFAULT_SPACE, paths = null) {
+  const only = paths ? new Set(paths) : null;
+  let count = 0;
+  for (const file of files ?? []) {
+    const path = file?.mods?.[space];
+    if (!path || isRefMod(file.filename) || (only && !only.has(path))) continue;
+    const rest = { ...file.mods };
+    delete rest[space];
+    if (Object.keys(rest).length) file.mods = rest;
+    else delete file.mods;
+    count += 1;
+  }
+  return count;
 }
 
 /** What a listing row is, in the ledger's words: a stack, or compressed / full. */
@@ -265,14 +403,20 @@ const long = (n) => n.toLocaleString();
  */
 export function cost(entries, canvas, onKnown, space = DEFAULT_SPACE) {
   const out = { pictures: 0, clips: 0, mods: 0, picTokens: 0, modTokens: 0, modes: new Set(),
-                exact: true, rows: [] };
+                exact: true, rows: [], missing: [], stale: [] };
   for (const entry of entries) {
     const path = modIn(entry, space);
     if (path) {
       out.mods += 1;
       const row = modRow(path, onKnown);
-      if (row) { out.modTokens += row.tokens ?? 0; out.modes.add(row.mode); out.rows.push(row); }
-      else out.exact = false;
+      if (row) {
+        out.modTokens += row.tokens ?? 0; out.modes.add(row.mode); out.rows.push(row);
+        if (modNeedsUpdate(entry, space)) out.stale.push({ path, entry });
+      }
+      else {
+        out.exact = false;
+        if (row === null) out.missing.push({ path, entry });
+      }
     } else if (entry.kind === "video") {
       // A clip's tokens are its latent frames times a 768-edge grid — a number
       // that needs the clip's length, which nothing here has. Counted, not
@@ -305,7 +449,9 @@ export function costMark(entries, canvas, onKnown, space = DEFAULT_SPACE) {
 export function modeRows(entries, onPick, onKnown, family = null) {
   const space = family?.space ?? DEFAULT_SPACE;
   const clipsTaken = family ? family.clips : true;
-  const fresh = entries.filter((entry) => !modIn(entry, space));
+  const fresh = entries.filter((entry) => !isRefMod(entry.filename) && !S.isPlate(entry)
+    && (!modIn(entry, space) || modNeedsUpdate(entry, space, onKnown)));
+  if (!fresh.length) return [];
   const stills = fresh.filter((entry) => entry.kind !== "video");
   const clips = fresh.length - stills.length;
   // A stack of one still is a compressed mod wearing the wrong kind; offered
@@ -313,20 +459,24 @@ export function modeRows(entries, onPick, onKnown, family = null) {
   // keeps them.
   const offered = MODES.filter((mode) =>
     (mode.key !== "stack" || (clipsTaken && (fresh.length > 1 || clips)))
-    && (mode.key !== "clip" || (clipsTaken && clips)));
+    && (!CLIP_MODES.includes(mode.key) || (clipsTaken && clips))
+    // A row that would only re-offer the clip rows above it: per-picture
+    // modes with no stills left and the family keeping no clips.
+    && (CLIP_MODES.includes(mode.key) || mode.key === "stack" || stills.length || (clipsTaken && clips)));
   return offered.map((mode) => {
+    const clipTokens = clipsTaken ? clips * modTokens({ kind: "video" }, mode.key, onKnown, space) : 0;
     const tokens = mode.key === "stack"
       ? (stills.length + clips * STACK_CLIP_FRAMES) * STACK_FRAME_TOKENS
-      : mode.key === "clip"
-        ? clips * modTokens({ kind: "video" }, "full", onKnown, space)
-        : stills.reduce((sum, entry) => sum + modTokens(entry, mode.key, onKnown, space), 0);
+      : CLIP_MODES.includes(mode.key)
+        ? clipTokens
+        : stills.reduce((sum, entry) => sum + modTokens(entry, mode.key, onKnown, space), 0) + clipTokens;
     const approx = mode.key !== "stack" || clips;
-    const note = space === "flux2" && KLEIN_NOTES[mode.key] ? KLEIN_NOTES[mode.key] : mode.note;
+    const note = noteOf(mode, space);
     return {
       label: t("{mode} — {tokens} tokens", {
         mode: t(mode.label), tokens: (approx ? "≈" : "") + long(tokens) }),
-      note: mode.key !== "stack" && mode.key !== "clip" && clips && clipsTaken
-        ? `${t(note)} ${t("Stills only — a clip is kept on its own, or stacked.")}`
+      note: mode.key !== "stack" && !CLIP_MODES.includes(mode.key) && clips && clipsTaken
+        ? `${t(note)} ${t("Their clips are kept first, each as its own file, then the stills.")}`
         : t(note),
       onPick: () => onPick(mode.key, family),
       key: mode.key,
@@ -343,10 +493,10 @@ export function everyFamilyRows(entries, families, onPick, onKnown) {
   if (ready.length < 2) return [];
   return ["compressed", "full"].map((key) => {
     const mode = MODES.find((m) => m.key === key);
-    const perFamily = ready.map((family) => {
-      const fresh = entries.filter((entry) => !modIn(entry, family.space) && entry.kind !== "video");
-      return fresh.reduce((sum, entry) => sum + modTokens(entry, key, onKnown, family.space), 0);
-    });
+    const perFamily = ready.map((family) => entries.filter((entry) => !isRefMod(entry.filename) && !S.isPlate(entry)
+      && (entry.kind !== "video" || family.clips)
+      && (!modIn(entry, family.space) || modNeedsUpdate(entry, family.space, onKnown)))
+      .reduce((sum, entry) => sum + modTokens(entry, key, onKnown, family.space), 0));
     if (!perFamily.some(Boolean)) return null;
     return {
       label: t("{mode} — {tokens} tokens", {
@@ -379,39 +529,54 @@ function rowAspect(row) {
 }
 
 /**
- * The re-encode menu's rows: every per-picture mode the member's mods are not
- * already all in, each naming what their mods would cost in it, and where the
- * picture to read comes from. A stack has no rows — it was several files, and
+ * The re-encode menu's rows: one per per-picture mode, each naming what their
+ * mods would cost in it and where the picture to read comes from. A stack and
+ * a clip have no rows — they were several files, or a run of frames, and
  * saving the member again is how one is remade.
  *
+ * A mode the mods are in already is offered too, as an encode *again* from the
+ * picture: the way to redo one that came out wrong, or that was made before
+ * the picture was fixed (issue #121 — the menu used to offer only the mode a
+ * mod was not in, so a bad one could never be redone).
+ *
  * A mod whose picture has gone can still be *compressed*: the full file is the
- * encode, and the grid is pooled and refined against it. It cannot be made
- * full again, and the row says so rather than queueing a refusal.
+ * encode, and the grid is pooled and refined against it. Nothing else can be
+ * made of it. Those are left out of a row rather than sinking it, the row says
+ * how many, and a row with nothing it can do is drawn disabled.
  */
 export function remakeRows(rows, onPick) {
-  const stills = rows.filter((row) => row.source !== "stack");
+  const stills = [...new Map(rows.filter((row) => row && row.source !== "stack" && row.kind !== "video")
+    .map((row) => [row.path, row])).values()];
   if (!stills.length) return [];
-  return MODES.filter((mode) => mode.key !== "stack").flatMap((mode) => {
+  return MODES.filter((mode) => mode.key === "compressed" || mode.key === "full").map((mode) => {
     const current = mode.key === "compressed" ? "training" : "encode";
-    const targets = stills.filter((row) => row.mode !== current);
-    if (!targets.length) return [];
-    const stuck = targets.filter((row) => !row.source_present && mode.key === "full");
-    const tokens = targets.reduce((sum, row) => sum + (mode.key === "compressed"
-      ? Math.round(COMPRESSED_TOKENS / rowAspect(row))
-      : Math.round(FULL_TOKENS * rowAspect(row))), 0);
-    const from = targets.every((row) => row.source_present)
-      ? t("From {file}", { file: targets.map((row) => row.source_file).join(", ") })
-      : stuck.length
-        ? t("The picture it was made of is not in the input folder any more — attach it "
-          + "again and save the member instead.")
+    // From the picture where it is there; from the file's own full encode
+    // where only that is left and the mode asked for is compressed.
+    const doable = (row) => row.source_present || (mode.key === "compressed" && row.mode === "encode");
+    const targets = stills.filter(doable);
+    const stuck = stills.length - targets.length;
+    const again = targets.length > 0 && targets.every((row) => row.mode === current);
+    const tokens = targets.reduce((sum, row) =>
+      sum + stillTokens(mode.key, row.space ?? DEFAULT_SPACE, rowAspect(row)), 0);
+    const from = !targets.length
+      ? t("The picture it was made of is not in the input folder any more — attach it "
+        + "again and save the member instead.")
+      : targets.every((row) => row.source_present)
+        ? t("From {file}", { file: targets.map((row) => row.source_file).join(", ") })
         : t("Pooled from the full encode already in the file — the picture it was "
           + "made of is not in the input folder any more.");
-    return [{
-      label: t("{mode} — {tokens} tokens", { mode: t(mode.label), tokens: `≈${long(tokens)}` }),
-      note: `${t(mode.note)} ${from}`,
-      disabled: stuck.length > 0,
+    const skipped = stuck && targets.length
+      ? ` ${t(stuck === 1 ? "{count} is left as it is — its picture is not in the input folder any more."
+                          : "{count} are left as they are — their pictures are not in the input folder any more.",
+              { count: stuck })}`
+      : "";
+    return {
+      label: t(again ? "{mode} again — {tokens} tokens" : "{mode} — {tokens} tokens",
+               { mode: t(mode.label), tokens: `≈${long(tokens)}` }),
+      note: `${t(noteOf(mode, stills[0].space ?? DEFAULT_SPACE))} ${from}${skipped}`,
+      disabled: !targets.length,
       onPick: () => onPick(mode.key, targets.map((row) => row.path)),
-    }];
+    };
   });
 }
 
@@ -422,10 +587,13 @@ export function remakeRows(rows, onPick) {
  * is fetched again so the ledger's next redraw says the new cost.
  */
 export async function remakeMods(mods, mode, { vae = "", onProgress = null } = {}) {
+  if (!mods?.length) throw new Error(t("Nothing to re-encode."));
   const answer = await remakeRefMod({ mods, mode, vae }, { onProgress });
   const rows = answer?.mods ?? [];
   if (!rows.length) throw new Error(t("the server wrote nothing"));
-  await modRows();
+  if (listing) await listing.catch(() => {});
+  for (const row of rows) known.set(row.path, row);
+  knownAt = Date.now();
   return rows;
 }
 
@@ -445,11 +613,20 @@ export function looks(subject, assets) {
 /** What a member can be saved out of, per mode and family. Never a mod
  *  already, never a picture carrying its rendition for that family already,
  *  never a cut-out sheet — that is a layout the encoder builds at render
- *  time. The per-picture modes take stills alone; `clip` takes clips alone; a
- *  stack takes both, which is the point of it. */
+ *  time. One job's sources: the per-picture modes take stills alone, `clip`
+ *  and `motion` take clips alone, a stack takes both, which is the point of
+ *  it. What one pick of the menu saves is `keepSteps` over these. */
 export function keepable(subject, assets, mode = "compressed", space = DEFAULT_SPACE) {
-  return looks(subject, assets).filter((a) => !modIn(a, space) && !S.isPlate(a)
-                                             && (mode === "stack" || a.kind === (mode === "clip" ? "video" : "image")));
+  const kind = CLIP_MODES.includes(mode) ? "video" : "image";
+  return looks(subject, assets).filter((a) => !isRefMod(a.filename) && !S.isPlate(a)
+    && (!modIn(a, space) || modNeedsUpdate(a, space)) && (mode === "stack" || a.kind === kind));
+}
+
+/** How many files one pick of the menu would encode for `family`. */
+export function keepCount(subject, assets, mode, family = null) {
+  const space = family?.space ?? DEFAULT_SPACE;
+  return keepSteps(mode, family).reduce((sum, step) =>
+    sum + keepable(subject, assets, step.mode, space).length, 0);
 }
 
 /**
@@ -472,44 +649,88 @@ export function keepable(subject, assets, mode = "compressed", space = DEFAULT_S
  */
 export async function keepAsMod(subject, assets, mode, host) {
   const family = host.family ?? { id: null, space: DEFAULT_SPACE, vae: host.vae ?? "" };
-  const stack = mode === "stack";
-  const sources = keepable(subject, assets, mode, family.space);
-  if (!sources.length) {
-    throw new Error(t(mode === "clip" ? "Nothing to save — hang a clip on them first."
-                                      : "Nothing to save — hang a picture on them first."));
+  // Each step's sources are read before any job runs: a step hangs its mods
+  // on its files, and the next step's `keepable` must not see a different
+  // member than the one the menu priced.
+  const steps = keepSteps(mode, family)
+    .map((step) => ({ ...step, sources: keepable(subject, assets, step.mode, family.space) }))
+    .filter((step) => step.sources.length);
+  if (!steps.length) {
+    throw new Error(t(CLIP_MODES.includes(mode) ? "Nothing to save — hang a clip on them first."
+                                               : "Nothing to save — hang a picture on them first."));
   }
+  const total = steps.reduce((sum, step) => sum + step.sources.length, 0);
+  const rows = [];
+  let done = 0;
+  for (const step of steps) {
+    const before = done;
+    const share = step.sources.length / total;
+    rows.push(...await keepStep(subject, step, family, host,
+      host.onProgress ? (fraction) => host.onProgress(before / total + fraction * share) : null));
+    done += step.sources.length;
+  }
+  return rows;
+}
+
+/** One job of `keepAsMod`: its sources encoded, and the result attached. */
+async function keepStep(subject, step, family, host, onProgress) {
+  const stack = step.mode === "stack";
+  const sources = step.sources;
   // The words on each file go into the stack's own description: one file
   // cannot carry a note per picture, and "her face, front-lit; the coat" is
   // worth keeping in its header.
   const notes = S.subjectNotes(subject);
   const noted = sources.map((a) => notes[a.handle]).filter(Boolean);
+  const sourceKey = (asset) => JSON.stringify([subject.handle, asset.handle,
+    asset.filename, asset.crop ?? null, family.space]);
+  const sourceKeys = sources.map(sourceKey);
+  const previousMods = sources.map((source) => source.mods?.[family.space]);
   const answer = await makeRefMod({
     name: subject.handle,
     subfolder: SUBFOLDER,
     sources: sources.map((a) => a.filename),
+    source_keys: sourceKeys,
     // The framing on each chip, by position: a mod is the latent of what the
     // model would have read, and that is the window, not the file.
     crops: sources.map((a) => a.crop ?? null),
-    mode: stack ? "stack" : mode === "clip" ? "clip" : mode === "full" ? "full" : "compressed",
+    ...step.body,
     description: [subject.description ?? "", ...(stack ? noted : [])].filter(Boolean).join("; "),
     concept: CONCEPT[subject.takes ?? "person"] ?? "generic",
     vae: family.vae ?? "",
     ...(family.id ? { family: family.id } : {}),
-  }, { onProgress: host.onProgress });
+  }, { onProgress });
   const rows = answer?.mods ?? [];
   if (!rows.length) throw new Error(t("the server saved nothing"));
+  if (listing) await listing.catch(() => {});
 
   if (!stack) {
     // One mod per file, hung on the file it was made of. Nothing moves: the
     // picture is still their looks, still cited by its handle, still what
     // every other family reads; the family this was made for reads the mod.
-    rows.forEach((row, index) => {
-      const source = sources[index];
-      if (!source) return;
-      source.mods = { ...(source.mods ?? {}), [row.space ?? family.space]: row.path };
-    });
+    const byKey = new Map(rows.map((row) => [row.source_key, row]));
+    if (rows.length !== sources.length || byKey.size !== rows.length
+        || sourceKeys.some((key) => !byKey.has(key))) throw new Error(t("Saved references did not match their source files."));
+    const assignments = sources.map((source, index) => ({ source, row: byKey.get(sourceKeys[index]) }));
+    if (assignments.some(({ source, row }, index) => !row.path || row.space !== family.space
+        || row.source !== source.filename || sourceKey(source) !== sourceKeys[index]
+        || source.mods?.[family.space] !== previousMods[index])) {
+      throw new Error(t("Saved references did not match their source files."));
+    }
+    // Validate the whole response before changing even one source binding.
+    for (const { source, row } of assignments) source.mods = { ...(source.mods ?? {}), [family.space]: row.path };
+    for (const row of rows) known.set(row.path, row);
+    knownAt = Date.now();
     return rows;
   }
+
+  if (rows.length !== 1 || rows[0].space !== family.space
+      || JSON.stringify(rows[0].source_keys) !== JSON.stringify(sourceKeys)
+      || sources.some((source, index) => sourceKey(source) !== sourceKeys[index]
+        || source.mods?.[family.space] !== previousMods[index])) {
+    throw new Error(t("Saved references did not match their source files."));
+  }
+  for (const row of rows) known.set(row.path, row);
+  knownAt = Date.now();
 
   // A stack: one file in the place of all of them, wearing the first's
   // narrowing. The words are read before the looks move: `subjectNotes`
@@ -519,10 +740,13 @@ export async function keepAsMod(subject, assets, mode, host) {
   rows.forEach((row) => {
     const source = sources[0];
     const kind = row.kind === "video" ? "video" : "image";
+    // An explicitly shared stack keeps its project visibility and numbering.
+    const owner = sources.some((asset) => !S.castOnly(asset)) ? "project" : "cast";
     const entry = {
-      handle: host.nextHandle(kind),
+      handle: host.nextHandle(kind, owner),
       kind,
       role: "reference",
+      reference_owner: owner,
       filename: row.path,
       ...(kind === "video" ? { track: "picture" } : {}),
       ...(source?.takes ? { takes: source.takes } : {}),
@@ -553,8 +777,10 @@ export async function keepAsMod(subject, assets, mode, host) {
     for (const handle of S.subjectFiles(other)) held.add(handle);
   }
   const texts = host.texts();
+  const sourceByHandle = new Map(sources.map((asset) => [asset.handle, asset]));
   const gone = [...swapped.keys()].filter(
-    (handle) => !held.has(handle) && !S.handleWritten(texts, handle));
+    (handle) => S.castOnly(sourceByHandle.get(handle))
+      && !held.has(handle) && !S.handleWritten(texts, handle));
   if (gone.length) host.drop(gone);
   return rows;
 }

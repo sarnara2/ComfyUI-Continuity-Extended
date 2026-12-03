@@ -1,4 +1,4 @@
-"""The blockout bench's server half: frames in, a clip out.
+"""The blockout bench's server half: save a browser-drawn guide or reopen its scene.
 
 The other two benches take a file off the disk and hand a different one back,
 so their server halves are where the work lives. This bench is the other way
@@ -7,16 +7,15 @@ of marks — and the browser is also the renderer: the light box redraws it live
 while the camera is dragged, and the run draws the same frames again at full
 size. What is on the glass is exactly what gets written, because one renderer
 drew both. The server's whole share is the one thing a browser cannot do
-without a codec of its own: put the frames it drew into an mp4 in the input
-folder.
+without a codec of its own: put the frames it drew into an mp4. New guides
+live under Continuity's output; the legacy input destination still resolves.
 
 **Not a job.** Every queued run in this pack (`creator/jobs.py`) is on the
 queue because it wants the GPU, and an encode wants none of it — it is libx264
 on the CPU while the queue's own work is a sampler on the device. A blockout
 written during a render would otherwise wait minutes behind a job it shares
 nothing with. So the routes run this in an executor, the way the previews run,
-and the still path does not reach this module at all: the browser uploads one
-PNG through core's own `/upload/image` and the server never learns it happened.
+and a managed still travels through the same route so its scene stays with it.
 
 **The staging directory is the handshake.** A clip is a few hundred frames and
 one request carrying all of them would be a hundred-megabyte POST, so the
@@ -39,20 +38,21 @@ import re
 import shutil
 import time
 from fractions import Fraction
+from threading import RLock
 
 import numpy as np
 from PIL import Image
 
 import folder_paths
 
-from . import bench, settings
+from . import bench, outputs, settings, storage
 
 log = logging.getLogger("continuity")
 
-# Where a written blockout lands. Under input/ for the reason a tracing is:
-# the whole point is that the pre-stage and the shot can reference it the
-# moment it exists, and both read the input folder.
 SUBFOLDER = "continuity/blockout"
+MANAGED_SUBFOLDER = "blockout"
+_GUIDE_FILE = re.compile(r"blockout-[a-z0-9_-]+\.(?:mp4|png)", re.IGNORECASE)
+_MOST_SIDECAR_BYTES = 4 * 1024 * 1024
 
 # Where the frames wait between batches, under ComfyUI's own temp directory —
 # which core already treats as disposable, so a crash mid-send leaves nothing
@@ -76,27 +76,60 @@ _TOKEN = re.compile(r"^[0-9a-f]{8,64}$")
 # staging directory is written by whoever can reach the route: ten seconds at
 # sixty frames a second is the most the bench itself would ever send.
 MOST_FRAMES = 600
+_FILES = RLock()
 
 
-def _staging(token):
-    if not _TOKEN.match(str(token or "")):
+def _staging(token, *, managed=False):
+    if not _TOKEN.fullmatch(str(token or "")):
         raise BlockoutError("that is not a staging token this bench minted")
+    if managed:
+        return storage.machine_path(f"{STAGING}/{token}")
     return os.path.join(folder_paths.get_temp_directory(), STAGING, token)
 
 
-def prune(keep=None):
+def load_scene(locator):
+    """Only a Blockout guide's sibling scene is eligible, in either shelf."""
+    if not isinstance(locator, str):
+        return None
+    managed = locator.endswith(outputs.MANAGED_SUFFIX)
+    if managed:
+        relative = locator.removesuffix(outputs.MANAGED_SUFFIX)
+    else:
+        relative = locator.removesuffix(" [input]")
+    folder, _, file = relative.replace("\\", "/").rpartition("/")
+    if folder != (MANAGED_SUBFOLDER if managed else SUBFOLDER) or not _GUIDE_FILE.fullmatch(file):
+        return None
+    try:
+        root = outputs.directory() if managed else folder_paths.get_input_directory()
+        media_path = storage._safe(root, f"{folder}/{file}")
+        if not os.path.isfile(media_path):
+            return None
+        sidecar = storage._safe(root, f"{folder}/{os.path.splitext(file)[0]}.json")
+        with open(sidecar, "rb") as source:
+            body = source.read(_MOST_SIDECAR_BYTES + 1)
+        if len(body) > _MOST_SIDECAR_BYTES:
+            return None
+        record = json.loads(body)
+        if isinstance(record, dict) and record.get("continuity_blockout") == 1 and isinstance(record.get("scene"), dict):
+            return record["scene"]
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def prune(keep=None, *, managed=False):
     """Sweep staging that nothing is coming back for.
 
     Called on every write rather than on a timer, because a timer is a thread
     this pack would then own forever: the next person to finish a clip cleans
     up after the last person who never did.
     """
-    root = os.path.join(folder_paths.get_temp_directory(), STAGING)
+    root = storage.machine_path(STAGING) if managed else os.path.join(folder_paths.get_temp_directory(), STAGING)
     if not os.path.isdir(root):
         return
     now = time.time()
     for name in os.listdir(root):
-        if name == keep:
+        if name == keep or not _TOKEN.fullmatch(name):
             continue
         path = os.path.join(root, name)
         try:
@@ -106,41 +139,44 @@ def prune(keep=None):
             continue
 
 
-def take_frames(token, frames):
+def take_frames(token, frames, *, managed=False):
     """A batch of rendered frames into the token's staging. -> frames held.
 
     `frames` is `[(index, png_bytes)]`. The index names the file, so batches
     can arrive in any order and a retry overwrites rather than duplicates.
     """
-    root = _staging(token)
-    os.makedirs(root, exist_ok=True)
-    held = len([name for name in os.listdir(root) if name.endswith(".png")])
     for index, data in frames:
-        index = int(index)
         if index < 0 or index >= MOST_FRAMES:
             raise BlockoutError(f"frame {index} is outside what a run can hold")
         if not data.startswith(b"\x89PNG"):
             raise BlockoutError("a frame arrived that is not a PNG")
-        with open(os.path.join(root, f"{index:06d}.png"), "wb") as out:
-            out.write(data)
-    return held + len(frames)
+    with _FILES:
+        root = _staging(token, managed=managed)
+        os.makedirs(root, exist_ok=True)
+        for index, data in frames:
+            with open(os.path.join(root, f"{index:06d}.png"), "wb") as out:
+                out.write(data)
+        return sum(name.endswith(".png") for name in os.listdir(root))
 
 
-def write(token, fps, op, scene=None):
-    """The staged frames -> one mp4 in the input folder. -> `{path, kind}`.
+def write(token, fps, op, scene=None, managed=False):
+    """Write staged frames and an optional sidecar, returning a media locator.
 
     The frames are encoded in index order at a constant rate — there is no
     source clip whose timestamps could disagree, the browser drew these at
     exactly the spacing it is naming. The scene, where one is handed over, goes
     beside the file under the same stem; see the module note.
     """
-    import av
+    with _FILES:
+        return _write(token, fps, op, scene, managed)
 
-    root = _staging(token)
+
+def _write(token, fps, op, scene, managed):
+    root = _staging(token, managed=managed)
     if not os.path.isdir(root):
         raise BlockoutError("no frames are staged under that token")
     names = sorted(name for name in os.listdir(root) if name.endswith(".png"))
-    if len(names) < 2:
+    if not names or (len(names) == 1 and not managed):
         raise BlockoutError("a clip needs at least two frames — one frame is a still, "
                             "and a still goes through the upload route instead")
     try:
@@ -149,9 +185,40 @@ def write(token, fps, op, scene=None):
         fps = 24
     op = re.sub(r"[^a-z0-9_]", "", str(op or "guide")) or "guide"
 
-    out_dir = os.path.join(folder_paths.get_input_directory(), *SUBFOLDER.split("/"))
-    name = bench.free_name(out_dir, f"blockout-{op}", ".mp4")
+    still = len(names) == 1
+    subfolder = MANAGED_SUBFOLDER if managed else SUBFOLDER
+    extension = ".png" if still else ".mp4"
+    out_dir = outputs.managed_folder(subfolder) if managed else os.path.join(
+        folder_paths.get_input_directory(), *subfolder.split("/"))
+    stem = f"blockout-{op}-{token}" if managed else f"blockout-{op}"
+    name = bench.free_name(out_dir, stem, extension)
     target = os.path.join(out_dir, name)
+    pending = os.path.join(out_dir, f".{name}.partial{extension}")
+    sidecar = os.path.splitext(target)[0] + ".json"
+    try:
+        if still:
+            with Image.open(os.path.join(root, names[0])) as frame:
+                frame.save(pending, format="PNG")
+        else:
+            _encode(root, names, pending, fps)
+        if scene is not None:
+            storage._write_json(sidecar, {"continuity_blockout": 1, "op": op, "fps": fps, "scene": scene})
+        os.replace(pending, target)
+    except BaseException:
+        if os.path.isfile(pending):
+            os.remove(pending)
+        if scene is not None and os.path.isfile(sidecar):
+            os.remove(sidecar)
+        raise
+    shutil.rmtree(root, ignore_errors=True)
+    prune(keep=None, managed=managed)
+    log.info("continuity: blockout wrote %d frames -> %s/%s", len(names), subfolder, name)
+    path = f"{subfolder}/{name}" + (outputs.MANAGED_SUFFIX if managed else "")
+    return {"path": path, "kind": "image" if still else "video"}
+
+
+def _encode(root, names, target, fps):
+    import av
 
     first = np.asarray(Image.open(os.path.join(root, names[0])).convert("RGB"))
     height, width = first.shape[:2]
@@ -173,13 +240,3 @@ def write(token, fps, op, scene=None):
         for packet in video.encode():
             out.mux(packet)
 
-    if scene is not None:
-        sidecar = os.path.join(out_dir, os.path.splitext(name)[0] + ".json")
-        with open(sidecar, "w", encoding="utf-8") as out_file:
-            json.dump({"continuity_blockout": 1, "op": op, "fps": fps, "scene": scene},
-                      out_file, separators=(",", ":"))
-
-    shutil.rmtree(root, ignore_errors=True)
-    prune(keep=None)
-    log.info("continuity: blockout wrote %d frames -> %s/%s", len(names), SUBFOLDER, name)
-    return {"path": f"{SUBFOLDER}/{name}", "kind": "video"}

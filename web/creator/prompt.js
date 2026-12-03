@@ -12,18 +12,33 @@
 // parses.
 
 import { el, floatAbove, icon, keepScroll, mountOverlay } from "./dom.js";
-import { t } from "./i18n.js";
+import { t, watchUiLocale } from "./i18n.js";
 import { localizeDiagnostic } from "./server-messages.js";
 import { castFactsLine, listPresets, loadBody } from "./presets.js";
 import { listAssets, viewUrl } from "./api.js";
+import { parseMediaPath } from "./output-path.js";
 import { LANGUAGES, settings as refineSettings } from "./refine.js";
-import { citedSubjects, missingPromptHandles, sortByHandle, subjectFiles, tagIndex } from "./state.js";
+import { castOnly, citedSubjects, missingPromptHandles, sortByHandle, subjectFiles, tagIndex } from "./state.js";
 import { layout as layoutVariations } from "./variations.js";
 import { isVisualReference, previewable, openReferencePreview } from "./reference-preview.js";
-import { compiledTagNodes } from "./compiled-tags.js";
+import { compiledTagNodes, referenceTagNodes } from "./compiled-tags.js";
 import { openCompiledTagPreview } from "./compiled-tag-preview.js";
-import { DELIVERY, parseDialogue, parseSpeech, sayLine } from "./dialogue.js";
-import { dialogueChip, dialogueNodes } from "./dialogue-view.js";
+import { DELIVERY, parseDialogue, parseSpeech, parseNonverbal, sayLine, automaticSpeechRanges, speechCandidates } from "./dialogue.js";
+import { DELIVERY_GROUPS } from "./speech-presets.js";
+import { dialogueNodes } from "./dialogue-view.js";
+import { openSpeechRangeDialog } from "./speech-range-dialog.js";
+import { readSpeechRanges, writeSpeechRanges, rebaseSpeechRanges, spliceSpeechRanges } from "./speech-ranges.js";
+import { attachSpeechDrag } from "./speech-drag.js";
+import { parseTechniques, unwrapTechniques } from "./technique-syntax.js";
+import { techniqueNodes } from "./technique-view.js";
+import { attachPromptChipLayout, PROMPT_CHIP_SELECTOR } from "./technique-chip-layout.js";
+import { personalPromptButton } from "./personal-prompt-insert.js";
+
+const PROMPT_UI_LABELS = {
+  "data-placeholder": "Describe your video — @ cites what is attached, / brings in cast, files and looks",
+  "data-ask": "Describe your video",
+  "data-openings": "@ cites what is attached · / brings in cast, files and looks",
+};
 
 /* Where a `{day|night}` is painted: the braces and bars of every live group in
    one colour, the alternatives the seed does not take in another — see
@@ -73,9 +88,19 @@ const COMMAND = /\/([\w-]*)$/;
 const QUOTED = /[\u0022\u201c]([^\u0022\u201c\u201d\n]{1,400})[\u0022\u201d]$/;
 const MAX_SUGGESTIONS = 40;
 let dialogueEditor = null;
+let nonverbalEditor = null;
+let techniqueEditor = null;
 
 export function setDialogueEditor(handler) {
   dialogueEditor = handler;
+}
+
+export function setNonverbalEditor(handler) {
+  nonverbalEditor = handler;
+}
+
+export function setTechniqueEditor(handler) {
+  techniqueEditor = handler;
 }
 
 function handlePattern(handle) {
@@ -203,11 +228,14 @@ const BODY_FIELDS = new Set(["integrated_multimodal_description", "detailed_desc
  */
 export function compiledBlocks(text) {
   const source = String(text || "");
-  const speech = parseDialogue(source).filter((span) => span.complete);
+  const protectedSpans = [
+    ...parseDialogue(source).filter(span => span.complete),
+    ...parseTechniques(source),
+  ];
   const blocks = [];
   let at = 0;
   for (const match of source.matchAll(/\n\s*\n/g)) {
-    if (speech.some((span) => match.index > span.start && match.index < span.end)) continue;
+    if (protectedSpans.some(span => match.index > span.start && match.index < span.end)) continue;
     blocks.push(source.slice(at, match.index));
     at = match.index + match[0].length;
   }
@@ -249,27 +277,74 @@ const BLOCK = new Set(["DIV", "P", "LI", "TR", "BLOCKQUOTE", "PRE", "H1", "H2", 
  *
  * @returns {() => void} close it from outside
  */
-export function openEditorSheet({ title, subtitle = "", headerTools = [], content, onClose }) {
+export function openEditorSheet({ title, subtitle = "", headerTools = [], content, onClose, locked = false }) {
+  let closed = false, stopLocaleWatch = () => {};
+  const read = value => typeof value === "function" ? value() : value;
+  const caption = el("span", { class: "mmc-tab", "aria-selected": "true", text: read(title) });
+  const detail = subtitle ? el("span", { class: "mmc-editor-sheet-sub", text: read(subtitle), hidden: !read(subtitle) }) : null;
   const close = () => {
+    if (closed) return;
+    closed = true; stopLocaleWatch(); lockObserver?.disconnect();
     unmount();
     onClose?.();
   };
+  const closeButton = el("button", { class: "mmc-close", text: "✕", title: t("Close"), onclick: close });
+  const notice = locked ? el("p", { class: "mmc-card-lock-notice", role: "status",
+    text: t("This card is locked and cannot be edited.") }) : null;
   const overlay = el("div", {
     class: "mmc-overlay",
     onpointerdown: (event) => { if (event.target === overlay) close(); },
   }, [
     el("div", { class: `mmc-modal mmc-editor-sheet${headerTools.length ? " mmc-editor-sheet-structured" : ""}` }, [
       el("div", { class: "mmc-modal-head" }, [
-        el("span", { class: "mmc-tab", "aria-selected": "true", text: title }),
-        ...(subtitle ? [el("span", { class: "mmc-editor-sheet-sub", text: subtitle })] : []),
+        ...(headerTools.length ? [el("div", { class: "mmc-editor-sheet-caption" }, [
+          caption, ...(detail ? [detail] : []),
+        ])] : [caption, ...(detail ? [detail] : [])]),
         ...headerTools,
-        el("button", { class: "mmc-close", text: "✕", title: t("Close"), onclick: close }),
+        closeButton,
       ]),
+      ...(notice ? [notice] : []),
       el("div", { class: "mmc-editor-sheet-body" }, content),
     ]),
   ]);
+  const lockObserver = locked ? lockEditorControls(overlay) : null;
   const unmount = mountOverlay(overlay, close);
+  const localeView = { refreshLocale() {
+    if (closed) return;
+    caption.textContent = read(title);
+    if (detail) { detail.textContent = read(subtitle); detail.hidden = !detail.textContent; }
+    if (notice) notice.textContent = t("This card is locked and cannot be edited.");
+    closeButton.title = t("Close");
+  } };
+  overlay.mmcLocaleView = localeView;
+  stopLocaleWatch = watchUiLocale(localeView);
   return close;
+}
+
+function lockEditorControls(sheet) {
+  const viewAction = ".mmc-close, .mmc-tl-section-toggle, .mmc-compiled-rail, .mmc-tool-compiled, .mmc-summary-task-help, summary";
+  const disable = () => {
+    for (const control of sheet.querySelectorAll("button, select, input")) {
+      if (!control.matches(viewAction) && !control.disabled) control.disabled = true;
+    }
+    for (const field of sheet.querySelectorAll("textarea")) field.readOnly = true;
+    for (const field of sheet.querySelectorAll('[contenteditable="true"]')) {
+      field.setAttribute("contenteditable", "false");
+      field.setAttribute("aria-readonly", "true");
+    }
+  };
+  // The editor repaints controls when reference probes or locale updates land.
+  const observer = typeof MutationObserver === "function" ? new MutationObserver(disable) : null;
+  observer?.observe(sheet, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "contenteditable"] });
+  disable();
+  for (const name of ["beforeinput", "input", "cut", "paste", "dragstart", "drop"]) {
+    sheet.addEventListener(name, event => { event.preventDefault(); event.stopImmediatePropagation(); }, true);
+  }
+  sheet.addEventListener("click", event => {
+    if (event.target.closest?.(viewAction)) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+  }, true);
+  return observer;
 }
 
 /** Focus a box and put the caret after everything in it — where the writing
@@ -320,6 +395,7 @@ export class PromptBox {
    *   in the menu. The timeline's global prompt is written against the piece's
    *   own pool rather than a card's attachments, and "Attached" would name it
    *   as something it is not.
+   * @param {()=>string} [hooks.referenceCategoryLabel]  a references-only @ menu label.
    * @param {(over:boolean)=>void} [hooks.onOverflow]  the text stopped fitting
    *   the box, or started fitting it again. What a node face does about that is
    *   its own business — see `CreatorEditor.onPromptOverflow`.
@@ -360,7 +436,27 @@ export class PromptBox {
    *   button, and a second mention is not a request to undo that.
    */
   constructor(hooks) {
+    // A library preview edits a draft, not the node that supplied its names.
+    // Keep this an explicit capability: spreading a live editor's hooks must
+    // never allow preview typing to attach/mute files or open another editor.
+    if (hooks.citationOnly) hooks = {
+      citationOnly: true, readOnly: hooks.readOnly, personalPrompts: hooks.personalPrompts, singleLine: hooks.singleLine,
+      getState: hooks.getState, getCast: hooks.getCast, getPool: hooks.getPool,
+      getScreens: hooks.getScreens, attachedLabel: hooks.attachedLabel,
+      referenceCategoryLabel: hooks.referenceCategoryLabel,
+      finalCatalog: hooks.finalCatalog,
+      attachBlocked: hooks.attachBlocked ?? (() => null),
+      onInput: hooks.onInput, placeholder: hooks.placeholder,
+      techniqueOwner: hooks.techniqueOwner, techniqueLayer: hooks.techniqueLayer,
+      techniqueField: hooks.techniqueField, chipSlot: hooks.chipSlot,
+      editableChips: hooks.editableChips, onTechniqueEdit: hooks.onTechniqueEdit,
+      onDialogueEdit: hooks.onDialogueEdit, onNonverbalEdit: hooks.onNonverbalEdit,
+    };
     this.hooks = hooks;
+    this.speechText = "";
+    this.speechRangeClose = null;
+    const input = this.hooks.onInput;
+    this.hooks.onInput = text => { if (!hooks.readOnly) { this.syncSpeechMetadata(text); input(text); } };
     this.menu = null;
     // Where the typed "@query" that opened the menu sits, as a character offset
     // into `getValue`. `dismissMenu` erases it; `onEdit` keeps it current.
@@ -374,9 +470,10 @@ export class PromptBox {
       // The second class is the affordance: a cast chip is only worth a pointer
       // where clicking it opens somebody, and that is the host's answer
       // rather than the box's.
-      class: `mmc-prompt${hooks.onCastChip ? " mmc-prompt-castable" : ""}${
-        hooks.replaceHandles ? " mmc-prompt-replaceable" : ""}`,
-      contenteditable: "true",
+      class: `mmc-prompt${!hooks.readOnly && hooks.onCastChip ? " mmc-prompt-castable" : ""}${
+        !hooks.readOnly && hooks.replaceHandles ? " mmc-prompt-replaceable" : ""}`,
+      contenteditable: hooks.readOnly ? "false" : "true",
+      ...(hooks.readOnly ? { tabindex: 0, "aria-readonly": "true" } : {}),
       spellcheck: "false",
       role: "textbox",
       "aria-multiline": "true",
@@ -385,29 +482,34 @@ export class PromptBox {
       // nothing on screen said so — a placeholder that named only "@" read as
       // the complete list of what the box does.
       "data-placeholder": hooks.placeholder
-        ?? t("Describe your video — @ cites what is attached, / brings in cast, files and looks"),
+        ?? t(PROMPT_UI_LABELS["data-placeholder"]),
       // The same line in two halves for the fullscreen shell's simple view,
       // which draws the ask as the placeholder and the two openings as a
       // helper line under it — see styles/fullscreen.js.
-      "data-ask": t("Describe your video"),
-      "data-openings": t("@ cites what is attached · / brings in cast, files and looks"),
+      "data-ask": t(PROMPT_UI_LABELS["data-ask"]),
+      "data-openings": t(PROMPT_UI_LABELS["data-openings"]),
     });
+    this.defaultLabels = Object.fromEntries(Object.entries(PROMPT_UI_LABELS)
+      .filter(([name]) => name !== "data-placeholder" || hooks.placeholder == null)
+      .map(([name, key]) => [name, { key, value: this.root.getAttribute(name) }]));
 
-    this.root.addEventListener("input", () => this.onEdit());
-    this.root.addEventListener("keydown", (event) => this.onKeyDown(event), true);
-    this.root.addEventListener("paste", (event) => this.onPaste(event));
     // Text dragged in, held to the same rule as text pasted in. Left to the
     // browser this is the one editing route into the box that arrives as
     // markup — a drop carries `text/html` and the default handler inserts it
     // whole, wrappers and all, into a box whose every other route is plain
     // text. See `onPaste`, which this is the same handler as.
-    this.root.addEventListener("drop", (event) => this.onPaste(event));
+    if (!hooks.readOnly) {
+      this.root.addEventListener("input", event => this.onEdit(event));
+      this.root.addEventListener("keydown", event => this.onKeyDown(event), true);
+      this.root.addEventListener("paste", event => this.onPaste(event));
+      this.root.addEventListener("drop", event => this.onPaste(event));
+    }
     for (const name of ["copy", "cut"]) this.root.addEventListener(name, (event) => {
       const spot = this.captureInsertion();
       if (spot.end <= spot.start || !event.clipboardData) return;
       event.preventDefault();
       event.clipboardData.setData("text/plain", this.getValue().slice(spot.start, spot.end));
-      if (name === "cut") this.replaceRange(spot, "");
+      if (name === "cut" && !hooks.readOnly) this.replaceRange(spot, "");
     });
     // The grace period is for the click that is landing on a menu row: that
     // closes the menu itself, and a dismissal arriving after it would erase the
@@ -418,6 +520,7 @@ export class PromptBox {
     // so without this exception the field was torn down 120ms after it appeared
     // and there was no way to type a word into it.
     this.root.addEventListener("blur", () => setTimeout(() => {
+      if (hooks.readOnly) return;
       if (this.replacing?.previewing) return;
       if (this.menu?.contains(document.activeElement)) return;
       this.finishTyping();
@@ -429,15 +532,29 @@ export class PromptBox {
     // made of. One click rather than two, because the chip already wears the
     // pointer and a pointer that wants two presses is a pointer that lies.
     //
-    // Only cast chips: a reference's chip has its own row of controls sitting
-    // directly above the box. And deleting one is unaffected — a chip is removed
-    // with the caret and Backspace, the same as it always was.
+    // A reference may also open a preview or a menu if its editor supplies one.
+    // The caret and Backspace still remove chips as usual.
     this.root.addEventListener("click", (event) => {
+      if (hooks.readOnly) return;
+      const remove = event.target?.closest?.(".mmc-chip-remove");
+      if (remove && this.root.contains(remove)) {
+        event.preventDefault(); event.stopPropagation();
+        this.removeChip(remove.closest("[data-say]")); return;
+      }
       // A spoken line first: it is a chip that holds a name, so the cast test
       // below would answer for the name inside it and open somebody instead of
       // the line they are saying.
       if (this.caretPress) { this.caretPress = false; return; }
-      const said = event.target?.closest?.("[data-say]:not(.mmc-speaker-token)");
+      const technique = event.target?.closest?.(".mmc-technique-chip[data-say]");
+      if (technique && this.root.contains(technique)) {
+        event.preventDefault(); this.editTechnique(technique); return;
+      }
+      const sound = event.target?.closest?.(".mmc-say.mmc-nonverbal[data-say]");
+      if (sound && this.root.contains(sound)) {
+        event.preventDefault(); this.editNonverbal(sound); return;
+      }
+      const said = event.target?.closest?.(".mmc-say.mmc-dialogue")
+        ?? event.target?.closest?.("[data-say]:not(.mmc-speaker-token)");
       if (said && this.root.contains(said)) {
         event.preventDefault();
         this.editSaid(said);
@@ -458,6 +575,7 @@ export class PromptBox {
       const ref = this.refChip(event);
       if (!ref) return;
       event.preventDefault();
+      this.closeMenu();
       this.hooks.onRefChip(ref.dataset.handle, ref);
     });
     // A press on a name is a command, and a command is not a selection. Left to
@@ -476,6 +594,7 @@ export class PromptBox {
     // Only the names, and only where they open somebody. A file's chip is not a
     // control, so selecting it is the ordinary thing to be doing with it.
     this.root.addEventListener("mousedown", (event) => {
+      if (hooks.readOnly) return;
       if (event.button !== 0 || event.shiftKey) return;
       const before = this.caretBeforeChip(event);
       if (before !== null) {
@@ -568,11 +687,38 @@ export class PromptBox {
       el("span", { class: "mmc-prompt-head-name", text: t("your prompt") }),
       this.excerpt,
     ]);
-    this.frame = el("details", { class: "mmc-prompt-fold" },
-                    [this.head, this.root, this.compiled]);
+    this.libraryButton = (hooks.personalPrompts || !hooks.citationOnly && hooks.techniqueField)
+      ? personalPromptButton(() => this, { disabled: !!hooks.readOnly }) : null;
+    this.frame = el("details", { class: "mmc-prompt-fold" }, [this.head,
+      this.libraryButton && el("div", { class: "mmc-personal-prompt-field-tools" }, [this.libraryButton]),
+      this.root, this.compiled]);
     this.frame.open = true;
     this.frame.addEventListener("toggle", () => this.syncExcerpt());
     this.frame.addEventListener("pointerdown", (event) => event.stopPropagation());
+    this.speechDrag = hooks.readOnly || hooks.citationOnly && !hooks.editableChips ? null : attachSpeechDrag(this);
+  }
+
+  /** Release only an isolated library draft; live editors keep their normal
+   * lifecycle. Pending blur callbacks cannot recreate a detached draft menu. */
+  disposeDraft() {
+    if (this.hooks.citationOnly) this.dispose();
+  }
+
+  /** Release an editor that its owning panel has permanently retired. */
+  dispose() {
+    if (this.draftDisposed) return;
+    this.draftDisposed = true;
+    this.speechRangeClose?.(); this.speechRangeClose = null;
+    this.speechDrag?.destroy();
+    this.techniqueLayout?.destroy();
+    this.compiledChipLayout?.destroy();
+    this.setCompiledOpen(false);
+    this.closeMenu();
+    this.paintWhenShown?.disconnect();
+    this.paintWhenShown = null;
+    if (HIGHLIGHTS) for (const [which, range] of this.painted) HIGHLIGHTS[which].delete(range);
+    this.painted = [];
+    this.hooks.onInput = () => {};
   }
 
   /**
@@ -704,8 +850,7 @@ export class PromptBox {
           el("span", { text: key || t("frame alignment") }),
           ...(mine ? [el("span", { class: "mmc-compiled-mine", text: t("yours") })] : []),
         ]),
-        el("p", { class: "mmc-compiled-value" }, dialogueNodes(value,
-          (part) => compiledTagNodes(part, tags, openTag))),
+        el("p", { class: "mmc-compiled-value" }, compiledTagNodes(value, tags, openTag)),
       ])),
       // Said plainly, because "it looks the same as what I typed" is the right
       // reading of this case and not a bug: a shot with no cast and no
@@ -717,6 +862,8 @@ export class PromptBox {
               + "sentence is the whole prompt."),
       })]),
     );
+    this.compiledChipLayout ??= attachPromptChipLayout(this.compiledDoc);
+    this.compiledChipLayout.schedule();
   }
 
   /**
@@ -739,6 +886,7 @@ export class PromptBox {
    * padding rather than the whole panel.
    */
   claim(element) {
+    if (this.hooks.readOnly) return;
     element.addEventListener("pointerdown", (event) => {
       // Nothing to focus while a rewrite stands in for the box: it is folded
       // away, and pulling the caret into a hidden box would be a click that
@@ -806,12 +954,72 @@ export class PromptBox {
   }
 
   setValue(text) {
-    if (this.getValue() === text) return;
+    const before = this.getValue();
+    this.rememberSpeechRanges(before);
+    if (before !== text && readSpeechRanges(this, text) === null) {
+      const ranges = readSpeechRanges(this, before);
+      if (ranges !== null) writeSpeechRanges(this, text, rebaseSpeechRanges(before, text, ranges));
+    }
+    this.speechText = text;
+    this.rememberSpeechRanges(text);
+    if (before === text) return;
     this.root.replaceChildren(...this.build(text));
     this.censusChips();
     this.syncExcerpt();
     this.reportOverflow();
     this.paintVariations();
+  }
+
+  syncSpeechMetadata(text) {
+    this.rememberSpeechRanges(this.speechText);
+    if (this.speechText !== text && readSpeechRanges(this, text) === null) {
+      const ranges = readSpeechRanges(this, this.speechText);
+      const positioned = text === this.getValue() ? this.speechRangesFromDOM(text) : null;
+      if (ranges !== null) writeSpeechRanges(this, text,
+        positioned ?? rebaseSpeechRanges(this.speechText, text, ranges));
+    }
+    this.speechText = text;
+    this.rememberSpeechRanges(text);
+  }
+
+  rememberSpeechRanges(text) {
+    const owner = this.hooks.techniqueOwner?.(), slot = this.hooks.chipSlot?.();
+    const layer = this.hooks.techniqueLayer, field = this.hooks.techniqueField;
+    const record = layer === "refined" ? owner?.refined : layer === "translation" ? owner?.translations?.[field] : owner;
+    const context = [owner, slot, layer, field, record];
+    if (!this.speechHistoryContext?.every((value, i) => value === context[i])) {
+      this.speechHistory = new Map();
+      this.speechHistoryContext = context;
+    }
+    const ranges = readSpeechRanges(this, text);
+    if (ranges === null || text.length > 262144) return;
+    this.speechHistory.delete(text);
+    this.speechHistory.set(text, ranges.map(range => ({ ...range })));
+    let size = [...this.speechHistory.keys()].reduce((sum, key) => sum + key.length, 0);
+    while (size > 1048576 || this.speechHistory.size > 24) {
+      const key = this.speechHistory.keys().next().value;
+      size -= key.length;
+      this.speechHistory.delete(key);
+    }
+  }
+
+  restoreSpeechRanges(text) {
+    this.rememberSpeechRanges(this.speechText);
+    const ranges = this.speechHistory?.get(text);
+    return ranges !== undefined && writeSpeechRanges(this, text, ranges);
+  }
+
+  speechRangesFromDOM(text) {
+    if (!this.root.querySelectorAll) return null;
+    const ranges = [];
+    for (const chip of this.root.querySelectorAll(".mmc-say.mmc-dialogue[data-say], .mmc-say.mmc-nonverbal[data-say]")) {
+      const index = [...chip.parentNode.childNodes].indexOf(chip);
+      const start = this.offsetOf(chip.parentNode, index), raw = chip.dataset.say;
+      if (start === null || start === undefined || text.slice(start, start + raw.length) !== raw) return null;
+      ranges.push({ start, end: start + raw.length, raw,
+        kind: chip.classList.contains("mmc-dialogue") ? "dialogue" : "sound" });
+    }
+    return ranges;
   }
 
   /** Whether the text has outgrown the box it is in. Measured rather than
@@ -828,20 +1036,54 @@ export class PromptBox {
   /** Syntax identifies a tag; attachment state only decides its presentation.
    *  An unconnected tag is still a tag, never an attachment to recreate. */
   build(text) {
-    const out = [];
-    let at = 0;
-    for (const span of parseDialogue(text)) {
-      if (span.start > at) out.push(...this.buildRefs(text.slice(at, span.start)));
-      const chip = dialogueChip(span);
-      if (span.complete) {
+    // Technique bodies are authored atoms. Parse them before dialogue and
+    // references so their saved syntax never becomes nested editable chips.
+    const finalCatalog = this.hooks.citationOnly ? this.hooks.finalCatalog?.() : null;
+    const references = part => !finalCatalog ? this.buildRefs(part)
+      : referenceTagNodes(part, finalCatalog.tags).flatMap(node => {
+        if (node.nodeType === Node.TEXT_NODE) return this.buildRefs(node.nodeValue);
+        const label = node.dataset?.modelTag;
+        if (label?.startsWith("@")) return this.buildRefs(label);
+        // Clone presentation only: compiled-tag click handlers open another
+        // viewer, and an isolated draft must never bring that behavior along.
+        const atom = node.cloneNode(true);
+        if (label) { atom.dataset.say = label; atom.contentEditable = "false"; }
+        for (const name of ["role", "tabindex", "aria-haspopup"]) atom.removeAttribute(name);
+        return [atom];
+      });
+    const ranges = readSpeechRanges(this, text);
+    const out = techniqueNodes(text, (plain, start) => dialogueNodes(plain, references, null,
+      ranges === null ? {} : { ranges: ranges.filter(range => range.start >= start && range.end <= start + plain.length)
+        .map(range => ({ ...range, start: range.start - start, end: range.end - start })) }));
+    if (!this.draftDisposed && out.some(node => node.matches?.(PROMPT_CHIP_SELECTOR))) {
+      this.techniqueLayout ??= attachPromptChipLayout(this.root);
+      this.techniqueLayout.schedule();
+    }
+    for (const chip of out) {
+      if (this.hooks.readOnly || this.hooks.citationOnly && !this.hooks.editableChips) {
+        // Preserve and paint pasted authored atoms, without offering another
+        // composer whose actions would belong to the source editor's scope.
+        chip.removeAttribute?.("role");
+        chip.removeAttribute?.("tabindex");
+        if (chip.classList?.contains("mmc-say")) chip.removeAttribute("title");
+        continue;
+      }
+      if (chip.classList?.contains("mmc-technique-chip")) {
         chip.setAttribute("role", "button");
         chip.tabIndex = 0;
-        chip.title = t("Edit dialogue — {language}", { language: t(span.language || "Language not set") });
+      } else if (chip.classList?.contains("mmc-dialogue") || chip.classList?.contains("mmc-nonverbal")) {
+        chip.setAttribute("role", "button");
+        chip.tabIndex = 0;
+        chip.title = chip.classList.contains("mmc-nonverbal") ? t("Edit nonverbal sound")
+          : t("Edit dialogue — {language}", { language: t(chip.dataset.language || "Language not set") });
       }
-      out.push(chip);
-      at = span.end;
+      if (chip.matches?.(".mmc-technique-chip, .mmc-dialogue, .mmc-nonverbal")) {
+        chip.classList.add("mmc-chip-removable");
+        chip.append(el("button", { class: "mmc-chip-remove", type: "button", contenteditable: "false",
+          title: t("Remove chip"), "aria-label": t("Remove chip"),
+        }, [icon("close", 10)]));
+      }
     }
-    if (at < text.length) out.push(...this.buildRefs(text.slice(at)));
     return padded(out);
   }
 
@@ -908,8 +1150,9 @@ export class PromptBox {
 
   chip(handle, subject = false, muted = false, scope = null, missing = null) {
     if (missing === null) missing = this.referenceStatus(`@${handle}`).missing.has(handle);
+    const referenceAction = !subject && !missing && !this.hooks.readOnly && this.hooks.onRefChip;
     return el("span", {
-      class: `mmc-ref${subject ? " mmc-ref-cast" : ""}${muted ? " mmc-ref-off" : ""}${missing ? " mmc-ref-missing" : ""} mmc-tag-${tagIndex(handle)}`,
+      class: `mmc-ref${subject ? " mmc-ref-cast" : ""}${muted ? " mmc-ref-off" : ""}${missing ? " mmc-ref-missing" : ""}${referenceAction ? " mmc-ref-action" : ""} mmc-tag-${tagIndex(handle)}`,
       contenteditable: "false",
       "data-handle": handle,
       // What the file is cited as — `@pic-2:start`, `@pic-2:style` — kept on
@@ -923,8 +1166,8 @@ export class PromptBox {
         ? t("Replace @{handle}", { handle })
         : subject && this.hooks.onCastChip
         ? t("Edit @{handle}", { handle })
-        : !subject && this.hooks.onRefChip
-          ? t("What @{handle} is for", { handle })
+        : referenceAction
+          ? this.hooks.referenceCategoryLabel ? t("Reference preview") : t("What @{handle} is for", { handle })
           : undefined,
       text: `@${handle}${scope ? `:${scope}` : ""}`,
     });
@@ -941,7 +1184,7 @@ export class PromptBox {
   /** The file chip an event landed on, where the host offers a menu on one. */
   refChip(event) {
     if (!this.hooks.onRefChip) return null;
-    const chip = event.target?.closest?.(".mmc-ref[data-handle]:not(.mmc-ref-cast):not(.mmc-ref-missing)");
+    const chip = event.target?.closest?.(".mmc-ref-action[data-handle]");
     return chip && this.root.contains(chip) ? chip : null;
   }
 
@@ -958,7 +1201,7 @@ export class PromptBox {
       for (const node of parent.childNodes) {
         if (node === chip) return true;
         if (node.nodeType === Node.TEXT_NODE) text += bare(node.nodeValue);
-        else if (node.classList?.contains("mmc-speaker-token") && node.contains(chip)) {
+        else if (node.dataset?.say !== undefined && node.contains(chip)) {
           text += node.dataset.say.slice(0, node.dataset.say.indexOf(`@${chip.dataset.handle}`));
           return true;
         }
@@ -1134,9 +1377,10 @@ export class PromptBox {
       if (!screen?.file) return [];
       const content = state.screens?.find((row) => row.handle === option.handle)?.content;
       const known = assets.find((asset) => asset.filename === screen.file);
+      const path = parseMediaPath(screen.file).path;
       const kind = content?.filename === screen.file ? content.kind : known?.kind
-        ?? (/\.(png|jpe?g|webp|gif|bmp|avif)(?:\s+\[(?:input|output|temp)\])?$/i.test(screen.file) ? "image"
-          : /\.(mp4|webm|mov|mkv)(?:\s+\[(?:input|output|temp)\])?$/i.test(screen.file) ? "video" : null);
+        ?? (/\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(path) ? "image"
+          : /\.(mp4|webm|mov|mkv)$/i.test(path) ? "video" : null);
       return kind ? [{ filename: screen.file, kind, handle: screen.handle }] : [];
     }
     const source = option.kind === "attached" ? state.assets : this.hooks.getPool?.();
@@ -1203,7 +1447,7 @@ export class PromptBox {
     if (!this.excerpt) return;
     // From the state rather than by walking the box: `onInput` has already put
     // the typed text there, and the state is what a rewrite is compared against.
-    const text = (this.hooks.getState().prompt ?? "").replace(/\s+/g, " ").trim();
+    const text = unwrapTechniques(this.hooks.getState().prompt ?? "").replace(/\s+/g, " ").trim();
     this.excerpt.textContent = text || t("No prompt yet");
     this.excerpt.classList.toggle("empty", !text);
   }
@@ -1211,6 +1455,18 @@ export class PromptBox {
   /** Update connection status in place, even while editing. Only an unfocused
    *  box is rebuilt, so half-typed names and the live selection stay untouched. */
   refresh() {
+    const compiledTitle = this.compiledRail?.querySelector(".mmc-compiled-title");
+    if (compiledTitle) compiledTitle.textContent = t("What the model reads");
+    const headName = this.head?.querySelector(".mmc-prompt-head-name");
+    if (headName) headName.textContent = t("your prompt");
+    // Preferences can land after a node has mounted. Relabel only defaults
+    // still owned by this box; section/pre-stage placeholders set by a caller
+    // and the typed text/DOM selection remain untouched.
+    for (const [name, label] of Object.entries(this.defaultLabels)) {
+      const value = t(label.key);
+      if (value !== label.value && this.root.getAttribute(name) === label.value) this.root.setAttribute(name, value);
+      label.value = value;
+    }
     const status = this.referenceStatus(this.getValue());
     for (const chip of this.root.querySelectorAll("[data-handle]")) {
       const handle = chip.dataset.handle;
@@ -1221,6 +1477,17 @@ export class PromptBox {
         : next.className;
       const title = speaker && !status.missing.has(handle) ? null : next.title;
       if (title) chip.title = title; else chip.removeAttribute("title");
+    }
+    for (const chip of this.root.querySelectorAll(".mmc-technique-chip[data-say]")) {
+      const technique = parseTechniques(chip.dataset.say)[0];
+      if (!technique) continue;
+      const name = technique.recipe?.kind === "expression" ? t("Expression") : technique.title;
+      if (technique.recipe?.kind === "expression") chip.querySelector(".mmc-technique-chip-title").textContent = name;
+      chip.title = `${t("Edit technique — {name}", { name })}\n${technique.text}`;
+      chip.setAttribute("aria-label", t("Technique — {name}", { name }));
+    }
+    for (const button of this.root.querySelectorAll(".mmc-chip-remove")) {
+      button.title = t("Remove chip"); button.setAttribute("aria-label", t("Remove chip"));
     }
     this.censusChips();
     if (document.activeElement === this.root) return;
@@ -1279,6 +1546,7 @@ export class PromptBox {
    * layout, which is the moment it is on screen, and paints then.
    */
   paintVariations() {
+    if (this.hooks.citationOnly) return;
     if (!HIGHLIGHTS) return;
     for (const [which, range] of this.painted) HIGHLIGHTS[which].delete(range);
     this.painted = [];
@@ -1404,12 +1672,20 @@ export class PromptBox {
         if (!missing.has(handle)) seen.push(handle);
       }
     }
+    // A collapsed technique still cites every handle in its literal body.
+    // Its title/preview are presentation and must not add or remove references.
+    for (const chip of this.root.querySelectorAll("[data-technique-handles]")) {
+      for (const handle of chip.dataset.techniqueHandles.split(",").filter(Boolean)) {
+        if (!missing.has(handle)) seen.push(handle);
+      }
+    }
     this.chipped = new Set(seen);
   }
 
   // ---- editing -------------------------------------------------------------
 
-  onEdit() {
+  onEdit(event) {
+    if (this.draftDisposed) return;
     // Deleting the last character leaves the browser's <br> behind — which
     // reads as a newline above, and which keeps the box from being :empty, so
     // the placeholder stayed gone until the node was rebuilt. A box holding
@@ -1420,7 +1696,24 @@ export class PromptBox {
     }
     const before = this.chipped;
     this.censusChips();
-    this.hooks.onInput(this.getValue());
+    const text = this.getValue();
+    if (/^history(?:Undo|Redo)$/.test(event?.inputType ?? "") && this.restoreSpeechRanges(text)) {
+      const caret = this.caretOffset();
+      this.root.replaceChildren(...this.build(text));
+      this.censusChips();
+      if (caret !== null) this.placeCaret(caret);
+    }
+    this.rememberSpeechRanges(this.speechText);
+    if (this.speechText !== text && readSpeechRanges(this, text) === null) {
+      const ranges = readSpeechRanges(this, this.speechText);
+      // Native edits can delete one of several identical strings. The surviving
+      // DOM atoms identify their exact positions; a prefix/suffix diff cannot.
+      if (ranges !== null) writeSpeechRanges(this, text,
+        this.speechRangesFromDOM(text) ?? rebaseSpeechRanges(this.speechText, text, ranges));
+    }
+    this.speechText = text;
+    this.rememberSpeechRanges(text);
+    this.hooks.onInput(text);
     this.paintVariations();
     // After `onInput`, so the host is asked "is this handle still written
     // anywhere" about the text as it now stands rather than as it was.
@@ -1466,14 +1759,37 @@ export class PromptBox {
     // listener is on `document` and does not capture.
     event.stopPropagation();
     const source = event.clipboardData ?? event.dataTransfer;
-    const text = source?.getData("text/plain") ?? "";
+    if (this.hooks.citationOnly && event.dataTransfer?.files?.length) return;
+    const text = (source?.getData("text/plain") ?? "").replace(/\r\n?/g, "\n");
     // A drop lands where it was dropped, not where the caret was: the selection
     // at that moment is still the text being dragged, so inserting at it would
     // put the text back where it came from. Best effort — an engine without
     // `caretRangeFromPoint` falls through to the caret, which is where a paste
     // goes anyway.
     if (event.dataTransfer) this.caretAt(event);
-    this.insertText(text.replace(/\r\n?/g, "\n"));
+    const spot = this.captureInsertion(), original = this.getValue();
+    const previous = readSpeechRanges(this, original) ?? automaticSpeechRanges(original);
+    const candidates = speechCandidates(text);
+    const next = original.slice(0, spot.start) + text + original.slice(spot.end);
+    if (candidates.length) {
+      // Until the user confirms, pasted speech stays plain and selectable.
+      // Other existing chips keep their exact ranges.
+      const unchanged = spliceSpeechRanges(original, previous, spot, text, []);
+      this.replaceRange(spot, text, { speechRanges: unchanged });
+      this.speechRangeClose?.();
+      const owner = this.hooks.techniqueOwner?.(), slot = this.hooks.chipSlot?.();
+      this.speechRangeClose = openSpeechRangeDialog({ text, candidates, returnFocus: this.root,
+        onApply: selected => {
+          this.speechRangeClose = null;
+          if (selected === null || this.draftDisposed || this.getValue() !== next
+              || this.hooks.techniqueOwner?.() !== owner || this.hooks.chipSlot?.() !== slot) return;
+          const ranges = spliceSpeechRanges(original, previous, spot, text, selected);
+          this.applySpeechRanges(ranges);
+          this.placeCaret(spot.start + text.length);
+        } });
+      return;
+    }
+    this.insertText(text);
     // A chip is drawn by `build`, and a keystroke never asks for one: the menu
     // writes the chip itself, and hand-typing "@anna" is left as text so the
     // half-typed name is not swallowed. A paste is neither — it lands a whole
@@ -1532,15 +1848,38 @@ export class PromptBox {
     return { start: end, end };
   }
 
-  replaceRange(spot, value) {
+  replaceRange(spot, value, options = {}) {
     const text = this.getValue();
+    this.rememberSpeechRanges(text);
     const start = Math.max(0, Math.min(text.length, spot?.start ?? text.length));
     const end = Math.max(start, Math.min(text.length, spot?.end ?? start));
     const before = this.chipped;
-    this.setValue(text.slice(0, start) + value + text.slice(end));
+    const next = text.slice(0, start) + value + text.slice(end);
+    const previous = readSpeechRanges(this, text) ?? automaticSpeechRanges(text);
+    const containing = previous.find(range => range.start <= start && range.end >= end);
+    const added = containing && (start > containing.start || end < containing.end) ? []
+      : containing && value && start === containing.start && end === containing.end
+        ? [{ start: 0, end: value.length, kind: containing.kind, raw: value }] : automaticSpeechRanges(value);
+    const ranges = options.speechRanges ?? spliceSpeechRanges(text, previous, { start, end }, value, added);
+    writeSpeechRanges(this, next, ranges);
+    this.setValue(next);
     this.chipped = before;
     this.onEdit();
     this.placeCaret(start + value.length);
+  }
+
+  speechSnapshot() {
+    const text = this.getValue();
+    return readSpeechRanges(this, text) ?? automaticSpeechRanges(text);
+  }
+
+  applySpeechRanges(ranges) {
+    const text = this.getValue(), caret = this.caretOffset();
+    writeSpeechRanges(this, text, ranges);
+    this.root.replaceChildren(...this.build(text));
+    this.speechText = text;
+    this.onEdit();
+    if (caret !== null) this.placeCaret(caret);
   }
 
   /** The visible margin belongs to the caret, not to the chip's click action. */
@@ -1601,9 +1940,23 @@ export class PromptBox {
 
   onKeyDown(event) {
     if (event.isComposing) return;
-    const spoken = event.target.closest?.("[data-say]:not(.mmc-speaker-token)");
+    const remove = event.target.closest?.(".mmc-chip-remove");
+    if (remove && ["Enter", " "].includes(event.key)) {
+      event.preventDefault(); event.stopPropagation();
+      this.removeChip(remove.closest("[data-say]")); return;
+    }
+    const technique = event.target.closest?.(".mmc-technique-chip[data-say]");
+    if (technique && ["Enter", " "].includes(event.key)) {
+      event.preventDefault(); event.stopPropagation(); this.editTechnique(technique); return;
+    }
+    const spoken = event.target.closest?.(".mmc-say.mmc-nonverbal")
+      ?? event.target.closest?.(".mmc-say.mmc-dialogue")
+      ?? event.target.closest?.("[data-say]:not(.mmc-speaker-token)");
     if (spoken && ["Enter", " "].includes(event.key)) {
-      event.preventDefault(); event.stopPropagation(); this.editSaid(spoken); return;
+      event.preventDefault(); event.stopPropagation();
+      if (spoken.classList.contains("mmc-nonverbal")) this.editNonverbal(spoken);
+      else this.editSaid(spoken);
+      return;
     }
     // Out of a branch and back to the sources — the arrow that put you in it,
     // reversed. Only while one is open and only in the `/` menu; everywhere
@@ -1657,6 +2010,7 @@ export class PromptBox {
         this.hooks.onSubmit();
         return;
       }
+      if (this.hooks.singleLine) return;
       // Keep the DOM flat: no <div> wrappers from the browser's own handling.
       this.insertText("\n");
       this.onEdit();
@@ -1678,6 +2032,7 @@ export class PromptBox {
     const text = bare(node.nodeValue.slice(0, range.startOffset));
     let mode = "@";
     let match = TRIGGER.exec(text);
+    if (!match && this.hooks.citationOnly) return null;
     if (!match) {
       match = COMMAND.exec(text);
       // A slash inside a word is a path or a conjunction, not an opening. The
@@ -1885,6 +2240,8 @@ export class PromptBox {
   }
 
   async openMenu(query, mode = "@") {
+    if (this.draftDisposed) return;
+    if (this.hooks.citationOnly && mode !== "@") { this.closeMenu(); return; }
     this.query = query.toLowerCase();
     // Switching openings is switching menus: the branch you had drilled into
     // belongs to the `/` you have just deleted, and the highlight belongs to a
@@ -1973,6 +2330,7 @@ export class PromptBox {
   /** Leaving a typed tag must not erase it just because no file matches yet.
    *  Blur also recognizes completed manual input without interrupting typing. */
   finishTyping() {
+    if (this.draftDisposed) return;
     if (this.mode === "@" && /^@[A-Za-z][A-Za-z0-9_]*(?:-\d+)?$/.test(this.typed?.text ?? "")) {
       this.closeMenu();
     } else this.dismissMenu(false);
@@ -2075,9 +2433,11 @@ export class PromptBox {
         || String(subject.description ?? "").toLowerCase().includes(this.query))
       .map((subject) => ({ kind: "cast", handle: subject.handle, subject }));
     const attached = state.assets
+      .filter((asset) => !asset.frame_source)
       .filter((asset) => !this.query || asset.handle.toLowerCase().includes(this.query)
         || asset.filename.toLowerCase().includes(this.query))
-      .map((asset) => ({ kind: "attached", handle: asset.handle, path: asset.filename, mediaKind: asset.kind }));
+      .map((asset) => ({ kind: "attached", handle: asset.handle, path: asset.filename, mediaKind: asset.kind,
+        reference_owner: asset.reference_owner, role: asset.role }));
 
     // The pool is citable, never attached: choosing one only writes the chip,
     // and the citation is what carries the file into this generation at queue
@@ -2089,7 +2449,8 @@ export class PromptBox {
         .filter((asset) => !own.has(asset.handle))
         .filter((asset) => !this.query || asset.handle.toLowerCase().includes(this.query)
           || asset.filename.toLowerCase().includes(this.query))
-        .map((asset) => ({ kind: "pool", handle: asset.handle, path: asset.filename, mediaKind: asset.kind }));
+        .map((asset) => ({ kind: "pool", handle: asset.handle, path: asset.filename, mediaKind: asset.kind,
+          reference_owner: asset.reference_owner, role: asset.role }));
 
     // A screen is set up on the card, so it is only ever cited from here —
     // found by its handle, by what it is ("smart" finds `@phone-1`) or by the
@@ -2256,7 +2617,7 @@ export class PromptBox {
         on: name === say.language,
       })) }];
     }
-    if (this.branch === "delivery") {
+    if (this.branch === "delivery" || this.branch?.startsWith("delivery:")) {
       // A second line only where there is something the first does not say.
       // `says` under "says" is a row telling you twice and teaching you nothing;
       // the two that differ from their own label are the two worth the space.
@@ -2269,7 +2630,17 @@ export class PromptBox {
         ? [{ kind: "pick", pick: { lead: say.lead }, label: say.lead.replace(/[:,]\s*$/, ""),
              on: true, sub: t("as you wrote it") }]
         : [];
-      return [{ head: t("How the line is delivered"), options: own.concat(DELIVERY.map((how) => ({
+      // Keep the quote shortcut compact too: the composer catalog is much
+      // larger than one popover, so first choose its existing category.
+      if (this.branch === "delivery") {
+        return [{ head: t("How the line is delivered"), options: own.concat(
+          DELIVERY_GROUPS.filter(([group]) => DELIVERY.some(how => (how.group ?? "basic") === group))
+            .map(([group, label]) => ({ kind: "branch", branch: `delivery:${group}`, label, sub: "" }))) }];
+      }
+      const group = this.branch.slice("delivery:".length);
+      const label = DELIVERY_GROUPS.find(([id]) => id === group)?.[1] ?? "How the line is delivered";
+      return [{ head: t(label), options: own.concat(DELIVERY
+        .filter(how => (how.group ?? "basic") === group).map((how) => ({
         kind: "pick", pick: { delivery: how.id, lead: null }, label: t(how.label),
         on: !say.lead && how.id === say.delivery,
         sub: how.id === "voiceover"
@@ -2351,19 +2722,16 @@ export class PromptBox {
 
   mentionCategories() {
     const { cast, attached, screens, pool } = this.options();
-    const owned = new Set((this.hooks.getCast?.() ?? []).flatMap(subjectFiles));
     const seen = new Set();
     const files = [...attached, ...pool].filter((option) => {
-      if (seen.has(option.handle)) return false;
+      if (castOnly(option) || seen.has(option.handle)) return false;
       seen.add(option.handle);
       return true;
     });
-    const castFiles = files.filter((option) => owned.has(option.handle));
-    const refs = files.filter((option) => !owned.has(option.handle));
-    return [
-      { id: "cast", label: t("Cast"), options: [...sortByHandle(cast), ...sortByHandle(castFiles)] },
-      { id: "refs", label: t("Piece references"), options: sortByHandle([...refs, ...screens]) },
-    ];
+    const refs = { id: "refs", label: this.hooks.referenceCategoryLabel?.() ?? t("Piece references"),
+      options: sortByHandle([...files, ...screens]) };
+    return this.hooks.referenceCategoryLabel ? [refs]
+      : [{ id: "cast", label: t("Cast"), options: sortByHandle(cast) }, refs];
   }
 
   /** @ cites registered material; / and quotes retain their own source menus. */
@@ -2421,7 +2789,8 @@ export class PromptBox {
     let list = menu;
     if (categorized) {
       menu.appendChild(el("div", { class: "mmc-mention-categories" },
-        this.mentionCategories().map((category) => el("button", {
+        this.mentionCategories().map((category) => this.hooks.referenceCategoryLabel
+          ? el("span", { class: "mmc-mention-head", text: category.label }) : el("button", {
           type: "button", class: "mmc-mention-category",
           "data-mention-category": category.id,
           text: category.label, "aria-pressed": category.id === this.mentionCategory,
@@ -2699,6 +3068,69 @@ export class PromptBox {
     ]);
   }
 
+  /** Delete the outer atom, including its saved syntax, from only this field. */
+  removeChip(chip) {
+    if (!chip || !this.root.contains(chip) || this.hooks.citationOnly && !this.hooks.editableChips
+        || this.root.getAttribute("contenteditable") !== "true"
+        || this.root.getAttribute("aria-disabled") === "true" || this.root.closest("[inert]")) return;
+    const index = [...chip.parentNode.childNodes].indexOf(chip);
+    const start = this.offsetOf(chip.parentNode, index), raw = chip.dataset.say;
+    if (start == null || !raw || this.getValue().slice(start, start + raw.length) !== raw) return;
+    this.closeMenu();
+    this.replaceRange({ start, end: start + raw.length }, "");
+  }
+
+  /** Click edits only this literal Technique instance in this field/layer. */
+  editTechnique(chip) {
+    if (this.hooks.citationOnly && !this.hooks.editableChips) return;
+    if (this.root.getAttribute("contenteditable") !== "true"
+        || this.root.getAttribute("aria-disabled") === "true" || this.root.closest("[inert]")) return;
+    const text = this.getValue();
+    const index = [...chip.parentNode.childNodes].indexOf(chip);
+    const start = this.offsetOf(chip.parentNode, index);
+    const technique = parseTechniques(text).find(span => span.start === start && span.raw === chip.dataset.say);
+    if (!technique) return;
+    const edit = this.hooks.onTechniqueEdit ?? techniqueEditor;
+    if (!edit) return;
+    this.closeMenu();
+    edit({ box: this, technique });
+  }
+
+  /** A reopened library cannot overwrite text edited while it was open. */
+  replaceTechnique(span, nextRaw) {
+    if (!this.root.isConnected || this.root.getAttribute("contenteditable") !== "true"
+        || this.root.getAttribute("aria-disabled") === "true" || this.root.closest("[inert]")) return false;
+    const text = this.getValue();
+    const current = parseTechniques(text).find(item => item.start === span?.start
+      && item.end === span?.end && item.raw === span?.raw);
+    if (!current || typeof nextRaw !== "string") return false;
+    if (nextRaw) {
+      const replacement = parseTechniques(nextRaw);
+      if (replacement.length !== 1 || replacement[0].raw !== nextRaw) return false;
+    }
+    this.replaceRange(current, nextRaw);
+    return true;
+  }
+
+  editNonverbal(chip) {
+    if (this.hooks.citationOnly && !this.hooks.editableChips) return;
+    const text = this.getValue();
+    const index = [...chip.parentNode.childNodes].indexOf(chip);
+    const start = this.offsetOf(chip.parentNode, index);
+    const explicit = readSpeechRanges(this, text)?.find(span => span.kind === "sound" && span.start === start && span.raw === chip.dataset.say);
+    const sound = parseNonverbal(text).find(span => span.start === start && span.raw === chip.dataset.say)
+      ?? (explicit ? { ...explicit, complete: true, who: [], compiled: true, bounded: false,
+      markerStart: start, markerEnd: start, phraseStart: start, phraseEnd: explicit.end, phrase: explicit.raw }
+      : null);
+    if (!sound) return;
+    this.closeMenu();
+    const edit = this.hooks.onNonverbalEdit ?? nonverbalEditor;
+    if (edit) { edit({ ...sound, box: this, nonverbal: sound }); return; }
+    this.ask({ head: t("Nonverbal sound"), value: sound.phrase,
+      hint: t("Only the selected nonverbal sound is replaced."),
+      done: phrase => this.replaceRange(sound, text.slice(sound.start, sound.phraseStart) + phrase) });
+  }
+
   /**
    * Reopen the quote menu on a line that is already written.
    *
@@ -2713,12 +3145,17 @@ export class PromptBox {
    * because that text is the only thing that was ever stored.
    */
   editSaid(chip) {
+    if (this.hooks.citationOnly && !this.hooks.editableChips) return;
     const text = this.getValue();
     const index = [...this.root.childNodes].indexOf(chip);
     const start = this.offsetOf(this.root, index);
-    const span = parseDialogue(text).find((item) => item.start === start && item.complete);
+    const end = start + chip.dataset.say.length;
+    const span = parseDialogue(text).find((item) => item.complete && item.start >= start && item.end <= end);
     if (!span) return;
-    const speech = parseSpeech(text, span);
+    const explicit = readSpeechRanges(this, text)?.find(range => range.kind === "dialogue" && range.start === start && range.end === end);
+    const candidate = parseSpeech(text, span);
+    const speech = explicit ? candidate && candidate.start === start && candidate.end === end
+      ? candidate : null : candidate;
     const edit = this.hooks.onDialogueEdit ?? dialogueEditor;
     if (edit) {
       this.closeMenu();
@@ -2772,12 +3209,8 @@ export class PromptBox {
    * into is gone.
    */
   writeSaid(before, spot, line) {
-    const text = spot
-      ? `${before.slice(0, spot.at)}${line}${before.slice(spot.at + spot.length)}`
-      : `${before}${before && !/\s$/.test(before) ? " " : ""}${line}`;
-    this.setValue(text);
-    this.hooks.onInput(text);
-    this.placeCaret((spot ? spot.at : text.length - line.length) + line.length);
+    const start = spot ? spot.at : before.length, end = spot ? spot.at + spot.length : start;
+    this.replaceRange({ start, end }, `${!spot && before && !/\s$/.test(before) ? " " : ""}${line}`);
   }
 
   /**
@@ -2897,6 +3330,7 @@ export class PromptBox {
   async choose(index) {
     const option = this.flat?.[index];
     if (!option) return;
+    if (this.hooks.citationOnly && !["cast", "attached", "pool", "screen"].includes(option.kind)) return;
     if (this.replacing) {
       this.replacing.field.value = option.handle;
       this.highlight(index);
