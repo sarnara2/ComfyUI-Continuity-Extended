@@ -849,6 +849,10 @@ export const css = `
   flex: 0 1 calc(380px * var(--mmc-type));
 }
 .mmc-fs-runbuttons:has(> .mmc-fs-cancel:not([hidden])) { flex-basis: calc(380px * var(--mmc-type) + 80px); }
+.mmc-fs-runbuttons:has(> .mmc-aligned-guide-run:not([hidden])) {
+  flex-basis: calc(525px * var(--mmc-type)); flex-wrap: wrap;
+}
+.mmc-fs-runbuttons > .mmc-aligned-guide-run { flex: 0 1 auto; }
 .mmc-fs-run {
   display: flex; align-items: center; justify-content: center;
   /* Fills the foot of a narrow column and stops there on a wide one. Uncapped it

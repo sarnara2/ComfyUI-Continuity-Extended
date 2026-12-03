@@ -31,9 +31,11 @@ function span(start, finish) {
 /** Sheet graphs execute directly on the queue, with no canvas host id. A frame
  * belongs to this panel only after its receipt identifies the exact prompt. */
 export class SheetRunPreview {
-  constructor({ isCurrent, openResults, onStart }) {
+  constructor({ isCurrent, openResults, onStart, requirePromptId = false, onClock }) {
     this.isCurrent = isCurrent;
     this.onStart = onStart;
+    this.requirePromptId = requirePromptId;
+    this.onClock = onClock;
     this.phase = "idle";
     this.promptId = null;
     this.wirePrompt = null;
@@ -103,8 +105,12 @@ export class SheetRunPreview {
 
   onEvent(type, detail) {
     if (!this.isCurrent()) { this.dispose(); return; }
-    if (isHunterRaylightPreview(detail)) return;
-    const named = detail?.prompt_id ?? detail?.promptId;
+    if (isHunterRaylightPreview(detail) || isHunterRaylightPreview({node_id:detail?.nodeId})) return;
+    // Core's current frontend decodes binary prompt_id as jobId. An unnamed
+    // companion blob follows it; strictly scoped workspaces use only tagged frames.
+    const ids = [detail?.prompt_id, detail?.promptId, detail?.jobId].filter(id=>id!=null).map(String);
+    if (ids.some(id=>id!==ids[0]) || (this.requirePromptId && !ids[0])) return;
+    const named = ids[0];
     if (named != null && (type === "execution_start" || (type === "executing" && detail?.node != null)
         || (type === "progress_state" && this.wirePrompt === null))) this.wirePrompt = String(named);
     const prompt = named == null ? this.wirePrompt : String(named);
@@ -218,6 +224,7 @@ export class SheetRunPreview {
     this.clock.hidden = !visible;
     if (visible) this.clock.textContent = `${t(completed ? "Total generation time" : "Generation time")} ${
       completed || ms !== null ? sheetDuration(ms) : "—"}`;
+    this.onClock?.(this);
   }
 
   render() {
@@ -244,12 +251,13 @@ export class SheetRunPreview {
     this.resolution.hidden = !completed && !resolution;
     this.resolution.textContent = this.resolution.hidden ? "" : `${t("Resolution")} ${resolution || t("Not recorded")}`;
     this.showClock();
-    if (this.phase === "running" && this.timer == null) {
+    const liveClock = this.phase === "running" || (this.onClock && this.phase === "queued");
+    if (liveClock && this.timer == null) {
       this.timer = setInterval(() => {
         if (!this.isCurrent()) this.dispose();
         else this.showClock();
       }, 1000);
-    } else if (this.phase !== "running") this.stopClock();
+    } else if (!liveClock) this.stopClock();
   }
 
   releaseFrame() {

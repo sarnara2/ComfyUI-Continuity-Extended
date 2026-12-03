@@ -332,9 +332,15 @@ const CSS = `
   box-sizing: border-box;
 }
 
+.mmc-overlay.mmc-image-sheet-overlay:has(> .mmc-sheet-room) {
+  box-sizing: border-box;
+  padding: clamp(6px,1vmin,12px);
+}
 .mmc-image-sheet-overlay .mmc-sheet-room {
-  width: min(1060px,calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  max-height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -438,6 +444,7 @@ const CSS = `
 }
 
 .mmc-image-sheet-overlay .mmc-sheet-body {
+  flex: 1;
   padding: 12px 16px;
   overflow: auto;
   overscroll-behavior: contain;
@@ -473,6 +480,8 @@ const CSS = `
 
 .mmc-image-sheet-overlay .mmc-sheet-photo {
   display: grid;
+  height: 100%;
+  grid-template-rows: minmax(0,1fr);
   grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
   gap: 14px;
 }
@@ -499,6 +508,11 @@ const CSS = `
   border-style: solid;
   padding: 0;
 }
+.mmc-image-sheet-overlay .mmc-sheet-photo-preview {
+  aspect-ratio: auto;
+  min-width: 0;
+  min-height: 0;
+}
 
 .mmc-image-sheet-overlay .mmc-sheet-photo-preview.dragging {
   border-color: var(--sheet-accent);
@@ -507,7 +521,9 @@ const CSS = `
 
 .mmc-image-sheet-overlay .mmc-sheet-photo-preview img {
   max-width: 100%;
-  height: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   min-height: 0;
   object-fit: contain;
 }
@@ -568,11 +584,6 @@ const CSS = `
 .mmc-image-sheet-overlay .mmc-sheet-settings-card h3 {
   margin: 0 0 7px;
   font-size: 1.07em;
-}
-
-.mmc-image-sheet-overlay .mmc-sheet-model-loras {
-  border-top: 1px solid var(--sheet-line);
-  padding-top: 8px;
 }
 
 .mmc-image-sheet-overlay .mmc-sheet-context-fields {
@@ -651,13 +662,6 @@ const CSS = `
   accent-color: var(--sheet-accent);
 }
 
-.mmc-image-sheet-overlay .mmc-sheet-room:has(:is([data-sheet-tab="settings"],[data-sheet-tab="results"])[aria-current="page"]) {
-  width: calc(100vw - 28px); height: calc(100dvh - 28px);
-  max-height: calc(100dvh - 28px);
-}
-.mmc-image-sheet-overlay .mmc-sheet-room:has(:is([data-sheet-tab="settings"],[data-sheet-tab="results"])[aria-current="page"]) .mmc-sheet-body {
-  flex: 1;
-}
 .mmc-image-sheet-overlay .mmc-sheet-results-head > :is(.mmc-sheet-list-back,button) { justify-self: start; }
 .mmc-image-sheet-overlay .mmc-sheet-result-detail .mmc-sheet-image-card.wide img {
   height: auto; max-height: max(140px,calc(100dvh - 236px)); object-fit: contain;
@@ -680,6 +684,9 @@ const CSS = `
   gap: 7px;
   padding: 3px;
 }
+.mmc-image-sheet-overlay .mmc-sheet-runs.mmc-sheet-library-pages { display:flex; flex-direction:column; }
+.mmc-image-sheet-overlay .mmc-sheet-runs-page { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,156px),1fr)); gap:7px; }
+.mmc-image-sheet-overlay .mmc-sheet-page-sentinel { height:1px; pointer-events:none; }
 .mmc-image-sheet-overlay :is(.mmc-sheet-runs,.mmc-sheet-runs-status):empty { display: none; }
 .mmc-image-sheet-overlay .mmc-sheet-run-card {
   display: grid;
@@ -837,6 +844,8 @@ const CSS = `
 }
 
 .mmc-image-sheet-overlay .mmc-sheet-choice > svg { flex: none; color: var(--sheet-muted); }
+.mmc-image-sheet-overlay .mmc-sheet-choice:has(.mmc-sheet-choice-metric) { flex-wrap:wrap; }
+.mmc-image-sheet-overlay .mmc-sheet-choice-metric { color:var(--sheet-muted); font-size:.88em; }
 .mmc-image-sheet-overlay .mmc-sheet-choice:disabled { opacity: .5; cursor: default; }
 .mmc-image-sheet-overlay :is(.mmc-sheet-choice,.mmc-sheet-choice-option,.mmc-sheet-photo-thumb):focus-visible {
   outline: 2px solid var(--sheet-accent);
@@ -1909,7 +1918,6 @@ const CSS = `
   .mmc-image-sheet-overlay .mmc-sheet-settings-column .mmc-sheet-fields { gap: 5px; }
   .mmc-image-sheet-overlay .mmc-sheet-settings-column .mmc-sheet-settings-card h3 { margin-bottom: 5px; }
   .mmc-image-sheet-overlay .mmc-sheet-settings-column :is(.mmc-sheet-preview-head,.mmc-sheet-render-head) h3 { margin: 0; }
-  .mmc-image-sheet-overlay .mmc-sheet-model-loras { padding-top: 6px; }
   .mmc-image-sheet-overlay .mmc-sheet-preview-rail .mmc-sheet-render-media { height: clamp(145px,26dvh,300px); }
 }
 
@@ -1929,9 +1937,8 @@ const CSS = `
     padding-left: 12px;
     padding-right: 12px;
   }
-  .mmc-image-sheet-overlay .mmc-sheet-photo-preview {
-    min-height: 160px;
-    max-height: 300px;
+  .mmc-image-sheet-overlay .mmc-sheet-photo {
+    grid-template-rows: minmax(min(30dvh,160px),1fr) auto;
   }
 }
 

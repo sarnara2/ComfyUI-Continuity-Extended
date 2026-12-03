@@ -27,6 +27,10 @@ import { vsaPill } from "./vsa-controls.js";
 
 export const SEED_CONTROL = ["fixed", "increment", "decrement", "randomize"];
 
+export function freshSeedWidgets(mode = "fixed") {
+  return { seed: Math.floor(Math.random() * 0xffffffff), control_after_generate: mode };
+}
+
 function typedSeed(text) {
   const seed = Number(text);
   return /^\d+$/.test(text) && Number.isSafeInteger(seed) ? seed : null;
@@ -864,7 +868,7 @@ function openStepPresets(anchor, presets, current, onPick, sigmaToggle) {
   const close = dismissable(pop);
 }
 
-export function samplingBar({ widgets, value, set, perSegment = false,
+export function samplingBar({ widgets, value, set, perSegment = false, afterCfg = [],
                               guide = [], turbo = [], trailing = [],
                               family = DEFAULT_VIDEO_FAMILY, container = null,
                               accel = true, videoSigmas = true, stepPresets = null,
@@ -887,7 +891,7 @@ export function samplingBar({ widgets, value, set, perSegment = false,
   if (family !== DEFAULT_VIDEO_FAMILY) {
     return el("div", { class: "mmc-pills" }, [
       ...seedPills({ widgets, value, set, perSegment }),
-      ...declaredRow(family, widgets, value, set),
+      ...declaredRow(family, widgets, value, set), ...afterCfg,
       ...guidanceRow(family, widgets, value, set),
       ...guide, ...turbo, ...trailing,
     ]);
@@ -926,6 +930,8 @@ export function samplingBar({ widgets, value, set, perSegment = false,
       onChange: (next) => set("cfg", next),
     }));
   }
+
+  pills.push(...afterCfg);
 
   // One pill, divided: a sampler and its scheduler are two halves of one
   // schedule, and as two loose pills they read as two unrelated lists of names.

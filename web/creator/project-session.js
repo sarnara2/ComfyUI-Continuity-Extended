@@ -288,7 +288,7 @@ function acknowledgedSnapshot(project, operation, revision) {
 
 const protectedTimelineFields = ["family", "render", "assets", "subjects", "sound", "storyboard"];
 const protectedCardFields = ["kind", "filename", "refs", "references", "assets", "subjects",
-  "use_assets", "continue", "continue_audio", "continue_from", "merge", "seam_pin"];
+  "use_assets", "continue", "continue_audio", "continue_from", "merge", "seam_pin", "aligned_guide", "guide_seam"];
 const isRecord = value => value && typeof value === "object" && !Array.isArray(value);
 const conflict = Symbol("project merge conflict");
 

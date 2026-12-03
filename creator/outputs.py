@@ -203,7 +203,7 @@ def relocated_video(relative, *, old_version=None):
 
 def _relocated_sheet(name, old_version):
     parts = name.split("/")
-    if len(parts) != 4 or "/".join(parts[:2]) != H3_SHEETS or not _SHEET_RUN.fullmatch(parts[2]):
+    if len(parts) != 4 or "/".join(parts[:2]) not in CHARACTER_SHELVES or not _SHEET_RUN.fullmatch(parts[2]):
         return None
     from .sheet_image_output import legacy_alias
 
@@ -240,7 +240,7 @@ def locate(relative, *, managed=False, old_version=None, project_store=None):
             return project_video_migration.historical(name, old_version=old_version, project_store=project_store,
                                                       evidence=evidence)
     try:
-        path = os.path.normpath(storage._safe(root, name))
+        path = os.path.normpath(existing_character_sheet_path(root, name) if managed else storage._safe(root, name))
     except storage.StorageError:
         return None
     if not managed and project_video_outputs.in_nested_project(path, root):
@@ -262,6 +262,16 @@ def locate(relative, *, managed=False, old_version=None, project_store=None):
 
         if output_migration.version(path) == old_version:
             return path
+    if not managed:
+        # Old saved references keep their original [output] scope after a run moves.
+        match = _LEGACY_LOCATION_FILE.fullmatch(name)
+        if match:
+            try:
+                moved = storage._safe(directory(), f"{H3_LOCATION_SHEETS}/{match[1]}")
+                if os.path.isfile(moved) and (old_version is None or output_migration.version(moved) == old_version):
+                    return moved
+            except (OSError, storage.StorageError):
+                return None
     if managed:
         from . import video_archive
 
@@ -315,6 +325,8 @@ def save_path(prefix, width, height):
         stable = prefix.split("/", 2)[:2]
         return folder, stem, counter, "/".join([*stable, subfolder.replace(os.sep, "/")]), prefix
     ensure_library()
+    if prefix.startswith(H3_LOCATION_SHEETS + "/"):
+        storage._safe(directory(), prefix)
     return folder_paths.get_save_image_path(prefix, directory(), width, height)
 
 # The shelves. All of them live under `continuity/` so the pack keeps one shelf
@@ -332,7 +344,37 @@ STILLS = "continuity/stills"
 MINIMAX_ROOT = "minimax_h3"
 H3_RENDERS = f"{MINIMAX_ROOT}/video_renders"
 H3_TAKES = f"{MINIMAX_ROOT}/video_takes"
-H3_SHEETS = f"{MINIMAX_ROOT}/sheets_image"
+H3_LOCATION_SHEETS = f"{MINIMAX_ROOT}/sheets_image_location"
+_LEGACY_LOCATION_FILE = re.compile(
+    r"continuity/location_sheets/([0-9a-f]{32}/(?:[a-z]+(?:-[a-z0-9]+)?_[0-9]{5,}_\.png|video_[0-9]{5,}_\.mp4))")
+H3_SHEETS = f"{MINIMAX_ROOT}/sheets_image_subject_object"
+PREVIOUS_H3_SHEETS = f"{MINIMAX_ROOT}/sheets_image"
+CHARACTER_SHELVES = (H3_SHEETS, PREVIOUS_H3_SHEETS)
+
+
+def other_character_sheet_path(relative):
+    """Same file under the other character-sheet shelf, never a sibling shelf."""
+    parts = relative.split("/")
+    shelf = "/".join(parts[:2])
+    if shelf not in CHARACTER_SHELVES or any(
+            not part or "\\" in part or part in {".", ".."} or part.endswith((" ", ".")) or ILLEGAL.search(part)
+            for part in parts[2:]):
+        return None
+    other = PREVIOUS_H3_SHEETS if shelf == H3_SHEETS else H3_SHEETS
+    return "/".join([other, *parts[2:]])
+
+
+def existing_character_sheet_path(root, relative):
+    """Prefer the exact spelling. A renamed shelf is an alias only inside the same root."""
+    path = storage._safe(root, relative)
+    alternate = other_character_sheet_path(relative)
+    if alternate is not None and not os.path.exists(path):
+        candidate = storage._safe(root, alternate)
+        if os.path.exists(candidate):
+            return candidate
+    return path
+
+
 IMAGE_SHELVES = {
     "h3image": "minimax_h3_image",
     "h3still": "minimax_h3_still",

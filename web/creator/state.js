@@ -17,6 +17,9 @@ import { parseDialogue } from "./dialogue.js";
 import { outputReference } from "./output-path.js";
 import { splitExplicitPrompt } from "./prompt-source.js";
 import { cleanBlockoutScene } from "./blockout-scene.js";
+import { cleanBfsSwapPreset, initializeBfsSwapPrompt, remapBfsSwapPreset,
+  resolvePendingBfsTarget, suspendBfsSwapPrompt, syncBfsGuidePrompt, withoutBfsGuideAlias, writeBfsSwapPrompt } from "./bfs-swap-card.js";
+export { bfsSwapRows } from "./bfs-swap-card.js";
 import { speechRangeData, normalizeSpeechRangeMap, transformSpeechRangeMap } from "./speech-ranges.js";
 import { CARD_GLOBAL_FIELDS, cardGlobalSpeechRanges, cardGlobalRefinements,
   effectiveCardGlobalLayer, rewriteCardGlobalLayers } from "./card-global-result-state.js";
@@ -140,6 +143,10 @@ function savedCardGlobals(segment) {
 function generationTimeline(data, timeline) {
   for (const [index, card] of (data.segments ?? []).entries()) {
     delete card.seam_preferences;
+    delete card.bfs_swap_preset;
+    if (card.take?.settings?.card) delete card.take.settings.card.bfs_swap_preset;
+    if (card.guide_seam && (!alignedGuideSeam(timeline, index) || card.guide_seam.mode !== "bfs" || activeAlignedGuide(card))) delete card.guide_seam;
+    if (!activeAlignedGuide(card) || pieceFamily(timeline) !== "h3") delete card.aligned_guide;
     if (card.global_overrides?.enabled !== true) { delete card.global_overrides; continue; }
     const owner = timeline.segments[index]?.global_overrides, speech = {};
     for (const field of CITING_FIELDS) {
@@ -197,7 +204,8 @@ function projectTimelineTranslations(timeline, out) {
 export function serializeTimelineForGeneration(timeline) {
   if (!hasTranslationProjection(timeline) && !(timeline.segments ?? []).some(hasTranslationProjection)) {
     const text = serializeTimeline(timeline, { blockout: false });
-    return (timeline.segments ?? []).some(card => card.seam_preferences || card.global_overrides)
+    return (timeline.segments ?? []).some(card => card.seam_preferences || card.global_overrides || card.aligned_guide
+      || card.guide_seam || card.bfs_swap_preset || card.take?.settings?.card?.bfs_swap_preset)
       ? JSON.stringify(generationTimeline(JSON.parse(text), timeline), null, 2) : text;
   }
   const out = projectTimelineTranslations(timeline, JSON.parse(serializeTimeline(timeline, { runtime: false, blockout: false })));
@@ -2218,6 +2226,7 @@ function serializeAssets(assets) {
       out.frame_source = { handle: source.handle, filename: source.filename };
     }
     out.reference_owner = castOnly(asset) ? "cast" : "project";
+    if (asset.guide_registration === true && asset.kind === "video") out.guide_registration = true;
     if (referenceRetentionMode(asset)) out.retention_mode = referenceRetentionMode(asset);
     for (const key of ["description", "usage_rules"]) {
       if (typeof asset[key] === "string" && asset[key].trim()) out[key] = asset[key];
@@ -2348,6 +2357,7 @@ export function promptSectionTexts(state) {
 
 function renameSectionCitations(state, rename) {
   const rewrite = value => renameCitations(value, rename);
+  if (state.bfs_swap_preset) state.bfs_swap_preset = remapBfsSwapPreset(state.bfs_swap_preset, rewrite);
   transformSpeechRangeMap(state, rewrite);
   transformSpeechRangeMap(state.refined, rewrite);
   rewriteCardGlobalLayers(state.global_overrides, rewrite);
@@ -2609,7 +2619,7 @@ export const TAKE_SETTING_FIELDS = [
   "auto_duration", "checkpoint", "screens", "face", "global_overrides", "continue", "continue_audio",
   "continue_from", "feather", "feather_pin", "seam_restore", "seam_handoff", "seam_clown_source",
   "seam_audio_handoff", "seam_audio_frames", "seam_join_match", "seam_diagnostics", "seam_preferences",
-  "geiru_keystone", "motion_fix", "storyboard", "storyboard_hold", "storyboard_carries",
+  "geiru_keystone", "motion_fix", "storyboard", "storyboard_hold", "storyboard_carries", "aligned_guide", "guide_seam", "bfs_swap_preset",
 ];
 
 /** Only card-owned settings, with stable identities for positional seam sources. */
@@ -2633,12 +2643,17 @@ export function parseTakeSettings(settings) {
       || !card || typeof card !== "object" || Array.isArray(card)
       || typeof card.prompt !== "string" || !Number.isFinite(card.duration_s) || card.duration_s <= 0
       || !Array.isArray(card.assets) || !Array.isArray(card.loras)) return null;
+  const fields = Object.fromEntries(TAKE_SETTING_FIELDS.filter(key => Object.hasOwn(card, key)).map(key => [key, card[key]]));
+  if (Object.hasOwn(fields, "bfs_swap_preset")) {
+    const preset = cleanBfsSwapPreset(fields.bfs_swap_preset);
+    if (preset) fields.bfs_swap_preset = preset; else delete fields.bfs_swap_preset;
+  }
   return JSON.parse(JSON.stringify({ version: 1, family: settings.family, source_index: settings.source_index,
     card_ids: settings.card_ids.map(id => typeof id === "string" && id ? id : null),
     previous_pass: typeof settings.previous_pass === "string" ? settings.previous_pass : null,
     shared_asset_handles: Array.isArray(settings.shared_asset_handles)
       ? [...new Set(settings.shared_asset_handles.filter(handle => typeof handle === "string"))] : [],
-    card: Object.fromEntries(TAKE_SETTING_FIELDS.filter(key => Object.hasOwn(card, key)).map(key => [key, card[key]])) }));
+    card: fields }));
 }
 
 // Recovery can restore a locked card's recorded seed without unlocking its take.
@@ -2876,6 +2891,12 @@ export function editedSince(timeline) {
     // Parsing a submission can migrate shared cast/reference defaults. Its
     // exact submitted stamp still proves the current inputs match that take.
     if (!take?.stamp || take.stamp === stamps[index] || take.submitted_stamp === stamps[index]) return;
+    if (activeAlignedGuide(segment)?.handle) {
+      submitted ??= JSON.parse(source);
+      const legacy = withoutBfsGuideAlias(submitted.segments[index], segment.bfs_swap_preset);
+      const oldStamp = submittedCardStamps({ ...submitted, segments: [legacy] })[0];
+      if (oldStamp === take.stamp || oldStamp === take.submitted_stamp) return;
+    }
     const translated = activeTranslationFields(segment, ["prompt", "summary", "retention_analysis"]);
     const standing = activeTranslationFields(timeline, CITING_FIELDS);
     if (translated.length > 1 || standing.length > 1) {
@@ -2957,19 +2978,47 @@ export function submittedCardStamps(data) {
   for (const card of blob.segments ?? []) stripOwner(card.assets);
   const { segments, extended_ui, project_id, hybrid_director_action,
     selected_render, selected_render_clips, retain_adopted_takes, ...piece } = blob;
-  const head = JSON.stringify(piece);
   const { prompt, soundscape, music, ...shared } = piece;
-  const headWithoutGlobals = JSON.stringify(shared);
+  const head = cardStampHead(piece), headWithoutGlobals = cardStampHead(shared);
   return (segments ?? []).map((card) => {
-    const { hold, take, card_id, ...rest } = card;
+    const { hold, take, card_id, bfs_swap_preset, ...rest } = card;
     if (rest.global_overrides?.enabled === true) {
       delete rest.soundscape;
       delete rest.music;
-      return hash(headWithoutGlobals + JSON.stringify(rest));
+      return hash(headWithoutGlobals(rest) + JSON.stringify(rest));
     }
     delete rest.global_overrides;
-    return hash(head + JSON.stringify(rest));
+    return hash(head(rest) + JSON.stringify(rest));
   });
+}
+
+// Registering a guide on the shelf must not invalidate unrelated adopted takes.
+// Ordinary (including pre-existing) shelf entries keep their historical stamp.
+function cardStampHead(piece) {
+  const added = new Map((piece.assets ?? []).filter(file => file.guide_registration === true).map(file => [file.handle, file]));
+  if (!added.size) {
+    const head = JSON.stringify(piece);
+    return () => head;
+  }
+  const catalog = piece.assets.filter(file => file.guide_registration !== true);
+  const scoped = { ...piece, assets:catalog };
+  if (!catalog.length) delete scoped.assets;
+  const base = JSON.stringify(scoped);
+  // Match both prose citations and typed links (e.g. cast, aspect and guide).
+  const handles = text => new Set([...text.matchAll(/(?:@|")([A-Za-z]+-\d+)(?![\w-])/g)].map(match => match[1]));
+  const shared = handles(base);
+  return card => {
+    const used = new Set([...shared, ...handles(JSON.stringify(card))]);
+    const included = new Set(catalog);
+    for (const name of used) {
+      const file = added.get(name);
+      if (!file) continue;
+      included.add(file);
+      for (const linked of handles(JSON.stringify(file))) used.add(linked);
+    }
+    if (included.size === catalog.length) return base;
+    return JSON.stringify({ ...piece, assets:piece.assets.filter(file => included.has(file)) });
+  };
 }
 
 /** FNV-1a, base 36. Not a checksum of anything anyone else reads — it only has
@@ -2991,6 +3040,259 @@ export function emptySegment() {
   // playing and a match cut that resets the sound are both ordinary.
   state.continue_audio = false;
   return state;
+}
+
+function cleanAlignedGuide(value) {
+  const asset = value?.asset;
+  if (asset?.kind !== "video" || typeof asset.filename !== "string" || !asset.filename.trim()) return null;
+  const trim = asset.trim;
+  return { enabled: value.enabled === true,
+    ...([0, 5, 39].includes(value.head_frames) ? { head_frames: value.head_frames } : {}), asset: {
+    kind: "video", filename: asset.filename,
+    ...(/^[A-Za-z]+-\d+$/.test(asset.handle ?? "") ? { handle: asset.handle } : {}),
+    ...(typeof asset.folder === "string" && asset.folder ? { folder: asset.folder } : {}),
+    ...(Number.isFinite(trim?.start) && trim.start >= 0 && Number.isFinite(trim.end) && trim.end > trim.start
+      ? { trim: { start: trim.start, end: trim.end } } : {}),
+    ...(asset.crop && typeof asset.crop === "object" && !Array.isArray(asset.crop) ? { crop: { ...asset.crop } } : {}),
+  } };
+}
+
+export const activeAlignedGuide = (card) => card?.aligned_guide?.enabled === true
+  ? card.aligned_guide.asset ?? null : null;
+
+// File identity includes its selected clip and framing, not its track/owner or
+// which picker supplied it. Normalize property order as well as absent trims.
+export function guideSourceKey(asset) {
+  const normalized = cleanAlignedGuide({asset})?.asset;
+  return normalized ? promotionSignature([normalized.filename, normalized.trim ?? null, normalized.crop ?? null]) : "";
+}
+
+function availableGuideReferences(piece, card) {
+  const pool = piece?.assets ?? card.pool ?? [];
+  const shadowed = hostHandles(card);
+  const counts = new Map();
+  for (const file of pool) for (const handle of assetHandles(file)) counts.set(handle, (counts.get(handle) ?? 0) + 1);
+  for (const item of [...piece?.subjects ?? card.cast ?? [], ...piece?.screens ?? []]) shadowed.add(item.handle);
+  return projectAssets(pool).filter(file => file.kind === "video" && !isRefMod(file)
+    && (!file.role || file.role === "reference")
+    && /^[A-Za-z]+-\d+$/.test(file.handle) && !shadowed.has(file.handle) && counts.get(file.handle) === 1);
+}
+
+function registeredGuideReference(piece, card, asset) {
+  const source = guideSourceKey(asset);
+  const matches = availableGuideReferences(piece, card).filter(file => guideSourceKey(file) === source);
+  return matches.find(file => file.handle === asset.handle) ?? matches[0];
+}
+
+export function getAlignedGuideTag(piece, card) {
+  const asset = activeAlignedGuide(card);
+  const handle = asset && registeredGuideReference(piece, card, asset)?.handle;
+  return handle ? "@" + handle : "";
+}
+
+function isBoundGuideReference(card, file) {
+  const guide = activeAlignedGuide(card);
+  return Boolean(guide?.handle && guide.handle === file.handle && file.kind === "video"
+    && guideSourceKey(guide) === guideSourceKey(file));
+}
+
+function registerGuideReference(piece, card, asset) {
+  const existing = registeredGuideReference(piece, card, asset);
+  if (existing) return existing.handle;
+  const handle = nextUnusedProjectHandle(piece, "ref");
+  (piece.assets ??= []).push({ handle, kind:"video", role:"reference", reference_owner:"project",
+    guide_registration:true, filename:asset.filename, track:"picture", ref_size:"max",
+    ...(asset.trim ? { trim:{...asset.trim} } : {}), ...(asset.crop ? { crop:{...asset.crop} } : {}) });
+  return handle;
+}
+
+export const GUIDE_HEAD_FRAMES = [0, 5, 22, 39];
+
+function cleanGuideSeam(value) {
+  if (typeof value?.source !== "string" || !value.source || !["normal", "bfs"].includes(value.mode)) return null;
+  return { source: value.source, mode: value.mode,
+    ...([0, 5, 39].includes(value.head_frames) && value.mode === "bfs" ? { head_frames: value.head_frames } : {}) };
+}
+
+function canUseGuideSeam(piece, index) {
+  const card = piece?.segments?.[index];
+  return card && pieceFamily(piece) === "h3" && !isClip(card) && !card.seam_pin
+    && !card.assets?.some(asset => asset.role === "first_frame") && !merged(card) && !merged(piece.segments[index + 1] ?? {})
+    && (!isSingle(piece) || piece.segments.length === 1);
+}
+
+export function guideSeamSource(piece, index) {
+  if (index < 1 || !canUseGuideSeam(piece, index)) return null;
+  const source = piece.segments[index - 1];
+  for (let position = index - 1; position >= 0; position--) {
+    const donor = piece.segments[position];
+    if (!canUseGuideSeam(piece, position)) break;
+    if (activeAlignedGuide(donor)) return source;
+    const choice = donor.guide_seam, prior = piece.segments[position - 1];
+    if (!prior?.card_id || choice?.mode !== "bfs" || choice.source !== prior.card_id) break;
+  }
+  return null;
+}
+
+/** The receiving card owns its choice. Ordinary seam preferences stay intact. */
+export function alignedGuideSeam(piece, index) {
+  if (!canUseGuideSeam(piece, index)) return null;
+  const card = piece.segments[index];
+  if (!activeAlignedGuide(card) && card.guide_seam?.mode !== "bfs") return null;
+  const source = guideSeamSource(piece, index);
+  const settings = activeAlignedGuide(card) ? card.aligned_guide : card.guide_seam;
+  if (!activeAlignedGuide(card) && !(source?.card_id && settings?.source === source.card_id && settings.mode === "bfs")) return null;
+  const count = GUIDE_HEAD_FRAMES.includes(settings.head_frames) ? settings.head_frames : 22;
+  if (!source) return { source: null, frames: 0, effectiveFrames: 0 };
+  // A BFS donor is a single generated pass. Its clean head is trimmed before
+  // delivery. A held take supplies only the footage inside its current trim.
+  const rules = rulesFor(pieceFamily(piece));
+  let available = framesForSeconds(segmentSeconds(source), rules);
+  if (isKept(source)) {
+    const length = clipSeconds(takeOn(source)) * rules.fps;
+    available = length % 1 === 0.5 ? 2 * Math.round(length / 2) : Math.round(length);
+  }
+  return { source, frames: count, effectiveFrames: guideWidthWithin(count, available) };
+}
+
+function guideWidthWithin(requested, available) {
+  return GUIDE_HEAD_FRAMES.findLast(width => width <= requested && width <= available) ?? 0;
+}
+
+/** The effective picture width also bounds the independent sound window. */
+export function pictureSeamFrames(piece, index, guide = alignedGuideSeam(piece, index)) {
+  const card = piece.segments[index];
+  return guide ? guide.effectiveFrames : card && continues(card) ? feather(card, piece) : 0;
+}
+
+/** Resolve the same scope used by the H3 compiler, including citable panels.
+ * A null entry is ambiguous. Never pick a thumbnail based on traversal order. */
+function swapFileIndex(roots) {
+  const byHandle = new Map();
+  for (const root of new Set(roots)) {
+    for (const file of [root, ...(root?.panels ?? [])]) {
+      if (file?.handle) byHandle.set(file.handle, byHandle.has(file.handle) ? null : { root, file });
+    }
+  }
+  return byHandle;
+}
+
+export function bfsSwapGalleryTargets(piece, card, isMissing = () => false) {
+  const local = card.assets ?? [], pool = piece?.assets ?? card.pool ?? [];
+  // A local attachment shadows a pool handle even when it is disabled or is a keyframe.
+  const localHandles = new Set(local.map(file => file.handle));
+  const files = [...local, ...pool.filter(file => !localHandles.has(file.handle))];
+  const active = swapFileIndex(files);
+  const inCast = piece ? swapFileIndex(castAssets(piece)) : active;
+  const members = piece?.subjects ?? card.cast ?? [];
+  const cast = [...members.filter(member => member.handle === "subject"), ...members.filter(member => member.handle !== "subject")];
+  const claims = new Set(cast.flatMap(subject => subject.from ?? []));
+  const castCounts = new Map();
+  for (const member of cast) castCounts.set(member.handle, (castCounts.get(member.handle) ?? 0) + 1);
+  const targets = new Map();
+  const photo = binding => binding && binding.root.kind === "image" && (!binding.root.role || binding.root.role === "reference")
+    && !isRefMod(binding.file) && typeof binding.file.filename === "string" && binding.file.filename.trim();
+  const available = binding => binding && binding.root.enabled !== false && binding.file.enabled !== false
+    && binding.file.filename && !isMissing(binding.file.filename) && !isMissing(binding.root.filename);
+  const sameFile = (a, b) => a && b && (a.file === b.file || a.file.filename === b.file.filename
+    && a.root.kind === b.root.kind && (a.root.role || "reference") === (b.root.role || "reference")
+    && ["x","y","w","h","turn","mirror"].every(key => thumbCrop(a.file)?.[key] === thumbCrop(b.file)?.[key]));
+  const add = (handle, kind, file, usable) => {
+    if (!handle || targets.has(handle)) return;
+    const filename = file?.filename || "";
+    targets.set(handle, { tag: `@${handle}`, kind, label: filename.split(/[\\/]/).at(-1) || `@${handle}`,
+      filename, crop: thumbCrop(file), unavailable: !usable });
+  };
+  const addImage = file => {
+    if (castOnly(file) || castCounts.has(file.handle) || !photo({ root: file, file })) return;
+    const binding = active.get(file.handle);
+    const resolves = binding?.file === file;
+    add(file.handle, "image", binding === null ? null : file, resolves && available(binding));
+  };
+  for (const file of local) if (!claims.has(file.handle)) addImage(file);
+  for (const member of cast) {
+    const appearance = (member.from ?? []).map(handle => inCast.get(handle)).filter(photo);
+    const portrait = appearance.find(binding => available(binding) && available(active.get(binding.file.handle))
+      && sameFile(binding, active.get(binding.file.handle)));
+    // A shadowed cast claim must not cause an unrelated local file to be used as this person's appearance.
+    const consistent = [...subjectFiles(member), ...replacesOf(member)].every(handle => {
+      const source = inCast.get(handle), use = active.get(handle);
+      return sameFile(source, use) && (use.root.enabled === false || !isMissing(use.file.filename));
+    });
+    const unique = !active.has(member.handle) && castCounts.get(member.handle) === 1;
+    add(member.handle, "cast", (portrait ?? appearance.find(available) ?? appearance[0])?.file, Boolean(portrait) && consistent && unique);
+  }
+  for (const file of files) addImage(file);
+  // Keep a project photo visible but disabled if this card shadows its tag with
+  // a video, private cast asset, or keyframe rather than a selectable photo.
+  for (const file of pool) if (localHandles.has(file.handle) && !targets.has(file.handle)) addImage(file);
+  return [...targets.values()];
+}
+
+export function bfsSwapTargets(piece, card) {
+  return bfsSwapGalleryTargets(piece, card).filter(item => !item.unavailable).map(({ tag, label }) => ({ tag, label }));
+}
+
+export function applyBfsSwapPreset(card, rows) {
+  if (!activeAlignedGuide(card) || isHeld(card) || isClip(card)) return null;
+  const text = writeBfsSwapPrompt(card, rows);
+  if (text === null) return null;
+  // Use the same per-field source override as the technique editor. Other
+  // refinements, translations and their restore data keep their own state.
+  if (refinedBody(card)) card.refined.technique_source_prompt = true;
+  if (card.translations?.prompt?.enabled) card.translations.prompt.enabled = false;
+  return text;
+}
+
+export function setAlignedGuide(card, enabled, asset = card.aligned_guide?.asset, piece = null) {
+  const next = cleanAlignedGuide({ enabled, asset, head_frames: card.aligned_guide?.head_frames });
+  if (!next || (next.enabled && isRefMod(next.asset))) return false;
+  const previousTag = card.aligned_guide?.asset?.handle ? "@" + card.aligned_guide.asset.handle : undefined;
+  if (!next.enabled && activeAlignedGuide(card) && !isClip(card)) suspendBfsSwapPrompt(card);
+  if (next.enabled && piece) next.asset.handle = registerGuideReference(piece, card, next.asset);
+  card.aligned_guide = next;
+  if (next.enabled && !isClip(card) && !isHeld(card)) {
+    initializeBfsSwapPrompt(card, bfsSwapTargets(piece, card), previousTag);
+  }
+  return true;
+}
+
+export function removeAlignedGuide(card) {
+  if (!card.aligned_guide?.asset) return false;
+  if (activeAlignedGuide(card)) suspendBfsSwapPrompt(card);
+  delete card.aligned_guide;
+  return true;
+}
+
+function syncRegisteredGuide(piece, card, replacement = null) {
+  const binding = card.aligned_guide;
+  const guide = binding?.asset;
+  if (!guide || isRefMod(guide)) return;
+  if (!guide.handle) {
+    if (binding.enabled) {
+      guide.handle = registerGuideReference(piece, card, guide);
+      if (!isHeld(card)) syncBfsGuidePrompt(card);
+    }
+    return;
+  }
+  const shelf = availableGuideReferences(piece, card)
+    .find(file => file.handle === guide.handle && (file === replacement || file.filename === guide.filename));
+  if (!shelf) {
+    removeAlignedGuide(card);
+    return;
+  }
+  if (guideSourceKey(guide) !== guideSourceKey(shelf)) {
+    const folder = shelf.folder ?? (shelf.filename === guide.filename ? guide.folder : undefined);
+    binding.asset = cleanAlignedGuide({ asset: { ...shelf, folder } }).asset;
+  }
+}
+
+/** An explicit shelf replacement may change files while retaining the tag. */
+export function updateAlignedGuideReference(piece, asset, previousFilename) {
+  for (const card of piece.segments ?? []) {
+    const guide = card.aligned_guide?.asset;
+    if (guide?.handle === asset.handle && guide.filename === previousFilename) syncRegisteredGuide(piece, card, asset);
+  }
 }
 
 /** A segment added behind another. A strip is usually one continuous piece, so
@@ -3462,9 +3764,11 @@ export function removeProjectAsset(piece, host, asset, cast = piece.subjects ?? 
       && scopedCast.some((subject) => subjectFiles(subject).some((handle) => names.has(handle)))) {
     if (asset.reference_owner === "cast") return false;
     asset.reference_owner = "cast";
+    if (host === piece && asset.kind === "video") updateAlignedGuideReference(piece, asset, asset.filename);
     return true;
   }
   host[key] = host[key].filter((entry) => entry !== asset);
+  if (host === piece && asset.kind === "video") updateAlignedGuideReference(piece, asset, asset.filename);
   const remaining = local ? host[key]
     : [...(piece.assets ?? piece.refs ?? []), ...(piece.segments?.length === 1
       ? piece.segments[0].assets ?? [] : [])];
@@ -3874,8 +4178,12 @@ export function syncTimelineReferenceContext(timeline) {
   const joined = scoped ? translatedPasses(timeline) : null;
   for (const segment of timeline.segments) {
     if (isClip(segment)) continue;
+    if (referenceFamily === "h3") syncRegisteredGuide(timeline, segment);
     Object.assign(segment, { pool, cast, referenceFamily, globalTexts,
       referenceTranslationScope: joined ? translationScope(timeline, segment, joined) : undefined });
+    if (segment.bfs_swap_preset?.pending && activeAlignedGuide(segment) && referenceFamily === "h3" && !isHeld(segment)) {
+      resolvePendingBfsTarget(segment, bfsSwapTargets(timeline, segment));
+    }
   }
 }
 
@@ -4035,7 +4343,8 @@ function syncCanvas(timeline, { collapseCast = true } = {}) {
       delete segment.seam_audio_handoff;
     }
     const audioFrames = Number(segment.seam_audio_frames);
-    if (!seamOptions || !segment.continue_audio || !segment.continue || feather(segment, timeline) <= 1
+    const pictureFrames = pictureSeamFrames(timeline, index);
+    if (!seamOptions || !segment.continue_audio || pictureFrames <= 1
         || !Number.isInteger(audioFrames) || audioFrames < 1 || audioFrames > 96) {
       delete segment.seam_audio_frames;
     } else segment.seam_audio_frames = audioFrames;
@@ -4043,7 +4352,7 @@ function syncCanvas(timeline, { collapseCast = true } = {}) {
         || !donor || isClip(donor) || segment.seam_join_match !== true) {
       delete segment.seam_join_match;
     }
-    if (!seamOptions || (!segment.continue && !segment.continue_audio) || segment.seam_diagnostics !== true) {
+    if (!seamOptions || (!pictureFrames && !segment.continue_audio) || segment.seam_diagnostics !== true) {
       delete segment.seam_diagnostics;
     }
     // The motion fix is a fact about a generated pass: not on footage, and
@@ -4073,7 +4382,7 @@ function syncCanvas(timeline, { collapseCast = true } = {}) {
   const seamRuns = seamPasses(timeline);
   for (const [position, pass] of seamRuns.entries()) {
     const segment = pass.segments[0];
-    if (!continues(segment) || isHeld(segment) || !segment.feather) continue;
+    if (!continues(segment) || isHeld(segment) || !segment.feather || alignedGuideSeam(timeline, pass.start)) continue;
     if (isClip(segment) && (!position || seamRuns[position - 1].clip)) continue;
     const max = isClip(segment)
       ? maxClipFeather(timeline, pass.start) : maxFeather(segment, timeline);
@@ -4413,6 +4722,13 @@ export function parseTimeline(raw, { collapseCast = true } = {}) {
         delete segment.models;
         delete segment.turbo;
         delete segment.guide;
+        const alignedGuide = cleanAlignedGuide(raw?.aligned_guide);
+        if (alignedGuide) segment.aligned_guide = alignedGuide;
+        const swapPreset = cleanBfsSwapPreset(raw?.bfs_swap_preset);
+        if (swapPreset) segment.bfs_swap_preset = swapPreset;
+        else delete segment.bfs_swap_preset;
+        const guideSeam = cleanGuideSeam(raw?.guide_seam);
+        if (guideSeam) segment.guide_seam = guideSeam;
         segment.continue = raw?.continue === true;
         segment.continue_audio = raw?.continue_audio === true;
         // Which pass this segment is generated in. A timeline saved as one pass
@@ -4655,6 +4971,12 @@ export function serializeTimeline(timeline, { runtime = true, blockout = true } 
         };
       }
       const out = serializeCommon(segment, pieceFamily(timeline));
+      const alignedGuide = cleanAlignedGuide(segment.aligned_guide);
+      if (alignedGuide) out.aligned_guide = alignedGuide;
+      const swapPreset = cleanBfsSwapPreset(segment.bfs_swap_preset);
+      if (swapPreset) out.bfs_swap_preset = swapPreset;
+      const guideSeam = cleanGuideSeam(segment.guide_seam);
+      if (guideSeam) out.guide_seam = guideSeam;
       const stagedScene = blockout ? cleanBlockoutScene(segment.blockout_scene) : null;
       if (stagedScene) out.blockout_scene = stagedScene;
       const overrides = savedCardGlobals(segment);
@@ -4704,11 +5026,12 @@ export function serializeTimeline(timeline, { runtime = true, blockout = true } 
           }
         }
         if (out.continue_audio && segment.seam_audio_handoff === "latent") out.seam_audio_handoff = "latent";
-        if (out.continue_audio && out.feather && seamAudioFrames(segment, timeline)) {
+        const pictureFrames = pictureSeamFrames(timeline, index);
+        if (out.continue_audio && pictureFrames > 1 && seamAudioFrames(segment, timeline)) {
           out.seam_audio_frames = seamAudioFrames(segment, timeline);
         }
         if (out.feather && segment.seam_join_match === true) out.seam_join_match = true;
-        if ((out.continue || out.continue_audio) && segment.seam_diagnostics === true) out.seam_diagnostics = true;
+        if ((pictureFrames || out.continue_audio) && segment.seam_diagnostics === true) out.seam_diagnostics = true;
       }
       // The card's motion fix, only when it is on: absent is off, which is the
       // default and what every blob written before the pass existed says.
@@ -4859,8 +5182,11 @@ export function passWindows(timeline) {
     // into it, which is paid for by the pass in front and is subtracted there.
     // Read here as well, they would take it off the strip twice.
     const pin = cleanSeamPin(head.seam_pin);
+    const guide = alignedGuideSeam(timeline, pass.start);
+    const sourceFrames = windows.at(-1)?.frames ?? 0;
+    const guideHead = guide ? guideWidthWithin(guide.frames, sourceFrames) : 0;
     const lead = pin ? pin.left_frames ?? 0
-      : index > 0 && continues(head) && feather(head, timeline) > 1 ? feather(head, timeline) : 0;
+      : !guide && index > 0 && continues(head) && feather(head, timeline) > 1 ? feather(head, timeline) : 0;
     // ...and the same at the far end, where a clip in front of the next pass
     // owns the blend: those frames are re-generated at *this* pass's tail.
     const after = all[index + 1]?.segments[0];
@@ -4868,7 +5194,7 @@ export function passWindows(timeline) {
       ? feather(after, timeline) : 0;
     const sampled = framesForSeconds(seconds, rules);
     windows.push({ at, frames: sampled - lead - tail,
-                   sampledAt: at - lead, sampled, clip: false });
+                   sampledAt: at - lead - guideHead, sampled: sampled + (guideHead ? guideHead + 12 : 0), clip: false });
     at += sampled - lead - tail;
   });
   return windows;
@@ -4924,7 +5250,7 @@ export function sampledFrames(timeline) {
     const head = pass.segments[0];
     const pin = cleanSeamPin(head.seam_pin);
     const overlap = pin ? pin.left_frames ?? 0
-      : index > 0 && continues(head) && feather(head, timeline) > 1 ? feather(head, timeline) : 0;
+      : !alignedGuideSeam(timeline, pass.start) && index > 0 && continues(head) && feather(head, timeline) > 1 ? feather(head, timeline) : 0;
     const after = all[index + 1]?.segments[0];
     const runs = pin ? pin.right_frames ?? 0 : after && isClip(after) && continues(after) && feather(after, timeline) > 1
       ? feather(after, timeline) : 0;
@@ -5121,6 +5447,7 @@ export const PRESTAGE_BASE_ROW = Object.fromEntries(
     widgetDefaults(IMAGE_FAMILY[arch], ["steps", "cfg", "sampler_name", "scheduler"])]));
 
 export const preStageSampling = stillPreStageSampling;
+export const preStageSeedMode = arch => preStageSampling(arch)?.seed_mode ?? "fixed";
 
 /** One-time migration of the exact video-still default. A newer authored row
  * can deliberately use those same values. Keep the marker on that row when
@@ -5132,7 +5459,7 @@ export function upgradePreStageSampling(arch, row) {
   const version = row.prestage_row_version;
   if (Number.isInteger(version) && version >= target) return row;
   return Object.entries(previous).every(([key, value]) => row[key] === value)
-    ? { ...row, ...policy.row } : row;
+    ? { ...row, ...(policy.row_upgrade.replacement ?? policy.row) } : row;
 }
 
 export function versionPreStageSampling(arch, row) {
@@ -5385,7 +5712,8 @@ export function emptyPreStage() {
     // for the sentence.
     refined: null,
     aspect: PRESTAGE_DEFAULT_ASPECT,
-    short_edge: PRESTAGE_DEFAULT_EDGE,
+    short_edge: PRESTAGE_MAX_EDGE,
+    use_max_edge: true,
     // {"filename", "denoise"} for img2img, or null.
     init: null,
     // [{handle, filename}] — the attached pictures, on the families that read
@@ -5581,7 +5909,8 @@ export function parsePreStage(raw) {
   try {
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === "object") {
-      const state = { ...emptyPreStage(), ...migratePreStage(parsed) };
+      const migrated = migratePreStage(parsed);
+      const state = { ...emptyPreStage(), ...migrated };
       normalizePromptSections(state);
       state.exact_image_sigmas = state.exact_image_sigmas !== false;
       if (!PRESTAGE_ARCHES.includes(state.arch)) state.arch = DEFAULT_STILL_ARCH;
@@ -5631,7 +5960,12 @@ export function parsePreStage(raw) {
       // The canvas slider is per arch: an edge outside this one's range
       // (a blob saved before the arch had a canvas of its own) lands on its
       // default rather than being clamped to an end of it.
-      state.short_edge = preStageEdgeFor(state.arch, state.short_edge);
+      const maximum = preStageCanvas(state.arch).max_short_edge;
+      const blank = Object.keys(migrated).every(key => ["version", "arch", "peer"].includes(key));
+      // Older authored blobs inherited the original shared edge when this field was omitted.
+      const fallback = blank || migrated.use_max_edge === true ? maximum : PRESTAGE_DEFAULT_EDGE;
+      state.short_edge = preStageEdgeFor(state.arch, migrated.short_edge ?? fallback);
+      state.use_max_edge = state.short_edge === maximum && (blank || migrated.use_max_edge === true);
       // The sampler row, on the same terms as the piece's — absent in every
       // blob saved before it moved off the widgets. See `sampling.py`.
       //
@@ -5694,8 +6028,24 @@ export function parsePreStage(raw) {
 
 /** The picture editor must reopen on its source, and the compiler must see
  *  the same window the chip shows. Applies to init, references and guides. */
+// Bind a camera view to the exact picture/framing it was composed against.
+export function preStageAngle(asset) {
+  const angle = asset?.camera_angle;
+  return angle?.source === asset?.filename && angle?.pose && typeof angle.pose === "object"
+    && promotionSignature(angle.crop ?? null) === promotionSignature(asset?.crop ?? null) ? angle : null;
+}
+
+/** The source of an applied H3 Image angle. A mask keeps its unprojected
+ *  edit source, and the compiler rejects multiple active angles. */
+export function preStageCameraSource(state) {
+  if (state?.arch !== "minimax" || preStageLiftedGuide(state)) return null;
+  const chosen = [state.init, ...(state.refs ?? [])].filter(preStageAngle);
+  return chosen.length === 1 ? chosen[0] : null;
+}
+
 function preStageFraming(asset) {
   return {
+    ...(preStageAngle(asset) ? { camera_angle: asset.camera_angle } : {}),
     ...(referenceRetentionMode(asset) ? { retention_mode: referenceRetentionMode(asset) } : {}),
     ...(["cast", "project"].includes(asset.reference_owner)
       ? { reference_owner: asset.reference_owner } : {}),
@@ -5739,12 +6089,14 @@ export function serializePreStage(state) {
   return JSON.stringify({
     version: 1,
     arch: state.arch,
+    ...(state.alternate_seed_mode ? { alternate_seed_mode: state.alternate_seed_mode } : {}),
     ...speechRangeData(state),
     ...serializePromptSections(state),
     prompt: state.prompt ?? "",
     ...serializeRefined(state.refined, { preserveBody: true }),
     aspect: state.aspect,
     short_edge: state.short_edge,
+    ...(state.use_max_edge && state.short_edge === preStageCanvas(state.arch).max_short_edge ? { use_max_edge: true } : {}),
     ...(state.init ? { init: { filename: state.init.filename, denoise: round2(state.init.denoise),
       ...preStageFraming(state.init) } } : {}),
     ...(state.refs.length ? { refs: state.refs.map((r) => ({
@@ -5856,11 +6208,19 @@ export function guessPreStageModels(models, byFolder) {
  *  promotes it to the init at denoise 1 and the aspect comes off it. Mirrored
  *  here so the aspect pill says "from image" for the same renders the compile
  *  resolves that way — see `compile_image.compile_prestage`. */
-export function preStageSource(state) {
-  if (state.init) return state.init.filename;
-  if (preStageEditsFirst(state)) return preStagePlainRefs(state)[0]?.filename ?? null;
-  return null;
+export function preStageSourceAsset(state) {
+  if (preStageMasks(state) && preStageLiftedGuide(state)) {
+    return preStagePlainRefs(state).find((ref) => ref.role !== "guide") ?? null;
+  }
+  const camera = preStageCameraSource(state);
+  if (state.init) return camera ?? state.init;
+  if (!preStageEditsFirst(state)) return null;
+  const lifted = preStageLiftedGuide(state);
+  const first = camera ?? preStagePlainRefs(state).find((ref) => ref !== lifted);
+  return first && !isRefMod(first) ? first : null;
 }
+
+export const preStageSource = (state) => preStageSourceAsset(state)?.filename ?? null;
 
 /** The attached pictures no cast member is built out of, in slot order — the
  *  ones an edit family changes. A member's picture is put after them and
@@ -5962,7 +6322,7 @@ export function preStageEditsFirst(state) {
   // picture edited whether or not the switch is — `h3image.still.compile_still`.
   const masked = preStageMasks(state) && preStageLiftedGuide(state);
   if (!preStageEditable(state) || !(state?.edit_first || masked) || state.init) return false;
-  return preStagePlainRefs(state).length > 0;
+  return Boolean(preStageCameraSource(state)) || preStagePlainRefs(state).some((ref) => ref !== masked);
 }
 
 /** The resolved image canvas, mirroring compile_image.resolve_canvas on the
@@ -6136,7 +6496,7 @@ export const claimsBoth = (entry, family = DEFAULT_VIDEO_FAMILY) =>
 export const derivedCheckpoint = (state, family = DEFAULT_VIDEO_FAMILY) => {
   if (!routing(family)) return null;
   const routed = routesOf(family);
-  return hasReferences(state) ? routed.reference : routed.plain;
+  return hasReferences(state) || (family === "h3" && activeAlignedGuide(state)) ? routed.reference : routed.plain;
 };
 
 /** Which checkpoint this state routes to, and so which LoRAs will apply.
@@ -6189,6 +6549,7 @@ export const canPinCheckpoint = (state, family = DEFAULT_VIDEO_FAMILY) =>
  *  frame generation into a reference one, and compile.py rejects an fl2va pin on
  *  that outright; clearing it here keeps the blob queueable. */
 export function normalizeCheckpoint(state, family = DEFAULT_VIDEO_FAMILY) {
+  if (family === "h3" && activeAlignedGuide(state)) return;
   if (!canPinCheckpoint(state, family)) state.checkpoint = "auto";
 }
 
@@ -6437,9 +6798,12 @@ export function seamProblem(timeline) {
     // Nothing in front of the first card, nothing conditioned on a clip, and
     // nothing to say about a card that is not being generated.
     if (!pass.start || isClip(head) || isHeld(head)) continue;
-    if (!head.continue && !head.continue_audio) continue;
-    const source = continueSource(head, pass.start);
-    if (here.has(source - 1)) continue;
+    const guide = alignedGuideSeam(timeline, pass.start);
+    const sources = [];
+    if (guide?.frames) sources.push(pass.start);
+    if ((!guide && head.continue) || head.continue_audio) sources.push(continueSource(head, pass.start));
+    const source = sources.find(number => !here.has(number - 1));
+    if (!source) continue;
     return t("Segment {card} continues from segment {source}, which is not in "
            + "this render — it is locked with nothing to play. Shoot segment "
            + "{source} first, or turn off the seam in front of segment {card} "
@@ -6621,7 +6985,7 @@ function citationBody(parsed, suppressAudio) {
   return body;
 }
 
-function cardCitationTexts(state, global_, overrides, local, piece) {
+function cardCitationTexts(state, global_, overrides, local, piece, guideHandle) {
   const citationSections = cardCitationSections(state.referenceFamily);
   state = referenceTranslationProjection(state, state.referenceTranslationScope);
   const authored = splitExplicitPrompt(state.prompt);
@@ -6663,6 +7027,17 @@ function cardCitationTexts(state, global_, overrides, local, piece) {
     if (citationSections.includes(name)) texts.push(local(text));
   }
   texts.push(...promptSectionTexts(global_).map(piece));
+  if (guideHandle) {
+    // The compiler resolves the visual guide citation to "the guide video".
+    // Speaker tokens and separately authored sound fields still refer to files.
+    const source = /\(S@[\w-]+(?:\s*,\s*@[\w-]+)*\)|@([A-Za-z]+-\d+)(?![\w-])/g;
+    for (let i = 0; i < texts.length; i++) {
+      texts[i] = String(texts[i] ?? "").replace(source, (token, handle) => handle === guideHandle ? "the guide video" : token);
+    }
+    for (const key of ["overall_soundscape", "non_diegetic_music"]) {
+      if (citationSections.includes(key)) texts.push(local(refined?.sections?.[key]), local(state.prompt_sections?.[key]), piece(global_.prompt_sections?.[key]));
+    }
+  }
   for (const field of ["soundscape", "music"]) {
     texts.push(overrides.enabled ? local(effectiveCardGlobalLayer(state.global_overrides, field).text)
       : state[field] ? local(state[field]) : piece(global_[field]));
@@ -6675,7 +7050,7 @@ function cardCitationTexts(state, global_, overrides, local, piece) {
  *  fields are inherited by a segment that writes none of its own. `own: true`
  *  drops the global parts — for telling a segment's own citation from one the
  *  global prompt put there. */
-function poolTexts(state, { own = false, pick = null, usage = true } = {}) {
+function poolTexts(state, { own = false, pick = null, usage = true, guideHandle = "" } = {}) {
   const global_ = (own ? null : state.globalTexts) ?? {};
   const overrides = cardGlobalOverrides(state);
   const local = (text) => pick ? resolveVariations(text ?? "", pick.seed, pick.card) : text ?? "";
@@ -6687,7 +7062,7 @@ function poolTexts(state, { own = false, pick = null, usage = true } = {}) {
     : [piece(withoutExpressionTechniques(global_.prompt)), state.soundscape ? local(state.soundscape) : piece(global_.soundscape),
       state.music ? local(state.music) : piece(global_.music)];
   const scoped = usesCitedCardReferences(state);
-  const texts = scoped ? cardCitationTexts(state, global_, overrides, local, piece)
+  const texts = scoped ? cardCitationTexts(state, global_, overrides, local, piece, guideHandle)
     : [local(state.prompt), ...globals, ...promptSectionTexts(global_).map(piece),
        ...promptSectionTexts(state).map(local)];
   const refined = state.refined;
@@ -7248,6 +7623,8 @@ export function renameSubjectCitations(hosts, from, to) {
   };
   for (const host of hosts ?? []) {
     if (!host) continue;
+    const preset = remapBfsSwapPreset(host.bfs_swap_preset, rewriteRange);
+    if (preset !== host.bfs_swap_preset) { host.bfs_swap_preset = preset; moved = true; }
     transformSpeechRangeMap(host, rewriteRange);
     transformSpeechRangeMap(host.refined, rewriteRange);
     for (const field of CITING_FIELDS) write(host, field);
@@ -7492,7 +7869,9 @@ export function citedPool(state, pick = null) {
 }
 
 function citedCardReferences(state, pick) {
-  const texts = poolTexts(state, { pick });
+  const guide = activeAlignedGuide(state);
+  const guideHandle = guide?.handle && state.pool.some(file => isBoundGuideReference(state, file)) ? guide.handle : "";
+  const texts = poolTexts(state, { pick, guideHandle });
   const wanted = citedHandles(texts);
   for (const subject of citedCast(state, pick)) {
     const asleep = subjectAsleep(subject, texts);
@@ -7517,10 +7896,15 @@ function citedCardReferences(state, pick) {
   }
   // A camera/edit/continuation clip or a soundtrack explicitly set to copy has
   // a timeline operation of its own, even when there is no prose about it.
-  for (const asset of state.assets) {
+  const structural = asset => {
     const use = takes(asset);
-    if (asset.role !== "reference" || (scopeKind(asset) === "video" && ["camera", "edit", "continue"].includes(use))
-        || (scopeKind(asset) === "audio" && use === "copy")) remember(asset);
+    return asset.role !== "reference" || (scopeKind(asset) === "video" && ["camera","edit","continue"].includes(use))
+      || (scopeKind(asset) === "audio" && use === "copy");
+  };
+  for (const asset of state.assets) if (structural(asset)) remember(asset);
+  if (guideHandle && citedHandles(poolTexts(state, {pick})).has(guideHandle)) {
+    const asset = byHandle.get(guideHandle);
+    if (structural(asset)) remember(asset);
   }
   for (const handle of wanted) {
     const asset = byHandle.get(handle);
@@ -7549,7 +7933,7 @@ export function poolCitedGlobally(timeline, asset, { authored = false } = {}) {
  *  "used in segments 2, 4" readout. */
 export function poolCitations(timeline, asset) {
   return timeline.segments
-    .map((segment, index) => (citedPool(segment).includes(asset) ? index + 1 : null))
+    .map((segment, index) => (isBoundGuideReference(segment, asset) || citedPool(segment).includes(asset) ? index + 1 : null))
     .filter((n) => n !== null);
 }
 
@@ -7637,7 +8021,7 @@ export function projectReferenceRenameProblem(timeline, asset, next) {
 }
 
 /** Avoid binding a newly allocated internal tag to a missing old citation. */
-function nextRelocatedHandle(timeline, role) {
+function nextUnusedProjectHandle(timeline, prefix) {
   const taken = poolHandles(timeline);
   for (const host of [timeline, ...(timeline.segments ?? [])]) {
     for (const handle of referenceUses(timeline, host)) taken.add(handle);
@@ -7646,13 +8030,17 @@ function nextRelocatedHandle(timeline, role) {
       ...Object.values(host.refined?.replaced ?? {}),
       ...Object.values(host.translations ?? {}).flatMap(record => [record?.text, record?.source]),
     ])) taken.add(handle);
+    for (const row of host.bfs_swap_preset?.rows ?? []) {
+      for (const handle of citedHandles([row.tag])) taken.add(handle);
+    }
     for (const subject of host.subjects ?? host.cast ?? []) {
+      taken.add(subject.handle);
       for (const handle of [...subjectFiles(subject), ...replacesOf(subject),
         ...Object.keys(subject.notes ?? {}), ...Object.keys(subject.triggers ?? {})]) taken.add(handle);
       for (const handle of citedHandles([subject.replaces_what])) taken.add(handle);
     }
   }
-  return nextIn(taken, role === "cast" ? "castref" : "refpanel");
+  return nextIn(taken, prefix);
 }
 
 /** Rename the project tag and, when needed, relocate the legacy internal tag
@@ -7662,7 +8050,7 @@ export function renameProjectReference(timeline, asset, next) {
   const { problem, relocation } = planProjectReferenceRename(timeline, asset, next);
   if (problem) return null;
   const names = new Map([[asset.handle, next]]);
-  if (relocation) names.set(relocation.file.handle, nextRelocatedHandle(timeline, relocation.role));
+  if (relocation) names.set(relocation.file.handle, nextUnusedProjectHandle(timeline, relocation.role === "cast" ? "castref" : "refpanel"));
   const touched = rewriteReferenceBindings(timeline, names);
   if (relocation) relocation.file.handle = names.get(relocation.file.handle);
   asset.handle = next;
@@ -7748,6 +8136,15 @@ export function rewriteReferenceBindings(timeline, names, { newOwner = false, ci
   const touched = new Set();
   for (const host of [timeline, ...(timeline.segments ?? [])]) {
     let changed = write(host, CITING_FIELDS);
+    const guide = host.aligned_guide?.asset;
+    if (guide?.handle && names.has(guide.handle)) {
+      const handle = names.get(guide.handle);
+      if (handle) update(guide, "handle", handle);
+      else updates.push(() => { delete guide.handle; });
+      changed = true;
+    }
+    const preset = remapBfsSwapPreset(host.bfs_swap_preset, cite, newOwner);
+    if (preset !== host.bfs_swap_preset) { update(host, "bfs_swap_preset", preset); changed = true; }
     const local = host.global_overrides;
     if (write(local, CITING_FIELDS)) { ranges(local); changed = true; }
     for (const field of CITING_FIELDS) {
@@ -8136,7 +8533,7 @@ function seamPasses(piece) {
     const head = pass.segments[0];
     const clip = isClip(head) ? head : isKept(head) ? takeOn(head) : null;
     const after = all[position + 1]?.segments[0];
-    const lead = !clip && position > 0 && continues(head) && feather(head, piece) > 1
+    const lead = !clip && position > 0 && !alignedGuideSeam(piece, pass.start) && continues(head) && feather(head, piece) > 1
       ? feather(head, piece) : 0;
     const tail = !clip && isClip(after) && continues(after) && feather(after, piece) > 1
       ? feather(after, piece) : 0;
@@ -8324,8 +8721,9 @@ export function storyboardSheet(piece, index) {
  *  says what its frames make it. Absent, this falls through to them. Mirrors
  *  `compile._derive_mode`, whose reference arm is H3's checkpoint split. */
 export function mode(state, piece) {
-  const modes = modesOf(pieceFamily(piece));
-  if (modes.reference && hasReferences(state)) return modes.reference;
+  const family = pieceFamily(piece);
+  const modes = modesOf(family);
+  if (modes.reference && (hasReferences(state) || (family === "h3" && activeAlignedGuide(state)))) return modes.reference;
   const first = frameAsset(state, "first_frame");
   const last = frameAsset(state, "last_frame");
   if (continues(state)) return last ? modes.opens_closes : modes.opens;

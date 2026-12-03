@@ -5,6 +5,16 @@ export const SHEET_VERSION = 1;
 export const IMAGE_SHEET_VERSION = 2;
 export const copySheet = (value) => JSON.parse(JSON.stringify(value));
 
+// PreStage keeps a separate set of weight slots for each image family.
+export function preStageSheetModels(state) {
+  const h3 = state?.models?.minimax;
+  const files = {};
+  for (const key of ["model", "clip", "vae"]) {
+    if (typeof h3?.[key] === "string" && h3[key].trim()) files[key] = h3[key].trim();
+  }
+  return files;
+}
+
 export function sheetState(properties) {
   const saved = properties.continuity_sheet;
   if (saved?.version === SHEET_VERSION && saved.sheet_data && typeof saved.sheet_data === "object"
@@ -112,11 +122,14 @@ export function sheetCastFile(file) {
 
 export function managedSheetUrl(value, files, base) {
   const legacy = sheetFile(value, base);
-  const subfolder = legacy && managedSheetFolder(legacy.subfolder);
+  const subfolder = legacy && managedSheetFolder(legacy.subfolder, legacy.continuity_output === true);
   if (!subfolder) return value;
   const file = files.find(item => item.continuity_output === true && item.filename === legacy.filename && item.subfolder === subfolder);
   if (!file) return value;
   const url = new URL(value, base);
+  if (!url.pathname.endsWith("/continuity/output/view")) {
+    url.pathname = url.pathname.slice(0, -"/view".length) + "/continuity/output/view";
+  }
   url.searchParams.set("subfolder", subfolder);
   url.searchParams.set("scope", "managed");
   return url.href;

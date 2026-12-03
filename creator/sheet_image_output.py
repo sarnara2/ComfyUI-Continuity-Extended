@@ -67,7 +67,9 @@ def _flat_filename(stem, old_filename):
 def _claim_stem(root, title):
     claims = Path(storage._safe(os.fspath(_index(root)), ".numbers"))
     shelf = Path(storage._safe(root, outputs.H3_SHEETS))
-    return claim_numbered_stem(shelf, claims, title, fallback="H3Sheet", file_suffix_pattern=r"(?:_[a-z0-9-]+)?\.png")
+    previous = Path(storage._safe(root, outputs.PREVIOUS_H3_SHEETS))
+    return claim_numbered_stem(shelf, claims, title, fallback="H3Sheet", file_suffix_pattern=r"(?:_[a-z0-9-]+)?\.png",
+                               previous_shelves=[previous])
 
 
 def _one_image(batch):
@@ -273,8 +275,12 @@ def _file_at(root, relative, filename):
     return Path(storage._safe(root, f"{relative}/{filename}"))
 
 
+def _existing_file(root, relative, filename):
+    return Path(outputs.existing_character_sheet_path(root, f"{relative}/{filename}"))
+
+
 def _verified_file(root, relative, row):
-    return _check_png(_file_at(root, relative, row["filename"]), row["sha256"])
+    return _check_png(_existing_file(root, relative, row["filename"]), row["sha256"])
 
 
 def _copy_png(source, destination):
@@ -359,7 +365,7 @@ def publish(name, sheet, *, faces=None, source=None, save_views=False, layout=DE
     root = outputs.directory()
     with _PUBLISH_LOCK:
         if (_finalize_pending(root, name) is not None
-                or _file_at(root, old_folder, _MANIFEST).exists()):
+                or _existing_file(root, old_folder, _MANIFEST).exists()):
             raise SheetError("This H3 Image sheet run is already saved.")
         index = _index(root)
         index.mkdir(parents=True, exist_ok=True)
@@ -399,7 +405,7 @@ def _registered(name):
         saved = _finalize_pending(root, name)
         relative = outputs.H3_SHEETS if saved is not None else old_folder
         if saved is None:
-            saved = _decoded_manifest(_file_at(root, old_folder, _MANIFEST), name, 1)
+            saved = _decoded_manifest(_existing_file(root, old_folder, _MANIFEST), name, 1)
     return relative, root, (saved or {}).get("files", []), (saved or {}).get("warning")
 
 
@@ -430,17 +436,17 @@ def _summary(path, name, version, root, relative, stamp):
 
 
 def _builder_summary(root, name, relative):
-    folder = Path(storage._safe(root, relative))
+    folder = Path(outputs.existing_character_sheet_path(root, relative))
     files = []
     for board in [None, *(child.name for child in sorted(folder.iterdir()) if builder_sheet._BOARD.fullmatch(child.name))]:
         slot = builder_sheet._managed_relative(name, board)
         try:
-            manifest = builder_sheet._json(Path(storage._safe(root, f"{slot}/{board or name}.json")))
+            manifest = builder_sheet._json(_existing_file(root, slot, f"{board or name}.json"))
             filename = manifest.get("sheetFile")
             if (manifest.get("schema") != 1 or manifest.get("run") != name or not builder_sheet._filename(filename)
                     or not _SHA256.fullmatch(str(manifest.get("sha256", "")))):
                 continue
-            if _file_at(root, slot, filename).is_file():
+            if _existing_file(root, slot, filename).is_file():
                 files.append({**builder_sheet._file_report(slot, manifest, board), "role": "sheet", "run": name})
         except (OSError, ValueError, TypeError):
             continue
@@ -456,8 +462,10 @@ def _library_sources(root):
             name = file.stem
             if file.suffix == ".json" and _RUN_NAME.fullmatch(name):
                 yield name, 2, outputs.H3_SHEETS
-    shelf = Path(storage._safe(root, outputs.H3_SHEETS))
-    if shelf.is_dir():
+    for relative in outputs.CHARACTER_SHELVES:
+        shelf = Path(storage._safe(root, relative))
+        if not shelf.is_dir():
+            continue
         for child in shelf.iterdir():
             if _RUN_NAME.fullmatch(child.name):
                 yield child.name, 1, _run_folder(child.name)
@@ -551,7 +559,7 @@ def library(*, query="", from_ms=None, until_ms=None, cursor=None, limit=24, sto
             if version == 0:
                 summary = _builder_summary(root, name, relative)
             else:
-                path = _index_file(root, name) if version == 2 else _file_at(root, relative, _MANIFEST)
+                path = _index_file(root, name) if version == 2 else _existing_file(root, relative, _MANIFEST)
                 stat = path.stat()
                 if not path.is_file() or stat.st_size > 1024 * 1024:
                     continue
@@ -560,10 +568,10 @@ def library(*, query="", from_ms=None, until_ms=None, cursor=None, limit=24, sto
                 continue
             record, variants = summary
             cover = record["cover"]
-            main = _file_at(root, cover["subfolder"], cover["filename"])
+            main = _existing_file(root, cover["subfolder"], cover["filename"])
             if not main.is_file():
                 for candidate in variants:
-                    main = _file_at(root, candidate["subfolder"], candidate["filename"])
+                    main = _existing_file(root, candidate["subfolder"], candidate["filename"])
                     if main.is_file():
                         cover = candidate
                         break
@@ -626,9 +634,14 @@ def _saved_sheet_use(store, paths):
         registry = storage.user_path(os.fspath(store.user_root / folders.FILE))
         selected = {}
         for name in paths:
-            path = Path(storage._safe(outputs.directory(), name))
+            root = outputs.directory()
+            path = Path(outputs.existing_character_sheet_path(root, name))
+            alternate = outputs.other_character_sheet_path(name)
             aliases = {media_removal._key(spelling) for spelling in (
                 name, name + outputs.MANAGED_SUFFIX, name + outputs.LEGACY_SUFFIX, os.fspath(path))}
+            if alternate:
+                aliases.update(media_removal._key(spelling) for spelling in
+                               (alternate, alternate + outputs.MANAGED_SUFFIX, storage._safe(root, alternate)))
             selected[name] = ("output", path, aliases, [])
         # Includes other project heads, crash backups, named versions, saved
         # workflows, cast presets, chat attachments and verified output aliases.
@@ -645,7 +658,7 @@ def delete_run(name, store, *, keep_files=False):
     root = outputs.directory()
     with projects._LOCK, _PUBLISH_LOCK:
         index = _index_file(root, name)
-        old_index = _file_at(root, old_folder, _MANIFEST)
+        old_index = _existing_file(root, old_folder, _MANIFEST)
         flat, old = _finalize_pending(root, name), _decoded_manifest(old_index, name, 1)
         records = [(outputs.H3_SHEETS, index, flat), (old_folder, old_index, old)]
         paths = []
@@ -722,7 +735,7 @@ def migrate_run(name, *, title=""):
 
     old_folder = _run_folder(name)
     root = outputs.directory()
-    old_manifest = _file_at(root, old_folder, _MANIFEST)
+    old_manifest = _existing_file(root, old_folder, _MANIFEST)
     with _PUBLISH_LOCK:
         flat = _finalize_pending(root, name)
         legacy = _decoded_manifest(old_manifest, name, 1)
@@ -760,6 +773,10 @@ def _registered_export(body):
     requested_folder = body.get("subfolder")
     if not isinstance(requested_folder, str):
         raise SheetError("Select a managed sheet PNG.")
+    if requested_folder == outputs.PREVIOUS_H3_SHEETS or requested_folder.startswith(outputs.PREVIOUS_H3_SHEETS + "/"):
+        requested_folder = outputs.other_character_sheet_path(requested_folder)
+        if requested_folder is None:
+            raise SheetError("Select a managed sheet PNG.")
     name = ((body.get("name") or body.get("run")) if requested_folder == outputs.H3_SHEETS
             else requested_folder.rsplit("/", 1)[-1])
     is_old = requested_folder == _run_folder(name)

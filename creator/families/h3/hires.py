@@ -106,6 +106,8 @@ class MiniMaxH3RefinePass(io.ComfyNode):
                 io.String.Input("custom_sigmas", default="", optional=True),
                 io.Latent.Input("resample_audio_from", optional=True,
                     tooltip="Seed Hunter final audio. The target conditioning provides supplied-sound locks."),
+                io.Latent.Input("guide_head_from", optional=True,
+                    tooltip="The previous take's protected video prefix at the refinement canvas."),
             ],
             outputs=[io.Latent.Output()],
         )
@@ -113,12 +115,19 @@ class MiniMaxH3RefinePass(io.ComfyNode):
     @classmethod
     def execute(cls, model, positive, negative, latent, width, height,
                 seed, steps, cfg, sampler_name, scheduler, denoise,
-                upscaler="", custom_sigmas="", resample_audio_from=None) -> io.NodeOutput:
+                upscaler="", custom_sigmas="", resample_audio_from=None, guide_head_from=None) -> io.NodeOutput:
         samples = latent["samples"]
         if not samples.is_nested:
             raise ValueError("expected MiniMax H3's AV latent — a (video, audio) pair")
         video, audio = samples.unbind()
         video = upscale_video_latent(video, width, height, upscaler)
+        video_mask = torch.ones_like(video, dtype=torch.float32)
+        if guide_head_from is not None:
+            target_video = guide_head_from["samples"].unbind()[0].to(video)
+            video_mask = guide_head_from["noise_mask"].unbind()[0].to(device=video.device, dtype=torch.float32)
+            if target_video.shape != video.shape or video_mask.shape != video.shape:
+                raise ValueError("The guided seam prefix does not match the refinement canvas.")
+            video = torch.where(video_mask == 0, target_video, video)
 
         generator = torch.manual_seed(seed)
         noise_video = torch.randn(
@@ -142,8 +151,7 @@ class MiniMaxH3RefinePass(io.ComfyNode):
                 # pinned positions even when its protection spans only part of a clip.
                 audio = torch.where(audio_mask == 0, target_audio, audio)
         noise = comfy.nested_tensor.NestedTensor((noise_video, noise_audio))
-        mask = comfy.nested_tensor.NestedTensor(
-            (torch.ones_like(video, dtype=torch.float32), audio_mask))
+        mask = comfy.nested_tensor.NestedTensor((video_mask, audio_mask))
 
         refined = sigma_node.sample(
             model, noise, steps, cfg, sampler_name, scheduler,

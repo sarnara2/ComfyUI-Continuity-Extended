@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 
+from ...compile import aligned_guide_prose, aligned_guide_tag
 from ...prompt_techniques import canonicalize_prompt_inputs
 from . import contextir, subjects
 
@@ -14,6 +15,8 @@ def repair_request(source):
     however: rebind only those citations on this temporary conditioning copy.
     Ordinary references, saved source text and asset identities are untouched.
     """
+    if aligned_guide_tag(source):
+        source = {**aligned_guide_prose(canonicalize_prompt_inputs(source)), "_bfs_repair_prose": True}
     bindings = {}
     for asset in source.get("assets") or []:
         if not isinstance(asset, dict):
@@ -27,6 +30,7 @@ def repair_request(source):
     # compiler projection cannot put the removed citations back into the prompt.
     request = deepcopy(canonicalize_prompt_inputs(source) if bindings else source)
     request.pop("face", None)
+    request.pop("aligned_guide", None)
     if "assets" in request:
         request["assets"] = [asset for asset in request.get("assets") or []
                              if isinstance(asset, dict) and asset.get("role") == "reference"]

@@ -98,6 +98,7 @@ export function svg(paths, size = 22, box = "0 0 24 24") {
 }
 
 export const ICONS = {
+  locationPin: `<path d="M19.5 9.7c0 5.1-7.5 11.5-7.5 11.5S4.5 14.8 4.5 9.7a7.5 7.5 0 1 1 15 0z"/><circle cx="12" cy="9.7" r="2.6"/>`,
   image: `<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>`,
   video: `<rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10.5L22 7v10l-6-3.5z"/>`,
   cube: `<path d="M12 2.6l8.4 4.85v9.1L12 21.4l-8.4-4.85v-9.1z"/><path d="M12 12.15L3.6 7.45M12 12.15l8.4-4.7M12 12.15v9.25"/>`,

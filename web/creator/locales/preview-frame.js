@@ -1,5 +1,14 @@
 export const ko = {
-  "Edit this frame in PreStage": "프리스테이지에서 프레임 편집",
+  "Extract and edit frame": "프레임 추출 편집",
+  "Captured frame": "추출한 프레임",
+  "Location sheet": "장소 시트",
+  "PreStage H3 Image": "프리스테이지 H3 Image",
+  "Reference photo": "참조 사진",
+  "Source location photo": "원본 장소 사진",
+  "Initial image": "초기 이미지",
+  "Replace the sheet reference photo?": "시트 작업실의 참조 사진을 교체할까요?",
+  "Replace the location source photo?": "장소 시트의 원본 장소 사진을 교체할까요?",
+  "Wait for the current PreStage job to finish.": "진행 중인 프리스테이지 작업이 끝난 뒤 다시 시도하세요.",
   "Replace the PreStage init image?": "프리스테이지 초기 이미지를 교체할까요?",
   "Use this frame without the current mask?": "기존 마스크를 해제하고 이 프레임을 사용할까요?",
   "The captured frame will become the MiniMax H3 Image init image.": "현재 프레임을 MiniMax H3 Image의 초기 이미지로 지정합니다.",
@@ -9,7 +18,16 @@ export const ko = {
 };
 
 export const ja = {
-  "Edit this frame in PreStage": "このフレームをプレステージで編集",
+  "Extract and edit frame": "フレームを抽出して編集",
+  "Captured frame": "抽出したフレーム",
+  "Location sheet": "場所のシート",
+  "PreStage H3 Image": "プレステージ H3 Image",
+  "Reference photo": "参照写真",
+  "Source location photo": "元の場所の写真",
+  "Initial image": "初期画像",
+  "Replace the sheet reference photo?": "シート作業室の参照写真を置き換えますか？",
+  "Replace the location source photo?": "場所のシートの元写真を置き換えますか？",
+  "Wait for the current PreStage job to finish.": "プレステージの実行が完了してから再試行してください。",
   "Replace the PreStage init image?": "プレステージの初期画像を置き換えますか？",
   "Use this frame without the current mask?": "現在のマスクを外してこのフレームを使いますか？",
   "The captured frame will become the MiniMax H3 Image init image.": "現在のフレームを MiniMax H3 Image の初期画像に設定します。",
@@ -19,7 +37,16 @@ export const ja = {
 };
 
 export const zh = {
-  "Edit this frame in PreStage": "在预备阶段编辑此帧",
+  "Extract and edit frame": "提取并编辑此帧",
+  "Captured frame": "已提取的帧",
+  "Location sheet": "场景设定图",
+  "PreStage H3 Image": "预备阶段 H3 Image",
+  "Reference photo": "参考照片",
+  "Source location photo": "原始场景照片",
+  "Initial image": "初始图像",
+  "Replace the sheet reference photo?": "要替换设定图工作室中的参考照片吗？",
+  "Replace the location source photo?": "要替换场景设定图的原始照片吗？",
+  "Wait for the current PreStage job to finish.": "请等待当前预备阶段任务完成后再试。",
   "Replace the PreStage init image?": "替换预备阶段的初始图像？",
   "Use this frame without the current mask?": "移除当前遮罩并使用此帧？",
   "The captured frame will become the MiniMax H3 Image init image.": "将当前帧设为 MiniMax H3 Image 的初始图像。",

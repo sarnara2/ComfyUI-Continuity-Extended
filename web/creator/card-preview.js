@@ -169,6 +169,7 @@ export function createCardPreview(source, {
   const mute = el("button", { class: "mmc-card-preview-mute", type: "button",
     disabled: source.hasAudio === false, "aria-expanded": "false", "aria-haspopup": "true" });
   const handoff = onUseFrame && frameHandoffButton({
+    surface: () => stage,
     capture: current => controller.captureFrame(current), send: onUseFrame,
     isCurrent: () => !destroyed && !suspended && !failed,
     onError: message => { status.textContent = message; status.hidden = false; },

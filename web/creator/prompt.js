@@ -442,6 +442,7 @@ export class PromptBox {
     if (hooks.citationOnly) hooks = {
       citationOnly: true, readOnly: hooks.readOnly, personalPrompts: hooks.personalPrompts, singleLine: hooks.singleLine,
       getState: hooks.getState, getCast: hooks.getCast, getPool: hooks.getPool,
+      personalPromptMode: hooks.personalPromptMode, personalPromptPiece: hooks.personalPromptPiece,
       getScreens: hooks.getScreens, attachedLabel: hooks.attachedLabel,
       referenceCategoryLabel: hooks.referenceCategoryLabel,
       finalCatalog: hooks.finalCatalog,

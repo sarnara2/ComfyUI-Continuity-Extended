@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 import types
 import unittest
+from unittest.mock import patch
 
 import layout
 
@@ -168,6 +169,29 @@ class RoutingPreview(unittest.TestCase):
         self.assertTrue(hasattr(routes.compiled_prompt, "__wrapped__"))
         self.assertEqual(handler({"creator_data": {}}, {"Origin": "https://elsewhere.invalid"})[0], 403)
         self.assertEqual(handler({"creator_data": None})[0], 400)
+
+    def test_preview_checks_bfs_with_request_owner_without_affecting_slot_count(self):
+        scope = routes.outputs.project_video_outputs
+        project = object()
+        guide = {"enabled": True, "asset": {"kind": "video", "filename": "fixture.mp4"}}
+        data = piece([card("one", aligned_guide=guide)])
+        before = deepcopy(data)
+        error = "The BFS guide video is unavailable. Restore the file or select another video."
+
+        def missing(asset):
+            self.assertEqual(asset.filename, "fixture.mp4")
+            self.assertIs(scope.store(), project)
+            raise ValueError(error)
+
+        with patch.object(scope.projects, "for_request", return_value=project), \
+             patch.object(routes.media, "check_aligned_guide", side_effect=missing, create=True) as check:
+            status, result = handler({"creator_data": data, "reference_capacity": True})
+            self.assertEqual((status, result["passes"]), (200, [{"index": 0}]))
+            check.assert_not_called()
+            status, result = handler({"creator_data": data})
+            self.assertEqual((status, result["problem"]), (200, error))
+            check.assert_called_once()
+        self.assertEqual(data, before)
 
     def test_frontend_effective_targets_match_rendered_checkpoints(self):
         cases = [piece([card("one"), card("two", reference=True, merge=merged)], route)

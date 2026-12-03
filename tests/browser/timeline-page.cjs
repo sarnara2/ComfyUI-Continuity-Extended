@@ -46,6 +46,7 @@ async function withTimelinePage(run, { nativeScrollbars = false, headerVisibilit
       assert.ok(file.startsWith(web + path.sep) && file.endsWith(".js"), file);
       let code = fs.readFileSync(file, "utf8");
       if (path.basename(file) === "timeline.js") code = code.replace(/^class Timeline \{/m, "export class Timeline {");
+      if (path.basename(file) === "fullscreen.js") code = code.replace(/^class Fullscreen \{/m, "export class Fullscreen {");
       return send(code);
     });
     await page.goto("https://seam.test/");

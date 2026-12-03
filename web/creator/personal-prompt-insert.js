@@ -1,6 +1,8 @@
 import { el } from "./dom.js";
 import { t } from "./i18n.js";
+import { libraryLabel } from "./personal-prompt-library-labels.js";
 import { serializeTechnique, unwrapTechniques } from "./technique-syntax.js";
+import { rememberBfsTextInsertion } from "./bfs-swap-card.js";
 
 export const PERSONAL_PROMPT_CHIP = "personal-prompt/";
 
@@ -19,7 +21,7 @@ export function mayInsertPersonalPrompt(box) {
 
 export function personalPromptButton(boxForField, { limit = Infinity, disabled = false,
   capture = box => box.captureInsertion() } = {}) {
-  const label = t("Insert personal prompt");
+  const label = t("Insert personal prompt") + " · " + libraryLabel("Replacement composer");
   let opening = false;
   return el("button", { type: "button", class: "mmc-pill mmc-personal-prompt-launch", text: "Aa",
     title: label, "aria-label": label, "aria-haspopup": "dialog", "aria-expanded": "false", disabled,
@@ -37,9 +39,13 @@ export function personalPromptButton(boxForField, { limit = Infinity, disabled =
       opening = true;
       launcher.setAttribute("aria-expanded", "true");
       try {
-        const { openPersonalPromptLibrary } = await import("./personal-prompt-library.js");
+        const [{ openPersonalPromptLibrary }, { personalPromptContext }] = await Promise.all([
+          import("./personal-prompt-library.js"), import("./personal-prompt-context.js"),
+        ]);
         if (!current()) { reset(); return; }
-        openPersonalPromptLibrary({ onClose: reset, onInsert: ({ mode, entry }) => {
+        const { swapContext, signature } = personalPromptContext(box);
+        const isInsertionCurrent = () => current() && personalPromptContext(box).signature === signature;
+        openPersonalPromptLibrary({ swapContext, isInsertionCurrent, onClose: reset, onInsert: ({ mode, entry }) => {
           if (!current()) throw Error(t("This prompt changed. Open the library again."));
           const prompt = unwrapTechniques(entry.prompt);
           if (!prompt.trim()) return false;
@@ -49,6 +55,7 @@ export function personalPromptButton(boxForField, { limit = Infinity, disabled =
           if (limit !== Infinity && Array.from(unwrapTechniques(after)).length > limit) {
             throw Error(t("This field allows up to {count} characters.", { count: limit }));
           }
+          if (mode === "text" && entry.id === "swap-composer") rememberBfsTextInsertion(owner, authored);
           box.replaceRange(spot, authored);
           if (mode === "chip" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
             const chip = [...box.root.querySelectorAll(".mmc-technique-chip")].find(node => node.dataset.say === authored);

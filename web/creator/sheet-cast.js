@@ -1,7 +1,7 @@
 import * as P from "./presets.js";
 import * as S from "./state.js";
 import { st } from "./sheet-locales.js";
-import { parseMediaPath } from "./output-path.js";
+import { isSheetOutputFolder, parseMediaPath } from "./output-path.js";
 
 export function sheetCastChoices(timeline) {
   if (!timeline) return [];
@@ -21,8 +21,7 @@ export function sheetCastFiles(files) {
     const locator = parseMediaPath(filename);
     const path = locator.type === "output" ? locator.path : "";
     const parts = path.split("/");
-    const isSheet = parts[0] === "minimax_sheets" ? parts.length >= 3
-      : parts[0] === "minimax_h3" && parts[1] === "sheets_image" && (parts.length >= 4 || parts.length === 3 && locator.managed);
+    const isSheet = isSheetOutputFolder(parts.slice(0, -1).join("/"), { managed: locator.managed });
     if (!isSheet || !/\.png$/i.test(path)
       || parts.some((part) => !part || part === "." || part === ".." || /[:\x00-\x1f]/.test(part))) {
       throw new Error(st("Only generated sheet images can be added here."));

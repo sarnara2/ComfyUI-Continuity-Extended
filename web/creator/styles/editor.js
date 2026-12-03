@@ -12,6 +12,74 @@ export const css = `
   stroke-linecap: round; stroke-linejoin: round;
 }
 
+.mmc-aligned-guide-controls {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-inline-size: 0; max-inline-size: 100%;
+}
+.mmc-pill.mmc-aligned-guide-active {
+  display: inline-flex; gap: 5px; max-inline-size: 100%; min-inline-size: 0;
+  color: var(--mmc-accent); border-color: color-mix(in srgb, var(--mmc-accent) 42%, var(--mmc-line));
+}
+.mmc-aligned-guide-active > svg { flex: none; }
+.mmc-aligned-guide-active > span { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+.mmc-guide-binding { display:inline-flex; align-items:stretch; min-width:0; max-width:100%; }
+.mmc-guide-binding > .mmc-aligned-guide-active { border-start-end-radius:0; border-end-end-radius:0; }
+.mmc-guide-binding > button.mmc-guide-remove {
+  position:relative; flex:none; margin:0; min-width:22px; padding:0 4px; justify-content:center;
+  color:var(--mmc-accent); border-inline-start:0; border-start-start-radius:0; border-end-start-radius:0;
+}
+.mmc-guide-binding > button.mmc-guide-remove.armed { background:var(--mmc-bad, #d44); color:#fff; border-color:var(--mmc-bad, #d44); }
+.mmc-guide-remove > span:last-child { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.mmc-overlay.mmc-aligned-guide-overlay { padding: clamp(8px, 2.5vmin, 22px); overflow-y: auto; }
+.mmc-modal.mmc-aligned-guide-dialog {
+  width: min(520px, 100%); height: auto; flex: none; border-radius: 16px;
+  margin: auto; font-size: calc(13px * var(--mmc-type));
+}
+.mmc-aligned-guide-dialog .mmc-modal-head { gap: 8px; padding: 13px 16px; }
+.mmc-aligned-guide-dialog .mmc-modal-head svg { flex: none; color: var(--mmc-accent); }
+.mmc-aligned-guide-copy { display: grid; gap: 9px; padding: 13px 16px; }
+.mmc-aligned-guide-copy p { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
+.mmc-aligned-guide-recommended { color: var(--mmc-accent); font-weight: 600; }
+.mmc-aligned-guide-source {
+  display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); align-items: center; gap: 6px;
+  padding: 8px 10px; background: var(--mmc-surface); border: 1px solid var(--mmc-line); border-radius: 9px;
+}
+.mmc-aligned-guide-file { grid-column: 1 / -1; min-inline-size: 0; overflow-wrap: anywhere; color: var(--mmc-dim); }
+.mmc-aligned-guide-source button[aria-expanded="true"] { color: var(--mmc-accent); }
+.mmc-aligned-guide-dialog .mmc-modal-foot {
+  position: static; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px;
+  padding: 9px 16px; border: 0; border-top: 1px solid var(--mmc-line); border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.mmc-pill.mmc-aligned-guide-confirm:not(:disabled) {
+  background: var(--mmc-accent); border-color: var(--mmc-accent); color: var(--mmc-bg); font-weight: 600;
+}
+.mmc-pill.mmc-aligned-guide-confirm:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--mmc-accent) 86%, var(--mmc-strong));
+}
+@media (max-height: 570px) {
+  .mmc-overlay.mmc-aligned-guide-overlay { padding: 6px; }
+  .mmc-aligned-guide-overlay .mmc-modal-head { padding: 6px 12px; }
+  .mmc-aligned-guide-overlay .mmc-aligned-guide-copy { gap: 4px; padding: 6px 12px; }
+  .mmc-aligned-guide-overlay .mmc-aligned-guide-copy p { line-height: 1.35; }
+  .mmc-aligned-guide-overlay .mmc-aligned-guide-source {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 5px 7px;
+  }
+  .mmc-aligned-guide-overlay .mmc-aligned-guide-source > .mmc-pill {
+    justify-content: center; white-space: normal; text-align: center;
+  }
+  .mmc-aligned-guide-overlay .mmc-aligned-guide-file {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .mmc-aligned-guide-overlay .mmc-modal-foot { padding: 4px 12px; }
+  .mmc-aligned-guide-overlay :is(.mmc-aligned-guide-source, .mmc-modal-foot) > .mmc-pill {
+    min-height: 32px; padding-block: 4px;
+  }
+}
+@media (max-height: 400px) {
+  .mmc-overlay.mmc-aligned-guide-overlay { padding-block: 2px; }
+  .mmc-aligned-guide-overlay .mmc-aligned-guide-copy { padding-block: 4px; }
+}
+
 /* Two clusters: generation tools left, the machine's pair (Gallery, Settings)
    at the far edge. space-between does the split; on a node too narrow for both,
    the right cluster wraps under and keeps its edge. */
@@ -371,6 +439,9 @@ button.mmc-asset-owner:hover, button.mmc-asset-owner:focus-visible {
    instead. Without this the rewrite's textareas were the give in the chain. */
 .mmc-well > * { flex-shrink: 0; }
 .mmc-panel-corner { position: absolute; top: 10px; right: 10px; z-index: 1; }
+.mmc-panel:has(> .mmc-panel-corner:not(:empty)):not(.mmc-fs *) > .mmc-well > .mmc-prompt-fold > .mmc-personal-prompt-field-tools {
+  padding-right: 36px;
+}
 .mmc-expand {
   display: flex; align-items: center; justify-content: center;
   width: 26px; height: 26px; padding: 0; border-radius: 8px; cursor: pointer;

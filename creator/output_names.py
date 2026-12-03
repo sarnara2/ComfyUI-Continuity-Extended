@@ -24,7 +24,7 @@ def safe_output_title(title, fallback):
     return title or fallback
 
 
-def claim_numbered_stem(shelf, claims, title, *, fallback, file_suffix_pattern):
+def claim_numbered_stem(shelf, claims, title, *, fallback, file_suffix_pattern, previous_shelves=()):
     """Reserve the next number for a title, even across simultaneous processes."""
     shelf, claims = Path(shelf), Path(claims)
     shelf.mkdir(parents=True, exist_ok=True)
@@ -32,8 +32,9 @@ def claim_numbered_stem(shelf, claims, title, *, fallback, file_suffix_pattern):
     base = safe_output_title(title, fallback)
     key = base.casefold()
     identity = sha256(key.encode("utf-8")).hexdigest()
-    patterns = ((claims, re.compile(rf"{identity}_(\d{{3,}})\Z")),
-                (shelf, re.compile(rf"{re.escape(key)}_(\d{{3,}}){file_suffix_pattern}\Z")))
+    filename = re.compile(rf"{re.escape(key)}_(\d{{3,}}){file_suffix_pattern}\Z")
+    patterns = [(claims, re.compile(rf"{identity}_(\d{{3,}})\Z")), (shelf, filename)]
+    patterns.extend((directory, filename) for directory in previous_shelves if directory.is_dir())
     counters = (int(match[1]) for directory, pattern in patterns for entry in directory.iterdir()
                 if (match := pattern.fullmatch(unicodedata.normalize("NFC", entry.name).casefold())))
     counter = max(counters, default=0) + 1

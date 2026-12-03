@@ -12,7 +12,7 @@ import { clearRuntimePrompts } from "./creator/prompt-overrides.js";
 import { TimelineBody } from "./creator/timeline.js";
 import { PreStageBody } from "./creator/prestage.js";
 import { Satellite } from "./creator/satellite.js";
-import { adopted, SAMPLING_WIDGETS } from "./creator/sampling.js";
+import { adopted, freshSeedWidgets, SAMPLING_WIDGETS } from "./creator/sampling.js";
 import { rememberQueuedSeeds } from "./creator/seedmemory.js";
 import { watchSubmittedPrompts } from "./creator/queue.js";
 import { primeSettings, settingsPrimed } from "./creator/api.js";
@@ -26,7 +26,7 @@ import { addSheetToCast, sheetCastChoices } from "./creator/sheet-cast.js";
 import { st } from "./creator/sheet-locales.js";
 import { captureTranslationData, restoreTranslationData, TRANSLATION_PROPERTY } from "./creator/translation-state.js";
 import { capturePreStageSnapshot, freshPreStageState, restorePreStageSnapshot } from "./creator/prestage-snapshot.js";
-import { hasProjectWork, captureSeedWidgets, restoreSeedWidgets, freshSeedWidgets } from "./creator/project-snapshot.js";
+import { hasProjectWork, captureSeedWidgets, restoreSeedWidgets } from "./creator/project-snapshot.js";
 import { listenForPoseJobs } from "./creator/forge/pose.js";
 
 const CREATOR = "MiniMaxH3Creator";
@@ -277,6 +277,7 @@ function togglePreStage(node) {
     if (!body) { requestAnimationFrame(claim); return; }
     const stashed = node.properties?.[STASH];
     if (stashed) restorePreStageSnapshot(spawned, stashed, node.id);
+    else if (initial) restoreSeedWidgets(body.samplingWidgets, { control_after_generate: S.preStageSeedMode(initial.arch) });
     body.state.peer = node.id;
     // commit serializes `body.state` back into the blob widget, so the restored
     // settings (peer id included) land there in one move.
@@ -289,6 +290,7 @@ function togglePreStage(node) {
             || spawned.mmcBody !== body || pendingPreStageSubmit(node) || capturePreStageSnapshot(spawned) !== pristine) return;
         const preferred = freshPreStageState();
         if (preferred.arch === body.state.arch) return;
+        restoreSeedWidgets(body.samplingWidgets, { control_after_generate: S.preStageSeedMode(preferred.arch) });
         body.setState({ ...preferred, peer: node.id });
         body.commit();
       };
@@ -382,7 +384,7 @@ function hideWidget(widget) {
  * Hide the stock sampler widgets and hand them back by name, for `samplingBar`
  * to re-draw. Shared by both nodes because both declare the same ones.
  */
-function collectSampling(node) {
+function collectSampling(node, seedMode = "fixed") {
   const widgets = {};
   for (const name of SAMPLING_WIDGETS) {
     const found = node.widgets?.find((w) => w.name === name);
@@ -397,30 +399,11 @@ function collectSampling(node) {
       hideWidget(linked);
     }
   }
-  // Fixed, not the frontend's "randomize". A render here is minutes and often a
-  // pass in a piece being tuned a line at a time, so a seed that moves on its
-  // own throws away the one variable you were holding still — and it moves
-  // invisibly, because the widget is hidden and the pill is the only thing
-  // saying so. Set at creation only: a saved workflow assigns its widget values
-  // after `nodeCreated`, so a node that chose otherwise keeps its choice.
-  if (widgets.control_after_generate) widgets.control_after_generate.value = "fixed";
-  // The seed a fresh node starts on. Random, and deliberately not a number
-  // picked for being a good one: the only study of "golden" seeds finds them by
-  // ranking a thousand of them on one model's own output, and reports different
-  // winners for SD 2.0 and SDXL Turbo — so a number lifted from an image model
-  // says nothing about H3, and there is no published search for H3 to lift from.
-  // Every seed is one noise sample and none of them is known to be better.
-  //
-  // What was actually wrong with 0 is that it is the same 0 for everybody. It
-  // is the schema's default, this node holds it (`control_after_generate` is
-  // pinned to "fixed" just above), and so every first render anyone makes with
-  // a fresh node is the same noise. A seed per node is the honest answer to
-  // that, and it is the same 32-bit draw the seed row's own dice button makes.
-  //
-  // Set at creation only, like the line above it: a saved or pasted workflow
-  // assigns its widget values after `nodeCreated`, so a node that already has a
-  // seed keeps it.
-  if (widgets.seed) widgets.seed.value = Math.floor(Math.random() * 0xffffffff);
+  // Comfy restores saved/pasted widget values after nodeCreated. Each new
+  // node gets its own first seed and its family's after-generate behavior.
+  const fresh = freshSeedWidgets(seedMode);
+  if (widgets.seed) widgets.seed.value = fresh.seed;
+  if (widgets.control_after_generate) widgets.control_after_generate.value = fresh.control_after_generate;
   requestAnimationFrame(() => Object.values(widgets).forEach(hideWidget));
   return widgets;
 }
@@ -629,7 +612,6 @@ function attach(node, build) {
         else delete node.properties[STASH];
         const pre = findPreStage(node);
         if (pre?.mmcBody) {
-          if (!snapshot.prestage) restoreSeedWidgets(pre.mmcBody.samplingWidgets, freshSeedWidgets());
           restorePreStageSnapshot(pre, snapshot.prestage, node.id);
           pre.mmcBody.commit();
         }
@@ -980,7 +962,7 @@ app.registerExtension({
             node.graph?.setDirtyCanvas(true, true);
             peer?.mmcBody?.project?.observe({ group });
           },
-          samplingWidgets: collectSampling(node),
+          samplingWidgets: collectSampling(node, S.preStageSeedMode(state.arch)),
           onWidgetChange: () => {
             node.graph?.setDirtyCanvas(true, true);
             const peer = nodeById(node.graph, (body?.state ?? state).peer);

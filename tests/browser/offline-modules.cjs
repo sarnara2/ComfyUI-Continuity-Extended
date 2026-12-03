@@ -28,10 +28,11 @@ async function mountOfflineModules(page, { sourceRoot, html }) {
     if (url.origin !== "https://continuity.test") return route.abort();
     if (url.pathname === "/") return route.fulfill({ contentType: "text/html", body: html });
     if (stubs[url.pathname]) return route.fulfill({ contentType: "text/javascript", body: stubs[url.pathname] });
-    if (url.pathname.startsWith("/web/creator/") && url.pathname.endsWith(".js")) {
+    if (url.pathname.startsWith("/web/creator/") && /\.(js|json)$/.test(url.pathname)) {
       const file = path.resolve(web, "." + url.pathname.slice("/web/creator".length));
       assert.ok(file.startsWith(web + path.sep));
-      return route.fulfill({ contentType: "text/javascript", body: fs.readFileSync(file, "utf8") });
+      const contentType=url.pathname.endsWith(".json")?"application/json":"text/javascript";
+      return route.fulfill({ contentType, body: fs.readFileSync(file, "utf8") });
     }
     return route.fulfill({ status: 404, body: "" });
   });

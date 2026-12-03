@@ -336,6 +336,7 @@ export class CreatorEditor {
       techniqueOwner: () => this.state,
       techniqueLayer: "original", techniqueField: "prompt",
       getState: () => this.sectionEditor?.detailedState() ?? this.state,
+      personalPromptPiece: () => this.castPiece,
       replaceHandles: true,
       onInput: (text) => {
         if (this.canEdit?.() === false) return;

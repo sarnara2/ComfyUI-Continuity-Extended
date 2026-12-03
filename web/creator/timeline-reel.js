@@ -1,4 +1,6 @@
 import { adoptedPreview, probe, stillUrl } from "./api.js";
+import { alignedGuideRenderCards, alignedGuideRunButtons } from "./aligned-guide-run-controls.js";
+import { guideSeamLabel } from "./guide-seam.js";
 import { enableCardCenter, cardCenterScroll } from "./card-sequence-motion.js";
 import { cardPreviewFraming, cardPreviewSource, createCardPreview, pauseCardPreviews } from "./card-preview.js";
 import { createAdoptedPlayer } from "./adopted-player.js";
@@ -494,7 +496,8 @@ export class TimelineReel {
       this.paintPrompt(row);
     }
     const editor = this.prompt?.frame;
-    const value = this.join && row ? t("Join {from} → {to}", {
+    const guide = this.join === "video" && row && S.alignedGuideSeam(this.view.timeline, row.index);
+    const value = guide ? `${label(row)} · ${guideSeamLabel(guide)}` : this.join && row ? t("Join {from} → {to}", {
       from: (this.join === "audio" ? S.continuesAudio(row.card) : S.continues(row.card))
         ? S.continueSource(row.card, row.index) : row.index,
       to: row.index + 1,
@@ -520,6 +523,8 @@ export class TimelineReel {
     const focusMode = this.controls.contains(document.activeElement) && document.activeElement.dataset.previewMode;
     const picking = this.pickingRenders && this.view.renderSelectionFromReel;
     const picked = this.renderPicks.size;
+    const showRender = picking || (this.view.renderFromReel && shoots);
+    const guides = showRender ? alignedGuideRenderCards(piece, picking ? this.renderPicks : null) : [];
     this.controls.replaceChildren(
       el("div", { class: "mmc-reel-preview-modes", role: "group", "aria-label": t("Preview mode") }, [
         modeButton("Selected card", "card"), modeButton("Full timeline", "quick"),
@@ -538,7 +543,9 @@ export class TimelineReel {
           },
         }) : null,
         cancel,
-        (picking || (this.view.renderFromReel && shoots)) ? button(picking ? "Render {count} selected cards" : "Render remaining cards", {
+        guides.length ? el("div", { class: "mmc-aligned-guide-run" },
+          alignedGuideRunButtons(guides, card => this.view.commitGuideChange(card))) : null,
+        showRender ? button(picking ? "Render {count} selected cards" : "Render remaining cards", {
         text: picking ? t("Render {count} selected cards", { count: picked }) : t("Render remaining cards"),
         class: "mmc-pill mmc-reel-render",
         disabled: Boolean((picking ? !picked : problem) || cancel || this.rendering), title: picking ? "" : problem ?? "",
@@ -578,6 +585,7 @@ export class TimelineReel {
         citationOnly: true, editableChips: true, personalPrompts: true,
         techniqueOwner: () => card, techniqueLayer: "original", techniqueField: "prompt",
         getState: () => card, getPool: () => this.view.timeline.assets ?? [],
+        personalPromptPiece: () => this.view.timeline,
         getCast: () => this.view.timeline.subjects ?? [], getScreens: () => screenMentions(card),
         onInput: text => {
           const index = this.current(row);
@@ -767,9 +775,10 @@ export class TimelineReel {
       S.isKept(head) ? icon("lock", 12) : null]);
     node.append(pick);
     if (!row.shared && row.duration && this.view.layoutMode === "reel") this.mountTimeHandles(node, row);
-    if (row.index > 0 && row.head === row.index) {
+    const guide = S.alignedGuideSeam(this.view.timeline, row.index);
+    if ((row.index > 0 || guide) && row.head === row.index) {
       node.append(this.joinMark(row, "video"));
-      const overlap = S.continues(row.card) ? S.feather(row.card, this.view.timeline) / this.layout.fps : 0;
+      const overlap = !guide && S.continues(row.card) ? S.feather(row.card, this.view.timeline) / this.layout.fps : 0;
       if (overlap > 1 / this.layout.fps) {
         const visible = Math.min(overlap, row.start);
         node.append(el("span", { class: "mmc-reel-blend", text: `${overlap.toFixed(2)} s`,
@@ -810,7 +819,7 @@ export class TimelineReel {
         this.view.commit();
       }, holder ? 1 / fps : 1));
     }
-    if (index === 0 || !S.continues(card) || card.seam_pin || S.isHeld(card)) return;
+    if (index === 0 || !S.continues(card) || card.seam_pin || S.isHeld(card) || S.alignedGuideSeam(piece, index)) return;
     const width = S.feather(card, piece);
     const max = S.isClip(card) ? S.maxClipFeather(piece, index) : S.maxFeather(card, piece);
     if (max <= 1) return;
@@ -875,12 +884,13 @@ export class TimelineReel {
   }
 
   joinMark(row, scope) {
-    const continuing = scope === "audio" ? S.continuesAudio(row.card) : S.continues(row.card);
-    const key = scope === "audio" ? "Sound" : "Seam settings";
+    const guide = scope === "video" && S.alignedGuideSeam(this.view.timeline, row.index);
+    const continuing = scope === "audio" ? S.continuesAudio(row.card) : guide ? guide.effectiveFrames > 0 : S.continues(row.card);
+    const key = guide ? guideSeamLabel(guide) : t(scope === "audio" ? "Sound" : "Seam settings");
     return el("button", { type: "button", class: `mmc-reel-join ${scope}${continuing ? " linked" : ""}`,
       ...(scope === "audio" ? { style: { left: this.percent(row.start) } } : {}),
       "data-reel-join-index": row.index, "data-reel-join-scope": scope,
-      title: `${t(key)} · ${label(row)}`, "aria-label": `${t(key)} · ${label(row)}`,
+      title: `${key} · ${label(row)}`, "aria-label": `${key} · ${label(row)}`,
       onclick: event => this.action(row, index => {
         this.select(index, { join: scope });
         this.view.openReelJoin(index, scope, event.currentTarget);

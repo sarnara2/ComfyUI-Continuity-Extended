@@ -154,8 +154,11 @@ export function sheetChoice({ label, value, options, onPick, disabled = false, n
   const anchor = el("button", {
     type: "button", class: "mmc-sheet-choice", disabled,
     "aria-label": title, "aria-haspopup": "dialog", "aria-expanded": false, "data-sheet-choice": label,
-    title: displayName(current), onclick: () => openChoices(anchor, { label, title, current, options, onPick, note, scrollable, onOpen, onClose }),
-  }, [el("span", { text: displayName(current) }), icon("chevron", 12)]);
+    title: [displayName(current), current?.metric].filter(Boolean).join(" · "),
+    "aria-description": current?.metric ? displayName(current) + " · " + current.metric : undefined,
+    onclick: () => openChoices(anchor, { label, title, current, options, onPick, note, scrollable, onOpen, onClose }),
+  }, [el("span", { text: displayName(current) }),
+    current?.metric ? el("small", { class: "mmc-sheet-choice-metric", text: current.metric }) : null, icon("chevron", 12)]);
   return anchor;
 }
 
@@ -201,6 +204,7 @@ function openChoices(anchor, { label, title, current, options, onPick, note, scr
     }, [
       sheetPreview(choice.visual),
       el("span", { class: "mmc-sheet-choice-option-name", text: displayName(choice) }),
+      choice.metric ? el("small", { class: "mmc-sheet-choice-metric", text: choice.metric }) : null,
       choice.detail ? el("span", { class: "mmc-sheet-choice-option-detail", text: t(choice.detail) }) : null,
     ])));
     if (!items.length) grid.append(el("p", { class: "mmc-sheet-note", text: t("No matching options") }));

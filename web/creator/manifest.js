@@ -70,8 +70,9 @@ export function stillPreStageSampling(arch) {
   const id = STILL_ARCHES[arch];
   const sampling = family(id).capabilities?.prestage_sampling;
   // A refreshed frontend may receive the previous catalog until ComfyUI reloads.
-  return id === "h3image" && sampling && !sampling.row_upgrade
-    ? { ...sampling, row_upgrade: legacyImageRowUpgrade } : sampling;
+  if (id !== "h3image" || !sampling || sampling.seed_mode) return sampling;
+  return { ...sampling, row: { ...sampling.row, steps: 8 }, seed_mode: "randomize",
+    row_upgrade: { ...(sampling.row_upgrade ?? legacyImageRowUpgrade), replacement: sampling.row } };
 }
 
 /** Which families render video, and which one a piece that names none is.

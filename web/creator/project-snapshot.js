@@ -1,9 +1,11 @@
 import { parseTimeline, serializeTimeline, parsePreStage, serializePreStage,
-  migratePreStage, PRESTAGE_ARCHES, upgradePreStageSampling, versionPreStageSampling } from "./state.js";
-import { decodePreStageSnapshot, freshPreStageSnapshot } from "./prestage-snapshot.js";
+  migratePreStage, PRESTAGE_ARCHES, preStageSeedMode, upgradePreStageSampling, versionPreStageSampling } from "./state.js";
+import { decodePreStageSnapshot, freshPreStageSnapshot, freshPreStageState } from "./prestage-snapshot.js";
 import { equivalentProjectSnapshots } from "./project-session.js";
-import { SEED_CONTROL } from "./sampling.js";
+import { freshSeedWidgets, SEED_CONTROL } from "./sampling.js";
 import { initializeSeamDefaults } from "./seam-defaults.js";
+
+export { freshSeedWidgets };
 
 // A fresh node receives a random seed. Identity and that random draw alone
 // cannot identify an authored legacy workflow.
@@ -41,8 +43,8 @@ export function matchesLoadedProjectSnapshot(saved, captured) {
   return equivalentProjectSnapshots({ ...saved, prestage: { ...wrapper, blob: projected } }, captured);
 }
 
-const authoredSeedMode = widgets => SEED_CONTROL.includes(widgets?.control_after_generate)
-  && widgets.control_after_generate !== "fixed";
+const authoredSeedMode = (widgets, initial = "fixed") => SEED_CONTROL.includes(widgets?.control_after_generate)
+  && widgets.control_after_generate !== initial;
 
 export function hasProjectWork(snapshot) {
   if (!snapshot || typeof snapshot !== "object") return false;
@@ -50,10 +52,12 @@ export function hasProjectWork(snapshot) {
   if (snapshot.timeline && authoredTimeline(snapshot.timeline) !== blankTimeline) return true;
   const pre = decodePreStageSnapshot(snapshot.prestage);
   if (!pre) return false;
-  if (pre.sheet || authoredSeedMode(pre.sampling)) return true;
   const state = parsePreStage(pre.blob);
+  if (pre.sheet || pre.locationLoras || pre.locationSeeds || pre.locationImageSettings
+      || authoredSeedMode(pre.sampling, preStageSeedMode(state.arch))) return true;
   delete state.peer;
-  return serializePreStage(state) !== blankPreStage;
+  const serialized = serializePreStage(state);
+  return serialized !== blankPreStage && serialized !== serializePreStage(freshPreStageState());
 }
 
 export function captureSeedWidgets(widgets = {}) {
@@ -73,10 +77,6 @@ export function restoreSeedWidgets(widgets, values) {
     widget.value = value;
     widget.callback?.(value);
   }
-}
-
-export function freshSeedWidgets() {
-  return { seed: Math.floor(Math.random() * 0xffffffff), control_after_generate: "fixed" };
 }
 
 export function blankProjectSnapshot() {

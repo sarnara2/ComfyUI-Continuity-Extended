@@ -43,6 +43,27 @@ function toggle(key, active, labels, glyphs, blocked, name, hints, change) {
   ]);
 }
 
+function continuationSourceControl(segment, index, earlier, donor, update) {
+  const title = t("Segment {n} continues from", { n: index + 1 });
+  const select = el("select", { class: "mmc-seam-select", "aria-label": title, disabled: earlier.length === 1, onchange: event => {
+    if (earlier.length === 1) return;
+    const selected = earlier.find(pass => pass.end === Number(event.target.value));
+    if (!selected) return;
+    update(() => {
+      if (selected === earlier.at(-1)) delete segment.continue_from;
+      else segment.continue_from = selected.end;
+    });
+  } }, earlier.map(pass => {
+    const previous = pass === earlier.at(-1);
+    const text = pass.segments.length > 1
+      ? t(previous ? "segments {first}-{last}, one pass — previous" : "segments {first}-{last}, one pass",
+        { first: pass.start + 1, last: pass.end })
+      : t(previous ? "segment {n} — previous" : "segment {n}", { n: pass.end });
+    return el("option", { value: pass.end, selected: pass === (donor ?? earlier.at(-1)), text });
+  }));
+  return section("source", t("Source card"), [select, seamHint("Choose which earlier card to carry forward.")], "continuation_source");
+}
+
 export function soundControls(piece, segment, index, update) {
   const on = S.continuesAudio(segment);
   const isClip = S.isClip(segment);
@@ -55,13 +76,18 @@ export function soundControls(piece, segment, index, update) {
   buttons[0].setAttribute("aria-label", t("Shorten the project sound tail"));
   buttons[1].setAttribute("aria-label", t("Lengthen the project sound tail"));
   const mode = t("Sound carryover · this seam");
+  const guide = S.alignedGuideSeam(piece, index);
+  const earlier = guide && on ? S.passes(piece).filter(pass => pass.end <= index) : [];
+  const from = S.continueSource(segment, index);
+  const donor = earlier.find(pass => from > pass.start && from <= pass.end);
   return [
     section("mode", mode, [toggle("continue_audio", on, ["Off", "On"], ["mute", "audio"], blocked, mode,
       ["Start the sound for this card separately.", "Carry the previous card's sound into this one."],
       value => update(() => { segment.continue_audio = value; })), blocked ? restrictionNote(blocked) : null]),
+    ...(earlier.length ? [continuationSourceControl(segment, index, earlier, donor, update)] : []),
     section("tail", t("Project-wide sound tail"), [
       tail, seamHint("Set how much previous sound to use when there is no video blend."),
-      on && S.feather(segment, piece) > 1
+      on && S.pictureSeamFrames(piece, index, guide) > 1
       ? el("p", { class: "mmc-seam-option-hint", text: t(isClip ? "This seam uses its video blend instead."
         : "This seam uses its blend or its separate audio window instead.") }) : null]),
   ];
@@ -78,24 +104,7 @@ export function pictureControls(piece, segment, index, update, extras) {
   const from = S.continueSource(segment, index);
   const donor = earlier.find(pass => from > pass.start && from <= pass.end);
   if (!isClip && (on || S.continuesAudio(segment)) && earlier.length) {
-    const title = t("Segment {n} continues from", { n: index + 1 });
-    const select = el("select", { class: "mmc-seam-select", "aria-label": title, disabled: earlier.length === 1, onchange: event => {
-      if (earlier.length === 1) return;
-      const selected = earlier.find(pass => pass.end === Number(event.target.value));
-      if (!selected) return;
-      update(() => {
-        if (selected === earlier.at(-1)) delete segment.continue_from;
-        else segment.continue_from = selected.end;
-      });
-    } }, earlier.map(pass => {
-      const previous = pass === earlier.at(-1);
-      const text = pass.segments.length > 1
-        ? t(previous ? "segments {first}-{last}, one pass — previous" : "segments {first}-{last}, one pass",
-          { first: pass.start + 1, last: pass.end })
-        : t(previous ? "segment {n} — previous" : "segment {n}", { n: pass.end });
-      return el("option", { value: pass.end, selected: pass === (donor ?? earlier.at(-1)), text });
-    }));
-    controls.push(section("source", t("Source card"), [select, seamHint("Choose which earlier card to carry forward.")], "continuation_source"));
+    controls.push(continuationSourceControl(segment, index, earlier, donor, update));
   }
   if (!on) return controls;
   const max = isClip ? S.maxClipFeather(piece, index) : S.maxFeather(segment, piece);

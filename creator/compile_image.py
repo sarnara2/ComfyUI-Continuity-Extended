@@ -719,6 +719,7 @@ def compile_prestage(data, family, image_size_lookup=None):
 
     data = with_refined(canonicalize_prompt_inputs(data), family)
     data = with_authored_visual_sections(data, family)
+    authored = data
     space = (getattr(family, "REFMOD", None) or {}).get("space")
     # The cast, written into the still's own terms first: a member's picture
     # is a reference from here on, their name is its citation, and what they
@@ -727,6 +728,9 @@ def compile_prestage(data, family, image_size_lookup=None):
     # promote their attached photo only to refuse it below as a plain ref.
     data = cast_into_still(data, registry.STILL_ARCHES.get(getattr(family, "ARCH", None)),
                           space, takes_pictures=family.TAKES_REFS)
+    canvas_source = None
+    if hasattr(family, "camera_inputs"):
+        data, canvas_source = family.camera_inputs(data, authored)
     guide, data = _take_guide(data, family)
 
     prompt = unwrap_techniques(str(data.get("prompt") or "")).strip()
@@ -838,12 +842,13 @@ def compile_prestage(data, family, image_size_lookup=None):
         if entry:
             framed["guide"] = entry
 
-    if init is not None and image_size_lookup is not None:
+    canvas_source = canvas_source or init
+    if canvas_source is not None and image_size_lookup is not None:
         from . import crop as framing
 
         source_w, source_h = framing.size(
-            image_size_lookup(init["filename"]),
-            framing.parse(init.get("crop"), "the init image"))
+            image_size_lookup(canvas_source["filename"]),
+            framing.parse(canvas_source.get("crop"), "the init image" if canvas_source is init else "the source image"))
         ratio, ratio_clamped = clamp_ratio(source_w / source_h, limits)
     else:
         aspect = data.get("aspect", DEFAULT_ASPECT)
@@ -859,7 +864,7 @@ def compile_prestage(data, family, image_size_lookup=None):
         # canvas to that resize — see `qwen21.still.fit_canvas`. Handed the
         # picture's true ratio only when the canvas was taken off a picture:
         # a preset aspect has no picture the target has to line up with.
-        source = ratio if (init is not None and image_size_lookup is not None) else None
+        source = ratio if (canvas_source is not None and image_size_lookup is not None) else None
         width, height, ref_resolution = fit(width, height, source)
 
     if screens:

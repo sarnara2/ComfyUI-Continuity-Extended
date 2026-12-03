@@ -1439,6 +1439,12 @@ def compiled_passes(blob, seed=None, *, card=None, reference_capacity=False, ref
         try:
             compiled = compiler.compile_segment(payload, media.image_size,
                                                 family=compiler.piece_family(blob))
+            if reference_store is not None and not reference_capacity and compiled.aligned_guide is not None:
+                # The editor's request owns its project media. Headless output
+                # inspection and slot counting only need the compiled shape.
+                store = reference_store if callable(reference_store) else lambda: reference_store
+                with outputs.project_video_outputs.using_store(store):
+                    media.check_aligned_guide(compiled.aligned_guide)
         except COMPILE_FAILURES as problem:
             if not reference_capacity:
                 raise

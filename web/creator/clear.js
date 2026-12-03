@@ -28,7 +28,8 @@ const ARM_MS = 5000;
  *   class so rail/fullscreen tile sizing cannot leak into section controls.
  */
 export function clearButton({ written, run, what = null, getOwner = null, getValue = null, compact = false,
-                              labelText = "Clear", confirmText = "Really clear?", beforeArm = null, opensDialog = false }) {
+                              labelText = "Clear", confirmText = "Really clear?", beforeArm = null, opensDialog = false,
+                              glyph = "eraser" }) {
   let armed = null;   // the disarm callback while armed, null while idle
   let preparing = false;
   let snapshot = null;
@@ -79,7 +80,7 @@ export function clearButton({ written, run, what = null, getOwner = null, getVal
       }
       arm();
     },
-  }, [el("span", { class: compact ? "mmc-clear-icon" : "mmc-tool-icon" }, [icon("eraser")]), label]);
+  }, [el("span", { class: compact ? "mmc-clear-icon" : "mmc-tool-icon" }, [icon(glyph)]), label]);
 
   function arm() {
     snapshot = { owner: getOwner?.(), value: stamp(), connected: button.isConnected };

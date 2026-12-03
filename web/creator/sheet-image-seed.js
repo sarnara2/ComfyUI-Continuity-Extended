@@ -13,10 +13,12 @@ function seedValue(value) {
   return Number.isSafeInteger(value) && value >= 0 ? value : null;
 }
 
-function seedState(settings) {
+export function sheetSeedSettings(settings = {}) {
   const seed = seedValue(settings.seed);
   const { seed_mode: mode } = settings;
-  return { seed, seed_mode: mode === "fixed" || mode === "random" ? mode : seed === null ? "random" : "fixed" };
+  if (mode === "fixed" || mode === "random") return { seed, seed_mode: mode };
+  // Early sheet settings copied the backend's sample seed without recording a mode.
+  return seed === null || seed === 20261014 ? { seed: null, seed_mode: "random" } : { seed, seed_mode: "fixed" };
 }
 
 export function drawSheetSeed(previous = null) {
@@ -26,17 +28,17 @@ export function drawSheetSeed(previous = null) {
 }
 
 export function sheetUsesRandomSeed(settings) {
-  return seedState(settings).seed_mode === "random";
+  return sheetSeedSettings(settings).seed_mode === "random";
 }
 
 export function sheetSeedForRender(settings, randomSeed) {
-  const current = seedState(settings);
+  const current = sheetSeedSettings(settings);
   return current.seed_mode === "random" ? randomSeed : current.seed ?? 0;
 }
 
 export function sheetSeedControls({ settings, randomSeed, disabled = false, onChange }) {
   const [fixedLabel, randomLabel, fixedHint, randomHint, rollLabel] = labels[uiLocale()] ?? labels.en;
-  let current = seedState(settings);
+  let current = sheetSeedSettings(settings);
   const label = t("Seed");
   const seed = el("input", {
     class: "mmc-sheet-seed-input", type: "text", inputmode: "numeric", maxlength: "16",

@@ -13,6 +13,7 @@ import tempfile
 from . import media_grants, projects
 
 PREFIX = "project-video/"
+QUEUE_OWNER = "continuity_request_owner"
 SHELVES = ("video_takes", "video_renders", "upscale")
 _request_store = ContextVar("continuity_video_store", default=None)
 _workers = OrderedDict()
@@ -117,8 +118,19 @@ def store():
 
     owner = None
     if getattr(args, "multi_user", False):
+        prompt_id = _queue_id()
         with projects._LOCK:
-            owner = _workers.get(_queue_id())
+            owner = _workers.get(prompt_id)
+        if owner is None and prompt_id:
+            # A route-queued job has no Creator node to carry a render ticket.
+            # Public /prompt extra_data is index 3; only our authenticated route
+            # supplies this key in the private server-only tuple at index 5.
+            from server import PromptServer
+            running, _ = PromptServer.instance.prompt_queue.get_current_queue_volatile()
+            for item in running:
+                if item[1] == prompt_id and len(item) > 5:
+                    owner = item[5].get(QUEUE_OWNER)
+                    break
     return projects.runtime_store(owner, migrate=False)
 
 

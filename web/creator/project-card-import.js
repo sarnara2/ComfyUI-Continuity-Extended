@@ -163,7 +163,17 @@ export function prepareCardImport(target, sourceTimeline, indexes, { references,
   restoreTranslationData(saved, captureTranslationData(source));
   const subjects = saved.subjects ?? [], assets = saved.assets ?? [];
   const claims = new Set(subjects.flatMap(castClaims));
-  const keepFile = file => (references && !S.castOnly(file)) || (cast &&
+  // A selected card's own guide is part of that card even when the caller
+  // opts out of bringing the rest of the project's reference catalog.
+  const guides = new Set();
+  for (const index of selected) {
+    const guide = saved.segments[index].aligned_guide?.asset;
+    if (!guide?.handle) continue;
+    const row = assets.find(file => file.handle === guide.handle && !S.castOnly(file)
+      && S.guideSourceKey(file) === S.guideSourceKey(guide));
+    if (row) guides.add(row);
+  }
+  const keepFile = file => guides.has(file) || (references && !S.castOnly(file)) || (cast &&
     (S.castOnly(file) || entries({ assets: [file] }).some(item => claims.has(item.handle))));
   const bundle = { subjects: cast ? subjects : [], assets: assets.filter(keepFile), segments: [] };
   const declared = new Set([...entries({ assets }), ...subjects].map(row => row.handle));
@@ -222,6 +232,11 @@ export function prepareCardImport(target, sourceTimeline, indexes, { references,
   S.ensureCardIds(bundle);
   const ids = new Map(selected.map((n, i) => [source.segments[n].card_id, bundle.segments[i].card_id]));
   for (const card of bundle.segments) {
+    if (card.guide_seam) {
+      const donor = ids.get(card.guide_seam.source);
+      if (donor) card.guide_seam.source = donor;
+      else delete card.guide_seam;
+    }
     for (const [host, key] of [[card, "seam_clown_source"], [card.seam_preferences, "clown_source"]]) {
       if (!host?.[key] || host[key] === S.CLOWN_PREVIOUS) continue;
       if (ids.has(host[key])) host[key] = ids.get(host[key]); else delete host[key];

@@ -7,6 +7,25 @@ from comfy_api.latest import io
 from . import sheet
 
 
+class ContinuityLocationSheetVideoSave(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        from .location_sheet import VIDEO_SAVER
+
+        return io.Schema(node_id=VIDEO_SAVER, display_name="Continuity Save Location Sheet Video",
+                         category="Continuity/internal", is_dev_only=True, is_output_node=True,
+                         inputs=[io.Video.Input("video"), io.String.Input("run_id")],
+                         hidden=[io.Hidden.prompt, io.Hidden.extra_pnginfo],
+                         outputs=[io.Boolean.Output("done")])
+
+    @classmethod
+    def execute(cls, video, run_id):
+        from .location_sheet import save_video
+
+        file = save_video(video, run_id, cls.hidden)
+        return io.NodeOutput(True, ui={"mmc_video": [file]})
+
+
 class ContinuitySheetPublish(io.ComfyNode):
     @classmethod
     def define_schema(cls):

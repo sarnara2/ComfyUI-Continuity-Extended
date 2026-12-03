@@ -2257,7 +2257,10 @@ export function applyToPreStage(body, keys, state, io, { from = "prestage", setA
   }
   if (chosen.has("look")) {
     if (body.look?.aspect) state.aspect = body.look.aspect;
-    if (body.look?.short_edge) state.short_edge = body.look.short_edge;
+    if (body.look?.short_edge) {
+      state.short_edge = body.look.short_edge;
+      state.use_max_edge = false;
+    }
     if (from === "prestage") state.neural = structuredClone(body.look?.neural ?? S.emptyPreStage().neural);
   }
   if (chosen.has("weights") && from === "prestage") {

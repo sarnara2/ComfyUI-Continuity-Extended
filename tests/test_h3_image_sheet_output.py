@@ -140,6 +140,74 @@ class SheetOutputTests(unittest.TestCase):
             self.assertEqual(image.format, "PNG")
             return image.copy()
 
+    def test_renamed_shelf_keeps_stored_paths_across_results_export_and_comfy_scope(self):
+        from importlib import import_module
+        migration = import_module(output.__package__ + ".output_migration")
+        current, previous = output.outputs.CHARACTER_SHELVES
+        self.assertEqual(current, "minimax_h3/sheets_image_subject_object")
+        legacy_root = self.directory / "comfy-output"
+        self.enterContext(patch.object(output.outputs, "legacy_directory", return_value=str(legacy_root)))
+        row = output.publish(self.run_name, self.clean)["files"][0]
+        name = row["filename"]
+        old = {**row, "subfolder": previous}
+        canonical = self.root / current / name
+        other = self.root / previous / name
+        original = canonical.read_bytes()
+        pinned_version = migration.version(canonical)
+        for physical in (other, canonical):
+            if physical == other:
+                canonical.parent.rename(other.parent)
+            else:
+                other.parent.rename(canonical.parent)
+            for descriptor in (row, old):
+                reference = output.outputs.report_reference(descriptor)
+                self.assertEqual(Path(output.outputs.locator(reference)), physical)
+                self.assertEqual(output.export_source(descriptor).read_bytes(), original)
+            self.assertEqual(output.results(self.run_name)["files"], [row])
+            self.assertEqual(output.library()["runs"][0]["cover"], row)
+            self.assertEqual(Path(output.outputs.locate(previous + "/" + name, managed=True,
+                             old_version=pinned_version)), physical)
+            self.assertIsNone(output.outputs.locate(previous + "/" + name, managed=True, old_version="f" * 64))
+        unmanaged = legacy_root / previous / name
+        self.assertIsNone(output.outputs.locate(previous + "/" + name))
+        unmanaged.parent.mkdir(parents=True)
+        unmanaged.write_bytes(b"native ComfyUI file")
+        self.assertEqual(Path(output.outputs.locate(previous + "/" + name)), unmanaged)
+        self.assertEqual(Path(output.outputs.locate(previous + "/" + name, managed=True)), canonical)
+        self.assertIsNone(output.outputs.locate(previous + "/../" + name, managed=True))
+        # A file added manually to the old shelf has no counter claim. Reserve
+        # a higher number so its old filename can never open a new result.
+        other.parent.mkdir()
+        (other.parent / "H3Sheet_076.png").write_bytes(original)
+        next_row = output.publish(output.new_run_name(), self.clean)["files"][0]
+        self.assertEqual((next_row["filename"], next_row["subfolder"]), ("H3Sheet_077.png", current))
+
+    def test_old_comfy_archive_ledger_resolves_only_verified_builder_bytes(self):
+        from importlib import import_module
+        migration = import_module(output.__package__ + ".output_migration")
+        current, previous = output.outputs.CHARACTER_SHELVES
+        legacy = self.directory / "comfy-shared"
+        legacy.mkdir()
+        self.enterContext(patch.object(output.outputs, "legacy_directory", return_value=str(legacy)))
+        run = "continuity_sheet_" + "b" * 32
+        name = f"{run}/board.png"
+        old_name, new_name = f"{previous}/{name}", f"{current}/{name}"
+        shared = legacy / old_name
+        shared.parent.mkdir(parents=True)
+        self.clean.save(shared)
+        evidence = migration._fingerprint(shared)
+        archived = {**evidence, "old": "minimax_sheets/" + name}
+        index = migration._index_dir(legacy, self.root)
+        self.assertTrue(migration._migrate(legacy, self.root, index, old_name, migration._SHEET_BUCKET, archived, True))
+        self.assertFalse((self.root / old_name).exists())
+        self.assertTrue((self.root / new_name).is_file())
+        self.assertEqual(migration.resolve(legacy, self.root, old_name, old_version=evidence["version"]), self.root / new_name)
+        self.assertEqual(migration.resolve(legacy, self.root, old_name, old_version="e" * 64), None)
+        shared.unlink()
+        self.assertEqual(Path(output.outputs.locate(old_name)), self.root / new_name)
+        (self.root / new_name).write_bytes(b"unrelated replacement")
+        self.assertIsNone(output.outputs.locate(old_name))
+
     def test_clean_sheet_individual_views_faces_and_presentation_are_independent(self):
         faces = Image.new("RGB", (480, 120), "orange")
         photo = Image.new("RGB", (150, 300), "cyan")
@@ -284,8 +352,8 @@ class SheetOutputTests(unittest.TestCase):
         published = output.publish(self.run_name, self.clean, save_views=True)
         flat = json.loads((output._index() / f"{self.run_name}.json").read_text(encoding="utf-8"))
         legacy_run = output.new_run_name()
-        directory = self.root / output.outputs.H3_SHEETS / legacy_run
-        directory.mkdir()
+        directory = self.root / output.outputs.PREVIOUS_H3_SHEETS / legacy_run
+        directory.mkdir(parents=True)
         files = []
         for current, item in zip(published["files"], flat["files"]):
             old_name = item["old_filename"]
@@ -400,7 +468,7 @@ class SheetOutputTests(unittest.TestCase):
         workflows.mkdir()
         linked = workflows / "fixture.json"
         linked.write_text(json.dumps({"widgets_values": [
-            f"{first['files'][0]['subfolder']}/{first['files'][0]['filename']} [continuity-output]"
+            f"{output.outputs.PREVIOUS_H3_SHEETS}/{first['files'][0]['filename']} [continuity-output]"
         ]}), encoding="utf-8")
         self.assertEqual(output.delete_run(self.run_name, store), {"kept": True})
         self.assertTrue(all(path.is_file() for path in files))

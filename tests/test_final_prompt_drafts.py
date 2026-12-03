@@ -98,6 +98,47 @@ changed_card["segments"][0]["card_id"] = "replacement-card"
 check("another card never inherits an old draft",
       "prompt_override" in compiler.timeline_payloads(changed_card)[0], False)
 
+def bfs_guide(filename, **window):
+    return {"kind": "video", "role": "reference", "handle": "ref-2", "filename": filename, **window}
+
+
+def set_guide(data, asset):
+    data["assets"] = [data["assets"][0], deepcopy(asset)]
+    data["segments"][0]["aligned_guide"] = {"enabled": True, "asset": deepcopy(asset)}
+
+
+bfs = piece([card("card-a", "Replace the person in @ref-2 with @anna.")])
+set_guide(bfs, bfs_guide("one/source.mp4", trim={"start": 1, "end": 4}))
+bfs["prompt_overrides"] = [draft(bfs, ["card-a"], "Edited final prose.")]
+before = deepcopy(bfs)
+guide_binding = bfs["prompt_overrides"][0]["binding"]["bfs_guide"]
+check("BFS binding carries exact media separately from prior references", guide_binding["asset"]["filename"], "one/source.mp4")
+check("BFS binding carries the effective head width", guide_binding["head_frames"], 0)
+check("ordinary bindings retain their starting shape", "bfs_guide" in compiler.prompt_binding(compiled_base), False)
+compiler.compile_segment(compiler.timeline_payloads(bfs)[0])
+for label, asset in (
+    ("same basename in another folder", bfs_guide("two/source.mp4", trim={"start": 1, "end": 4})),
+    ("changed trim", bfs_guide("one/source.mp4", trim={"start": 0, "end": 4})),
+    ("changed crop", bfs_guide("one/source.mp4", trim={"start": 1, "end": 4}, crop={"x": 0.125, "w": 0.75})),
+):
+    changed = deepcopy(bfs)
+    set_guide(changed, asset)
+    expect_error(f"BFS draft rejects {label}", changed)
+check("checking a BFS binding does not change the saved guide or draft", bfs, before)
+legacy_bfs = deepcopy(bfs)
+legacy_bfs["prompt_overrides"][0]["binding"].pop("bfs_guide")
+expect_error("an old BFS draft must be reopened to bind its video", legacy_bfs)
+
+head = piece([card("card-a", "A person moves.", aligned_guide=bfs["segments"][0]["aligned_guide"]),
+              card("card-b", guide_seam={"source": "card-a", "mode": "bfs", "head_frames": 22})])
+head["assets"] = deepcopy(bfs["assets"])
+head["prompt_overrides"] = [draft(head, ["card-b"], "The person makes a shorter movement.")]
+check("a head-only BFS receiver binds the exact frame count",
+      head["prompt_overrides"][0]["binding"]["bfs_guide"], {"asset": None, "head_frames": 22})
+compiler.compile_segment(compiler.timeline_payloads(head)[1])
+head["segments"][1]["guide_seam"]["head_frames"] = 5
+expect_error("a BFS head draft cannot survive a change from 22 to five frames", head)
+
 varying = piece([card("card-a")])
 varying["subjects"][0]["description"] = "the woman with {long|short} hair"
 varying["subjects"][0]["usage_rules"] = "Keep {face|hair}."

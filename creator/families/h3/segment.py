@@ -343,7 +343,8 @@ class MiniMaxH3TimelineSegment(io.ComfyNode):
                 )
             loaded[encoder.NEXT_AUDIO] = {"audio": next_audio}
         if (compiled.continues or compiled.continues_audio
-                or compiled.ends_on or compiled.ends_on_audio):
+                or compiled.ends_on or compiled.ends_on_audio
+                or (compiled.aligned_guide is not None and not payload_repair.CORE_ANCHORS_ANYWHERE)):
             # What core's payload assembly cannot express — keyframes alongside
             # references, guides at real timeline positions — is repaired just
             # before the forward; `payload.py` says exactly what and why. Inert

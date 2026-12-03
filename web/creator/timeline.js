@@ -14,6 +14,8 @@ import { api } from "../../../scripts/api.js";
 import { closeTimelineHunters, hunterButton } from "./hunter.js";
 import { openTakeHistory, renamedTake, takeFiles, watchWholeRender } from "./card-take-history.js";
 import { adoptedPreview, compiledPrompt, currentSettings, probe, viewUrl, primeSettings, uiSetting, stillUrl, revealFolder, kindOf } from "./api.js";
+import { alignedGuideControl } from "./aligned-guide.js";
+import { closeGuideSeamQuestions, inheritDuplicateGuideSeams, observeGuideSeams, rememberGuideSeams } from "./guide-seam-changes.js";
 import { openRestyle } from "./restyle.js";
 import { openProjectCardImport } from "./project-card-import.js";
 import { projectOwner, setProjectOwner } from "./project-scope.js";
@@ -51,6 +53,7 @@ import { passDraft, clearRuntimePrompts } from "./prompt-overrides.js";
 import { openSettings } from "./settings.js";
 import { openSeamOptions } from "./seam-options.js";
 import { seamSummary } from "./seam-summary.js";
+import { guideSeamLabel } from "./guide-seam.js";
 import { initializeSeamDefaults } from "./seam-defaults.js";
 import { SoundLane } from "./soundlane.js";
 import { openVideoEdit, editPicture, asPick, cropLabel, savedPlateSize } from "./picture.js";
@@ -462,6 +465,7 @@ class Timeline {
     this.renderSelectionFromReel = renderSelectionFromReel;
     S.ensureCardIds(this.timeline);
     this.projectId = projectId;
+    rememberGuideSeams(this.timeline);
     this.layoutContext = `timeline:layout:${projectId || "default"}`;
     const display = readViewPrefs(this.layoutContext);
     this.layoutMode = restoreReel?.view ?? display.view ?? "cards";
@@ -717,8 +721,34 @@ class Timeline {
   commit() {
     S.syncTimeline(this.timeline);
     S.ensureCardIds(this.timeline);
+    const owner = this.timeline;
+    observeGuideSeams(owner, { anchor: () => this.modal,
+      current: () => !this.storyboardClosed && this.timeline === owner && this.overlay?.isConnected,
+      commit: segment => this.commitGuideChange(segment) });
     this.onCommit?.();
     this.render();
+  }
+
+  // Only a direct guide edit compares these labels. An ordinary mount or a
+  // reorder already has its own motion and must not replay all the seam pills.
+  commitGuideChange(segment) {
+    const index = this.timeline.segments.indexOf(segment);
+    if (index < 0) return;
+    const targets = () => {
+      const root = this.stripHost.hidden ? this.reelView.axis : this.stripHost;
+      const values = new Map();
+      for (const node of root.querySelectorAll('[data-seam-scope="video"],[data-reel-join-scope="video"],[data-seam-badge="video"],.mmc-aligned-guide-controls')) {
+        const id = node.closest("[data-mmc-motion-id]")?.dataset.mmcMotionId ?? node.dataset.reelJoinIndex;
+        if (id !== undefined) values.set(`${id}:${node.className}:${node.dataset.seamBadge ?? ""}`, node);
+      }
+      return values;
+    };
+    const stamp = node => node.textContent + (node.title ?? "");
+    const before = new Map(Array.from(targets(), ([key, node]) => [key, stamp(node)]));
+    this.commit();
+    for (const [key, node] of targets()) {
+      if (stamp(node) !== before.get(key) && node.getClientRects().length) revealContent(node);
+    }
   }
 
   refreshReferences(options) {
@@ -1953,6 +1983,7 @@ class Timeline {
 
   close() {
     if (this.storyboardClosed) return;
+    closeGuideSeamQuestions(this.timeline);
     closeTimelineHunters(this);
     this.closeJointUpscale?.();
     this.cardScrollFollow?.();
@@ -3278,7 +3309,8 @@ class Timeline {
       this.foldPoolSheet(asset, chosen);
       return;
     }
-    const changedFile = asset.filename !== picked.path;
+    const previousFilename = asset.filename;
+    const changedFile = previousFilename !== picked.path;
     asset.filename = picked.path;
     if (changedFile || Object.hasOwn(picked, "trim")) {
       if (picked.trim) asset.trim = picked.trim;
@@ -3292,6 +3324,7 @@ class Timeline {
     if (asset.kind === "video" && (changedFile || Object.hasOwn(picked, "track"))) asset.track = S.trackFor(picked);
     if (picked.takes) asset.takes = S.takes({ ...asset, takes: picked.takes });
     if (picked.ref_size) asset.ref_size = picked.ref_size;
+    if (asset.kind === "video") S.updateAlignedGuideReference(this.timeline, asset, previousFilename);
     this.commit();
   }
 
@@ -3676,6 +3709,7 @@ class Timeline {
       action("Edit prompt", "edit", () => this.edit(index), { primary: true }),
       this.renderCardGlobalControl(segment, index, pass),
       hunterButton(this, segment, "mmc-reel-action", pass),
+      this.alignedGuideEditControl(segment, index, pass),
       this.blockoutButton(segment, "mmc-reel-action"),
       action("Split", "scissors", () => this.splitPass(pass), { disabled: held || pass.segments.length <= 1 }),
     ];
@@ -3941,19 +3975,21 @@ class Timeline {
     this.askTakes();
     passes.forEach((pass, position) => {
       const panel = this.renderPass(pass);
-      if (position === 0) { panel.dataset.mmcMotionId = pass.segments[0].card_id; parts.push(panel); return; }
       const segment = pass.segments[0];
-      const linked = S.continues(segment) || S.continuesAudio(segment);
-      const source = S.continueSource(segment, pass.start);
+      const guided = S.alignedGuideSeam(this.timeline, pass.start);
+      if (position === 0 && !guided) { panel.dataset.mmcMotionId = segment.card_id; parts.push(panel); return; }
+      const linked = (guided ? guided.effectiveFrames > 0 : S.continues(segment)) || S.continuesAudio(segment);
+      const source = guided?.effectiveFrames ? pass.start : S.continueSource(segment, pass.start);
       const adjacent = linked && source === pass.start;
       parts.push(el("div", { class: "mmc-tl-receiving-pass", "data-mmc-motion-id": segment.card_id }, [
-        el("span", { class: `mmc-tl-seam-link${adjacent ? " adjacent" : ""}`,
+        position === 0 ? null : el("span", { class: `mmc-tl-seam-link${adjacent ? " adjacent" : ""}`,
           title: linked ? t("from #{from}", { from: source }) : t("cut"), role: "img",
           "aria-label": linked ? t("from #{from}", { from: source }) : t("cut"),
         }, [icon(linked ? "link" : "scissors", 15),
           linked && !adjacent ? el("small", { text: `#${source}` }) : null]),
         this.renderCompactSeam(segment, pass.start),
-        this.renderJoin(pass.start, motionBridges.get(pass.start)), panel,
+        position === 0 ? el("div", { class: "mmc-tl-seam has-settings-summary" }, [
+          this.seamSettingsButton(segment, pass.start, "video")]) : this.renderJoin(pass.start, motionBridges.get(pass.start)), panel,
       ]));
     });
     const what = S.isSingle(this.timeline) ? "Shot" : "Segment";
@@ -4176,23 +4212,27 @@ class Timeline {
     const index = this.timeline.segments.indexOf(segment);
     if (index < 0) return;
     const sound = button.dataset.seamScope === "audio";
-    const on = sound ? S.continuesAudio(segment) : S.continues(segment);
+    const guided = S.alignedGuideSeam(this.timeline, index);
+    const on = sound ? S.continuesAudio(segment) : guided ? guided.effectiveFrames > 0 : S.continues(segment);
     const clip = S.isClip(segment);
     const heading = sound ? t("Sound") : t("Picture seam");
-    const value = sound ? t(on ? "Enabled" : "Disabled") : t(on ? (clip ? "runs in" : "continues") : "cut");
+    const value = sound ? t(on ? "Enabled" : "Disabled") : guided ? guideSeamLabel(guided)
+      : t(on ? (clip ? "runs in" : "continues") : "cut");
     const rows = [];
-    if (!sound && !clip && (on || S.continuesAudio(segment))) {
+    if (!sound && guided?.effectiveFrames) {
+      rows.push({ label: t("Source"), value: t("from #{from}", { from: index }) });
+    } else if (!sound && !guided && !clip && (on || S.continuesAudio(segment))) {
       const stored = S.continueSource(segment, index);
       const from = this.earlierPasses(index).find(pass => stored > pass.start && stored <= pass.end)?.end ?? stored;
       rows.push({ label: t("Source"), value: t("from #{from}", { from }) });
     }
-    if (!sound && on) {
+    if (!sound && on && !guided) {
       const width = S.feather(segment, this.timeline);
       const fps = rulesFor(S.pieceFamily(this.timeline)).fps;
       rows.push({ label: t("Blend"), value: width > 1 ? t("{s} s", { s: (width / fps).toFixed(1) }) : t("no blend") });
     }
     const settings = seamSummary(this.timeline, segment, { fallbackHandoff: uiSetting("seam_handoff", "latent") });
-    rows.push(...settings.filter(row => ["audio", "audio_length", "diagnostics"].includes(row.key) === sound));
+    if (sound || !guided) rows.push(...settings.filter(row => ["audio", "audio_length", "diagnostics"].includes(row.key) === sound));
     const full = [heading, value, ...rows.map(row => `${row.label}: ${row.value}`)];
     button.title = full.join("\n");
     button.setAttribute("aria-label", full.join(". "));
@@ -4224,6 +4264,7 @@ class Timeline {
     const fromStrip = this.stripHost.contains(button);
     this.seamOptionsClose = openSeamOptions(button, {
           piece: this.timeline, segment, index, scope, commit: () => this.commit(),
+          commitGuide: card => this.commitGuideChange(card),
           restoreFocus: () => {
             if (button.isConnected && !button.closest("[hidden]")) return button;
             const current = this.timeline.segments.indexOf(segment);
@@ -4248,21 +4289,23 @@ class Timeline {
   }
 
   renderCompactSeam(segment, index) {
-    const video = S.continues(segment);
+    const guided = S.alignedGuideSeam(this.timeline, index);
+    const video = guided ? guided.effectiveFrames > 0 : S.continues(segment);
     const audio = S.continuesAudio(segment);
     const clip = S.isClip(segment);
     const rows = [
-      ["video", "Picture seam", video ? "link" : "scissors", video ? (clip ? "runs in" : "continues") : "cut", video],
-      ["audio", "Sound", "audio", audio ? "Enabled" : "Disabled", audio],
+      ["video", "Picture seam", video ? "link" : "scissors", guided ? guideSeamLabel(guided) : video ? (clip ? "runs in" : "continues") : "cut", video],
+      ...(index > 0 ? [["audio", "Sound", "audio", audio ? "Enabled" : "Disabled", audio]] : []),
     ];
-    if (!clip && S.canDo(this.timeline, "storyboard")) {
+    if (index > 0 && !clip && S.canDo(this.timeline, "storyboard")) {
       const shown = S.storyboardSheet(this.timeline, index).length > 0;
       rows.push(["storyboard", "Storyboard", "storyboard", shown ? "Enabled" : "Disabled", shown]);
     }
     return el("div", { class: "mmc-tl-seam-compact" }, rows.map(([scope, title, glyph, state, on]) => {
-      const label = `${t(title)} · ${t(state)}`;
+      const value = scope === "video" && guided ? state : t(state);
+      const label = `${t(title)} · ${value}`;
       return el("span", { class: on ? "active" : "", "data-seam-badge": scope,
-        role: "img", title: label, "aria-label": label }, [icon(glyph, 12), el("span", { text: t(state) })]);
+        role: "img", title: label, "aria-label": label }, [icon(glyph, 12), el("span", { text: value })]);
     }));
   }
 
@@ -5276,6 +5319,7 @@ class Timeline {
           locked: isLocked(),
           sources: {
             getState: () => segment,
+            personalPromptPiece: () => owner,
             getPool: () => owner.assets ?? [],
             getCast: () => owner.subjects ?? [],
             getCastAssets: () => S.castAssets(owner),
@@ -5418,6 +5462,9 @@ class Timeline {
     const pieceSeed = this.pieceSeed();
     const currentSeed = S.effectiveSegmentSeed(segment, pieceSeed);
     const seedTake = S.takeOn(segment);
+    const hunter = hunterButton(this, segment, "mmc-pill", pass);
+    const alignedGuide = this.alignedGuideEditControl(segment, index, pass, { separateFilename: true });
+    const guideName = alignedGuide && S.activeAlignedGuide(segment)?.filename.split(/[\\/]/).at(-1);
 
     return el("div", {
       class: `mmc-tl-card${skin}${S.isHeld(segment) ? " mmc-tl-card-locked" : ""}`,
@@ -5512,6 +5559,8 @@ class Timeline {
         }),
       ]),
       ...(shared ? [] : [this.generationTimes(segment)]),
+      guideName ? el("span", { class: "mmc-tl-card-guide-filename", text: guideName,
+        title: t("BFS Swap Mode · {name}", { name: guideName }) }) : null,
       this.pinActions(segment, index, shared),
       ...(meta.length || faceChip || motionChip || chip
         ? [el("div", { class: "mmc-tl-card-meta" }, [
@@ -5539,7 +5588,10 @@ class Timeline {
           }),
           this.restoreTakeSeedButton(segment, index, pass),
         ]),
-        hunterButton(this, segment, "mmc-pill", pass),
+        alignedGuide ? el("div", { class: "mmc-tl-card-guide-tools" }, [
+          hunter, alignedGuide,
+          guideName ? el("span", { class: "mmc-tl-card-guide-source", text: guideName, title: guideName }) : null,
+        ]) : hunter,
         el("div", { class: "mmc-tl-card-seed-pair" }, [
           this.renderCardGlobalControl(segment, index, pass, "Individual global prompts"),
           segmentSeedPill({
@@ -5716,11 +5768,26 @@ class Timeline {
     });
   }
 
+  alignedGuideEditControl(segment, index, pass, { separateFilename = false } = {}) {
+    const piece = this.timeline;
+    if (S.pieceFamily(piece) !== "h3") return null;
+    const isCurrent = () => !this.storyboardClosed && this.timeline === piece && piece.segments[index] === segment;
+    return alignedGuideControl({ card: segment, piece, index, pass, separateFilename,
+      aspect: () => {
+        const { width, height } = this.geometry();
+        return width && height ? { ratio: width / height, label: t("shot") } : null;
+      },
+      canEdit: () => isCurrent() && !S.isHeld(segment) && !S.isHeld(pass.segments[0]),
+      onCommit: () => { if (isCurrent()) this.commitGuideChange(segment); },
+    });
+  }
+
   pinActions(segment, index, shared = false) {
     const pin = segment.seam_pin;
     if (shared || !pin || !FOOTAGE_MODES[pin.mode]) {
-      return el("div", { class: "mmc-seam-pin-actions" }, ["Clip anchors", "Render this card"].map(label =>
-        el("button", { class: "mmc-pill", type: "button", text: t(label), disabled: true })));
+      const buttons = ["Clip anchors", "Render this card"].map(label =>
+        el("button", { class: "mmc-pill", type: "button", text: t(label), disabled: true }));
+      return el("div", { class: "mmc-seam-pin-actions" }, buttons);
     }
     const stale = footagePinStale(this.timeline, segment);
     const issue = el("span", { class: "mmc-seam-option-status", role: "status",
@@ -6030,6 +6097,7 @@ class Timeline {
     delete copy.hold;
     delete copy.inherited_seed;
     this.insertCards(() => {
+      inheritDuplicateGuideSeams(this.timeline, index, copy);
       this.timeline.segments.splice(index + 1, 0, copy);
       // A seam naming a later card follows it. A seam naming the original stays there.
       S.remapContinueFrom(this.timeline, (n) => (n > index + 1 ? n + 1 : n));
@@ -6617,6 +6685,7 @@ export class TimelineBody {
     // clip, and what it is making is one picture whatever the strip looks like.
     // attach() floats it beside the node in a Satellite; it never mounts here.
     this.root = el("div", { class: "mmc-root" });
+    rememberGuideSeams(this.timeline);
     this.queued = new Map();
     this.queueLookups = new Map();
     this.takeArrivals = new Map();
@@ -6682,6 +6751,7 @@ export class TimelineBody {
   }
 
   destroy() {
+    closeGuideSeamQuestions(this.timeline);
     this.destroyed = true;
     this.project?.dispose();
     this.timelineView?.close();
@@ -6830,8 +6900,10 @@ export class TimelineBody {
     // See `sampling.adopted`.
     const adopted_ = adopted(this.read(), this.widgets, S.parseTimeline, S.serializeTimeline);
     if (adopted_) this.write(adopted_);
+    closeGuideSeamQuestions(this.timeline);
     this.timeline = S.parseTimeline(this.read());
     if (S.ensureCardIds(this.timeline)) this.write(S.serializeTimeline(this.timeline));
+    rememberGuideSeams(this.timeline);
     // The face editor closes over the segment object it was handed, and this is
     // a different one. Dropped rather than re-pointed: `render` builds another
     // against whatever the strip now holds.
@@ -7057,6 +7129,12 @@ export class TimelineBody {
   commit({ system = false } = {}) {
     S.syncTimeline(this.timeline);
     S.ensureCardIds(this.timeline);
+    if (!system) {
+      const owner = this.timeline;
+      observeGuideSeams(owner, { anchor: () => this.timelineView?.modal ?? this.root,
+        current: () => !this.destroyed && this.timeline === owner && !this.projectLanding,
+        commit: card => this.timelineView?.timeline === owner ? this.timelineView.commitGuideChange(card) : this.commit() });
+    }
     // Removing or disabling the turbo LoRA anywhere — the global stack's
     // manager included — is switching turbo off, and the sampler row has to
     // come back before the blob is written with `on` still in it.

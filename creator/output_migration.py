@@ -25,7 +25,8 @@ _IMAGE_SHELVES = {*outputs.IMAGE_SHELVES.values(), "krea2_image", "moss_image"}
 _SHELVES = {"video_renders": ".mp4", "video_takes": ".mp4", **dict.fromkeys(_IMAGE_SHELVES, ".png")}
 _FIELDS = ("prompt", "continuity_producer", "mmc_whole_parts", "mmc_take_part")
 _ARCHIVE_PREFIXES = ("minimax/renders/", "continuity/renders/h3/")
-_SHEET_BUCKET = outputs.H3_SHEETS.split("/")[-1]
+# Frozen source shelf in the historical ComfyUI relocation ledger.
+_SHEET_BUCKET = outputs.PREVIOUS_H3_SHEETS.split("/")[-1]
 _SHEET_RUN = re.compile(r"continuity_sheet_[0-9a-f]{32}\Z")
 _SHEET_TYPES = {".png", ".mp4", ".json", ".txt"}
 _MESH_BUCKET = "meshes"
@@ -273,7 +274,7 @@ def _verified_sheet_runs(source, target, archived):
             runs.setdefault(run, {})[relative] = row
     approved = set()
     for run, members in runs.items():
-        prefix = f"{outputs.H3_SHEETS}/{run}/"
+        prefix = f"{outputs.PREVIOUS_H3_SHEETS}/{run}/"
         manifest = prefix + run + ".json"
         try:
             if manifest not in members:
@@ -282,7 +283,7 @@ def _verified_sheet_runs(source, target, archived):
             for relative, row in members.items():
                 path = _path(source, relative)
                 if not path.exists():
-                    path = _path(target, relative)
+                    path = Path(outputs.existing_character_sheet_path(target, relative))
                 # A same-size replacement on a coarse filesystem can retain
                 # its timestamp. Re-read contents before retiring a sheet.
                 if not _same_bytes(path, row, use_cache=False):
@@ -426,6 +427,10 @@ def _pending(source, relative, evidence):
 
 def _managed_destination(root, relative, row):
     path = _path(root, relative)
+    if relative.startswith(outputs.PREVIOUS_H3_SHEETS + "/") and not path.exists():
+        changed = Path(outputs.existing_character_sheet_path(root, relative))
+        if changed != path and changed.is_file():
+            return changed, True  # Callers verify the ledger's exact bytes.
     previous_version = row.get("target_version")
     if (previous_version is not None and relative.lower().endswith(".mp4")
             and os.path.normcase(root) == os.path.normcase(outputs.directory())):
@@ -480,11 +485,12 @@ def _migrate(source, target, index, relative, kind, archive, copy_only):
             raise ValueError("The sidecar changed after its ownership was checked")
 
     for member, row in members.items():
-        managed = _path(target, member)
+        managed = _path(target, outputs.other_character_sheet_path(member) or member)
         if managed.exists() and not _same_bytes(managed, row):
             raise ValueError("A different artifact occupies the managed destination")
     for member in reversed(members):
-        row, managed = members[member], _path(target, member)
+        row = members[member]
+        managed = _path(target, outputs.other_character_sheet_path(member) or member)
         if not managed.exists():
             _publish(_path(source, member), managed, row)
         if not _same_bytes(managed, row):

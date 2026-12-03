@@ -44,7 +44,7 @@ VIDEO = torch.linspace(-1, 1, 24 * 2 * 18 * 32).reshape(1, 24, 2, 18, 32)
 AUDIO = torch.linspace(-3, 3, 32 * 2 * 40).reshape(1, 32, 2, 40)
 
 
-def refine(latent, denoise=0.5):
+def refine(latent, denoise=0.5, **kwargs):
     """Run the node with the sampler recorded rather than run. -> (out, call)."""
     call = {}
 
@@ -64,7 +64,7 @@ def refine(latent, denoise=0.5):
         out = hires.MiniMaxH3RefinePass.execute(
             model=None, positive=[], negative=[], latent=latent,
             width=TARGET[0], height=TARGET[1], seed=42, steps=20, cfg=1.0,
-            sampler_name="res_multistep", scheduler="simple", denoise=denoise)
+            sampler_name="res_multistep", scheduler="simple", denoise=denoise, **kwargs)
     finally:
         hires.comfy.sample.sample = was_sample
         hires.latent_preview.prepare_callback = was_callback
@@ -107,6 +107,21 @@ check("picture is noised", bool(noise_video.abs().sum() > 0), True)
 check("video upscaled", tuple(sent_video.shape), (1, 24, 2, 27, 48))
 check("noise matches the picture", tuple(noise_video.shape), (1, 24, 2, 27, 48))
 check("denoise passed through", call["denoise"], 0.5)
+
+# A receiving guide-head seam is encoded again at the final canvas. Only the
+# inherited video prefix is held; the remainder is still refined normally.
+target_video = torch.full_like(sent_video, 0.75)
+target_mask = torch.ones_like(target_video)
+target_mask[:, :, :1] = 0
+protected = {"samples": comfy.nested_tensor.NestedTensor((target_video, AUDIO)),
+             "noise_mask": comfy.nested_tensor.NestedTensor((target_mask, torch.ones_like(AUDIO)))}
+_, head_call = refine(LATENT, guide_head_from=protected)
+head_video, head_audio = head_call["latent"].unbind()
+head_mask, sound_mask = head_call["mask"].unbind()
+check("guide head held at target resolution", torch.equal(head_video[:, :, :1], target_video[:, :, :1]), True)
+check("later frames taken from upscale", torch.equal(head_video[:, :, 1:], sent_video[:, :, 1:]), True)
+check("target head mask preserved", torch.equal(head_mask, target_mask), True)
+check("head does not change sound or sound mask", torch.equal(head_audio, AUDIO) and bool(sound_mask.eq(0).all()), True)
 
 # The first pass's mask is at the first pass's canvas; carried through, it would
 # be handed to whatever samples next as if it described this latent.

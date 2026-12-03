@@ -1,6 +1,7 @@
 import { drawFrame, el, icon } from "./dom.js";
 import { t } from "./i18n.js";
 import { localizeDiagnostic } from "./server-messages.js";
+import { flashCapturedFrame } from "./frame-destination.js";
 
 /** Keep the chosen time while the browser finishes a scrub. Draw synchronously
  * on readiness so a subsequent seek cannot change the uploaded pixels. */
@@ -49,19 +50,24 @@ export async function capturePreviewFrame(video, { filename, draw, isCurrent = (
   return new File([blob], `${stem}_t${time.toFixed(precision)}s.png`, { type: "image/png" });
 }
 
-export function frameHandoffButton({ capture, send, isCurrent = () => true, onError, className = "mmc-pill", compact = false }) {
-  const label = t("Edit this frame in PreStage");
+export function frameHandoffButton({ capture, send, surface, isCurrent = () => true, onError, className = "mmc-pill", compact = false }) {
+  const label = t("Extract and edit frame");
   const button = el("button", { class: `${className} mmc-preview-frame-handoff`, type: "button",
     title: label, "aria-label": label, onclick: async event => {
       event.stopPropagation();
       const current = () => button.isConnected && isCurrent();
       if (button.disabled || !current()) return;
+      const hadFocus = document.activeElement === button;
+      let sent = false;
       button.disabled = true;
       button.setAttribute("aria-busy", "true");
       button.title = label;
       try {
         const file = await capture(current);
-        if (file && current()) await send(file, current);
+        if (file && current()) {
+          await flashCapturedFrame(surface?.());
+          if (current()) sent = await send(file, current);
+        }
       } catch (error) {
         if (!current()) return;
         const detail = localizeDiagnostic(error);
@@ -70,6 +76,7 @@ export function frameHandoffButton({ capture, send, isCurrent = () => true, onEr
       } finally {
         button.disabled = false;
         button.removeAttribute("aria-busy");
+        if (!sent && hadFocus && current() && document.activeElement === document.body) button.focus({preventScroll:true});
       }
     },
   }, [icon("frameIn", 14), !compact && el("span", { text: label })]);

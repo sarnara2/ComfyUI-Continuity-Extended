@@ -126,6 +126,12 @@ def stamps(data):
                 if mods[space]:
                     stamp(media.resolve, mods, space)
 
+    def stamp_aligned_guide(card):
+        if compiler.aligned_guide_enabled(card):
+            asset = card["aligned_guide"].get("asset")
+            if isinstance(asset, dict):
+                stamp(media.resolve, asset, "filename")
+
     # The timeline's own LoRAs are patched onto every segment, so a replaced file
     # has to invalidate the node just as a segment's own would. The reference
     # pool is the same story on the asset side: a cited pool file rides into
@@ -141,6 +147,9 @@ def stamps(data):
                     stamp(lora.resolve, entry, "name")
     for asset in data.get("assets", []) or []:
         stamp_asset(asset)
+    h3 = compiler.piece_family(data) == "h3"
+    if h3:
+        stamp_aligned_guide(data)
     # The lane's cues, whether the piece's whole lane or the stretch cut onto
     # one pass (`_stamp_sound`): both name files by `filename`, and a file
     # replaced under its name used to be a cache hit (issue #47).
@@ -161,6 +170,8 @@ def stamps(data):
                 stamp(media.resolve, block, "filename")
         for asset in segment.get("assets", []) or []:
             stamp_asset(asset)
+        if h3:
+            stamp_aligned_guide(segment)
         for entry in segment.get("loras", []) or []:
             stamp(lora.resolve, entry, "name")
     return tuple(out)
@@ -271,7 +282,8 @@ class MiniMaxH3Reel(io.ComfyNode):
                 # blend on it has the node inputs — and the cache key — it had
                 # before either could happen.
                 io.Int.Input("head", default=0, min=0, max=73, optional=True),
-                io.Int.Input("tail", default=0, min=0, max=73, optional=True),
+                # A BFS head can add 12 unplayed grid frames after a 73-frame end blend.
+                io.Int.Input("tail", default=0, min=0, max=85, optional=True),
                 io.Custom(REEL_TYPE).Input("reel", optional=True,
                     tooltip="The passes in front of this one. Absent on the first."),
                 io.String.Input("card_frames", optional=True,

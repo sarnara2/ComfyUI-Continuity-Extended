@@ -11,19 +11,20 @@ import { projectOwner } from "./project-scope.js";
 import { cancelPrompt, follow } from "./queue.js";
 import { openReferencePreview, previewable } from "./reference-preview.js";
 import { localizeDiagnostic, renderDiagnostic } from "./server-messages.js";
-import { copySheet, imageSheetState, rememberSheetRun, sheetCastFile, sheetFile } from "./sheet-support.js";
+import { copySheet, imageSheetState, preStageSheetModels, rememberSheetRun, sheetCastFile, sheetFile } from "./sheet-support.js";
 import { imageSheetText as t, installImageSheetStyles } from "./sheet-image-style.js";
 import { mountSheetOverlay, sheetChoice, sheetPreview } from "./sheet-image-choices.js";
 import { openSheetLoras } from "./sheet-image-loras.js";
+import { sheetResultPages } from "./sheet-result-pages.js";
+import { imageResolutionLabel } from "./image-resolution-label.js";
 import { sheetGrainAvailable, sheetGrainNeedsBackend, sheetGrainPreset, sheetImageSampling } from "./sheet-image-sampling.js";
-import { drawSheetSeed, sheetSeedControls, sheetSeedForRender, sheetUsesRandomSeed } from "./sheet-image-seed.js";
+import { drawSheetSeed, sheetSeedControls, sheetSeedForRender, sheetSeedSettings, sheetUsesRandomSeed } from "./sheet-image-seed.js";
 import { sheetDuration, sheetResolution, SheetRunPreview } from "./sheet-image-preview.js";
 import { openSheetExpressions, sheetExpressionButtonSummary } from "./sheet-image-expressions.js";
 import { personalPromptField } from "./personal-prompt-field.js";
 
 const IMAGE_API = "/continuity/sheet/image";
 const LEGACY_API = "/continuity/sheet";
-const MODEL_LABELS = { model: "Diffusion model", clip: "Text encoder", vae: "Image VAE", fast_lora: "pDMD LoRA" };
 const ROLES = { sheet: "Clean character sheet", faces: "Face close-ups", composite: "Presentation sheet", view: "Individual view" };
 const VIEW_LABELS = ["Front", "Three-quarter", "Side profile", "Back"];
 const SLOT_LABELS = {
@@ -118,7 +119,7 @@ function select(options, value, changed, disabled) {
 
 function input(value, changed, { rows = 0, type = "text", disabled = false, min, max, maxlength, placeholder,
                                  library = false } = {}) {
-  if (library) return personalPromptField(value, changed, { rows, disabled, limit: maxlength,
+  if (library) return personalPromptField(value, changed, { rows, disabled, limit: maxlength, personalPromptMode: "image",
     placeholder: placeholder ? t(placeholder) : "" });
   const element = el(rows ? "textarea" : "input", {
     ...(rows ? { rows } : { type }), min, max, maxlength, disabled, placeholder: placeholder ? t(placeholder) : null,
@@ -149,23 +150,52 @@ const hasSheetChange = entry => Boolean((typeof entry?.path === "string" && entr
   || (typeof entry?.prompt === "string" && entry.prompt.trim()));
 
 export function openSheet({ node, peer = null, project = null, references = null, suggestedReference = null,
+                            getPreStageModels = () => preStageSheetModels(node?.mmcBody?.state),
                             onCommit = null, trackSubmission = null } = {}) {
   if (!node) return;
   opened?.close();
   const owner = typeof project === "function" ? project() : project;
-  const room = new SheetRoom(node, peer, owner ?? projectOwner(), references, suggestedReference, onCommit, trackSubmission);
+  const room = new SheetRoom(node, peer, owner ?? projectOwner(), references, suggestedReference, onCommit, trackSubmission, getPreStageModels);
   opened = room;
   room.mount();
   return room;
 }
 
+export function prepareSheetFrame(options) {
+  const { node } = options;
+  const saved = () => node.properties?.continuity_sheet;
+  // Inspect a legacy or unopened sheet without migrating it when the user cancels.
+  const read = () => imageSheetState({ continuity_sheet: saved() });
+  const before = read();
+  const inputKey = state => JSON.stringify([state.reference, state.crop, state.padding]);
+  const original = inputKey(before);
+  const ready = () => {
+    const state = read();
+    return Boolean(node.graph) && inputKey(state) === original && !state.active && !state.queued?.length
+      && !pendingSubmissions.has(saved()) && !(opened?.node === node && opened.locked());
+  };
+  return {
+    previous: before.reference || "", ready,
+    apply(path) {
+      if (!path || !ready()) return null;
+      const room = openSheet(options);
+      node.mmcBody.sheetRoom = room;
+      if (!room.alive() || room.locked()) return null;
+      room.tab = "photo";
+      room.usePhoto(path);
+      return room.body.querySelector(".mmc-sheet-photo-preview");
+    },
+  };
+}
+
 class SheetRoom {
-  constructor(node, peer, owner, references, suggestedReference, onCommit, trackSubmission) {
+  constructor(node, peer, owner, references, suggestedReference, onCommit, trackSubmission, getPreStageModels) {
     this.node = node;
     this.peer = peer;
     this.owner = owner;
     this.references = references;
     this.suggestedReference = suggestedReference;
+    this.getPreStageModels = getPreStageModels;
     this.onCommit = onCommit;
     this.trackSubmission = trackSubmission;
     this.projectId = owner?.session?.current?.id ?? null;
@@ -181,6 +211,7 @@ class SheetRoom {
     this.deletingRuns = new Set();
     this.runResults = new Map();
     this.libraryRows = new Map();
+    this.libraryPageSizes = new Map();
     this.libraryFilters = { query: "", from: "", until: "" };
     this.libraryCursor = null;
     this.libraryLoaded = false;
@@ -254,6 +285,7 @@ class SheetRoom {
 
   close() {
     if (this.closed) return;
+    this.disposeResultList?.();
     this.closed = true;
     closeOwnedPopovers(this.overlay);
     this.life.abort();
@@ -274,23 +306,20 @@ class SheetRoom {
     if (!this.alive()) return;
     this.cap = value;
     if (value?.available) {
-      const settings = this.state.settings;
+      const settings = this.state.settings ?? {};
       const isNew = !this.state.legacy && !this.state.last_run && !this.state.history?.length && !this.state.active;
-      const firstOpen = isNew && !Object.keys(settings).length;
-      const defaults = firstOpen ? value.new_sheet_defaults ?? (value.sampling?.row ? {
-        sampling: { ...value.sampling.row, exact_image_sigmas: true },
-      } : {}) : {};
+      const defaults = isNew ? value.new_sheet_defaults ?? {
+        megapixels: 16,
+        ...(value.sampling?.row ? { sampling: { ...value.sampling.row, steps: 8, exact_image_sigmas: true } } : {}),
+      } : {};
       const fallbackLayout = isNew && value.layouts?.[WIDE_DEFAULT] ? WIDE_DEFAULT : value.defaults?.layout ?? "turnaround";
       const layout = settings.layout ?? defaults.layout ?? fallbackLayout;
-      this.state.settings = { ...value.defaults, ...defaults, ...settings, layout };
-      const models = { ...value.model_defaults, ...this.state.models };
-      const savedModel = models.model;
-      const basename = typeof savedModel === "string" ? savedModel.split(/[\\/]/).pop() : savedModel;
-      const installed = value.models?.model ?? [];
-      if (basename !== savedModel && !installed.includes(savedModel) && installed.includes(basename)) {
-        models.model = basename;
+      const savedSeed = Object.hasOwn(settings, "seed") || Object.hasOwn(settings, "seed_mode")
+        ? settings : this.state.legacy?.settings ?? {};
+      this.state.settings = { ...value.defaults, ...defaults, ...settings, ...sheetSeedSettings(savedSeed), layout };
+      if (defaults.sampling && settings.sampling) {
+        this.state.settings.sampling = { ...defaults.sampling, ...settings.sampling };
       }
-      this.state.models = models;
     }
     if (this.state.active && !this.state.active.prompt_id && !pendingSubmissions.has(this.state)) {
       this.state.active = null;
@@ -323,6 +352,7 @@ class SheetRoom {
 
   render() {
     if (!this.alive()) return;
+    if (this.tab !== "results") this.disposeResultList?.();
     closeOwnedPopovers(this.overlay);
     this.tabs.replaceChildren(...[["photo", "Reference photo"], ["settings", "Sheet settings"], ["results", "Results"]]
       .map(([key, title]) => el("button", { type: "button", class: "mmc-sheet-tab", text: t(title),
@@ -527,7 +557,7 @@ class SheetRoom {
         preview.classList.remove("dragging");
         this.uploadPhoto(event.dataTransfer.files);
       },
-    }, photo ? [el("img", { src: viewUrl(photo, { preview: true, crop: this.state.crop }), alt: t("Reference photo") })]
+    }, photo ? [el("img", { src: viewUrl(photo, { crop: this.state.crop }), alt: t("Reference photo") })]
       : [icon("gallery", 32), el("strong", { text: t("Drop one reference photo") }), note("Choose a clear photo with one person.")]);
     const choices = [...new Map(this.availablePhotos().map(row => {
       const key = photoKey(row.path, row.crop);
@@ -693,10 +723,14 @@ class SheetRoom {
       id, label: { short: "Wider panel", regular: "Standard panel", tall: "Narrower panel" }[id],
       detail: t("Panel width to height · 1:{ratio}", { ratio }), visual: { kind: "proportion", ratio },
     }));
-    const resolutionOptions = [4, 8, 16].map(id => ({
-      id, label: id + " MP", detail: { 4: "Quick layout check", 8: "More detail", 16: "Highest sheet resolution" }[id],
-      visual: { kind: "resolution", pixels: id },
-    }));
+    const resolutionOptions = [4, 8, 16].map(id => {
+      const size = this.cap?.render_sizes?.[settings.layout ?? "turnaround"]?.[settings.body ?? "regular"]?.[id];
+      const label = id + " MP";
+      const metric = size ? imageResolutionLabel(...size) : "";
+      return { id, label, metric: metric.endsWith(" · " + label) ? size.join(" × ") : metric,
+        detail: { 4: "Quick layout check", 8: "More detail", 16: "Highest sheet resolution" }[id],
+        visual: { kind: "resolution", pixels: id } };
+    });
     const faceOptions = [
       { id: "none", label: "No face row", detail: "Save the direction sheet by itself." },
       { id: "angles", label: "Four face angles", detail: "Front, three-quarter, side and back of the head." },
@@ -704,21 +738,20 @@ class SheetRoom {
     ].map(option => ({ ...option, visual: { kind: "faces", mode: option.id } }));
     const outputChoice = (name, key, options) => makeChoice(name, key, settings[key] === true ? "yes" : "no",
       options, value => this.change(key, value === "yes", true));
-    const modelFields = Object.entries(MODEL_LABELS).filter(([key]) => key !== "fast_lora" || fast).map(([key, label]) => {
-      const description = {
-        model: "H3 Image weights for the character sheet.", clip: "Reads the prompts and reference photos.",
-        vae: "Decodes the generated image.", fast_lora: "Required for Fast pDMD mode.",
-      }[key];
-      const models = (this.cap?.models?.[key] ?? []).map(row => {
-        const id = typeof row === "string" ? row : row.value ?? row.name;
-        const filename = typeof row === "string" ? row : row.label ?? row.name ?? row.value;
-        return { id, label: filename, detail: description, visual: { kind: "model", label } };
-      });
-      return makeChoice(label, key, this.state.models[key], models, value => {
+    const loraRows = [this.loraSettings(locked)];
+    if (fast) {
+      const label = "pDMD LoRA";
+      const files = (this.cap?.models?.fast_lora ?? []).map(row => ({
+        id: typeof row === "string" ? row : row.value ?? row.name,
+        label: typeof row === "string" ? row : row.label ?? row.name ?? row.value,
+        detail: "Required for Fast pDMD mode.", visual: { kind: "model", label },
+      }));
+      loraRows.push(makeChoice(label, "fast_lora", this.modelsForRun().fast_lora, files, value => {
         if (!this.alive() || this.locked()) return;
-        this.state.models[key] = value; this.commit(); this.renderSettings();
-      }, !models.length);
-    });
+        this.state.models ??= {};
+        this.state.models.fast_lora = value; this.commit(); this.renderSettings();
+      }, !files.length));
+    }
     const unavailable = this.unsupportedSettings();
     const changesAvailable = this.supportsAppearanceChanges();
     const refsAvailable = this.supportsChangeReferences();
@@ -760,7 +793,7 @@ class SheetRoom {
       ...(wide ? [choice("Close-up position", "portrait_side", portraitOptions, "left")]
         : closeups ? [] : [choice("Framing", "framing", framingOptions, "source"), choice("Panel proportions", "body", proportionOptions, "regular")]),
       el("div", { class: "wide mmc-sheet-resolution-row" }, [
-        choice("Sheet resolution", "megapixels", resolutionOptions, 4),
+        choice("Sheet resolution", "megapixels", resolutionOptions, 16),
         el("div", { class: "mmc-sheet-field mmc-sheet-change-entry" }, [changeRefs]),
       ]),
       appearanceField,
@@ -810,7 +843,7 @@ class SheetRoom {
     this.body.replaceChildren(el("div", { class: "mmc-sheet-settings-grid" }, [
       el("div", { class: "mmc-sheet-settings-column" }, [layoutSection, faceSection]),
       el("div", { class: "mmc-sheet-settings-column" }, [
-        samplingSection, section("Models", [...modelFields, this.loraSettings(locked)]), outputSection,
+        samplingSection, section("Sheet LoRAs", loraRows), outputSection,
       ]),
       el("div", { class: "mmc-sheet-settings-column mmc-sheet-preview-rail" }, [this.runPreview.root, preview]),
     ]));
@@ -843,14 +876,21 @@ class SheetRoom {
         } });
       } catch (error) { if (this.alive()) this.status(error, true); }
     }, { disabled: locked || !this.cap?.available });
-    return el("section", { class: "wide mmc-sheet-model-loras" }, [el("h3", { text: t("Sheet LoRAs") }),
-      el("div", { class: "mmc-sheet-buttons" }, [manage, status])]);
+    return el("div", { class: "wide mmc-sheet-buttons" }, [manage, status]);
+  }
+
+  modelsForRun() {
+    const files = { ...this.cap?.model_defaults, ...this.getPreStageModels() };
+    if (this.state.settings.speed === "fast") {
+      files.fast_lora = this.state.models?.fast_lora || files.fast_lora;
+    } else delete files.fast_lora;
+    return files;
   }
 
   payload() {
     return { reference: this.state.reference, crop: this.state.crop ?? null, padding: this.state.padding ?? 0,
       settings: { layout: "turnaround", ...copySheet(effectiveLayoutSettings(this.state.settings)), seed: sheetSeedForRender(this.state.settings, this.state.next_random_seed) },
-      models: copySheet(this.state.models), client_id: api.clientId };
+      models: this.modelsForRun(), model_source: "prestage", client_id: api.clientId };
   }
 
   openExpressions(anchor) {
@@ -1172,8 +1212,12 @@ class SheetRoom {
   generate() {
     if (this.generateButton.disabled || !this.alive()) return;
     const data = this.payload();
-    const fields = Object.keys(MODEL_LABELS).filter(key => key !== "fast_lora" || data.settings.speed === "fast");
-    if (fields.some(key => !data.models[key])) { this.status("Check the model selections before generating.", true); return; }
+    if (!data.models.model || !data.models.clip || !data.models.vae) {
+      this.status("Choose the H3 Image weights in PreStage before generating.", true); return;
+    }
+    if (data.settings.speed === "fast" && !data.models.fast_lora) {
+      this.status("Check the model selections before generating.", true); return;
+    }
 
     const first = !this.locked();
     const pending = pendingSubmissions.get(this.state) ?? { tail: Promise.resolve(), count: 0 };
@@ -1501,8 +1545,10 @@ class SheetRoom {
   }
 
   invalidateLibrary() {
+    this.disposeResultList?.();
     this.libraryLoaded = false;
     this.libraryRows.clear();
+    this.libraryPageSizes.clear();
     this.libraryCursor = null;
   }
 
@@ -1511,6 +1557,7 @@ class SheetRoom {
       if (this.libraryFilters[key] === value) return;
       this.libraryFilters[key] = value;
       this.resultListReturn = null;
+      this.body.scrollTop = 0;
       this.invalidateLibrary();
       this.renderResults();
       const control = this.body.querySelector(`[data-library-field="${key}"]`);
@@ -1543,12 +1590,8 @@ class SheetRoom {
       end.setDate(end.getDate() + 1);
       filters.set("until_ms", String(end.getTime()));
     }
-    const more = button("Load more", () => fetchPage(true));
-    const show = () => {
-      list.replaceChildren();
-      for (const row of this.libraryRows.values()) {
+    const makeCard = row => {
         const { name, cover: file } = row;
-        if (this.runPending(name)) continue;
         const image = el("img", { src: thumbUrl(sheetCastFile(file).filename), alt: "", loading: "lazy", decoding: "async" });
         image.addEventListener("error", () => { image.src = outputUrl(file); }, { once: true });
         const run = this.state.history.find(item => item.name === name);
@@ -1565,36 +1608,59 @@ class SheetRoom {
               if (current() && result.files.length) await this.deleteRun(name, result.files, remove);
             } catch (error) { this.status(error, true); }
           } }, [icon("trash", 14)]);
-        list.append(el("div", { class: "mmc-sheet-run-item" }, [card, remove]));
-        if (focusRun === name) card.focus({ preventScroll: true });
-      }
-      more.hidden = !this.libraryCursor;
-      more.disabled = !this.libraryCursor;
-      status.textContent = list.childElementCount ? "" : t("No matching sheets.");
+        return el("div", { class: "mmc-sheet-run-item" }, [card, remove]);
+    };
+    const pages = sheetResultPages({list,viewport:this.body,sizes:this.libraryPageSizes,createCard:makeCard,restoreName:focusRun});
+    const sentinel = el("div",{class:"mmc-sheet-page-sentinel", "aria-hidden":true});
+    const retry = button("Retry", () => fetchPage(this.libraryLoaded));
+    retry.hidden = true;
+    status.after(sentinel,retry);
+    const observer = new IntersectionObserver(entries=>{
+      if (entries.some(entry=>entry.isIntersecting)) fetchPage(true);
+    },{root:this.body,rootMargin:"300px 0px"});
+    let pending = false, disposed = false;
+    const seen = new Set();
+    this.disposeResultList = () => {
+      disposed=true;observer.disconnect();pages.dispose();
+      this.disposeResultList=null;
+    };
+    const append = rows => {
+      pages.append(rows.filter(row=>!this.runPending(row.name)));
+      status.textContent=list.childElementCount ? "" : t("No matching sheets.");
+      sentinel.hidden=!this.libraryCursor;
+      if (this.libraryCursor) observer.observe(sentinel);
     };
     const fetchPage = async next => {
-      if (!current()) return;
-      more.disabled = true;
+      if (disposed || !current() || pending || next && !this.libraryCursor) return;
+      pending=true;retry.hidden=true;observer.disconnect();
+      const cursor=next ? this.libraryCursor : null;
+      if (cursor) filters.set("cursor",cursor);
       try {
-        if (next) filters.set("cursor", this.libraryCursor);
         const page = await request(IMAGE_API + "/library?" + filters);
-        if (!current()) return;
+        if (disposed || !current()) return;
         if (!Array.isArray(page.runs)) throw Error(t("Request failed ({status})", {status: "library"}));
-        for (const row of page.runs) this.libraryRows.set(row.name, row);
-        this.libraryCursor = page.next_cursor; this.libraryLoaded = true;
-        show();
+        if (cursor) seen.add(cursor);
+        const fresh=[];
+        for (const row of page.runs) if (row?.name && row.cover && !this.libraryRows.has(row.name)) {
+          this.libraryRows.set(row.name,row);
+          fresh.push(row);
+        }
+        this.libraryCursor = fresh.length && !seen.has(page.next_cursor) ? page.next_cursor : null;
+        this.libraryLoaded = true;
+        append(fresh);
       } catch (error) {
-        if (!current()) return;
-        more.disabled = false;
-        if (next) { this.status(error, true); return; }
+        if (disposed || !current()) return;
+        sentinel.hidden=true;
+        if (next) { renderDiagnostic(status,error); retry.hidden=false; return; }
         // Older servers and active legacy Builder projects keep their saved results available.
-        if (!query && !from && !until && names.length) await this.renderRunList(list, status, names, focusRun);
-        if (current()) renderDiagnostic(status, error);
-      }
+        if (!query && !from && !until && names.length) {
+          list.classList.remove("mmc-sheet-library-pages");
+          await this.renderRunList(list, status, names, focusRun);
+        } else retry.hidden=false;
+        if (!disposed && current()) renderDiagnostic(status, error);
+      } finally { pending=false; }
     };
-    list.after(more);
-    more.hidden = true;
-    if (this.libraryLoaded) show();
+    if (this.libraryLoaded) append([...this.libraryRows.values()]);
     else await fetchPage(false);
   }
 
@@ -1607,6 +1673,7 @@ class SheetRoom {
   }
 
   renderResults() {
+    this.disposeResultList?.();
     if (this.resultDetail) { this.renderResultDetail(); return; }
     const history = this.state.history ?? [];
     const names = [...new Set([...history.map(row => row.name), this.state.last_run, this.resultName])]
@@ -1660,6 +1727,7 @@ class SheetRoom {
   }
 
   renderResultDetail() {
+    this.disposeResultList?.();
     const detail = this.resultDetail;
     const history = this.state.history ?? [];
     const returnFocus = document.activeElement?.classList.contains("mmc-sheet-list-back");

@@ -264,6 +264,8 @@ class SheetGraphTests(unittest.TestCase):
                                              "save_views": True})
                 self.assertEqual(plan["layout"], layout)
                 self.assertEqual(plan["view_rows"], rows)
+                self.assertEqual(capabilities["render_sizes"][layout][body][megapixels],
+                                 (plan["width"], plan["height"]))
                 self.assertEqual(plan["width"] % (32 * len(rows[0])), 0)
                 self.assertEqual(plan["height"] % (32 * len(rows)), 0)
                 self.assertLessEqual(max(plan["width"], plan["height"]), 6272)
@@ -544,6 +546,22 @@ class SheetGraphTests(unittest.TestCase):
         self.assertFalse(composition["resize_source"])
         save, = [link for _, link in nodes[output.OUTPUT_NODE]]
         self.assertEqual(graph[save["source"][0]]["class_type"], "ImageCompositeMasked")
+
+    def test_prestage_weights_reach_each_loader_and_missing_paths_do_not_switch_to_a_namesake(self):
+        slots = [("model", "diffusion_models", "UNETLoader", "unet_name"),
+                 ("clip", "text_encoders", "CLIPLoader", "clip_name"), ("vae", "vae", "VAELoader", "vae_name")]
+        catalog = {**CATALOG}
+        selected = {}
+        for field, folder, _, _ in slots:
+            catalog[folder] = [*catalog[folder], rf"first\{field}.safetensors", rf"chosen\{field}.safetensors"]
+            selected[field] = f"chosen/{field}.safetensors"
+        with patch.object(MODULES["folder_paths"], "get_filename_list", side_effect=catalog.__getitem__):
+            _, _, nodes = self.build({"loras": [{"name": EXTRA_LORA, "strength": .7}]}, selected, model_source="prestage")
+            for field, _, node_type, argument in slots:
+                self.assertEqual(nodes[node_type][0][1][argument], rf"chosen\{field}.safetensors")
+            self.assertEqual(nodes["ContinuityH3ImageLoRA"][0][1]["strength_model"], .7)
+            with self.assertRaisesRegex(sheet.SheetError, "installed MiniMax H3 Image clip"):
+                self.build(models={**selected, "clip": "removed/clip.safetensors"}, model_source="prestage")
 
     def test_sheet_loras_use_native_catalog_entries_in_the_graph(self):
         windows = r"캐릭터\스타일\shared.safetensors"

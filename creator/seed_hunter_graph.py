@@ -131,7 +131,7 @@ def emit_candidate(graph, hunter, family, links, segment, payload, shot, weights
     latent = family.emit_seam_quality(graph, links, shot, quality_seams, None, latent,
                                      card, unique_id, report=False)
     head = shot.feather if shot.feather > 1 else 0
-    tail = shot.ends_feather if shot.ends_feather > 1 else 0
+    tail = (shot.ends_feather if shot.ends_feather > 1 else 0) + shot.guide_head_padding
     footage = graph.node("MiniMaxH3Reel", samples=latent, vae=links.vae, audio_vae=links.audio_vae,
                          head=head, tail=tail, fps=float(family.rules.fps))
     if shot.motion_fix:

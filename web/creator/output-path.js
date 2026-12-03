@@ -20,7 +20,8 @@ export function outputReference({ filename, subfolder, type = "output", continui
 // backend's media view route. These are file addresses that predate families.
 const LEGACY_INPUT_SHELVES = ["continuity"];
 const LEGACY_SHEET_SHELF = "minimax_sheets";
-const MANAGED_SHEET_SHELF = "minimax_h3/sheets_image";
+const PREVIOUS_SHEET_SHELF = "minimax_h3/sheets_image";
+const MANAGED_SHEET_SHELF = "minimax_h3/sheets_image_subject_object";
 const LEGACY_OUTPUT_SHELVES = ["continuity", "minimax", LEGACY_SHEET_SHELF];
 
 export function isLegacyMediaPath({ path, type, managed }) {
@@ -32,14 +33,15 @@ export function isLegacyMediaPath({ path, type, managed }) {
 }
 
 export function isSheetOutputFolder(subfolder, { managed = false } = {}) {
-  if (subfolder === MANAGED_SHEET_SHELF) return managed;
-  const shelf = [LEGACY_SHEET_SHELF, MANAGED_SHEET_SHELF].find(name => subfolder.startsWith(`${name}/`));
+  if (subfolder === MANAGED_SHEET_SHELF || subfolder === PREVIOUS_SHEET_SHELF) return managed;
+  const shelf = [LEGACY_SHEET_SHELF, PREVIOUS_SHEET_SHELF, MANAGED_SHEET_SHELF].find(name => subfolder.startsWith(`${name}/`));
   if (!shelf) return false;
   const names = subfolder.slice(shelf.length + 1).split("/");
   return names.length <= 2 && names.every(name => /^[A-Za-z0-9_-]+$/.test(name));
 }
 
-export function managedSheetFolder(subfolder) {
-  return subfolder.startsWith(`${LEGACY_SHEET_SHELF}/`)
-    ? MANAGED_SHEET_SHELF + subfolder.slice(LEGACY_SHEET_SHELF.length) : null;
+export function managedSheetFolder(subfolder, managed = false) {
+  const prior = managed ? PREVIOUS_SHEET_SHELF : LEGACY_SHEET_SHELF;
+  return subfolder === prior || subfolder.startsWith(`${prior}/`)
+    ? MANAGED_SHEET_SHELF + subfolder.slice(prior.length) : null;
 }

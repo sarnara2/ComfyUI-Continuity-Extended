@@ -364,7 +364,12 @@ class H3(base.Family):
         accel.plan(acceleration, sampling.steps)
 
     def compile(self, payload, image_size):
-        return compiler.compile_segment(payload, image_size)
+        compiled = compiler.compile_segment(payload, image_size)
+        try:
+            media.check_aligned_guide(compiled.aligned_guide)
+        except media.MediaError as exc:
+            raise compiler.CompileError(str(exc)) from exc
+        return compiled
 
     def routes(self, compiled, labels):
         return routed(compiled, labels)
@@ -629,7 +634,7 @@ class H3(base.Family):
                     latent_image=segment.out(2), disable_noise=False,
                     start_step=0, last_step=run.steps, force_full_denoise=False, **explicit)
                 handed = opening.out(0)
-                if payload.get("seam_road") in ("masked", "clown"):
+                if compiled.guide_head_frames or payload.get("seam_road") in ("masked", "clown"):
                     handed = graph.node("ContinuitySeamHold", latent=handed,
                                         source=segment.out(2)).out(0)
                 sampled = graph.node("ContinuityH3Sampler", model=model, latent_image=handed,
@@ -662,7 +667,7 @@ class H3(base.Family):
                 start_at_step=0, end_at_step=run.steps,
                 return_with_leftover_noise="enable", **common)
             handed = opening.out(0)
-            if payload.get("seam_road") in ("masked", "clown"):
+            if compiled.guide_head_frames or payload.get("seam_road") in ("masked", "clown"):
                 # The masked seam's run, put back under its mask before the
                 # second sitting reads it: the first hands its latent on
                 # scaled for the leftover noise, and the inpaint path would
@@ -894,6 +899,7 @@ class H3(base.Family):
             **({"custom_sigmas": refine_sampling.custom_sigmas} if refine_sampling.custom_sigmas else {}),
             **({"upscaler": upscaler} if upscaler else {}),
             **({"resample_audio_from": second.out(2)} if resample_audio else {}),
+            **({"guide_head_from": second.out(2)} if compiled.guide_head_frames else {}),
         ).out(0)
         if capture_conditioning:
             return refined, second.out(1), refine_against

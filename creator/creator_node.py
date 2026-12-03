@@ -505,6 +505,7 @@ class MiniMaxCreatorExtension(ComfyExtension):
         # imported here: a family registers its own node by being a family, and
         # this list stops being a place anyone has to remember to edit.
         return [MiniMaxH3Creator, MiniMaxH3Timeline, job_node.ContinuityJob, sheet_node.ContinuitySheetPublish,
+                sheet_node.ContinuityLocationSheetVideoSave,
                 sheet_image_output.ContinuityH3ImageSheetSave, sheet_node.ContinuityH3ImageSheetLCM, ContinuityH3ImageLoRA,
                 *timeline.NODES, *hybrid_windows.NODES, *hybrid_conditioning.NODES, *keystone_nodes.NODES, *joint_upscale.NODES, *seed_hunter_nodes.NODES,
                 *registry.segment_nodes(),

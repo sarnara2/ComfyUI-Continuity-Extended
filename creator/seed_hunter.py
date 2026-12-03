@@ -108,6 +108,12 @@ def _projection(piece, index):
     card = cards[index]
     following = cards[index + 1] if index + 1 < len(cards) else {}
     board = card.get("storyboard", piece.get("storyboard"))
+    # A BFS prefix depends on the previous generated shot even when the regular
+    # video seam is switched off on the authored card.
+    if index and (card.get("aligned_guide") or card.get("guide_seam")):
+        from . import compile as compiler
+        if compiler._guide_head_choice(piece, cards, index, index + 1):
+            return {**data, "segments": cards}
     if (card.get("continue") or card.get("continue_audio") or card.get("seam_pin")
             or card.get("seam_handoff") == "clown" or board or piece.get("sound")
             or following.get("kind") == "clip" and (following.get("continue") or following.get("continue_audio"))

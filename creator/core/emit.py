@@ -234,6 +234,7 @@ def _joint_capture_inputs(graph, family, weights, shot, payload, segment,
     try:
         data = joint_takes.capture_data(weights, shot, family.rules.fps,
                                         head=shot.feather if shot.feather > 1 else 0,
+                                        tail=shot.guide_head_padding,
                                         loras=loras, seed=seed, blend=parent is not None)
     except OSError:
         return {}  # A cache is optional even while a take is being requested.
@@ -296,7 +297,7 @@ def join_context_count(source, compiled, feather, fps):
     else:
         available = (compiled.frames
                      - (compiled.feather if compiled.feather > 1 else 0)
-                     - (compiled.ends_feather if compiled.ends_feather > 1 else 0))
+                     - (compiled.ends_feather if compiled.ends_feather > 1 else 0) - compiled.guide_head_padding)
     return int(feather) if available < wanted else min(73, wanted)
 
 
@@ -698,9 +699,11 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
             # `one.audio_tail_s` rather than the timeline's setting directly:
             # compile resolves the default overlap or its separate audio
             # window, and this is where that decision reaches the graph.
-            seams["prev_audio"] = inherited_audio(graph, source, one.audio_tail_s)
-            if one.seam_audio_handoff == "latent" and source_index in audio_handoffs:
-                seams["prev_audio_latent"] = audio_handoffs[source_index]
+            audio_index = payloads[index].get("continue_audio_from", source_index)
+            audio_source = source if audio_index == source_index else decoded[audio_index]
+            seams["prev_audio"] = inherited_audio(graph, audio_source, one.audio_tail_s)
+            if one.seam_audio_handoff == "latent" and audio_index in audio_handoffs:
+                seams["prev_audio_latent"] = audio_handoffs[audio_index]
         if one.storyboard:
             # The sheet of earlier passes this segment is shown, read off the
             # same `decoded` the seams read — so it, too, is of the passes as
@@ -802,6 +805,7 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
                 and source[0] == "pass" and source[2] is not None
                 and seams.get("prev_latent") is source[2]):
             native_overlap = {"overlap_source": source[1], "overlap_latent": source[2]}
+        tail_trim = (one.ends_feather if one.ends_feather > 1 else 0) + one.guide_head_padding
         written = graph.node(
             REEL_NODE, samples=latent, vae=links.vae, audio_vae=links.audio_vae,
             # The family's rate, for the same reason the save node is given it:
@@ -809,7 +813,7 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
             # arithmetic and the spill's stamp are both wrong at any other.
             fps=float(family.rules.fps),
             **({"head": one.feather} if one.feather > 1 else {}),
-            **({"tail": one.ends_feather} if one.ends_feather > 1 else {}),
+            **({"tail": tail_trim} if tail_trim else {}),
             **({"reel": reel} if reel is not None else {}), **native_overlap)
         source = written
 
@@ -852,10 +856,10 @@ def emit(family, payloads, labels, weights, sampling, acceleration, unique_id,
         # this card explicitly. Frames receivers simply do not wire the link.
         handoff = latent if (family.hands_latents and not one.face
                              and not (one.motion_fix and family.fixes_motion)
-                             and one.ends_feather <= 1) else None
+                             and not tail_trim) else None
         if (family.hands_latents and not one.face
                 and not (one.motion_fix and family.fixes_motion)
-                and one.ends_feather <= 1):
+                and not tail_trim):
             audio_handoffs[index] = latent
         decoded.append(("pass", source.out(1), handoff))
         if anchor is None and handoff is not None:

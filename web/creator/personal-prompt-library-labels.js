@@ -2,6 +2,8 @@ import { t, uiLocale } from "./i18n.js";
 
 const words = {
   "Personal prompt library": ["개인 프롬프트 라이브러리","個人プロンプトライブラリ","个人提示词库"],
+  "Replacement composer": ["교체 조합기","置換プロンプト作成","替换提示词组合器"],
+  "Prompt tools": ["프롬프트 도구","プロンプトツール","提示词工具"],
   "Prompt cards": ["프롬프트 카드","プロンプトカード","提示词卡片"],
   "Add card": ["카드 추가","カードを追加","添加卡片"],
   "Add prompt": ["프롬프트 추가","プロンプトを追加","添加提示词"],

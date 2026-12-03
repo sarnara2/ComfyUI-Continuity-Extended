@@ -144,7 +144,7 @@ def release_all():
 # ---- putting one on the queue -----------------------------------------------
 
 
-async def enqueue(prompt, client_id=None):
+async def enqueue(prompt, client_id=None, *, required_outputs=(), project_store=None):
     """Put an already-built API-format `prompt` on the queue. -> its `prompt_id`.
 
     The same four steps `server.post_prompt` takes, because this is the same
@@ -173,12 +173,22 @@ async def enqueue(prompt, client_id=None):
         # is a bug here rather than anything the person pressing can act on.
         log.error("[Continuity] a queued prompt would not validate: %s", valid[1])
         raise JobError(f"this job could not be queued: {valid[1]}")
+    missing = set(required_outputs).difference(valid[2])
+    if missing:
+        # Comfy can accept a graph with only a subset of its output nodes. An
+        # explicitly requested set of views must validate together before sampling.
+        log.error("[Continuity] rejected output branches %s: %s", sorted(missing), valid[3])
+        raise JobError(f"Could not validate the requested output(s): {', '.join(sorted(missing))}. {valid[3]}")
 
     server = PromptServer.instance
     number = server.number
     server.number += 1
     extra_data = {"client_id": client_id} if client_id else {}
-    server.prompt_queue.put((number, prompt_id, prompt, extra_data, valid[2], {}))
+    private = {}
+    if project_store is not None:
+        from . import project_video_outputs
+        private[project_video_outputs.QUEUE_OWNER] = project_store.owner
+    server.prompt_queue.put((number, prompt_id, prompt, extra_data, valid[2], private))
     return prompt_id
 
 

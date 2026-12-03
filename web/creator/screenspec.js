@@ -84,10 +84,10 @@ export function trackerSize(screen) {
            height: Math.max(2, roundHalfEven((h * scale) / 2) * 2) };
 }
 
-function roundHalfEven(x) {
+export function roundHalfEven(x, tolerance = 1e-9) {
   const floor = Math.floor(x);
   const diff = x - floor;
-  if (Math.abs(diff - 0.5) > 1e-9) return Math.round(x);
+  if (Math.abs(diff - 0.5) > tolerance) return Math.round(x);
   return floor % 2 === 0 ? floor : floor + 1;
 }
 

@@ -706,6 +706,25 @@ def _native_audio_seams(conditioning):
     return result
 
 
+def _aligned_guide_keyframe(vae, compiled, frame_count):
+    asset = compiled.aligned_guide
+    start = compiled.guide_head_frames
+    visible_frames = frame_count - start - compiled.guide_head_padding
+    frames, _ = media.load_video(asset.filename, want_audio=False, trim=asset.trim, crop=asset.crop,
+                                 max_seconds=visible_frames / FPS)
+    usable = min(frames.shape[0], visible_frames)
+    # Native Add Guide takes one image or a whole 17n+5 frame H3 clip.
+    count = 1 if usable < 5 else usable - (usable - 5) % 17
+    tail = compiled.ends_feather if compiled.ends_on else int(compiled.last_frame is not None)
+    if count > visible_frames - tail:
+        raise ValueError("The aligned guide overlaps the end frame or outgoing video seam. "
+                         "Choose a shorter guide window or turn off the other video input.")
+    video = _resize(frames[:count], compiled.width, compiled.height, "center")
+    # The guide's in-point belongs to the first delivered frame. The masked
+    # lead-in and the padding used to satisfy the VAE grid are not guide time.
+    return _pin({"latent": vae.encode(video)}, start)
+
+
 def encode(clip, vae, audio_vae, compiled, loaded, checkpoints=None, sound=None,
            masked_seam=False, native_audio_seams=False, clown_seam=False,
            keystone=None):
@@ -750,8 +769,24 @@ def encode(clip, vae, audio_vae, compiled, loaded, checkpoints=None, sound=None,
         raise ValueError(
             "Raylight sound seams require ComfyUI native audio timeline anchors. "
             "Update ComfyUI, switch the sound seam off, or use single-GPU.")
+    if native_audio_seams and compiled.aligned_guide is not None and not CORE_ANCHORS_ANYWHERE:
+        raise ValueError("Raylight aligned guides require ComfyUI native video timeline anchors. "
+                         "Update ComfyUI or use single-GPU.")
     inherited = loaded.get(PREV_LATENT, {}).get("latent")
-    if compiled.continues and (clown_seam or
+    if compiled.guide_head_frames:
+        # Use the frames actually delivered by the previous take. Its cached
+        # latent can include undelivered padding or predate a finishing pass.
+        head = compiled.guide_head_frames
+        tail = loaded[PREV_FRAME]["image"][-head:, ..., :3]
+        if tail.shape[0] != head:
+            raise ValueError("The previous take does not contain the required H3 guide head frames.")
+        if tail.shape[1:3] != (compiled.height, compiled.width):
+            tail = _resize(tail, compiled.width, compiled.height, "center")
+        run = vae.encode(tail)
+        if run.ndim != 5 or _frames_covered(int(run.shape[2])) != head:
+            raise ValueError("The previous take's guide head does not match the H3 frame grid.")
+        loaded = {**loaded, MASKED_RUN: {"latent": run}}
+    elif compiled.continues and (clown_seam or
             masked_seam and compiled.feather > 1 and inherited is not None):
         run = (_context_run(inherited, compiled.feather, compiled.width, compiled.height)
                if inherited is not None and compiled.feather > 1 else None)
@@ -813,11 +848,12 @@ def _encode_frames(clip, vae, audio_vae, compiled, loaded):
     """
     latent, frame_count = _empty_av_latent(compiled.width, compiled.height, compiled.frames)
 
+    end = frame_count - compiled.guide_head_padding
     prepared_key = reference_inputs.safe_key(compiled)
     images = []
     keyframes = []
 
-    if compiled.continues:
+    if compiled.continues and not compiled.guide_head_frames:
         # The source segment's tail. It was generated on this same canvas
         # — the timeline pins one geometry across every segment — so the resize
         # is a no-op that exists only so a hand-built request cannot skip it.
@@ -859,7 +895,7 @@ def _encode_frames(clip, vae, audio_vae, compiled, loaded):
                             or not compiled.ratio_from_image) else "disabled"
         image = _resize(loaded[compiled.last_frame.handle]["image"], compiled.width, compiled.height, crop)
         images.append(image)
-        keyframes.append(_pin({"image": image}, frame_count - 1, stock=frame_count - 1))
+        keyframes.append(_pin({"image": image}, end - 1, stock=frame_count - 1))
     elif compiled.ends_on:
         # The supplied clip this segment runs into, opening where this one
         # ends. Cover-cropped like any follower — the clip is conformed to the
@@ -879,11 +915,11 @@ def _encode_frames(clip, vae, audio_vae, compiled, loaded):
             # plays them once.
             keyframes.extend(_context_keyframes(
                 vae, head[:compiled.ends_feather], compiled.ends_feather,
-                at=frame_count - compiled.ends_feather))
+                at=end - compiled.ends_feather))
         else:
-            keyframes.append(_pin({"image": head[:1]}, frame_count - 1, stock=frame_count - 1))
+            keyframes.append(_pin({"image": head[:1]}, end - 1, stock=frame_count - 1))
 
-    seam_audio = _seam_blocks(audio_vae, compiled, loaded, frame_count) \
+    seam_audio = _seam_blocks(audio_vae, compiled, loaded, end) \
         if compiled.encodes_audio() else []
     unpinned = [block for block in seam_audio if AUDIO_END_KEY not in block]
     if unpinned:
@@ -1038,6 +1074,7 @@ def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None)
     print_of_vae = latents.fingerprint(vae, checkpoints.get("vae"))
     print_of_audio = latents.fingerprint(audio_vae, checkpoints.get("audio_vae"))
     latent, frame_count = _empty_av_latent(compiled.width, compiled.height, compiled.frames)
+    end = frame_count - compiled.guide_head_padding
 
     items = []   # tokenizer presentation, in request order
     presented_details = []  # soundtrack items and video blocks have different ordering
@@ -1188,10 +1225,10 @@ def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None)
         # After the user's blocks, so their <Audio N> numbering is untouched.
         # No presentation item and no label: a seam's sound is not a reference
         # the prompt cites, it is the seam's own sound riding in conditioning.
-        blocks.extend(_seam_blocks(audio_vae, compiled, loaded, frame_count))
+        blocks.extend(_seam_blocks(audio_vae, compiled, loaded, end))
 
     keyframes = []
-    if compiled.continues:
+    if compiled.continues and not compiled.guide_head_frames:
         # The seam alongside references — a combination old core's node
         # surface stops short of. The inherited frames ride as guides pinned
         # at their real positions: with references in the layout the target
@@ -1229,7 +1266,7 @@ def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None)
                         compiled.width, compiled.height, crop)
         items.append({"type": "image", "data": image})
         keyframes.append(_pin({"latent": vae.encode(image)},
-                              frame_count - 1, stock=frame_count - 1))
+                              end - 1, stock=frame_count - 1))
         presented_details.append(keyframes[-1])
     elif compiled.ends_on:
         # The seam into a supplied clip, alongside references — the mirror of
@@ -1239,10 +1276,13 @@ def _encode_references(clip, vae, audio_vae, compiled, loaded, checkpoints=None)
         if compiled.ends_feather > 1:
             keyframes.extend(_context_keyframes(
                 vae, head[:compiled.ends_feather], compiled.ends_feather,
-                at=frame_count - compiled.ends_feather))
+                at=end - compiled.ends_feather))
         else:
             keyframes.append(_pin({"latent": vae.encode(head[:1])},
-                                  frame_count - 1, stock=frame_count - 1))
+                                  end - 1, stock=frame_count - 1))
+
+    if compiled.aligned_guide is not None:
+        keyframes.append(_aligned_guide_keyframe(vae, compiled, frame_count))
 
     tally.say()
     tokens = clip.tokenize(compiled.prompt, minimax_ref_items=items)

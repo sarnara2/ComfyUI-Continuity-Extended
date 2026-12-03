@@ -271,17 +271,17 @@ def _file_report(relative, record, board):
 
 def _published_run(root, name):
     relative = _managed_relative(name)
-    directory = Path(storage._safe(root, relative))
+    directory = Path(outputs.existing_character_sheet_path(root, relative))
     found = []
     boards = [None, *(value.name for value in sorted(directory.iterdir()) if _BOARD.fullmatch(value.name) and value.is_dir())]
     for board in boards:
         try:
             slot = _managed_relative(name, board)
-            marker = _json(Path(storage._safe(root, f"{slot}/{board or name}.json")))
+            marker = _json(Path(outputs.existing_character_sheet_path(root, f"{slot}/{board or name}.json")))
             name_matches = marker.get("schema") == 1 and marker.get("run") == name
             filename = marker.get("sheetFile")
             if name_matches and _filename(filename):
-                source = Path(storage._safe(root, f"{slot}/{filename}"))
+                source = Path(outputs.existing_character_sheet_path(root, f"{slot}/{filename}"))
                 if file_identity.digest_for_file(source) == marker.get("sha256"):
                     found.append(_file_report(slot, marker, board))
         except (ValueError, OSError):
@@ -294,7 +294,7 @@ def _published_archive(managed, legacy, name):
     from . import output_migration
 
     def file(relative):
-        return output_migration.resolve(legacy, managed, relative, prepared=True)
+        return output_migration.resolve(legacy, managed, outputs.other_character_sheet_path(relative), prepared=True)
 
     def manifest(board=None):
         directory = _managed_relative(name, board)
@@ -358,7 +358,7 @@ def publish_run(name, completed_folder=None):
     managed, legacy = outputs.output_roots()
     with _publish_lock:
         try:
-            registered = _json(Path(storage._safe(managed, relative + "/" + _RUN_FILE)))
+            registered = _json(Path(outputs.existing_character_sheet_path(managed, relative + "/" + _RUN_FILE)))
             if registered != {"schema": 1, "run": name}:
                 raise SheetError("the sheet run does not belong to Continuity")
         except FileNotFoundError:
@@ -413,17 +413,17 @@ def export_source(body):
     if not _filename(filename):
         raise SheetError("select a sheet PNG")
     parts = subfolder.replace("\\", "/").split("/")
-    shelf = outputs.H3_SHEETS.split("/") if parts[:2] == outputs.H3_SHEETS.split("/") else ["minimax_sheets"]
+    shelf = parts[:2] if "/".join(parts[:2]) in outputs.CHARACTER_SHELVES else ["minimax_sheets"]
     if parts[:len(shelf)] != shelf or len(parts) - len(shelf) not in (1, 2) or any(part in ("", ".", "..") or ":" in part for part in parts):
         raise SheetError("that file is not in a Builder sheet folder")
     if body.get("continuity_output") is True:
         relative = _managed_relative(*parts[len(shelf):])
-        if shelf != outputs.H3_SHEETS.split("/"):
+        if "/".join(shelf) not in outputs.CHARACTER_SHELVES:
             raise SheetError("select a managed sheet output")
         root = outputs.directory()
-        directory = Path(storage._safe(root, relative))
-        source = Path(storage._safe(root, relative + "/" + filename))
-        manifest = Path(storage._safe(root, relative + "/" + directory.name + ".json"))
+        directory = Path(outputs.existing_character_sheet_path(root, relative))
+        source = Path(outputs.existing_character_sheet_path(root, relative + "/" + filename))
+        manifest = Path(outputs.existing_character_sheet_path(root, relative + "/" + directory.name + ".json"))
         record = _json(manifest)
         name = parts[len(shelf)]
         valid = record.get("run") == name and record.get("sheetFile") == filename \

@@ -259,7 +259,7 @@ export function openSheetExpressions(anchor, { settings, mainAvailable, rowAvail
       const prompt = personalPromptField(getPrompt(), () => {
           setPrompt(prompt.value);
           for (const item of presetList.querySelectorAll("button")) item.setAttribute("aria-pressed", String(item.dataset.prompt === prompt.value));
-        }, { rows: 2, limit: 250, placeholder: t("Enter an expression prompt"), disabled: busy });
+        }, { rows: 2, limit: 250, personalPromptMode: "image", placeholder: t("Enter an expression prompt"), disabled: busy });
       prompt.dataset.sheetExpressionPrompt = "";
       presetList.replaceChildren(...presetOptions.map((option, index) =>
         button("", event => {

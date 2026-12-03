@@ -38,6 +38,8 @@ from .creator.routes import lora_diagnostics  # noqa: F401  (last LoRA applicati
 from .creator.routes import render  # noqa: F401  (registers /continuity/render)
 from .creator.routes import reveal  # noqa: F401  (registers /continuity/reveal)
 from .creator.routes import sheet  # noqa: F401  (registers /continuity/sheet)
+from .creator.routes import location_sheet  # noqa: F401
+from .creator.routes import location_camera_depth  # noqa: F401
 from .creator.routes import seed_hunter  # noqa: F401
 from .creator.routes import storage  # noqa: F401  (registers /continuity/storage)
 from .creator.routes import system_monitor  # noqa: F401  (registers /continuity/system-monitor)

@@ -7,11 +7,13 @@ import { renderDiagnostic } from "./server-messages.js";
 import { libraryLabel as L } from "./personal-prompt-library-labels.js";
 import { libraryCss } from "./personal-prompt-library-style.js";
 import { patchViewPrefs, readViewPrefs } from "./viewprefs.js";
+import { mountSwapComposer } from "./bfs-swap-preset.js";
 
 const endpoint = "/continuity/personal-prompt-library";
 const clone = value => JSON.parse(JSON.stringify(value));
 const favoriteOrder = (a, b) => Number(a.starred_at) - Number(b.starred_at);
 const views = [["small", "Small thumbnails"], ["large", "Large thumbnails"], ["details", "Details"]];
+let dialogNumber = 0;
 
 function pill(text, click, attrs = {}) {
   return el("button", { type: "button", class: "mmc-pill", text: L(text), onclick: click, ...attrs });
@@ -49,8 +51,8 @@ function dialog(title, node, close) {
   // Keep keyboard focus inside the topmost dialog, including when the picker is nested.
   overlay.addEventListener("keydown", event => {
     if (event.key !== "Tab" || [...document.querySelectorAll(".mmc-overlay")].at(-1) !== overlay) return;
-    const stops = [...node.querySelectorAll("button,input,textarea,video[controls],summary,[contenteditable='true'],[tabindex='0']")]
-      .filter(control => !control.disabled && control.getClientRects().length && !control.closest("[inert]"));
+    const stops = [...node.querySelectorAll("button,input,textarea,select,video[controls],summary,[contenteditable='true'],[tabindex='0']")]
+      .filter(control => !control.disabled && control.tabIndex !== -1 && control.getClientRects().length && !control.closest("[inert]"));
     if (!stops.length) return;
     const end = event.shiftKey ? stops[0] : stops.at(-1);
     if (document.activeElement === end) { event.preventDefault(); (event.shiftKey ? stops.at(-1) : stops[0]).focus(); }
@@ -71,7 +73,8 @@ function confirmAction(message, action) {
   });
 }
 
-export function openPersonalPromptLibrary({ onInsert = null, onClose = null, projectId = null } = {}) {
+export function openPersonalPromptLibrary({ onInsert = null, onClose = null, projectId = null,
+  swapContext = {}, isInsertionCurrent = () => true } = {}) {
   if (!document.getElementById("mmc-personal-library-css")) {
     document.head.append(el("style", { id: "mmc-personal-library-css", text: libraryCss }));
   }
@@ -95,9 +98,52 @@ export function openPersonalPromptLibrary({ onInsert = null, onClose = null, pro
     "aria-label": L("File display mode") }, viewButtons);
   const pane = (bar, list) => el("section", { class: "mmc-library-pane" }, [bar, list]);
   const body = el("div", { class: "mmc-library-body" }, [pane(packBar, packsList), pane(entryBar, entryList)]);
+  const composerHost = el("div", { class:"mmc-library-swap-host" });
+  const composerStatus = el("div", { class:"mmc-library-status", role:"status" });
+  let disposeComposer = null;
+  const tabId = "mmc-prompt-" + ++dialogNumber;
+  const tabNames = [["library","Personal prompt library"],["swap","Replacement composer"]];
+  const panels = new Map(tabNames.map(([key]) => [key, el("section", {
+    class:"mmc-library-tab-panel", id:tabId + "-" + key, role:"tabpanel", hidden:key !== "library",
+    "aria-labelledby":tabId + "-tab-" + key, "data-library-panel":key,
+  }, key === "library" ? [status,body] : [composerStatus,composerHost])]));
+  const tabs = tabNames.map(([key,label]) => el("button", { class:"mmc-pill", type:"button", role:"tab",
+    text:L(label), id:tabId + "-tab-" + key, "aria-controls":tabId + "-" + key, "data-library-tab":key,
+    tabindex:key === "library" ? 0 : -1, "aria-selected":String(key === "library"), onclick:() => activate(key),
+    onkeydown:event => {
+      if (!["ArrowRight","ArrowLeft","Home","End"].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === "Home" ? "library" : event.key === "End" ? "swap" : key === "library" ? "swap" : "library";
+      activate(next); tabs.find(button => button.dataset.libraryTab === next)?.focus();
+    },
+  }));
+  function activate(selected) {
+    if (!sameUser() || busy) return;
+    const swapping = selected === "swap";
+    for (const tab of tabs) {
+      const active = tab.dataset.libraryTab === selected;
+      tab.setAttribute("aria-selected",String(active)); tab.tabIndex = active ? 0 : -1;
+      panels.get(tab.dataset.libraryTab).hidden = !active;
+    }
+    viewControl.hidden = swapping;
+    if (swapping && !disposeComposer) {
+      if (!isInsertionCurrent()) {
+        composerStatus.textContent = L("The selected field is no longer available.");
+        return;
+      }
+      disposeComposer = mountSwapComposer(composerHost, { ...swapContext,
+        isCurrent:() => sameUser() && isInsertionCurrent(),
+        onError:error => { composerStatus.textContent = error?.message || L("The selected field is no longer available."); },
+        onInsert:({mode,text}) => insert(mode, {id:"swap-composer", title:L("Replacement composer"), prompt:text}, composerStatus),
+      });
+    }
+  }
   const box = el("div", { class: "mmc-modal mmc-library" }, [
-    el("header", { class: "mmc-library-head" }, [el("strong", { text: L("Personal prompt library") }),
-      el("div", { class: "mmc-library-head-tools" }, [viewControl, closeButton])]), status, body,
+    el("header", { class: "mmc-library-head" }, [onInsert
+      ? el("div", { class:"mmc-library-tabs",role:"tablist","aria-label":L("Prompt tools") }, tabs)
+      : el("strong", { text: L("Personal prompt library") }),
+      el("div", { class: "mmc-library-head-tools" }, [viewControl, closeButton])]),
+    ...(onInsert ? panels.values() : [status,body]),
   ]);
   const unmount = dialog("Personal prompt library", box, close);
   let library = null, activeId = "", expanded = "", packStars = false, entryStars = false;
@@ -108,6 +154,7 @@ export function openPersonalPromptLibrary({ onInsert = null, onClose = null, pro
   function close(restoreFocus = true) {
     if (busy || disposed) return;
     disposed = true;
+    disposeComposer?.();
     onClose?.();
     unmount(restoreFocus);
   }
@@ -197,13 +244,20 @@ export function openPersonalPromptLibrary({ onInsert = null, onClose = null, pro
       list.splice(ix, 1);
     }, { place });
   }
-  async function insert(mode, item) {
+  async function insert(mode, item, place = status) {
     try {
-      if (!sameUser() || !onInsert) return;
+      if (!sameUser() || !onInsert || (place === composerStatus && !isInsertionCurrent())) {
+        place.textContent = L("The selected field is no longer available.");
+        return false;
+      }
       const accepted = await onInsert({ mode, entry: clone(item) });
-      if (accepted === false) status.textContent = L("The selected field is no longer available.");
+      if (accepted === false) place.textContent = L("The selected field is no longer available.");
       else close(false);
-    } catch (error) { renderDiagnostic(status, error, { message: error.message || L("The selected field is no longer available.") }); }
+      return accepted !== false;
+    } catch (error) {
+      renderDiagnostic(place, error, { message: error.message || L("The selected field is no longer available.") });
+      return false;
+    }
   }
 
   function rowKey(node, key) { node.dataset.item = key; return node; }

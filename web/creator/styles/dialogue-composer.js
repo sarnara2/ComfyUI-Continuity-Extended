@@ -55,6 +55,9 @@ export const css = `
 .mmc-dialogue-sound-options > div:empty { display: none; }
 .mmc-dialogue-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .mmc-dialogue-two label { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.mmc-dialogue-swap-language { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; }
+.mmc-dialogue-swap-language > label { flex: 1 1 8em; }
+.mmc-prompt-section [data-bfs-swap-open][hidden] { display: none !important; }
 .mmc-dialogue-dialog select, .mmc-dialogue-dialog input, .mmc-dialogue-dialog textarea {
   width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--mmc-line);
   border-radius: 10px; background: var(--mmc-surface); color: var(--mmc-text);

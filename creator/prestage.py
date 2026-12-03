@@ -50,7 +50,8 @@ DEFAULT_DATA = json.dumps({
     "arch": registry.DEFAULT_STILL_ARCH,
     "prompt": "",
     "aspect": compile_image.DEFAULT_ASPECT,
-    "short_edge": compile_image.DEFAULT_SHORT_EDGE,
+    "short_edge": compile_image.MAX_SHORT_EDGE,
+    "use_max_edge": True,
     "init": None,
     "refs": [],
     "loras": [],
@@ -170,6 +171,11 @@ class MiniMaxH3PreStage(io.ComfyNode):
             init = data.get("init")
             if isinstance(init, dict):
                 names.append(init.get("filename"))
+            for picture in [init, *(data.get("refs") or [])]:
+                angle = picture.get("camera_angle") if isinstance(picture, dict) else None
+                projection = angle.get("projection") if isinstance(angle, dict) else None
+                if isinstance(projection, dict) and projection.get("filename"):
+                    names.append(projection["filename"])
             # A blob from before MiniMax H3 Image keeps its media in the old
             # branch's request until it is compiled; watch those files too.
             request = (data.get("minimax") or {}).get("request") or {}
@@ -202,7 +208,7 @@ class MiniMaxH3PreStage(io.ComfyNode):
         # The row off the blob, falling back to the widgets — see `sampling.py`.
         # This node is the case that argues for the move most plainly: its
         # architectures want different rows (Krea at 52 steps and cfg 3.5,
-        # Ideogram at 7.0, H3 Image at 6 and 1.0) and there is one static schema
+        # Ideogram at 7.0, H3 Image at 8 and 1.0) and there is one static schema
         # underneath them wearing Krea's numbers. The accelerator half comes back
         # off and is dropped: no image branch emits a patch, so there is nothing
         # here for one to sit between.

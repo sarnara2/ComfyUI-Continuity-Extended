@@ -84,6 +84,9 @@ DEFAULT_AUDIO_TAIL_S = 1.0
 MAX_AUDIO_TAIL_S = 4.0
 
 HANDLE_RE = re.compile(r"@([A-Za-z]+-\d+)")
+# BFS source tags may border Korean particles or an ordinary speaker prefix.
+# Do not take a substring of an ASCII identifier/email for a guide citation.
+GUIDE_HANDLE_RE = re.compile(r"(?:(?<![A-Za-z0-9_@])|(?<=\(S))@([A-Za-z]+-\d+)(?![A-Za-z0-9_-])")
 
 # How a piece reaches the size it is finished at — one choice, three answers,
 # and the pill asks it once. "two_pass" samples at `sample_edge` — the trained
@@ -419,6 +422,8 @@ class Compiled:
     # seconds of that file". Whether the branch that reads it is actually loaded
     # is the guide *switch*'s answer, not this one's — see `creator/guide.py`.
     guide: Asset | None = None
+    aligned_guide: Asset | None = None
+    guide_head_frames: int = 0
     ref_images: list[Asset] = field(default_factory=list)
     ref_videos: list[Asset] = field(default_factory=list)
     ref_audios: list[Asset] = field(default_factory=list)
@@ -550,6 +555,10 @@ class Compiled:
     screens: tuple = ()
     warnings: list[str] = field(default_factory=list)   # advisory only, never prompt text
 
+    @property
+    def guide_head_padding(self):
+        return _guide_head_padding(self.guide_head_frames)
+
     def encodes_video(self):
         """Whether building this segment's conditioning calls `vae.encode`.
 
@@ -561,7 +570,8 @@ class Compiled:
         during sampling is VRAM the DiT could have had.
         """
         return bool(self.continues or self.ends_on or self.first_frame
-                    or self.last_frame or self.ref_images or self.ref_videos)
+                    or self.last_frame or self.ref_images or self.ref_videos
+                    or self.aligned_guide)
 
     @property
     def presents_head_frame(self):
@@ -882,6 +892,179 @@ def _parse_assets(raw):
     return assets
 
 
+def aligned_guide_enabled(card):
+    guide = card.get("aligned_guide")
+    return isinstance(guide, dict) and guide.get("enabled") is True
+
+
+GUIDE_HEAD_WIDTHS = (0, 5, 22, 39)
+
+
+def _guide_head_padding(width):
+    # Both the authored H3 shot and the clean head are 17n+5 frames.
+    return (h3.RULES.frame_step - h3.RULES.frame_offset) if width else 0
+
+
+def _guide_head_donor(segments, index):
+    """A guided shot, or an unbroken chain of opted-in BFS cards leading back to one."""
+    while index >= 0:
+        card = segments[index]
+        if is_clip(card):
+            return bool(card.get("_guided_take"))
+        if (index and card.get("merge")) or (index + 1 < len(segments) and segments[index + 1].get("merge")):
+            return False
+        if aligned_guide_enabled(card):
+            return True
+        edge = card.get("guide_seam")
+        if not index or not isinstance(edge, dict) or edge.get("mode") != "bfs":
+            return False
+        previous = segments[index - 1]
+        if not previous.get("card_id") or edge.get("source") != previous["card_id"]:
+            return False
+        if card.get("card_no") and previous.get("card_no") and card["card_no"] != previous["card_no"] + 1:
+            return False
+        index -= 1
+    return False
+
+
+def _guide_head_choice(data, segments, index, end):
+    """None uses the authored seam; zero starts fresh; a positive width uses the previous guided shot."""
+    card = segments[index]
+    if piece_family(data) != h3.ID or is_clip(card) or end != index + 1 or render_mode(data) != "chained":
+        return None
+    guided = aligned_guide_enabled(card)
+    previous = segments[index - 1] if index else {}
+    choice = card.get("aligned_guide") if guided else card.get("guide_seam")
+    if not guided and not (isinstance(choice, dict) and choice.get("mode") == "bfs"
+                           and previous.get("card_id") and choice.get("source") == previous["card_id"]):
+        return None
+    if not _guide_head_donor(segments, index - 1):
+        return 0 if guided else None
+    if card.get("card_no") and previous.get("card_no") and card["card_no"] != previous["card_no"] + 1:
+        return 0 if guided else None
+    width = choice.get("head_frames", 22)
+    if type(width) is not int or width not in GUIDE_HEAD_WIDTHS:
+        raise CompileError("BFS head must use 0, 5, 22 or 39 frames.")
+    if width and card.get("seam_pin"):
+        raise CompileError("A BFS head cannot share a card with clip pins. Turn off the BFS head or remove the clip pins.")
+    return width
+
+
+def _parse_aligned_guide(data):
+    if not aligned_guide_enabled(data):
+        return None
+    raw = data["aligned_guide"].get("asset")
+    filename = raw.get("filename") if isinstance(raw, dict) else None
+    if not isinstance(raw, dict) or raw.get("kind", "video") != "video" \
+            or not isinstance(filename, str) or not filename.strip():
+        raise CompileError("Choose a video before using the aligned guide.")
+    if refmod.is_mod(filename):
+        raise CompileError("Choose the original video for BFS. Saved RefMod references only contain reference latents.")
+    asset = _parse_assets([{
+        "handle": "aligned-guide", "role": "guide", "kind": "video", "track": "picture",
+        **{key: raw[key] for key in ("filename", "trim", "crop") if key in raw},
+    }])[0]
+    if asset.trim and not all(math.isfinite(value) for value in asset.trim):
+        raise CompileError("The aligned guide needs a finite start and end time.")
+    return asset
+
+
+def aligned_guide_tag(data):
+    source = data["aligned_guide"].get("asset") if aligned_guide_enabled(data) else None
+    handle = source.get("handle") if isinstance(source, dict) else None
+    return handle if isinstance(handle, str) and HANDLE_RE.fullmatch("@" + handle) else None
+
+
+def aligned_guide_prose(data):
+    """Resolve the registered guide on a temporary H3 request, before reference planning."""
+    handle = aligned_guide_tag(data)
+    if not handle:
+        return data  # Older cards have a guide file without a project tag.
+
+    # Speaker tokens and sound fields are independent roles. Complete dialogue
+    # is literal, as it is in the normal asset/subject substitution paths.
+    def visual(text):
+        if not isinstance(text, str):
+            return text
+        def replace_source(prose):
+            return subjects.substitute_prose(GUIDE_HANDLE_RE,
+                lambda m: "the guide video" if m[1] == handle else m[0], prose)
+        cursor, chunks = 0, []
+        for token in subjects.prose_matches(subjects.SPEAKER_RE, text):
+            chunks.extend((replace_source(text[cursor:token.start()]), token[0]))
+            cursor = token.end()
+        return "".join(chunks) + replace_source(text[cursor:])
+
+    def sections(rows):
+        return {name: visual(text) if name not in (contextir.SOUNDSCAPE_FIELD, contextir.MUSIC_FIELD)
+                else text for name, text in rows.items()}
+
+    def document(text):
+        if not isinstance(text, str) or not any(contextir.has_field(text, key) for key in
+                                               (contextir.SOUNDSCAPE_FIELD, contextir.MUSIC_FIELD)):
+            return visual(text)
+        # Legacy/refined bodies can embed actual audio fields in the same
+        # string. A guide reference in those fields is still a sound input.
+        body, fields = contextir.split_sections(text)
+        result_body, result_fields = visual(body), sections(fields)
+        if result_body == body and result_fields == fields:
+            return text
+        return contextir.join_paragraphs(result_body, *(f"{name}: {value}" for name, value in result_fields.items()))
+
+    result = dict(data)
+    for key in ("prompt", "prompt_override"):
+        if key in result:
+            result[key] = document(result[key])
+    if isinstance(data.get("prompt_sections"), dict):
+        result["prompt_sections"] = sections(data["prompt_sections"])
+    if isinstance(data.get("retention_blocks"), list):
+        result["retention_blocks"] = [{**block, "text": visual(block["text"])}
+            if isinstance(block, dict) and block.get("type") == "text" and "text" in block else block
+            for block in data["retention_blocks"]]
+    if isinstance(data.get("refined"), dict):
+        draft = dict(data["refined"])
+        if "body" in draft:
+            draft["body"] = document(draft["body"])
+        if isinstance(draft.get("sections"), dict):
+            draft["sections"] = sections(draft["sections"])
+        result["refined"] = draft
+    # Match the saved tag and full clip identity. Never claim a same-named
+    # local override, a different crop/trim, or another alias for this file.
+    candidates = [item for item in data.get("assets") or () if isinstance(item, dict)
+                  and item.get("handle") == handle]
+    parts = [item for asset in data.get("assets") or () if isinstance(asset, dict)
+             for item in asset.get("panels") or () if isinstance(item, dict)]
+    other_owners = [*parts, *(data.get("screens") or ()), *(data.get("subjects") or ())]
+    if any(isinstance(item, dict) and item.get("handle") == handle for item in other_owners):
+        raise CompileError(f"BFS guide @{handle} conflicts with another handle. Select the guide video again.")
+    guide = _parse_aligned_guide(data)
+    if candidates:
+        # A muted shelf video can still be selected as the independent BFS
+        # guide. Check its full identity without changing the normal mute.
+        parsed = _parse_assets([{**item, "enabled": True} for item in candidates])
+        if (len(candidates) != 1 or len(parsed) != 1 or parsed[0].kind != "video"
+                or parsed[0].role != "reference" or (guide.filename, guide.trim, guide.crop)
+                != (parsed[0].filename, parsed[0].trim, parsed[0].crop)):
+            raise CompileError(f"BFS guide @{handle} does not match its registered video. Select the guide video again.")
+        if result == data:
+            return data
+        # Its frame-aligned latent already conditions the generation. Keep an
+        # additional reference only for an independent cast, audio or clip use.
+        try:
+            cast = subjects.parse(data.get("subjects"), h3.ID)
+        except subjects.SubjectError as exc:
+            raise CompileError(str(exc)) from exc
+        extra = [str(item.get(key) or "") for item in [*data["assets"], *parts,
+                 *(data.get("reference_annotations") or ())] if isinstance(item, dict)
+                 for key in ("description", "usage_rules")]
+        ordinary = _reference_citations(result, extra, cast, grammar.of(h3.ID), GUIDE_HANDLE_RE)
+        origin = any(isinstance(item.get("replacement_origin"), dict) and item["replacement_origin"].get("handle") == handle
+                     for item in data["assets"] if isinstance(item, dict))
+        if handle not in ordinary and not origin and not _structural_timeline_asset(candidates[0]):
+            result["assets"] = [item for item in data["assets"] if item is not candidates[0]]
+    return result
+
+
 def _parse_panels(owner, role, kind, raw, seen):
     """A plate's panels -> a tuple of `Asset`s, or `()` where there are none.
 
@@ -1176,11 +1359,11 @@ def _keyframe_labels(first_frame, last_frame, seam_presented=False,
     return labels
 
 
-def _asset_citations(text):
-    return (match[1] for match in subjects.prose_matches(HANDLE_RE, text))
+def _asset_citations(text, pattern=HANDLE_RE):
+    return (match[1] for match in subjects.prose_matches(pattern, text))
 
 
-def _substitute(prompt, labels, assets, where="prompt", muted=()):
+def _substitute(prompt, labels, assets, where="prompt", muted=(), pattern=HANDLE_RE):
     """Replace every `@handle` with its H3 label.
 
     Only handles that name a real asset are touched, so ordinary prose ("meet me
@@ -1198,7 +1381,7 @@ def _substitute(prompt, labels, assets, where="prompt", muted=()):
     # refuse a card the picker had just built.
     known = {a.handle for a in assets}
     known.update(panel.handle for a in assets for panel in a.panels)
-    dangling = sorted({h for h in _asset_citations(prompt) if h not in known})
+    dangling = sorted({h for h in _asset_citations(prompt, pattern) if h not in known})
     # A muted reference is attached and on screen, so "no such asset" is a lie
     # about the one case where the user is looking straight at the file. It is
     # still a refusal: the label it would take names a picture this run does not
@@ -1219,7 +1402,7 @@ def _substitute(prompt, labels, assets, where="prompt", muted=()):
             f"{where} references " + ", ".join("@" + h for h in dangling)
             + " but no such asset is attached"
         )
-    return subjects.substitute_prose(HANDLE_RE, lambda m: labels.get(m[1], m[0]), prompt)
+    return subjects.substitute_prose(pattern, lambda m: labels.get(m[1], m[0]), prompt)
 
 
 def _substitute_subjects(text, cast, subject_labels):
@@ -1933,7 +2116,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
                     ends_feather_pin=False, storyboard=False, motion_fix=False,
                     family=registry.DEFAULT_VIDEO, seam_audio_handoff="pcm",
                     seam_audio_frames=0, seam_join_match=False, seam_diagnostics=False,
-                    seam_handoff=None, seam_clown_source=None):
+                    seam_handoff=None, seam_clown_source=None, guide_head_frames=0):
     """`creator_data` dict -> `Compiled`.
 
     `family` is which architecture this generation is for, and it decides two
@@ -1978,6 +2161,11 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
         raise CompileError("creator_data must be a JSON object")
 
     data = apply_field_refinement(canonicalize_prompt_inputs(data, expressions=None if family == h3.ID else "omit"))
+    asset_pattern = HANDLE_RE
+    if family == h3.ID:
+        if aligned_guide_tag(data) or data.get("_bfs_repair_prose"):
+            asset_pattern = GUIDE_HANDLE_RE
+        data = aligned_guide_prose(data)
 
     rules = registry.RULES[family]
     # How this family reads a request — its caps, its mode names, its routing
@@ -2120,6 +2308,15 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
             "drawing, and two would be two answers to the same question"
         )
     guide = guides[0] if guides else None
+    aligned_guide = _parse_aligned_guide(data) if family == h3.ID else None
+    if type(guide_head_frames) is not int or guide_head_frames not in GUIDE_HEAD_WIDTHS:
+        raise CompileError("BFS head must use 0, 5, 22 or 39 frames.")
+    if guide_head_frames and (family != h3.ID or not continues or feather != guide_head_frames or first_frame is not None):
+        raise CompileError("A BFS head needs an H3 video continuation with no separate start frame.")
+    if aligned_guide is not None and (continues and not guide_head_frames or first_frame is not None):
+        raise CompileError(
+            "The aligned guide starts at the first frame. Remove the separate start frame "
+            "or turn the incoming video seam off for this card.")
 
     refs = [a for a in assets if a.role == "reference"]
     ref_images = [a for a in refs if a.kind == "image"]
@@ -2193,6 +2390,8 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
 
     mode = _derive_mode(family_grammar, first_frame, last_frame,
                         ref_images, ref_videos, ref_audios, continues, ends_on)
+    if aligned_guide is not None:
+        mode = family_grammar.modes["reference"]
 
     feather = _check_feather(feather, continues, "continue from an earlier one", rules)
     ends_feather = _check_feather(ends_feather, ends_on, "run into a clip", rules)
@@ -2249,6 +2448,8 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
 
     checkpoint, pinned = _resolve_checkpoint(family_grammar, mode,
                                              data.get("checkpoint"), family)
+    if aligned_guide is not None and checkpoint != "ref2va":
+        raise CompileError("The aligned guide requires Ref2VA. Choose Ref2VA or Auto for this card.")
     if mode == family_grammar.modes.get("reference"):
         plan = plan_references(ref_images, ref_videos, ref_audios, family_grammar)
         labels = _labels_from_plan(plan)
@@ -2285,7 +2486,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
         except subjects.SubjectError as exc:
             raise CompileError(str(exc)) from exc
         return _substitute_subjects(
-            _substitute(spoken, labels, citable, where=where, muted=muted), cast, subject_labels)
+            _substitute(spoken, labels, citable, where=where, muted=muted, pattern=asset_pattern), cast, subject_labels)
 
     body = resolve_text(raw_body)
 
@@ -2305,7 +2506,8 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
         body = f"{prefix}, {body}" if body.strip() else prefix
 
     seconds_shown = data.get("duration_s", 6)
-    frames = canvas.frames_for_seconds(seconds_shown, rules)
+    authored_frames = canvas.frames_for_seconds(seconds_shown, rules)
+    frames = authored_frames + guide_head_frames + _guide_head_padding(guide_head_frames)
     short_edge = data.get("short_edge", rules.native_short_edge)
 
     # Whether the model picks this shot's length. Only where the family has
@@ -2325,13 +2527,13 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     # Both blends spend frames the same way, so what has to fit is the two of
     # them together: a segment blended at both ends re-generates a run at each,
     # and both are trimmed off after decode.
-    overlap = (feather if feather > 1 else 0) + (ends_feather if ends_feather > 1 else 0)
-    if overlap and frames < 2 * overlap:
+    overlap = (feather if feather > 1 and not guide_head_frames else 0) + (ends_feather if ends_feather > 1 else 0)
+    if overlap and authored_frames < 2 * overlap:
         raise CompileError(
             f"a {overlap}-frame blend needs a segment of at least "
             f"{2 * overlap} frames (~{2 * overlap / rules.fps:.1f} s) — the "
             f"blended run is trimmed off after decode, and this segment has "
-            f"only {frames}"
+            f"only {authored_frames}"
         )
 
     # A render whose first pass sits under the slider goes one of two ways: one
@@ -2515,7 +2717,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     prompt = family_grammar.compose(
         mode=prompt_mode, encode_mode=mode, body=body,
         soundscape=soundscape, music=music,
-        frames=frames, seconds=canvas.seconds_for_frames(frames, rules),
+        frames=frames, seconds=canvas.seconds_for_frames(authored_frames + guide_head_frames, rules),
         # The labels this generation assigned, and the two frames that may hold
         # one. A family that cites by ordinal has to say what the ordinals are;
         # one that does not has no use for either.
@@ -2620,7 +2822,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
         soundscape=soundscape,
         music=music,
         frames=frames,
-        seconds=canvas.seconds_for_frames(frames, rules),
+        seconds=canvas.seconds_for_frames(authored_frames, rules),
         width=width,
         height=height,
         ratio=ratio,
@@ -2630,6 +2832,8 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
         first_frame=first_frame,
         last_frame=last_frame,
         guide=guide,
+        aligned_guide=aligned_guide,
+        guide_head_frames=guide_head_frames,
         ref_images=ref_images,
         ref_videos=ref_videos,
         ref_audios=ref_audios,
@@ -3077,10 +3281,11 @@ def rendered_piece(data, *, selected_clips=None):
         if not include(head):
             continue
         if not is_held(head):
+            choice = _guide_head_choice(data, segments, start, end)
             # The previous card means its original strip position. A held
             # pass without a take disappears below, but cannot change this
             # baseline to an older card, even with a different motion source.
-            if (start and start - 1 not in place and piece_family(data) == h3.ID
+            if (choice is None and start and start - 1 not in place and piece_family(data) == h3.ID
                     and not is_clip(head) and head.get("continue")
                     and head.get("seam_handoff") == "clown"
                     and head.get("seam_clown_source") == CLOWN_PREVIOUS):
@@ -3096,13 +3301,20 @@ def rendered_piece(data, *, selected_clips=None):
                 # A gap left by an omitted card must leave that seam inactive.
                 rendered[first].pop("continue", None)
                 rendered[first].pop("continue_audio", None)
-            _rebase_seam(rendered[first], segments, start, first, place)
+            if choice and start - 1 not in place:
+                raise CompileError(f"segment {start + 1}: The previous guided card has no take. "
+                                   "Generate it first or turn off the BFS head.")
+            _rebase_seam(rendered[first], segments, start, first, place, guide_choice=choice)
             _rebase_storyboard(rendered[first], data, segments, start, place)
             continue
         if is_kept(head):
             for index in range(start, end):
                 place[index] = len(rendered)
             kept = {**take_spec(head, start), "card_no": start + 1}
+            if end == start + 1 and piece_family(data) == h3.ID and _guide_head_donor(segments, start):
+                kept["_guided_take"] = True
+                if head.get("card_id"):
+                    kept["card_id"] = head["card_id"]
             if head.get("card_id") in pin_sources:
                 kept["card_id"] = head["card_id"]
             # Kept merged passes represent all their cards. Preserve these
@@ -3209,7 +3421,7 @@ def varied_piece(data, seed):
     return {**piece, "segments": chosen}
 
 
-def _rebase_seam(card, segments, start, first, place):
+def _rebase_seam(card, segments, start, first, place, *, guide_choice=None):
     """Point a live card's seam at the card it names, in a shortened render.
 
     Two things go wrong when a render holds cards back, and both are silent.
@@ -3237,7 +3449,7 @@ def _rebase_seam(card, segments, start, first, place):
     head = segments[start]
     if not start or is_clip(head):
         return
-    if not (head.get("continue") or head.get("continue_audio")):
+    if not (guide_choice is None and head.get("continue") or head.get("continue_audio")):
         return
     source = _continue_source(head.get("continue_from"), start)
     if source is None:
@@ -3418,6 +3630,15 @@ def timeline_windows(data, segments=None, runs=None):
         # leniently — a bad feather is `compile_request`'s to refuse, with the
         # frame count in hand to say why.
         lead = _blend(head) if position and head.get("continue") else 0
+        guide_choice = _guide_head_choice(data, segments, start, end)
+        guide_head = 0
+        if guide_choice is not None:
+            available = windows[-1].frames if windows else 0
+            limit = min(guide_choice, max(available, 0))
+            guide_head = max(width for width in GUIDE_HEAD_WIDTHS if width <= limit)
+            lead = guide_head
+            if guide_head:
+                sampled += guide_head + _guide_head_padding(guide_head)
         # ...and the blend at the far end, which a clip in front of this pass
         # owns: those frames are re-generated at this pass's tail and trimmed
         # off it, so they are sampled and never delivered just the same.
@@ -3435,9 +3656,10 @@ def timeline_windows(data, segments=None, runs=None):
             lead = lead if lead > 1 else 0
             tail = tail if tail > 1 else 0
 
-        windows.append(Window(at=at, frames=sampled - lead - tail,
+        delivered = sampled - lead - tail - _guide_head_padding(guide_head)
+        windows.append(Window(at=at, frames=delivered,
                               sampled_at=at - lead, sampled=sampled, clip=False))
-        at += sampled - lead - tail
+        at += delivered
     return windows
 
 
@@ -3605,21 +3827,21 @@ def cited_pool(pool, request, extra_texts=(), cast=(), family_grammar=None):
             or any(panel.handle in found for panel in asset.panels)]
 
 
-def _reference_citations(request, extra_texts, cast, family_grammar):
+def _reference_citations(request, extra_texts, cast, family_grammar, pattern=HANDLE_RE):
     texts = _cited_texts(request, extra_texts, family_grammar)
     found = set(subjects.speaking(texts))
     for text in texts:
-        found.update(_asset_citations(text))
+        found.update(_asset_citations(text, pattern))
     # A subject citation is a citation of every file behind it: writing `@anna`
     # is the whole gesture, and it would be a strange one that made you name them
     # photographs beside them. Only the files a subject is *made of* — the clip
     # somebody is replaced in comes along too, because the replacement is stated
     # against it.
-    pattern = subjects.citation_re(cast)
-    if pattern is not None:
+    cast_pattern = subjects.citation_re(cast)
+    if cast_pattern is not None:
         named = set()
         for text in texts:
-            named.update(match[1] for match in subjects.prose_matches(pattern, text))
+            named.update(match[1] for match in subjects.prose_matches(cast_pattern, text))
         for subject in cast:
             if subject.handle in named:
                 usage = _usage_texts(request, [subject])
@@ -3635,7 +3857,7 @@ def _reference_citations(request, extra_texts, cast, family_grammar):
                 # generation was refused for a file the citation should have
                 # brought with it.
                 found.update(subject.replaces)
-                found.update(h for text in usage for h in _asset_citations(text))
+                found.update(h for text in usage for h in _asset_citations(text, pattern))
                 found.update(subjects.speaking(usage))
     return found
 
@@ -3780,7 +4002,7 @@ PIECE_FIELDS = ("family", "aspect", "aspect_source", "short_edge", "upscale",
 # piece and must not become a shot nobody wrote.
 _LONE_SHOT_KEYS = ("prompt", "assets", "loras", "duration_s", "checkpoint",
                    "refined", "soundscape", "music", "prompt_sections",
-                   "retention_blocks", "retention_overrides")
+                   "retention_blocks", "retention_overrides", "aligned_guide")
 
 # A workflow boundary, never a low-level resolved render request. Old global
 # switches and card string overrides start OFF once; saved new choices survive.
@@ -4149,7 +4371,8 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None, *,
     # loader is built, let alone a sampler run. Frames rather than cards or
     # passes: see `MAX_TIMELINE_MINUTES`.
     rules = rules_of(data)
-    frames = timeline_frames(data, segments, runs)
+    windows = timeline_windows(data, segments, runs)
+    frames = sum(window.frames for window in windows)
     if frames > max_timeline_frames(rules):
         raise CompileError(
             f"this timeline runs to "
@@ -4237,13 +4460,15 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None, *,
         # clip card is the seam running the other way (the shot before it ends
         # on the clip's first frame), which is read separately below.
         live = start > 0 and not is_clip(head)
-        payload["continue"] = live and bool(head.get("continue"))
+        guide_choice = _guide_head_choice(data, segments, start, end)
+        guide_head = windows[position].at - windows[position].sampled_at if guide_choice else 0
+        payload["continue"] = live and (bool(guide_head) if guide_choice is not None else bool(head.get("continue")))
         # Independent of the picture: a hard cut whose music keeps playing is
         # an ordinary thing to want, and so is a match cut that resets the
         # sound. Two switches on the seam rather than one with three states.
         payload["continue_audio"] = live and bool(head.get("continue_audio"))
         source = _continue_source(head.get("continue_from"), start) \
-            if payload["continue"] or payload["continue_audio"] else None
+            if (guide_choice is None and payload["continue"]) or payload["continue_audio"] else None
         if payload["continue_audio"]:
             donor = segments[start - 1 if source is None else source]
             if is_clip(donor) and (donor.get("sound") is False or donor.get("has_audio") is False):
@@ -4257,11 +4482,13 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None, *,
         # worth refusing a whole timeline over.
         if payload["continue"] or payload["continue_audio"]:
             if source is not None and payload_of[source] != position - 1:
-                payload["continue_from"] = payload_of[source]
+                payload["continue_audio_from" if guide_head else "continue_from"] = payload_of[source]
         # The seam's width. Validated in compile_request, where the frame count
         # is known; only carried when it says something — absent means the
         # classic single-frame seam, like the other seam keys.
-        if payload["continue"]:
+        if guide_head:
+            payload.update(guide_head_frames=guide_head, feather=guide_head, seam_handoff="frames")
+        elif payload["continue"]:
             try:
                 feather = int(head.get("feather") or 1)
             except (TypeError, ValueError) as exc:
@@ -4279,7 +4506,7 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None, *,
             if restore:
                 payload["seam_restore"] = restore
         if piece_family(data) == "h3" and live:
-            if payload["continue"]:
+            if payload["continue"] and not guide_head:
                 picture_handoff = seam_video_handoff(head.get("seam_handoff"))
                 if picture_handoff is not None:
                     payload["seam_handoff"] = picture_handoff
@@ -4306,11 +4533,11 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None, *,
                     audio_frames = seam_audio_window(head.get("seam_audio_frames"), rules.fps)
                     if audio_frames:
                         payload["seam_audio_frames"] = audio_frames
-            if payload.get("feather", 1) > 1 and head.get("seam_join_match"):
+            if payload.get("feather", 1) > 1 and not guide_head and head.get("seam_join_match"):
                 payload["seam_join_match"] = True
             if (payload["continue"] or payload["continue_audio"]) and head.get("seam_diagnostics"):
                 payload["seam_diagnostics"] = True
-            if head.get("geiru_keystone") is True:
+            if guide_choice is None and head.get("geiru_keystone") is True:
                 payload["geiru_keystone"] = True
         # The motion fix is the card's own switch rather than the seam's, read
         # off the run's first segment like the rest; carried only when it is
@@ -4433,6 +4660,8 @@ def _stamp_sound(data, segments, runs, payloads, rules, total_frames, *, authore
             card = int(segments[start].get("card_no") or start + 1)
             offset = authored_starts[card] - window.at
             window = replace(window, at=window.at + offset, sampled_at=window.sampled_at + offset)
+        if width := payload.get("guide_head_frames"):
+            window = replace(window, sampled=window.sampled - _guide_head_padding(width))
         blocks = sound.for_window(lane, window, rules)
         if not blocks:
             continue
@@ -4874,6 +5103,11 @@ def _chained_request(data, segment, pool, global_prompt, cast=(), *, cited_only=
         global_prompt = _without_prompt_audio(override["prompt"])
     request = dict(segment)
     request.pop("global_overrides", None)
+    if not aligned_guide_enabled(segment) or piece_family(data) != h3.ID:
+        request.pop("aligned_guide", None)
+    elif "head_frames" in request["aligned_guide"]:
+        request["aligned_guide"] = {key: value for key, value in request["aligned_guide"].items() if key != "head_frames"}
+    request.pop("guide_seam", None)
     # Lifted out of the request and onto the payload: they are facts about
     # the seam in front of this segment, not about the generation. `merge` goes
     # with them — it is the statement that there is no seam here at all, and it
@@ -5209,6 +5443,13 @@ def _group_payload(data, start=0, end=None, reference_bindings=None, *, cited_on
         cited_only = _timeline_cites_references(data)
     segments = timeline_segments(data)
     cards = segments[start:end]
+    aligned_index = (next((index for index, card in enumerate(cards)
+                           if aligned_guide_enabled(card)), None)
+                     if piece_family(data) == h3.ID else None)
+    if aligned_index is not None and len(cards) > 1:
+        card_no = cards[aligned_index].get("card_no") or start + aligned_index + 1
+        raise CompileError(f"segment {card_no}: An aligned guide requires its own generation pass. "
+                           "Switch to Chain or remove the merge around this card.")
     override_index = next((index for index, card in enumerate(cards)
                            if card_global_overrides(card) is not None), None)
     if override_index is not None:
@@ -5713,6 +5954,14 @@ def _group_payload(data, start=0, end=None, reference_bindings=None, *, cited_on
     pin = _agree([s.get("checkpoint") for s in group], "the checkpoint", blank="auto")
     if pin != "auto":
         request["checkpoint"] = pin
+    if aligned_index is not None:
+        request["aligned_guide"] = {key: value for key, value in cards[aligned_index]["aligned_guide"].items()
+                                    if key != "head_frames"}
+        # A guide requires a single-card pass, so this is also the rename
+        # map used for its prose. Its source must follow the very same alias.
+        source = request["aligned_guide"].get("asset")
+        if isinstance(source, dict) and source.get("handle") in rename:
+            request["aligned_guide"]["asset"] = {**source, "handle": rename[source["handle"]]}
 
     # `shots` is counted off the finished description rather than taken as the
     # number of cards, because a card may number several shots of its own. The
@@ -5764,6 +6013,11 @@ def prompt_binding(compiled):
         "continues": compiled.continues, "ends_on": compiled.ends_on,
         "storyboard": compiled.storyboard,
     }
+    if compiled.aligned_guide is not None or compiled.guide_head_frames:
+        value["bfs_guide"] = {
+            "asset": reference(compiled.aligned_guide) if compiled.aligned_guide is not None else None,
+            "head_frames": compiled.guide_head_frames,
+        }
     return json.loads(json.dumps(value))
 
 
@@ -5781,6 +6035,7 @@ def compile_segment(payload, image_size_lookup=None, family=registry.DEFAULT_VID
     compiled = compile_request(
         payload["request"], image_size_lookup, family=family,
         continues=bool(payload.get("continue")),
+        guide_head_frames=payload.get("guide_head_frames", 0),
         continues_audio=bool(payload.get("continue_audio")),
         carries_sound=bool(payload.get("sound")),
         shots=int(payload.get("shots", 1)),

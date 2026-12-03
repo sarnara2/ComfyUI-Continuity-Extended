@@ -116,6 +116,19 @@ def stamp(filename):
         raise MediaError(f"{filename!r} could not be read: {exc}") from exc
 
 
+def check_aligned_guide(asset):
+    """Confirm the BFS source is readable before building its render graph."""
+    if asset is None:
+        return
+    try:
+        with open(resolve(asset.filename), "rb"):
+            pass
+    except PermissionError as exc:
+        raise MediaError("The BFS guide video cannot be read. Check file permissions or select another video.") from exc
+    except (MediaError, OSError) as exc:
+        raise MediaError("The BFS guide video is unavailable. Restore the file or select another video.") from exc
+
+
 class Deferred(dict):
     """A `load_all` entry that decodes the file the first time it is read.
 
@@ -334,6 +347,10 @@ def load_video(filename, want_audio=False, trim=None, max_seconds=None, crop=Non
     start, duration = _decode_window(trim, max_seconds)
     try:
         frames = _frames_at(filename, start, duration, TARGET_FPS, crop=crop)
+    except MediaError:
+        raise
+    except FileNotFoundError as exc:
+        raise MediaError(f"{filename!r} could not be found") from exc
     except ValueError as exc:
         raise MediaError(f"{filename!r} has no video frames") from exc
     if frames.shape[0] == 0:

@@ -463,6 +463,7 @@ export function openTimelinePreview({ timeline, projectId = null, returnFocus = 
 
   function frameAction(shownVideo, shownPlayer) {
     return frameHandoffButton({
+      surface: () => shownVideo || shownPlayer?.root.querySelector(".mmc-adopted-screen"),
       isCurrent: () => current() && video === shownVideo && player === shownPlayer,
       capture: valid => shownVideo
         ? capturePreviewFrame(shownVideo, { filename: shownVideo.dataset.filename.startsWith("preview-cache:")

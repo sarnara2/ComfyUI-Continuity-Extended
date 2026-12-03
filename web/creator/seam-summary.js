@@ -15,9 +15,10 @@ export function seamSummary(piece, segment, { fallbackHandoff = "latent" } = {})
   const pass = S.passOf(piece, index);
   const scopeProblem = index === 0 ? "The first segment has no earlier source."
     : pass?.start !== index ? "This card is inside a merged generation. Use the seam settings on the first card of that pass." : "";
-  const video = !scopeProblem && S.continues(segment);
+  const guide = S.alignedGuideSeam(piece, index);
+  const video = !scopeProblem && !guide && S.continues(segment);
   const audio = !scopeProblem && S.continuesAudio(segment);
-  const blendFrames = video ? S.feather(segment, piece) : 0;
+  const blendFrames = scopeProblem ? 0 : S.pictureSeamFrames(piece, index, guide);
   const blend = blendFrames > 1;
   const fps = rulesFor(S.pieceFamily(piece)).fps;
   const duration = frames => t("{s} s", { s: (frames / fps).toFixed(2) });

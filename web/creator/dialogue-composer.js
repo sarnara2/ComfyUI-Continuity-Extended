@@ -1,6 +1,7 @@
 import { personalPromptControl, personalPromptField } from "./personal-prompt-field.js";
 import { el, icon, mountOverlay } from "./dom.js";
 import { t } from "./i18n.js";
+import { swapText } from "./bfs-swap-preset-text.js";
 import { viewUrl } from "./api.js";
 import { castIntoPiece } from "./presets.js";
 import { projectAssets, subjectFiles, passOf, refinedBody, referenceRetentionMode } from "./state.js";
@@ -262,11 +263,11 @@ export function openDialogueComposer(anchor, editor, detail = null, { soundOnly 
   const box = detail?.box ?? editor.prompt;
   editor ??= { state: box.hooks.getState(), root: box.root };
   const owner = editor.state;
-  const original = box.getValue();
-  const insertion = box.captureInsertion();
+  let original = box.getValue();
+  let insertion = box.captureInsertion();
   const speech = soundOnly ? detail?.nonverbal : detail?.speech;
   const lockedSpeaker = Boolean(detail && (!speech || soundOnly && !speech.who?.length));
-  const editing = detail ? { start: speech?.start ?? detail.start, end: speech?.end ?? detail.end } : null;
+  let editing = detail ? { start: speech?.start ?? detail.start, end: speech?.end ?? detail.end } : null;
   const valid = () => (standalone || editor.state === owner) && box.root.isConnected && box.getValue() === original;
   let config = dialogueRecipe({ language: readStore(LANGUAGE_STORE, localeLanguage()),
     ...(detail ? { language: detail.language, delivery: speech?.delivery, speed: speech?.speed,
@@ -544,8 +545,37 @@ export function openDialogueComposer(anchor, editor, detail = null, { soundOnly 
       ...[["Korean greeting", "Korean", "안녕하세요. 만나서 반가워요."], ["Korean reply", "Korean", "저도 반갑습니다."],
         ["English greeting", "English", "Hello. It is nice to meet you."], ["Japanese greeting", "Japanese", "こんにちは。お会いできてうれしいです。"]]
         .map(([name, language, text]) => el("option", { value: name, text: t(name), "data-language": language, "data-words": text }))]);
+    let languageControl = el("label", {}, [t("Spoken language"), language]);
+    if (box === editor.prompt && editor.sectionEditor?.canUseSwapPreset()) {
+      const swap = el("button", { type: "button", class: "mmc-pill", text: swapText("Swap preset"),
+        "data-bfs-dialogue-swap": "", "aria-haspopup": "dialog", onclick: event => {
+          if (!valid()) {
+            status.textContent = t("This segment changed while the dialog was open. Reopen the dialog before applying.");
+            return;
+          }
+          editor.sectionEditor.openSwapPreset(event.currentTarget, () => {
+            const next = box.getValue(), range = editing ?? insertion;
+            // Keep a draft attached to the same dialogue or caret across a preset edit.
+            let offset = 0;
+            if (range && !next.startsWith(original.slice(0, range.end))) {
+              if (next.endsWith(original.slice(range.start))) offset = next.length - original.length;
+              else if (editing) {
+                status.textContent = t("This segment changed while the dialog was open. Reopen the dialog before applying.");
+                return;
+              } else insertion = null;
+            }
+            if (editing) {
+              editing = { start: editing.start + offset, end: editing.end + offset };
+              detail = { ...detail, start: detail.start + offset, end: detail.end + offset };
+            } else if (insertion) insertion = { start: insertion.start + offset, end: insertion.end + offset };
+            original = next;
+            repaintPreview();
+          });
+        } });
+      languageControl = el("div", { class: "mmc-dialogue-swap-language" }, [languageControl, swap]);
+    }
     return [
-      el("div", { class: "mmc-dialogue-two" }, [el("label", {}, [t("Speaker"), speaker]), el("label", {}, [t("Spoken language"), language])]),
+      el("div", { class: "mmc-dialogue-two" }, [el("label", {}, [t("Speaker"), speaker]), languageControl]),
       ...(speakerMode === "narrator" ? [
         note("An independent off-screen voice. No Cast member or reference image is added."),
         betaWarning("Narration may make visible characters move their lips. Results are imperfect; try different wording and seeds."),

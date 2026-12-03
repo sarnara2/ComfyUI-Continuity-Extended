@@ -1,5 +1,8 @@
 import { el, icon, svg, mountOverlay } from "./dom.js";
 import { PromptBox } from "./prompt.js";
+import { openBfsSwapPreset } from "./bfs-swap-preset.js";
+import { swapText } from "./bfs-swap-preset-text.js";
+import { missingProjectReference } from "./project-reference-status.js";
 import { createDisclosure } from "./disclosure.js";
 import { t, watchUiLocale } from "./i18n.js";
 import { localizeDiagnostic } from "./server-messages.js";
@@ -124,7 +127,10 @@ export class SegmentPromptSections {
         onclick: event => { event.stopPropagation(); openNonverbalComposer(event.currentTarget, this.editor); } });
       const expression = composerButton("Expression", anchor => openPromptComposer(this.editor, "expression", anchor), "face");
       expression.disabled = this.editor.canEdit?.() === false || Boolean(this.editor.prompt.hooks.readOnly);
-      actions.unshift(compose, expression, sounds);
+      this.swapButton = el("button", { class: "mmc-pill", type: "button", "data-bfs-swap-open": "",
+        "aria-haspopup": "dialog", onpointerdown: event => event.preventDefault(),
+        onclick: event => { event.stopPropagation(); this.openSwapPreset(event.currentTarget); } });
+      actions.unshift(compose, this.swapButton, expression, sounds);
     }
     if (field === "prompt") actions.unshift(
       composerButton("Screen text", () => openPromptComposer(this.editor, "screen-text"), "edit"));
@@ -168,6 +174,46 @@ export class SegmentPromptSections {
     }
     section.setActions(...actions);
     return section;
+  }
+
+  canUseSwapPreset() {
+    return S.activeAlignedGuide(this.editor.state) && !S.isHeld(this.editor.state)
+      && !S.isClip(this.editor.state) && this.editor.canEdit?.() !== false && !this.editor.prompt.hooks.readOnly;
+  }
+
+  openSwapPreset(anchor, afterApply) {
+    this.closeSwapPreset?.();
+    const editor = this.editor, card = editor.state;
+    const original = card.prompt, guide = card.aligned_guide?.asset?.filename;
+    const currentGuideTag = () => S.getAlignedGuideTag(editor.castPiece, card);
+    const guideTag = currentGuideTag();
+    const current = () => editor.state === card && anchor.isConnected && editor.root.isConnected
+      && this.canUseSwapPreset() && card.prompt === original && card.aligned_guide?.asset?.filename === guide
+      && currentGuideTag() === guideTag;
+    if (!current()) return;
+    const readTargets = () => S.bfsSwapGalleryTargets(editor.castPiece, card, missingProjectReference);
+    const targets = readTargets();
+    const identity = target => JSON.stringify([target.kind, target.filename, target.crop ?? null]);
+    const bindings = new Map(targets.filter(target => !target.unavailable).map(target => [target.tag, identity(target)]));
+    this.closeSwapPreset = openBfsSwapPreset({
+      anchor, rows: S.bfsSwapRows(card, targets.filter(target => !target.unavailable)), targets, guideTag, isCurrent: current,
+      onApply: rows => {
+        if (!current()) return false;
+        const latest = new Map(readTargets().filter(target => !target.unavailable).map(target => [target.tag, identity(target)]));
+        if (rows.some(({ tag }) => !bindings.has(tag) || bindings.get(tag) !== latest.get(tag))) {
+          this.closeSwapPreset?.();
+          editor.flash?.(t("This segment changed while the dialog was open. Reopen the dialog before applying."));
+          return false;
+        }
+        this.migrate();
+        if (S.applyBfsSwapPreset(card, rows) === null) return false;
+        editor.prompt.setValue(card.prompt);
+        this.changed();
+        afterApply?.();
+        return true;
+      },
+      onClose: () => { this.closeSwapPreset = null; },
+    });
   }
 
   refineControl(field, title) {
@@ -273,6 +319,7 @@ export class SegmentPromptSections {
   }
 
   refreshLocale() {
+    if (this.swapButton) this.swapButton.textContent = swapText("Swap preset");
     this.summary.root.setAttribute("data-placeholder", t("Briefly describe what this segment makes."));
     for (const box of this.textBoxes.values()) box.root.setAttribute("data-placeholder", t("Add rules for this segment here…"));
     const captions = [["[data-dialogue-open]", "Dialogue & sounds"], ["[data-nonverbal-open]", "Nonverbal sounds"],
@@ -296,6 +343,10 @@ export class SegmentPromptSections {
   refresh() {
     this.refreshLocale();
     const state = this.editor.state, subjects = this.inherited();
+    if (this.swapButton) {
+      this.swapButton.hidden = !S.activeAlignedGuide(state);
+      this.swapButton.disabled = !this.canUseSwapPreset();
+    }
     if (!state.retention_blocks && !this.blocks) {
       this.blocks = [{ type: "text", text: this.field("retention_analysis") }];
     } else if (state.retention_blocks && state.retention_blocks !== this.savedBlocks) {
@@ -330,7 +381,12 @@ export class SegmentPromptSections {
     this.summary.refresh();
     this.summarySection.setHint(this.field("summary").replace(/\s+/g, " ").slice(0, 100));
     this.retentionSection.setHint(t("{count} Cast rules · segment rules below", { count: subjects.length }));
-    this.descriptionSection.setHint(this.source().body.replace(/\s+/g, " ").slice(0, 100));
+    const body = this.source().body;
+    // A cached editor can outlive a guide toggle or an image attached on the card.
+    if (state.bfs_swap_preset && this.displayedBody !== undefined && body !== this.displayedBody
+        && this.editor.prompt.getValue() === this.displayedBody) this.editor.prompt.setValue(body);
+    this.displayedBody = body;
+    this.descriptionSection.setHint(body.replace(/\s+/g, " ").slice(0, 100));
   }
 
   textRow(block) {
@@ -463,6 +519,7 @@ export class SegmentPromptSections {
 
   reset() {
     this.destroy();
+    this.displayedBody = undefined;
     for (const [field, title, section] of [["summary", "summary", this.summarySection],
       ["retention_analysis", "retention_analysis", this.retentionSection],
       ["prompt", "detailed_description", this.descriptionSection]]) {
@@ -475,6 +532,7 @@ export class SegmentPromptSections {
   }
 
   destroy() {
+    this.closeSwapPreset?.();
     this.cancelDrag?.();
     for (const box of [this.summary, ...this.textBoxes.values()]) {
       box.setCompiledOpen(false);

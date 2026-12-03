@@ -543,11 +543,16 @@ def _matches(field, name):
             and not any(word in normalized for word in ("vae", "lora", "pdmd", "ref2va", "fl2va", "t2va")))
 
 
-def _choices():
+def _installed_files():
     import folder_paths
 
-    return {field: [name for name in folder_paths.get_filename_list(folder) if _matches(field, name)]
-            for field, folder in _FOLDERS.items()}
+    return {field: folder_paths.get_filename_list(folder) for field, folder in _FOLDERS.items()}
+
+
+def _choices(installed=None):
+    if installed is None:
+        installed = _installed_files()
+    return {field: [name for name in names if _matches(field, name)] for field, names in installed.items()}
 
 
 def _recommended(choices):
@@ -573,6 +578,8 @@ def capabilities(new_sheet_preferences=None):
                  "sampling": {**_NEW_SHEET_DEFAULTS["sampling"], "steps": first_open["steps"]}}
     options = {"defaults": dict(_DEFAULTS), "change_reference_roles": _CHANGE_ROLES,
                "models": choices, "model_defaults": _recommended(choices),
+               "render_sizes": {name: {body: {mp: _dimensions(mp, body, layout)[:2] for mp in _MP}
+                                       for body in _BODY} for name, layout in LAYOUTS.items()},
                "new_sheet_defaults": new_sheet, "layouts": LAYOUTS, "view_labels": VIEW_LABELS,
                "sampling": {**still.prestage_sampling(), "legacy_row": still.H3IMAGE_ROW, "grain_custom_sigmas": True,
                             "grain_lcm_steps": _LCM_GRAIN_STEPS,
@@ -584,15 +591,32 @@ def capabilities(new_sheet_preferences=None):
     return {"available": True, **options, "loras": folder_paths.get_filename_list("loras")}
 
 
-def _models(body, settings):
-    choices = _choices()
-    requested = _object(body.get("models"), "sheet models")
-    selected = {**_recommended(choices), **requested}
+def _registered_name(name, available):
+    if not isinstance(name, str) or not name:
+        return None
+    if name in available:
+        return name
+    path = name.replace("\\", "/")
+    return next((entry for entry in available if entry.replace("\\", "/") == path), None)
+
+
+def resolve_sheet_models(requested, speed="standard", *, prestage=False):
+    installed = _installed_files()
+    choices = _choices(installed)
+    requested = _object(requested, "sheet models")
+    selected = _recommended(choices)
     for field in still.FIELDS:
-        if selected.get(field) not in choices[field]:
+        # The PreStage weight picker allows installed files with user-defined names.
+        # Match their entire relative path, including when a workflow travels across OSes.
+        available = installed[field] if prestage else choices[field]
+        name = _registered_name(requested.get(field, selected[field]), available)
+        if not name:
             raise SheetError(f"choose an installed MiniMax H3 Image {field}")
-    if settings["speed"] == "fast":
-        if selected.get("fast_lora") not in choices["fast_lora"]:
+        selected[field] = name
+    if speed == "fast":
+        name = requested.get("fast_lora", selected["fast_lora"])
+        selected["fast_lora"] = _registered_name(name, choices["fast_lora"])
+        if not selected["fast_lora"]:
             raise SheetError("choose the installed MiniMax H3 Image pDMD 2-step LoRA")
         if _basename(selected["model"]) not in _FAST_MODELS:
             raise SheetError("fast sheets require a MiniMax H3 Image checkpoint supported by the pDMD LoRA")
@@ -759,7 +783,7 @@ def build(body):
         settings["seed"] = randbits(53)
     dimensions = _plan(settings)
     still.require_support()
-    files = _models(body, settings)
+    files = resolve_sheet_models(body.get("models"), settings["speed"], prestage=body.get("model_source") == "prestage")
     reference = _reference(body)
     changes = [(settings["change_refs"][entry["role"]]["crop"], _change_reference(entry))
                for entry in dimensions["change_refs"] if entry["picture"] is not None]

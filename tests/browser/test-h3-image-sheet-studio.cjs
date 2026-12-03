@@ -93,7 +93,7 @@ async function fixture(page) {
       cancel: [], snapshots: [], holdReceipt: false, tracks: 0, records: {}, uploads: [], deleted: [] };
     const mock = window.sheetFixture;
     const answer = (value, status = 200) => ({ ok: status < 400, status, json: async () => value });
-    const output = (name, filename, role, extra = {}) => ({ name, subfolder: "minimax_h3/sheets_image/" + name,
+    const output = (name, filename, role, extra = {}) => ({ name, subfolder: "minimax_h3/sheets_image_subject_object/" + name,
       filename, continuity_output: true, type: "output", kind: "image", role, width: 2688, height: 1472, ...extra });
     api.fetchApi = async (url, options = {}) => {
       const data = typeof options.body === "string" ? JSON.parse(options.body) : null;
@@ -104,6 +104,7 @@ async function fixture(page) {
         ...(mock.oldBackend || mock.previousBackend ? {} : { change_reference_roles: ["outfit", "body", "pose", "prop", "expression"] }),
         ...(mock.oldBackend ? {} : { layouts, view_labels: viewLabels, new_sheet_defaults: newSheetDefaults }),
         ...(mock.oldBackend || mock.previousBackend ? {} : { sampling }),
+        render_sizes: { "wide-turnaround": { regular: { 4:[2560,1440], 8:[3584,2016], 16:[5120,2880] } } },
         model_defaults: Object.fromEntries(Object.entries(choices).map(([key, files]) => [key, files[0]])) });
       if (url === "/continuity/sheet/image/plan") {
         const { layout, portrait_side: side, faces, changes, loras } = data.settings;
@@ -239,6 +240,34 @@ async function fixture(page) {
   };
   try {
     await fixture(page);
+    await test("Old and new character-sheet URLs, Cast locators and native-output scopes stay distinct", async () => {
+      const checked = await page.evaluate(async () => {
+        const { sheetFile, managedSheetUrl } = await import("/web/creator/sheet-support.js");
+        const { sheetCastFiles } = await import("/web/creator/sheet-cast.js");
+        const { viewUrl } = await import("/web/creator/api.js");
+        const shelves = ["minimax_h3/sheets_image", "minimax_h3/sheets_image_subject_object"];
+        const filename = "portrait_002.png";
+        const base = location.href;
+        const addresses = shelves.map(subfolder => sheetFile("/api/view?" + new URLSearchParams({
+          filename, subfolder, type: "output", scope: "managed",
+        }), base));
+        const parsed = addresses.map(row => {
+          const [{filename: ref}] = sheetCastFiles([{ filename: row.subfolder + "/" + filename + " [continuity-output]" }]);
+          const url = new URL(viewUrl(ref), base);
+          return [url.pathname, url.searchParams.get("subfolder"), url.searchParams.get("scope")];
+        });
+        const old = "/api/view?" + new URLSearchParams({filename, subfolder:shelves[0], scope:"managed", type:"output"});
+        const rewrite = new URL(managedSheetUrl(old, [addresses[1]], base), base);
+        const unmanaged = old.replace("scope=managed", "scope=legacy");
+        return { parsed, rewritten: [rewrite.pathname, rewrite.searchParams.get("subfolder")],
+          native: managedSheetUrl(unmanaged, [addresses[1]], base) === unmanaged };
+      });
+      const next = "minimax_h3/sheets_image_subject_object";
+      assert.deepEqual(checked.parsed.map(row => row.slice(1)), [["minimax_h3/sheets_image","managed"],[next,"managed"]]);
+      assert.ok(checked.parsed.every(([route]) => route.endsWith("/continuity/output/view")));
+      assert.deepEqual(checked.rewritten, ["/api/continuity/output/view", next]);
+      assert.equal(checked.native, true);
+    });
     await test("Desktop settings fit without a scrollbar and keep the existing preview on the right", async () => {
       await page.setViewportSize({ width: 1366, height: 768 });
       await tab("settings").click();
@@ -283,22 +312,30 @@ async function fixture(page) {
       await page.evaluate(async () => {
         const { api } = await import("/scripts/api.js");
         const previous = api.fetchApi;
-        const runs = Array.from({length: 26}, (_, i) => {
+        const runs = Array.from({length: 169}, (_, i) => {
           const name = "continuity_h3image_sheet_" + (900 + i).toString(16).padStart(32,"0");
-          const cover = {filename: "shared-" + i + ".png", subfolder: "minimax_h3/sheets_image",
+          const cover = {filename: "shared-" + i + ".png", subfolder: "minimax_h3/sheets_image_subject_object",
             type: "output", continuity_output: true, role: "sheet", run: name, width: 1280, height: 720};
           return {name, cover, title: cover.filename, engine: "h3image", file_count: 2,
             created_at: new Date(2026, 9, 26 - i, 12).getTime(), elapsed_ms: 1200};
         });
-        window.sharedTest = {detailReads: [], restore() { api.fetchApi = previous; }};
+        window.sharedTest = {detailReads: [], pages: [], restore() { api.fetchApi = previous; }};
         api.fetchApi = async (url, options) => {
           if (url.startsWith("/continuity/sheet/image/library?")) {
             const q = new URL(url, location.href).searchParams;
             const matches = runs.filter(row => row.title.includes(q.get("query")) &&
               (!q.has("from_ms") || row.created_at >= Number(q.get("from_ms"))) &&
               (!q.has("until_ms") || row.created_at < Number(q.get("until_ms"))));
-            const start = q.has("cursor") ? 24 : 0;
-            return {ok:true,json:async()=>({runs:matches.slice(start,start+24), next_cursor:matches.length>start+24 ? "next" : null})};
+            const start = Number(q.get("cursor") || 0);
+            sharedTest.pages.push(start);
+            if (start===48 && !sharedTest.failed) {
+              sharedTest.failed=true;
+              return {ok:false,status:503,json:async()=>({error:"Test page retry"})};
+            }
+            if (q.get("query")==="delayed") await new Promise(done=>{sharedTest.release=done;});
+            const rows=matches.slice(start,start+24);
+            if(start && rows.length) rows.unshift(matches[start-1]);
+            return {ok:true,json:async()=>({runs:rows, next_cursor:matches.length>start+24 ? String(start+24) : null})};
           }
           if (url === "/continuity/sheet/image/results") {
             const run = runs.find(r => r.name === JSON.parse(options.body).name);
@@ -311,14 +348,26 @@ async function fixture(page) {
         };
         room.invalidateLibrary(); room.show("results");
       });
-      await page.waitForFunction(() => document.querySelectorAll(".mmc-sheet-run-card").length === 24);
+      await page.waitForFunction(() => room.libraryRows.size >= 24);
       assert.deepEqual(await page.evaluate(() => sharedTest.detailReads), []);
-      await button("Load more").click();
-      await page.waitForFunction(() => document.querySelectorAll(".mmc-sheet-run-card").length === 26);
+      assert.equal(await button("Load more").count(),0);
       const body = room().locator(".mmc-sheet-body");
       assert.ok((await room().boundingBox()).width > 1060);
       await page.setViewportSize({width:640,height:460});
-      const last = room().locator(".mmc-sheet-run-card").last();
+      for(let count=48;count<=192;count+=24) {
+        await body.evaluate(el=>el.scrollTop=el.scrollHeight);
+        if(count===72) {
+          const retry=room().getByRole("button",{name:"Retry",exact:true});
+          await retry.waitFor();
+          assert.equal(await page.evaluate(()=>sharedTest.pages.filter(n=>n===48).length),1);
+          await retry.click();
+        }
+        await page.waitForFunction(n=>room.libraryRows.size>=n,Math.min(count,169));
+      }
+      await body.evaluate(el=>el.scrollTop=el.scrollHeight);
+      const last = room().getByRole("button",{name:/shared-168\.png/}).first();
+      await last.waitFor();
+      assert.ok(await room().locator(".mmc-sheet-run-card img").count()<100);
       await last.focus();
       const beforeScroll = await body.evaluate(el => el.scrollTop);
       assert.ok(beforeScroll > 0, "page two has a saved scroll position");
@@ -343,28 +392,32 @@ async function fixture(page) {
         assert.ok(bounds.back.x < bounds.body.x+30 && bounds.back.y >= bounds.body.y && bounds.back.y < bounds.body.y+30);
       }
       await back.press("Enter");
-      assert.equal(await room().locator(".mmc-sheet-run-card").count(),26);
+      assert.equal(await page.evaluate(()=>room.libraryRows.size),169);
       assert.ok(await last.evaluate(el => el === document.activeElement));
       assert.ok(Math.abs(await body.evaluate(el => el.scrollTop) - beforeScroll) < 2);
       await page.setViewportSize({width:1480,height:960});
       const filter = room().getByRole("searchbox", {name:"Filter by filename"});
-      await filter.fill("shared-25.png");
+      await filter.fill("delayed");
+      await page.waitForFunction(()=>!!sharedTest.release);
+      await filter.fill("shared-168.png");
       await page.waitForFunction(() => document.querySelectorAll(".mmc-sheet-run-card").length === 1);
+      await page.evaluate(()=>sharedTest.release());
       await room().locator(".mmc-sheet-run-card").click();
       await room().getByText("variant.png", {exact:true}).waitFor();
       assert.deepEqual(await previewState(), beforePreview, "browsing and filtering do not rewrite the completed render preview");
       assert.equal(await page.evaluate(() => sharedTest.detailReads.length), 1);
       assert.equal(await room().locator(".mmc-sheet-run-card").count(),0);
       await back.click();
-      assert.equal(await filter.inputValue(),"shared-25.png");
+      assert.equal(await filter.inputValue(),"shared-168.png");
       assert.equal(await room().locator(".mmc-sheet-image-card").count(), 0);
       await filter.fill("");
-      await page.waitForFunction(() => document.querySelectorAll(".mmc-sheet-run-card").length === 24);
+      await page.waitForFunction(() => room.libraryRows.size>=24);
       await room().getByLabel("From date", {exact:true}).fill("2026-10-26");
       await page.waitForFunction(() => document.querySelectorAll(".mmc-sheet-run-card").length === 1);
       assert.match(await room().locator(".mmc-sheet-run-card").textContent(), /shared-0\.png/);
+      const dialogBefore = await room().boundingBox();
       await tab("photo").click();
-      assert.ok((await room().boundingBox()).width <= 1060);
+      assert.deepEqual(await room().boundingBox(), dialogBefore);
       await page.evaluate(() => {
         sharedTest.restore(); room.libraryFilters = {query:"",from:"",until:""};
         room.invalidateLibrary();
@@ -478,14 +531,16 @@ async function fixture(page) {
       assert.match(await setting("speed").innerText(), /Fast pDMD/);
       assert.equal(await room().locator('[data-sheet-seed-mode="random"]').getAttribute("aria-pressed"), "true");
       assert.equal(await seedInput.inputValue(), chosenSeed);
-      assert.equal(await page.evaluate(() => sheetFixture.node.properties.continuity_sheet.models.model),
-        "minimax_h3_image_pruned_int8_convrot.safetensors");
+      assert.equal(await room().locator('[data-sheet-setting="model"],[data-sheet-setting="clip"],[data-sheet-setting="vae"]').count(), 0);
+      assert.equal(await room().getByRole("heading", {name:"Sheet LoRAs",exact:true}).count(), 1);
       modal = await expressionSlot(2);
       assert.equal(await modal.locator("[data-sheet-expression-prompt]").evaluate(field => field.value), "wry half smile");
       await modal.locator("[data-sheet-expression-save]").click();
       await button("Generate sheet").click();
       await page.waitForFunction(() => sheetFixture.node.properties.continuity_sheet.active?.prompt_id === "fixture-job-2");
       const fast = await page.evaluate(() => sheetFixture.runs[1].data);
+      assert.equal(fast.models.model, "minimax_h3_image_pruned_int8_convrot.safetensors");
+      assert.equal(fast.model_source, "prestage");
       assert.equal(fast.settings.faces, "expressions");
       assert.equal(fast.settings.layout, "both-sides");
       assert.equal(fast.settings.expressions[1], "wry half smile");
@@ -631,6 +686,7 @@ async function fixture(page) {
       assert.equal(await setting("body").count(), 0);
       assert.equal(await room().locator(".mmc-sheet-preview-aspect").textContent(), "16:9");
       await setting("megapixels").getByText("16 MP", { exact: true }).waitFor();
+      assert.equal(await setting("megapixels").locator(".mmc-sheet-choice-metric").innerText(), "5120 × 2880 · 14.06 MP");
       const row = room().locator("[data-sheet-sampling]");
       assert.match(await row.innerText(), /8 steps/);
       assert.match(await row.innerText(), /cfg 1\.0/i);
@@ -929,13 +985,20 @@ async function fixture(page) {
       await tab("settings").click();
       await button("Random").click();
       const generate = button("Generate sheet");
-      await generate.click();
-      await generate.click();
-      await generate.click();
+      for (const folder of ["A","B","C"]) {
+        await page.evaluate(folder => {
+          const stage = sheetFixture.node.mmcBody.state;
+          stage.arch = "krea2";
+          stage.models.minimax = { model:folder+"/weights.safetensors",clip:folder+"/text.safetensors",vae:folder+"/vae.safetensors" };
+        }, folder);
+        await generate.click();
+      }
       await room().getByText("2 sheets waiting", { exact: true }).waitFor();
       await page.evaluate(() => { sheetFixture.holdReceipt = false; sheetFixture.release(); });
       await page.waitForFunction(() => sheetFixture.node.properties.continuity_sheet.queued?.length === 2);
       const jobs = await page.evaluate(offset => sheetFixture.runs.slice(offset), offset);
+      assert.deepEqual(jobs.map(job => [job.data.models.model,job.data.models.clip,job.data.models.vae]),
+        ["A","B","C"].map(folder => [folder+"/weights.safetensors",folder+"/text.safetensors",folder+"/vae.safetensors"]));
       const seeds = jobs.map(job => job.data.settings.seed);
       assert.equal(new Set(seeds).size, 3);
       await button("Cancel sheet work").click();
@@ -1201,6 +1264,25 @@ async function fixture(page) {
         const { unwrapTechniques } = await import("/web/creator/technique-syntax.js");
         return unwrapTechniques(room.payload().settings.background);
       }), "Warm soft lightblue");
+    });
+    await test("Partial, older-backend and legacy sheet defaults randomize while authored fixed seeds survive", async () => {
+      for (const [saved, expected] of [[{},null],[{title:"Untitled",seed:20261014},null],
+        [{seed:0},0],[{seed:73},73],[{seed:20261014,seed_mode:"fixed"},20261014]]) {
+        await page.evaluate(({saved,reference})=>{
+          sheetFixture.oldBackend=true;
+          sheetFixture.node.properties.continuity_sheet={version:2,reference,settings:saved,models:{},history:[]};
+          openFixtureSheet();
+        },{saved,reference:projectPhoto});
+        await tab("settings").click();
+        // Opening initially paints a loading placeholder. Compare only the merged capability result.
+        await page.waitForFunction(()=>!!window.room.cap?.available && typeof window.room.state.settings.seed_mode==="string");
+        const pill=room().locator(".mmc-sheet-seed-pill");
+        assert.equal(await pill.locator('[data-sheet-seed-mode="'+(expected===null?"random":"fixed")+'"]').getAttribute("aria-pressed"),"true");
+        const shown=await pill.locator("input").inputValue();
+        assert.match(shown,/^\d+$/);
+        if (expected!==null) assert.equal(Number(shown),expected);
+        assert.equal(await page.evaluate(()=>window.room.payload().settings.seed),Number(shown));
+      }
     });
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);

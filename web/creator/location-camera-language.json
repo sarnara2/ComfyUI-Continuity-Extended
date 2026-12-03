@@ -1,0 +1,27 @@
+{
+  "center": "Use the center of the original photograph as the starting aim.",
+  "pivot": "Use the point {x}% from the left and {y}% from the top of the original photograph as the starting aim.",
+  "bearing": "Keep the original horizontal bearing.",
+  "orbit": "Move the camera {angle} degrees around the scene to the {side} and look back at the chosen point. {view}",
+  "sectors": [
+    "See the scene from slightly to the {side} of the original position.",
+    "Photograph it from the {side} front diagonal, in a three-quarter view.",
+    "Photograph it from the {side} side, looking across the space.",
+    "Photograph it from the {side} rear diagonal, looking back across the space.",
+    "Photograph it from the opposite side, looking back toward the original camera position."
+  ],
+  "raised": "Raise the camera and look downward at {angle} degrees for a high-angle view.",
+  "lowered": "Lower the camera and look upward at {angle} degrees for a low-angle view.",
+  "level": "Keep the original camera elevation.",
+  "near": "Move closer to the chosen point, to {distance} times the original distance, for a tighter view.",
+  "far": "Step back to {distance} times the original distance for a wider view.",
+  "distance": "Keep the original camera distance.",
+  "lens": "Keep the focal length fixed.",
+  "still": "Keep the original camera position.",
+  "move": "Translate the camera {offsets} from its original position, using the original camera-to-target distance as one unit.",
+  "pan": "pan {angle} degrees {side}",
+  "tilt": "tilt {angle} degrees {side}",
+  "turn": "From that starting aim, {angles}.",
+  "heading": "Maintain that original viewing direction.",
+  "parallax": "Show the foreground shifting against the distant landmarks from this position."
+}

@@ -8,8 +8,9 @@ import { personalPromptControl, personalPromptField } from "./personal-prompt-fi
 
 import { el, icon, dismissable, placeNear } from "./dom.js";
 import { restrictionNote } from "./option-notes.js";
+import { imageResolutionLabel, megapixelLabel } from "./image-resolution-label.js";
 import { t } from "./i18n.js";
-import { rulesFor } from "./canvas.js";
+import { resolveCanvas, rulesFor } from "./canvas.js";
 import { UPSCALE_MODES, DEFAULT_REFINE_DENOISE, MIN_REFINE_DENOISE, MAX_REFINE_DENOISE,
          DEFAULT_REFINE_UPSCALER, DEFAULT_REFINE_STEPS, MAX_REFINE_STEPS,
          TRAINED_REFINE, BICUBIC_REFINE,
@@ -580,9 +581,10 @@ export function edgeSlider({ min, max, step, value, mark, markLabel, apply, desc
   });
 
   const snap = (n) => Math.min(max, Math.max(min, Math.round((n - min) / step) * step + min));
+  let retainedValue = coerceInitial ? undefined : value;
 
   const paint = () => {
-    const current = Number(slider.value);
+    const current = retainedValue ?? Number(slider.value);
     edge.textContent = String(current);
     const shown = describe();
     size.textContent = shown.size;
@@ -595,6 +597,7 @@ export function edgeSlider({ min, max, step, value, mark, markLabel, apply, desc
 
   /** Set from a button — the slider itself feeds `input` instead. */
   const set = (next) => {
+    retainedValue = undefined;
     slider.value = String(snap(next));
     apply(Number(slider.value));
     paint();
@@ -620,7 +623,7 @@ export function edgeSlider({ min, max, step, value, mark, markLabel, apply, desc
   // A custom property has to go through setProperty; Object.assign drops it.
   marker?.style.setProperty("--p", String((mark - min) / (max - min)));
 
-  slider.addEventListener("input", () => { apply(Number(slider.value)); paint(); });
+  slider.addEventListener("input", () => { retainedValue = undefined; apply(Number(slider.value)); paint(); });
   slider.addEventListener("change", () => commit());
 
   // A hand-edited creator_data can hold an edge off the step grid; the input
@@ -641,11 +644,23 @@ export function edgeSlider({ min, max, step, value, mark, markLabel, apply, desc
   // readout is the only way it can react to its own edits, because `describe`
   // is where the caller redraws it.
   body.repaint = (next) => {
-    if (next !== undefined) slider.value = String(snap(next));
+    if (next !== undefined) {
+      retainedValue = coerceInitial ? undefined : next;
+      slider.value = String(snap(next));
+    }
     paint();
   };
   paint();
   return body;
+}
+
+// A fixed-factor latent upscaler doubles the actual first-pass canvas.
+function refinedCanvas(target, geometry) {
+  const family = pieceFamily(target);
+  const factor = refineOf(family)?.factor;
+  if (!factor) return geometry;
+  const [width, height] = resolveCanvas(geometry.ratio, sampleEdge(target), rulesFor(family));
+  return { width: width * factor, height: height * factor };
 }
 
 /**
@@ -668,21 +683,21 @@ export function resolutionPillText(target, geometry) {
              + "{width} × {height}. Fine detail is invented rather than recovered.",
                { edge: sampleEdge(target), factor: finished.scale,
                  width: finished.width, height: finished.height }),
-      sub: `${sampleEdge(target)} → ${finished.width} × ${finished.height}`,
+      sub: `${sampleEdge(target)} → ${imageResolutionLabel(finished.width, finished.height)}`,
     };
   }
   if (twoPass(target)) {
+    const { width, height } = refinedCanvas(target, geometry);
     return {
       title: t("Sampled at a {edge} px short edge, refined up to {width} × {height} "
              + "by a second pass.",
-               { edge: sampleEdge(target), width: geometry.width,
-                 height: geometry.height }),
-      sub: `${sampleEdge(target)} → ${geometry.width} × ${geometry.height}`,
+               { edge: sampleEdge(target), width, height }),
+      sub: `${sampleEdge(target)} → ${imageResolutionLabel(width, height)}`,
     };
   }
   return {
     title: t("Short edge. Lower is faster; 768 is what the open weights were trained at."),
-    sub: `${geometry.width} × ${geometry.height}`,
+    sub: imageResolutionLabel(geometry.width, geometry.height),
   };
 }
 
@@ -734,7 +749,9 @@ export function resolutionControls(target, geometry, commit, { coerceInitial = t
   const section = el("div");
 
   const renderSection = () => {
-    const { width, height } = geometry();
+    const canvas = geometry();
+    const { width, height } = canvas;
+    const refined = refinedCanvas(target, canvas);
     const over = target.short_edge > NATIVE_SHORT_EDGE;
     const cap = Math.min(NATIVE_SHORT_EDGE, target.short_edge);
     const option = (mode, label, sub,
@@ -762,11 +779,11 @@ export function resolutionControls(target, geometry, commit, { coerceInitial = t
                factor
                  ? t("{edge} px first, then the ×{factor} latent upscaler to {target} px",
                      { edge: sampleEdge(target), factor,
-                       target: secondPass(sampleEdge(target)) })
+                       target: secondPass(sampleEdge(target)) }) + " · " + imageResolutionLabel(refined.width, refined.height)
                  : t("{edge} px first, refined up to {width} × {height}",
-                     { edge: sampleEdge(target), width, height })),
+                     { edge: sampleEdge(target), width, height }) + " · " + megapixelLabel(refined.width, refined.height)),
         option("direct", t("direct"),
-               t("one pass at {width} × {height} — off-distribution", { width, height })));
+               t("one pass at {width} × {height} — off-distribution", { width, height }) + " · " + megapixelLabel(width, height)));
     } else if (backend) {
       // Select the mode named by the row. ReDetail suppresses twoPass(), even
       // with a lower sample_edge stored, so leaving it must explicitly pick
@@ -774,10 +791,10 @@ export function resolutionControls(target, geometry, commit, { coerceInitial = t
       const familyMode = twoPass(target) ? UPSCALE_MODES[0] : "direct";
       rows.push(option(familyMode,
                        familyMode === "two_pass" ? t("two passes") : t("one pass"),
-                       familyMode === "two_pass"
+                       (familyMode === "two_pass"
                          ? t("{edge} px first, refined up to {width} × {height}",
-                             { edge: sampleEdge(target), width, height })
-                         : t("{width} × {height}, as sampled", { width, height }),
+                             { edge: sampleEdge(target), width: refined.width, height: refined.height }) + " · " + megapixelLabel(refined.width, refined.height)
+                         : t("{width} × {height}, as sampled", { width, height }) + " · " + megapixelLabel(width, height)),
                        { checked: target.upscale !== "redetail" }));
     }
     if (backend) {
@@ -795,7 +812,7 @@ export function resolutionControls(target, geometry, commit, { coerceInitial = t
                            + "not re-rendered")
                          : t("×{factor} to {width} × {height} — re-rendered, not sharpened",
                              { factor: target_size.scale, width: target_size.width,
-                               height: target_size.height }),
+                               height: target_size.height }) + " · " + megapixelLabel(target_size.width, target_size.height),
                        { disabled: spliced,
                          pick: () => {
                            target.upscale = "redetail";
@@ -923,15 +940,16 @@ export function resolutionControls(target, geometry, commit, { coerceInitial = t
       const finished = finish();
       if (finished) {
         return {
-          size: `${finished.width} × ${finished.height}`,
+          size: imageResolutionLabel(finished.width, finished.height),
           warn: false,
           note: t("Fine detail is invented rather than recovered — faces and logos "
                 + "come back changed."),
         };
       }
       if (twoPass(target)) {
+        const refined = refinedCanvas(target, geometry());
         return {
-          size: `${width} × ${height}`,
+          size: imageResolutionLabel(refined.width, refined.height),
           warn: false,
           // With a fixed factor the slider does not choose the delivered size —
           // the upscaler does — so the note says what actually comes out rather
@@ -948,7 +966,7 @@ export function resolutionControls(target, geometry, commit, { coerceInitial = t
         };
       }
       return {
-        size: `${width} × ${height}`,
+        size: imageResolutionLabel(width, height),
         warn: over,
         note: over
           ? t("Above the trained {edge} px short edge — off-distribution, not just slower.",
@@ -965,7 +983,7 @@ export function resolutionControls(target, geometry, commit, { coerceInitial = t
 }
 
 export function openResolutionPopover(anchor, target, geometry, commit) {
-  const { body, section } = resolutionControls(target, geometry, commit);
+  const { body, section } = resolutionControls(target, geometry, commit, { coerceInitial: false });
   const pop = el("div", { class: "mmc-pop mmc-slider" }, [body, section]);
   document.body.appendChild(pop);
   placeNear(pop, anchor);

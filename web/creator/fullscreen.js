@@ -42,6 +42,7 @@ import { api } from "../../../scripts/api.js";
 import { watch as watchQueue } from "./queue.js";
 import { viewUrl, uiSetting } from "./api.js";
 import { el, icon, mark, mountOverlay, spinner } from "./dom.js";
+import { alignedGuideRenderCards, alignedGuideRunButtons } from "./aligned-guide-run-controls.js";
 import { buildDashboard } from "./navigate.js";
 import { libraryLabel } from "./personal-prompt-library-labels.js";
 import { openBlockout } from "./blockout.js";
@@ -55,9 +56,10 @@ import { openPresetLibrary } from "./presetlib.js";
 import { takeSlate, turner } from "./slate.js";
 import { elapsed, replaceStageReadout, samplingProgressLabel, stageSource, timingChips, totalTimingChip, watchFooterSize } from "./stage.js";
 import { createSystemMonitor } from "./system-monitor.js";
-import { t, watchUiLocale } from "./i18n.js";
+import { t, uiLocale, watchUiLocale } from "./i18n.js";
 import { hasWholePreviewSources } from "./whole-preview-source.js";
 import { capturePreviewFrame, frameHandoffButton } from "./preview-frame.js";
+import { chooseFrameDestination, flyCapturedFrame } from "./frame-destination.js";
 import { decodePreStageSnapshot } from "./prestage-snapshot.js";
 import { uploadProjectFile } from "./project-editor.js";
 import { renderDiagnostic } from "./server-messages.js";
@@ -239,7 +241,8 @@ class Fullscreen {
     });
     this.preRunRow = el("div", { class: "mmc-fs-runrow mmc-fs-prerun" }, [this.preRun, this.preCancel]);
     this.note = el("span", { class: "mmc-fs-note" });
-    const runButtons = el("div", { class: "mmc-fs-runbuttons" }, [this.run, this.cancel]);
+    this.runGuides = el("div", { class: "mmc-aligned-guide-run", hidden: true });
+    const runButtons = el("div", { class: "mmc-fs-runbuttons" }, [this.run, this.runGuides, this.cancel]);
     this.runRow = el("div", { class: "mmc-fs-runrow" }, [runButtons, this.note]);
 
     this.preHead = el("div", { class: "mmc-fs-head" }, [el("span", { text: t("Pre-stage") })]);
@@ -563,6 +566,7 @@ class Fullscreen {
     body.onRender = () => {
       this.paintFrame();
       this.paintMark();
+      this.paintRunGuides();
       if (shotStage?.state === "done") shotStage.renderReadout?.();
     };
     this.paintFrame();
@@ -603,6 +607,7 @@ class Fullscreen {
     this.projectSelect.title = label;
     this.projectSelect.setAttribute("aria-label", label);
     this.projectSelectLabel.textContent = label;
+    this.paintRunGuides();
   }
 
   async showProjects() {
@@ -657,6 +662,7 @@ class Fullscreen {
     let chosen = null;
     const status = el("span", { class: "mmc-stage-chip warn", role: "status", hidden: true });
     const action = frameHandoffButton({
+      surface: player,
       className: "mmc-stage-chip mmc-stage-gallery",
       isCurrent: () => open === this && this.node.mmcBody === body && !body.projectLanding && ready() && !this.busy("shot")
         && body.project.session.current?.id === project && currentResult() === result && (!chosen || chosen === player()),
@@ -1799,6 +1805,26 @@ class Fullscreen {
     button.title = busy ? t("Queue another render behind this one") : "";
   }
 
+  paintRunGuides() {
+    const body = this.node.mmcBody;
+    const piece = body?.timeline;
+    const locale = uiLocale();
+    const guides = body?.projectLanding || activePreStageOf(this.node) ? [] : alignedGuideRenderCards(piece);
+    const painted = this.paintedRunGuides;
+    if (piece === this.runGuidePiece && locale === this.runGuideLocale
+        && guides.length === painted?.length && guides.every(({ segment, index, filename }, i) => {
+          const old = painted[i];
+          return old.segment === segment && old.index === index && old.filename === filename;
+        })) return;
+    this.runGuidePiece = piece;
+    this.runGuideLocale = locale;
+    this.paintedRunGuides = guides;
+    this.runGuides.hidden = !guides.length;
+    this.runGuides.replaceChildren(...alignedGuideRunButtons(guides, () => {
+      if (this.node.mmcBody === body && body.timeline === piece && !body.projectLanding) body.commit();
+    }));
+  }
+
   paint() {
     const paired = Boolean(activePreStageOf(this.node));
     const shotCanCancel = !this.cancel.hidden;
@@ -1807,6 +1833,7 @@ class Fullscreen {
     this.preRun.disabled = !paired;
     this.paintRun(this.run, "shot", t("Render"));
     this.paintRun(this.preRun, "pre", t("Render still"));
+    this.paintRunGuides();
     const videoBusy = this.busy("shot");
     this.root.classList.toggle("mmc-fs-video-busy", videoBusy);
     this.root.classList.toggle("working",
@@ -1899,12 +1926,14 @@ export function canSendPreviewFrameToPreStage(nodeId) {
     && !!body.project?.session.current?.id;
 }
 
-function confirmFrameReplacement({ replaceInit, detachGuide }) {
+function confirmFrameReplacement({ destination = "h3image", replaceInit, detachGuide }) {
   return new Promise(resolve => {
+    const room = destination !== "h3image";
+    const roomTitle = destination === "sheet" ? "Replace the sheet reference photo?" : "Replace the location source photo?";
     const cancel = el("button", { class: "mmc-pill", type: "button", text: t("Cancel"), onclick: () => close(false) });
     const replace = el("button", { class: "mmc-pill mmc-project-primary", type: "button",
-      text: t(replaceInit ? "Replace" : "Use this frame"), onclick: () => close(true) });
-    const title = t(replaceInit ? "Replace the PreStage init image?" : "Use this frame without the current mask?");
+      text: t(room || replaceInit ? "Replace" : "Use this frame"), onclick: () => close(true) });
+    const title = t(room ? roomTitle : replaceInit ? "Replace the PreStage init image?" : "Use this frame without the current mask?");
     const dialog = el("div", { class: "mmc-modal mmc-project-dialog mmc-project-compact-dialog",
       role: "alertdialog", "aria-modal": true, "aria-label": title,
       onkeydown: event => {
@@ -1914,7 +1943,7 @@ function confirmFrameReplacement({ replaceInit, detachGuide }) {
     }, [
       el("div", { class: "mmc-modal-head" }, [el("strong", { text: title })]),
       el("div", { class: "mmc-project-dialog-content" }, [
-        el("div", { text: t("The captured frame will become the MiniMax H3 Image init image.") }),
+        !room && el("div", { text: t("The captured frame will become the MiniMax H3 Image init image.") }),
         detachGuide && el("div", { text: t("The existing mask will be detached. Its file stays in the project.") }),
         el("div", { class: "mmc-project-actions", style: { justifyContent: "flex-end" } }, [cancel, replace]),
       ]),
@@ -1937,7 +1966,6 @@ export async function sendPreviewFrameToPreStage(nodeId, file, { isCurrent = () 
   const valid = () => open === shell && canSendPreviewFrameToPreStage(nodeId) && shell.node.mmcBody === body
     && body.project === project && project.navigation === navigation && project.session.current?.id === projectId && isCurrent();
   const busy = () => shell.busy("pre") || !!shell.preSubmissions?.size;
-  if (busy()) throw new Error(t("Wait for the still render to finish before replacing the init image."));
   const preState = () => {
     const active = preStageOf(shell.node)?.mmcBody;
     if (active) return active.state;
@@ -1946,24 +1974,51 @@ export async function sendPreviewFrameToPreStage(nodeId, file, { isCurrent = () 
   };
   const guides = state => (state?.refs ?? []).filter(ref => ref.role === "guide");
   const editInput = state => JSON.stringify([state?.init ?? null, guides(state)]);
-  const before = preState(), previousInput = editInput(before), previousArch = before?.arch;
-  const sameTarget = () => {
-    const state = preState();
-    return editInput(state) === previousInput && (!previousArch || state?.arch === previousArch);
-  };
-  const replaceInit = Boolean(before?.init), detachGuide = guides(before).length > 0;
-  if ((replaceInit || detachGuide) && !await confirmFrameReplacement({ replaceInit, detachGuide })) return false;
-  if (!valid() || busy() || !sameTarget()) return false;
-  const saved = await uploadProjectFile(projectId, file);
-  if (!valid() || busy() || !sameTarget()) return false;
-  const paired = await shell.spawnPreStage();
-  if (!valid() || busy() || !sameTarget()) return false;
-  if (!paired?.mmcBody?.takePreviewFrame || !saved.path) throw new Error(t("Could not open PreStage for this frame."));
-  if (!paired.mmcBody.takePreviewFrame(saved.path, { detachGuide })) return false;
-  afterCommit?.();
-  if (shell.hosted !== paired) shell.mount();
-  shell.revealPane(shell.pre);
-  return true;
+  const canCommit = () => valid() && !busy();
+  const url = URL.createObjectURL(file);
+  try {
+    const choice = await chooseFrameDestination(url, valid);
+    if (!choice || !valid()) return false;
+    if (busy()) throw new Error(t("Wait for the current PreStage job to finish."));
+    const {destination, from} = choice;
+    let paired, target;
+    if (destination === "h3image") {
+      const before = preState(), previousInput = editInput(before), previousArch = before?.arch;
+      const sameTarget = () => {
+        const state = preState();
+        return editInput(state) === previousInput && (!previousArch || state?.arch === previousArch);
+      };
+      const replaceInit = Boolean(before?.init), detachGuide = guides(before).length > 0;
+      if ((replaceInit || detachGuide) && !await confirmFrameReplacement({ replaceInit, detachGuide })) return false;
+      if (!canCommit() || !sameTarget()) return false;
+      const saved = await uploadProjectFile(projectId, file);
+      if (!canCommit() || !sameTarget()) return false;
+      paired = await shell.spawnPreStage();
+      if (!canCommit() || !sameTarget()) return false;
+      if (!paired?.mmcBody?.takePreviewFrame || !saved.path) throw new Error(t("Could not open PreStage for this frame."));
+      if (!paired.mmcBody.takePreviewFrame(saved.path, { detachGuide })) return false;
+      afterCommit?.();
+      if (shell.hosted !== paired) shell.mount();
+      shell.revealPane(shell.pre);
+      target = paired.mmcBody.frameInputAnchor();
+    } else {
+      paired = await shell.spawnPreStage();
+      if (!canCommit()) return false;
+      if (!paired?.mmcBody?.prepareFrameDestination) throw new Error(t("Could not open PreStage for this frame."));
+      const room = await paired.mmcBody.prepareFrameDestination(destination, project);
+      if (!canCommit() || !room?.ready()) return false;
+      if (room.previous && !await confirmFrameReplacement({destination})) return false;
+      if (!canCommit() || !room.ready()) return false;
+      const saved = await uploadProjectFile(projectId, file);
+      if (!canCommit() || !room.ready() || !saved.path) return false;
+      target = room.apply(saved.path);
+      if (!target) return false;
+      afterCommit?.();
+      target.focus({preventScroll:true});
+    }
+    await flyCapturedFrame(url, from, target);
+    return true;
+  } finally { URL.revokeObjectURL(url); }
 }
 
 export function close({ restoreChooser = true } = {}) {

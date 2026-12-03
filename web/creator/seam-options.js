@@ -11,6 +11,8 @@ import * as S from "./state.js";
 import { rulesFor } from "./canvas.js";
 import { clownUnavailable as clownBlocked, toneActivationPlan } from "./seam-activation.js";
 import { pictureControls, seamChoiceHint, seamHint, soundControls } from "./seam-controls.js";
+import { guideHeadControls, openGuideSeamChoice } from "./guide-seam.js";
+import { revealContent } from "./content-motion.js";
 
 const LEVEL_LOCK_OPTIONS = [
   { value: "auto", label: "Auto", copy: "Match brightness when needed. Keep a verified native overlap untouched." },
@@ -36,11 +38,12 @@ const LEVEL_LOCK_STATUS = {
 /** Every choice belongs to the receiving card. Machine preferences are copied
  * only by the explicit Apply controls or when a new card is created. */
 export function openSeamOptions(anchor, { piece, segment, index, commit, onClose, scope = "video", blendExtras,
-                                        restoreFocus = () => anchor, readReport = () => null,
+                                        commitGuide = commit, restoreFocus = () => anchor, readReport = () => null,
                                         observeReports = () => () => {} }) {
   const soundPanel = scope === "audio";
   const titleFor = n => `${t(soundPanel ? "Sound seam settings" : "Picture seam")} · ${t("Segment {n}", { n })}`;
   let closed = false, saving = false, settings = null, problem = "", applied = "";
+  let closeGuideChoice = null;
   let reportExpanded = false;
   const expanded = new Set();
   let stopReports = () => {};
@@ -49,6 +52,7 @@ export function openSeamOptions(anchor, { piece, segment, index, commit, onClose
   const close = () => {
     if (closed) return;
     closed = true;
+    closeGuideChoice?.();
     cancelActivation?.();
     if (previewId) void adoptedPreview("cancel", { ticket: previewId }).catch(() => {});
     previewId = null;
@@ -313,12 +317,32 @@ export function openSeamOptions(anchor, { piece, segment, index, commit, onClose
     const focusKey = focus?.closest?.("[data-seam-option]")?.dataset.seamOption;
     const focusChoice = focus?.dataset.choice;
     const focusSelect = focus?.tagName?.toLowerCase() === "select";
+    const guidedSeam = S.alignedGuideSeam(piece, index);
+    const source = !soundPanel && !S.activeAlignedGuide(segment) ? S.guideSeamSource(piece, index) : null;
+    const changeGuideMode = source ? el("button", {
+      class: "mmc-pill mmc-guide-mode-switch", type: "button", text: t("Change seam mode"),
+      disabled: S.isHeld(segment), onclick: event => {
+        closeGuideChoice = openGuideSeamChoice(event.currentTarget, { piece, segment,
+          isCurrent: () => !closed, onCommit: () => { commitGuide(segment); render(); revealContent(content); },
+          onClose: () => { closeGuideChoice = null; } });
+      },
+    }) : null;
+    if (!soundPanel && guidedSeam) {
+      header.replaceChildren(headerIcon, titleLabel, ...(changeGuideMode ? [changeGuideMode] : []), closeButton);
+      content.replaceChildren(guideHeadControls(piece, segment, guidedSeam, apply => {
+        if (closed || S.isHeld(segment) || !piece.segments.includes(segment)) return;
+        apply(); commitGuide(segment); render(); revealContent(content);
+      }));
+      if (focusKey === "guide_head") content.querySelector(`[data-choice="${focusChoice}"]`)?.focus();
+      return;
+    }
     const clipPinned = Boolean(segment.seam_pin);
     const family = S.canDo(piece, "seam_options") && !S.isClip(segment) && !clipPinned;
     const first = index === 0;
     const audio = family && !first && S.continuesAudio(segment);
-    const blend = family && !first && S.continues(segment) && S.feather(segment, piece) > 1;
-    const live = family && !first && (S.continues(segment) || S.continuesAudio(segment));
+    const blendFrames = S.pictureSeamFrames(piece, index, guidedSeam);
+    const blend = family && !first && blendFrames > 1;
+    const live = family && !first && ((guidedSeam ? blendFrames > 0 : S.continues(segment)) || S.continuesAudio(segment));
     const unavailable = first ? "The first segment has no earlier source."
       : !family ? "This option is available only for H3 generated cards." : null;
     const fps = rulesFor(S.pieceFamily(piece)).fps;
@@ -326,8 +350,8 @@ export function openSeamOptions(anchor, { piece, segment, index, commit, onClose
     const tonePlan = activationPlan();
     const match = !tonePlan.problem && !tonePlan.needsConfirmation;
     const frames = preferences.audio_frames;
-    if (family !== applyButton.isConnected) {
-      header.replaceChildren(headerIcon, titleLabel, ...(family ? [applyButton] : []), closeButton);
+    if (family !== applyButton.isConnected || Boolean(source) !== Boolean(header.querySelector(".mmc-guide-mode-switch"))) {
+      header.replaceChildren(headerIcon, titleLabel, ...(changeGuideMode ? [changeGuideMode] : []), ...(family ? [applyButton] : []), closeButton);
     }
     applyButton.disabled = !settings || saving || !family || !piece.segments.includes(segment);
     applyVideoButton.disabled = applyButton.disabled;
@@ -336,11 +360,11 @@ export function openSeamOptions(anchor, { piece, segment, index, commit, onClose
     applyButton.title = t(!family ? "These defaults are available only for generated cards that support seam settings."
       : !settings ? "Reading settings…"
       : "Machine defaults apply only to new cards. Apply defaults copies them to this card.");
-    const shownFrames = frames || (blend ? S.feather(segment, piece) : 0);
+    const shownFrames = frames || (blend ? blendFrames : 0);
     const output = el("output", { class: "mmc-seam-duration-value",
       text: shownFrames ? t("{s} s", { s: (shownFrames / fps).toFixed(2) }) : "—" });
     const audioHelp = seamExplanation("audio", audioSeamHelp(preferences.audio_handoff,
-      frames, preferences.diagnostics, { fps, blendFrames: blend ? S.feather(segment, piece) : null }));
+      frames, preferences.diagnostics, { fps, blendFrames: blend ? blendFrames : null }));
     const slider = el("input", { type: "range", min: 1, max: 96, step: 1,
       value: shownFrames || 18, disabled: !audio || !blend || !frames,
       "aria-label": t("Audio context length"),
@@ -348,7 +372,7 @@ export function openSeamOptions(anchor, { piece, segment, index, commit, onClose
         const value = Number(event.target.value);
         output.textContent = t("{s} s", { s: (value / fps).toFixed(2) });
         audioHelp.replaceChildren(...seamExplanation("audio", audioSeamHelp(preferences.audio_handoff,
-          value, preferences.diagnostics, { fps, blendFrames: blend ? S.feather(segment, piece) : null })).childNodes);
+          value, preferences.diagnostics, { fps, blendFrames: blend ? blendFrames : null })).childNodes);
       },
       onchange: (event) => change("seam_audio_frames", Number(event.target.value)),
     });

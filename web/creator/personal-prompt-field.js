@@ -5,13 +5,13 @@ import { unwrapTechniques } from "./technique-syntax.js";
 
 /** A plain-field host can retain its .value and edit callback while storing atoms. */
 export function personalPromptField(value, changed, { rows = 2, limit = Infinity, placeholder = "", disabled = false,
-  singleLine = false, plainValue = false, className = "", ariaLabel = "" } = {}) {
+  singleLine = false, plainValue = false, className = "", ariaLabel = "", personalPromptMode = "generic" } = {}) {
   let accepted = String(value ?? "");
   const output = text => {
     const value = plainValue ? unwrapTechniques(text) : text;
     return singleLine ? value.replace(/[\r\n]+/g, " ") : value;
   };
-  const box = new PromptBox({ citationOnly: true, editableChips: true, placeholder, singleLine,
+  const box = new PromptBox({ citationOnly: true, editableChips: true, placeholder, singleLine, personalPromptMode,
     getState: () => ({ prompt: accepted, assets: [] }),
     onInput(text) {
       if (root.disabled || root.closest("fieldset:disabled") ||

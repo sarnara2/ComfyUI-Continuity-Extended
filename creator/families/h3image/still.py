@@ -132,11 +132,12 @@ CANVAS = {
 # samples 6 steps at cfg 1 on euler/simple — with the negative zeroed out,
 # because a distilled cfg-1 row never evaluates it.
 H3IMAGE_ROW = {"steps": 6, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple"}
-PRESTAGE_ROW = {**H3IMAGE_ROW, "sampler_name": "lcm"}
+PRESTAGE_ROW = {**H3IMAGE_ROW, "steps": 8, "sampler_name": "lcm"}
 PRESTAGE_STEP_PRESETS = (6, 8)
 PRESTAGE_ROW_UPGRADE = {
     "version": 1,
     "previous": {"steps": 20, "cfg": 1.0, "sampler_name": "res_multistep", "scheduler": "simple"},
+    "replacement": {**H3IMAGE_ROW, "sampler_name": "lcm"},
 }
 # MiniMaxAI/MiniMax-H3-Image pdd_config.json, in inference order.
 OFFICIAL_IMAGE_SIGMAS = (1.0, 0.9675236940383911, 0.8875485062599182, 0.75,
@@ -149,6 +150,7 @@ EXACT_SIGMA_FALLBACK_SAMPLER = "euler"
 def prestage_sampling():
     return {
         "row": dict(PRESTAGE_ROW),
+        "seed_mode": "randomize",
         "row_upgrade": PRESTAGE_ROW_UPGRADE,
         "step_presets": list(PRESTAGE_STEP_PRESETS),
         "exact_sigmas": {"steps": OFFICIAL_SIGMA_STEPS, "samplers": list(EXACT_SIGMA_SAMPLERS),
@@ -190,7 +192,7 @@ def upgrade_prestage_sampling(data):
     previous = PRESTAGE_ROW_UPGRADE["previous"]
     if any(type(row.get(key)) is bool or row.get(key) != value for key, value in previous.items()):
         return data
-    return {**data, "sampling": {**row, **PRESTAGE_ROW, "prestage_row_version": target}}
+    return {**data, "sampling": {**row, **PRESTAGE_ROW_UPGRADE["replacement"], "prestage_row_version": target}}
 
 # The guide this family reads: a mask. `CONTROL_WEIGHTS = False` tells
 # `render_image.check` there is no branch file to ask for — the matte goes to
@@ -269,6 +271,12 @@ def plan(data):
 def max_refs(data):
     """`(references this render may carry, why)` — see `REFS_LIMIT`."""
     return REFS_LIMIT, REFS_LIMIT_REASON
+
+
+def camera_inputs(data, authored):
+    """Apply an optional PreStage angle after cast resolution and before @handle numbering."""
+    from .camera import camera_inputs as apply
+    return apply(data, authored, REFS_LIMIT)
 
 
 def require_support():

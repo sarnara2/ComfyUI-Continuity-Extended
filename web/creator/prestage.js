@@ -50,7 +50,9 @@ import { openPresetLibrary } from "./presetlib.js";
 import * as P from "./presets.js";
 import { PromptBox, focusEnd, openEditorSheet } from "./prompt.js";
 import { RefinePanel, refineButton, refine, withRefineOwner, refineActivity } from "./refine.js";
-import { blobIO, samplingBar, seedPill } from "./sampling.js";
+import { blobIO, samplingBar, SEED_CONTROL, seedPill } from "./sampling.js";
+import { preStageSheetModels } from "./sheet-support.js";
+import { preStageAngleControls } from "./prestage-angle.js";
 import { clearButton } from "./clear.js";
 import { loadLoraNames, loraNames, refreshLoraNames, NO_LORA } from "./turbo.js";
 import { STOP_TITLE } from "./guide.js";
@@ -67,6 +69,7 @@ import { t } from "./i18n.js";
 import { st } from "./sheet-locales.js";
 import { settingsHome } from "./slate.js";
 import * as S from "./state.js";
+import { imageResolutionLabel } from "./image-resolution-label.js";
 
 const QUALITY_TITLE = {
   quality: "48 steps on the tight schedule — the hosted service's 'Quality' tier.",
@@ -280,6 +283,7 @@ export class PreStageEditor {
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
+    this.cameraSession?.abort();
     this.closeVoiceClone?.();
     this.castShelf?.destroy();
     this.refineEpoch += 1;
@@ -327,6 +331,9 @@ export class PreStageEditor {
 
   commit() {
     this.refineEpoch += 1;
+    for (const picture of [this.state.init, ...this.state.refs]) {
+      if (picture?.camera_angle && !S.preStageAngle(picture)) delete picture.camera_angle;
+    }
     // Before anything is drawn or written out: the adapter that reads the
     // references and the Qwen edition are both fields the blob has to carry,
     // and both have exactly one thing that can be guessed at. See
@@ -341,6 +348,7 @@ export class PreStageEditor {
   }
 
   setState(state) {
+    if (state !== this.state) this.cameraSession?.abort();
     this.refineEpoch += 1;
     if (state !== this.state && this.sheetEditor) {
       this.sheetEditor.destroy();
@@ -1011,12 +1019,12 @@ export class PreStageEditor {
    *  canvas is offered as the lock, unless this picture is what sets it. */
   async cropChip(chip) {
     const canvas = S.resolvedPreStage(this.state, this.sourceSize());
-    const donor = S.preStageSource(this.state);
+    const donor = S.preStageSourceAsset(this.state);
     let answer;
     try {
       answer = await editPicture({ ...chip, kind: "image" }, {
         plate: this.plateSpec(),
-        aspect: donor === chip.filename ? null
+        aspect: donor === chip ? null
           : { ratio: canvas.width / canvas.height, label: t("canvas") },
       });
     } catch (error) {
@@ -1094,14 +1102,8 @@ export class PreStageEditor {
 
   /** The measured size of that picture, or null while it is still loading. */
   sourceSize() {
-    const source = S.preStageSource(this.state);
-    if (!source) return null;
-    // The size the canvas follows is the framed one: a source cropped to
-    // portrait is a portrait render. `preStageSource` names the file; the
-    // framing is on whichever chip carries it.
-    const chip = this.state.init?.filename === source ? this.state.init
-      : (this.state.refs ?? []).find((ref) => ref.filename === source);
-    return S.framedSize(this.sizes.get(source), chip?.crop);
+    const source = S.preStageSourceAsset(this.state);
+    return source ? S.framedSize(this.sizes.get(source.filename), source.crop) : null;
   }
 
   flash(message) {
@@ -1199,16 +1201,22 @@ export class PreStageEditor {
           { action: "Could not edit the reference image." })
         : el("div", { class: "mmc-warn", text: localizeDiagnostic(this.notice) })] : []),
       ...(uncited ? [el("div", { class: "mmc-warn", text: uncited })] : []));
-    // Only where there are widgets to drive: the window this body also opens
-    // into is a second editor over the same state with no node behind it, and
-    // the sampler row belongs to the node. `samplingBar` reads `widgets.seed`
-    // on the way in, so an absent set is a throw rather than an empty row.
+    // The expanded editor has no sampler widgets. Its LoRA manager still
+    // edits the same stack, so keep the pill in the same lower control area.
     const io = this.widgetIO();
-    this.samplingHost.replaceChildren(...(this.samplingWidgets ? [samplingBar({
+    const applied = state.loras.filter(row => row?.name && row.enabled !== false && Number(row.strength ?? 1) !== 0).length;
+    const loraPill = el("button", {
+      class: "mmc-pill", type: "button", "data-prestage-loras": "",
+      title: t("Manage the LoRAs patched onto the image model. Krea LoRAs train on RAW and apply on Turbo too."),
+      onclick: () => this.manageLoras(),
+    }, [icon("effect", 16), el("span", { text: t("Add LoRA") }),
+      el("span", { class: "mmc-pill-sub", text: String(applied) })]);
+    this.samplingHost.replaceChildren(this.samplingWidgets ? samplingBar({
       ...this.row.samplingOptions(this.samplingWidgets),
       ...io,
       set: (name, value) => { this.widgetIO().set(name, value); this.render(); },
       perSegment: false,
+      afterCfg: [loraPill],
       turbo: this.row.renderTurbo(),
       trailing: [
         // The DLSS 5 refiner over the still, with the processing scale a still
@@ -1218,7 +1226,7 @@ export class PreStageEditor {
                      picture: () => stageSource(this.stage?.result) }),
         this.row.renderWeightsPill(),
       ],
-    })] : []));
+    }) : el("div", { class: "mmc-pills" }, [loraPill]));
     this.sheetEditor?.render();
     // Whoever else draws this row off the same blob — the chat room's gear —
     // and has to follow it. See `CreatorEditor.render`.
@@ -1386,9 +1394,6 @@ export class PreStageEditor {
             ...((this.state.subjects ?? []).length ? [el("span", {
               class: "mmc-tool-count", text: String((this.state.subjects ?? []).length),
             })] : [])]),
-        tool(t("Add LoRA"), "effect",
-             t("Manage the LoRAs patched onto the image model. Krea LoRAs train on RAW and apply on Turbo too."),
-             () => this.manageLoras()),
         ...(this.refineTarget ? [refineButton({
           run: (options) => this.refine(options),
           family: () => this.refineTarget().family,
@@ -1412,7 +1417,7 @@ export class PreStageEditor {
 
   renderInitChip() {
     const init = this.state.init;
-    return el("div", { class: "mmc-asset mmc-tag-0", title: init.filename }, [
+    return el("div", { class: "mmc-asset mmc-tag-0", "data-prestage-init": "", title: init.filename }, [
       // Straight back into the same picker the tool opens, which already keeps
       // the denoise you dialled in — the whole point of swapping the still is
       // to see the settings you have against a different picture.
@@ -1472,14 +1477,15 @@ export class PreStageEditor {
     // the rest, or the one edited in place.
     const owner = (this.state.subjects ?? []).find((subject) => S.subjectFiles(subject).includes(ref.handle));
     const editable = S.preStageEditable(this.state);
-    const edits = editable && ref === S.preStageEditableRef(this.state) && !this.state.init;
+    const edits = editable && !this.state.init
+      && ref === (S.preStageCameraSource(this.state) ?? S.preStageEditableRef(this.state));
     const editing = S.preStageEditsFirst(this.state);
     const role = guide
       ? t("guide")
-      : owner
-        ? t("{who}'s", { who: owner.handle })
         : edits && editing
           ? t("editing")
+          : owner
+            ? t("{who}'s", { who: owner.handle })
           // Cited the way the Krea 2 prompt writes it — see `still.REFS_CITATION`.
           : refs.edit
             ? t("image {n}", { n: slot + 1 })
@@ -1588,7 +1594,7 @@ export class PreStageEditor {
       // The one decision a still's picture carries: cited beside the sentence,
       // or the picture changed in place. Offered where the chip offers it —
       // the first plain picture on a family that edits, with no init image.
-      if (editable && ref === S.preStageEditableRef(state) && !state.init) {
+      if (editable && !state.init && ref === (S.preStageCameraSource(state) ?? S.preStageEditableRef(state))) {
         const editing = S.preStageEditsFirst(state);
         const pick = (key) => {
           if ((key === "editing") === editing) return;
@@ -1694,15 +1700,17 @@ export class PreStageEditor {
 
     const resPill = el("button", {
       class: "mmc-pill",
-      title: t("Short edge. Every image model here is comfortable up to a 2048×2048 area."),
+      title: t("This model's {edge} ceiling — wide ratios trade the short edge down to hold the area.",
+        { edge: S.preStageCanvas(state.arch).max_short_edge }),
       onclick: (event) => this.openResolution(event.currentTarget),
     }, [
       icon("res", 16),
       el("span", { text: `${state.short_edge}p` }),
-      el("span", { class: "mmc-pill-sub", text: `${geometry.width} × ${geometry.height}` }),
+      el("span", { class: "mmc-pill-sub", text: imageResolutionLabel(geometry.width, geometry.height) }),
     ]);
 
     const pills = [archPill, aspectPill, resPill];
+    if (state.arch === "minimax") pills.push(...preStageAngleControls(this));
 
     if (state.arch === "ideogram4") {
       // Ideogram's speed axis. The preset owns the schedule shape as well as
@@ -1876,28 +1884,15 @@ export class PreStageEditor {
     const canvas = S.preStageCanvas(this.state.arch);
     const body = edgeSlider({
       min: canvas.min_short_edge, max: canvas.max_short_edge, step: canvas.multiple,
-      value: this.state.short_edge,
-      mark: canvas.default_short_edge, markLabel: t("default"),
-      apply: (edge) => { this.state.short_edge = edge; },
+      value: this.state.short_edge, coerceInitial: false,
+      mark: canvas.max_short_edge, markLabel: t("default"),
+      apply: (edge) => { this.state.short_edge = edge; this.state.use_max_edge = false; },
       describe: () => {
         const geometry = S.resolvedPreStage(this.state, this.sourceSize());
-        const shared = canvas.max_short_edge === S.PRESTAGE_MAX_EDGE;
         return {
-          size: `${geometry.width} × ${geometry.height}`,
-          note: this.state.short_edge >= canvas.max_short_edge
-            ? (shared
-              ? t("The models' 2048 ceiling — wide ratios trade the short edge down to hold the area.")
-              : t("This model's {edge} ceiling — wide ratios trade the short edge down to hold the area.",
-                  { edge: canvas.max_short_edge }))
-            : shared
-              ? t("{speed} {edge} is the comfortable default on every image model here.", {
-                  speed: t(this.state.short_edge < canvas.default_short_edge ? "Faster, softer." : "Sharper, slower."),
-                  edge: canvas.default_short_edge,
-                })
-              : t("{speed} {edge} is this model's cheap default; around 4096 is where it is best.", {
-                  speed: t(this.state.short_edge < canvas.default_short_edge ? "Faster, softer." : "Sharper, slower."),
-                  edge: canvas.default_short_edge,
-                }),
+          size: imageResolutionLabel(geometry.width, geometry.height),
+          note: t("This model's {edge} ceiling — wide ratios trade the short edge down to hold the area.",
+            { edge: canvas.max_short_edge }),
         };
       },
       commit: () => this.commit(),
@@ -2000,10 +1995,11 @@ export class PreStageRow {
     const returning = spare[arch];
     delete spare[arch];
     state.sampling_spare = spare;
+    const useMaximum = state.use_max_edge === true && state.short_edge === S.preStageCanvas(state.arch).max_short_edge;
     state.arch = arch;
-    // The canvas is the arch's too: an edge outside the arriving range lands
-    // on its default rather than on an end of it (`preStageEdgeFor`).
-    state.short_edge = S.preStageEdgeFor(arch, state.short_edge);
+    const canvas = S.preStageCanvas(arch);
+    state.use_max_edge = useMaximum;
+    state.short_edge = useMaximum ? canvas.max_short_edge : S.preStageEdgeFor(arch, state.short_edge);
 
     // Keep the selected sampler/scheduler where the arriving arch exposes
     // them. Other settings still use its saved row over its own defaults.
@@ -2417,6 +2413,8 @@ export class PreStageBody {
   closeSheetRoom() {
     this.sheetRoom?.close();
     this.sheetRoom = null;
+    this.locationSheetRoom?.close();
+    this.locationSheetRoom = null;
   }
 
   /** The still this node is about to make, off the mounted editor. For the
@@ -2454,7 +2452,7 @@ export class PreStageBody {
       archPill: () => this.renderArchPill(),
       presetTarget: () => this.presetTarget(),
       clearTool: () => [this.clearTool()],
-      sheetTool: () => [this.renderSheetTool()],
+      sheetTool: () => [this.renderSheetTool(), this.renderLocationSheetTool()],
       refineTarget: () => this.refineTarget(),
     });
   }
@@ -2562,6 +2560,17 @@ export class PreStageBody {
   }
 
   switchSamplingArch(arch) {
+    const from = S.preStageSeedMode(this.state.arch), to = S.preStageSeedMode(arch);
+    if (from !== to && this.samplingWidgets?.control_after_generate) {
+      const io = this.widgetIO();
+      const previous = io.value("control_after_generate", from);
+      const arriving = this.state.alternate_seed_mode;
+      // The linked widget is shared by every image architecture. Keep its
+      // inactive choice across an H3/other switch, including save and reopen.
+      if (SEED_CONTROL.includes(previous) && previous !== from) this.state.alternate_seed_mode = previous;
+      else delete this.state.alternate_seed_mode;
+      io.set("control_after_generate", SEED_CONTROL.includes(arriving) ? arriving : to);
+    }
     new PreStageRow(this).setArch(arch, { preStage: true });
   }
 
@@ -2592,22 +2601,68 @@ export class PreStageBody {
         el("span", { class: "mmc-model-name", text: S.PRESTAGE_ARCH_LABEL[state.arch] })]);
   }
 
+  sheetOptions(project) {
+    return {
+      node: this.node, peer: this.peer, project,
+      getPreStageModels: () => preStageSheetModels(this.state),
+      suggestedReference: () => this.state.init?.filename,
+      trackSubmission: submission => trackPreStageSubmission(this.node, submission),
+    };
+  }
+
+  frameInputAnchor() {
+    return this.root.querySelector("[data-prestage-init]");
+  }
+
+  async prepareFrameDestination(destination, project) {
+    const state = this.state;
+    const projectId = project?.session?.current?.id;
+    const options = this.sheetOptions(project);
+    let receiver;
+    if (destination === "sheet") {
+      const { prepareSheetFrame } = await import("./sheet.js");
+      receiver = prepareSheetFrame(options);
+    } else if (destination === "location") {
+      const { prepareLocationFrame } = await import("./location-sheet.js");
+      receiver = prepareLocationFrame(options);
+    } else return null;
+    const ready = () => !this.destroyed && this.node?.graph && this.node.mmcBody === this
+      && this.state === state && projectId && project.session?.current?.id === projectId
+      && !project.disposed && receiver.ready();
+    return { previous: receiver.previous, ready, apply: path => ready() ? receiver.apply(path) : null };
+  }
+
   renderSheetTool() {
     return el("button", {
-      class: "mmc-tool", title: st("Character sheets use separate settings and do not change PreStage."),
+      class: "mmc-tool", title: st("Use the MiniMax H3 Image weights selected in PreStage."),
       onclick: async (event) => {
         const button = event.currentTarget;
         button.disabled = true;
         try {
           const { openSheet } = await import("./sheet.js");
-          if (!this.destroyed && this.node?.graph) this.sheetRoom = openSheet({
-            node: this.node, peer: this.peer, project: () => projectOwner(this.root),
-            suggestedReference: () => this.state.init?.filename,
-            trackSubmission: submission => trackPreStageSubmission(this.node, submission),
-          });
+          if (!this.destroyed && this.node?.graph) this.sheetRoom = openSheet(this.sheetOptions(projectOwner(this.root)));
         } finally { button.disabled = false; }
       },
     }, [el("span", { class: "mmc-tool-icon" }, [icon("gallery")]), el("span", { text: st("Character sheets") })]);
+  }
+
+  renderLocationSheetTool() {
+    return el("button", {
+      type: "button", class: "mmc-tool", title: st("Create additional views from a location photo."),
+      onclick: async event => {
+        const anchor = event.currentTarget;
+        const state = this.state;
+        const project = projectOwner(this.root);
+        anchor.disabled = true;
+        try {
+          const { openLocationSheet } = await import("./location-sheet.js");
+          if (!this.destroyed && this.node?.graph && this.state === state && anchor.isConnected) {
+            this.locationSheetRoom = openLocationSheet({ node: this.node, project, anchor,
+              getPreStageModels: () => preStageSheetModels(this.state) });
+          }
+        } finally { anchor.disabled = false; }
+      },
+    }, [el("span", { class: "mmc-tool-icon" }, [icon("locationPin")]), el("span", { text: st("Location sheet") })]);
   }
 
   // ---- taking a picture in ---------------------------------------------------
