@@ -448,7 +448,7 @@ app.registerExtension({
 
   settings: [{
     id: FULLSCREEN_SETTING,
-    category: ["Continuity", "Editor", "Fullscreen"],
+    category: ["ComfyUI-Continuity-Extended", "Editor", "Fullscreen"],
     name: "Open the node fullscreen",
     tooltip: "Draw the node's body over the whole window instead of on the canvas. "
            + "The node stays in the graph and is queued exactly as it always was. "
@@ -462,7 +462,7 @@ app.registerExtension({
   // knows how to close itself.
   commands: [{
     id: "continuity.toggleFullscreen",
-    label: "Continuity: fullscreen editor",
+    label: "ComfyUI-Continuity-Extended fullscreen editor",
     function: toggleFullscreen,
   }],
   keybindings: [{

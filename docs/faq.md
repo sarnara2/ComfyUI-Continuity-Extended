@@ -26,21 +26,15 @@ The gear on the node's rail opens the pack's settings.
 
 ## Common errors
 
-### I installed Continuity and now no node shows up at all
+### I installed ComfyUI-Continuity-Extended and no node shows up
 
-Look in `ComfyUI/custom_nodes` for a second copy of this pack, usually
-`ComfyUI-MiniMax-Creator` sitting beside a fresh `ComfyUI-Continuity`. The node
-ids stayed the same through the rename, on purpose, so that saved workflows
-kept loading. The cost is that two folders of this pack are two packs
-registering the same ids, and you end up with neither in the node search. The
-startup console log says so, somewhere above wherever you are looking.
+Check whether two Continuity checkouts are enabled in `ComfyUI/custom_nodes`.
+Older folders include `ComfyUI-Continuity` and `ComfyUI-MiniMax-Creator`. Both
+versions register the same node IDs for workflow compatibility.
 
-Delete one of them and restart. Which one is up to you: the old address
-redirects here, so a `git pull` in the MiniMax Creator folder leaves you fully
-up to date under an old folder name, and the name means nothing to ComfyUI.
-Nothing you made is in either folder, since presets, settings, favourites and
-LoRA memory sit in ComfyUI's `user/` directory. If the copy you want gone came
-from the ComfyUI Manager, uninstall it there.
+Keep a single checkout enabled. Before moving a second checkout out of
+`custom_nodes`, check it for projects and files in `user_data`. To update an
+existing installation in place, see the [installation instructions](../README.md#install).
 
 ### "Render refused, naming a field and a folder"
 
@@ -101,16 +95,10 @@ kernel.
 
 ### Was this pack called something else?
 
-Yes, MiniMax Creator, back when MiniMax H3 was the only family it drove.
-GitHub redirects the old address, so an existing clone still pulls, but it is
-worth repointing:
-
-```
-git remote set-url origin https://github.com/roadmaus/ComfyUI-Continuity.git
-```
-
-Saved workflows, node ids, widget names and output folders are all unchanged.
-Old graphs load and old files stay where they are.
+ComfyUI-Continuity-Extended is based on [Continuity](https://github.com/roadmaus/ComfyUI-Continuity), which was originally named
+MiniMax Creator. The workflow node IDs and widget names still match
+existing workflows. The [installation instructions](../README.md#install)
+explain how to keep the original folder when updating.
 
 ### Does anything leave my machine?
 

@@ -1,4 +1,4 @@
-# Continuity - Extended
+# ComfyUI-Continuity-Extended
 
 This is sarnara2's personal fork of
 [Continuity](https://github.com/roadmaus/ComfyUI-Continuity), not an upstream release.
@@ -333,36 +333,29 @@ your hardware from weights you downloaded.
 
 ## Install
 
-```
+```sh
 cd ComfyUI/custom_nodes
-git clone https://github.com/sarnara2/ComfyUI-Continuity-Extended.git ComfyUI-Continuity
+git clone https://github.com/sarnara2/ComfyUI-Continuity-Extended.git
 ```
 
-That leaves one folder, `ComfyUI-Continuity`, inside `custom_nodes/`. Restart
-ComfyUI. Nothing to pip install.
+The new checkout appears at `custom_nodes/ComfyUI-Continuity-Extended`. Start ComfyUI
+to load the node.
 
 ### Already have Continuity or MiniMax Creator installed
 
-Back up local edits first and keep the existing custom-node folder. To use this
-Extended fork, point that checkout at the fork before updating:
+Update the existing checkout in its current folder to preserve project and
+media paths. First back up that folder's `user_data` and any local code changes.
+Run the following from the existing custom-node folder:
 
-```
-cd ComfyUI/custom_nodes/ComfyUI-MiniMax-Creator
+```sh
 git remote set-url origin https://github.com/sarnara2/ComfyUI-Continuity-Extended.git
 git pull --ff-only
 ```
 
-Use your actual existing folder name in the first line. If Git refuses because
-the checkout has local changes or diverged history, preserve those changes and
-resolve the integration before updating. The directory name does not change
-the internal node IDs.
-
-Cloning next to the old folder is what breaks. The node ids stayed the same
-through the rename so that old workflows keep loading, so two folders are two
-packs registering the same ids, and the result is no node in the search at all,
-under either name. If you already have both, delete one and restart. Your
-presets, settings, favourites and LoRA memory are in ComfyUI's `user/`
-directory, not in the pack folder.
+If your checkout has local changes or divergent history, preserve those changes
+and resolve the integration before updating. Enable only one Continuity
+checkout in `custom_nodes`. Both versions register the same node IDs so that
+saved workflows can open.
 
 ## From a script or a coding agent
 

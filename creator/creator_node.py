@@ -95,7 +95,7 @@ def _schema(node_id, display_name, blob, deprecated=False):
     return io.Schema(
         node_id=node_id,
         display_name=display_name,
-        category="Continuity",
+        category="ComfyUI-Continuity-Extended",
         description=(
             "Describe a video and reference attached media with @. Renders on "
             "MiniMax H3 or LTX 2.5, routing to the checkpoint that matches what "
@@ -354,7 +354,7 @@ def _render(blob, seed, steps, cfg, sampler_name, scheduler,
 class MiniMaxH3Creator(io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        return _schema("MiniMaxH3Creator", "Continuity - Extended", "creator_data")
+        return _schema("MiniMaxH3Creator", "ComfyUI-Continuity-Extended", "creator_data")
 
     @classmethod
     def fingerprint_inputs(cls, creator_data, **kwargs):
@@ -396,7 +396,7 @@ class MiniMaxH3Timeline(io.ComfyNode):
 
     @classmethod
     def define_schema(cls):
-        return _schema("MiniMaxH3Timeline", "Continuity Timeline - Extended", "timeline_data",
+        return _schema("MiniMaxH3Timeline", "ComfyUI-Continuity-Extended Timeline", "timeline_data",
                        deprecated=True)
 
     @classmethod

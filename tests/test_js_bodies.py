@@ -2987,7 +2987,7 @@ try {
   const rowWith = (root, cls, text) =>
     root?.querySelectorAll("." + cls).find((h) => (h.text ?? "").includes(text));
 
-  const mark = rowWith(shell, "mmc-fs-mark", "Continuity");
+  const mark = rowWith(shell, "mmc-fs-mark", "ComfyUI-Continuity-Extended");
   press(mark);
   const dash = shell.querySelectorAll(".mmc-dash")[0];
   const settle = () => new Promise((done) => setTimeout(done, 0));
