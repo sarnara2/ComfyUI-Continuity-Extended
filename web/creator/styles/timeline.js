@@ -342,18 +342,6 @@ export const css = `
   background: var(--mmc-surface);
 }
 .mmc-reel-preview-run { gap: 8px; }
-.mmc-aligned-guide-run {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
-  min-inline-size: 0; max-inline-size: 100%; max-block-size: calc(72px * var(--mmc-type));
-  overflow-y: auto;
-}
-.mmc-aligned-guide-run[hidden] { display: none; }
-.mmc-aligned-guide-run-card {
-  display: flex; align-items: center; gap: 4px; min-inline-size: 0; max-inline-size: 100%;
-}
-.mmc-aligned-guide-run-number {
-  color: var(--mmc-muted); font-size: calc(10px * var(--mmc-type)); white-space: nowrap;
-}
 .mmc-reel-player-tools .mmc-pill {
   min-height: var(--mmc-reel-control-height); height: auto;
   padding: 4px 9px; font-size: calc(12px * var(--mmc-type)); line-height: 1.25;
@@ -423,7 +411,6 @@ export const css = `
   font: inherit; font-size: calc(12px * var(--mmc-type)); line-height: 1.25;
 }
 .mmc-tl-modal .mmc-reel-action-group .mmc-aligned-guide-controls { margin: 0; gap: 2px; max-inline-size: 100%; }
-.mmc-tl-modal .mmc-reel-action-group .mmc-aligned-guide-active { color: var(--mmc-accent); }
 .mmc-tl-modal .mmc-reel-icon-action {
   display: grid; place-items: center; grid-template: 1fr / minmax(0, 1fr);
   min-width: var(--mmc-reel-control-height, 30px); width: var(--mmc-reel-control-height, 30px);
@@ -1455,17 +1442,8 @@ export const css = `
 .mmc-tl-card-guide-tools:has(> .mmc-tl-card-guide-source) > .mmc-aligned-guide-controls {
   gap: 0; flex-wrap: nowrap;
 }
-.mmc-tl-card-guide-tools:has(> .mmc-tl-card-guide-source) :is(.mmc-aligned-guide-controls > .mmc-pill, .mmc-guide-binding > .mmc-aligned-guide-active, .mmc-hunter-trigger) {
+.mmc-tl-card-guide-tools:has(> .mmc-tl-card-guide-source) :is(.mmc-aligned-guide-controls > .mmc-pill, .mmc-hunter-trigger) {
   padding-inline: calc(4px * var(--mmc-type)); gap: 3px;
-}
-.mmc-tl-card-guide-tools .mmc-aligned-guide-active:not(:last-child) {
-  border-start-end-radius: 0; border-end-end-radius: 0;
-}
-.mmc-tl-card-guide-tools .mmc-guide-binding:not(:last-child) > .mmc-guide-remove {
-  border-start-end-radius:0; border-end-end-radius:0;
-}
-.mmc-tl-card-guide-tools .mmc-guide-binding + .mmc-pill {
-  border-start-start-radius: 0; border-end-start-radius: 0; border-inline-start: 0;
 }
 .mmc-tl-card-guide-source {
   flex: 0 1 100%; min-inline-size: 0; max-inline-size: 100%; text-align: center;
@@ -1629,12 +1607,10 @@ export const css = `
   box-sizing: border-box; max-width: 100%; min-width: 0;
   height: calc(28px * var(--mmc-type)); padding: 0 4px; position: relative;
 }
-.mmc-tl-card-seed .mmc-aligned-guide-controls :is(.mmc-aligned-guide-active, .mmc-guide-remove),
 .mmc-tl-card-seed .mmc-aligned-guide-controls > .mmc-pill {
   min-height: calc(26px * var(--mmc-type)); height: auto; padding-inline: calc(9px * var(--mmc-type));
   font-size: calc(11px * var(--mmc-type)); font-weight: 500; line-height: 1.3;
 }
-.mmc-tl-card-seed .mmc-guide-binding > button.mmc-guide-remove { padding-inline: 4px; }
 .mmc-tl-card-seed .mmc-step {
   flex: none; width: calc(22px * var(--mmc-type)); height: calc(26px * var(--mmc-type));
   position: static; font-family: inherit; font-size: calc(11px * var(--mmc-type)); line-height: 1.3;

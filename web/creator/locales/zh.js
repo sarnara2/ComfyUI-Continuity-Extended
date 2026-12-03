@@ -13,6 +13,10 @@ import { zh as takeHistory } from "./take-history.js";
 import { hunterZh } from "./seed-hunter.js";
 export const zh = {
   "BFS Swap Mode": "BFS 替换模式",
+  "BFS guide": "BFS 引导",
+  "Apply video change": "应用视频更改",
+  "Turn BFS off": "关闭 BFS",
+  "Frame-aligned video input": "帧对齐视频输入",
   "BFS Swap Mode · {name}": "BFS 替换模式 · {name}",
   "Enable BFS Swap Mode": "开启 BFS 替换模式",
   "Turn off BFS Swap Mode": "关闭 BFS 替换模式",

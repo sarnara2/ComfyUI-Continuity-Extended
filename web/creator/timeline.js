@@ -435,7 +435,13 @@ async function compiledFor(timeline, card, seed, changed = () => {}, canOverride
     .map((key) => source.segments[Number(key)]?.card_id);
   const override = canOverride && cards.every(Boolean) ? passDraft(timeline, source, cards, pass.base_prompt ?? pass.prompt, changed, pass.prompt_binding,
     () => JSON.parse(S.serializeTimelineForGeneration(timeline))) : null;
+  // A running server may predate the guide metadata. Use the same single
+  // REF2VA card that just compiled, without adding an ordinary video label.
+  const guide = !Object.hasOwn(pass, "aligned_guide") && pass.mode === "REF2VA" && held === 1
+    ? S.activeAlignedGuide(source.segments[card]) : null;
+  const alignedGuide = pass.aligned_guide ?? (guide ? { ...guide, role: "guide", track: "picture" } : null);
   return { text: pass.prompt, tags: pass.tags ?? [], note, warnings, override, loras: pass.loras ?? [],
+    aligned_guide: alignedGuide,
     individualGlobals: S.cardGlobalOverrides(source.segments[card]).enabled,
     scope: held > 1 ? t("Force edit affects this entire merged pass ({count} segments).", { count: held })
       : t("Force edit affects only this segment's generation."),

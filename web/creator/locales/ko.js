@@ -13,6 +13,10 @@ import { EXPRESSION_KO_LABELS } from "../expression-data.js";
 import { hunterKo } from "./seed-hunter.js";
 export const ko = {
   "BFS Swap Mode": "BFS 교체 모드",
+  "BFS guide": "BFS 가이드",
+  "Apply video change": "영상 변경 적용",
+  "Turn BFS off": "BFS 끄기",
+  "Frame-aligned video input": "프레임 정렬 영상 입력",
   "BFS Swap Mode · {name}": "BFS 교체 모드 · {name}",
   "Enable BFS Swap Mode": "BFS 교체 모드 켜기",
   "Turn off BFS Swap Mode": "BFS 교체 모드 끄기",

@@ -15,19 +15,21 @@ export const css = `
 .mmc-aligned-guide-controls {
   display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-inline-size: 0; max-inline-size: 100%;
 }
-.mmc-pill.mmc-aligned-guide-active {
+.mmc-pill.mmc-aligned-guide-open, .mmc-pill.mmc-aligned-guide-active {
   display: inline-flex; gap: 5px; max-inline-size: 100%; min-inline-size: 0;
-  color: var(--mmc-accent); border-color: color-mix(in srgb, var(--mmc-accent) 42%, var(--mmc-line));
 }
-.mmc-aligned-guide-active > svg { flex: none; }
-.mmc-aligned-guide-active > span { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
-.mmc-guide-binding { display:inline-flex; align-items:stretch; min-width:0; max-width:100%; }
-.mmc-guide-binding > .mmc-aligned-guide-active { border-start-end-radius:0; border-end-end-radius:0; }
-.mmc-guide-binding > button.mmc-guide-remove {
-  position:relative; flex:none; margin:0; min-width:22px; padding:0 4px; justify-content:center;
-  color:var(--mmc-accent); border-inline-start:0; border-start-start-radius:0; border-end-start-radius:0;
+.mmc-pill.mmc-aligned-guide-active {
+  color: var(--mmc-blue); border-color: color-mix(in srgb, var(--mmc-blue) 42%, var(--mmc-line));
 }
-.mmc-guide-binding > button.mmc-guide-remove.armed { background:var(--mmc-bad, #d44); color:#fff; border-color:var(--mmc-bad, #d44); }
+:is(.mmc-aligned-guide-open, .mmc-aligned-guide-active) > svg { flex: none; }
+:is(.mmc-aligned-guide-open, .mmc-aligned-guide-active) > span { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+.mmc-aligned-guide-selection > button.mmc-guide-remove {
+  position: relative; flex: none; margin: 0; min-width: 24px; padding: 0 4px; justify-content: center;
+}
+.mmc-aligned-guide-selection > button.mmc-guide-remove[hidden] { display: none; }
+.mmc-aligned-guide-selection > button.mmc-guide-remove.armed {
+  background: var(--mmc-bad, #d44); color: #fff; border-color: var(--mmc-bad, #d44);
+}
 .mmc-guide-remove > span:last-child { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .mmc-overlay.mmc-aligned-guide-overlay { padding: clamp(8px, 2.5vmin, 22px); overflow-y: auto; }
 .mmc-modal.mmc-aligned-guide-dialog {
@@ -43,13 +45,15 @@ export const css = `
   display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); align-items: center; gap: 6px;
   padding: 8px 10px; background: var(--mmc-surface); border: 1px solid var(--mmc-line); border-radius: 9px;
 }
-.mmc-aligned-guide-file { grid-column: 1 / -1; min-inline-size: 0; overflow-wrap: anywhere; color: var(--mmc-dim); }
+.mmc-aligned-guide-selection { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; }
+.mmc-aligned-guide-file { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; color: var(--mmc-dim); }
 .mmc-aligned-guide-source button[aria-expanded="true"] { color: var(--mmc-accent); }
 .mmc-aligned-guide-dialog .mmc-modal-foot {
   position: static; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px;
   padding: 9px 16px; border: 0; border-top: 1px solid var(--mmc-line); border-radius: 0;
   background: transparent; box-shadow: none;
 }
+.mmc-aligned-guide-off { margin-inline-end: auto; }
 .mmc-pill.mmc-aligned-guide-confirm:not(:disabled) {
   background: var(--mmc-accent); border-color: var(--mmc-accent); color: var(--mmc-bg); font-weight: 600;
 }
@@ -71,6 +75,7 @@ export const css = `
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
   .mmc-aligned-guide-overlay .mmc-modal-foot { padding: 4px 12px; }
+  .mmc-aligned-guide-overlay .mmc-modal-foot > .mmc-pill { padding-inline: 8px; }
   .mmc-aligned-guide-overlay :is(.mmc-aligned-guide-source, .mmc-modal-foot) > .mmc-pill {
     min-height: 32px; padding-block: 4px;
   }
@@ -179,6 +184,17 @@ export const css = `
   outline: none;
 }
 .mmc-asset-handle { color: var(--tag, var(--mmc-accent)); font-weight: 500; }
+.mmc-editor-bfs-guide {
+  box-sizing: border-box; max-width: 100%; min-width: 0;
+  border-color: color-mix(in srgb, var(--mmc-blue) 42%, var(--mmc-line));
+}
+.mmc-editor-bfs-guide :is(.mmc-asset-handle, .mmc-asset-role) { white-space: nowrap; }
+.mmc-editor-bfs-filename { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mmc-editor-bfs-thumb {
+  position: relative; overflow: hidden; border: 0; padding: 0; cursor: pointer;
+}
+.mmc-editor-bfs-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mmc-editor-bfs-thumb:focus-visible { outline: 2px solid var(--mmc-blue); outline-offset: 2px; }
 /* A reference's handle is a door: it opens the card holding everything about
    that reference (see .mmc-refsheet). Drawn as the label it has always been —
    no chrome, the tag's own colour — with the pointer and an underline on hover

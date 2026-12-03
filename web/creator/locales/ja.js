@@ -12,6 +12,10 @@ import { ja as takeHistory } from "./take-history.js";
 import { hunterJa } from "./seed-hunter.js";
 export const ja = {
   "BFS Swap Mode": "BFS 置換モード",
+  "BFS guide": "BFS ガイド",
+  "Apply video change": "動画の変更を適用",
+  "Turn BFS off": "BFS をオフ",
+  "Frame-aligned video input": "フレーム同期の動画入力",
   "BFS Swap Mode · {name}": "BFS 置換モード · {name}",
   "Enable BFS Swap Mode": "BFS 置換モードをオンにする",
   "Turn off BFS Swap Mode": "BFS 置換モードをオフにする",

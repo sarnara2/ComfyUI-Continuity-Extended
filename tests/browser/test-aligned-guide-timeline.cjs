@@ -23,11 +23,33 @@ async function mount(page, density) {
     ] }));
     window.fixture.view?.close();
     let commits = 0;
-    let renders = 0;
-    const queue = () => { renders++; throw new Error("Unexpected render"); };
-    const view = new Timeline({ timeline, onCommit: () => { commits++; }, queueAction: queue,
-      renderSelectionFromReel: queue, renderFromReel: queue }, () => {});
-    Object.assign(window.fixture, { view, timeline, counts: () => ({ commits, renders }) });
+    const renders = [];
+    const cancellations = [];
+    const { Stage } = await import("/pack/web/creator/stage.js");
+    const stage = {
+      root: document.createElement("div"),
+      state: "idle",
+      clockTiming: () => null,
+      target: null,
+      cancelTarget() { return this.target; },
+      cancelInFlight: new Set(),
+      cancelControls: new Set(),
+      bindCancelButton: Stage.prototype.bindCancelButton,
+      syncCancelButtons: Stage.prototype.syncCancelButtons,
+    };
+    window.__continuityApi = (endpoint, options) => {
+      if (endpoint !== "/queue") return;
+      if (options.method === "POST") {
+        cancellations.push(...JSON.parse(options.body).delete);
+        stage.target = null;
+      }
+      return Response.json({ queue_pending: stage.target ? [[0, stage.target]] : [] });
+    };
+    const view = new Timeline({ timeline, onCommit: () => { commits++; },
+      stageForReel: () => stage.target ? stage : null,
+      renderSelectionFromReel: data => renders.push(data), renderFromReel: () => renders.push(null) }, () => {});
+    Object.assign(window.fixture, { view, timeline, stage, cancellations, renders,
+      counts: () => ({ commits, renders: renders.length }) });
     view.mount();
   }, { density, alphaName });
 }
@@ -69,7 +91,8 @@ withTimelinePage(async (page) => {
   await expanded.waitFor({ state: "visible" });
   assert.equal(await compact.isVisible(), false);
   assert.equal(await alpha.locator(".mmc-aligned-guide-active").count(), 1);
-  assert.equal(await alpha.getByRole("button", { name: "영상 변경" }).count(), 1);
+  assert.equal(await alpha.locator(".mmc-aligned-guide-controls button").count(), 1);
+  assert.equal(await alpha.locator(".mmc-guide-remove").count(), 0);
   assert.equal(await expanded.innerText(), "BFS 교체 모드");
   assert.equal(await filename.innerText(), alphaName);
   assert.ok((await expanded.getAttribute("aria-label")).includes(alphaName));
@@ -87,13 +110,12 @@ withTimelinePage(async (page) => {
     const layout = await alpha.locator(".mmc-tl-card-guide-tools").evaluate(node => {
       const host = node.getBoundingClientRect();
       const bounds = [...node.querySelectorAll("button,.mmc-tl-card-guide-source")].map(child => child.getBoundingClientRect());
-      const [hunter, off, remove, change, name] = bounds;
+      const [hunter, mode, name] = bounds;
       return {
         boxes: bounds.map(box => [box.left, box.top, box.width, box.height]),
         contained: bounds.every(box => box.left >= host.left - 1 && box.right <= host.right + 1),
-        adjacent: [off, remove, change].every(box => Math.abs(hunter.y - box.y) < 4)
-          && Math.abs(off.right - remove.left) < 2 && Math.abs(remove.right - change.left) < 2,
-        filenameBelow: name.top >= off.bottom - 1 && name.width >= change.right - hunter.left - 1,
+        adjacent: Math.abs(hunter.y - mode.y) < 4,
+        filenameBelow: name.top >= mode.bottom - 1 && name.width >= mode.right - hunter.left - 1,
       };
     });
     if (process.env.BFS_CARD_SCREENSHOT_DIR) await alpha.screenshot({
@@ -103,6 +125,10 @@ withTimelinePage(async (page) => {
     assert.deepEqual(checks, { contained: true, adjacent: true, filenameBelow: true }, "guide group width " + width + " " + JSON.stringify(boxes));
   }
   await expanded.click();
+  await dialog.waitFor({ state: "visible" });
+  assert.deepEqual(await page.evaluate(() => window.fixture.counts()), { commits: 0, renders: 0 });
+  assert.ok((await dialog.locator(".mmc-aligned-guide-file").textContent()).includes(alphaName));
+  await dialog.getByRole("button", {name:"BFS 교체 모드 끄기", exact:true}).click();
   assert.deepEqual(await page.evaluate(() => {
     const { timeline, S, counts } = window.fixture;
     const saved = JSON.parse(S.serializeTimeline(timeline));
@@ -141,51 +167,78 @@ withTimelinePage(async (page) => {
   await reelControl.getByRole("button", { name: "BFS 교체 모드", exact: true }).click();
   await dialog.waitFor({ state: "visible" });
   await dialog.getByRole("button", { name: "취소", exact: true }).click();
-  const guide = dock.locator(".mmc-aligned-guide-active");
-  assert.equal(await guide.count(), 1, "held and disabled cards are excluded from pending generation");
-  assert.match(await guide.textContent(), /가이드-브라보\.mp4/);
-  assert.equal(await render.evaluate(node => node.previousElementSibling.classList.contains("mmc-aligned-guide-run")), true);
+  const runGuides = ".mmc-aligned-guide-run, .mmc-aligned-guide-active";
+  assert.equal(await dock.locator(runGuides).count(), 0);
 
+  const reelBravo = page.locator('.mmc-reel-script [data-reel-card="card-bravo"]');
+  await reelBravo.click();
+  assert.equal(await reelControl.locator("button").count(), 1);
+  const reelActive = reelControl.locator(".mmc-aligned-guide-open.mmc-aligned-guide-active");
+  await reelActive.click();
+  await dialog.waitFor({ state:"visible" });
+  assert.match(await dialog.locator(".mmc-aligned-guide-file").textContent(), /가이드-브라보\.mp4/);
+  assert.deepEqual(await page.evaluate(() => window.fixture.counts()), {commits:1,renders:0});
+  await dialog.getByRole("button", { name: "취소", exact: true }).click();
   await dock.locator(".mmc-reel-render-pick").click();
-  assert.equal(await guide.count(), 0, "before choosing any card");
-  await page.locator('.mmc-reel-script [data-reel-card="card-bravo"]').click();
-  assert.equal(await guide.count(), 1, "selected card owns the guide beside Render");
-  await guide.click();
-  assert.equal(await guide.count(), 0);
-  assert.deepEqual(await page.evaluate(() => window.fixture.counts()), { commits: 2, renders: 0 });
+  assert.equal(await render.isDisabled(), true, "no cards picked");
+  await reelBravo.click();
+  assert.equal(await reelBravo.getAttribute("aria-pressed"), "true");
+  assert.equal(await dock.locator(runGuides).count(), 0, "even when the selected card uses BFS");
+  await render.click();
+  await page.waitForFunction(() => window.fixture.renders.length === 1);
+  assert.deepEqual(await page.evaluate(() => {
+    const { renders, timeline, S, counts } = window.fixture;
+    const guide = S.activeAlignedGuide(timeline.segments[1]);
+    return { ...counts(), active: guide.filename,
+      queued: renders[0].segments.find(card => card.card_id === "card-bravo").aligned_guide.asset.filename };
+  }), { commits: 1, renders: 1, active: "pool/가이드-브라보.mp4", queued: "pool/가이드-브라보.mp4" });
+
+  await page.evaluate(() => {
+    const { view, stage } = window.fixture;
+    stage.target = "mock-reel";
+    view.reelView.paintSelection();
+  });
+  await dock.getByRole("button", { name: "취소", exact: true }).click();
+  await page.waitForFunction(() => window.fixture.cancellations.includes("mock-reel"));
 
   await page.evaluate(async () => {
-    const { S, timeline, view } = window.fixture;
+    const { S, timeline, view, stage } = window.fixture;
     view.close();
     S.setAlignedGuide(timeline.segments[0], true);
-    S.setAlignedGuide(timeline.segments[1], true);
-    const [{ Fullscreen }, { el }] = await Promise.all(["fullscreen", "dom"]
-      .map(name => import(`/pack/web/creator/${name}.js`)));
-    const shell = Object.create(Fullscreen.prototype);
-    const body = { timeline, commit: () => { window.fixture.fullscreenCommits++; shell.paintRunGuides(); } };
-    shell.node = { mmcBody: body, graph: { _nodes: [] } };
-    shell.runGuides = el("div", { class: "mmc-aligned-guide-run" });
-    const run = el("button", { class: "mmc-fs-run", text: "Fixture render" });
-    document.body.append(el("div", { class: "mmc-fs-runbuttons" }, [run, shell.runGuides]));
-    Object.assign(window.fixture, { shell, fullscreenCommits: 0 });
-    shell.paintRunGuides();
+    const [{ Fullscreen }, { app }] = await Promise.all([
+      import("/pack/web/creator/fullscreen.js"), import("/scripts/app.js"),
+    ]);
+    const fullscreenRenders = [];
+    app.queuePrompt = async (...args) => {
+      fullscreenRenders.push(args);
+      stage.target = "mock-fullscreen";
+      stage.syncCancelButtons();
+    };
+    const body = { timeline, stage, root: document.createElement("div") };
+    const shell = new Fullscreen({ id: 7, mmcBody: body, graph: { _nodes: [] } });
+    Object.assign(window.fixture, { shell, fullscreenRenders });
   });
-  const fullscreen = page.locator(".mmc-fs-runbuttons .mmc-aligned-guide-run");
+  const fullscreen = page.locator(".mmc-fs-runbuttons");
   await fullscreen.waitFor({ state: "visible" });
-  assert.deepEqual(await fullscreen.locator(".mmc-aligned-guide-run-number").allTextContents(), ["#1", "#2"]);
-  assert.equal(await fullscreen.evaluate(node => node.previousElementSibling.classList.contains("mmc-fs-run")), true);
-  const firstGuide = fullscreen.locator(".mmc-aligned-guide-active").first();
-  await firstGuide.focus();
-  await page.evaluate(() => window.fixture.shell.paintRunGuides());
-  assert.equal(await firstGuide.evaluate(node => document.activeElement === node), true, "progress repaint keeps focus");
-  await firstGuide.click();
-  assert.equal(await fullscreen.locator(".mmc-aligned-guide-active").count(), 1);
-  assert.equal(await page.evaluate(() => window.fixture.fullscreenCommits), 1);
-  assert.match(await fullscreen.textContent(), /가이드-브라보\.mp4/);
+  assert.deepEqual(await fullscreen.evaluate(node => [...node.children].map(button => button.className)),
+    ["mmc-fs-run", "mmc-fs-cancel"]);
+  await fullscreen.locator(".mmc-fs-run").click();
+  await fullscreen.locator(".mmc-fs-cancel").click();
+  await page.waitForFunction(() => window.fixture.cancellations.includes("mock-fullscreen"));
+  assert.equal(await fullscreen.locator(runGuides).count(), 0);
+  assert.deepEqual(await page.evaluate(() => {
+    const { S, timeline, fullscreenRenders, cancellations } = window.fixture;
+    return { fullscreenRenders, cancellations,
+      active: timeline.segments.slice(0, 2).map(card => S.activeAlignedGuide(card).filename) };
+  }), { fullscreenRenders: [[0, 1, ["7"]]], cancellations: ["mock-reel", "mock-fullscreen"],
+    active: ["pool/" + alphaName, "pool/가이드-브라보.mp4"] });
+  await page.evaluate(() => window.fixture.shell.unmount());
   await mount(page, "manual");
   await page.getByRole("button", { name: "카드 보기", exact: true }).click();
   if (!await expanded.isVisible()) await alpha.locator(".mmc-tl-card-density-button").click();
-  const remove = alpha.locator(".mmc-guide-remove");
+  await expanded.click();
+  await dialog.waitFor({ state: "visible" });
+  const remove = dialog.locator(".mmc-guide-remove");
   const retained = () => page.evaluate(() => {
     const { S, timeline, counts } = window.fixture;
     const saved = JSON.parse(S.serializeTimeline(timeline));
@@ -207,7 +260,7 @@ withTimelinePage(async (page) => {
   assert.ok(feedback.armed);
   assert.equal(feedback.color, feedback.red, "first click visibly arms the X");
   assert.deepEqual(await retained(), before);
-  await filename.click();
+  await dialog.locator(".mmc-aligned-guide-file").click();
   assert.equal(await remove.evaluate(button => button.classList.contains("armed")), false);
   await remove.click();
   await remove.click();
@@ -216,5 +269,5 @@ withTimelinePage(async (page) => {
   await dialog.waitFor({ state: "visible" });
   assert.ok(!(await dialog.locator(".mmc-aligned-guide-file").textContent()).includes(alphaName));
   await dialog.getByRole("button", { name: "취소", exact: true }).click();
-  console.log("PASS compact and expanded cards, reel and render controls, quick off, two-click X and retained media");
+  console.log("PASS compact and expanded cards, BFS management, mock Render and Cancel, two-click X and retained media");
 }).catch(error => { console.error(error); process.exitCode = 1; });

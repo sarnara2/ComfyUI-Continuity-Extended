@@ -103,6 +103,21 @@ export const css = `
 /* The compiled document owns its existing inset before the child indent. */
 .mmc-final-prompt-content { --mmc-final-source-inset: 26px; }
 .mmc-final-prompt-content:has(> .mmc-final-prompt-edits:not([hidden])) { --mmc-final-source-inset: 24px; }
+.mmc-final-guide {
+  display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap;
+  margin: 12px var(--mmc-final-source-inset) 0; color: var(--mmc-dim);
+  font-size: calc(12px * var(--mmc-type));
+}
+.mmc-final-guide > .mmc-pill { max-width: 100%; min-width: 0; gap: 7px; }
+.mmc-final-guide > .mmc-pill > :is(svg, strong) { flex: none; color: var(--mmc-blue); }
+.mmc-final-guide-filename { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Prompt alias annotation lives outside the selectable compiler text. */
+.mmc-compiled-guide-alias {
+  margin-inline-start: .35em; padding: .15em .45em; border-radius: 5px;
+  color: var(--mmc-blue); background: color-mix(in srgb, var(--mmc-blue) 15%, transparent);
+  font-size: .9em; white-space: nowrap; user-select: none;
+}
+.mmc-compiled-guide-alias::before { content: attr(data-guide-alias); }
 .mmc-final-prompt-content > .mmc-translated {
   margin-inline-start: calc(var(--mmc-final-source-inset) + var(--mmc-result-indent));
   margin-inline-end: var(--mmc-final-source-inset);

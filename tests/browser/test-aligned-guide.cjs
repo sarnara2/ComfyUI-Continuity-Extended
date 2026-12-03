@@ -97,7 +97,7 @@ withTimelinePage(async page => {
   assert.equal(initial.segments[1].aligned_guide, undefined);
   assert.equal(normal.segments[0].aligned_guide, undefined);
 
-  const open = () => editor.getByRole("button", { name: "BFS 교체 모드", exact: true }).click();
+  const open = () => editor.locator(".mmc-aligned-guide-open").click();
   await open();
   await confirm.waitFor({ state: "visible" });
   assert.match(await confirm.innerText(), /첫 프레임/);
@@ -170,20 +170,22 @@ withTimelinePage(async page => {
   await page.locator('button[data-layout="reel"]').click();
   const renderRow = page.locator(".mmc-reel-preview-run");
   const render = renderRow.locator(".mmc-reel-render");
-  const quickOff = renderRow.locator(".mmc-aligned-guide-active");
-  await quickOff.waitFor({ state: "visible" });
-  assert.match(await quickOff.innerText(), /Winter walk\.mp4/);
-  await quickOff.click();
-  await quickOff.waitFor({ state: "hidden" });
+  await render.waitFor({ state: "visible" });
+  assert.equal(await renderRow.locator(".mmc-aligned-guide-active").count(), 0);
+  const manage = page.locator(".mmc-reel-action-group .mmc-aligned-guide-open");
+  await manage.click();
+  assert.match(await confirm.locator(".mmc-aligned-guide-file").innerText(), /Winter walk\.mp4/);
+  await confirm.getByRole("button", { name: "BFS 교체 모드 끄기", exact: true }).click();
+  await confirm.waitFor({ state: "hidden" });
   assert.equal((await stored()).segments[0].aligned_guide.asset.filename, filename);
   assert.equal((await stored()).segments[0].aligned_guide.enabled, false);
-  assert.deepEqual(await queued(), { ...normal, assets: active.assets }, "quick off restores ordinary generation with the registered shelf item retained");
+  assert.deepEqual(await queued(), { ...normal, assets: active.assets }, "turning off in the BFS manager restores ordinary generation with the registered shelf item retained");
   assert.deepEqual(await stamps(), originalStamps);
   await render.click();
   await page.waitForFunction(() => fixture.rendered.length === 1);
   assert.deepEqual(await page.evaluate(() => fixture.rendered[0]), await queued());
   assert.deepEqual((await stored()).segments[2], initial.segments[2]);
-  console.log("PASS collapsed filename, quick off beside render, ordinary queue payload and retained take");
+  console.log("PASS collapsed filename, BFS manager turn-off, ordinary queue payload and retained take");
 
   const reopened = await page.evaluate(() => fixture.load(fixture.snapshot()).segments[0].aligned_guide);
   assert.deepEqual(reopened, {enabled:false, asset:active.segments[0].aligned_guide.asset});
@@ -263,12 +265,15 @@ withTimelinePage(async page => {
   assert.deepEqual(workChoice.assets, active.assets, "reusing a guide leaves project references unchanged");
   assert.deepEqual(workChoice.subjects, normal.subjects, "reusing a guide leaves cast claims unchanged");
   assert.equal(workChoice.segments[1].aligned_guide, undefined);
-  await editor.getByRole("button", { name: "영상 변경", exact: true }).click();
+  await open();
+  const applyChange = confirm.getByRole("button", { name: "영상 변경 적용", exact: true });
+  assert.equal(await applyChange.isDisabled(), true, "opening active management does not commit an unchanged video");
   await openProjectReferences();
   assert.equal(await tile("Warehouse dolly").getAttribute("aria-pressed"), "true", "show the current trimmed/cropped guide");
   assert.equal(await tile("Actor rehearsal").getAttribute("aria-pressed"), "false");
   await chooseExisting("Actor rehearsal");
-  await confirm.getByRole("button", { name: "적용", exact: true }).click();
+  assert.equal(await confirm.locator(".mmc-guide-remove").isVisible(), false, "a provisional selection does not offer removal of the saved video");
+  await applyChange.click();
   assert.equal((await queued()).segments[0].aligned_guide.asset.filename, castVideo);
   const castPromotion = await queued();
   const promoted = castPromotion.assets.filter(row => row.filename === castVideo && row.reference_owner === "project");

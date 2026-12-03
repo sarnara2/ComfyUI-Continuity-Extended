@@ -1461,6 +1461,14 @@ def compiled_passes(blob, seed=None, *, card=None, reference_capacity=False, ref
         prompt = payload.get("prompt_override") or compiled.prompt
         tags = compiled_tag_bindings(compiled, reference_bindings[index], prompt)
         start, end = runs[index]
+        guide = None
+        if compiled.aligned_guide is not None:
+            # The guide is a timeline keyframe input, so it has no numbered
+            # tokenizer label and no ordinary reference preparation record.
+            asset = compiler._asset_dict(compiled.aligned_guide)
+            guide = {key: asset[key] for key in ("filename", "kind", "role", "track", "crop", "trim") if key in asset}
+            guide["handle"] = compiler.aligned_guide_tag(segments[start])
+            guide["start_frame"] = compiled.guide_head_frames
         # Display metadata only: never feed editor selections into the model
         # prompt or infer ownership by finding the first repeated utterance.
         selected_speech = (None if payload.get("prompt_override") else
@@ -1481,6 +1489,7 @@ def compiled_passes(blob, seed=None, *, card=None, reference_capacity=False, ref
             "loras": compiler.active_loras(payload["request"].get("loras"), compiled.checkpoint,
                                            compiler.piece_family(blob)),
             "tags": tags,
+            **({"aligned_guide": guide} if guide is not None else {}),
             **({"speech_ranges": selected_speech} if selected_speech is not None else {}),
             "overridden": bool(payload.get("prompt_override")),
             **({"warnings": list(compiled.warnings)} if getattr(compiled, "warnings", None) else {}),

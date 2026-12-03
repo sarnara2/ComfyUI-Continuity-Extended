@@ -2947,6 +2947,8 @@ export class CreatorEditor {
     const state = this.state;
     const pick = this.varies?.() ?? null;
     const cast = S.citedCast(state, pick);
+    const alignedGuide = this.frameReferences && S.pieceFamily(this.piece) === "h3"
+      ? S.activeAlignedGuide(state) : null;
     const attached = S.usesCitedCardReferences(state)
       ? [...S.activeReferenceAssets(state, pick), ...state.assets.filter((asset) => asset.role !== "reference")]
       : [...state.assets, ...S.citedPool(state)];
@@ -2957,7 +2959,7 @@ export class CreatorEditor {
     const screens = screenChips({ state, commit: () => this.commit(),
                                   pick: (kind) => this.pickScreenContent(kind) });
     this.assetsHost.replaceChildren(
-      ...(attached.length || cast.length ? [this.renderAssets(attached, cast)] : []),
+      ...(attached.length || cast.length || alignedGuide ? [this.renderAssets(attached, cast, alignedGuide)] : []),
       ...(screens ? [screens] : []));
     if (this.unusedAssetsSection) {
       const active = new Set(attached);
@@ -2976,6 +2978,7 @@ export class CreatorEditor {
         hint.textContent = [
           ...(castCount ? [t("Cast {count}", { count: castCount })] : []),
           t("{count} references", { count: paths.filter(path => !missingProjectReference(path)).length }),
+          ...(alignedGuide ? [t("BFS guide")] : []),
         ].join(" · ");
       });
       this.assetsSection.setHintNodes(hint);
@@ -2995,8 +2998,33 @@ export class CreatorEditor {
     }
   }
 
+  renderAlignedGuideReference(asset) {
+    // The BFS video enters through the aligned keyframe, outside the ordinary
+    // references. There is no shared-file replacement or removal on this chip.
+    const tag = S.getAlignedGuideTag(this.castPiece, this.state);
+    const filename = asset.filename.split(/[\\/]/).at(-1);
+    const caption = t("BFS guide");
+    const previewLabel = [t("Reference preview"), tag, filename].filter(Boolean).join(" · ");
+    const image = el("img", { alt: "", src: viewUrl(asset.filename, { preview: true, crop: S.thumbCrop(asset) }),
+      onerror: () => { image.hidden = true; } });
+    const thumb = el("button", { type: "button", class: "mmc-asset-thumb mmc-editor-bfs-thumb",
+      title: previewLabel, "aria-label": previewLabel, "aria-haspopup": "dialog",
+      onclick: (event) => openReferencePreview([{ ...asset, previewLabel: filename }], {
+        caption, returnFocus: event.currentTarget,
+      }),
+    }, [icon("video", 15), image]);
+    return el("div", { class: ["mmc-asset", "mmc-editor-bfs-guide",
+      ...(tag ? [`mmc-tag-${S.tagIndex(tag.slice(1))}`] : [])].join(" "), title: filename }, [
+      thumb,
+      tag && el("span", { class: "mmc-asset-handle", text: tag }),
+      el("span", { class: "mmc-asset-role", text: caption }),
+      el("span", { class: "mmc-asset-said mmc-editor-bfs-filename", text: filename }),
+      projectReferenceBadge(asset.filename),
+    ]);
+  }
+
   renderAssets(attached = [...this.state.assets, ...S.citedPool(this.state)],
-               citedCast = S.citedCast(this.state)) {
+               citedCast = S.citedCast(this.state), alignedGuide = null) {
     // This editor also serves Prestage. Change the thumbnail gesture only for
     // timeline shots; other callers keep their existing file-replacement door.
     const previewReferences = this.piece.segments?.includes(this.state) ?? false;
@@ -3388,7 +3416,9 @@ export class CreatorEditor {
     // the rail, for example after the prompt stops citing a shared reference.
     const standaloneFrames = this.frameReferences
       ? shown.filter((asset) => asset.frame_source && !visibleFrames.has(asset)).map(rowFor) : [];
-    return keepScroll(el("div", { class: "mmc-assets" }, [...castRows, ...referenceRows, ...standaloneFrames]));
+    return keepScroll(el("div", { class: "mmc-assets" }, [
+      ...castRows, alignedGuide && this.renderAlignedGuideReference(alignedGuide), ...referenceRows, ...standaloneFrames,
+    ]));
   }
 
   /**

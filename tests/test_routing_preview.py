@@ -190,8 +190,91 @@ class RoutingPreview(unittest.TestCase):
             check.assert_not_called()
             status, result = handler({"creator_data": data})
             self.assertEqual((status, result["problem"]), (200, error))
+            self.assertEqual(result["passes"], [])
             check.assert_called_once()
         self.assertEqual(data, before)
+
+    def test_bfs_guide_has_its_own_preview_row_without_numbered_token(self):
+        scope = routes.outputs.project_video_outputs
+        project = object()
+        first = {"kind": "video", "handle": "ref-1", "filename": "source-one.mp4"}
+        second = {"kind": "video", "handle": "ref-4", "filename": "source-two.mp4",
+                  "trim": {"start": 1, "end": 3}, "crop": {"turn": 90}}
+        disabled = {"kind": "video", "handle": "ref-5", "filename": "disabled.mp4"}
+
+        def guided(identity, asset):
+            return card(identity, prompt=f"Replace the person in @{asset['handle']} with @subject.",
+                        aligned_guide={"enabled": True, "asset": asset})
+
+        data = piece([
+            guided("one", first), guided("two", second),
+            card("three", aligned_guide={"enabled": False, "asset": disabled}),
+        ])
+        data["assets"] = [
+            {"kind": "image", "handle": "img-1", "filename": "replacement.png"},
+            first, second, disabled,
+        ]
+        data["subjects"] = [{"handle": "subject", "from": ["img-1"]}]
+
+        def check_source(asset):
+            self.assertIs(scope.store(), project)
+            self.assertIn(asset.filename, {"source-one.mp4", "source-two.mp4"})
+
+        with patch.object(scope.projects, "for_request", return_value=project), \
+             patch.object(routes.media, "check_aligned_guide", side_effect=check_source, create=True) as check:
+            preview = self.assert_preview_matches_render(data)["passes"]
+            self.assertEqual(check.call_count, 2)
+            for index, asset in enumerate((first, second)):
+                row = preview[index]
+                self.assertEqual(row["aligned_guide"], {
+                    **asset, "track": "picture", "role": "guide", "start_frame": (0, 22)[index],
+                })
+                self.assertIn("in the guide video with <Subject 1>", row["prompt"])
+                self.assertEqual({tag["label"] for tag in row["tags"]}, {"<Picture 1>", "<Subject 1>"})
+                self.assertFalse(any(source["filename"] == asset["filename"]
+                                     for tag in row["tags"] for source in tag["assets"]))
+            self.assertNotIn("aligned_guide", preview[2])
+            _, selected = handler({"creator_data": data, "card": 1})
+            self.assertEqual(selected["passes"][0], {"index": 0, "skipped": True})
+            self.assertEqual(selected["passes"][1]["aligned_guide"], preview[1]["aligned_guide"])
+
+    def test_bfs_guide_number_and_cast_alias_are_independent(self):
+        scope = routes.outputs.project_video_outputs
+        for handle, target in (("ref-1", "subject"), ("ref-2", "subject_2"), ("ref-3", "actor_main")):
+            with self.subTest(handle=handle, target=target):
+                guide = {"kind": "video", "handle": handle, "filename": "source.mp4"}
+                data = piece([card("one",
+                    prompt=f"@observer remains in the background. Replace the person in @{handle} with @{target}.",
+                    aligned_guide={"enabled": True, "asset": guide})])
+                data["assets"] = [
+                    {"kind": "image", "handle": "img-1", "filename": "observer.png"},
+                    {"kind": "image", "handle": "img-2", "filename": "replacement.png"}, guide,
+                ]
+                data["subjects"] = [
+                    {"handle": "observer", "from": ["img-1"]}, {"handle": target, "from": ["img-2"]},
+                ]
+                with patch.object(scope.projects, "for_request", return_value=object()), \
+                     patch.object(routes.media, "check_aligned_guide", create=True):
+                    row = self.assert_preview_matches_render(data)["passes"][0]
+                self.assertEqual(row["aligned_guide"]["handle"], handle)
+                bindings = {tag["label"]: tag for tag in row["tags"]}
+                self.assertEqual(bindings["<Subject 1>"]["handles"], ["observer"])
+                self.assertEqual(bindings["<Subject 2>"]["handles"], [target])
+                self.assertEqual([entry["filename"] for entry in bindings["<Subject 2>"]["assets"]], ["replacement.png"])
+                self.assertIn("in the guide video with <Subject 2>", row["prompt"])
+                self.assertNotIn("<Video 1>", row["prompt"])
+
+    def test_legacy_untagged_bfs_guide_is_visible_without_inventing_a_tag(self):
+        legacy = {"enabled": True, "asset": {"kind": "video", "filename": "legacy.mp4"}}
+        data = piece([card("one", aligned_guide=legacy)])
+        scope = routes.outputs.project_video_outputs
+        with patch.object(scope.projects, "for_request", return_value=object()), \
+             patch.object(routes.media, "check_aligned_guide", create=True):
+            preview = self.assert_preview_matches_render(data)["passes"][0]
+        self.assertEqual(preview["aligned_guide"], {
+            "handle": None, "filename": "legacy.mp4", "kind": "video",
+            "role": "guide", "track": "picture", "start_frame": 0,
+        })
 
     def test_frontend_effective_targets_match_rendered_checkpoints(self):
         cases = [piece([card("one"), card("two", reference=True, merge=merged)], route)

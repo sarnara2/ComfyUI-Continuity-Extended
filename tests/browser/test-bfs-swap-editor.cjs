@@ -21,6 +21,19 @@ withTimelinePage(async page => {
   assert.ok(source.includes("in " + guideTag + " with @subject."));
   const editorHandles = await page.evaluate(() => Array.from(fixture.view.segmentEditors.get("guided").prompt.root.querySelectorAll(".mmc-ref"), chip => [chip.dataset.handle,chip.classList.contains("mmc-ref-missing")]));
   assert.deepEqual(editorHandles,[[guideTag.slice(1),false],["subject",false]]);
+  const guide = page.locator(".mmc-editor-references .mmc-editor-bfs-guide");
+  const guideContents = () => guide.locator(".mmc-asset-handle, .mmc-asset-role, .mmc-editor-bfs-filename").allTextContents();
+  assert.deepEqual(await guideContents(), [guideTag,"BFS 가이드","guide.mp4"]);
+  assert.equal(await guide.getByRole("button").count(), 1, "the dedicated row only previews");
+  const guideThumb = guide.getByRole("button", {name:/참조 미리보기.*guide\.mp4/});
+  assert.match(await guideThumb.locator("img").getAttribute("src"), /guide\.mp4/);
+  const beforePreview = await page.evaluate(() => fixture.S.serializeTimeline(fixture.project));
+  await guideThumb.click();
+  const guidePreview = page.getByRole("dialog", {name:"BFS 가이드",exact:true});
+  await guidePreview.waitFor({state:"visible"});
+  assert.match(await guidePreview.locator(".mmc-reference-preview-name").textContent(), /guide\.mp4/);
+  await guidePreview.getByRole("button",{name:"닫기",exact:true}).click();
+  assert.equal(await page.evaluate(() => fixture.S.serializeTimeline(fixture.project)), beforePreview);
   const direct = page.locator("[data-bfs-swap-open]:visible");
   await direct.click();
   const modal = page.locator(".mmc-swap-room");
@@ -54,6 +67,27 @@ withTimelinePage(async page => {
   assert.match(await text(), /Keep this unsaved line/);
   assert.equal((await text()).match(/Replace that person with @subject/g).length,1);
   await page.evaluate(() => {
+    const { S, view, project } = fixture;
+    const card = project.segments[0], handle = S.getAlignedGuideTag(project, card).slice(1);
+    const row = project.assets.find(asset => asset.handle === handle);
+    S.renameProjectReference(project, row, "ref-17");
+    view.commitGuideChange(card);
+  });
+  assert.deepEqual(await guideContents(), ["@ref-17","BFS 가이드","guide.mp4"]);
+  await page.evaluate(() => {
+    const { S, view, project } = fixture;
+    const card = project.segments[0];
+    S.setAlignedGuide(card, true, {kind:"video",filename:"replacement-guide.mp4"}, project);
+    view.commitGuideChange(card);
+  });
+  assert.equal(await guide.locator(".mmc-editor-bfs-filename").textContent(),"replacement-guide.mp4");
+  await page.evaluate(() => {
+    const { S, view, project } = fixture;
+    const card = project.segments[0];
+    S.setAlignedGuide(card, false); view.commitGuideChange(card);
+  });
+  assert.equal(await guide.count(),0);
+  await page.evaluate(() => {
     const ed = fixture.view.segmentEditors.get("guided");
     fixture.view.editors.get(ed)(); fixture.view.edit(1);
   });
@@ -72,5 +106,5 @@ withTimelinePage(async page => {
     S.setAlignedGuide(card, false); view.commitGuideChange(card); view.edit(1);
     if (editor.prompt.getValue() !== "" || card.prompt !== "") throw Error("Cached editor retained a suspended BFS instruction");
   });
-  console.log("PASS real timeline card editor, BFS-only toolbar and spoken-language shortcuts, cancel, nested dialogue draft, explicit replacement and save");
+  console.log("PASS timeline editor guide row, read-only preview, rename, replace, disable, BFS toolbar, nested dialogue draft and save");
 }).catch(error => {console.error(error);process.exitCode=1;});

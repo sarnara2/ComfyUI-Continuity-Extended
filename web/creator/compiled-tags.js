@@ -25,13 +25,34 @@ const selecting = () => {
   return Boolean(selection && !selection.isCollapsed);
 };
 
+function guideAliases(node, handle) {
+  if (node.nodeType !== Node.TEXT_NODE) return [node];
+  const text = node.nodeValue;
+  const matches = [...text.matchAll(/(?<![\w])the guide video(?![\w])/gi)];
+  if (!matches.length) return [node];
+  const result = [];
+  let start = 0;
+  const alias = `@${handle}`;
+  for (const match of matches) {
+    const end = match.index + match[0].length;
+    result.push(document.createTextNode(text.slice(start, end)),
+      el("span", { class: "mmc-compiled-guide-alias", "data-guide-alias": alias }));
+    start = end;
+  }
+  if (start < text.length) result.push(document.createTextNode(text.slice(start)));
+  return result;
+}
+
 /** Selectable presentation only: neither prompt text nor reference bindings
  *  are rewritten. Unknown labels remain inspectable without guessing a file. */
 export function compiledTagNodes(text, tags = [], onOpen = null, options = {}) {
   // Compiled/translated presentation is read-only. Keep a Technique atom
   // whole here too, without exposing an edit or drag action from display DOM.
-  return techniqueNodes(text, (plain, offset) => dialogueNodes(plain,
-    part => referenceTagNodes(part, tags, onOpen), null,
+  const renderProse = part => {
+    const nodes = referenceTagNodes(part, tags, onOpen);
+    return options.guideHandle ? nodes.flatMap(node => guideAliases(node, options.guideHandle)) : nodes;
+  };
+  return techniqueNodes(text, (plain, offset) => dialogueNodes(plain, renderProse, null,
     { ranges: sliceSpeechRanges(options.ranges, offset, offset + plain.length) ?? undefined }), { editable: false });
 }
 

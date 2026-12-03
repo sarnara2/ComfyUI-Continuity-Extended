@@ -11,6 +11,7 @@ import { compiledTagNodes, referenceTagNodes } from "./compiled-tags.js";
 import { attachPromptChipLayout } from "./technique-chip-layout.js";
 import { openCompiledTagPreview } from "./compiled-tag-preview.js";
 import { openPreparedReferences, preparedReferenceKey } from "./prepared-references.js";
+import { parseMediaPath } from "./output-path.js";
 import { clearButton } from "./clear.js";
 import { refineButton, refineActivity } from "./refine.js";
 import { TranslationPanel, translateButton, createTranslationActivity } from "./translate.js";
@@ -632,7 +633,7 @@ function sameCompiledFields(original, translated) {
   return JSON.stringify(names(original)) === JSON.stringify(names(translated));
 }
 
-function renderCompiledPrompt(doc, text, tags = [], onOpen = null, ranges = null) {
+function renderCompiledPrompt(doc, text, tags = [], onOpen = null, ranges = null, guideHandle = null) {
   const nodes = [], parts = compiledPromptParts(text);
   let offset = 0;
   for (const part of parts) {
@@ -643,9 +644,9 @@ function renderCompiledPrompt(doc, text, tags = [], onOpen = null, ranges = null
     if (heading && FIELDS.has(heading[1])) {
       block.append(el("strong", { class: "mmc-final-prompt-heading", text: heading[0] }),
         ...compiledTagNodes(value.slice(heading[0].length), tags, onOpen,
-          { ranges: sliceSpeechRanges(ranges, offset + heading[0].length, offset + value.length) ?? undefined }));
+          { ranges: sliceSpeechRanges(ranges, offset + heading[0].length, offset + value.length) ?? undefined, guideHandle }));
     } else block.append(...compiledTagNodes(value, tags, onOpen,
-      { ranges: sliceSpeechRanges(ranges, offset, offset + value.length) ?? undefined }));
+      { ranges: sliceSpeechRanges(ranges, offset, offset + value.length) ?? undefined, guideHandle }));
     nodes.push(block);
     if (gap) nodes.push(document.createTextNode(gap));
     offset += part.length;
@@ -870,13 +871,30 @@ export function openCompiledPrompt(compile, onClose) {
       catch { sayStatus("Select the prompt text and copy it with Ctrl+C."); }
     },
   });
+  const showReferences = (event) => {
+    if (closed || busy || currentAnswer?.problem || currentAnswer?.message) return;
+    closeChild();
+    childClose = openPreparedReferences({ key: preparedReferenceKey(currentAnswer),
+      tags: currentAnswer?.tags ?? [], guide: currentAnswer?.aligned_guide,
+      returnFocus: event.currentTarget, onClose: () => { childClose = null; } });
+  };
   const prepared = el("button", { class: "mmc-pill", type: "button", disabled: true,
-    text: t("Prepared references"), onclick: () => {
-      if (closed || busy || currentAnswer?.problem || currentAnswer?.message) return;
-      closeChild();
-      childClose = openPreparedReferences({ key: preparedReferenceKey(currentAnswer),
-        tags: currentAnswer?.tags ?? [], returnFocus: prepared, onClose: () => { childClose = null; } });
-    } });
+    text: t("Prepared references"), onclick: showReferences });
+  const guideLabel = el("strong");
+  const guideName = el("span", { class: "mmc-final-guide-filename" });
+  const guideNotice = el("span", { class: "mmc-final-guide-note" });
+  const guidePreview = el("button", { class: "mmc-pill", type: "button",
+    onclick: showReferences }, [icon("video", 14), guideLabel, guideName]);
+  const guideRow = el("div", { class: "mmc-final-guide", hidden: true }, [guidePreview, guideNotice]);
+  const renderGuide = () => {
+    const guide = currentAnswer?.aligned_guide;
+    guideRow.hidden = busy || !guide?.filename || Boolean(currentAnswer?.problem || currentAnswer?.message);
+    if (guideRow.hidden) return;
+    guideLabel.textContent = [t("BFS guide"), guide.handle && `@${guide.handle}`].filter(Boolean).join(" · ");
+    guideName.textContent = parseMediaPath(guide.filename).path.split(/[\\/]/).at(-1);
+    guideName.title = guideName.textContent;
+    guideNotice.textContent = t("Frame-aligned video input");
+  };
   const heading = el("span", { class: "mmc-tab", "aria-selected": true, text: t("What the model reads") });
   const closeButton = el("button", { class: "mmc-close", text: "✕", title: t("Close"), onclick: close });
   const overlay = el("div", { class: "mmc-overlay",
@@ -886,7 +904,7 @@ export function openCompiledPrompt(compile, onClose) {
         heading, individualGlobals,
         status, force, translate, prepared, copy,
         closeButton,
-      ]), warnings, el("div", { class: "mmc-final-prompt-content" }, [doc, edits, translationPanel.root]),
+      ]), warnings, el("div", { class: "mmc-final-prompt-content" }, [guideRow, doc, edits, translationPanel.root]),
     ]),
   ]);
   const unmount = mountOverlay(overlay, close);
@@ -904,7 +922,7 @@ export function openCompiledPrompt(compile, onClose) {
     revision++; closeChild();
     if (busy) { dirty = true; return; }
     busy = true; sayStatus("compiling…");
-    prepared.disabled = true;
+    prepared.disabled = true; renderGuide();
     let answer;
     try { answer = await compile(); }
     catch (error) { answer = { problem: error.message }; }
@@ -912,6 +930,7 @@ export function openCompiledPrompt(compile, onClose) {
     if (closed) return;
     if (dirty) { dirty = false; return refresh(); }
     currentAnswer = answer;
+    renderGuide();
     individualGlobals.hidden = answer.individualGlobals !== true;
     text = answer.text ?? "";
     catalog = finalPromptCatalog(answer.tags ?? [], text); editIssues = [];
@@ -983,7 +1002,8 @@ export function openCompiledPrompt(compile, onClose) {
         closeChild();
         childClose = openCompiledTagPreview(binding, { returnFocus: span,
           onClose: () => { childClose = null; } });
-      }, (editable ? forceRecord() : normalizeSpeechRangeRecord(answer.speech_ranges, text))?.ranges);
+      }, (editable ? forceRecord() : normalizeSpeechRangeRecord(answer.speech_ranges, text))?.ranges,
+      answer.problem || answer.message ? null : answer.aligned_guide?.handle);
     doc.classList.toggle("problem", Boolean(answer.problem));
     copy.disabled = !text || Boolean(answer.problem);
     prepared.disabled = Boolean(answer.problem || answer.message);
@@ -994,6 +1014,7 @@ export function openCompiledPrompt(compile, onClose) {
     heading.textContent = t("What the model reads"); copy.textContent = t("Copy prompt"); closeButton.title = t("Close");
     individualGlobals.textContent = t("Individual global prompts in use");
     prepared.textContent = t("Prepared references");
+    renderGuide();
     force.textContent = `${t("Force edit")} · ${t(force.getAttribute("aria-checked") === "true" ? "On" : "Off")}`;
     if (statusKey) status.textContent = t(statusKey);
     else if (currentAnswer) status.textContent = localizeDiagnostic(currentAnswer.note);

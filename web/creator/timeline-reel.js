@@ -1,5 +1,4 @@
 import { adoptedPreview, probe, stillUrl } from "./api.js";
-import { alignedGuideRenderCards, alignedGuideRunButtons } from "./aligned-guide-run-controls.js";
 import { guideSeamLabel } from "./guide-seam.js";
 import { enableCardCenter, cardCenterScroll } from "./card-sequence-motion.js";
 import { cardPreviewFraming, cardPreviewSource, createCardPreview, pauseCardPreviews } from "./card-preview.js";
@@ -524,7 +523,6 @@ export class TimelineReel {
     const picking = this.pickingRenders && this.view.renderSelectionFromReel;
     const picked = this.renderPicks.size;
     const showRender = picking || (this.view.renderFromReel && shoots);
-    const guides = showRender ? alignedGuideRenderCards(piece, picking ? this.renderPicks : null) : [];
     this.controls.replaceChildren(
       el("div", { class: "mmc-reel-preview-modes", role: "group", "aria-label": t("Preview mode") }, [
         modeButton("Selected card", "card"), modeButton("Full timeline", "quick"),
@@ -543,8 +541,6 @@ export class TimelineReel {
           },
         }) : null,
         cancel,
-        guides.length ? el("div", { class: "mmc-aligned-guide-run" },
-          alignedGuideRunButtons(guides, card => this.view.commitGuideChange(card))) : null,
         showRender ? button(picking ? "Render {count} selected cards" : "Render remaining cards", {
         text: picking ? t("Render {count} selected cards", { count: picked }) : t("Render remaining cards"),
         class: "mmc-pill mmc-reel-render",

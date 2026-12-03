@@ -42,7 +42,6 @@ import { api } from "../../../scripts/api.js";
 import { watch as watchQueue } from "./queue.js";
 import { viewUrl, uiSetting } from "./api.js";
 import { el, icon, mark, mountOverlay, spinner } from "./dom.js";
-import { alignedGuideRenderCards, alignedGuideRunButtons } from "./aligned-guide-run-controls.js";
 import { buildDashboard } from "./navigate.js";
 import { libraryLabel } from "./personal-prompt-library-labels.js";
 import { openBlockout } from "./blockout.js";
@@ -56,7 +55,7 @@ import { openPresetLibrary } from "./presetlib.js";
 import { takeSlate, turner } from "./slate.js";
 import { elapsed, replaceStageReadout, samplingProgressLabel, stageSource, timingChips, totalTimingChip, watchFooterSize } from "./stage.js";
 import { createSystemMonitor } from "./system-monitor.js";
-import { t, uiLocale, watchUiLocale } from "./i18n.js";
+import { t, watchUiLocale } from "./i18n.js";
 import { hasWholePreviewSources } from "./whole-preview-source.js";
 import { capturePreviewFrame, frameHandoffButton } from "./preview-frame.js";
 import { chooseFrameDestination, flyCapturedFrame } from "./frame-destination.js";
@@ -241,8 +240,7 @@ class Fullscreen {
     });
     this.preRunRow = el("div", { class: "mmc-fs-runrow mmc-fs-prerun" }, [this.preRun, this.preCancel]);
     this.note = el("span", { class: "mmc-fs-note" });
-    this.runGuides = el("div", { class: "mmc-aligned-guide-run", hidden: true });
-    const runButtons = el("div", { class: "mmc-fs-runbuttons" }, [this.run, this.runGuides, this.cancel]);
+    const runButtons = el("div", { class: "mmc-fs-runbuttons" }, [this.run, this.cancel]);
     this.runRow = el("div", { class: "mmc-fs-runrow" }, [runButtons, this.note]);
 
     this.preHead = el("div", { class: "mmc-fs-head" }, [el("span", { text: t("Pre-stage") })]);
@@ -566,7 +564,6 @@ class Fullscreen {
     body.onRender = () => {
       this.paintFrame();
       this.paintMark();
-      this.paintRunGuides();
       if (shotStage?.state === "done") shotStage.renderReadout?.();
     };
     this.paintFrame();
@@ -607,7 +604,6 @@ class Fullscreen {
     this.projectSelect.title = label;
     this.projectSelect.setAttribute("aria-label", label);
     this.projectSelectLabel.textContent = label;
-    this.paintRunGuides();
   }
 
   async showProjects() {
@@ -1805,26 +1801,6 @@ class Fullscreen {
     button.title = busy ? t("Queue another render behind this one") : "";
   }
 
-  paintRunGuides() {
-    const body = this.node.mmcBody;
-    const piece = body?.timeline;
-    const locale = uiLocale();
-    const guides = body?.projectLanding || activePreStageOf(this.node) ? [] : alignedGuideRenderCards(piece);
-    const painted = this.paintedRunGuides;
-    if (piece === this.runGuidePiece && locale === this.runGuideLocale
-        && guides.length === painted?.length && guides.every(({ segment, index, filename }, i) => {
-          const old = painted[i];
-          return old.segment === segment && old.index === index && old.filename === filename;
-        })) return;
-    this.runGuidePiece = piece;
-    this.runGuideLocale = locale;
-    this.paintedRunGuides = guides;
-    this.runGuides.hidden = !guides.length;
-    this.runGuides.replaceChildren(...alignedGuideRunButtons(guides, () => {
-      if (this.node.mmcBody === body && body.timeline === piece && !body.projectLanding) body.commit();
-    }));
-  }
-
   paint() {
     const paired = Boolean(activePreStageOf(this.node));
     const shotCanCancel = !this.cancel.hidden;
@@ -1833,7 +1809,6 @@ class Fullscreen {
     this.preRun.disabled = !paired;
     this.paintRun(this.run, "shot", t("Render"));
     this.paintRun(this.preRun, "pre", t("Render still"));
-    this.paintRunGuides();
     const videoBusy = this.busy("shot");
     this.root.classList.toggle("mmc-fs-video-busy", videoBusy);
     this.root.classList.toggle("working",

@@ -3,6 +3,7 @@ import { el, mountOverlay } from "./dom.js";
 import { viewUrl, thumbUrl } from "./api.js";
 import { t, watchUiLocale } from "./i18n.js";
 import { parseMediaPath } from "./output-path.js";
+import { galleryMediaUrl } from "./reference-gallery.js";
 
 export const preparedReferenceKey = (answer) => answer?.prepared_key
   ?? (Array.isArray(answer) ? answer : answer?.tags ?? []).find(tag => tag.prepared_key)?.prepared_key;
@@ -43,21 +44,29 @@ const cacheLabels = {
 
 /** Read preparation evidence only. This viewer never encodes a reference or
  *  writes prompt, translation, force-edit or generation state. */
-export function openPreparedReferences({ key = null, tags = [], label = null,
+export function openPreparedReferences({ key = null, tags = [], label = null, guide = null,
   returnFocus = null, onClose = null } = {}) {
   const previousFocus = document.activeElement;
   const controller = new AbortController();
+  const owner = api.user;
   let closed = false, record = null, failed = false, rowIndex = 0, stopLocaleWatch = () => {};
   const samples = new Map();
   const planned = plannedRows(tags);
+  const guideInput = !label && guide?.kind === "video" && guide.filename
+    ? { ...guide, handles: guide.handle ? [guide.handle] : [] } : null;
   const contents = el("div", { class: "mmc-prepared-content" });
   const title = el("strong");
   const media = new Set();
+  const ownedUrls = new Set();
+  let mediaRequest = null;
   const stopMedia = () => {
+    mediaRequest?.abort();
     for (const item of media) {
       item.pause(); item.removeAttribute("src"); item.load();
     }
     media.clear();
+    for (const url of ownedUrls) URL.revokeObjectURL(url);
+    ownedUrls.clear();
   };
   const close = () => {
     if (closed) return;
@@ -101,19 +110,30 @@ export function openPreparedReferences({ key = null, tags = [], label = null,
       return stage;
     }
     const saved = tags.flatMap(tag => tag.assets ?? []).find(asset => sameSource(asset, row));
-    const kind = row.kind === "audio" || row.track === "sound" || saved?.track === "sound"
-      ? "audio" : row.kind ?? saved?.kind;
+    const audio = row !== guideInput && (row.kind === "audio" || row.track === "sound" || saved?.track === "sound");
+    const kind = audio ? "audio" : row.kind ?? saved?.kind;
     const refmod = filename.startsWith("refmod:");
     const playable = !refmod && (kind === "audio" || kind === "video");
+    const url = refmod ? thumbUrl(row.filename) : viewUrl(row.filename);
+    const signedGuide = row === guideInput && Boolean(owner && owner !== "default" && filename.startsWith("project-ref:"));
     const item = playable
       ? el(kind === "audio" ? "audio" : "video", { controls: true, muted: true,
-          playsinline: true, preload: "metadata", src: viewUrl(row.filename) })
-      : el("img", { src: refmod ? thumbUrl(row.filename) : viewUrl(row.filename), alt: row.filename, loading: "lazy" });
+          playsinline: true, preload: "metadata", src: signedGuide ? null : url })
+      : el("img", { src: url, alt: row.filename, loading: "lazy" });
     if (playable) { item.muted = true; media.add(item); }
     const error = message("Preview unavailable. The file may be missing, or this browser may not support its format.");
     error.hidden = true;
     item.onerror = () => { if (!closed) error.hidden = false; };
     stage.append(item, error);
+    if (signedGuide) {
+      const request = mediaRequest = new AbortController();
+      const current = () => !closed && api.user === owner && mediaRequest === request;
+      galleryMediaUrl(url, filename, owner, request, ownedUrls, current).then(source => {
+        if (source && current()) item.src = source;
+      }).catch(() => {
+        if (current()) error.hidden = false;
+      });
+    }
     return stage;
   }
 
@@ -196,6 +216,7 @@ export function openPreparedReferences({ key = null, tags = [], label = null,
       rows = exact.length ? exact : rows.filter(row => (binding?.assets ?? []).some(asset => sameSource(asset, row))
         || (row.handles ?? []).some(handle => handles.has(handle)));
     }
+    if (guideInput) rows = [guideInput, ...rows];
     rowIndex = Math.min(rowIndex, Math.max(0, rows.length - 1));
     const status = el("div", { class: "mmc-prepared-status", "data-status": prepared ? "prepared" : "planned",
       role: "status" }, [
@@ -217,22 +238,25 @@ export function openPreparedReferences({ key = null, tags = [], label = null,
         contents.querySelector(".mmc-prepared-select")?.focus({ preventScroll: true });
       } }, rows.map((row, index) =>
       el("option", { value: index,
-        text: [row.label, ...(row.handles ?? []).map(handle => `@${handle}`), row.filename].filter(Boolean).join(" · ") })));
+        text: [row === guideInput ? t("BFS guide") : row.label,
+          ...(row.handles ?? []).map(handle => `@${handle}`), row.filename].filter(Boolean).join(" · ") })));
     select.value = String(rowIndex);
     contents.append(select);
     const row = rows[rowIndex];
-    const handles = el("div", { class: "mmc-prepared-handles" }, [
-      el("strong", { text: row.label }),
+    const guided = row === guideInput;
+    const handles = el("div", { class: "mmc-prepared-handles", "data-input-role": guided ? "aligned-guide" : null }, [
+      el("strong", { text: guided ? t("BFS guide") : row.label }),
       ...(row.handles ?? []).map(handle => el("span", { class: "mmc-pill", text: `@${handle}` })),
     ]);
     const pair = el("div", { class: "mmc-prepared-pair" }, [
       el("section", {}, [el("h3", { text: t("Source file") }), originalView(row)]),
-      el("section", {}, [el("h3", { text: t(prepared ? "Actual prepared sample" : "Reference plan") }), actualView(row, prepared)]),
+      el("section", {}, [el("h3", { text: t(!guided && prepared ? "Actual prepared sample" : "Reference plan") }),
+        guided ? message("Frame-aligned video input") : actualView(row, prepared)]),
     ]);
     contents.append(handles, pair);
     contents.append(message("The source file is shown without the configured crop or trim."));
-    if (prepared) contents.append(message("RGB samples are reduced for display. Image-encoder processing is not reconstructed; VAE dimensions are listed separately."));
-    contents.append(details(row, prepared));
+    if (prepared && !guided) contents.append(message("RGB samples are reduced for display. Image-encoder processing is not reconstructed; VAE dimensions are listed separately."));
+    contents.append(details(row, prepared && !guided));
   }
 
   async function load() {
