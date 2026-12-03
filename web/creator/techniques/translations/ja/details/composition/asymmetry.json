@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/asymmetry",
+  "sourceHtmlSha256": "b5c21caf1bd22b4c84b187afeabffec94e705bcefb8d8ba8d5fa4cc80ea42e09",
+  "description": "Asymmetryは主要な要素を中央からずらし、色、光、小さな顔、暗い空間、遠い扉など異なる視覚的な重さで釣り合わせる構図です。左右を鏡のようにせず、余白を対抗する重みとして使います。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "誰が空間を支配するかが不安定になります。廊下の女性が細い領域を占め、赤い壁紙とランプが残りを占めることもあります。"
+        },
+        {
+          "index": 1,
+          "text": "運転手が夜の三分の一に置かれ、ネオンと道路が残りを占めることもあります。偶然の余白ではなく、それに対抗する重みが重要です。"
+        },
+        {
+          "index": 2,
+          "text": "秩序を示す儀式で両側を対応させたい場合には向きません。"
+        },
+        {
+          "index": 3,
+          "text": "人物を祭壇のように見せる場合も端に隠しません。Asymmetryは自動的に三分割になるわけではありません。"
+        },
+        {
+          "index": 4,
+          "text": "三分割はずらす一つの方法です。端の人物と小さな明るい点を釣り合わせることもでき、それは学生的な格子ではなくVisual Weightの使い方です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主な人物や物を中央からずらし、ランプ、第二の人物、色の塊、窓など対抗する重みを探します。"
+        },
+        {
+          "index": 1,
+          "text": "まず格子なしでモニターを見て、画が一方に倒れるなら重みを加えるか切り取ります。"
+        },
+        {
+          "index": 2,
+          "text": "32〜40mm程度の少し広いレンズで、使わない側の空間を実際の場所として残せます。プロンプト例：[Subject]をずらしたAsymmetrical Balance、色や塊で対抗し、鏡像ではなく緊張を作る。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "欲望、階級、孤独、部屋の関係が公平でない会話に使います。理由のない雑然さは均衡ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rule of Thirdsは特定の格子を使う方法で、Asymmetryはより広い分類です。"
+        },
+        {
+          "index": 1,
+          "text": "Visual Weightは異なる要素を釣り合わせる重さで、Symmetryは反対の主張です。"
+        },
+        {
+          "index": 2,
+          "text": "Short Sidingは視線の余白を奪う厳しい非対称で、Negative Spaceは空虚自体をもう一つの塊にできます。"
+        },
+        {
+          "index": 3,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        },
+        {
+          "index": 4,
+          "text": "Visual Weight\n物語上重要な場所へ視線を導きます。"
+        },
+        {
+          "index": 5,
+          "text": "Golden Ratio\n三分割より目立たない秩序を作ります。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rule of Thirds"
+        },
+        {
+          "index": 1,
+          "alt": "Visual Weight"
+        },
+        {
+          "index": 2,
+          "alt": "Golden Ratio"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『花様年華』は人物を廊下や扉の隙間に置き、壁紙、ランプ、雨を顔と同じくらい重要にします。『ドライヴ』は夜、金属、ネオンを静止した運転手より強く見せます。"
+        },
+        {
+          "index": 1,
+          "text": "ずらした人物に対抗する要素があるため画面が成立します。雰囲気の写真をコピーせず原理を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは中央構図の失敗です。人物が位置を外し、それに対抗するものが何もないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "実際の対抗要素を加える、三分割の交点へ移す、または中央に戻してSymmetryを選びます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるAsymmetryとは？"
+        },
+        {
+          "index": 1,
+          "text": "主要な塊を軸からずらし、光、色、小さな人物、空の天候など別の重みで応える、左右を鏡にしない構図です。"
+        },
+        {
+          "index": 2,
+          "text": "AsymmetryとRule of Thirdsの違い"
+        },
+        {
+          "index": 3,
+          "text": "三分割は三分の一の線でずらす一方法です。Asymmetryはそれを含み、端の人物と明るい点や虚空を釣り合わせるなど、より幅広い構図を含みます。"
+        },
+        {
+          "index": 4,
+          "text": "Asymmetryはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "欲望、階級、孤立など、空間の関係が公平でない場面に使います。無関係な散らかりを余白として残さず、ずれに応える要素を置きます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でAsymmetryを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "ずらす方向と対抗する要素を指定します。例：[Subject]をずらしたAsymmetrical Balance、色や塊で対抗し、鏡像ではなく緊張を作る。左右と応える物を明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Asymmetryの例"
+    },
+    {
+      "index": 1,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 2,
+      "alt": "Visual Weight"
+    },
+    {
+      "index": 3,
+      "alt": "Golden Ratio"
+    },
+    {
+      "index": 4,
+      "alt": "Asymmetry"
+    }
+  ]
+}

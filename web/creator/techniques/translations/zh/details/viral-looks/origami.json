@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/origami",
+  "sourceHtmlSha256": "58b86db76fea613192eaa1133906d3cde0da67ecfd3b173cd5613c423bb340af",
+  "description": "Origami 风格把纸表现为遵循折痕的雕塑：清晰折线、平面色块，人物或城市化为折面。只有撕裂纸浆而没有折面，不属于这种风格。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合神话、片头或微妙的威胁：折痕可见，使用硬质棚灯或阳光，边缘清晰。人物可以由纸构成，也可以置身折叠空间。"
+        },
+        {
+          "index": 1,
+          "text": "人物手持纸鹤只是手工作品道具，不是这种视觉风格；泥泞战争画面或只有纤维撕裂而无折面的纸材也不适合。"
+        },
+        {
+          "index": 2,
+          "text": "让折痕成为线条。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视平机位，35 至 50 毫米镜头，固定摄影机，使用硬质棚灯或阳光。"
+        },
+        {
+          "index": 1,
+          "text": "可见折痕、平面色块，以及折叠的生物或城市；保持边缘清晰。"
+        },
+        {
+          "index": 2,
+          "text": "纸上不要有文字。提示词：Origami world of [Subject], lawful creases, planar color, a person or city becoming a fold."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合神话、片头或精致而有威胁感的折叠画面。不要只在真实房间里放一只纸鹤，也不要只用没有折痕的撕裂纸浆。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Paper 强调撕裂纸材和纤维；Diorama 强调微缩空间。"
+        },
+        {
+          "index": 1,
+          "text": "Origami 强调折痕与平面折面，整个世界都可以折叠；如果只有撕裂而没有折面，更接近 Paper。"
+        },
+        {
+          "index": 2,
+          "text": "Paper\n整个世界由纸浆构成。"
+        },
+        {
+          "index": 3,
+          "text": "Diorama\n把史诗缩成架上的微缩场景。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Paper"
+        },
+        {
+          "index": 1,
+          "alt": "Diorama"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《魔弦传说》将折纸表现为有生命的物质。纸张定格动画与片头设计也常以折痕作为线条。"
+        },
+        {
+          "index": 1,
+          "text": "学习折叠的视觉语言，而不是复制单幅手工作品。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是只让人物拿着纸鹤，或转向 Paper 的撕裂效果。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：让整个世界由折叠构成，强调合理折痕与平面色块。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Origami 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "把纸表现为雕塑：清晰合理的折痕、平面色块，以及化为折面的身影或城市。单独一只纸鹤道具不够。"
+        },
+        {
+          "index": 2,
+          "text": "Origami 与 Paper 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Paper 强调纸浆、撕裂、纤维和剪贴；Origami 强调折痕与折面。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Origami？"
+        },
+        {
+          "index": 5,
+          "text": "适合神话、片头和精致的威胁感；不适合泥泞战争画面或单纯的手工作品。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Origami 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "使用硬光，然后写：Origami world of [Subject], lawful creases, planar color, a person or city becoming a fold. 明确要求折痕，不要让手持纸鹤成为唯一的纸元素。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Origami 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Paper"
+    },
+    {
+      "index": 2,
+      "alt": "Diorama"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "Origami"
+    }
+  ]
+}

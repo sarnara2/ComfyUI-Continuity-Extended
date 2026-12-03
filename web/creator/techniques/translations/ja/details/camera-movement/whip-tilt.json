@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/whip-tilt",
+  "sourceHtmlSha256": "45ca783cb475c0deb24a7c417fd701fb3203127c874549c2cd1c762259b0d7ff",
+  "description": "Whip Tiltはカメラを上下に激しく回転させ、モーションブラーの後に急停止します。水平のWhip Panに対する上下版で、支持台の移動ではなく速度による衝撃です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "水平ではなく垂直の衝撃。身体が床に落ちる、木の上に顔を見つける、空から看板へ急に向く。"
+        },
+        {
+          "index": 1,
+          "text": "移動の中間は意図的に読めなくします。塔をゆっくり見せる場合や身体とともにカメラが落ちる必要がある場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "ぼけた上下回転はクレーンの落下ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "水平軸をブラーが出る速度で回し、構成した画面で急停止。ブラー内で切る場合は両側を合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "三脚を固定し落下を加えません。画面が上下にブラーで引き裂かれ急停止する激しい垂直Whip Tiltを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "水平ではなく垂直の衝撃に。例えば叫ぶ口から原因の武器へ一気に下を向きます。"
+        },
+        {
+          "index": 1,
+          "text": "建物の高さを測るように見せる用途には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Whip Panは水平回転でぼけ、Tilt UpやTilt Downは同じ上下軸でも途中が読めます。"
+        },
+        {
+          "index": 1,
+          "text": "Crash Zoom Inはヘッドの回転ではなく光学操作。Whip Tiltは上下回転の速度と停止です。"
+        },
+        {
+          "index": 2,
+          "text": "Whip Pan\n転換、オチ、突然の注意の移動。"
+        },
+        {
+          "index": 3,
+          "text": "Tilt Up\n高さ、驚き、最後に顔を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 2,
+          "alt": "Tilt Up"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『死霊のはらわた』は激しい上下の方向転換を衝撃の文法にし、『アドレナリン』も速度を身体のパニックに使います。"
+        },
+        {
+          "index": 1,
+          "text": "特定のギャグではなくブラーと停止を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Whip Panや途中が読める速いTilt Downとの混同。水平の流れや途中の明瞭な建物が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "垂直のブラー、固定した支持、鮮明な着地点を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のWhip Tiltとは？"
+        },
+        {
+          "index": 1,
+          "text": "画像が垂直に流れるほど速く上下回転し、新しい高いか低い構図で急停止する動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Whip TiltとWhip Panの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Whip Panは水平回転で横にぼけ、Whip Tiltは上下回転で縦にぼけます。どちらも支持を固定し中間を速度で隠します。"
+        },
+        {
+          "index": 4,
+          "text": "Whip Tiltを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "衝撃が横ではなく上か下にある場合に。穏やかに高さを見せる用途には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "非常に速い上下回転、強いブラー、明示した終点での急停止を指定。上か下か明示しクレーン移動は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ウィップチルトの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 5,
+      "alt": "Tilt Up"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "ウィップチルト"
+    }
+  ]
+}

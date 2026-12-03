@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/crane-down",
+  "sourceHtmlSha256": "6886a48d9142915d44d8d7d49ec24a74dc59bff01b370c957aeab67a023a7517",
+  "description": "크레인 다운은 높은 와이드 화면에서 카메라를 크레인 팔로 내려 사람 크기의 구도에 도착한다. 단순히 고개를 숙이는 것이 아니라 렌즈 높이가 실제로 바뀐다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "시선을 끊지 않고 높은 전체 시점에서 한 인물에게 도착한다. 전체 조망이 하나의 경로를 통해 친밀한 만남으로 바뀔 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "일부 유명한 하강 장면은 크레인에서 지상 지지대로 전환해 계속 이동한다. 고정된 옥상에서 내려다보기만 하면 되거나 항공 화면에서 클로즈업으로 자르는 편이 명확하다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "연속적으로 보이는 하강이 모두 연결 없이 촬영됐다고 단정하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "높은 시작 구도와 사람 높이의 도착 구도를 계획한다. 팔을 내리면서 앞으로도 이동하는 경우가 많고 원격 헤드로 피사체를 화면에 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "지지대를 바꾸어 이어 촬영한다면 전환 지점에서 방향, 속도, 높이와 수평선을 맞춘다. 높은 와이드 화면에서 가까운 인물로 하강해 전체 풍경이 얼굴로 좁혀진다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "높은 전체 시점에서 한 인물에게 도착할 때 쓴다. 예를 들어 텐트가 가득한 계곡에서 가방을 든 자원봉사자 한 명으로 이동한다."
+        },
+        {
+          "index": 1,
+          "text": "내려가는 도중 주변을 불필요하게 관광하듯 훑지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Up은 인물에서 전체 풍경으로 떠난다. Tilt Down은 한 높이에서 아래로 회전만 한다."
+        },
+        {
+          "index": 1,
+          "text": "Pedestal Down은 기울기를 유지하며 기둥에서 수직 하강하고 붐 이동은 거의 없다. Aerial Push In은 헬리콥터나 드론처럼 더 높은 곳에서 시작한다."
+        },
+        {
+          "index": 2,
+          "text": "Crane Up\n장면을 끝내거나 도시를 드러내고 인물을 풍경의 일부로 만든다."
+        },
+        {
+          "index": 3,
+          "text": "Tilt Down\n위의 규모를 보여 준 뒤 인물이나 물체에 시선을 둔다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Up"
+        },
+        {
+          "index": 2,
+          "alt": "Tilt Down"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bound for Glory는 이주 노동자 캠프에서 크레인으로 내려와 지상에서 계속 이동한다. Contact의 VLA 장면은 내려온 뒤 Ellie를 따라 건물로 향한다."
+        },
+        {
+          "index": 1,
+          "text": "I Am Cuba는 연속적으로 보이는 놀라운 움직임으로 여러 공간을 지난다. The Shining과 Magnolia도 하강하는 팔을 도착의 표현에 사용한다."
+        },
+        {
+          "index": 2,
+          "text": "한 장비로 촬영했다고 주장하기 전에 각 장면의 연결 지점을 확인한다."
+        },
+        {
+          "index": 3,
+          "text": "Bound for Glory 1976\n이주 노동자 캠프에서 크레인 하강 후 지상 이동으로 이어진다."
+        },
+        {
+          "index": 4,
+          "text": "Contact 1997\nVLA 장면에서 하강한 뒤 Ellie를 따라 건물로 이동한다."
+        },
+        {
+          "index": 5,
+          "text": "I Am Cuba 1964\n호텔과 장례식 장면이 연속적으로 보이는 움직임으로 여러 공간을 지난다."
+        },
+        {
+          "index": 6,
+          "text": "Notorious 1946\n파티장 전체에서 Alicia의 손에 든 열쇠로 내려간다."
+        },
+        {
+          "index": 7,
+          "text": "Contact 1997\nVLA 하강이 Ellie의 걸음으로 이어진다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bound for Glory 1976"
+        },
+        {
+          "index": 1,
+          "alt": "Contact 1997"
+        },
+        {
+          "index": 2,
+          "alt": "I Am Cuba 1964"
+        },
+        {
+          "index": 3,
+          "alt": "Notorious 1946"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt Down이나 항공 화면에서 클로즈업으로 자르는 방식으로 잘못 표현될 수 있다. 카메라가 고도 변화 없이 고개만 숙이거나 화면 크기가 갑자기 뛰는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "카메라 위치가 연속적으로 내려가고 수평선을 유지하며 사람 크기의 구도에 명확히 도착하게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Crane Down이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "크레인이나 지브로 높은 시점에서 카메라를 실제로 내려 가까운 사람 크기의 구도에 도착하는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Crane Down과 Tilt Down의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Tilt Down은 고정된 높이에서 내려다봅니다. Crane Down은 카메라의 높이가 실제로 바뀌어 인물에게 도착합니다."
+        },
+        {
+          "index": 4,
+          "text": "Crane Down은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "전체 조망이 컷 없이 한 인물과의 만남으로 바뀌어야 할 때 사용합니다. 바닥을 흘끗 보기만 하면 될 때는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Crane Down을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "높은 와이드 화면에서 [Subject]의 가까운 구도로 연속 하강하고 항공 화면으로 자르지 않는다고 적으세요. 도착 구도의 크기도 지정합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Crane Down 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Up"
+    },
+    {
+      "index": 5,
+      "alt": "Tilt Down"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Bound for Glory 1976"
+    },
+    {
+      "index": 10,
+      "alt": "Contact 1997"
+    },
+    {
+      "index": 11,
+      "alt": "I Am Cuba 1964"
+    },
+    {
+      "index": 12,
+      "alt": "Notorious 1946"
+    },
+    {
+      "index": 13,
+      "alt": "Crane Down"
+    }
+  ]
+}

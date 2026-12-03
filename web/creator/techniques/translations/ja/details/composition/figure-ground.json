@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/figure-ground",
+  "sourceHtmlSha256": "5a25e47d5f30643cc8fd9cd63306d1fb978d965af0352bc702e860606e41974d",
+  "description": "明暗、色、または焦点の差で被写体と背景を分け、一目で人物や物を認識できるようにします。明るさが同じだと被写体が背景に埋もれます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "最初の認識が重要です。同じ色調の壁に顔を置くと見えにくくなります。"
+        },
+        {
+          "index": 1,
+          "text": "暗い街に暗いコートも埋もれます。迷彩や狙撃手、幽霊など探すこと自体に意味がある場合を除き、観客に被写体を探させません。"
+        },
+        {
+          "index": 2,
+          "text": "毎回人工的な光の輪を付ける必要はありません。事務員がオフィスに、ダンサーが群衆に埋もれること自体が物語の場合もあります。"
+        },
+        {
+          "index": 3,
+          "text": "その場合は意図的に一体化させます。整理された縁は分離を助けます。"
+        },
+        {
+          "index": 4,
+          "text": "雑然とした縁や壁紙は、逆光の縁取り、色、焦点などで被写体を強調しない限り分離を妨げます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "被写体を単純な背景や対照的な背景の前に置きます。リムライトや逆光で輪郭を示します。"
+        },
+        {
+          "index": 1,
+          "text": "浅い被写界深度で背景をぼかせます。明暗の対照や鮮やかな衣装への変更は、セット変更より簡単です。"
+        },
+        {
+          "index": 2,
+          "text": "目を細めて輪郭が消えるなら分離が弱い状態です。プロンプト: Clear figure-ground separation of [Subject] from background, contrast of tone, color, or focus so the person reads instantly."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "通常の撮影やポスターなど、人物を即座に見つける必要がある場面の基本として使います。人物を部屋に埋もれさせたい場合は分離しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Silhouetteは明るい背景に輪郭を示し、内部の細部を犠牲にする強い形です。Shallow Focusは光学的に分離します。"
+        },
+        {
+          "index": 1,
+          "text": "Figure-Groundは画面全体が鮮明でも明暗差で成立します。Tonal Contrastは明るい塊と暗い塊の差を強調します。"
+        },
+        {
+          "index": 2,
+          "text": "Cameo Lightingは暗い背景に光の領域を作ります。Architextureでは人物を建物に埋もれさせることもあります。"
+        },
+        {
+          "index": 3,
+          "text": "Silhouette\n顔より形を重視する。"
+        },
+        {
+          "index": 4,
+          "text": "Shallow Focus\n他のものを視線から外す。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 2,
+          "alt": "Shallow Focus"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "古典的な撮影では逆光や衣装の差で顔をすぐ認識できるようにします。西部劇では人物を空の前に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "ノワールでは濡れた場所の反射を背景にします。分離を避けるときは通常、隠れる意図があります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "同じ明るさの服と壁を重ねると頭を探す必要が生じます。"
+        },
+        {
+          "index": 1,
+          "text": "リムライト、背景の明るさ、衣装、浅い焦点で改善します。消えることが目的なら、意図として扱います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFigure-Groundとは？"
+        },
+        {
+          "index": 1,
+          "text": "明暗、色、焦点によって被写体と背景を分け、一目で認識できるようにする構図です。"
+        },
+        {
+          "index": 2,
+          "text": "Silhouetteとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Silhouetteは明るい背景に暗い輪郭を示し、顔の細部を犠牲にします。Figure-Groundは背景から分かれていれば顔を明瞭に見せることもできます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "人物を一目で見つける必要がある場面の基本として。迷彩や群衆、建築に埋もれさせたい場合は分離を抑えます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "分離方法を明記します。例: Clear figure-ground separation of [Subject] from background, contrast of tone, color, or focus so the person reads instantly. 雪に暗いコート、浅い焦点、リムライトなどを追加します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "被写体と背景を分けた構図の例"
+    },
+    {
+      "index": 1,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 3,
+      "alt": "Shallow Focus"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Figure-Ground"
+    }
+  ]
+}

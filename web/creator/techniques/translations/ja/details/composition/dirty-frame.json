@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/dirty-frame",
+  "sourceHtmlSha256": "5e1bd4db935ac8d11d4dab7849b7c5fc122b9b9d13c078c67a457d46c9cf8b3f",
+  "description": "ぼけた肩、ガラス、葉、人混みなどを画面の縁に置き、カメラが人や物のある空間の中にいる感覚を作ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "縁の整理は視点の意味を変えます。きれいな縁は許された視点を示します。"
+        },
+        {
+          "index": 1,
+          "text": "遮られた縁は盗み見、混雑、生存を感じさせます。手前の肩や葉、窓の雨が近くの空間に他者の存在を示します。"
+        },
+        {
+          "index": 2,
+          "text": "商品、正式な肖像、儀式的な画面には不向きです。片付け忘れは意図的な覗き見の層ではなく、ただの雑然さです。"
+        },
+        {
+          "index": 3,
+          "text": "遮られた画面も構成できます。縁の形はマイクやカップの写り込みではなく意図的に選びます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "遮りたい縁の近くに物を置きます。覗く人物の肩を明瞭にしたい場合以外は、絞りを開いて柔らかくぼかします。"
+        },
+        {
+          "index": 1,
+          "text": "長いレンズは人混みを縁に圧縮します。広角では物をレンズの本当に近くに置きます。"
+        },
+        {
+          "index": 2,
+          "text": "中央の隙間から顔が見えることを確認します。プロンプト: Dirty frame around [Subject], out-of-focus shoulders, glass, foliage, or crowd chewing the edges, voyeur layers."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "監視、パーティー、街など、盗み見や混雑を感じさせたい画面に。儀式的な一人のショットや商品映像には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Foreground Interestは手前の目立つ物を一部に置く手法です。Dirty Frameは特に画面の縁を占めます。"
+        },
+        {
+          "index": 1,
+          "text": "Frame within Frameは明確な内枠を作りますが、遮る物は通常ぼけて不規則です。"
+        },
+        {
+          "index": 2,
+          "text": "Voyeurは隠れて覗く視点で、Dirty Frameと併用しやすい手法です。Clean Frameは縁を整理する反対の手法です。"
+        },
+        {
+          "index": 3,
+          "text": "Layered Depthでは、前景の層に動作があるなら明瞭に映すこともできます。"
+        },
+        {
+          "index": 4,
+          "text": "Foreground Interest\n被写体との間に空間と障害物を置く。"
+        },
+        {
+          "index": 5,
+          "text": "Frame within Frame\n見られる、囲まれる人物を示す。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Foreground Interest"
+        },
+        {
+          "index": 1,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Conversationは人混みやガラス越しの視点で、プライバシーがすでに損なわれていることを示します。Children of Menは破片や身体を前景に置き、整ったポスター風の画面を避けます。"
+        },
+        {
+          "index": 1,
+          "text": "単なるぼかしの飾りではなく、空間を占める物の配置です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "偶然の写り込みや、きれいな画面に偽の周辺ぼかしを加えるのは誤りです。マイク、ロゴ、正体のないぼけた楕円が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "遮る物を選んで縁に置き、口を隠さない程度にぼかします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDirty Frameとは？"
+        },
+        {
+          "index": 1,
+          "text": "肩、ガラス、葉、人混みなどを近くに置いて画面の縁を遮る構図です。招かれていない空間や混雑の中にいる感覚を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "Clean Frameとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frameは縁を物で占め、Clean Frameは偶然の物を除きます。片付け忘れではなく視点の意図に合わせて選びます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "監視、パーティー、街、密会など、盗み見や混雑を感じさせたい場面に。儀式や商品には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "遮る物と位置を指定します。例: Dirty frame around [Subject], out-of-focus shoulders, glass, foliage, or crowd chewing the edges, voyeur layers. 縁を空けないよう明示します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "遮られた画面の時間経過に伴う変化"
+    },
+    {
+      "index": 3,
+      "alt": "Foreground Interest"
+    },
+    {
+      "index": 4,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "Dirty Frame"
+    }
+  ]
+}

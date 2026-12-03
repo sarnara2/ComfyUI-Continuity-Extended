@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/casual-monster-slayer",
+  "sourceHtmlSha256": "905f61563129da2738ca493cb9c5f6c34bf7dcda0de315af2ff339dbbd4e14ca",
+  "description": "Casual Monster Slayer 用日常衣着和同样自然的光照表现不可思议的怪物战斗，以平静反差制造喜剧。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保留购物袋，让龙足够真实昂贵。"
+        },
+        {
+          "index": 1,
+          "text": "穿连帽衫或背心的人像做家务般与怪物作战，只想回家；可手持或简单固定机位。"
+        },
+        {
+          "index": 2,
+          "text": "摄影过于华丽会变成穿连帽衫的黑暗海报；已设计成战士或需要胜利姿势时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "Mighty Fighter 是摆姿势的近亲；这里的人仍穿脏运动鞋。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "眼平 35mm，手持或固定；平实描述日常服装，让怪物和武器共享街道自然光、厨房实景灯或阴天。"
+        },
+        {
+          "index": 1,
+          "text": "双方使用同一调色，不加让人物像游戏角色的轮廓光。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Casual monster-slayer of [Subject], everyday clothes, impossible creature work, deadpan heroism, a commute that includes a dragon."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合喜剧恐怖、预告静帧或只想完成任务回家的人物；阴暗冠军海报不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mighty Fighter 是玩具盒色彩的冠军胜利姿势；Action Figure 是塑料商品。"
+        },
+        {
+          "index": 1,
+          "text": "Casual Monster Slayer 以杂货店日常衣服和普通光线表现非凡工作。"
+        },
+        {
+          "index": 2,
+          "text": "Mighty Fighter\n像获胜的游戏角色。"
+        },
+        {
+          "index": 3,
+          "text": "Action Figure\n把人物作为盒装商品。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mighty Fighter"
+        },
+        {
+          "index": 2,
+          "alt": "Action Figure"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《僵尸肖恩》让板球棒工作发生在日光街道；《妖魔大闹唐人街》让卡车司机面对不可思议的怪物。"
+        },
+        {
+          "index": 1,
+          "text": "普通光线，非凡工作。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "穿连帽衫却仍精心设计的战士，或滑向 Mighty Fighter：时尚脏污、低角度轮廓光是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "使用平凡衣服、可信怪物和通勤般摄影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Casual Monster Slayer 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "日常衣着、不可思议的怪物工作与平静摄影构成的反差，摄影机像在拍通勤。"
+        },
+        {
+          "index": 2,
+          "text": "Casual Monster Slayer 与 Mighty Fighter 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Mighty Fighter 是低角度硬轮廓光的冠军姿势；此处保留购物袋和普通光线。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Casual Monster Slayer？"
+        },
+        {
+          "index": 5,
+          "text": "喜剧恐怖和平静英雄主义；阴暗海报或游戏选角姿势不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Casual Monster Slayer 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定平凡衣服、怪物和眼平手持或固定机位，再写 Casual monster-slayer of [Subject], everyday clothes, impossible creature work, deadpan heroism, a commute that includes a dragon."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Casual Monster Slayer 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Mighty Fighter"
+    },
+    {
+      "index": 5,
+      "alt": "Action Figure"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Casual Monster Slayer"
+    }
+  ]
+}

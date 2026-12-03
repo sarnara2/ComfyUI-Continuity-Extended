@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/pearl-earring",
+  "sourceHtmlSha256": "1ecde58a5ac9771a416fa76daf777271d1045948c94984b00c98d00a6d8341ce",
+  "description": "Pearl Earring 借用荷兰室内肖像的照明与色彩：单一北窗、深土色背景、绘画般皮肤和珠宝上的小高光。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合安静、受仔细观察的肖像；人物转头。"
+        },
+        {
+          "index": 1,
+          "text": "目光看向镜头或略偏，头部布料应自然，不是服装笑点。"
+        },
+        {
+          "index": 2,
+          "text": "珍珠上的高光具有叙事作用，动作会破坏安静。"
+        },
+        {
+          "index": 3,
+          "text": "与窗光竞争的第二盏实景灯、夜店、追逐或美容碟棚拍不适合。"
+        },
+        {
+          "index": 4,
+          "text": "房间若没有成为光源便缺少此语法；不要复制著名画作的精确姿势和头巾。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "眼平 50 至 85mm 固定机位，画面左侧单一窗户提供冷日光，不用美容碟或其他实景灯。"
+        },
+        {
+          "index": 1,
+          "text": "深土色墙面，耳环或等效珠宝上有小高光。"
+        },
+        {
+          "index": 2,
+          "text": "人物转头。提示词：Pearl-earring portrait of [Subject], Vermeer window, turban implied, a quiet Dutch interior as grade."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合安静肖像、人物研究或像日光绘出的脸；动作场景与复制名画精确姿势不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Window Light 是光源本身，没有荷兰室内的颜料色彩规则；Rembrandt Lighting 使用更高、更立体的主光在阴影脸颊形成三角光。"
+        },
+        {
+          "index": 1,
+          "text": "Pearl Earring 更冷、更安静，珠宝是一个亮点，室内色彩构成风格。"
+        },
+        {
+          "index": 2,
+          "text": "Window Light\n日间室内看起来不像刻意打光。"
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt Lighting\n经典戏剧肖像。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Window Light"
+        },
+        {
+          "index": 1,
+          "alt": "Rembrandt Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《戴珍珠耳环的少女》（2003）在新表演中重现窗户与珠宝的照明语法；为新人物借鉴窗口、颜料和珠宝。"
+        },
+        {
+          "index": 1,
+          "text": "不要将原画复制为赝品。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "棚拍美容光下戴大耳环，或复制原画：美容碟和戏谑头巾是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "让房间成为光源，使用冷窗光、珠宝高光和新面孔。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Pearl Earring 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "荷兰室内肖像式配方：单窗、深色背景、绘画般皮肤和珠宝上的小高光，是照明和色彩而非复制名画。"
+        },
+        {
+          "index": 2,
+          "text": "Pearl Earring 与 Rembrandt Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt 以立体主光在阴影脸颊形成三角光；Pearl Earring 更冷、更安静，以珠宝为亮点。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Pearl Earring？"
+        },
+        {
+          "index": 5,
+          "text": "安静、仔细观察的肖像；动作、夜店和复制著名姿势不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Pearl Earring 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定画面左侧单窗和 85mm，再写 Pearl-earring portrait of [Subject], Vermeer window, turban implied, a quiet Dutch interior as grade；禁止额外实景灯与复制姿势。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Pearl Earring 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Window Light"
+    },
+    {
+      "index": 2,
+      "alt": "Rembrandt Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Pearl Earring"
+    }
+  ]
+}

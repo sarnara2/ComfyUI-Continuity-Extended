@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/dissolve",
+  "sourceHtmlSha256": "805ce6040be6a4d918d9de462fd13e3e9480217573d7c93b7cdcbe4254049f18",
+  "description": "Dissolve 逐渐重叠离开的镜头和进入的镜头，使两张图在一段时间内同时占据画面；A 的不透明度下降，B 上升，中点像两个幽影。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "面孔变淡，风景从中逐渐显现。"
+        },
+        {
+          "index": 1,
+          "text": "时间或记忆流逝，剪接不想像关门般突然；叠化适合经过、回忆或场景温和消逝。"
+        },
+        {
+          "index": 2,
+          "text": "下一个画面应产生冲击或对应应瞬间出现时不适合；冲击应选 Smash Cut。"
+        },
+        {
+          "index": 3,
+          "text": "瞬间图形呼应应选 Match Cut 或 Graphic Match。如果重叠本身持续承载意义，则更接近 Double Exposure 而非转场。"
+        },
+        {
+          "index": 4,
+          "text": "Dissolve 不自动意味着几年过去；时长、声音与上下文决定含义。"
+        },
+        {
+          "index": 5,
+          "text": "两帧叠化只是柔化的切镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在一段时间内混合 A 和 B，通常十几帧至几秒；希望重叠可读时可保留共同构图线索，如风扇与旋翼、面孔与天花板。"
+        },
+        {
+          "index": 1,
+          "text": "决定声音是否与画面同步叠化或提前桥接；这是光学或数字混合，不是运镜。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：dissolve from [Subject] into another time or place, overlapping ghosts, longer than a cut admits."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合记忆、蒙太奇般的时间经过或应缓慢消逝的场景；不要用它掩盖动作匹配错误。"
+        },
+        {
+          "index": 1,
+          "text": "两侧应碰撞时，使用硬切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fade In / Fade Out 经过黑色或其他纯色场，短暂没有场景；Dissolve 中 B 已经出现，画面不会清空。"
+        },
+        {
+          "index": 1,
+          "text": "Double Exposure 保持两个图像作为叠加意义，而非交接；Morph 扭曲轮廓，Dissolve 只改变不透明度。"
+        },
+        {
+          "index": 2,
+          "text": "Wipe 使用移动边界而非混合。"
+        },
+        {
+          "index": 3,
+          "text": "Fade In / Fade Out\n场景像书的章节。"
+        },
+        {
+          "index": 4,
+          "text": "Double Exposure\n两个时间或两个自我占据同一帧。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两张图表达同一思想。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fade In / Fade Out"
+        },
+        {
+          "index": 2,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 3,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《公民凯恩》用叠化表现一生中的时间；《教父》让面孔与房间在权力转换间相互渗透。"
+        },
+        {
+          "index": 1,
+          "text": "《现代启示录》叠加酒店风扇、丛林和直升机，使画面与声音共同过渡；《三十九级台阶》将尖叫桥接成火车汽笛，是声音上的近亲。"
+        },
+        {
+          "index": 2,
+          "text": "借鉴重叠的叙事方式，不复制外观。"
+        },
+        {
+          "index": 3,
+          "text": "Apocalypse Now 1979\n直升机画面与酒店风扇的感知通过声音和图像相连。"
+        },
+        {
+          "index": 4,
+          "text": "The 39 Steps 1935\n尖叫桥接成火车汽笛。"
+        },
+        {
+          "index": 5,
+          "text": "The Stendhal Syndrome 1996\n绘画与主观沉浸通过重叠画面相连。"
+        },
+        {
+          "index": 6,
+          "text": "Apocalypse Now 1979\n开场叠加地景、面孔和室内画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Fade In / Fade Out 中间出现纯色场，或 Morph 让 A 扭曲成 B。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：两张图保持完整，仅改变不透明度，让中点显示两张可辨图像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dissolve 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "离开与进入的镜头在一段时间内重叠可见；一个逐渐变淡，另一个接管，中间没有空场。"
+        },
+        {
+          "index": 2,
+          "text": "Dissolve 与 Fade In / Fade Out 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Fade 进入或离开纯黑或纯色，出现没有场景的停顿；Dissolve 通过混合把一图交给另一图。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Dissolve？"
+        },
+        {
+          "index": 5,
+          "text": "适合记忆、时间流逝或场景柔和消逝；下一个画面应猛烈冲击或硬图形呼应是重点时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dissolve 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定两个镜头及重叠。例如：Dissolve from [Subject] into another time or place, overlapping ghosts. 指明混合而非变形，以及两图共享画面的时间。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dissolve 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Fade In / Fade Out"
+    },
+    {
+      "index": 5,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 6,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 8,
+      "alt": "Dissolve"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/broad-lighting",
+  "sourceHtmlSha256": "f28832b2ae83a385d8184bb6f3d776fc51895da9dbbf9073b919ec67e4f7a5b9",
+  "description": "Broad Lighting 照亮朝向摄影机的面部一侧：近侧脸颊明亮，阴影落在远侧，表情显得开放、公开而少些神秘。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合演讲、影棚喜剧或需要向镜头充分展示自己的明星。朝向摄影机的面部承担曝光，近侧脸颊的皮肤与表情容易辨认。"
+        },
+        {
+          "index": 1,
+          "text": "不适合威胁、秘密或希望宽脸显瘦的肖像。Broad 不是高调布光，房间仍可很暗。"
+        },
+        {
+          "index": 2,
+          "text": "定义只取决于哪侧脸颊靠近摄影机并被照亮。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "转动面部或移动主光，让朝向摄影机的脸颊受光，常在接近正面轴线偏离 30 至 45 度处布光；可以充分补光。"
+        },
+        {
+          "index": 1,
+          "text": "硬度通常比黑色电影的 Short Lighting 更柔和。颜色可随公共空间而定：日光、影棚钨丝灯或明亮实景灯。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Broad lighting on [Subject], the camera-facing side keyed, open and public, less shadow on the near cheek."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合开放、易读的肖像、公众人物和喜剧特写；如果近侧脸颊需要保持神秘则不适用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Short Lighting 正好相反：远侧脸颊受光、近侧较暗。High-Key 是整体反差，常与 Broad 搭配但并不相同。"
+        },
+        {
+          "index": 1,
+          "text": "Butterfly Lighting 在正面轴线上，两侧脸颊不偏向任何一边；Loop Lighting 可随人物转头而成为 Broad 或 Short。"
+        },
+        {
+          "index": 2,
+          "text": "Short Lighting\n塑造面部，让摄影机近侧保持神秘。"
+        },
+        {
+          "index": 3,
+          "text": "High-Key Lighting\n喜剧、天堂、医院或糖果。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Short Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "High-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典肖像与影棚喜剧特写，例如《罗马假日》和《雨中曲》的开放面孔，照亮近侧脸颊让观众看清人物；若有阴影，则位于远侧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Short Lighting：近侧脸颊较暗，远侧出现明亮窄条。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：将主光转向朝镜头的面部一侧，或让人物面向主光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Broad Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "照亮朝向摄影机的面部一侧；近侧脸颊明亮，阴影位于远侧。"
+        },
+        {
+          "index": 2,
+          "text": "Broad Lighting 与 Short Lighting 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Broad 照亮近侧脸颊，感觉开放；Short 照亮远侧，让摄影机近侧保持神秘。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Broad Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "当面孔需要公开、易读时使用；如果想要雕塑感或隐藏信息则不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Broad Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定朝镜头一侧受主光、近侧脸颊开放、最靠近摄影机的平面阴影较少。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Broad Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Short Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "High-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Broad Lighting"
+    }
+  ]
+}

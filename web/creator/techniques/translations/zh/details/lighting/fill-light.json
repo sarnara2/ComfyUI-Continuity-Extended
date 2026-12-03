@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/fill-light",
+  "sourceHtmlSha256": "6630d6dfea22234b99fd2e43957944fe3ba2164bb4797419cc39fcc6c43f0324",
+  "description": "Fill Light 提亮主光照不到的区域或降低反差，通常位于对侧且更暗；它是控制明暗比例的工具，不是第二个太阳。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "补光决定阴影中还能看清多少，如远侧眼睛、墙或放在腿上的手。高补光比例接近主光，感觉开放、公开。"
+        },
+        {
+          "index": 1,
+          "text": "低补光比例保持神秘而不使面孔变成剪纸；需要图形化纯黑或房间反射光已足够时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "仅因监视器看起来有噪点就加正面补光，会抹平费时布置的主光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "补光放在主光对侧，通常更大更柔，以免产生竞争的鼻影；用距离、减光网或调光控制，常见肖像明暗比约 2:1 至 8:1。"
+        },
+        {
+          "index": 1,
+          "text": "相对暖主光，补光常略冷或中性，避免阴影侧变橙；墙面反射可作为补光而不加灯。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Soft fill light opening the shadow side of [Subject] without flattening, a low ratio that keeps eyes alive."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光特写仍需看清远侧虹膜与脸颊毛孔时使用，例如硬窗光后的采访；不要补到两边脸颊一样亮。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Key Light 决定方向；Fill Light 只回应主光。Bounce Light 是常用于补光的方法。"
+        },
+        {
+          "index": 1,
+          "text": "High-Key Lighting 在全画面使用大量补光，不只是提亮一侧脸颊；Eye Light 更小，只提供眼神光。"
+        },
+        {
+          "index": 2,
+          "text": "Key Light\n决定世界的光从哪里来，其他随之而定。"
+        },
+        {
+          "index": 3,
+          "text": "High-Key Lighting\n喜剧、天堂、医院或糖果。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Key Light"
+        },
+        {
+          "index": 1,
+          "alt": "High-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典肖像摄影如《卡萨布兰卡》特写保留足够补光看清双眼，却不抹去主光；《纯真年代》用柔和室内补光保持房间可读，同时让灯具仍像光源。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴比例，不复制墙纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是从摄影机右侧加第二主光：出现第二个鼻影或脸完全无影。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：让补光更大、更暗且不投影，或使用反射。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Fill Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在主光照不到的地方降低反差或补充细节的光，通常比主光更暗、更柔。"
+        },
+        {
+          "index": 2,
+          "text": "Fill Light 与 Bounce Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Fill 是打开阴影的任务；Bounce 是把光从表面反射回来的一种方法，常用于完成该任务。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Fill Light？"
+        },
+        {
+          "index": 5,
+          "text": "主光的阴影侧必须保持可辨时使用；故事需要深而干净的阴影时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Fill Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定阴影侧和较低补光比例。例如：soft fill on camera right, two stops under the key, eyes still visible, cheeks not even."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Fill Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Key Light"
+    },
+    {
+      "index": 2,
+      "alt": "High-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Fill Light"
+    }
+  ]
+}

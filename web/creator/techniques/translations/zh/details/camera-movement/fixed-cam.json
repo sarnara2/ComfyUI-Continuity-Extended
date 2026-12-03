@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/fixed-cam",
+  "sourceHtmlSha256": "d08f069e93e15a5b288c4a7928abdb92114888cfa131e1d56a58b659aba6f85d",
+  "description": "Fixed Cam 锁定摄影机位置和俯仰，不摇摄、不移动；所有运动属于场景而非操作者。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "相信调度：厨房、走廊或舞台中人物进入、工作、离开，画框保持固定。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机拒绝帮助，时长因而可见；需要重新构图以保持权力关系清楚时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "开始漂移以照顾人物就不再是固定机位，而是犹豫的摇摄。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用三脚架、墙装或隐藏固定支撑，选择眼平或正式胸部高度及能容纳房间的 35 至 50mm 镜头。"
+        },
+        {
+          "index": 1,
+          "text": "景深足够读取多个行动平面。提示词：Fixed camera on [Subject], locked position and tilt, all motion belonging to the world, not the operator."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合以调度承载的家务、仪式或远景笑点；不要松开云台追随台词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Static Locked-Off 将无运动作为镜头类别；Tableau 是将场面布置成可阅读图画的调度概念。"
+        },
+        {
+          "index": 1,
+          "text": "Fixed Cam 是支撑不参与运动的规则；即使微调 Pan 也改变约定。"
+        },
+        {
+          "index": 2,
+          "text": "Static Locked-Off\n相信调度与时长。"
+        },
+        {
+          "index": 3,
+          "text": "Tableau\n保持布置。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Static Locked-Off"
+        },
+        {
+          "index": 2,
+          "alt": "Tableau"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《让娜·迪尔曼》固定房间，直到家务成为电影；《夺魂索》虽有长镜头，摄影机却会移动，不属于真正固定机位。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴阿克曼的固定镜头语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是缓慢游移或有动机摇摄：画框轻轻移动以保持脸部居中。"
+        },
+        {
+          "index": 1,
+          "text": "选定构图、锁定水平与俯仰，必要时允许人物离开画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Fixed Cam 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机位置和俯仰锁定，人物与天气可移动，操作者不移动。"
+        },
+        {
+          "index": 2,
+          "text": "Fixed Cam 与 Tableau 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Tableau 是场景构图理念；Fixed Cam 是支撑不摇摄、不俯仰、不移动的机械规则。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Fixed Cam？"
+        },
+        {
+          "index": 5,
+          "text": "房间、仪式或远景笑点可由调度承载时；不要为追随对话松开云台。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Fixed Cam 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明锁定位置与俯仰。例如：Fixed camera on [Subject], locked position and tilt, all motion belonging to the world, not the operator."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Fixed Cam 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Static Locked-Off"
+    },
+    {
+      "index": 5,
+      "alt": "Tableau"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 8,
+      "alt": "Fixed Cam"
+    }
+  ]
+}

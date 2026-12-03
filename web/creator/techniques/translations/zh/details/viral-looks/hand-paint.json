@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/hand-paint",
+  "sourceHtmlSha256": "1cd80b14832c46a0bd490503cb006da01f739c02f7e44ba3c880a44476e722f2",
+  "description": "Hand Paint 在真实感画面上覆盖湿润笔触，让画家手腕或刚完成的笔触仍能被感知。Canvas 是完成的油画，此风格强调绘画过程。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合创作、记忆或正在构思的肖像：保留摄影底层和面孔，让色彩仍在流动。完成的画廊作品更适合 Canvas。"
+        },
+        {
+          "index": 1,
+          "text": "干燥均匀的绘画滤镜无法表现过程；面部完全消失为抽象形状也不适合。"
+        },
+        {
+          "index": 2,
+          "text": "展现湿润感和刚完成笔触的方向。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肖像距离，50 毫米镜头，固定机位。保留摄影底层，加入有方向的湿润笔触，画笔或手可以入镜。"
+        },
+        {
+          "index": 1,
+          "text": "色彩仍在流动。提示词：Hand-paint over [Subject], wet strokes still moving, a painter's wrist in the picture."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合正在创作的肖像、作为劳动的记忆或创作过程；不适合干燥绘画滤镜或完成的油画。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Canvas 是完成并静止的油画笔触与纹理；Akrill 是塑料般的海报颜料。"
+        },
+        {
+          "index": 1,
+          "text": "Hand Paint 展示绘画行为：湿润笔触，可选画家手腕。颜料已干则更接近 Canvas。"
+        },
+        {
+          "index": 2,
+          "text": "Canvas\n世界由颜料构成。"
+        },
+        {
+          "index": 3,
+          "text": "Akrill\n颜料应覆盖在表面。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Canvas"
+        },
+        {
+          "index": 1,
+          "alt": "Akrill"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《至爱梵高》的制作过程体现了绘画行为与完成画面；手绘片头让笔触保持运动。"
+        },
+        {
+          "index": 1,
+          "text": "把过程作为画面，不复制一幅画。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见问题是干燥绘画滤镜或没有湿润动作的完成油画；看不到湿度与笔触方向。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：湿颜料、刚出现的笔触，保持面部可辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Hand Paint 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "把过程作为画面：在真实感画面上覆盖湿笔触，画家手腕可见或被暗示；强调绘画行为而非完成画布。"
+        },
+        {
+          "index": 2,
+          "text": "Hand Paint 与 Canvas 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Canvas 是完成的油画；Hand Paint 是湿润的绘制行为。笔触仍在移动更接近 Hand Paint。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Hand Paint？"
+        },
+        {
+          "index": 5,
+          "text": "适合创作、记忆和正在构思的肖像；不适合干燥滤镜或完成的画廊画面。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Hand Paint 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "保留摄影底层，然后写：Hand-paint over [Subject], wet strokes still moving, a painter's wrist in the picture. 要求湿润感和可辨认的面部。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Hand Paint 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Canvas"
+    },
+    {
+      "index": 2,
+      "alt": "Akrill"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Hand Paint"
+    }
+  ]
+}

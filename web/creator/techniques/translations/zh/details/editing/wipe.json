@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/wipe",
+  "sourceHtmlSha256": "12a4758e5f3bbd8aa1c0e54b7d7dd6bec41c2e39cda04ea1ce3a04bb11afef85",
+  "description": "Wipe 通过移动边界用另一幅图像替换当前图像；边界一侧仍是 A，另一侧已是 B，这条线是有意可见的剪辑。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "竖线从左向右移动，村庄变成山口，地理像翻页而非隐形切换。"
+        },
+        {
+          "index": 1,
+          "text": "冒险、连续剧和俏皮地图适合这种坦率；场景变化应轻快、故事书式或公开构造时使用。"
+        },
+        {
+          "index": 2,
+          "text": "观众不应察觉剪辑时应使用 Invisible Cut 或 Match on Action；人物经过镜头前的遮挡本身不是 Wipe。"
+        },
+        {
+          "index": 3,
+          "text": "遮挡可以隐藏剪接，Wipe 则展示；方向和速度应与下一动作一致。"
+        },
+        {
+          "index": 4,
+          "text": "逆着旅行者行走方向的擦除可能对抗叙事语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择竖直、水平、对角、钟针、双门或形状边界，使其穿过两幅干净画面。"
+        },
+        {
+          "index": 1,
+          "text": "边缘可软可硬，但应是图形边界而非景物变形；移动墙或斗篷可提供动机，但接近隐形遮挡剪辑。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：wipe replacing [Subject] with the next image, a line traveling across the frame, a clock hand or a hard vertical."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "冒险连续剧中从星球到星球、村庄到道路或章节之间跳跃时使用；不要用于掩盖连续性错误。"
+        },
+        {
+          "index": 1,
+          "text": "若接合应消失，就不要用 Wipe。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Iris 是从中心开合的径向遮罩，而非横穿画面的边界；Match Cut 以硬切呼应两幅完整画面。"
+        },
+        {
+          "index": 1,
+          "text": "Dissolve 混合透明度；Invisible Cut 用真实物体或模糊隐藏剪接；Wipe 的图形边界有意可见。"
+        },
+        {
+          "index": 2,
+          "text": "Iris\n用遮罩本身指向。"
+        },
+        {
+          "index": 3,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        },
+        {
+          "index": 4,
+          "text": "Graphic Match\n形状带你跨越时间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Iris"
+        },
+        {
+          "index": 2,
+          "alt": "Match Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Graphic Match"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《星球大战》以方向性擦除连接冒险地点；《七武士》用擦除如翻页般标记叙事推进。"
+        },
+        {
+          "index": 1,
+          "text": "借用坦率场景变化的语法，不复制构图。"
+        },
+        {
+          "index": 2,
+          "text": "《星球大战》（1977）\n方向性擦除连接冒险场景与地点。"
+        },
+        {
+          "index": 3,
+          "text": "《七武士》（1954）\n擦除为叙事推进断句。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是隐藏遮挡的 Invisible Cut 或 Dissolve；边缘像黏液，或经过的群众承担遮挡却被称 Wipe 是信号。"
+        },
+        {
+          "index": 1,
+          "text": "使用干净移动遮罩、两幅完整图像及符合故事行进的方向。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Wipe 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "移动边界穿过屏幕，用一镜替换另一镜；两侧仍是完整图像，移动边缘有意可见。"
+        },
+        {
+          "index": 2,
+          "text": "Wipe 与 Iris 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Wipe 的边界横向、钟针式或双门式移动；Iris 以中心圆形或其他形状开合。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Wipe？"
+        },
+        {
+          "index": 5,
+          "text": "冒险、连续剧地理或俏皮且不假装隐形的场景变化时；观众不应感到接合时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Wipe 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Wipe replacing [Subject] with the next image, a line traveling across the frame. 指定两图、方向及干净遮罩，而非变形。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Wipe 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Iris"
+    },
+    {
+      "index": 5,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Graphic Match"
+    },
+    {
+      "index": 9,
+      "alt": "Wipe"
+    }
+  ]
+}

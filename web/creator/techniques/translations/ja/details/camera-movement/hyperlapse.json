@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/hyperlapse",
+  "sourceHtmlSha256": "5e140cd6ee5b53f156c5a681975f1d96aad1fbb95c5934320927c9e1ae5a1f37",
+  "description": "Hyperlapseは時間経過の圧縮と空間内の大きなカメラ移動を組み合わせます。段階的な移動が滑らかな経路になり、群衆や天候が実際の道に沿って速く流れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "経過時間を速度に変えます。午後いっぱいの歩行を数秒にし、固定Time-Lapseと違って位置が移るため、一つの屋上から見守るだけでなく街路を横断します。"
+        },
+        {
+          "index": 1,
+          "text": "リアルタイムの追跡や、静止した街の上を雲が流れる三脚のTime-Lapseには向きません。フレーム間でカメラが動かなければHyperlapseではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "測量した経路に沿ってフレームを間欠撮影するか3Dで模擬し、時間圧縮の速度で再生します。各フレームを揃え滑らかな移動に見せます。"
+        },
+        {
+          "index": 1,
+          "text": "群衆、交通、影を速く流します。被写体へ向かうか周囲を回り、時間を圧縮し、段階的なカメラ位置が滑らかな移動になるHyperlapseを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "経過時間を経路に沿う速度として見せる場合に。例えば記念碑へ近づきながら数時間の人の往来を流します。"
+        },
+        {
+          "index": 1,
+          "text": "6秒のリアルタイムの会話には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Time-Lapseは固定かゆっくりパンする間欠撮影、Tracking Shotはリアルタイムの移動です。"
+        },
+        {
+          "index": 1,
+          "text": "Hyperlapseは間欠撮影と大きな位置移動の両方。100cmのスライダーによる間欠撮影は街を横断する小さな近縁です。"
+        },
+        {
+          "index": 2,
+          "text": "Time-Lapse\n天候、建設、夜から朝への変化を見せます。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n歩く人に伴走します。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『コヤニスカッツィ』は交通と天候を速度に圧縮し、ときに移動視点を使います。『バラカ』などの都市の間欠撮影も同じ系統です。"
+        },
+        {
+          "index": 1,
+          "text": "ミュージックビデオのHyperlapseは段階的なカメラ経路を広めました。街並みではなく時間と移動を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定Time-Lapseや単に速度変更したリアルタイムTrackingとの混同。固定位置や通常の歩行感が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "フレーム間で位置を変え、時間を圧縮し、経路を滑らかに読めるようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のHyperlapseとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラが大きな距離を移動しながら行う時間圧縮撮影で、時間と視点の両方を一つの滑らかな移動にします。"
+        },
+        {
+          "index": 2,
+          "text": "HyperlapseとTime-Lapseの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "古典的なTime-Lapseは固定三脚が多く、Hyperlapseは時間の経過中にフレームごとにカメラを移して空間を横断します。"
+        },
+        {
+          "index": 4,
+          "text": "Hyperlapseを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "長い接近や街の経過時間を速度として見せる場合に。リアルタイムの会話には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Hyperlapse、空間を進むカメラ、圧縮した時間、速く流れる群衆と雲を指定。固定三脚のTime-Lapseとリアルタイムの追跡は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ハイパーラプスの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "ハイパーラプス"
+    }
+  ]
+}

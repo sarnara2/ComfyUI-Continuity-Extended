@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/reaction-shot",
+  "sourceHtmlSha256": "71a1d3809834eea02bf15ec12683c2a000dbb5060140f588ccdd355a82e2f93c",
+  "description": "Reaction Shot 展示角色对事件、台词或未见刺激的反应；重要动作是观看，剪辑关注面孔或身体。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "反应镜头拍摄接收：枪声、侮辱或庭院窗户的意义常通过见证者表现。"
+        },
+        {
+          "index": 1,
+          "text": "镜头之间可以构建意义；相对静止的脸因前一镜而读出不同含义，这是库里肖夫效应，而非要求伪造历史片段。"
+        },
+        {
+          "index": 2,
+          "text": "说话者的台词仍需被看见或反应过度表演时不适合；它是功能而非景别，可用特写、中近景或全身惊退。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视线指向刺激，即使刺激在画外，然后停留。"
+        },
+        {
+          "index": 1,
+          "text": "若希望剪辑承担意义，减少解释性表情；与前镜匹配视线空间和方向。"
+        },
+        {
+          "index": 2,
+          "text": "通常用 Close-Up 或 Medium Close-Up。提示词：Reaction close-up of [Subject] receiving news they cannot speak yet, the face as the cut."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观看本身是重要动作时使用，如画外枪声后的脸、尚不能说话的听者；不要每个分句都插一个，也不要过度表演让并置失去作用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Close-Up 是景别；Reaction 是使用该画面的原因。Over-the-Shoulder 保留伙伴肩膀，反应单人镜头可去掉。"
+        },
+        {
+          "index": 1,
+          "text": "Cutaway 可是非人评论；Reaction 是人的反应。测试库里肖夫效应时保持脸不变。"
+        },
+        {
+          "index": 2,
+          "text": "Close-Up\n读取微表情，适合重要对白。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        },
+        {
+          "index": 4,
+          "text": "Choker Shot\n情绪无处隐藏。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 3,
+          "alt": "Choker Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《教父》常让接收承担场景；《爆裂鼓手》切到必须承受下一小节的脸。"
+        },
+        {
+          "index": 1,
+          "text": "《后窗》以庭院视图改变同一张脸的含义；观看观看者。"
+        },
+        {
+          "index": 2,
+          "text": "《后窗》（1954）\n杰夫的目光通过相邻庭院视图获得不同含义。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是说话者普通特写或夸张鬼脸；嘴仍在说台词或眉毛解释情节是信号。"
+        },
+        {
+          "index": 1,
+          "text": "此人是接收者而非发话者，指定视线并停留。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Reaction Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "展示角色对事件、台词或未见刺激的反应，重点是观看及面孔或身体的接收。"
+        },
+        {
+          "index": 2,
+          "text": "Reaction Shot 与 Close-Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up 是头和上肩的景别；Reaction 是画面存在的原因，常用特写但说话特写不是反应。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Reaction Shot？"
+        },
+        {
+          "index": 5,
+          "text": "观看成为事件且观众需要读出接收者时；不要每句堆叠，也不要让表情过度解释。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Reaction Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Reaction close-up of [Subject] receiving news they cannot speak yet, the face as the cut. 指定视线，除非情节需要剧烈惊退，否则保持克制。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Reaction Shot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 6,
+      "alt": "Choker Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Reaction Shot"
+    }
+  ]
+}

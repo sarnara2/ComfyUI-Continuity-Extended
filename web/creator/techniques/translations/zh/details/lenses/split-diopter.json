@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/split-diopter",
+  "sourceHtmlSha256": "f4dba75644c59202353c9767f18cf53c7a2bf9219deb126a93b61bba6ca518c9",
+  "description": "Split Diopter 是部分近摄附加镜，使一幅画面的近处和远处区域同时清晰，连接处可能有窄模糊带；它不是两种焦距、普通深焦或分屏。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "前景电话与房间远端门口可同时锐利，半片镜边缘留窄模糊带，可藏在门边、灯或暗缝。"
+        },
+        {
+          "index": 1,
+          "text": "近脸与远处威胁同时真实是重点；小光圈和调度已能无缝保持两平面时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "那是 Deep Focus；若需要随时间转移清晰平面则是 Rack Focus。"
+        },
+        {
+          "index": 3,
+          "text": "不要描述成 Split Screen 或重影叠加。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在主镜头前安装半片近摄镜，裸镜侧对远处对焦，附加镜侧让近物清晰。"
+        },
+        {
+          "index": 1,
+          "text": "将边界藏在垂直边缘或柔和区域，也可用双焦合成更可控地重现。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：One continuous room: a near object on the left tack-sharp and [Subject] far on the right also tack-sharp, a narrow blur band between them. Not a split-screen, not a ghost overlay."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "听者与远人、杯子与门等两个距离必须同时清晰时使用；不要代替普通深焦，也不要把画面分成两部电影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Deep Focus 用小光圈和调度保持远近，通常无附加镜接缝；Rack Focus 随时间改变清晰平面。"
+        },
+        {
+          "index": 1,
+          "text": "Split Screen 将画面分成独立图像；Split Diopter 是一个空间中的两个焦区，接合处可能可见。"
+        },
+        {
+          "index": 2,
+          "text": "Deep Focus\n让观众在整个房间寻找故事。"
+        },
+        {
+          "index": 3,
+          "text": "Rack Focus\n不剪辑地改变谁主导镜头。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Deep Focus"
+        },
+        {
+          "index": 2,
+          "alt": "Rack Focus"
+        },
+        {
+          "index": 4,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《凶线》让近处监听设备或面孔与远处动作同框；《大白鲨》在部分构图同时保持近远人物清晰。"
+        },
+        {
+          "index": 1,
+          "text": "《窃听大阴谋》和《碟中谍》也使用这种同时存在的紧张；借用两个距离而非复制静帧。"
+        },
+        {
+          "index": 2,
+          "text": "《凶线》（1981）\n近处监听设备或面孔与远处动作同框。"
+        },
+        {
+          "index": 3,
+          "text": "《大白鲨》（1975）\n选定构图中近远人物同时清晰。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blow Out 1981"
+        },
+        {
+          "index": 1,
+          "alt": "Jaws 1975"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是无接缝普通 Deep Focus 或两幅图的 Split Screen；硬垂直切口、双重曝光鬼影或均匀清晰无接合是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持一个连续空间、两个清晰距离区域及窄光学模糊带。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Split Diopter 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "部分近摄附加镜让一部分画面聚焦近物，另一部分聚焦远物，接合处常有细模糊带。"
+        },
+        {
+          "index": 2,
+          "text": "Split Diopter 与 Deep Focus 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Deep Focus 用小光圈及调度让一个焦场覆盖远近；Split Diopter 产生两个焦区和光学接合，不是两种焦距或分屏。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Split Diopter？"
+        },
+        {
+          "index": 5,
+          "text": "近物和远人须同时清晰而普通景深无法覆盖时；深焦或拉焦更合适时不必使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Split Diopter 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定一个连续房间、近物和远主体同时清晰、中间窄模糊带；避免分屏、重影和普通深焦。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Split Diopter 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Deep Focus"
+    },
+    {
+      "index": 5,
+      "alt": "Rack Focus"
+    },
+    {
+      "index": 7,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 8,
+      "alt": "Blow Out 1981"
+    },
+    {
+      "index": 9,
+      "alt": "Jaws 1975"
+    },
+    {
+      "index": 10,
+      "alt": "Split Diopter"
+    }
+  ]
+}

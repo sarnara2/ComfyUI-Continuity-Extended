@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/dolly",
+  "sourceHtmlSha256": "859ad1f42181676ab43db9581f7b7499819a290706a5a0b48b6d72a576cbe30d",
+  "description": "Dollyは車輪付きの台にカメラを置き、空間を物理的に移動します。節点が動くため手前、中景、背景に視差が生じ、ズームでは再現できません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを歩かせ、位置関係を変えます。"
+        },
+        {
+          "index": 1,
+          "text": "前後でも横でも、支持台が移動し相対的な動きで空間を証明します。顔が大きくなるのはレンズが長くなるためではなく近づいたためです。"
+        },
+        {
+          "index": 2,
+          "text": "部屋の実在感が必要ならズームは別の方法。固定位置から画角を狭めるだけならズームを使います。"
+        },
+        {
+          "index": 3,
+          "text": "床にレールを置けない場合は明示し、車輪を偽らず安定装置やクレーンを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "水平なレールを敷くか床で車輪を動かします。高さは支柱で決め、通常は目か胸の高さ。"
+        },
+        {
+          "index": 1,
+          "text": "前後はレンズ軸上を進み、横移動もDollyです。地平は正しく保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "例: Dolly toward or beside [Subject], camera body traveling on a smooth path, true parallax, not a zoom."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔へ近づく、部屋を離れる、廊下を横に進むなどカメラが歩く必要がある場面に。ズームをDollyと呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly InとDolly Outはレンズ軸上の方向。Tracking Shotは動く被写体を追います。"
+        },
+        {
+          "index": 1,
+          "text": "Zoomは本体を固定し焦点距離を変えるため視差がありません。Push Inは安定装置などの緩い接近にも使われ、Dollyは車輪と経路を示します。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly In\n心、部屋、脅威へ入り位置関係を変えます。"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Out\n人物を残すかシステムの中の小ささを見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Tracking Shot\n歩く人に伴走します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly In"
+        },
+        {
+          "index": 2,
+          "alt": "Dolly Out"
+        },
+        {
+          "index": 4,
+          "alt": "Tracking Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『シャイニング』はホテルの幾何学を転がるカメラで罠にし、『グッドフェローズ』は車輪や安定装置の移動で連続した空間を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "本体が動き、部屋に視差が生じる文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Zoomとの混同。手前と奥が同時に拡大し、ランプやドア枠に視差がないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "物理的な移動と真の視差、経路を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDollyとは？"
+        },
+        {
+          "index": 1,
+          "text": "車輪付きの台に乗ったカメラが空間を移動し視差を生むショット。ズームではなく物理的な経路です。"
+        },
+        {
+          "index": 2,
+          "text": "DollyとZoomの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Zoomは本体を固定して焦点距離を変え、視差なしで空間を変化させます。Dollyはカメラが動き、近い物と遠い物がずれます。"
+        },
+        {
+          "index": 4,
+          "text": "Dollyを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "カメラを歩かせ位置関係を変える必要がある場合に。固定三脚からのズームをDollyと呼びません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "移動するカメラ本体と真の視差を指定。例: Dolly toward or beside [Subject], camera body traveling on a smooth path, true parallax, not a zoom."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ドリーの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly In"
+    },
+    {
+      "index": 5,
+      "alt": "Dolly Out"
+    },
+    {
+      "index": 7,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 9,
+      "alt": "ドリー"
+    }
+  ]
+}

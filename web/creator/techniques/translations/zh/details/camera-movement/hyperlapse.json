@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/hyperlapse",
+  "sourceHtmlSha256": "5e140cd6ee5b53f156c5a681975f1d96aad1fbb95c5934320927c9e1ae5a1f37",
+  "description": "Hyperlapse 结合间隔拍摄与明显的摄影机空间移动，将漫长时间压缩成沿真实路径滑行的画面。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "时长变成速度：一下午的步行压缩为几秒；与固定延时摄影不同，机位不断移动，街道被穿越而非只从屋顶观看。"
+        },
+        {
+          "index": 1,
+          "text": "实时跟拍或固定三脚架拍城市云层的延时不适合；帧与帧之间机位不变就不是 Hyperlapse。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "沿规划路线在不同位置拍摄离散帧，或在三维场景模拟，再以延时速率播放并对齐各帧，使移动读作滑行。"
+        },
+        {
+          "index": 1,
+          "text": "人群、交通和阴影应快速掠过。提示词：hyperlapse toward or around the subject, time compressed, crowds and weather racing, camera advancing in steps that become a glide."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合沿路径将漫长时间表现为速度，例如靠近纪念碑时数小时的行人交通被压缩。"
+        },
+        {
+          "index": 1,
+          "text": "不要对六秒实时对话使用 Hyperlapse。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Time-Lapse 常为固定或缓慢摇摄的间隔拍摄；Tracking Shot 是实时移动。"
+        },
+        {
+          "index": 1,
+          "text": "Hyperlapse 同时具备间隔拍摄与明显位移；一米滑轨的延时只是微小近亲，不是穿越城市。"
+        },
+        {
+          "index": 2,
+          "text": "Time-Lapse\n展示天气、建筑施工或夜晚变清晨。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n陪伴行走者。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《失衡生活》将交通和天气压缩为速度，有时采用移动视角；《天地玄黄》和城市间隔摄影属于相关家族。"
+        },
+        {
+          "index": 1,
+          "text": "音乐视频普及了逐帧移动路径；借鉴时间加位移，不必复制天际线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是固定 Time-Lapse 或加速的实时 Tracking Shot：机位静止或保留实时步态。"
+        },
+        {
+          "index": 1,
+          "text": "让各帧机位变化、时间压缩，路径读作滑行。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Hyperlapse 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机移动较大距离的延时摄影，将时间与视点变化压缩为一次滑行。"
+        },
+        {
+          "index": 2,
+          "text": "Hyperlapse 与 Time-Lapse 的区别"
+        },
+        {
+          "index": 3,
+          "text": "经典 Time-Lapse 常固定三脚架；Hyperlapse 每帧改变机位，随着时间穿越空间。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Hyperlapse？"
+        },
+        {
+          "index": 5,
+          "text": "需要将漫长靠近或城市持续变化表现为速度时；实时对话不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Hyperlapse 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 hyperlapse, camera advancing through space, time compressed, crowds and clouds racing，禁止 locked tripod time-lapse 和 real-time tracking。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Hyperlapse 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Hyperlapse"
+    }
+  ]
+}

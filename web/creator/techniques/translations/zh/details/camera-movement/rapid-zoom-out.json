@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/rapid-zoom-out",
+  "sourceHtmlSha256": "1ced2e52243fbb3f13b8e3533e7887be5dd965ce86ff5bf7d75fc8feb574008f",
+  "description": "Rapid Zoom Out 从主体瞬间变焦至广景，让周围环境突然展现在画面中，然后保持广景。它可用于制造惊吓或笑点；摄影机机身本身不会移动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将揭示当作笑点或惊吓：一张脸的特写瞬间变成巨大困境中的渺小人物，例如被人群、沙漠或一片狼藉包围。"
+        },
+        {
+          "index": 1,
+          "text": "快速拉远的瞬间本身就是笑点；Pull Out 则会在摄影机真正后退时产生视差。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom Out 是更容易看清过程的相近手法；Rapid Zoom Out 强调瞬间的快速变焦。"
+        },
+        {
+          "index": 3,
+          "text": "如果环境没有突然显现出来，你只是把人像取景放宽了。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定摄影机机身，在几帧内迅速将镜头变焦至广角，然后保持画面，从紧景切换为广景。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：从 [Subject] 快速光学变焦拉远，让环境瞬间展开进入画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用突然的广景揭示尺度或环境，形成惊吓效果。不要把缓慢变焦拉远称为快速拉远。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom Out 是更容易看清运动过程的相近光学拉远手法；Pull Out 则让摄影机实际后移。"
+        },
+        {
+          "index": 1,
+          "text": "Rapid Zoom Out 指机身不动、瞬间变焦至广景后保持该画面。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom Out\n以突然揭示尺度制造冲击，或打破一个亲密时刻。"
+        },
+        {
+          "index": 3,
+          "text": "Pull Out\n展现包围某种情绪的环境。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n在不改变空间位置的情况下增强压力：世界保持不动，注意力逐渐收紧。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom Out"
+        },
+        {
+          "index": 2,
+          "alt": "Pull Out"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《僵尸肖恩》使用瞬间拉远将人物抛入困境；《歪小子斯科特对抗全世界》用这类快速拉远充当视觉标点。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：环境瞬间展开进入画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是拍成 Pull Out。迹象是摄影机真的后退，灯具等前景发生相对位移。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：锁定机身，迅速将镜头变焦至广角，然后保持新画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Rapid Zoom Out 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在几帧内从主体迅速变焦至广景，让环境瞬间展现，然后保持广景。摄影机机身不移动。"
+        },
+        {
+          "index": 2,
+          "text": "Rapid Zoom Out 与 Pull Out 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Pull Out 使摄影机实际后退并产生视差；Rapid Zoom Out 只是瞬间改变焦距，然后保持画面。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Rapid Zoom Out？"
+        },
+        {
+          "index": 5,
+          "text": "用它突然揭示环境，制造惊吓或笑点；不要将它用作缓慢的开场镜头。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Rapid Zoom Out 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明瞬间变焦至广景并保持。例如：从 [Subject] 快速光学变焦拉远，让环境瞬间展开进入画面。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Rapid Zoom Out 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom Out"
+    },
+    {
+      "index": 5,
+      "alt": "Pull Out"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Rapid Zoom Out"
+    }
+  ]
+}

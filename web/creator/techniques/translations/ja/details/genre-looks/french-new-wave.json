@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/french-new-wave",
+  "sourceHtmlSha256": "be6dce8ed461088b31ab8233bea69162ecf70872106f5a59ae13a389e74c90c7",
+  "description": "街や実際の室内、その場の光、手持ちのカメラ、ジャンプカットを使い、磨かれたスタジオ撮影を避けるフランス発のフィクションの表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "若さとスタジオの磨きへの反発。人物がレンズに話しかけます。"
+        },
+        {
+          "index": 1,
+          "text": "歩行は手持ちで撮られ、ジャンプカットが退屈な距離を飛ばします。窓、カフェ、曇りの街が光源です。"
+        },
+        {
+          "index": 2,
+          "text": "ドキュメンタリーのCinéma Véritéとは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "New Waveは記録の道具を使うフィクションにジャンプカット、静止、アイリス、カメラへの視線を加えます。発見されたテープではなく監督が街にいます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実際の室内、その場の光や小さな灯り、35mmや50mm、手持ちや軽い三脚を使います。歩行を撮り編集でジャンプカットします。"
+        },
+        {
+          "index": 1,
+          "text": "カメラへの視線や突然の挿入を使い、街の昼光とカフェの電球を混ぜ、美しい逆光を揃えません。"
+        },
+        {
+          "index": 2,
+          "text": "街の光、手持ち、ジャンプカットを示唆する生活の中の構図を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "落ち着きのない若いフィクションに街とジャンプカットが必要な場合に。スタジオの三点照明やビデオカメラのホラーには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "French New Waveは場所で撮るフィクションとジャンプカット、Cinéma Véritéは記録と参加です。"
+        },
+        {
+          "index": 1,
+          "text": "Handheldは持ち方、Documentaryはインタビューも含みます。"
+        },
+        {
+          "index": 2,
+          "text": "New Waveの人物は物語を演じます。Arthouseはより遅く空虚で、映画的な遊びが少ない場合があります。"
+        },
+        {
+          "index": 3,
+          "text": "New Waveのカメラは急いでいます。"
+        },
+        {
+          "index": 4,
+          "text": "Jump Cut\n省略を見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Handheld\n緊急性、記録性、落ち着かない意識。"
+        },
+        {
+          "index": 6,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Jump Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Handheld"
+        },
+        {
+          "index": 4,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Breathlessは街や部屋のジャンプカットとカメラへの視線を使います。The 400 Blowsは実際の場所と自然光、最後の走りを見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Cléo from 5 to 7はパリの街と室内を時間として使います。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cinéma VéritéやFound Footageとは異なります。報道の時刻表示、ホラーの揺れ、磨かれた三点照明は違います。"
+        },
+        {
+          "index": 1,
+          "text": "フィクションと実際の場所を保ち、手持ちや軽い三脚とジャンプカットを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFrench New Waveとは？"
+        },
+        {
+          "index": 1,
+          "text": "1950年代末のフランスとその影響を受けた、実際の場所、街の光、手持ち、ジャンプカット、カメラを意識したフィクションの表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Cinéma Véritéとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Véritéは実際の人々を記録し撮影者が参加します。New Waveは同じ道具でフィクションを演出し、ジャンプカットやレンズへの視線を使います。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "街や安いアパートに属する落ち着きのないフィクションに。発見されたテープや磨かれたスタジオ撮影には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "French New Wave energy on [Subject], location street light, handheld 35mm, jump cuts implied, jump-into-life framing. カフェや歩道を指定し、時刻表示やスタジオの縁取りを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "フランス・ヌーヴェルヴァーグの例"
+    },
+    {
+      "index": 1,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 3,
+      "alt": "Handheld"
+    },
+    {
+      "index": 5,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 6,
+      "alt": "French New Wave"
+    }
+  ]
+}

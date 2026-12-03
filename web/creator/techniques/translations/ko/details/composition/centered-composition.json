@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/centered-composition",
+  "sourceHtmlSha256": "4374620ab43c70d676f6477ae9b2d22d5a94cdc2a6a57a8fbc8a80d3978718cd",
+  "description": "중앙 구도는 주된 피사체를 수직 중심축 위나 가까이에 놓고 나머지 화면도 그 축을 중심으로 구성한다. 벽, 가구와 주변 인물이 피사체를 제단처럼 제시하는 정면 배치다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "통제, 의식, 웃음과 운명에 어울리는 구도다. 인물이 삼등분의 한쪽에서 공간을 빌리지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "방이 인물을 중심으로 정리되거나 그런 척한다. 건축물로 공간의 주도권이 미리 정해진다."
+        },
+        {
+          "index": 2,
+          "text": "엿듣기, 추격 또는 화면 밖을 보는 대부분의 대화에는 적합하지 않다. 양쪽의 삶이 다르게 복잡하다면 중앙에 머리만 있는 다른 구도다."
+        },
+        {
+          "index": 3,
+          "text": "Wes Anderson이 유명하게 만든 표현이므로 정확하게 사용해야 한다. 격식 자체가 도구다."
+        },
+        {
+          "index": 4,
+          "text": "파스텔색 짐이 핵심은 아니다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라를 뒷벽에 정면으로 맞추고 좌우의 무게를 맞춘다. 의도적인 불일치 하나만 웃음의 요소가 될 수도 있다."
+        },
+        {
+          "index": 1,
+          "text": "카메라를 대충 손으로 맞추지 말고 세트의 중심선에 둔다. 27~40mm는 방 전체의 질서를 보여 준다."
+        },
+        {
+          "index": 2,
+          "text": "더 긴 렌즈는 주변을 잘라 중앙 인물 배치만 남길 수 있다. [Subject]의 정중앙, 좌우 대칭 또는 정면 배치와 격식을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "의식적인 입장, 권력의 책상, 인형의 집 같은 웃음 또는 설계된 운명에 사용한다. 추격이나 훔쳐듣는 귓속말에는 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Central Framing은 몸이 중앙에 있으면 된다. Centered Composition은 화면 전체가 축을 중심으로 구성되어야 한다."
+        },
+        {
+          "index": 1,
+          "text": "Symmetry는 좌우가 거울처럼 대응하는 더 강한 조건이다. 대칭이 아닌 방에서도 피사체를 중심에 둘 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "One-Point Perspective는 같은 축에 소실점을 더해 평면적인 제단 대신 터널을 만든다. Tableau는 그 배치를 시간 속에 유지한다."
+        },
+        {
+          "index": 3,
+          "text": "Symmetry\n세계가 설계되었거나 그렇게 보인다."
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n하나의 소실점이 운명을 이끈다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 1,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Grand Budapest Hotel은 호텔 실내를 정면 제단처럼 구성한다. Moonrise Kingdom은 텐트, 교회와 아이들을 정렬된 도식으로 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "축이 명확하므로 작은 인간적 이탈이 크게 읽힌다. 의상보다 격식의 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "구성되지 않은 방 한가운데 얼굴만 있을 수 있다. 한쪽 화분과 다른 쪽 문 사이의 표적 같은 얼굴인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "카메라를 정면으로 맞추고 양쪽 무게를 조정하거나 Central Framing을 선택해 불균형을 인정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Centered Composition이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "주된 피사체를 중심축에 두고 나머지 화면도 그 축을 중심으로 구성하는 정면 배치입니다. 남는 공간은 화면 밖 시선보다 중심을 돕습니다."
+        },
+        {
+          "index": 2,
+          "text": "Centered Composition과 Symmetry의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Centered는 피사체가 축에 놓이고 Symmetry는 양쪽 덩어리가 서로 대응합니다. 비대칭 사무실의 중앙 책상은 중앙이지만 대칭은 아닙니다."
+        },
+        {
+          "index": 4,
+          "text": "Centered Composition은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "방이 인물을 중심으로 정렬되는 통제, 의식, 웃음 또는 운명에 사용합니다. 공간을 추격하거나 남의 구도에 숨어야 하는 인물에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Centered Composition을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 정중앙 축과 방 전체의 정면 배치 또는 좌우 대칭을 지정하고 카메라가 뒷벽과 정면으로 맞는다고 적으세요. 얼굴만 중앙이라고 쓰면 인물상으로 잘릴 수 있습니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Centered Composition 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 4,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "Centered Composition"
+    }
+  ]
+}

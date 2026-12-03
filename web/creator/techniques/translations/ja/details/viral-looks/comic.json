@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/comic",
+  "sourceHtmlSha256": "6131549d9797821bf69fde8910083e821c7b5ba8a084f7db6f4ccab196275813",
+  "description": "実写の人物とレンズを保ちつつ、硬いインクの輪郭、影の網点、限定した色を加えて印刷された漫画のように見せる表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "起源の場面や印刷された都市に使います。人物は空間に存在し、写真の上に印刷の規則が加わります。光の方向は一つにします。"
+        },
+        {
+          "index": 1,
+          "text": "吹き出しは付けません。文字が崩れる可能性があります。"
+        },
+        {
+          "index": 2,
+          "text": "インクを控え顔を実写として保てば会話にも使えます。記録的な肌や完全なAnimationが必要な場合には不向きです。"
+        },
+        {
+          "index": 3,
+          "text": "カメラの粒子や光学的な質感がなければ描画した静止画に近くなります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の35mmや50mmを固定し、一方向の硬いまたは少し柔らかい光で輪郭を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "インクの輪郭、影の網点、実写の顔、限定した色を指定します。"
+        },
+        {
+          "index": 2,
+          "text": "吹き出しを避けます。プロンプト: Comic-book treatment of [Subject], inked edges, halftone, panel energy, a page that moves."
+        },
+        {
+          "index": 3,
+          "text": "動画では印刷の質感を保ち身体に一つの小さな動きを与えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "起源、冗談、印刷されたような都市に。静かな会話への漫画フィルターや吹き出しにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Animationは画像全体を描き、Comicは実写に印刷の質感を加えます。"
+        },
+        {
+          "index": 1,
+          "text": "Typographyは文字を主題にし、Flash Comicは同じインクに閃光を加えます。"
+        },
+        {
+          "index": 2,
+          "text": "Two Colorはさらに色を制限します。"
+        },
+        {
+          "index": 3,
+          "text": "Animation\n世界を撮影せず構築する。"
+        },
+        {
+          "index": 4,
+          "text": "Typography\n言葉を場面の中に置く。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古代と運命を示す。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Animation"
+        },
+        {
+          "index": 1,
+          "alt": "Typography"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dick Tracyは実写の顔に限定色と硬いメイクを使います。Spider-Man: Into the Spider-Verseは色や印刷表現の参考になりますが、アニメーションです。"
+        },
+        {
+          "index": 1,
+          "text": "一枚として印刷できる画像を目指します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズのない漫画にしすぎる、Ink Riotや油絵を無関係に重ねることとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "一方向の光、影の網点、実写の顔を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のComicとは？"
+        },
+        {
+          "index": 1,
+          "text": "実写の人物とレンズを保ち、インクの輪郭、網点、限定色を加える漫画風の表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Animationとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Animationは画像全体を構築し、Comicは写真の構造を保って印刷の質感を加えます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "起源の場面、冗談、印刷された都市に。自然な記録の肌が必要な場合や吹き出しには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Comic-book treatment of [Subject], inked edges, halftone, panel energy, a page that moves. 被写体、レンズ、一方向の光を指定し、顔を実写として保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "コミック表現の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Animation"
+    },
+    {
+      "index": 4,
+      "alt": "Typography"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Comic"
+    }
+  ]
+}

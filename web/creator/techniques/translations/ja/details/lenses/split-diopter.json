@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lenses/split-diopter",
+  "sourceHtmlSha256": "f4dba75644c59202353c9767f18cf53c7a2bf9219deb126a93b61bba6ca518c9",
+  "description": "画面の一部に近接用の半レンズを置き、近い領域と遠い領域を同時に鮮明にする技法です。通常の深い焦点や二つの焦点距離とは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手前の電話と遠い戸口が同時に鮮明になり、半レンズの境に細いぼけの帯ができます。戸口や暗い境界に継ぎ目を隠すことが多くあります。"
+        },
+        {
+          "index": 1,
+          "text": "顔と遠い脅威が同時に重要になります。小さな絞りで継ぎ目なく両方を保てる場合には不要です。"
+        },
+        {
+          "index": 2,
+          "text": "それはDeep Focusです。時間とともに焦点を移す場合はRack Focusです。"
+        },
+        {
+          "index": 3,
+          "text": "Split Screenや幽霊の重ね合わせではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "撮影レンズの前に半分の近接レンズを付け、通常側を遠景に合わせ、半レンズ側の近景にも焦点を合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "境界を垂直の縁や柔らかい領域に隠します。合成でも再現できます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: One continuous room: a near object on the left tack-sharp and [Subject] far on the right also tack-sharp, a narrow blur band between them. Not a split-screen, not a ghost overlay."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "近い聞き手と遠い人物、グラスと戸口など二つの距離を同時に鮮明にする必要がある場合に。Deep Focusの代わりや二つの映画の分割にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Deep Focusは絞りと配置で継ぎ目なく近くと遠くを保ち、Rack Focusは時間とともに鮮明な面を変えます。"
+        },
+        {
+          "index": 1,
+          "text": "Split Screenは別の画像に分けます。Split Diopterは一つの空間で二つの焦点領域を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "Deep Focus\n部屋全体から観客が物語を見つける。"
+        },
+        {
+          "index": 3,
+          "text": "Rack Focus\nカットせず主役を変える。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n広すぎる空間や近さの中に置く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Deep Focus"
+        },
+        {
+          "index": 2,
+          "alt": "Rack Focus"
+        },
+        {
+          "index": 4,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blow Outは手前の機器や顔と遠い動作を一つの構図に置き、Jawsは近くと遠くの人物を同時に鮮明にします。"
+        },
+        {
+          "index": 1,
+          "text": "The ConversationやMission: Impossibleも二つの距離の緊張を使います。画像を複製せず文法を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "Blow Out 1981\n手前の機器や顔と遠い動作を同じ画面に置く。"
+        },
+        {
+          "index": 3,
+          "text": "Jaws 1975\n近くと遠くの人物を同時に鮮明にする。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blow Out 1981"
+        },
+        {
+          "index": 1,
+          "alt": "Jaws 1975"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "継ぎ目のないDeep Focusや二画像のSplit Screenとは異なります。硬いカットや幽霊の像は違います。"
+        },
+        {
+          "index": 1,
+          "text": "二つの鮮明な距離、細いぼけの帯、一つの連続した空間を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSplit Diopterとは？"
+        },
+        {
+          "index": 1,
+          "text": "半分の近接レンズによって一部を近く、別の部分を遠くに合わせる技法です。境界に細いぼけの帯が出ることがあります。"
+        },
+        {
+          "index": 2,
+          "text": "Deep Focusとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Deep Focusは一つの焦点範囲を絞りと配置で広げ、Split Diopterは二つの焦点領域と光学的な継ぎ目を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "普通の被写界深度では近い物と遠い人物を同時に鮮明にできない場合に。Deep FocusやRack Focusで十分なら使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "一つの部屋の近い物と遠い人物を同時に鮮明にし、間に細いぼけの帯を指定します。分割画面や幽霊の重ね合わせを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "スプリットディオプターの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Deep Focus"
+    },
+    {
+      "index": 5,
+      "alt": "Rack Focus"
+    },
+    {
+      "index": 7,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 8,
+      "alt": "Blow Out 1981"
+    },
+    {
+      "index": 9,
+      "alt": "Jaws 1975"
+    },
+    {
+      "index": 10,
+      "alt": "Split Diopter"
+    }
+  ]
+}

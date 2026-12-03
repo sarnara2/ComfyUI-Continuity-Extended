@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/overhead",
+  "sourceHtmlSha256": "e7f860c9c911aeea064d3485a75e9ae6ddbe68a7b6d7e6641ae0cc20bf3e1375",
+  "description": "Overhead Top-Down 以接近 90 度垂直向下俯拍，将身体与空间压平成图形排列；轮廓、道具及桌面或房间平面替代面孔表达。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "犯罪现场、餐桌、舞蹈队形或城镇像平面图，人物成为系统中的棋子。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机如同天花板，阴影在表面绘画；去掉社交面孔可让普通仪式变得陌生。"
+        },
+        {
+          "index": 2,
+          "text": "陡峭 High Angle 仍保留透视墙面，Bird’s-Eye 仍强调高度和落差。"
+        },
+        {
+          "index": 3,
+          "text": "Overhead 要求桌面几何像平面图：矩形保持矩形；仍需眼睛时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用俯拍架、高栅格或虚拟父级沿世界 Z 轴向下看，俯仰 90 度并旋转画面，使布景长轴方正。"
+        },
+        {
+          "index": 1,
+          "text": "为头、手、盘子和轮廓安排表演；面孔较少，因此服装颜色与反差承担身份辨识。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：overhead top-down at 90 degrees, flat-lay or room plan, shadows as drawing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "桌面、犯罪现场或舞蹈队形应像图表时使用，例如四双手摆长桌、传盘子，矩形木桌填满画面。"
+        },
+        {
+          "index": 1,
+          "text": "台词依赖面部时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bird’s-Eye 是高处陡俯视；Overhead 是通常较近的 90 度平面；High Angle 是保留面孔的斜俯视。"
+        },
+        {
+          "index": 1,
+          "text": "Crane Over 是可结束于此视点的运动；商品平铺是静物近亲，电影俯拍通常仍将身体作为平面的一部分。"
+        },
+        {
+          "index": 2,
+          "text": "Bird’s-Eye View\n把生活变成棋盘或仪式。"
+        },
+        {
+          "index": 3,
+          "text": "Crane Over\n不剪辑地把场景变成地图。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bird's-Eye View"
+        },
+        {
+          "index": 2,
+          "alt": "Crane Over"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《狗镇》从上方展示城镇平面布景；《布达佩斯大饭店》将桌子和物件拍成图形系统。"
+        },
+        {
+          "index": 1,
+          "text": "《老男孩》俯拍走廊，让身体变成运动图；借用平面视角而非壁纸。"
+        },
+        {
+          "index": 2,
+          "text": "《狗镇》（2003）\n俯视展示城镇平面布景。"
+        },
+        {
+          "index": 3,
+          "text": "《布达佩斯大饭店》（2014）\n俯拍物件和桌面构图。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dogville 2003"
+        },
+        {
+          "index": 1,
+          "alt": "The Grand Budapest Hotel 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是仍能看见墙和脸的陡峭 High Angle：桌子成梯形、人物看镜头、房间有透视。"
+        },
+        {
+          "index": 1,
+          "text": "改为 90 度、平面几何和清晰轮廓；另一错误是要求厨房桌子却得到高空城市鸟瞰。"
+        },
+        {
+          "index": 2,
+          "text": "指定表面如桌、床或街道以及距离。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Overhead Top-Down 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "接近 90 度垂直俯拍，让身体和房间压平成图形平面，轮廓与排列取代面部。"
+        },
+        {
+          "index": 2,
+          "text": "Overhead 与 Bird’s-Eye 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Overhead 是常在桌子、身体或地板上方的正俯平面；Bird’s-Eye 来自很高处，强调地点地图和落差。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Overhead Top-Down？"
+        },
+        {
+          "index": 5,
+          "text": "系统、证据或编舞应像图表可辨时；说话的脸不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Overhead 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Overhead top-down shot of [Subject] at 90 degrees, flat-lay or room plan, table or floor as a rectangle, shadows as drawing. 排除斜俯视。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Overhead Top-Down 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 5,
+      "alt": "Crane Over"
+    },
+    {
+      "index": 7,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 8,
+      "alt": "Dogville 2003"
+    },
+    {
+      "index": 9,
+      "alt": "The Grand Budapest Hotel 2014"
+    },
+    {
+      "index": 10,
+      "alt": "Overhead Top-Down"
+    }
+  ]
+}

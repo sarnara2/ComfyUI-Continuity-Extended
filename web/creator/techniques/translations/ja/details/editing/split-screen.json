@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "editing/split-screen",
+  "sourceHtmlSha256": "7efb8aadf909996410a5381c7ee0b4f7a465be4abba0c883cfc2a5b1df2c1fa6",
+  "description": "Split Screenは二つ以上の映像を同じ画面に同時に表示し、別々の場所や異なる視点を一つの瞬間に共存させる手法です。次のカットを待たず両側が見えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "電話の両端の二つの部屋を一画面に置きます。パーティーを期待した夜と実際の夜に分けることもできます。"
+        },
+        {
+          "index": 1,
+          "text": "二重の人格、時間、目撃などをパネルで表します。二つの部屋を同じ瞬間に見せる、または比較自体をジョークにするときに使います。"
+        },
+        {
+          "index": 2,
+          "text": "二つの場所が接していると観客に思わせ、後で違うと明かす場合はCross-Cuttingが適しています。セット内の窓、扉、鏡もSplit Screenではありません。"
+        },
+        {
+          "index": 3,
+          "text": "それらは物語世界の中にあるFrame within Frameです。別角度で出来事を再生するだけで、証言が不確かになるとは限りません。"
+        },
+        {
+          "index": 4,
+          "text": "Split Screenは嘘だけでなく一致も示せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一つの有機的な画面にしたい場合は視線、地平線、動きを合わせて各パネルを撮影または生成します。これがMatch Splitです。電話なら別々の空間として明確に分けても構いません。"
+        },
+        {
+          "index": 1,
+          "text": "硬い縦線、建築的な境界、破れ目などを選びます。同じ人物の二つの姿を見せる意図がない限り、人物の同一性を保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：一方に[Subject]、他方に別の生活を置くSplit Screen、同時の空間、電話映画または二重の人格。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "同時の電話、双子、期待と現実、一時間を四分割で見せる場合に使います。通常の会話の切り返しの代用として装飾的に使わないようにします。"
+        },
+        {
+          "index": 1,
+          "text": "二つ目の部屋を後で見せたいなら、後でカットします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cross-Cuttingは交互に見せ、Split Screenは同時に見せます。Frame within Frameは窓、電話、扉など、物語世界の中にある枠です。"
+        },
+        {
+          "index": 1,
+          "text": "Match Splitは境界を越えて線や輪郭を続ける分割です。Montageは映像を順番に並べ、Split Screenは同時に並べます。"
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frame\n人物が見られる、閉じ込められる、または枠の中に置かれます。"
+        },
+        {
+          "index": 3,
+          "text": "Cross-Cutting\n『その間に』という関係を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Match Cut\n二つの映像を同じ発想でつなぎます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Cross-Cutting"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『夜を楽しく』などのスタジオ喜劇は電話の両端を一画面に置きます。『タイムコード』は四つの連続した視点を四分割で見せます。"
+        },
+        {
+          "index": 1,
+          "text": "『キル・ビル』や『悪魔のシスター』は同時の行動をパネルで示し、『（500）日のサマー』はパーティーを期待と現実に分けます。"
+        },
+        {
+          "index": 2,
+          "text": "ポスターをコピーせず、パネルの仕組みを参考にします。"
+        },
+        {
+          "index": 3,
+          "text": "Rashomon 1950\n証言が中心となる出来事の異なる解釈を示します。"
+        },
+        {
+          "index": 4,
+          "text": "Elephant 2003\n異なる生徒の視点から経路や出会いを再び見せます。"
+        },
+        {
+          "index": 5,
+          "text": "Jackie Brown 1997\n金銭の受け渡しを異なる参加者の視点から再び見せます。"
+        },
+        {
+          "index": 6,
+          "text": "Carrie 1976\nプロムの惨事を同時のパネルで見せます。"
+        },
+        {
+          "index": 7,
+          "text": "Sisters 1972\n別々の行動が同じ画面を共有します。"
+        },
+        {
+          "index": 8,
+          "text": "Pillow Talk 1959\n電話で離れた人物を一緒に見せます。"
+        },
+        {
+          "index": 9,
+          "text": "Timecode 2000\n四つの連続したカメラ視点が四分割画面を占めます。"
+        },
+        {
+          "index": 10,
+          "text": "Napoléon 1927\nPolyvision上映の終盤は三連画に広がります。"
+        },
+        {
+          "index": 11,
+          "text": "(500) Days of Summer 2009\nパーティーが期待と現実に分けられます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは実際の窓を使うFrame within Frameや順番に見せるCross-Cuttingです。セット内の扉、または一つの引きの画に線だけを引いた結果が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "それぞれ完全に演出された二つの空間、図形的な境界、同時の時間を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるSplit Screenとは？"
+        },
+        {
+          "index": 1,
+          "text": "複数の映像を同じ画面に同時に表示する手法です。二つの部屋や二つの姿が一つの瞬間を共有します。"
+        },
+        {
+          "index": 2,
+          "text": "Split ScreenとCross-Cuttingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Cross-Cuttingは一方から他方へ交互に切り替えます。Split Screenは同時に表示し、同じ画面での共存を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Split Screenはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "電話、双子、期待と現実など、二つの空間を一つの瞬間にしたいときです。セット内の窓や通常の切り返しの代用にはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でSplit Screenを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "各パネルと境界を指定します。例：一方に[Subject]、他方に別の生活を置くSplit Screen、同時の空間。明確な境界と二つの完全な場面を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Split Screenの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 5,
+      "alt": "Cross-Cutting"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Split Screen"
+    }
+  ]
+}

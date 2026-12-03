@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/akrill",
+  "sourceHtmlSha256": "65d7b22e57b1aae2fc2b7670e4bbc0439ff42965e73d0481f49d14e1b64013a1",
+  "description": "Akrill 即丙烯颜料风格，把颜料呈现为覆盖世界的塑性质感：厚重笔触、海报般边缘、高饱和度，以及仿佛仍湿润的颜料。颜色附着在表面；如果颜色渗入材质，就更像淡彩。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合流行艺术、儿童神话或活起来的海报：图形化形状、保持立体感的面部，以及颜料本身的湿润高光。Canvas 则更像画廊油画。"
+        },
+        {
+          "index": 1,
+          "text": "Ink Riot 是飞散在空气中的液体；Akrill 则是玩具和海报般的实体颜料。"
+        },
+        {
+          "index": 2,
+          "text": "不适合历史油画肖像，也不适合像水彩一样稀薄的颜色。丙烯应有塑料颜料般的质感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视平机位，35 至 50 毫米镜头，固定摄影机。使用硬光或偏硬的棚拍主光，让厚重笔触呈现湿润高光。"
+        },
+        {
+          "index": 1,
+          "text": "要求厚丙烯、高饱和度、图形化形状和有立体感的面部。提示词：Acrylic look on [Subject], thick plastic color, poster edges, paint that still looks wet."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合流行艺术、活起来的海报和玩具般的神话，不适合渗入纸面的水彩或历史油画。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Canvas 强调画廊油画、笔触和画布纹理；Ink Riot 是空气中的液体。"
+        },
+        {
+          "index": 1,
+          "text": "Akrill 是附着在主体表面的厚重塑性颜料；Comic 则加入半色调网点。"
+        },
+        {
+          "index": 2,
+          "text": "特征是凸起的笔触与糖果般鲜艳的色彩。"
+        },
+        {
+          "index": 3,
+          "text": "Canvas\n世界由颜料构成。"
+        },
+        {
+          "index": 4,
+          "text": "Ink Riot\n让画面如墨汁般流淌。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Canvas"
+        },
+        {
+          "index": 1,
+          "alt": "Ink Riot"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《至尊神探》的局部色彩与妆容像海报颜料一样覆盖在脸上；波普艺术电影把颜料当作糖果。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴塑性质感的色彩，不要复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见问题是画成稀薄水彩，或混入 Canvas 油画风格；迹象是颜色渗入表面且没有凸起笔触。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：厚丙烯、海报边缘和湿润塑性高光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Akrill 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一种丙烯材质风格：厚重塑性颜料、海报边缘和覆盖表面的湿润色彩。颜料本身是物体，而非淡彩。"
+        },
+        {
+          "index": 2,
+          "text": "Akrill 与 Canvas 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Canvas 强调画廊油画和画布纹理；Akrill 强调丙烯凸起笔触和海报色彩。糖果塑料感偏向 Akrill，可见画布纹理则更接近 Canvas。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Akrill？"
+        },
+        {
+          "index": 5,
+          "text": "适合流行艺术、玩具和活起来的海报，不适合历史油画和稀薄水彩。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Akrill 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "使用硬质主光，然后写：Acrylic look on [Subject], thick plastic color, poster edges, paint that still looks wet. 明确要求凸起笔触与湿润高光，保留面部立体感。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Akrill 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Canvas"
+    },
+    {
+      "index": 2,
+      "alt": "Ink Riot"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "Akrill"
+    }
+  ]
+}

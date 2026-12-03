@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/cut-ins",
+  "sourceHtmlSha256": "0d73cbd007bb4c354e75845f860fa16254d0e96cfc5b2df11de3e6b47b905407",
+  "description": "Cut-In 从较宽视图切近同一空间中已存在的细节，常沿相同轴线，证明广景无法证明的手、手机或伤口。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Master 已展示桌子；Cut-In 展示手机文字、袖口血迹或握杯的手。"
+        },
+        {
+          "index": 1,
+          "text": "物件已在广景中，观众不会感觉被传送，而是获得信息。"
+        },
+        {
+          "index": 2,
+          "text": "地理中从未出现的信件属于新物件插镜，离开动作拍另一面墙上的钟属于 Cutaway。"
+        },
+        {
+          "index": 3,
+          "text": "Cut-In 更近、同一世界、同一时刻，常沿相同镜头轴线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从 Master 或较宽景别切近已可见细节，保持画面方向及大致相同摄影机轴线；Axial Cut 是沿镜头轴跳切的强烈形式。"
+        },
+        {
+          "index": 1,
+          "text": "匹配主光方向。提示词：Cut-in on a detail of [Subject] already in the master, tighter, the same axis, a fact the wide cannot prove."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "广景已包含手、手机或伤口但无法证明细节时使用；不要剧烈改变轴线使其像新机位，也不要切入原本不存在的道具。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Insert Shot 可引入情节物件；Cut-In 切近广景已有内容。Cutaway 离开主要动作。"
+        },
+        {
+          "index": 1,
+          "text": "Axial Cut 是轴线剪辑跳跃；Cut-In 是落点的近景。Extreme Close-Up 可是景别，但不是覆盖方式。"
+        },
+        {
+          "index": 2,
+          "text": "Insert Shot\n指向之后重要的物件。"
+        },
+        {
+          "index": 3,
+          "text": "Axial Cut\n改变景别而不改变角度。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Insert Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Axial Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典覆盖先拍 Master，再切近其中暗示的动作，例如不离开桌子而从广角对话切至一双手。"
+        },
+        {
+          "index": 1,
+          "text": "把它当规则，而非特定海报画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是离开动作的 Cutaway 或引入新物件的 Insert；另一面墙、新道具或冒充切近的反打是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持同空间、同轴线，切近原已存在的事实。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cut-In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "同一空间的广景中已经存在的细节之更近镜头，常沿相同轴线展示手、手机或伤口。"
+        },
+        {
+          "index": 2,
+          "text": "Cut-In 与 Insert Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Insert 是情节细节的近景，可不在 Master 中清晰可见；Cut-In 特指广景中已存在内容。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Cut-In？"
+        },
+        {
+          "index": 5,
+          "text": "广景已有地理而需要小事实时；不要离开场景或引入原本没有的道具。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cut-In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Cut-in on a detail of [Subject] already in the master, tighter, the same axis. 指定事实并匹配广景主光和地理。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cut-ins 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Insert Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Axial Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Cut-ins"
+    }
+  ]
+}

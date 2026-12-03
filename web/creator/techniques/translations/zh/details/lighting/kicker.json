@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/kicker",
+  "sourceHtmlSha256": "1be9ce9a8c8165cea5e4c8578c0e78b12159a2972c81a4b93350f4ed2e63022f",
+  "description": "Kicker 是位于主体后侧、照在脸颊、下颌、肩膀或物件边缘的较硬强调光，是一条局部光，不是完整包裹，也不是只照头发的轮廓光。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "远侧面部突然出现一条魅力或威胁。在黑色电影中，街灯可轻触原本处于主光阴影中的下颌。"
+        },
+        {
+          "index": 1,
+          "text": "商业肖像使用相同物理但更柔和的颜色，让小灯说明脸颊平面；需要均匀美颜包裹光，或强调光变成从脖子射出的光束时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "只用一个 Kicker；另一侧再加同样光源就进入 Cross Lighting。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小型硬光放在主体后方、偏离后轴 30 至 60 度，约脸颊高度或略高；遮住摄影机和鼻子。"
+        },
+        {
+          "index": 1,
+          "text": "硬度应高于主光，使强调线清晰；颜色常比冷主光暖一步，如钨丝灯、琥珀实景灯，或在钨丝主光下用白光。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：A small warm lamp behind and to the side of [Subject], a thin highlight on the far jaw and coat shoulder only. No beam shooting out of the body."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合在已受主光面孔的远侧加入一片魅力或威胁，如夜间室内下颌线；除非需要演唱会式边缘，否则不要两侧同时打。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rim Light 描绘整个轮廓并让脸颊更暗；Backlight 位于更正后的方向。"
+        },
+        {
+          "index": 1,
+          "text": "Hair Light 只照头发而非下颌；Side Lighting 以 90 度照亮脸部，Kicker 不成为主光。"
+        },
+        {
+          "index": 2,
+          "text": "Rim Light\n图形化轮廓，保留少量身体细节。"
+        },
+        {
+          "index": 3,
+          "text": "Backlight\n让暗人物与暗背景分离。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rim Light"
+        },
+        {
+          "index": 1,
+          "alt": "Backlight"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《双重赔偿》和《大组合》附近的黑色电影肖像常用远侧硬强调光照亮下颌和肩膀；商业肖像以更柔主光借用了同一方法。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴光源位置，不是服装。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Rim Light 或从脖子射出的光剑：出现闭合轮廓，或肩膀长出光束。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：缩小光源、遮光，并将高光限制在下颌与衣物。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Kicker 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "位于主体后侧、照在脸颊、下颌、肩膀或物件边缘的较硬强调光，不是主光。"
+        },
+        {
+          "index": 2,
+          "text": "Kicker 与 Rim Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Kicker 是皮肤和衣物上的局部光条；Rim 是更细的轮廓高光，通常不会同样照亮远侧脸颊。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Kicker？"
+        },
+        {
+          "index": 5,
+          "text": "主光仍主导面孔，但远侧下颌或肩膀需要一片魅力或威胁的硬强调时使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Kicker 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "在后方一侧放小型暖灯，高光限制在远侧下颌与肩膀，禁止光束从身体射出。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Kicker 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Rim Light"
+    },
+    {
+      "index": 2,
+      "alt": "Backlight"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Kicker"
+    }
+  ]
+}

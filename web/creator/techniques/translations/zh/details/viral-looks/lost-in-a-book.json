@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/lost-in-a-book",
+  "sourceHtmlSha256": "35a7c16c948ba8285af1aa58a1debd22ceba1f77010ea997223bd913f0f73d4a",
+  "description": "Lost in a Book 将打开的书作为通往另一世界的门：前景纸页、装订处的门槛、从页面溢出的插画或天气，以及凝视或坠入的读者。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于童年、悲伤或故事吞没讲述者：手与纸靠近镜头，装订另一侧出现世界；文字只作不可读纹理以免乱码。"
+        },
+        {
+          "index": 1,
+          "text": "一个世界溢出；没有入口的图书馆远景只是图书馆。"
+        },
+        {
+          "index": 2,
+          "text": "如果什么也没离开页面，或只想要没有书的城堡，此效果不适合；Fairytale Castle 是目的地。"
+        },
+        {
+          "index": 3,
+          "text": "书脊是两个世界的铰链。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "实现方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24–50mm 镜头靠近，使书占据前三分之一；固定机位或轻推向装订处。以页面溢出的光或天气为主光，房间灯较暗。"
+        },
+        {
+          "index": 1,
+          "text": "文字保持纹理；指定读者坠入插画、书页变成房间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于故事门槛上的成人或孩子、打开书页的悲伤或吞没讲述者的故事；不要仅拍沙发上拿着合书的人。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "相似技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Object Portal 是任何物体成为门的通用技法；Lost in a Book 指定书本为入口。"
+        },
+        {
+          "index": 1,
+          "text": "Fairytale Castle 是另一侧的世界；看不到装订处的门槛便只是图书馆。"
+        },
+        {
+          "index": 2,
+          "text": "Object Portal：道具成为空间通道。"
+        },
+        {
+          "index": 3,
+          "text": "Fairytale Castle：地点本身是一则故事。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon：古代与宿命。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Object Portal"
+        },
+        {
+          "index": 2,
+          "alt": "Fairytale Castle"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的运用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The NeverEnding Story 将书变成可以跌入的门槛；Inkheart 将阅读视为有后果的门。"
+        },
+        {
+          "index": 1,
+          "text": "前景应有纸页，世界从装订处流出。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见错误与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是沙发阅读或没有书页的城堡；缺少门槛是信号。"
+        },
+        {
+          "index": 1,
+          "text": "前景放打开的书，让某物从装订处出来，读者凝视或跌入。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Lost in a Book 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "前景打开的书页变成房间，读者位于门槛；书是门而非道具。"
+        },
+        {
+          "index": 2,
+          "text": "与 Object Portal 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "Object Portal 可使用任何物体；本效果明确要求纸页、装订处和溢出的插画。"
+        },
+        {
+          "index": 4,
+          "text": "何时使用？"
+        },
+        {
+          "index": 5,
+          "text": "用于童年、悲伤或吞没讲述者的故事；不用于没有入口的图书馆远景。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频描述？"
+        },
+        {
+          "index": 7,
+          "text": "指定前景打开的书、坠入插画的读者与变成房间的书页；文字不可读，展示装订处。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Lost in a Book 随时间变化的画面"
+    },
+    {
+      "index": 3,
+      "alt": "Object Portal"
+    },
+    {
+      "index": 5,
+      "alt": "Fairytale Castle"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Lost in a Book"
+    }
+  ]
+}

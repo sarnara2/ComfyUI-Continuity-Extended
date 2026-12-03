@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/cold-vision",
+  "sourceHtmlSha256": "6b42f647a132c316e2cc807aa2493b86f06eca85c126213bf5d65546b9e11c8b",
+  "description": "Cold Vision 将世界视为温度与威胁：选择可见呼气和冰的北极摄影外观，或热量边缘明确的热成像伪彩色。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合狩猎、寒冬战争或跟踪者视角：热成像中脸比墙暖，寒冷气候中脸比雪更苍白；机位可固定、手持或设备 POV，但观察逻辑应保持一致。"
+        },
+        {
+          "index": 1,
+          "text": "圣诞爱情、美容主光或只让皮肤苍白的青色覆盖不适合。"
+        },
+        {
+          "index": 2,
+          "text": "没有呼气、冰或热量边缘时只是冷色 LUT。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择一种：北极静帧用 35mm、可见呼气和冰、冬日硬光或阴天白光；或者热成像伪彩，人物比房间更热，可有设备边框但无 HUD 文字。除非设备本身要求，不混入夜视绿色。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Cold vision of [Subject], arctic grade, thermal edges, a world seen as temperature and threat."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合雪地狩猎、观察热量的跟踪者或冬季战争；爱情场景不应仅用悲伤青色伪装。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Thermal 是特定设备伪彩；Night Vision 是绿色增强，传感器不同。"
+        },
+        {
+          "index": 1,
+          "text": "Cool Blue 只是冷色温；Cold Vision 必须选定气候或设备的物理逻辑。"
+        },
+        {
+          "index": 2,
+          "text": "Thermal\n观看温度而非可见光。"
+        },
+        {
+          "index": 3,
+          "text": "Night Vision\n有人在黑暗中追踪。"
+        },
+        {
+          "index": 4,
+          "text": "Cool Blue\n寒冷机构、夜晚或疏离。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Thermal"
+        },
+        {
+          "index": 1,
+          "alt": "Night Vision"
+        },
+        {
+          "index": 2,
+          "alt": "Cool Blue"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《荒野猎人》以呼气、冰和冷酷日光表现冬季；《怪形》以寒冷房间与威胁表现孤立。"
+        },
+        {
+          "index": 1,
+          "text": "若需要热成像而非气候，应明确设备。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "青色调色加苍白皮肤，或混合热成像与夜视：没有呼气、冰或热量边缘。"
+        },
+        {
+          "index": 1,
+          "text": "选择气候或设备，表现其物理特征并保持脸部可辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cold Vision 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以呼气与冰表现北极气候，或以伪彩与热边缘表现热成像，强调温度和威胁。"
+        },
+        {
+          "index": 2,
+          "text": "Cold Vision 与 Thermal 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Thermal 是特定设备伪彩；Cold Vision 可采用热成像，也可用摄影式冬季气候。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Cold Vision？"
+        },
+        {
+          "index": 5,
+          "text": "雪地狩猎、冬季战争或跟踪者视角；圣诞爱情和仅需苍白皮肤的美容照明不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cold Vision 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "先选定气候或传感器，再写 Cold vision of [Subject], arctic grade, thermal edges, a world seen as temperature and threat；分别使用呼气与冰，或热边缘，并保持人物可辨。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Cold Vision 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Thermal"
+    },
+    {
+      "index": 4,
+      "alt": "Night Vision"
+    },
+    {
+      "index": 5,
+      "alt": "Cool Blue"
+    },
+    {
+      "index": 6,
+      "alt": "Cold Vision"
+    }
+  ]
+}

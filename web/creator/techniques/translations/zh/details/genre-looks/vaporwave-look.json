@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/vaporwave-look",
+  "sourceHtmlSha256": "81bc03352df9c6b224dfc0913496f0dfea228f61ce2264938afca9a650bdf451",
+  "description": "Vaporwave 是粉青渐变、大理石、棕榈、商场荧光灯和 VHS 色度溢出的低反差粉彩风格，像从未兑现的 1980 年代未来；摄影机常居中且静止。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "怀念已关闭的目录：半身雕像、网格地板、日文零售招牌和渐变日落。"
+        },
+        {
+          "index": 1,
+          "text": "高光像消费级录像带一样泛光，气氛是商场打烊而非调查。"
+        },
+        {
+          "index": 2,
+          "text": "它与 Neo-Noir 都喜欢青色和品红，但 Noir 仍需要硬主光、雨中的罪感和阴影脸。"
+        },
+        {
+          "index": 3,
+          "text": "Vaporwave 使用均匀粉彩补光、雕塑和磁带伪影；Cross Process 可提供色相偏移。"
+        },
+        {
+          "index": 4,
+          "text": "但色相偏移不是整个风格。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用商场荧光灯等柔和均匀光，并以粉色或青色色片铺光而非硬主光；主体居中。"
+        },
+        {
+          "index": 1,
+          "text": "使用 35mm 球面镜头及适中景深，加入 VHS 色度溢出、轻微磁轨误差和柔和分辨率。"
+        },
+        {
+          "index": 2,
+          "text": "布景包括大理石、棕榈、希腊半身像、网格和日落渐变；提示空零售空间的打烊忧郁，而非只写口号。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面应像磨损磁带上从未实现的未来时使用；犯罪夜景或硬霓虹黑色巷道不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vaporwave 粉彩、居中且磁带柔和；Neo-Noir 硬、潮湿且有罪感。"
+        },
+        {
+          "index": 1,
+          "text": "Neon Practicals 是灯管；Cross Process 是化学色相偏移。"
+        },
+        {
+          "index": 2,
+          "text": "Tech Noir 仍在调查；未补光脸颊和湿街意味着离开了商场。"
+        },
+        {
+          "index": 3,
+          "text": "Cross Process\n故意使用错误化学处理。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n城市就是照明组。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cross Process"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《亡命驾驶》提供相邻粉青夜景色彩，但调度仍属于 Neo-Noir；该风格更常见于音乐视频与网络静图。"
+        },
+        {
+          "index": 1,
+          "text": "只能把《亡命驾驶》当作色相近亲，不要当作犯罪模板。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Neo-Noir 的雨、硬主光和雨衣；未补光脸颊及湿沥青是信号。"
+        },
+        {
+          "index": 1,
+          "text": "降低反差、居中构图、加入大理石或棕榈，让 VHS 色度溢出边缘。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Vaporwave 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "粉青铺光、大理石、棕榈、商场光和 VHS 色溢出的粉彩风格，怀念未实现的零售未来。"
+        },
+        {
+          "index": 2,
+          "text": "Vaporwave 与 Neo-Noir 的区别"
+        },
+        {
+          "index": 3,
+          "text": "两者可用青色和品红；Neo-Noir 使用硬光、雨与孤立，Vaporwave 使用均匀补光、雕塑和磁带柔和感。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Vaporwave？"
+        },
+        {
+          "index": 5,
+          "text": "消费级磁带上的未实现未来怀旧；调查、硬雨或早期网络恐怖不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Vaporwave 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Vaporwave treatment of [Subject], pink-cyan gradient, marble and palms, VHS bleed, centered 35mm, mall fluorescent fill. 不加无补光的 Noir 脸颊。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Vaporwave 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Cross Process"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Vaporwave"
+    }
+  ]
+}

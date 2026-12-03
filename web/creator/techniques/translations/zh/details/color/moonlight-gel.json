@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/moonlight-gel",
+  "sourceHtmlSha256": "cd52cf77ccb3c6649e3ed8ac7f027cf13ca7cf4fd472118344f8c688902eac29",
+  "description": "Moonlight Gel 用常偏青或钢绿的冷主光代替月亮，通常从高处或树间照射，使夜晚仍有方向、银色轮廓和深度欠曝。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "单一冷主光作为月亮，边缘银亮、地面勉强可辨；火、木屋窗或灯笼可形成暖色对照。"
+        },
+        {
+          "index": 1,
+          "text": "即使月亮不入画，观众也应感到天空中的光源；以欠曝正午伪造夜景属于 Day for Night。"
+        },
+        {
+          "index": 2,
+          "text": "仅在时间线上全局冷化而无塑形主光是 Cool Blue；《阴风阵阵》或《曼蒂》的心理色片与月光不同。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在高处设置大型冷光源并调向青、钢蓝或浅绿，压低补光保持夜色；以主光描边，脸只保持基本可辨。"
+        },
+        {
+          "index": 1,
+          "text": "画面可有暖色实用灯对抗；控制溢光，使月光保持单一方向。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Moonlight gel on [Subject], cyan-green night, a single cool key as the moon, deep underexposure, silver edges."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "森林接近、雪地或木屋需要有塑形月光的夜晚时使用；不要当作白天蓝 LUT，也不要变成均匀冷补光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cool Blue 是调色；Day for Night 是日光伪装夜晚。"
+        },
+        {
+          "index": 1,
+          "text": "Blue Hour 是真实黄昏；摄像机设为 3200K 的 Tungsten Balance 可让冷色片更冷。"
+        },
+        {
+          "index": 2,
+          "text": "Hyper-Saturation 加色片可形成表现性色彩，不等同月光主光。"
+        },
+        {
+          "index": 3,
+          "text": "Blue Hour\n白昼已去，天空仍可用。"
+        },
+        {
+          "index": 4,
+          "text": "Cool Blue\n寒冷机构、夜晚或疏离。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n适度使用现代影棚色彩反差。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blue Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Cool Blue"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《荒野猎人》以冷夜对抗火光；《女巫》用有方向的冷光塑造黑森林。"
+        },
+        {
+          "index": 1,
+          "text": "《阴风阵阵》和《曼蒂》展示色片可如何脱离自然月光；借用方向与欠曝，不要默认心理色彩就是月光。"
+        },
+        {
+          "index": 2,
+          "text": "《阴风阵阵》（1977）\n舞蹈学院有饱和红、蓝、绿室内。"
+        },
+        {
+          "index": 3,
+          "text": "《曼蒂》（2018）\n极端彩光支持主观噩梦氛围。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Suspiria 1977"
+        },
+        {
+          "index": 1,
+          "alt": "Mandy 2018"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Cool Blue 均匀补光或 Day for Night 太阳；无主光方向或蓝染正午硬影是信号。"
+        },
+        {
+          "index": 1,
+          "text": "使用一个高位冷光、银色边缘和深暗夜色，可加入一个暖色对抗光源。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Moonlight Gel 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "用高位青、钢蓝或浅绿冷色片主光代替月亮，同时保持欠曝及塑形的夜色。"
+        },
+        {
+          "index": 2,
+          "text": "Moonlight Gel 与 Cool Blue 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Cool Blue 可只是全局调色；Moonlight Gel 是有方向的月光主光，通常有银边和暗补光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Moonlight Gel？"
+        },
+        {
+          "index": 5,
+          "text": "夜晚需要月亮般有方向的塑形时；日拍夜地形技巧或无方向均匀冷补光不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Moonlight Gel 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Moonlight gel on [Subject], cyan-green night, a single cool key as the moon, deep underexposure, silver edges. 排除晴天线索和均匀蓝补光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Moonlight Gel 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Blue Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Cool Blue"
+    },
+    {
+      "index": 3,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 4,
+      "alt": "Suspiria 1977"
+    },
+    {
+      "index": 5,
+      "alt": "Mandy 2018"
+    },
+    {
+      "index": 6,
+      "alt": "Moonlight Gel"
+    }
+  ]
+}

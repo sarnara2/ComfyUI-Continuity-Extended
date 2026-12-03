@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/window-light",
+  "sourceHtmlSha256": "d671880982d5b7c605697061ae3ddce15c78e61347be976e7928c32201403fda",
+  "description": "Window Light 模拟通过窗户进入的照明：大型、有方向的光源向室内逐渐衰减，建筑本身成为修饰光线的工具。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "日间室内不显影棚布光：人物坐在光线衰减中，一侧朝玻璃，远墙逐渐变暗。"
+        },
+        {
+          "index": 1,
+          "text": "绘画般房间、时代住宅和安静剧情常以窗户为唯一主光，使时间可读；夜景不适合，除非故事需要月光透窗，或需要裸灯硬光。"
+        },
+        {
+          "index": 2,
+          "text": "窗光不自动等于反射光；光照到墙后才发生反射。直射太阳透窗时窗光也可很硬。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用真实天空或玻璃外大型光源；需要包裹感可加薄帘。方向来自窗户所在一侧。"
+        },
+        {
+          "index": 1,
+          "text": "阴天或北向光较柔；直射阳光穿过脏玻璃较硬，可能投出光斑。颜色为日光，北天空偏冷、晚间偏暖。"
+        },
+        {
+          "index": 2,
+          "text": "利用平方反比与遮光板让光向室内衰减。提示词：Window light as the only key on [Subject], large soft directional source, falloff into the room, painterly interior."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合不应显得影棚布光的日间客厅或工作室；不要用忽略真实窗墙的正面柔光布。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Soft Light 是北向窗户常见的光质；Motivated Lighting 是允许把光源藏在窗外的合理性。"
+        },
+        {
+          "index": 1,
+          "text": "Bounce 是光进入后从墙面反射；Available Light 使用真实窗光而不额外加灯。"
+        },
+        {
+          "index": 2,
+          "text": "穿窗 Golden Hour 是此光源的特定色彩和角度。"
+        },
+        {
+          "index": 3,
+          "text": "Soft Light\n表现美感、记忆或温柔。"
+        },
+        {
+          "index": 4,
+          "text": "Motivated Lighting\n有控制的真实感；像世界而非影棚一样布光。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Motivated Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《戴珍珠耳环的少女》（2003）让室内仿佛以维米尔的窗户为主光；《丹麦女孩》使用大型方向性日光和室内衰减。"
+        },
+        {
+          "index": 1,
+          "text": "重点是玻璃、衰减和一侧光，不是复制一幅画。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是正面柔主光与窗墙方向不匹配，或要求包裹光却得到百叶窗硬图案；迹象是主光来自空白墙。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：让明亮一侧朝向玻璃，并使光向房间内衰减。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Window Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "塑造成从窗户进入的光：大型、有方向并向房间内衰减；窗户既是来源也是修饰物。"
+        },
+        {
+          "index": 2,
+          "text": "Window Light 与 Bounce Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Window Light 是从玻璃和天空进入的光；Bounce 是光从表面反射，窗光照到墙后可产生反射，但反射不是窗户本身。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Window Light？"
+        },
+        {
+          "index": 5,
+          "text": "适合希望体现建筑感而非影棚灯光的日间室内；故事是夜间裸灯时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Window Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定窗光是唯一主光、大型方向光源、向室内衰减，并说明窗墙与天空条件。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Window Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 2,
+      "alt": "Motivated Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Window Light"
+    }
+  ]
+}

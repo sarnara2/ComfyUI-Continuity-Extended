@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/marble",
+  "sourceHtmlSha256": "fe69b1a5efddeaa3e74574d37acc7e2cef9a8adc0dd63651b9d920bdde58f5d0",
+  "description": "Marble 风格让石头像肌肤：带纹理的白色石材、冷光泽，以及仿佛仍在呼吸的雕像。没有石纹的苍白皮肤并不能体现矿物质感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合神话、时尚或已被塑造成纪念碑的人物：博物馆般的冷感、如同雕塑的身体，建筑也采用相同矿物材质。3D Render 则偏向计算机塑料感。"
+        },
+        {
+          "index": 1,
+          "text": "大理石强调地质感；去饱和的美颜照片或毫无石纹、过于完美的材质不适合。"
+        },
+        {
+          "index": 2,
+          "text": "需要石纹、抛光和冷感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视平机位，50 至 85 毫米镜头，固定摄影机。使用柔和北向光或美术馆天窗光。"
+        },
+        {
+          "index": 1,
+          "text": "带纹石材、抛光与冷感。提示词：Marble look on [Subject], veined stone as flesh, cold polish, a statue that still breathes."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合神话、时尚或纪念碑般的人物；不要只用没有石纹的苍白美颜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "3D Render 强调着色器、全局光照和无缝背景；Marble 则强调矿物石纹、抛光和美术馆冷感。"
+        },
+        {
+          "index": 1,
+          "text": "Diorama 是玩具般的微缩比例；如果皮肤像计算生成的塑料，更接近 3D Render。"
+        },
+        {
+          "index": 2,
+          "text": "如果材质看起来像开采出来的石头，就是 Marble。"
+        },
+        {
+          "index": 3,
+          "text": "3D Render\n呈现计算生成的质感。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        },
+        {
+          "index": 5,
+          "text": "Ink Riot\n让画面如墨汁般流淌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "3D Render"
+        },
+        {
+          "index": 1,
+          "alt": "Agamemnon"
+        },
+        {
+          "index": 2,
+          "alt": "Ink Riot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《绝美之城》用罗马石材烘托人物周围的氛围；《建筑师之腹》将大理石既作为建筑材质，也作为执念。"
+        },
+        {
+          "index": 1,
+          "text": "美术馆雕塑是熟悉的静态视觉参考：以矿物作为妆容，而不是复制一座雕像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是苍白美颜画面，或滑向 3D Render 的塑料感；缺少石纹和冷感便是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：使用带纹石材、抛光和美术馆光线，让身体看起来可能是一座雕塑。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Marble 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一种矿物肌肤风格：带纹石材、冷光泽和仿佛仍在呼吸的雕像；强调地质质感，而非简单的苍白 LUT。"
+        },
+        {
+          "index": 2,
+          "text": "Marble 与 3D Render 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "3D Render 强调计算生成的全局光照与过于完美的材质；Marble 则强调开采出的石纹、抛光和美术馆冷感，即塑料与石头的区别。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Marble？"
+        },
+        {
+          "index": 5,
+          "text": "适合神话、时尚与纪念碑般的人物；避免没有石纹的苍白美颜。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Marble 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "使用美术馆天窗光，然后写：Marble look on [Subject], veined stone as flesh, cold polish, a statue that still breathes. 明确要求石纹，并让面部保留生命感。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Marble 示例"
+    },
+    {
+      "index": 1,
+      "alt": "3D Render"
+    },
+    {
+      "index": 2,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 3,
+      "alt": "Ink Riot"
+    },
+    {
+      "index": 5,
+      "alt": "Marble"
+    }
+  ]
+}

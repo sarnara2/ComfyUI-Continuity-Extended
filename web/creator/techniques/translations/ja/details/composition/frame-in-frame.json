@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/frame-in-frame",
+  "sourceHtmlSha256": "7ee618d62d409fe1f89b46c7e119cab311116da991a6d4599f469c2581a1fc1e",
+  "description": "画面内に戸口、窓、アーチ、鏡、隙間などの第二の枠を作り、被写体を囲みます。内側の開口部は境界であり、そこを越える動作に意味を持たせます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物は見られ、閉じ込められ、あるいは絵のように捉えられます。内側の枠が誰を画面に入れるかを決めます。"
+        },
+        {
+          "index": 1,
+          "text": "戸口の人物が帰宅するのか締め出されるのかは、カメラが敷居のどちら側にいるかで変わります。顔の後ろの飾りのアーチだけでは不十分です。"
+        },
+        {
+          "index": 2,
+          "text": "その開口部を誰も出入りできないなら、単なる飾りです。Dirty Frameは外縁を遮ります。"
+        },
+        {
+          "index": 3,
+          "text": "Frame in Frameは明確な内枠を作ります。両方を組み合わせ、外縁を遮りつつ内側に明瞭な戸口を置くこともできます。"
+        },
+        {
+          "index": 4,
+          "text": "どの境界が被写体を囲むか決めます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "二つの矩形を構成し、内側の開口部の両側と上部、できれば敷居が見える位置にカメラを置きます。"
+        },
+        {
+          "index": 1,
+          "text": "室内を暖色、外を寒色にするなど二つの空間の露出を調整します。適度な広角（32〜40mm）で両方の枠を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "内枠が外枠を埋めると単なるトリミングになります。プロンプト: Frame-within-frame around [Subject], doorway, window, mirror, or arch as a second rectangle, nested attention."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "到着や別れ、廊下での密会、家に囲まれる人物に使います。肖像の後ろに無関係なアーチを置くだけでは効果がありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frameは外縁をぼけた物で遮ります。Frame in Frameは通常明瞭な内側の境界です。"
+        },
+        {
+          "index": 1,
+          "text": "Windowsは多くの開口部を格子状に重ね、Screen in Screenは画面そのものを中に置きます。"
+        },
+        {
+          "index": 2,
+          "text": "Negative Spaceは小さな内枠を余白で囲めます。Voyeurは隠れて開口部から覗く視点です。"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frame\n見えてはいけない視点。"
+        },
+        {
+          "index": 4,
+          "text": "Negative Space\n孤独を表す余白。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dirty Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Searchersは冒頭と結末の戸口で砂漠と家を分けます。In the Mood for Loveは戸口や廊下の隙間で公にできない出会いを囲みます。"
+        },
+        {
+          "index": 1,
+          "text": "内枠を出入りする動き自体が、カットに代わる変化になります。"
+        },
+        {
+          "index": 2,
+          "text": "The Searchers 1956\n冒頭と結末の戸口の構図。"
+        },
+        {
+          "index": 3,
+          "text": "In the Mood for Love 2000\n戸口と廊下が出会いを囲む。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Searchers 1956"
+        },
+        {
+          "index": 1,
+          "alt": "In the Mood for Love 2000"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よくある間違いは装飾だけのアーチです。人が通れない飾りの曲線があり、被写体がすでに画面を埋めています。"
+        },
+        {
+          "index": 1,
+          "text": "内枠の少なくとも三辺を見せ、敷居に意味を持たせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面内の枠とは？"
+        },
+        {
+          "index": 1,
+          "text": "戸口、窓、アーチ、鏡、隙間などの内側の境界で被写体を囲む構図です。二つの枠が所属、排除、見られる状態を表します。"
+        },
+        {
+          "index": 2,
+          "text": "Dirty Frameとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frameは肩や葉などで外縁を遮ります。Frame in Frameは動作の周りに明瞭な第二の枠を作ります。両方を組み合わせることもできます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "見られる、閉じ込められる、迎えられる人物を建物で囲みたいときに。敷居を越える動作に意味を持たせ、単なる装飾として使わないようにします。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "第二の枠の種類を明記します。例: Frame-within-frame around [Subject], doorway, window, mirror, or arch as a second rectangle, nested attention. カメラが敷居のどちら側にいるかと露出差も指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "画面内の枠の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dirty Frame"
+    },
+    {
+      "index": 5,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 7,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 8,
+      "alt": "The Searchers 1956"
+    },
+    {
+      "index": 9,
+      "alt": "In the Mood for Love 2000"
+    },
+    {
+      "index": 10,
+      "alt": "Frame within Frame"
+    }
+  ]
+}

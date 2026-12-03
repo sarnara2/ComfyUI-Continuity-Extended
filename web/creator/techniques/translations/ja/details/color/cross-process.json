@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/cross-process",
+  "sourceHtmlSha256": "64075708f65278ed92cb1281ae7af21e0d3663139c455dec15e2c8d82ecf7d4e",
+  "description": "クロスプロセスは、リバーサルフィルムをカラーネガ用現像液で処理するなど、異なる薬品での現像を模倣し、基本色を本来の色からずらす見た目。コントラストが増し、シアンの影やマゼンタ・黄色へ寄る肌などの化学的な偶然がパレットになる。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "意図的に誤った現像処理を使う。1990年代のファッション映像やミュージックビデオは、奇妙な空、シアンや緑を帯びる影、マゼンタや黄疸色に寄る肌を偶然のスタイルとして使った。"
+        },
+        {
+          "index": 1,
+          "text": "採用した現像ミスのような世界になる。正しい色を単に強く見せたい場合には向かない。"
+        },
+        {
+          "index": 2,
+          "text": "それはHyper-Saturationだ。肌を守るよう設計した補色分離、Teal and Orangeとも違う。"
+        },
+        {
+          "index": 3,
+          "text": "Vaporwaveはずれた基本色をジャンルの衣装として借りることがある。クロスプロセスは化学処理という理由付けであり、懐古趣味のパッケージではない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "基本色同士の関係をずらす。影をシアンや緑へ、ハイライトを想定したフィルムに応じて黄、マゼンタ、赤へ寄せ、コントラストを上げる。肌だけを分離しなければ広告のような肌色にはならず、その分離は技法の狙いに逆らう。"
+        },
+        {
+          "index": 1,
+          "text": "ショットごとに無作為な色を割り当てず、一つの偶然の方向を選んで保つ。例：Cross-processed look on [Subject], skewed primaries, cyan shadows, magenta skin shift, music-video chemical accident."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "1990年代のファッション映像、ミュージックビデオ、信用できない夜の色など、残しておきたい現像ミスのように見せるときに使う。正しい色を派手にすることや、ティールとオレンジとは混同しない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hyper-Saturationは正しい色相を強める。Teal and Orangeは制御した補色のグレーディングだ。"
+        },
+        {
+          "index": 1,
+          "text": "Vaporwaveはジャンルのパレット。Color Shiftは時間の経過や境界をまたぐ色の状態変化だ。"
+        },
+        {
+          "index": 2,
+          "text": "クロスプロセスは最初から基本色の関係がずれている。"
+        },
+        {
+          "index": 3,
+          "text": "Hyper-Saturation\n事実よりも感情を強く響かせる。"
+        },
+        {
+          "index": 4,
+          "text": "Vaporwave\n実現しなかった未来への郷愁。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hyper-Saturation"
+        },
+        {
+          "index": 1,
+          "alt": "Vaporwave"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "1990年代のファッション映像やミュージックビデオが表現の参考になる。決まった一本の長編よりも、化学的な偶然をスタイルにする発想だ。劇映画が借りる場合も、単に赤が強いのでなく基本色が移動していることが目印になる。"
+        },
+        {
+          "index": 1,
+          "text": "そうした短編映像群を参考の系統として扱う。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hyper-SaturationやTeal and Orangeになりやすい。正しい赤が単に強いだけ、またはシアンの街に桃色の顔を置くスタジオ風の分離が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "色相を隣の不自然な色へずらし、コントラストの強い偶然を作り、肌を広告風に保護しない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCross Processとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "異なる現像薬品で処理したフィルム、またはその不一致をデジタルで再現した見た目です。基本色がずれ、コントラストが増しやすく、肌や影が本来と違う隣接色を帯びます。"
+        },
+        {
+          "index": 2,
+          "text": "Cross ProcessとHyper-Saturationの違い"
+        },
+        {
+          "index": 3,
+          "text": "Hyper-Saturationは本来の色を強めます。クロスプロセスはシアンの影、マゼンタの肌、黄色いハイライトなど、色を本来と違う場所へ動かします。派手な色と誤った色は同じではありません。"
+        },
+        {
+          "index": 4,
+          "text": "Cross Processはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "ファッション、ミュージックビデオ、信用できない色など、化学的な偶然を残す表現に使います。派手でも正しい色が必要な場合や、ティールとオレンジの分離が欲しい場合は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCross Processをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Cross-processed look on [Subject], skewed primaries, cyan shadows, magenta skin shift, music-video chemical accidentと書きます。正しい基本色を強めるだけの処理や、桃色の肌を保護する処理は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cross Processの例"
+    },
+    {
+      "index": 1,
+      "alt": "Hyper-Saturation"
+    },
+    {
+      "index": 2,
+      "alt": "Vaporwave"
+    },
+    {
+      "index": 3,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 4,
+      "alt": "Cross Process"
+    }
+  ]
+}

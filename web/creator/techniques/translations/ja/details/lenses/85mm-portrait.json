@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lenses/85mm-portrait",
+  "sourceHtmlSha256": "36036d883fd0a1862acaf95e04afb56e65ce0e537158932c3c41bf1776ec3e7e",
+  "description": "離れた位置から顔を大きく収め、背景を大きな面として重ねて人物を分離する短い望遠レンズです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "後ろへ下がり85mmで顔を画面に収めると、鼻の誇張が減ります。"
+        },
+        {
+          "index": 1,
+          "text": "耳の比率が自然になり、背後の壁は読める部屋より柔らかな面になります。"
+        },
+        {
+          "index": 2,
+          "text": "人物を孤立させることが目的です。位置関係を見せる場合には不向きです。"
+        },
+        {
+          "index": 3,
+          "text": "小さな台所で二人を85mmで撮るには距離が足りず、離れられても空間は平たく見えます。人物と場所なら35mmや24mmを使います。"
+        },
+        {
+          "index": 4,
+          "text": "街の向こうから監視するなら135mmが適します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "会話より遠くへ下がり、85mmで被写体の大きさを戻します。"
+        },
+        {
+          "index": 1,
+          "text": "遠い視点が顔の遠近を穏やかにし、背景を大きく見せます。絞りを開けばぼけますが、浅い焦点は別の選択です。"
+        },
+        {
+          "index": 2,
+          "text": "力関係を意図しない限り目線に置きます。プロンプト: 85mm portrait of [Subject], compressed background, rapid falloff, isolation, the face as the only country."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "思考の接写、親密な一人の画面など顔を主題にしたい場合に。全景、群像、建築と人物を同等に見せる場面には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "近くからの50mmは部屋を自然に見せ、135mmはさらに遠くから背景を重ね、盗み聞きの感覚になります。"
+        },
+        {
+          "index": 1,
+          "text": "Shallow Focusは多くの焦点距離で可能です。Macroは小物の接写であり人物用の焦点距離ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "135mm Telephoto\n監視、スポーツ、重なる都市。"
+        },
+        {
+          "index": 3,
+          "text": "Shallow Focus\n他のものを視線から外す。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n広すぎる空間や近さの中に置く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "135mm Telephoto"
+        },
+        {
+          "index": 2,
+          "alt": "Shallow Focus"
+        },
+        {
+          "index": 4,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Herは柔らかな都市の前で顔を分離します。人物の肖像では距離を取り、顔を大きくし、背景を面として扱います。"
+        },
+        {
+          "index": 1,
+          "text": "画像の複製ではなく距離と分離を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "50mmや鼻を誇張する近い広角とは異なります。顔の背後に部屋が大きく読める、近すぎる額が伸びる場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "後ろへ下がって85mmを使い、顔を大きく、背景を従にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の85mm Portraitとは？"
+        },
+        {
+          "index": 1,
+          "text": "遠い位置から顔を大きく収め、背景を大きく見せて重要度を下げる短い望遠です。"
+        },
+        {
+          "index": 2,
+          "text": "50mmとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "会話距離の50mmは部屋を自然に見せ、遠い位置の85mmは背景を面として重ね顔を分離します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "顔が場面の主題で部屋が競合しない場合に。位置関係や小さな部屋の二人、環境ポートレートには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "85mm portrait of [Subject], compressed background, rapid falloff, isolation, the face as the only country. 頭と肩を指定し、広角の伸びを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "85mm人物撮影の例"
+    },
+    {
+      "index": 1,
+      "alt": "135mm Telephoto"
+    },
+    {
+      "index": 3,
+      "alt": "Shallow Focus"
+    },
+    {
+      "index": 5,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 6,
+      "alt": "85mm Portrait"
+    }
+  ]
+}

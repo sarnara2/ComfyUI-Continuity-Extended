@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/three-quarter",
+  "sourceHtmlSha256": "6f66735ae466c69cdf72efb0f784db8fed31a815a4fb535b81c368fa82e47cfe",
+  "description": "스리쿼터 앵글은 얼굴을 카메라에서 약 45도 돌려 두 눈은 보이되 먼 쪽 뺨이 뒤로 물러나게 한다. 정면이나 완전한 옆모습 없이 입체감을 만드는 기본적인 이야기 인물상이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "말하는 얼굴의 대부분이 이 각도로 촬영된다. 두 눈과 콧등, 뒤로 향하는 뺨이 보여 머리에 빛을 주고 듣는 반응을 읽을 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "머리의 입체감을 살리면서 자연스러운 시선으로 화면 밖 상대와 연결한다. 동전 같은 옆모습은 Profile, 렌즈를 향한 고백은 Fourth Wall이 적합하다."
+        },
+        {
+          "index": 2,
+          "text": "높이를 뜻하지 않는다. Eye Level, Low Angle 또는 High Angle에서 촬영할 수 있으며 이름은 상하가 아닌 좌우 회전 각도다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라를 피사체의 코에서 약 30~50도 옆에 둔다. 양쪽 홍채는 보이고 먼 귀는 일부만 가려질 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "50~85mm 렌즈는 가까운 눈을 과하게 늘리지 않고 머리를 담는다. 넓거나 좁은 조명 방식에 따라 가까운 쪽이나 먼 쪽에 주광을 둔다. 얼굴 면의 입체감은 각도에서 나온다."
+        },
+        {
+          "index": 2,
+          "text": "얼굴을 약 45도 돌린 스리쿼터 앵글, 보이는 두 눈과 고전적인 인물상의 입체감을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "얼굴에 부피를 주면서 장면 속 상대와 연결해야 하는 일반적인 인물상에 사용한다. 예를 들어 식당에서 몸을 45도 열고 왼쪽 화면 밖 상대를 보며 두 눈을 선명하게 담는다."
+        },
+        {
+          "index": 1,
+          "text": "감추는 것이 목적이라면 Profile로 돌린다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Profile은 90도로 한쪽 귀만 보이고 먼 눈은 가려진다. Eye Level은 카메라의 높이이고 Three-Quarter는 머리 방향이다."
+        },
+        {
+          "index": 1,
+          "text": "Over-the-Shoulder Coverage는 가까운 어깨와 함께 먼 인물의 스리쿼터 얼굴을 자주 보여 준다. 렌즈를 정면으로 보면 Fourth Wall이나 인터뷰 시선이다."
+        },
+        {
+          "index": 2,
+          "text": "Profile\n조각상 같은 형식성, 비밀 또는 코의 선을 강조한다."
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n기본적인 수평 시선이다. 의도가 없으면 위나 아래로 기울이지 않는다."
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n취약함, 감시 또는 방의 배치를 보여 준다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Profile"
+        },
+        {
+          "index": 1,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 2,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Heat의 식당 장면은 두 얼굴을 스리쿼터로 두어 머리의 입체감과 명확한 화면 방향을 유지한다. 고전 스튜디오 클로즈업과 응접실 영화도 같은 45도 각도로 뺨을 표현한다."
+        },
+        {
+          "index": 1,
+          "text": "식당을 복사하기보다 좌우 회전과 보이는 두 눈을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "너무 많이 돈 Profile이나 너무 적게 돈 정면 증명사진으로 잘못 표현될 수 있다. 먼 눈이 사라졌거나 두 귀가 똑같이 보이는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "약 45도, 두 홍채와 더 잘 보이는 한쪽 귀를 지정한다. Low Angle은 별도의 높이와 상하 기울기다."
+        },
+        {
+          "index": 2,
+          "text": "상하 기울기와 좌우 회전은 다르므로 각각 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Three-Quarter Angle이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "얼굴을 카메라에서 약 45도 돌린 인물상입니다. 두 눈은 보이고 먼 쪽 뺨은 뒤로 물러나 입체감이 생깁니다."
+        },
+        {
+          "index": 2,
+          "text": "Three-Quarter와 Profile의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Three-Quarter는 두 눈과 뒤로 향하는 뺨을 보여 줍니다. Profile은 90도 옆모습으로 한쪽 귀만 보이고 먼 눈이 가려집니다."
+        },
+        {
+          "index": 4,
+          "text": "Three-Quarter Angle은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "화면 밖 상대와 연결하면서 말을 나누는 대부분의 인물상에 사용합니다. 감추려면 Profile, 관객을 직접 맞이하려면 렌즈를 바라보는 구도를 씁니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Three-Quarter Angle을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 얼굴을 약 45도로 돌리고 두 눈이 보이며 먼 뺨은 뒤로 간다고 적으세요. 카메라 높이는 별도로 지정하고 Profile과 렌즈 직시는 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Three-Quarter Angle example"
+    },
+    {
+      "index": 1,
+      "alt": "Profile"
+    },
+    {
+      "index": 2,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 3,
+      "alt": "High Angle"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Quarter Angle"
+    }
+  ]
+}

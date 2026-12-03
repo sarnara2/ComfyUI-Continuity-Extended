@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/modern",
+  "sourceHtmlSha256": "bf81f5bae15886281c8e954dfea6146cf335eaf176669ed1be2e5f8b1350c0f0",
+  "description": "Modernはガラスの面、設計された空白、ミースや安藤の幾何学の中の小さな人物で、部屋自体を主題にします。美術設計が先であり、電飾付きのロフトとは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "疎外、富、ショールームのような会話に。大きな面、刃のような昼光、少ない物、二種の灰色と必要なら暖かい木の色を使います。現代ファッションではありません。"
+        },
+        {
+          "index": 1,
+          "text": "建物がもう一人の役者です。散らかった台所や物が多すぎる場面には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "意図的に空にします。一般的なアパートでは成立しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "建築を捉える固定カメラ、目線の高さかやや上、35mm。人物は一人。"
+        },
+        {
+          "index": 1,
+          "text": "ガラスを通る刃のような昼光。物は少なくします。"
+        },
+        {
+          "index": 2,
+          "text": "例: Modern architecture around [Subject], glass planes, a designed void, the room as the thesis."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "疎外、富、ショールームの会話に。散らかりや電飾は避けます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Negative Spaceは構図の空白、Symmetryは軸です。"
+        },
+        {
+          "index": 1,
+          "text": "Modernは両方をよく使う建物の規則で、ガラス、面、設計された空白が特徴。中央構図でも部屋が散らかっていれば失敗です。"
+        },
+        {
+          "index": 2,
+          "text": "Negative Space\n孤独には余白が必要です。"
+        },
+        {
+          "index": 3,
+          "text": "Symmetry\n世界は設計されている、またはそう装っています。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 2,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『プレイタイム』は人を飲み込む設計された空間として近代建築をもう一人の役者にします。建築映画や『ザ・バンク 堕ちた巨像』のガラスの銀行も参考になります。"
+        },
+        {
+          "index": 1,
+          "text": "建物が主題であり、ロフトの素材写真ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "電飾付きの普通のアパートや多すぎる物。散らかりが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "意図的な空白、ガラスの面、一人の人物、刃のような昼光を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のModernとは？"
+        },
+        {
+          "index": 1,
+          "text": "ガラスの面と設計された空白を持つ建築の中で人物を小さく見せ、部屋を主題にする表現。現代ファッションや散らかったロフトではありません。"
+        },
+        {
+          "index": 2,
+          "text": "ModernとNegative Spaceの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Negative Spaceは画面の空白。Modernはその空白を規則として生む建物です。野原にも余白はありますが、こちらはガラスと面です。"
+        },
+        {
+          "index": 4,
+          "text": "Modernを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "疎外、富、ショールームの会話に。散らかった台所や電飾は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "一人の人物と少ない物を指定し Modern architecture around [Subject], glass planes, a designed void, the room as the thesis. と書きます。刃のような昼光と固定カメラを使います。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "モダン建築の例"
+    },
+    {
+      "index": 1,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 3,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "モダン建築"
+    }
+  ]
+}

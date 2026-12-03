@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/shallow-focus",
+  "sourceHtmlSha256": "50b45aed8a896d4b9f9a3db5c574f8ec555b42e99962b858e9974a58dc48f266",
+  "description": "狭い距離範囲だけを鮮明にし、前景や背景をぼかします。絞り、焦点距離、カメラと被写体の距離を組み合わせる光学的な選択です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手前の目は鮮明で、耳、壁紙、窓の外はぼけます。"
+        },
+        {
+          "index": 1,
+          "text": "世界が消えたのではなく、レンズが報告しないことで光学的に分離します。親密さは排除の結果です。"
+        },
+        {
+          "index": 2,
+          "text": "窓口の係員、混雑した駅の顔、アパートの接写など、一人だけに視線を向けたい場合に使います。"
+        },
+        {
+          "index": 3,
+          "text": "奥行きのある動作や背景の反応を見せる場面には不向きです。髪が切り抜きのようで背景が塗りつぶされているなら光学的な写真には見えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "絞りを開き、長めのレンズや近いカメラ位置を使い、被写体と背景の距離を取ります。人物が動いても重要な目に焦点を合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "ボケの形はレンズによって変わります。絞りだけが調整要素ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "絞り値、鮮明な面（手前の目）、背景が光学的にぼけていることを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "駅の年配の窓口係の手前の目を鮮明にし、人混みを読めない形にします。遠い戸口から入る人を見せる必要がある広い画面では避けます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bokehはぼけの見た目、Shallow Focusは狭い焦点範囲です。"
+        },
+        {
+          "index": 1,
+          "text": "Deep Focusは近くと遠くを鮮明にし、Rack Focusは狭い焦点の位置を移動します。"
+        },
+        {
+          "index": 2,
+          "text": "85mm Portraitは距離と焦点距離から浅くなりやすいですが、近づき絞りを開けば他の焦点距離でも可能です。"
+        },
+        {
+          "index": 3,
+          "text": "Bokeh\n一つの面だけを鮮明にする。"
+        },
+        {
+          "index": 4,
+          "text": "Deep Focus\n部屋全体から観客が物語を見つける。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bokeh"
+        },
+        {
+          "index": 1,
+          "alt": "Deep Focus"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Central Stationは混雑した背景から人物を分離します。Herは街を柔らかくぼかしTheodoreを薄い焦点面に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "In the Mood for Loveは混雑と私的空間を、The Masterは室内から浮かぶ顔を選択的焦点で見せます。"
+        },
+        {
+          "index": 2,
+          "text": "Central Station 1998\n混雑した周囲から人物を分離する。"
+        },
+        {
+          "index": 3,
+          "text": "Her 2013\n親密な接写でTheodoreを背景から分ける。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Central Station 1998"
+        },
+        {
+          "index": 1,
+          "alt": "Her 2013"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物の切り抜きや偽の背景ぼかしとは異なります。髪のシールのような縁、目と同じ鮮明さの両耳、点光源の円の欠如が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "実際の距離差、片方の目への焦点、自然な光学的ぼけ、点光源の円を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のShallow Focusとは？"
+        },
+        {
+          "index": 1,
+          "text": "狭い距離だけにピントを合わせ前景や背景をぼかす手法です。絞り、焦点距離、距離で決まります。"
+        },
+        {
+          "index": 2,
+          "text": "Bokehとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Shallow Focusは狭い鮮明範囲、Bokehはその範囲外のぼけの形や質です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "一人または一つの物だけに視線を向けたい場合に。部屋や遠い戸口、背景の反応を読む必要がある場合は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "絞り値、鮮明な面、被写体と背景の距離、切り抜きではない光学的なぼけを指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "浅い焦点の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Bokeh"
+    },
+    {
+      "index": 4,
+      "alt": "Deep Focus"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Central Station 1998"
+    },
+    {
+      "index": 9,
+      "alt": "Her 2013"
+    },
+    {
+      "index": 10,
+      "alt": "Shallow Focus"
+    }
+  ]
+}

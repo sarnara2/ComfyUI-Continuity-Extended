@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/golden-ratio",
+  "sourceHtmlSha256": "bb85b6b93604b32d109da4a469e3fb4271953326791e2bd0fbaa8de16d31b65f",
+  "description": "Golden Ratio 以接近 φ、约八比五的比例或螺旋组织画面，而非三乘三网格；主体比三分线更靠近中心，视线沿次要块面形成的曲线移动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "φ 是比三分法更隐秘的秩序，空间仍有归属，但大区域不是生硬的三分之二。"
+        },
+        {
+          "index": 1,
+          "text": "从角落经面孔、门口到空天气的曲线可显得自然；需要观众一眼读懂动作结构时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "动作地理、喜剧调度和多数覆盖适合更简单轴线；无法指出眼睛实际走的曲线就是数学装饰。"
+        },
+        {
+          "index": 3,
+          "text": "画家使用静止画布；运动镜头中曲线须经受摇镜、行走和焦点变化。"
+        },
+        {
+          "index": 4,
+          "text": "先设计静帧，再观察运动是否保持曲线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "φ 网格线约在 38% 和 62%，比三分线更靠里；黄金螺旋是路径而非印章，可从安静角落卷向脸或对象。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机保持水平，40mm 至 65mm 中等焦距有助保持比例。"
+        },
+        {
+          "index": 2,
+          "text": "超广角会以弯曲房间伪造螺旋。提示词：Golden-ratio spiral composition around [Subject], the eye traveling a harmonic curve rather than a grid."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "设计室内肖像或路径、树及人物确实形成曲线的风景等绘画式停留适用；块面不在曲线上时不要强贴螺旋。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rule of Thirds 在三分处设线，更粗且快速；Centered Composition 将主体放轴线，不要求螺旋。"
+        },
+        {
+          "index": 1,
+          "text": "Leading Lines 可由建筑形成同样曲线，但不要求 φ；画面是靶心时应选 Central Framing。"
+        },
+        {
+          "index": 2,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        },
+        {
+          "index": 3,
+          "text": "Centered Composition\n控制、仪式、喜剧或命运。"
+        },
+        {
+          "index": 4,
+          "text": "Central Framing\n把人物放在准星。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rule of Thirds"
+        },
+        {
+          "index": 1,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 3,
+          "alt": "Central Framing"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "绘画式电影常在不宣告的情况下接近这些比例；《巴里·林登》让人物与家具处于安静和谐的房间。"
+        },
+        {
+          "index": 1,
+          "text": "《生命之树》让风景、光和小身体形成注意力曲线；《燃烧女子的肖像》以脸和火光构成缓慢曲线。"
+        },
+        {
+          "index": 2,
+          "text": "借用构图语法，而非复制覆盖线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是在三分构图上想象螺旋；脸仍在 33% 线而提示词只写 golden 是信号。"
+        },
+        {
+          "index": 1,
+          "text": "将块面向约 62% 内移，或用次要物件建立真实可循路径。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Golden Ratio 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "使用接近 1.618 的比例、φ 网格或穿过块面的螺旋路径组织构图，引导视线移动。"
+        },
+        {
+          "index": 2,
+          "text": "Golden Ratio 与 Rule of Thirds 的区别"
+        },
+        {
+          "index": 3,
+          "text": "三分线约在 33% 和 67%；φ 线约在 38% 和 62%，也可形成曲线；两者都不是法律。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Golden Ratio？"
+        },
+        {
+          "index": 5,
+          "text": "静帧或缓慢停留中确有块面路径、需要不显网格的秩序时；快速地理或虚假的螺旋不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Golden Ratio 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Golden-ratio spiral composition around [Subject], the eye traveling a harmonic curve rather than a grid. 指定曲线起点与落点。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Golden Ratio 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 2,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 4,
+      "alt": "Central Framing"
+    },
+    {
+      "index": 5,
+      "alt": "Golden Ratio"
+    }
+  ]
+}

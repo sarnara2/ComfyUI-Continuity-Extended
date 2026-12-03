@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/stylistic-suck",
+  "sourceHtmlSha256": "89e6a2372184b04b96fc82793f411efa658611978e05dec01f91b743178bc2e8",
+  "description": "Stylistic Suck 是电影主动选择的业余影像：寻焦变焦、廉价视频、错误白平衡及过曝；不一定有角色的遗失录像，刻意不精致就是表达。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "自动曝光波动，变焦越过面孔。"
+        },
+        {
+          "index": 1,
+          "text": "荧光灯厨房泛绿，高光像 1990 年代 VHS 一样溢出。"
+        },
+        {
+          "index": 2,
+          "text": "电影允许画面难看，以表达贫穷、笑话、残酷或反美；它与 Found Footage 有交集但不同。"
+        },
+        {
+          "index": 3,
+          "text": "Found Footage 需要故事内操作者及录像来源；Stylistic Suck 可以全知且丑陋，不需要时间戳。"
+        },
+        {
+          "index": 4,
+          "text": "它也与 Cinéma Vérité 重叠，但 Vérité 的寻焦是为了见证，此处则将失败作为风格。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用消费级摄像机或 VHS，自动增益、寻焦变焦、滚动快门、灯具过曝和故意保留的错误白平衡；允许构图偏差。"
+        },
+        {
+          "index": 1,
+          "text": "不要在调色中修复；漂亮特写会破坏这一约定。"
+        },
+        {
+          "index": 2,
+          "text": "提示 deliberate amateur look、bad zoom、cheap video 和作为选择的错误白平衡。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "精致会显得虚假时使用；不要把偶然的技术失误当成风格，也不要在没有操作者故事时称为 Found Footage。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Stylistic Suck 是电影选择丑陋；Found Footage 是角色的记录设备。"
+        },
+        {
+          "index": 1,
+          "text": "Cinéma Vérité 使用现场光见证；Documentary 仍可尊重且清晰。"
+        },
+        {
+          "index": 2,
+          "text": "时间戳及设备的故事理由意味着 Found Footage；丑陋是电影自身声音则属于此处。"
+        },
+        {
+          "index": 3,
+          "text": "Found Footage\n操作者也身处危险。"
+        },
+        {
+          "index": 4,
+          "text": "Cinéma Vérité\n风格本身可能成为宣传。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Found Footage"
+        },
+        {
+          "index": 2,
+          "alt": "Cinéma Vérité"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《女巫布莱尔》兼具业余光学和 Found Footage，只能说明重叠；《垃圾人》以 VHS、过曝和丑陋作为作品本身。"
+        },
+        {
+          "index": 1,
+          "text": "学习视觉语言，而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是无意加入时间戳及操作者，变成 Found Footage；不想要的遗失录像前提或漂亮备用角度是信号。"
+        },
+        {
+          "index": 1,
+          "text": "要么保持电影摄影机丑陋且全知，要么在故事需要时完整采用故事内设备。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Stylistic Suck 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "主动选择业余画面：寻焦变焦、廉价视频、错误白平衡和高光过曝，不要求遗失录像故事。"
+        },
+        {
+          "index": 2,
+          "text": "Stylistic Suck 与 Found Footage 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Found Footage 需要故事内录制设备及录像存在的理由；Stylistic Suck 可没有操作者角色。《女巫布莱尔》两者兼有。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Stylistic Suck？"
+        },
+        {
+          "index": 5,
+          "text": "精致会撒谎时；需要遗失摄像机情节、Vérité 的尊重或漂亮角度时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Stylistic Suck 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Deliberate amateur look on [Subject], bad zoom, cheap video, wrong white balance as a choice, blown practicals. 除非摄影机也是故事物件，否则不要加时间戳。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Stylistic Suck 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Found Footage"
+    },
+    {
+      "index": 5,
+      "alt": "Cinéma Vérité"
+    },
+    {
+      "index": 6,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 7,
+      "alt": "Stylistic Suck"
+    }
+  ]
+}

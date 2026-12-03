@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/anthropo",
+  "sourceHtmlSha256": "e12df9a05c0b7c89f3078a1d362710ae2dc07200de333c647bc7df705208e936",
+  "description": "Anthropomorphic 将物件或动物当作表演者，通过人物尺度、手势、视线与反应镜头表现意志。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "红气球等待、跟随、闹别扭；机器人对垃圾块歪头。"
+        },
+        {
+          "index": 1,
+          "text": "物件不是静物道具，而像人物一样以单人镜头、视线和停顿拍摄。"
+        },
+        {
+          "index": 2,
+          "text": "意志由调度和视线暗示，不一定要画笑脸；适合赋予气球、机器、遗物或动物行动能力。"
+        },
+        {
+          "index": 3,
+          "text": "其他角色应把它当作存在；从物体自身位置拍摄是 Object POV，静态排列人物是 Tableau。"
+        },
+        {
+          "index": 4,
+          "text": "Anthropo 是非人类的表演覆盖；Object POV 是摄影机机位。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "设定视线高度，使用演员式景别：远景登场、中景对话、近景反应。"
+        },
+        {
+          "index": 1,
+          "text": "让人物将它当伙伴看待，可用木偶、钢丝或动画提供动作。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：an object or animal given human scale, gesture, or eyeline, the inanimate performing, not a POV from inside the object."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如头部高度的气球以单人镜头呈现，孩子看着它仿佛等待回答；把相机固定在气球上不属于此类。"
+        },
+        {
+          "index": 1,
+          "text": "那是 Object POV。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Object POV 从物件位置拍摄；Anthropo 让摄影机把物件当演员观看。"
+        },
+        {
+          "index": 1,
+          "text": "Tableau 将人物固定成构图；Anthropo 保留移动中的意志。"
+        },
+        {
+          "index": 2,
+          "text": "Macro 可把物体作为纹理孤立，但不赋予视线。"
+        },
+        {
+          "index": 3,
+          "text": "Object POV\n道具具有眼睛。"
+        },
+        {
+          "index": 4,
+          "text": "Tableau\n保持布置。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Object POV"
+        },
+        {
+          "index": 2,
+          "alt": "Tableau"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《红气球》将气球当作伙伴，赋予等待和跟随；《机器人总动员》以人类动作和视线表现机器，而不需要人脸。"
+        },
+        {
+          "index": 1,
+          "text": "这些是拍摄选择，不必复制吉祥物。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Object POV、可爱贴纸脸或静物插入：摄影机固定在物件上，或物件没有视线只像道具。"
+        },
+        {
+          "index": 1,
+          "text": "指定视线、高度和反应镜头，让其他角色当它是伙伴。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Anthropo 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将物件或动物如表演者般调度和拍摄，通过尺度、动作、视线与反应体现行动能力。"
+        },
+        {
+          "index": 2,
+          "text": "Anthropo 与 Object POV 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Object POV 从物件位置观看；Anthropo 从外部把物件当演员观看。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Anthropo？"
+        },
+        {
+          "index": 5,
+          "text": "非人类需要在场景中具有意志时；普通产品插入或物件内部视角不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Anthropo 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定人物尺度、清楚视线、动作及演员式覆盖；除非有意采用相关技法，否则禁止内部 POV。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Anthropo 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Object POV"
+    },
+    {
+      "index": 5,
+      "alt": "Tableau"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Anthropo"
+    }
+  ]
+}

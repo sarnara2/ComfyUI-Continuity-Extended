@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/follow",
+  "sourceHtmlSha256": "80db4dc489333b72432f44f10edae49f3b76d86f5235cdfff991711eb6c12f2d",
+  "description": "Follow Shotは通常、動く被写体の後ろから一定の距離を保って追います。後頭部が前景となり、前に世界が開くことで追跡、つきまとい、到着を空間へ歩いて入る体験にします。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "横から見せるのではなく一緒に連れて行かれます。ドアは追跡者や守護者に見えるように現れます。"
+        },
+        {
+          "index": 1,
+          "text": "顔を隠すため、距離と高さによって捕食的にも親密にもなります。会話の両方の顔を読む必要がある場合や、胸に固定して俳優を振り返るカメラには向きません。"
+        },
+        {
+          "index": 2,
+          "text": "後ろという選択と身体への固定は別です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一定の位置関係で空間内の動きに合わせます。Steadicam、ジンバル、手持ちで実行でき、文法はベストではなく後方の位置です。"
+        },
+        {
+          "index": 1,
+          "text": "頭を安定した前景として保ちます。人物の後ろを一定距離で追い、後頭部を前景にし、前方に世界を開くFollow Shotを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "追跡、つきまとい、人物とともに部屋へ入る場面に。例えば三輪車の子供の後ろから、次々に現れる廊下の角を追います。"
+        },
+        {
+          "index": 1,
+          "text": "両方の目が必要な二人の会話には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tracking Shotは横に並んで身体の動作全体を見せることが多く、SteadicamはFollowによく使う支持方法です。"
+        },
+        {
+          "index": 1,
+          "text": "SnorriCamは俳優に固定して顔を向き、顔を固定して世界を揺らします。Followは胸のリグから顔を見るのではなく背中を見ます。"
+        },
+        {
+          "index": 2,
+          "text": "Tracking Shot\n歩く人に伴走します。"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n建築の中をつなぐ長い移動。"
+        },
+        {
+          "index": 4,
+          "text": "SnorriCam\n逃れられない身体の中に観客を閉じ込めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "SnorriCam"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『シャイニング』はホテルでダニーの後ろに観客を置き、本人と同時に角を見せます。『エンター・ザ・ボイド』は追従と浮遊を死後の文法にします。"
+        },
+        {
+          "index": 1,
+          "text": "『グッドフェローズ』のコパカバーナへの入口は、部屋への社会的な下降になるFollowです。ホテルではなく経路を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "横からのTracking ShotやSnorriCamとの混同。完全な横顔や固定された顔と流れる世界が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "後方、一定距離、前景の頭、前方に開く空間を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFollow Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "通常は動く人の後ろから経路に合わせて追い、本人と同じように部屋へ入るカメラです。"
+        },
+        {
+          "index": 2,
+          "text": "Follow ShotとTracking Shotの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Trackingは被写体に合わせる移動全体で横からのことも多く、Followは後方の位置、後頭部、前方の世界を指定します。"
+        },
+        {
+          "index": 4,
+          "text": "Follow Shotを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "追跡や入口を後ろから体験する場面に。会話の両方の顔を読む必要がある場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "カメラが [Subject] の後ろを一定距離で追い、後頭部を前景にし、動きを合わせるよう指定。横からの追跡や胸に固定した顔カメラは避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "後方追従の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 9,
+      "alt": "後方追従"
+    }
+  ]
+}

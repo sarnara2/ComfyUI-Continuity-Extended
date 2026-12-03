@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/orbital-presence",
+  "sourceHtmlSha256": "5c5c10b5e12d4d9d8273135c078181e71cf3bb640b36e93ad7a1e17ead020048",
+  "description": "Orbital Presence 将小小的人体悬在行星之上：真空、未经过滤的强烈太阳、深黑与清晰的行星弧线；人物像一颗卫星。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于敬畏、流放或神性幻想：人物故意很小，黑色太空包围，行星占画面下方或背景三分之一；Earth Zoom 从太空抵达地面。"
+        },
+        {
+          "index": 1,
+          "text": "本效果停留在轨道；街景加地球道具无法替代。"
+        },
+        {
+          "index": 2,
+          "text": "不适用于大陆急速逼近脸部或大气包裹人体；头盔可选。"
+        },
+        {
+          "index": 3,
+          "text": "不要 HUD 文字，模型可能生成乱码。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "实现方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24–35mm 宽镜固定，足以读出行星边缘；强太阳、深黑，人体没有大气包裹光。"
+        },
+        {
+          "index": 1,
+          "text": "行星清晰，人物保持很小。"
+        },
+        {
+          "index": 2,
+          "text": "指定人物像卫星一样悬在行星上方，呈现祈祷或威胁般的尺度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于真空中的流放、神性幻想或俯瞰世界的祈祷；不要用作棚拍地球背景或飞向街道的缩放。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "相似技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Earth Zoom 从轨道快速到达脸部；Orbital Presence 留在轨道。"
+        },
+        {
+          "index": 1,
+          "text": "Aerial 仍有空气和镜头下的地面；这里是真空、行星弧线和没有大气包裹光的人体。"
+        },
+        {
+          "index": 2,
+          "text": "Earth Zoom：从行星开始。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial：让地点比人物更大。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon：古代与宿命。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Earth Zoom"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的运用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Gravity 将人体置于强太阳下的行星边缘；Ad Astra 将人在黑色太空中悬于世界之上。"
+        },
+        {
+          "index": 1,
+          "text": "人物故意很小；借鉴尺度，不复制太空行走画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见错误与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误区是棚拍地球背景或 Earth Zoom；人体过大且被空气光包裹是信号。"
+        },
+        {
+          "index": 1,
+          "text": "使用真空、强太阳、小人体和可信的行星弧线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Orbital Presence 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "人体像卫星一样悬在行星上方，强太阳与真空制造尺度；这不是缩放。"
+        },
+        {
+          "index": 2,
+          "text": "与 Earth Zoom 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "Earth Zoom 从行星飞向街道或脸部；本效果留在轨道。"
+        },
+        {
+          "index": 4,
+          "text": "何时使用？"
+        },
+        {
+          "index": 5,
+          "text": "用于敬畏、流放和神性幻想；不用于街景或棚拍地球仪。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频描述？"
+        },
+        {
+          "index": 7,
+          "text": "指定小人物、行星边缘、强太阳与真空；不要 HUD 或人体周围的大气光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Orbital Presence 随时间变化的画面"
+    },
+    {
+      "index": 3,
+      "alt": "Earth Zoom"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "Orbital Presence"
+    }
+  ]
+}

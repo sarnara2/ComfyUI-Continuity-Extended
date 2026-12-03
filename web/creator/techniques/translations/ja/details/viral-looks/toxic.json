@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/toxic",
+  "sourceHtmlSha256": "7439207347ccd40345c82d500218df491089a7d0a31183bd53a3f31891dd2e0b",
+  "description": "Toxicは空気を汚染物として描きます。病的な緑、黄色いもや、逆光に浮かぶ煙で危険な空気を表現し、粒子のない青緑の色調だけでは毒になりません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "地獄や工業地帯、有毒都市の風刺に。濡れた地面、必要なら記号ではなく物としてのドラム缶、そこにいる人物を描きます。大気が汚染そのものです。"
+        },
+        {
+          "index": 1,
+          "text": "牧歌的なピクニックには向かず、単に画面を緑に染めるだけでは不十分です。"
+        },
+        {
+          "index": 2,
+          "text": "空気を物質として見せます。バイオハザードの文字は入れません。"
+        },
+        {
+          "index": 3,
+          "text": "モデルは文字を崩しやすいためです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の高さかやや低い位置、35mm、固定カメラ。煙を逆光で照らし、毒を見えるようにします。"
+        },
+        {
+          "index": 1,
+          "text": "酸性の緑と黄、濡れた地面、人物を指定します。例: Toxic air around [Subject], sick greens, yellow haze, poison you can see."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "工業地獄、汚染都市の風刺や危険な場面に。牧歌的なピクニックや緑のLUTだけでは使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fogは通常白や灰色の空気中の水滴。Particlesは化学的な意味を持たない小片です。"
+        },
+        {
+          "index": 1,
+          "text": "Toxicは病的な色と煙で、逆光によって空気を物質にします。毒が見えなければ単なる色調です。"
+        },
+        {
+          "index": 2,
+          "text": "Fog\n地形を隠し、見せる瞬間を遅らせます。"
+        },
+        {
+          "index": 3,
+          "text": "Particles\n数えられるような空気中の粒子。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fog"
+        },
+        {
+          "index": 1,
+          "alt": "Particles"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『チェルノブイリ』は空気をほとんど見えるほどの危険として扱います。コミックの毒々しい液体も、人を殺しうる天候という近い表現です。"
+        },
+        {
+          "index": 1,
+          "text": "ロゴではなく汚染の表現を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "煙のない青緑や緑の色調、危険アイコンに頼ること。空気がきれいなのが失敗の目印です。"
+        },
+        {
+          "index": 1,
+          "text": "見える毒、逆光、病的な緑と黄、その中の人物を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のToxicとは？"
+        },
+        {
+          "index": 1,
+          "text": "病的な緑、黄色いもや、見える煙からなる化学的な天候。空気自体が危険で、緑のLUTだけでは足りません。"
+        },
+        {
+          "index": 2,
+          "text": "ToxicとFogの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Fogは通常無色の水滴。Toxicは病的な色と見える煙を伴う汚染です。白く無害な空気ならFogです。"
+        },
+        {
+          "index": 4,
+          "text": "Toxicを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "工業地帯、地獄、汚染都市に。ピクニックや澄んだ空気への色調処理には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "煙を逆光にして Toxic air around [Subject], sick greens, yellow haze, poison you can see. と指定。危険標識の文字を避け、人物は判別できるようにします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Toxicの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Fog"
+    },
+    {
+      "index": 4,
+      "alt": "Particles"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "有毒な空気"
+    }
+  ]
+}

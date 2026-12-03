@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/timelapse-landscape",
+  "sourceHtmlSha256": "7996b51855bb34f58ec154d4173ea1dfdca43ca75f48fa707df6e491c126e9bd",
+  "description": "場所の光と天候を間隔撮影し、雲や影の数時間の変化を数秒にする表現です。地形が主題で、人物は尺度を示します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空、砂漠、街、何度もの太陽を受ける尾根が物語の場合に使います。カメラは固定するか太陽の経路を妨げないようゆっくり動きます。"
+        },
+        {
+          "index": 1,
+          "text": "建物や岩は固いまま、雲が動きます。"
+        },
+        {
+          "index": 2,
+          "text": "衣装の変化、静かな人物の周囲の群衆、演技の加速とは異なります。カメラが街を段階的に移動するならHyperlapseです。"
+        },
+        {
+          "index": 3,
+          "text": "太陽が止まったまま車の光だけが流れても一日の風景にはなりません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雲、影、星など過程に合わせた撮影間隔を選び、固定または制御したパンを使います。"
+        },
+        {
+          "index": 1,
+          "text": "昼から夜では露出を調整し、太陽の軌道を連続させます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: Timelapse landscape around [Subject] or their place, clouds and shadows sweeping, hours in seconds."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "尾根、広場、城の上で一日が変わる様子に。空が静止したままの群衆の表現にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Time-Lapseを天候と地形に向けたものです。Aerialは高い視点であり撮影間隔ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "Hyperlapseは空間を移動し、Timelapse Humanは人々を速くします。"
+        },
+        {
+          "index": 2,
+          "text": "Fast Motionは連続撮影を加速します。"
+        },
+        {
+          "index": 3,
+          "text": "Time-Lapse\n天候や朝への変化を見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Aerial\n人物より大きな世界を開く。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "BarakaやKoyaanisqatsiは雲、影、街の動きを人間以外の速度で示します。"
+        },
+        {
+          "index": 1,
+          "text": "静止画像でも一日の段階を示し、山を変形させません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fast MotionやTimelapse Humanとは異なります。太陽が止まり人だけ速い、山が溶ける場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "数時間を数秒にし、影を動かし、地形を固く保ち、カメラを固定または計画して動かします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTimelapse Landscapeとは？"
+        },
+        {
+          "index": 1,
+          "text": "場所を間隔撮影し、天候、影、太陽の長時間の変化を短く見せる技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Time-Lapseとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Time-Lapseは方法全般、Timelapse Landscapeは地形と天候を主題にします。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "安定した場所の雲、影、夜から朝への変化が主題の場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "数時間を数秒にし、雲と影を動かし、地形を固く保つよう指定します。太陽も動かします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "風景のタイムラプスの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Timelapse Landscape"
+    }
+  ]
+}

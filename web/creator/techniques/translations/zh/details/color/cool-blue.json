@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/cool-blue",
+  "sourceHtmlSha256": "fb624bd0d23e976068e18c8f23bfec2756c512b2ae3c04cb80fbedd0fea72880",
+  "description": "Cool Blue 将阴影及常见的中间调推向钢色、青色或月光蓝；若保留暖色，通常留给一个实景灯或故事想要保护的面孔。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "冷酷机构、夜晚或疏离属于此类别：医院、中情局办公室或黎明前街道的空气没有蜂蜜色。"
+        },
+        {
+          "index": 1,
+          "text": "皮肤偏瓷白或灰粉；允许一盏钨丝台灯时，它成为唯一暖炉。"
+        },
+        {
+          "index": 2,
+          "text": "如果需要用欠曝日光假扮夜景，应选 Day for Night，这是一种拍摄技巧，不只是蓝色 LUT。"
+        },
+        {
+          "index": 3,
+          "text": "需要暗布景上塑形月光主光应选 Moonlight Gel；真正需要暖肤色与青空气的互补分离则选 Teal and Orange，而非整体钢色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "白平衡或调色让中间调和阴影偏冷；场景需要一个暖炉时保留或隔离暖实景灯。"
+        },
+        {
+          "index": 1,
+          "text": "皮肤仍应可辨；除非有意表现病态，否则整脸青色过度。夜窗和荧光室内可提供基础。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Cool blue grade on [Subject], steel shadows, hospital or moonlight, warmth reserved for one practical if any."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合冷酷机构、夜晚或疏离，如凌晨五点玻璃塔中的律师、诊所走廊；不要与 Day for Night 混同，也不要把所有浪漫室内都染成钢色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blue Hour 是真实暮光拍摄窗口；Day for Night 把日光处理成夜景。"
+        },
+        {
+          "index": 1,
+          "text": "Moonlight Gel 是现场冷主光；Warm Amber 是相反的整体暖调。"
+        },
+        {
+          "index": 2,
+          "text": "Teal and Orange 刻意保留暖肤色。"
+        },
+        {
+          "index": 3,
+          "text": "Blue Hour\n白天已逝，但天空仍有光。"
+        },
+        {
+          "index": 4,
+          "text": "Day for Night\n不能等待夜晚，或夜景仍需显示地形。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blue Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Day for Night"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《谍影重重3》让办公室、街道和车站保持钢绿蓝色，使机构始终冰冷；《迈克尔·克莱顿》用冷企业与夜间色相对比少量暖家庭场景。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴克制暖色的语言，不复制静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是肤色保持暖的 Teal and Orange，或高太阳硬阴影的 Day for Night：青背景配桃色脸，或明显白天天空结构。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：整体偏冷、最多保留一个暖实景灯，不出现正午太阳线索。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cool Blue 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "整体冷色调色：阴影与中间调偏钢色、青色或月光蓝；暖色稀少，通常限制在指定实景灯。"
+        },
+        {
+          "index": 2,
+          "text": "Cool Blue 与 Teal and Orange 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orange 有意保护暖肤色并让其余偏青；Cool Blue 让整个世界变冷，包括面孔，除非保留一盏暖灯。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Cool Blue？"
+        },
+        {
+          "index": 5,
+          "text": "适合机构、夜晚或疏离；需要互补色冲击、现场月光塑形或日拍夜效果时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cool Blue 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Cool blue grade on [Subject], steel shadows, hospital or moonlight, warmth reserved for one practical if any. 禁止桃色与青色互补分离及明显白天太阳。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cool Blue 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Blue Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Day for Night"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Cool Blue"
+    }
+  ]
+}

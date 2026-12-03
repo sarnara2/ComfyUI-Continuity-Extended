@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/comic",
+  "sourceHtmlSha256": "6131549d9797821bf69fde8910083e821c7b5ba8a084f7db6f4ccab196275813",
+  "description": "Comic 将真人摄影画面赋予漫画印刷效果：硬墨线、阴影半色调和有限色块，同时保留真实镜头与身体。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "起源故事、笑点或印刷感城市：人物仍占据空间，印刷规则叠加于照片，并保持单一照明方向。"
+        },
+        {
+          "index": 1,
+          "text": "不要使用对话气泡；模型常无法正确生成文字。"
+        },
+        {
+          "index": 2,
+          "text": "墨线适度且脸保留真人质感时可保留对话；需要纪实皮肤或完整 Animation 时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "没有摄影颗粒或泛光时，画面更像绘制静图而非真人摄影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定眼平 35mm 或 50mm 镜头，使用单一硬光或半柔硬主光，让轮廓有方向。"
+        },
+        {
+          "index": 1,
+          "text": "要求墨线、阴影半色调、有限色块，同时脸仍像照片。"
+        },
+        {
+          "index": 2,
+          "text": "不要气泡。提示词：Comic-book treatment of [Subject], inked edges, halftone, panel energy, a page that moves."
+        },
+        {
+          "index": 3,
+          "text": "视频保持印刷质感，让身体完成一个小动作。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合笑点、起源或印刷感城市；低声细语的写实戏剧不宜套卡通滤镜，也不要加气泡。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Animation 整幅图像均为绘制；Comic 保留真人摄影结构并加印刷效果。"
+        },
+        {
+          "index": 1,
+          "text": "Typography 以文字为主体；Flash Comic 在类似墨线上加入频闪。"
+        },
+        {
+          "index": 2,
+          "text": "Two Color 具有更严格的双色预算。"
+        },
+        {
+          "index": 3,
+          "text": "Animation\n世界被构建而非捕获。"
+        },
+        {
+          "index": 4,
+          "text": "Typography\n文字存在于镜头世界中。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Animation"
+        },
+        {
+          "index": 1,
+          "alt": "Typography"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《至尊神探》以局部色彩和浓妆赋予真人面孔印刷规则；《蜘蛛侠：平行宇宙》是动画，可借鉴调色语言。"
+        },
+        {
+          "index": 1,
+          "text": "静帧应具有可印刷感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "过度处理成没有镜头感的卡通，或与 Ink Riot 和油画堆叠；缺少摄影颗粒与单一光向是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "保持单一光向、阴影半色调和照片般的脸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Comic 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "真人摄影画面具有墨线、半色调和有限色彩，身体仍像被镜头拍摄，而非漫画书扫描。"
+        },
+        {
+          "index": 2,
+          "text": "Comic 与 Animation 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Animation 整幅图像被绘制；Comic 保留摄影结构并加入墨线与半色调。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Comic？"
+        },
+        {
+          "index": 5,
+          "text": "起源、笑点或印刷感城市；需要普通纪实皮肤时不适合，避免气泡。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Comic 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定主体、镜头和单一主光，再写 Comic-book treatment of [Subject], inked edges, halftone, panel energy, a page that moves；禁止气泡并保留摄影感脸部。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Comic 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Animation"
+    },
+    {
+      "index": 4,
+      "alt": "Typography"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Comic"
+    }
+  ]
+}

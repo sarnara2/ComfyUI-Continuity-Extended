@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/spherical",
+  "sourceHtmlSha256": "63729aa929ff96106ecf34495662b50796bc437d6da07717cdc5c5faf7feb668",
+  "description": "Spherical 镜头使用旋转对称光学元件，不进行变形宽银幕挤压，拍摄时已是显示比例。圆形光圈形成圆形散景，边缘除普通广角拉伸外保持直线。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "这是现代拍摄的常见基准：选择焦距和机位，镜头不会将灯光变成椭圆或把车灯拉成横线。"
+        },
+        {
+          "index": 1,
+          "text": "无需同时管理挤压、还原和柱面像差，更容易控制清晰度；只有当那些像差本身是重点时才不适合。"
+        },
+        {
+          "index": 2,
+          "text": "需要椭圆高光和水平眩光应选 Anamorphic。仍可通过裁切或大传感器获得宽画幅。"
+        },
+        {
+          "index": 3,
+          "text": "这只是球面镜头的画幅比例，并非变形转换。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择球面定焦或变焦及机位；透视仍由摄影机位置决定，24 毫米与 85 毫米球面镜头并不相同。"
+        },
+        {
+          "index": 1,
+          "text": "散景形状重要时注意光圈：圆形光圈产生圆形高光，多叶片光圈产生多边形；后期不需去挤压。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Spherical prime on [Subject], round bokeh, rectilinear edges, clean modern capture, no anamorphic streak."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合优先考虑控制和清晰度的普通覆盖、视觉特效底片，以及需干净拼接或跟踪的镜头。不要因为加了黑边就将球面影像称为变形宽银幕。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Anamorphic 会挤压并常形成椭圆；50mm Normal 是常用球面拍摄的焦距。"
+        },
+        {
+          "index": 1,
+          "text": "Vintage Cine Glass 可以是带旧镀膜的球面镜头；复古不等于挤压。Fisheye 可为曲线投影球面镜头或专门投影，也不是变形镜头。"
+        },
+        {
+          "index": 2,
+          "text": "Anamorphic\n让画面宣告电影感。"
+        },
+        {
+          "index": 3,
+          "text": "50mm Normal\n不让镜头过度表达立场。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Anamorphic"
+        },
+        {
+          "index": 2,
+          "alt": "50mm Normal"
+        },
+        {
+          "index": 3,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "多数现代数字电影默认使用球面镜头，除非制作方另有说明：圆形灯光、没有拍摄镜头产生的水平条纹，几何符合定焦视场。"
+        },
+        {
+          "index": 1,
+          "text": "外观来自机位与焦距，不是眩光素材包。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是在圆形散景画面上贴 Anamorphic 效果：黑边、圆灯和随机横线并存。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：圆形散景、无挤压、直线边缘并指定球面焦距。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Spherical 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "旋转对称球面光学以未挤压比例拍摄；圆光圈下高光保持圆形，不需要变形宽银幕去挤压。"
+        },
+        {
+          "index": 2,
+          "text": "Spherical 与 Anamorphic 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Spherical 无挤压，通常有圆形散景和直线视场；Anamorphic 拍摄时挤压、散景椭圆，常有方向性眩光。裁切球面画面为宽屏并不使其变成 Anamorphic。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Spherical？"
+        },
+        {
+          "index": 5,
+          "text": "需要控制、清晰度或干净底片时可作为默认镜头；只有变形像差本身是重点时才无需它。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Spherical 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Spherical prime on [Subject], round bokeh, rectilinear edges, clean modern capture, no anamorphic streak. 添加真实焦距，禁止椭圆散景与水平眩光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Spherical 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Anamorphic"
+    },
+    {
+      "index": 3,
+      "alt": "50mm Normal"
+    },
+    {
+      "index": 4,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 5,
+      "alt": "Spherical"
+    }
+  ]
+}

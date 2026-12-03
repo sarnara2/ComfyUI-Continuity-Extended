@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/datamosh",
+  "sourceHtmlSha256": "3d3ac2127bd8f8e0a1c5d7e2bef88364f6983372b04f4d749248446f014238b7",
+  "description": "キーフレームを除去・破損させ、フレーム間予測によって前の画像が次の画像へ流れ込む、意図的な映像コーデックの破綻です。レンズの誤差ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Iフレームが届かず、有効な画像がないままPフレームが動きを記述し続けます。"
+        },
+        {
+          "index": 1,
+          "text": "口が壁に伸び、時間上はカットされても画素は前の画像を残します。"
+        },
+        {
+          "index": 2,
+          "text": "ファイル自体を壊す表現です。音楽映像、壊れた記憶、放送障害に使います。"
+        },
+        {
+          "index": 3,
+          "text": "残像は無作為なRGBずれではなく動きベクトルに従います。画像全体の反復、色収差、長いシャッターの残像とは異なります。"
+        },
+        {
+          "index": 4,
+          "text": "シャッターの開放による尾は写真、コーデックの誤予測による尾はDatamoshです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "フレーム間圧縮でエンコードし、Iフレームを除去または反復して予測フレームを残します。時間的でブロック状の残留が生じます。"
+        },
+        {
+          "index": 1,
+          "text": "プロンプト: inter-frame collapse, faces smearing into the next GOP, codec wreckage, not RGB split, not film smear."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔から都市へカットした際、前の顔の画素が動きベクトルに引かれて街に流れます。同じフレームの反復や赤とシアンの縁はDatamoshではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Stutter / Stop-Stutterは完成したフレームを反復し、Datamoshはフレーム間の画像を破壊します。"
+        },
+        {
+          "index": 1,
+          "text": "Altered Stateは主観的な知覚、Chromatic Aberrationは光学的な色ずれです。"
+        },
+        {
+          "index": 2,
+          "text": "Datamoshはコーデックの破綻であり一般的なノイズではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Stutter / Stop-Stutter\n意識が飛ぶ。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        },
+        {
+          "index": 5,
+          "text": "Anamorphic Flare\n夜の灯りがレンズに筋を描く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Stutter / Stop-Stutter"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ChairliftのEvident UtensilはGOPの破綻を映像にした有名な音楽作品です。他の音楽映像も同様のフレーム間の流れを使います。"
+        },
+        {
+          "index": 1,
+          "text": "長編映画では通常の映像を壊すため長く保持することは少ない手法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "フレームの反復、シャッターの残像、RGB分離とは異なります。きれいなフレームの繰り返し、光学的なぼけ、三色のコピーは違います。"
+        },
+        {
+          "index": 1,
+          "text": "カットを越えるブロック状の流れ、前の画像の残留、新しいIフレームの欠如を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDatamoshとは？"
+        },
+        {
+          "index": 1,
+          "text": "新しいキーフレームがない状態で動きベクトルが前の画像を次へ流し込む、意図的な映像圧縮の破綻です。"
+        },
+        {
+          "index": 2,
+          "text": "Stutterとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Stutterは完成したフレームを反復し、Datamoshは予測フレームによって画像を崩します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "音楽映像や壊れた映像など、ファイルの故障自体が主題の場合に。光学的な残像や単純なカットの代わりにはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "フレーム間の破綻、GOPの流れ、カットを越える画素の残留を指定し、シャッターぼけやRGB分離を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "データモッシュの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Stutter / Stop-Stutter"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Datamosh"
+    }
+  ]
+}

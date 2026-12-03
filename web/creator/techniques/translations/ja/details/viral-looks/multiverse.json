@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/multiverse",
+  "sourceHtmlSha256": "a319271d6c570d6a027c7a0aea564aa19b6e9f8b014835f98e13591ec74e80b1",
+  "description": "Multiverseは同じ人物を異なる部屋、色調、衣装の並行世界に同時に置きます。各バージョンを区別できなければならず、混ざった二重露光ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "選択、後悔、コミカルな過剰表現に。二つか三つの世界を一画面に置き、別人にならないよう同一人物の顔を維持します。建築は変化をつけて繰り返せます。"
+        },
+        {
+          "index": 1,
+          "text": "それぞれの分身には幽霊ではなく世界があります。一つの誠実な場面には分身は不要です。"
+        },
+        {
+          "index": 2,
+          "text": "世界を説明できない場合や失敗に代償がない場合には不適切。複雑さは間違った扉の代償を考える代わりにはなりません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "二、三の異なる場面を収める固定画面を作ります。分割した建築、重ねた部屋、反復する廊下など。同じ顔に違う衣装と色調を与え、顔の特徴は混ぜません。"
+        },
+        {
+          "index": 1,
+          "text": "入場と退出の合図を決めます。例: Multiverse split of [Subject], many versions, many grades, the same person in parallel rooms."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "分岐する選択、別の人生を見せる後悔、自己のコミカルな過剰表現に。一つの部屋の素直な場面には不要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Duplicationは世界を持たない分身。Split Screenは異なるものを分ける画面分割の規則です。"
+        },
+        {
+          "index": 1,
+          "text": "Multiverseは異なる色調と部屋、同じ人物が必要。世界を説明できなければ幽霊です。"
+        },
+        {
+          "index": 2,
+          "text": "Duplication\n一人は一つの自己とは限りません。"
+        },
+        {
+          "index": 3,
+          "text": "Split Screen\n二つの部屋、一つの瞬間。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Duplication"
+        },
+        {
+          "index": 2,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『エブリシング・エブリウェア・オール・アット・ワンス』は衣装と色調で人生を並べ、『ドクター・ストレンジ』は並行する部屋を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "『インセプション』『イグジステンズ』『パプリカ』は規則を入れ子にして出口さえ偽物にします。借りるのは並行世界の原理です。"
+        },
+        {
+          "index": 2,
+          "text": "Inception 2010\n強奪が入れ子の夢の階層で進みます。"
+        },
+        {
+          "index": 3,
+          "text": "eXistenZ 1999\nゲームと現実の境界が曖昧になります。"
+        },
+        {
+          "index": 4,
+          "text": "Paprika 2006\n夢と現実の空間が繰り返し交差します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "混ざり合う二重露光や別人のような分身。混合した顔と説明できない世界が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "区別できるバージョン、同一人物の維持、間違った扉の代償を示します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMultiverseとは？"
+        },
+        {
+          "index": 1,
+          "text": "同じ人物を別々の部屋、色調、衣装で同時に見せる並行世界の表現。各分身は世界を持ち、混ざってはいけません。"
+        },
+        {
+          "index": 2,
+          "text": "MultiverseとSplit Screenの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Split Screenは二つの動作を見せる画面分割。Multiverseは同一人物の並行人生と異なる世界という内容の規則です。画面分割は使えますが、それだけでは成立しません。"
+        },
+        {
+          "index": 4,
+          "text": "Multiverseを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "選択、後悔、コミカルな過剰表現に。一つの素直な場面や失敗の代償がない謎には不要です。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "同じ人物を保ち Multiverse split of [Subject], many versions, many grades, the same person in parallel rooms. と指定。区別できる二、三の世界を決め、顔を混ぜません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "並行世界の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Duplication"
+    },
+    {
+      "index": 5,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "並行世界"
+    }
+  ]
+}

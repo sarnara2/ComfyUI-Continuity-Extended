@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/choker",
+  "sourceHtmlSha256": "8030d4ab45ec7ab686572b7bf8af2e3f5cede236deed6e5537e6ce5120a1f705",
+  "description": "Choker ShotはBig Close-Up（BCU）とも呼ばれ、生え際から顎まで顔を極端に大きく捉えるショットです。頭の端が切れることも多く、肩と背景はほぼ入りません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物を自分の顔の中に閉じ込めます。身振りの余地も、隠れる襟も、画面の角に残る部屋もありません。"
+        },
+        {
+          "index": 1,
+          "text": "感情は目、口、その周囲の小さな筋肉に現れます。喉を鳴らす動き、肩、胸の手が必要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "一つの特徴の毛穴だけを見せたい場合は、さらに狭い部分の画が適しています。告白、崩壊、逃げ場のない視線に使い、証明写真のようになる前に切り替えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "上端を生え際、下端を顎に置き、耳は切れることも多いです。"
+        },
+        {
+          "index": 1,
+          "text": "頭上の余白はほぼありません。肖像距離で75〜100mm程度を使うと顔の膨張を抑えられ、近距離の広角では頭が歪みます。"
+        },
+        {
+          "index": 2,
+          "text": "力関係を角度で変える意図がなければ目線の高さにし、手前の目にピントを合わせます。"
+        },
+        {
+          "index": 3,
+          "text": "汗を見せる硬い光も、演技を際立たせる柔らかい光も使えます。プロンプト例：[Subject]のChoker Shot、生え際から顎、背景はほぼなし。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ささやく告白や、逃げ場のない視線など、感情を隠せない場面に使います。上半身の表現が必要な場合や、顔全体ではなく目や口の一部だけが重要な場合には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Extreme Close-Upは顔より狭く、一つの特徴を見せます。Close-Upは肩の上部と頭の周囲に少し余白を残します。"
+        },
+        {
+          "index": 1,
+          "text": "Choker ShotまたはBCUはその中間で、身体を入れず顔全体を見せます。BCUとECUを同義として扱いません。"
+        },
+        {
+          "index": 2,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up\n微表情を読み、重要な台詞を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Medium Close-Up\n身体表現を失わず会話を見せます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 2,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 3,
+          "alt": "Medium Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『仮面／ペルソナ』は顔が画面全体を占め、互いの同一性を交換するように見せます。『ブラック・スワン』は演技から逃げる舞台裏がなくなる近さを使います。"
+        },
+        {
+          "index": 1,
+          "text": "似た人物を作る指示ではなく、圧迫感の表現として参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは目だけのExtreme Close-Upや、肩が残るClose-Upです。顎のない断片、または襟と頭上の余白が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "生え際と顎を画面の境界にし、顎より下を入れません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるChoker Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "Big Close-Up（BCU）とも呼ばれる、生え際から顎までの非常に狭い顔の画です。肩と背景はほぼなく、一つの特徴だけを映すExtreme Close-Upとは異なります。"
+        },
+        {
+          "index": 2,
+          "text": "Choker ShotとClose-Upの違い"
+        },
+        {
+          "index": 3,
+          "text": "Close-Upは頭と肩の上部、少しの余白を残します。Choker Shotは生え際と顎で切り、顔全体が主役です。鎖骨や襟が見えればClose-Upです。"
+        },
+        {
+          "index": 4,
+          "text": "Choker Shotはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "告白、恐怖、視線そのものが場面になるときです。普通の会話や顔全体でなく一つの特徴だけが重要な場合には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でChoker Shotを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]のChoker Shot、生え際から顎、背景はほぼなし、と指定し、肩を含めません。動画では頷いても胸や空が入らないよう画角を保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Choker Shotの例"
+    },
+    {
+      "index": 1,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 3,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 4,
+      "alt": "Medium Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Choker Shot（BCU）"
+    }
+  ]
+}

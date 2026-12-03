@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/voyeur",
+  "sourceHtmlSha256": "66a49f80773e0284d24253b1bf4bc15f477609dba2bca758241251e0ed19a0cc",
+  "description": "보이어 구도는 나뭇잎, 유리, 격자 또는 먼 창문 뒤의 숨은 카메라로 관객이 허락 없이 바라보는 느낌을 만든다. 흔히 가려진 가장자리를 쓰지만 핵심은 촬영 구도가 아닌 숨은 관찰자의 위치다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "관객이 허락 없이 침입하는 것이 핵심이다."
+        },
+        {
+          "index": 1,
+          "text": "블라인드 너머의 연인, 광장 건너 대화 또는 밤의 텐트처럼 관객은 숨어 있는 위치를 차지한다. 피사체는 관객에게 자신을 보여 주지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "돌아보면 들키는 상황이다. 허락된 친밀감에는 적합하지 않다."
+        },
+        {
+          "index": 3,
+          "text": "인물이 촬영을 아는 클로즈업은 보이어가 아니다. 대화 상대의 어깨가 가장자리를 가리는 오버숄더도 일반적인 대화 구도다."
+        },
+        {
+          "index": 4,
+          "text": "휘파람, 안뜰이나 텐트 벽 너머의 소리가 제한된 시점과 함께할 수 있다. 기법 자체는 소리가 아닌 숨은 카메라다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "렌즈와 피사체 사이에 실제 가림물을 두고 관찰자가 서 있을 수 있는 위치를 택한다. 먼 얼굴은 유지하면서 잎, 천이나 틈의 가림을 흐릴 수 있도록 조리개를 조절한다."
+        },
+        {
+          "index": 1,
+          "text": "거리를 표현할 때 긴 렌즈를 자주 쓴다. 의도된 원형 가림이 아니라면 엿보는 구멍을 예쁜 화환처럼 중앙에 두지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "숨은 곳에서 [Subject]를 바라보고 가려진 가장자리와 원래 볼 수 없어야 할 시점을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "이웃, 스파이, 사냥꾼 또는 불륜처럼 바라보는 행위가 침입일 때 사용한다. 카메라를 위해 연기하는 장면에 더티한 나뭇잎을 장식으로 붙이지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frame은 가장자리를 가리는 표현이고 Voyeur는 숨어 있는 관찰자의 입장이다."
+        },
+        {
+          "index": 1,
+          "text": "군중 안의 파티는 숨지 않아도 더티할 수 있다. Over-the-Shoulder Coverage는 알려진 청자의 대화 구도다."
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frame의 창문은 허락된 시점일 수 있다. Windows는 여러 삶을 쌓는다."
+        },
+        {
+          "index": 3,
+          "text": "Voyeur는 하나의 숨은 위치를 고르고 POV는 인물이 된 시선이다."
+        },
+        {
+          "index": 4,
+          "text": "Voyeur는 관객이 원래 그곳에 있어서는 안 되는 느낌을 만든다."
+        },
+        {
+          "index": 5,
+          "text": "Dirty Frame\n원래 볼 수 없어야 할 장면을 보는 느낌."
+        },
+        {
+          "index": 6,
+          "text": "Over-the-Shoulder Coverage\n공간 연결을 유지하는 기본 대화 구도."
+        },
+        {
+          "index": 7,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dirty Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Over-the-Shoulder Coverage"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rear Window는 안뜰 건너를 바라보는 행동을 줄거리로 만든다. The Conversation은 기록하고 관찰하며 사생활이 무너지는 상황을 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "Caché는 멀고 허락되지 않은 화면을 유지해 카메라 자체가 침입자가 되게 한다. M과 The Blair Witch Project는 제한된 시야 밖의 존재를 소리로 암시한다."
+        },
+        {
+          "index": 2,
+          "text": "나뭇잎 장식보다 침입하는 시선의 표현 방식을 참고한다."
+        },
+        {
+          "index": 3,
+          "text": "M 1931\n살인자의 휘파람이 보이지 않는 존재를 알린다."
+        },
+        {
+          "index": 4,
+          "text": "The Blair Witch Project 1999\n밤의 소리가 텐트와 카메라 시야 밖의 움직임을 암시한다."
+        },
+        {
+          "index": 5,
+          "text": "The Usual Suspects 1995\n마지막 세부가 앞서 전달된 이야기의 의미를 흔든다."
+        },
+        {
+          "index": 6,
+          "text": "Fight Club 1999\n뒤의 정보가 이전 관계의 의미를 바꾼다."
+        },
+        {
+          "index": 7,
+          "text": "The Sixth Sense 1999\n결말이 앞선 장면에 대한 관객의 이해를 바꾼다."
+        },
+        {
+          "index": 8,
+          "text": "Rear Window 1954\nJeff의 물리적 위치가 안뜰에 대해 알 수 있는 것을 제한한다."
+        },
+        {
+          "index": 9,
+          "text": "Alien 1979\n생물과 우주선 공간이 선택적으로 드러난다."
+        },
+        {
+          "index": 10,
+          "text": "Jaws 1975\n상어를 완전히 보여 주기보다 효과와 반응으로 자주 암시한다."
+        },
+        {
+          "index": 11,
+          "text": "Touch of Evil 1958\n관객은 일상적인 거리 행동보다 먼저 폭탄을 본다."
+        },
+        {
+          "index": 12,
+          "text": "Rope 1948\n손님들은 모르지만 관객은 숨겨진 시신의 위치를 안다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "피사체가 볼 수 있는 예쁜 Dirty Frame이나 장면 상대의 오버숄더가 될 수 있다. 렌즈와 눈이 마주치거나 숨은 위치가 단순한 비네트인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "실제 가림물과 그럴듯한 은신처를 두고 피사체가 관객에게 자신을 제시하지 않게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Voyeur란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라가 숨은 곳에서 관찰해 관객이 침입하는 느낌을 만드는 시점입니다. 가려진 가장자리나 거리, 작은 틈이 자주 따르며 피사체는 시점을 허락하지 않습니다."
+        },
+        {
+          "index": 2,
+          "text": "Voyeur와 Dirty Frame의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frame은 물체가 가장자리를 차지하는 구도입니다. Voyeur는 숨은 채 바라보는 이유와 위치입니다. 혼잡한 거리는 숨어 있지 않아도 더티할 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Voyeur는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "이웃, 스파이, 사냥꾼 또는 비밀스러운 만남처럼 바라보는 것이 침입일 때 사용합니다. 카메라를 위한 연기의 기본 장식으로 쓰지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Voyeur를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]가 모르는 상태에서 블라인드, 나뭇잎 또는 격자 뒤에 숨은 시점과 가려진 가장자리를 지정하세요. 카메라와 눈을 마주치지 않게 합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Voyeur 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Dirty Frame"
+    },
+    {
+      "index": 5,
+      "alt": "Over-the-Shoulder Coverage"
+    },
+    {
+      "index": 7,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 8,
+      "alt": "Voyeur"
+    }
+  ]
+}

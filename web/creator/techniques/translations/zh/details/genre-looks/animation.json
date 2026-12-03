@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/animation",
+  "sourceHtmlSha256": "e3bee05a363a04427817c69664c00fd8bcee720363479eb74d0d7245ed2e929e",
+  "description": "Animation 以绘画、颜料或分帧 CG 构造光与运动：造型体积、设计主光和图形动作取代摄影曝光；只有主动选择时才模拟镜头物理。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "绘画可以保留动作涂抹，绘制电影可以不遵守 180 度快门。"
+        },
+        {
+          "index": 1,
+          "text": "《蜘蛛侠：平行宇宙》可用分帧动作与半调印刷；《辉夜姬物语》可让炭笔消散。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机是在构造空间中的视点；它不等于离散采样的 Pixel Art 或逐帧移动实体偶人的 Stop Motion。"
+        },
+        {
+          "index": 3,
+          "text": "这些是特定制作方法；Animation 风格强调 2D、3D 或混合形式中的设计光与图形运动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择 2D 体积、图形着色的 CG 或混合形式；主光在设计中决定，除非人为设置实用光源。"
+        },
+        {
+          "index": 1,
+          "text": "动作可用涂抹、停留、分帧或完整 24fps；除非作品需要，不默认真实光追模糊。"
+        },
+        {
+          "index": 2,
+          "text": "提示图形体积、设计光，运动像绘画而非摄影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界应被构造而非拍摄时使用；不要把它当成仍需真实镜头物理的实拍滤镜，也不要默认像素方块或偶人定格。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Animation 是构造的光和运动；Pixel Art 是色板限制的方块采样。"
+        },
+        {
+          "index": 1,
+          "text": "Stop Motion 逐步移动实体；Video Game 是可玩摄影机逻辑，可动画或实拍模拟。"
+        },
+        {
+          "index": 2,
+          "text": "模仿 50mm 真实摄影的 CG 在制作上是动画，却不一定具有此图形风格。"
+        },
+        {
+          "index": 3,
+          "text": "Pixel Art\n世界由图块组成。"
+        },
+        {
+          "index": 4,
+          "text": "Stop Motion\n运动应显得被制作出来。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pixel Art"
+        },
+        {
+          "index": 1,
+          "alt": "Stop Motion"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《蜘蛛侠：平行宇宙》使用分帧、半调与设计光；《辉夜姬物语》以炭笔和水彩作为摄影语言。"
+        },
+        {
+          "index": 1,
+          "text": "学习语言，而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是得到真实实拍、像素画或定格动画；不需要的 50mm 虚化、粗像素或偶人接缝是信号。"
+        },
+        {
+          "index": 1,
+          "text": "指定图形媒介，将主光设计成颜料或着色器，并选择涂抹或分帧动作。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Animation 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一种构造影像：光和动作由绘画、上色或着色设计，除非主动模拟镜头，否则不是摄影捕获。"
+        },
+        {
+          "index": 2,
+          "text": "Animation 与 Pixel Art 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Pixel Art 将采样和色板锁定为可见方块；Animation 也可以是流动炭笔、赛璐璐或图形 3D。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Animation？"
+        },
+        {
+          "index": 5,
+          "text": "世界不应或不能成为真实摄影场景时；真实镜头、可见像素方块或专门的偶人定格应另选技法。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Animation 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Animated treatment of [Subject], graphic volume, designed light, motion as drawing rather than photography. 指定炭笔、赛璐璐或半调，不默认真实虚化。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Animation 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Pixel Art"
+    },
+    {
+      "index": 2,
+      "alt": "Stop Motion"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Animation"
+    }
+  ]
+}

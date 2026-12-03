@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/neon-practical",
+  "sourceHtmlSha256": "df6fae26aabfec17a13fcd0456cf5a7ef0f621830ccb9b9e64349ed42a95ee25",
+  "description": "Neon Practicalsは画面に見えるネオンや類似の看板を実際の主光や強いアクセントとして使い、人物を管の色で照らす方法です。街の照明器具自体がランプになります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜の街、ホテル、雨の中では看板は単なる装飾ではありません。濡れた舗装が同じ色を反射します。"
+        },
+        {
+          "index": 1,
+          "text": "異なる看板が異なる色を出すため混合光に理由があります。顔は最も近い管から主光を受け、次の管が縁のアクセントになります。"
+        },
+        {
+          "index": 2,
+          "text": "昼のオフィスや画面内に管のないTeal and Orangeのグレードには向きません。ネオンが背景だけにあり白い主光で顔を照らすなら、それはセットの装飾です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "点灯する管を画面内に置き、露出できる距離まで近づけます。細長い光源なので管に沿って比較的柔らかく、横方向には硬く、目や濡れた布に線状の反射を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "マゼンタ、シアン、赤、緑など管の色を混ぜられます。濡れた表面は反射に役立ちます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]をNeon Practicalsで照らす、マゼンタとシアンの看板を実際の主光にし、濡れた表面の反射と混合色で夜の街を表す。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "濡れた街路、モーテルの看板、夜市など、街自体を照明として使うときに使います。白い主光とネオンの背景だけにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Practical Lightingは画面内の照明全般です。Motivated Lightingは看板の色に合わせた隠れた光源を追加できます。"
+        },
+        {
+          "index": 1,
+          "text": "Blue Hourではネオンと冷暖の光が混ざることがあります。Cool BlueとWarm Amberはグレードですが、ネオンは実際の管です。"
+        },
+        {
+          "index": 2,
+          "text": "二つの看板が向かい合えばCross Lightingになります。"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\nセット内の照明で顔を照らします。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        },
+        {
+          "index": 5,
+          "text": "Key Light\n世界の主な光の方向を決めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Key Light"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ブレードランナー』は看板や管を室内と街路の光源として使います。『恋する惑星』は香港のネオンを複数の色で顔に当てます。"
+        },
+        {
+          "index": 1,
+          "text": "『ドライヴ』も濡れた夜の街でマゼンタやシアンの看板を実際の光として使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは白い主光とネオンの玉ボケです。色付きの光の前に中立色の肌があることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "最も近い管を主光にし、顔に複数の色が当たるようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるNeon Practicalsとは？"
+        },
+        {
+          "index": 1,
+          "text": "見えるネオンや類似の看板を被写体への実際の光として使う照明です。管の色が主光や強いアクセントになり、濡れた表面で反射することもあります。"
+        },
+        {
+          "index": 2,
+          "text": "Neon PracticalsとPractical Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lightingは画面内のあらゆる照明器具を含みます。Neon Practicalsはネオンなどの看板が色と明るさを供給する一部です。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicalsはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "夜の街で看板の色を顔に当てたいときです。ネオンが背景の装飾だけなら使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でNeon Practicalsを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "マゼンタとシアンの看板を実際の主光にし、濡れた表面の反射と混合色を指定します。顔に管の色を当て、隠れた白い映画用主光は使いません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Neon Practicalsの例"
+    },
+    {
+      "index": 1,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Key Light"
+    },
+    {
+      "index": 5,
+      "alt": "Neon Practicals"
+    }
+  ]
+}

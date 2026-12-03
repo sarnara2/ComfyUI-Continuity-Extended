@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/over-the-shoulder-frame",
+  "sourceHtmlSha256": "0184d71eff33ef80d681d4d03c163d8e2bbb4f6dcc11263896ed6ec79876905f",
+  "description": "Over-the-Shoulder（OTS）在前景放近处肩膀或头部，保持远处人物面孔清晰；成对反打维持双方的空间关系。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "OTS 是保留空间关系的常用对白覆盖，近景中伙伴仍然存在。"
+        },
+        {
+          "index": 1,
+          "text": "肩膀大小和遮挡可使观察者显得支配、亲密或受困；想让人物仿佛独自一人时用 Clean Single。"
+        },
+        {
+          "index": 2,
+          "text": "两张脸同样清晰完整是 Two-Shot。OTS 是构图选择。"
+        },
+        {
+          "index": 3,
+          "text": "Shot/Reverse Shot 是剪辑模式，两者不是同义词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机置于一人旁边，越过柔焦近肩看清远脸；远者看近者肩膀，不看镜头。"
+        },
+        {
+          "index": 1,
+          "text": "反打匹配前景身体位置、头部大小与视线；两人之间的连线是 180 度轴线。"
+        },
+        {
+          "index": 2,
+          "text": "OTS 覆盖留在轴线同侧；近肩在画面右侧时，远脸朝画面右侧看。"
+        },
+        {
+          "index": 3,
+          "text": "反打交换近远人物，但仍保持轴线同侧，避免双方看似坐在同一侧而非对话。"
+        },
+        {
+          "index": 4,
+          "text": "用焦点与照明保持说话者脸清晰、近处衣服柔焦。提示词：Over-the-shoulder framing of [Subject], near shoulder soft in foreground, the far face sharp, looking toward the near shoulder, 180-line held."
+        },
+        {
+          "index": 5,
+          "text": "不要越过 180 度线；沿两人画轴并保持摄影机同侧。远脸看近肩而非镜头，反打也留在同侧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要对白关系始终物理存在时使用，如餐馆、证词或隔玻璃访谈；反打肩膀大小应匹配，干净单人镜头不是 OTS。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Two-Shot 让双方共同主导；Single 移除前景伙伴，Dirty Single 可只在边缘留下少量身体而无真正肩膀锚点。"
+        },
+        {
+          "index": 1,
+          "text": "Reaction Shot 可拍成 OTS 或 Single；OTS 的含义是近身体局部、远脸为主体。"
+        },
+        {
+          "index": 2,
+          "text": "匹配成对镜头。"
+        },
+        {
+          "index": 3,
+          "text": "Two-Shot\n关系就是镜头。"
+        },
+        {
+          "index": 4,
+          "text": "Single\n孤立人物，即使对方仍在房间中。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Two-Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Single"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《社交网络》以此几何拍冲突和证词；《盗火线》餐馆在双人和更紧镜头间维持共同地理。"
+        },
+        {
+          "index": 1,
+          "text": "《沉默的羔羊》访谈依赖肩膀、玻璃和面孔的关系；《司汤达综合征》以交替视图连接人物和画作。"
+        },
+        {
+          "index": 2,
+          "text": "关系始终留在前景。"
+        },
+        {
+          "index": 3,
+          "text": "《社交网络》（2010）\n对抗性对话及证词覆盖。"
+        },
+        {
+          "index": 4,
+          "text": "《盗火线》（1995）\n餐馆交流使用共同地理和相对覆盖。"
+        },
+        {
+          "index": 5,
+          "text": "《盗火线》（1995）\n汉纳和麦考利的餐馆对话。"
+        },
+        {
+          "index": 6,
+          "text": "《沉默的羔羊》（1991）\n克拉丽丝与莱克特的访谈。"
+        },
+        {
+          "index": 7,
+          "text": "《司汤达综合征》（1996）\n安娜和画作通过交替视图连接。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Heat 1995"
+        },
+        {
+          "index": 1,
+          "alt": "The Silence of the Lambs 1991"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是双脸完整清晰的 Two-Shot 或无肩膀的 Single。"
+        },
+        {
+          "index": 1,
+          "text": "更严重的是破坏 180 度线：远者看镜头或偏离近肩，反打会使人物看似在同侧；保持一柔肩、一清晰脸朝肩、匹配反打及轴线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Over-the-Shoulder 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以前景近肩或头作为锚点，以远处人物为主体；成对 OTS 即使紧拍单脸也保持共同空间。"
+        },
+        {
+          "index": 2,
+          "text": "Over-the-Shoulder 与 Single 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Single 让一个人物主导，没有伙伴占据前景；OTS 以近肩或头维持空间关系。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Over-the-Shoulder？"
+        },
+        {
+          "index": 5,
+          "text": "对白需要关系始终物理存在时；孤立是重点或反打无法匹配时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Over-the-Shoulder 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Over-the-shoulder framing of [Subject], near shoulder soft in foreground, the far face sharp, looking toward the near shoulder. 指定近者、保持 180 度；视频用同侧第二镜头匹配反打。"
+        },
+        {
+          "index": 8,
+          "text": "Over-the-Shoulder 会破坏 180 度规则吗？"
+        },
+        {
+          "index": 9,
+          "text": "不会。正确 OTS 保持摄影机位于两人轴线同侧，远脸看近肩而非镜头；越线会反转画面方向。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Over-the-Shoulder Coverage 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Two-Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Single"
+    },
+    {
+      "index": 6,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 8,
+      "alt": "Heat 1995"
+    },
+    {
+      "index": 9,
+      "alt": "The Silence of the Lambs 1991"
+    },
+    {
+      "index": 10,
+      "alt": "Over-the-Shoulder Coverage (OTS)"
+    }
+  ]
+}

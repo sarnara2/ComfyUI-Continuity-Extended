@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/moonwalk",
+  "sourceHtmlSha256": "0e7e6c8edbcf7cc91a1ba573046a8582b065a348d8b07c17ef60abdaf50714b1",
+  "description": "上体を保ち、片足を滑らせもう一方で押して後方へ移動するダンスです。通常の歩行の逆再生ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ダンス、床に従わない人物、氷のような歩道など歩き方自体が見せ場の場合に使います。濡れた路面や舞台は動きを見やすくします。"
+        },
+        {
+          "index": 1,
+          "text": "コートの裾は歩行のように跳ねず滑りに遅れます。砂利の追跡、悲しみの逆行、玩具のループには不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "Reverse Motionは世界全体を逆にし、Boomerangは往復します。"
+        },
+        {
+          "index": 3,
+          "text": "Double Dollyは人物とカメラを同じ台に置き世界を滑らせます。Moonwalkは足の動きによる錯覚です。"
+        },
+        {
+          "index": 4,
+          "text": "同時に回転や浮遊を加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "上体を起こし、片足を後方へ滑らせ、もう一方で押します。カメラは固定または横に追えます。"
+        },
+        {
+          "index": 1,
+          "text": "床との接触を保ちます。プロンプト: Moonwalk of [Subject], backward glide that reads as forward myth, slide as dance grammar."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "濡れた夜の路面で後ろへ滑るなど、歩き方自体が仕掛けの場合に。普通の歩行の逆再生にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Reverse Motionは街全体も逆になり、Boomerangは同じ動きを往復します。"
+        },
+        {
+          "index": 1,
+          "text": "Double Dollyは人物とカメラを一緒に動かして世界を滑らせます。Moonwalkは足の動きによります。"
+        },
+        {
+          "index": 2,
+          "text": "Infinite Loopは滑りをつなげても歩き方自体ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Double Dolly\n内面を移動として見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Boomerang\n仕草を玩具のように往復する。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Double Dolly"
+        },
+        {
+          "index": 2,
+          "alt": "Boomerang"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "MoonwalkerやMichael Jacksonの音楽映像は滑りの途中を見せます。後の映像も同じ動きを引用します。"
+        },
+        {
+          "index": 1,
+          "text": "Spike LeeのDouble Dollyは似た浮遊感を別の物理的方法で作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "通常の後ろ歩きやReverse Motionとは異なります。歩行の踵の上げ方、腕の振り、上がる雨は違います。"
+        },
+        {
+          "index": 1,
+          "text": "平らな滑り、起きた上体、床との接触、順方向に進む世界を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMoonwalkとは？"
+        },
+        {
+          "index": 1,
+          "text": "身体を滑らせるダンスとしての後方移動です。世界の時間は通常どおり進みます。"
+        },
+        {
+          "index": 2,
+          "text": "Double Dollyとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Double Dollyは人物とカメラを一緒に動かし、Moonwalkは足の滑りで錯覚を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "歩き方を見せ場にし、床を氷のように感じさせたい場合に。滑りが成立しない地形では避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "上体を起こし片足を滑らせる後方移動を指定し、世界は順方向に保ちます。逆再生や浮遊を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ムーンウォークの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Double Dolly"
+    },
+    {
+      "index": 5,
+      "alt": "Boomerang"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Moonwalk"
+    }
+  ]
+}

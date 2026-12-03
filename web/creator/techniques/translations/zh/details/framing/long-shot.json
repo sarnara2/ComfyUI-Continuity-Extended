@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/long-shot",
+  "sourceHtmlSha256": "90d8fc0e880b65b33c6ef8fc31e2376ebaee074b6060ee2d997f7229aa0f8439",
+  "description": "Long Shot 展示完整主体及大范围环境，使人物在地景中显得较小，但仍可辨认；世界大到可以忽略这个人。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Long Shot 把人放在没有他也能继续存在的世界里：仍可认出身体、步行或骑马，但土地、街道或天气占据大部分画面。"
+        },
+        {
+          "index": 1,
+          "text": "表达的是人在世界中，而非人物肖像；需要面孔、枪套或占满画面高度的完整人物时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "人物变成不可辨认的小点则过远；先用此景别定位人物，再切近表现决定。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保持全身可辨，再加入足够建筑或地形，让人物不占满画面高度。可后退使用 24 至 35 毫米，也可从山脊用长焦；景别由裁切决定。"
+        },
+        {
+          "index": 1,
+          "text": "景深应足以读出地点。提示词：Long shot of [Subject] small in a large environment, full figure plus geography."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合展示可能被世界忽略的人：山脊骑手、站台上的外套、广场中的身体；不适合读眼睑或只需头到脚肖像的情形。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Full Body 让人物从头到脚占据较大画面，地点只是边框；Wide Shot 以环境为主，常作为场景地图。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Long Shot 将人物变成小点，让土地成为主体；Long Shot 是全身加环境。"
+        },
+        {
+          "index": 2,
+          "text": "Establishing Shot 是交代何时何地的任务，可以使用此景别。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Long Shot\n尺度就是情绪。"
+        },
+        {
+          "index": 4,
+          "text": "Establishing Shot\n开启场景，交代何时何地。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n让眼睛、嘴或扳机等细节成为场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Establishing Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《阿拉伯的劳伦斯》把骑手置于沙漠，人物仍是可辨身影而土地已十分巨大；《七武士》也将身体置于村庄泥地和田野。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：人可定位、世界巨大，既不是邮票般小点，也不是服装肖像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是人物占满高度的 Full Body，或人物成为小点的 Extreme Long Shot；迹象是时尚目录般人物，或没有可辨人物的风景。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：全身可见、世界占主导、人物仍能认出是人。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Long Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "展示全身及大范围环境，使人在巨大地点中较小但仍可辨；它是景别，不自动等于 Establishing Shot。"
+        },
+        {
+          "index": 2,
+          "text": "Long Shot 与 Wide Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Long Shot 强调人物在世界中的大小：全身加环境；Wide Shot 以环境覆盖为主，让地点说话。两者常重叠。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Long Shot？"
+        },
+        {
+          "index": 5,
+          "text": "用于把人物定位在大到可忽略他的地点；不适合面孔、全身肖像或人物只是小点的风景。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Long Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Long shot of [Subject] small in a large environment, full figure plus geography. 保持身体可辨，不要要求占满画面的全身英雄或不可辨小点。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Long Shot 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Establishing Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 6,
+      "alt": "Long Shot (WS)"
+    }
+  ]
+}

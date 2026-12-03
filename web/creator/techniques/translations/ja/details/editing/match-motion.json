@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "editing/match-motion",
+  "sourceHtmlSha256": "85c5212276abbce88fd195d85510bcb1af02b277d70f180295747e4fd630d983",
+  "description": "Match Motionはカットの前後で動きの方向と速度を連続させ、場所、時間、現実が変わっても一つの動きに乗ってつなぐ編集です。前の動作を次の世界が引き継ぎます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "マットレスへ倒れる動きが草の上への落下になり、プールへの飛び込みがベッドへの突進として完了します。"
+        },
+        {
+          "index": 1,
+          "text": "方向のある動きの中にカットを隠します。身体が連続性を保ち、部屋は変わっても構いません。"
+        },
+        {
+          "index": 2,
+          "text": "夢から街、町を越える追跡、別の時代へ続く踊りなど、不可能な移行に使います。同じ部屋の一つの動作を別カメラで見せるだけならMatch on Actionです。"
+        },
+        {
+          "index": 3,
+          "text": "顔だけが一致し、動作の段階が合わなければ飛躍は隠れません。Whip Panのブレを併用できますが、対応の中心はブレではなく身体の方向と速度です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カット地点で姿勢、画面内の位置、カメラ角度、動く方向、速度を合わせます。二つのショットを一組として、または共通の装置で計画します。"
+        },
+        {
+          "index": 1,
+          "text": "落下、回転、歩行の途中など、分かる段階でカットします。前後の世界は違っても、動きの方向と速度は保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]にMatch Motion、方向と速度が継ぎ目を越えて続き、動きの中でカットする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夢から出る、町を越えて追跡をつなぐ、別の時代へ踊りを続けるときに使います。一つの廊下の通常の切り返しには使いません。"
+        },
+        {
+          "index": 1,
+          "text": "同じ出来事ならMatch on Action、静止した輪郭だけが一致するならGraphic MatchやMatch Cutを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Match on Actionは同じ世界の一つの連続した出来事を二つの視点で見せます。Match Motionは動きが続けば世界を変えられます。"
+        },
+        {
+          "index": 1,
+          "text": "Whip Panはカメラのブレにカットを隠し、Match Motionは被写体の動きにつなぎます。両方を併用できます。Match Cutは静止画でも成立します。"
+        },
+        {
+          "index": 2,
+          "text": "Invisible Cutは遮蔽で継ぎ目を隠し、Match Motionは読める動作の連続を使います。"
+        },
+        {
+          "index": 3,
+          "text": "Match on Action\n動きの中にカットを隠します。"
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan\n場面転換、オチ、急な注意の移動に使います。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n二つの映像を同じ発想でつなぎます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Match on Action"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『卒業』はベンジャミンの動きでプールと寝室をつなぎ、水中で始まった動作を身体が完了させます。『パプリカ』は相容れない夢の空間を身振りでつなぎます。"
+        },
+        {
+          "index": 1,
+          "text": "『ベイビー・ドライバー』は音楽や車の動きに乗って継ぎ目を越えます。『アラビアのロレンス』のマッチから太陽へのカットは主に静止したMatch Cutで、動作の方向を合わせる例とは区別します。"
+        },
+        {
+          "index": 2,
+          "text": "衣装をコピーせず、動きの方向を参考にします。"
+        },
+        {
+          "index": 3,
+          "text": "The Graduate 1967\nベンジャミンの動きがプールと寝室の映像をつなぎます。"
+        },
+        {
+          "index": 4,
+          "text": "Paprika 2006\n夢の切り替えで異なる空間の間に身振りと動きをつなぎます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは同じ部屋のMatch on Actionや二つの静止画のMatch Cutです。歩行がやり直される、速度が変わる、両側で被写体が静止することが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "動作の段階、方向、速度を合わせ、場所は変え、動いている最中にカットします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるMatch Motionとは？"
+        },
+        {
+          "index": 1,
+          "text": "編集の前後で方向と速度を続け、動きに乗って継ぎ目を越えるカットです。場所や現実が変わっても前の動作を次が引き継ぎます。"
+        },
+        {
+          "index": 2,
+          "text": "Match MotionとMatch on Actionの違い"
+        },
+        {
+          "index": 3,
+          "text": "Match on Actionは同じ世界の一つの出来事の中でカメラ変更を隠します。Match Motionは動きの方向を別の場所、時間、夢へ運べます。"
+        },
+        {
+          "index": 4,
+          "text": "Match Motionはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "身体の動きで観客を不可能な世界の変化へ導きたいときです。一つの部屋の通常の切り返しには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でMatch Motionを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "両側で同じ方向と速度を指定し、世界がどう変わるか明記します。例：[Subject]にMatch Motion、方向と速度が継ぎ目を越えて続く。明確なカット、姿勢を一致、モーフィングなし。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Match Motionの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Match on Action"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Match Motion"
+    }
+  ]
+}

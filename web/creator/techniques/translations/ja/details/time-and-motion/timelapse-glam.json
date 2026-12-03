@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/timelapse-glam",
+  "sourceHtmlSha256": "32ba75e5bc79b8b31c8688ddc432e219aaa485f4ffa67919af0e21d56f8ab8c0",
+  "description": "顔と同一性を保ちながら、衣装、髪、メイクが速く変わる準備の過程を間隔撮影する表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "新しい衣装に切り替えるのでなく、スタイリストが集まる作業として変化を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "ハンガーが動き、顔は別人に変形せず同一性を保つ必要があります。"
+        },
+        {
+          "index": 2,
+          "text": "カメラは通常固定し、街ではなく控室の時間を示します。"
+        },
+        {
+          "index": 3,
+          "text": "風景の一日、速い群衆、世界の停止とは異なります。都市の過程ならTime-LapseやTimelapse Landscapeです。"
+        },
+        {
+          "index": 4,
+          "text": "群衆の中の静止した人物ならTimelapse Humanです。頭の位置を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "同一性、視線、カメラを固定し、衣装と髪の変化を読める段階として間隔撮影します。"
+        },
+        {
+          "index": 1,
+          "text": "スタイリストの手はにじんでも顔は保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: Timelapse glam of [Subject], styling swarm, clothes and hair changing while the face holds."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "静かな顔の周囲でスタイリストが衣装を交換し、外見を組み上げる過程に。都市のタイムラプスには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Time-Lapseの専門的な使い方であり、Glamの照明だけではありません。Timelapse Humanは人物の周囲の群衆を速くします。"
+        },
+        {
+          "index": 1,
+          "text": "Timelapse Landscapeは天候を速くし、カットで衣装を変えるMontageは間隔撮影ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Time-Lapse\n天候や朝への変化を見せる。"
+        },
+        {
+          "index": 3,
+          "text": "Glam\n顔を美しく見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Glam"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vogueの変身映像やファッション週間の準備映像が代表例です。音楽映像も固定したスターの周囲の衣装を速く変えます。"
+        },
+        {
+          "index": 1,
+          "text": "長編映画はカットによるモンタージュを使うことが多く、過程自体を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "衣装のMontageや顔のMorphとは異なります。頭が変わる、都市だけが速い場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "顔とカメラを固定し、衣装を間隔で変え、スタイリストの手を動かします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTimelapse Glamとは？"
+        },
+        {
+          "index": 1,
+          "text": "顔の同一性を保ちながら衣装や髪が速く変わる準備の過程を間隔撮影する表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Time-Lapseとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Time-Lapseは方法全般、Timelapse Glamは静かな人物の衣装と髪の変化に限定します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "新しい衣装へのカットではなく、外見が作られる過程自体を見せたい場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "静止した顔、集まるスタイリスト、速く変わる衣装を指定し、同一性を保ちます。顔の変形を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "身支度のタイムラプスの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Glam"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 8,
+      "alt": "Timelapse Glam"
+    }
+  ]
+}

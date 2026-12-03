@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/dutch-roll",
+  "sourceHtmlSha256": "fe3211b513cb85d117139518880384f4c28b84dfa6a908c29f4e41cb576c566c",
+  "description": "Dutch Rollはレンズ軸の周囲でカメラを時間とともに回し、水平な地平を傾いたDutch Angleに変えます。不安が静止した傾きではなく動きとして到来します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "観客が見ている間に世界自体が傾きます。地位、重力、建築が一枚の静止画ではなく時間の中で安定を失います。"
+        },
+        {
+          "index": 1,
+          "text": "Dutch Angleで止められますが、この技法はそこへ至る回転です。傾いた船など床自体が物語の場合や、上方向が失われるまで一周し続ける場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "ゆっくり傾きへ移る動きは回転する廊下ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "通常は固定された節点から光軸の周囲にロールし、意図的に組み合わせない限りパンと上下の首振りは止めます。"
+        },
+        {
+          "index": 1,
+          "text": "分かりやすいDutchで終えるか、人物が落ち着いたら水平へ戻します。レンズ軸をゆっくり回し、水平な地平がDutch Angleへ変わるよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不安を静止画ではなく時間の中で到来させる場面に。例えば水平な街路で熱が出始め、地平がゆっくり傾きます。"
+        },
+        {
+          "index": 1,
+          "text": "到来そのものが目的なら最初から傾けません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Angleは静止した傾き。Camera Rollは重力が任意になるまで続くか回転セットを使います。"
+        },
+        {
+          "index": 1,
+          "text": "Dutch RollはDutchへの、またはDutchからのロール軸上の時間的な移行。地形の傾きと混同しません。"
+        },
+        {
+          "index": 2,
+          "text": "Dutch Angle\n世界が軸から外れます。装飾として使いません。"
+        },
+        {
+          "index": 3,
+          "text": "Camera Roll\n重力が任意になります。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Camera Roll"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『第三の男』はこの動きが到達できる静止した傾きの文法として、軸から外れたウィーンを見せます。『ドゥ・ザ・ライト・シング』は暑い街路にロールや傾きを含む生きたカメラの姿勢を置きます。"
+        },
+        {
+          "index": 1,
+          "text": "傾いたドアの絵葉書ではなく動く地平を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定したDutch Angleや完全なCamera Rollとの混同。初めから静止して傾く、または45度を超えて止まらず回るのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "水平から始め、時間をかけて軸上を回し、選んだ傾きで終えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDutch Rollとは？"
+        },
+        {
+          "index": 1,
+          "text": "レンズ軸の周囲でカメラを時間とともに回し、水平な地平をDutch Angleへ、またはその逆へ変える動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Dutch RollとDutch Angleの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Angleは静止した傾き。Dutch Rollはその傾きを作るか解除する動きです。"
+        },
+        {
+          "index": 4,
+          "text": "Dutch Rollを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "不安を時間とともに到来させる場面に。固定した傾きだけや重力を失う完全な回転には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject] の周囲でカメラがレンズ軸をゆっくり回し、地平が水平からDutch Angleへ変わるよう指定。技法を変えない限りパンや360度回転は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ダッチロールの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dutch Angle"
+    },
+    {
+      "index": 5,
+      "alt": "Camera Roll"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "ダッチロール"
+    }
+  ]
+}

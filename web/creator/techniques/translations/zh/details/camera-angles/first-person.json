@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/first-person",
+  "sourceHtmlSha256": "82ce8b989873e782d2e184331d4d8affef6569f21ab69d038b912250644025e4",
+  "description": "First-Person 让镜头成为角色身体的持续视点：手、呼吸、工具或移动进入画面，而非仅一次不含身体的视觉插镜。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观众在一段时间内成为角色；《湖上艳尸》尝试以此讲侦探故事。"
+        },
+        {
+          "index": 1,
+          "text": "《硬核亨利》将其作为动作身体；《遁入虚无》让意识沿房间移动。"
+        },
+        {
+          "index": 2,
+          "text": "手、方向盘、枪或门边动作表明是人而非隐形观察者；POV 可只是一次不含身体的所见。"
+        },
+        {
+          "index": 3,
+          "text": "First-Person 持续保留身体感；Object POV 则把镜头固定于道具。"
+        },
+        {
+          "index": 4,
+          "text": "SnorriCam 从胸前看脸，是相反的拥有方式。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将摄影机绑定角色头部或上胸，以约 24mm 至 35mm 球面镜头形成接近人类的视野；除非故事需要，不默认微型运动相机。允许手、边缘肩膀或工具进入。"
+        },
+        {
+          "index": 1,
+          "text": "呼吸及脚步造成的镜头运动应符合身体；除玻璃反射外不显示角色面孔。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：first-person camera as [Subject] would see, hands entering frame, breath, a body that owns the lens."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要观众持续居住于角色身体时使用，例如在湿高架桥奔跑、戴手套的手碰栏杆、寒冷呼吸而不见跑者面孔。"
+        },
+        {
+          "index": 1,
+          "text": "普通双人争论不适合，否则会失去听者。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "POV 是通常在看之后出现、不含身体的视觉插镜；Object POV 来自球、子弹、手机或车辆。"
+        },
+        {
+          "index": 1,
+          "text": "Over-the-Shoulder 让观众在可见人物背后；Fourth Wall 让人物看观众。"
+        },
+        {
+          "index": 2,
+          "text": "SnorriCam 固定躯干并盯着脸，世界在后方滑动。"
+        },
+        {
+          "index": 3,
+          "text": "Point of View\n强制认同，观众成为角色。"
+        },
+        {
+          "index": 4,
+          "text": "SnorriCam\n将观众困在无法脱离的身体里。"
+        },
+        {
+          "index": 5,
+          "text": "Object POV\n道具有了眼睛。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Point of View"
+        },
+        {
+          "index": 2,
+          "alt": "SnorriCam"
+        },
+        {
+          "index": 4,
+          "alt": "Object POV"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《硬核亨利》让手、武器和冲击留在镜头中；《遁入虚无》让意识沿空间移动。"
+        },
+        {
+          "index": 1,
+          "text": "《湖上艳尸》（1947）尝试长段第一人称侦探叙事，其他角色把镜头当作马洛；借用身体化语言。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是没有手的干净 POV，或角色身后的 Follow Shot；后脑或完全无身体的固定房间是信号。"
+        },
+        {
+          "index": 1,
+          "text": "加入手或工具，让运动像步行或转头而不显示自己的脸；固定车盖和镀铬边缘则属于 Object POV。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 First-Person 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机成为角色身体，以其视线看世界，手、呼吸或工具进入画面，形成持续身体化。"
+        },
+        {
+          "index": 2,
+          "text": "First-Person 与 POV 的区别"
+        },
+        {
+          "index": 3,
+          "text": "POV 常是无身体的一次所见插镜；First-Person 持续以手、移动和呼吸表现身体拥有镜头。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 First-Person？"
+        },
+        {
+          "index": 5,
+          "text": "观众需要在动作或感知段落中居住于身体时；普通反打对白不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 First-Person 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：First-person camera as [Subject] would see, hands entering frame, breath, a body that owns the lens. 视频中跟随身体移动，工具在边缘，不显示自己的脸。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "First-Person 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Point of View"
+    },
+    {
+      "index": 5,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 7,
+      "alt": "Object POV"
+    },
+    {
+      "index": 9,
+      "alt": "First-Person"
+    }
+  ]
+}

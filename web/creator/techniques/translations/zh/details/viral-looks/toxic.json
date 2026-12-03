@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/toxic",
+  "sourceHtmlSha256": "7439207347ccd40345c82d500218df491089a7d0a31183bd53a3f31891dd2e0b",
+  "description": "有毒视觉风格将空气呈现为污染物：病态的绿色、黄色雾霭以及逆光可见的烟气。空气本身就是危险；没有颗粒的青绿色调色并不能表现毒气。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "地狱、工业景象或对城市的讽刺：潮湿的工业地面，桶可以作为物件出现，但不要当成标志，人物置身其中；环境就是污染。"
+        },
+        {
+          "index": 1,
+          "text": "不适合田园野餐；只把画面染绿也达不到效果。"
+        },
+        {
+          "index": 2,
+          "text": "把空气表现为可见的物质，不要出现生化危害文字。"
+        },
+        {
+          "index": 3,
+          "text": "模型容易把文字生成错乱。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视平线或略低机位，35 毫米镜头，固定摄影机。用逆光照亮烟气，让污染可见。"
+        },
+        {
+          "index": 1,
+          "text": "酸绿色、病态黄色、湿地和人物。提示词：Toxic air around [Subject], sick greens, yellow haze, poison you can see."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合工业地狱、被污染的城市或危险场面。不适合田园野餐，也不要只用绿色 LUT 模拟。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fog 通常是白色或灰色的水雾；Particles 是没有特定化学属性的颗粒。"
+        },
+        {
+          "index": 1,
+          "text": "Toxic 是病态配色的烟气，需用逆光让空气呈现实体感。如果毒气不可见，就只是调色。"
+        },
+        {
+          "index": 2,
+          "text": "Fog\n隐藏空间，延迟揭示。"
+        },
+        {
+          "index": 3,
+          "text": "Particles\n让空气中的颗粒清晰可辨。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fog"
+        },
+        {
+          "index": 1,
+          "alt": "Particles"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《切尔诺贝利》将空气拍成几乎可见的危险；漫画中的有毒黏液是相似的视觉表达：致命的环境。"
+        },
+        {
+          "index": 1,
+          "text": "重点是污染的视觉语言，不是标志。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是只有青绿调色而没有烟气，或只出现危险标志；空气看起来仍然干净。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：以逆光呈现可见烟气，使用病态绿黄配色，并让人物置身其中。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Toxic 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一种化学污染环境：病态绿色、黄色雾霭和可见烟气，空气就是危险；绿色 LUT 不足以实现。"
+        },
+        {
+          "index": 2,
+          "text": "Toxic 与 Fog 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Fog 通常是中性色的水滴；Toxic 是病态配色和可见烟气构成的污染。如果空气洁白无害，更接近 Fog。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Toxic？"
+        },
+        {
+          "index": 5,
+          "text": "适合工业、地狱或被污染的城市，不适合野餐或空气清澈的场景。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Toxic 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "用逆光照亮烟气，然后写：Toxic air around [Subject], sick greens, yellow haze, poison you can see. 避免生化危害文字，并确保人物清晰可辨。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Toxic 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Fog"
+    },
+    {
+      "index": 4,
+      "alt": "Particles"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Toxic"
+    }
+  ]
+}

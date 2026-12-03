@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/ultraviolet",
+  "sourceHtmlSha256": "9d900684cea4952ef7ecb876b6ee9376c909e717934021b6fe513addea637acf",
+  "description": "Ultraviolet 以黑光灯产生荧光：白色衣物和牙齿强烈发亮，色彩由紫外光源决定，不是日光上叠紫色滤镜。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合夜店、法医或海报梦境：牙齿和棉布强烈发光，周围趋向虚空；Glam 则是美容主光。"
+        },
+        {
+          "index": 1,
+          "text": "Neon Practicals 是可见的彩色灯管或招牌；UV 的重点是灯造成的荧光色彩。"
+        },
+        {
+          "index": 2,
+          "text": "日光外景加紫色覆盖，或棉布和牙齿仍正常时不符合；白色不发亮便不像黑光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "眼平 35mm 固定机位，黑光灯在画面中或被暗示为唯一主光。"
+        },
+        {
+          "index": 1,
+          "text": "荧光白、紫色调，牙齿与棉布明亮，周围接近虚空。"
+        },
+        {
+          "index": 2,
+          "text": "不生成霓虹招牌文字。提示词：Ultraviolet light on [Subject], black-light cinema, whites that scream, colors that only exist under that lamp."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合夜店、法医静帧或海报梦境；不要以日光加紫色覆盖伪装。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Glam 是美容主光与眼神光；Neon Practicals 是可见彩色灯管。"
+        },
+        {
+          "index": 1,
+          "text": "Ultraviolet 以黑光激发荧光为主体；棉布不发亮时只是紫色调色。"
+        },
+        {
+          "index": 2,
+          "text": "Glam\n突出脸部。"
+        },
+        {
+          "index": 3,
+          "text": "Neon Practicals\n城市本身提供灯光。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Glam"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜店电影与法医黑光静帧是典型用法；《春假》附近的派对黑场可在指定灯管时结合荧光。"
+        },
+        {
+          "index": 1,
+          "text": "不是普通紫色 LUT，也不必复制片头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "紫色 LUT 或霓虹招牌替代黑光；牙齿和棉布正常是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "指定黑光光源、荧光白和身体周围的暗场。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Ultraviolet 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以黑光灯激发强烈白色与特殊荧光色的照明外观，不是日光上的紫色调色。"
+        },
+        {
+          "index": 2,
+          "text": "Ultraviolet 与 Neon Practicals 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Neon Practicals 是布景中可见彩色灯管；Ultraviolet 的荧光反应形成色彩。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Ultraviolet？"
+        },
+        {
+          "index": 5,
+          "text": "夜店、法医或海报梦境；日光外景紫色覆盖不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Ultraviolet 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定 black-light source，再写 Ultraviolet light on [Subject], black-light cinema, whites that scream, colors that only exist under that lamp，要求棉布和牙齿发亮，禁止紫色日光 LUT。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Ultraviolet 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Glam"
+    },
+    {
+      "index": 4,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 5,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 6,
+      "alt": "Ultraviolet"
+    }
+  ]
+}

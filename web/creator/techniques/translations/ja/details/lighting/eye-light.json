@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/eye-light",
+  "sourceHtmlSha256": "8ce24f7926b4ef3c4c4069119f4846bff702c87f8f7995723cfb64d58aba6dce",
+  "description": "Eye Lightは小さな正面光で虹彩にキャッチライトを作る、または目だけをわずかに明るくする照明です。顔全体の補助光にはせず、顔が暗くても自然な目を保ちます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗い肖像では目のくぼみに反射がないと生命感が失われがちです。各虹彩にランプの小さな反射を置くと、そこに見ている人物がいると分かります。"
+        },
+        {
+          "index": 1,
+          "text": "犯罪の接写や夜の尋問では、部屋を暗く保ちつつ観客が思考を追えるように使います。頬全体を明るくする場合はFillであり、盲目、死、怪物らしさを示す場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "目そのものが発光したら、反射ではなく光源になっています。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラ近く、通常はレンズの少し上に小さく弱い光を置き、主光の影を平坦にしない明るさにします。白いカード、弱いLED、遠くの実用光でも十分です。"
+        },
+        {
+          "index": 1,
+          "text": "通常は白か主光に合う色にし、できるだけ肌に影響させません。美顔の光ではなく虹彩の点を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]の暗い肖像、顔の大部分は影、各虹彩にランプの小さな白い反射、目は自然な茶色や灰色で発光しない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光で目が暗いくぼみになる接写など、暗い肖像でも視線を感じさせたいときに使います。瞳を光源にしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fill Lightは影側の頬全体を明るくし、Key Lightは顔の形を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "Low-Key LightingはEye Lightが必要になることの多い明暗環境です。Eye LightのないTop Lightは意図的に目のくぼみを暗くします。"
+        },
+        {
+          "index": 2,
+          "text": "Low-Key Lighting\n謎、犯罪、道徳的な暗さを表します。"
+        },
+        {
+          "index": 3,
+          "text": "Key Light\n世界の主な光の方向を決めます。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Key Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ゴッドファーザー』は瞳の光さえ隠すことがあり、同系統の暗い接写で小さなEye Lightを使うことが意図的な選択だと分かります。『ノーカントリー』は暗い部屋でも、目自体を発光させず自然な反射を保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "発光ではなく反射という物理を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはFill Lightや超自然的に光る目です。顔全体が明るくなる、または虹彩が光を放つことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "正面光をキャッチライトだけの強さまで落とし、目の色を表面として指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるEye Lightとは？"
+        },
+        {
+          "index": 1,
+          "text": "虹彩にキャッチライトを作る、または目をわずかに明るくする小さな正面光です。顔全体を照らし直しません。"
+        },
+        {
+          "index": 2,
+          "text": "Eye LightとFill Lightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Fillは顔の影側全体を明るくし、Eye Lightは目に小さな反射やわずかな明るさを与えます。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Lightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "暗い肖像でも観客が視線を感じる必要があるときです。目のくぼみを空虚にすることが目的なら使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でEye Lightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "各虹彩に小さな白いランプの反射、顔は影のまま、目は自然な茶色や灰色で発光しない、と指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Eye Lightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Key Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Eye Light"
+    }
+  ]
+}

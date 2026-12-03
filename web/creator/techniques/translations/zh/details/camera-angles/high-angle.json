@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/high-angle",
+  "sourceHtmlSha256": "dd915c7e999f96402f321a1cc0196758e7bb4211336a7ee31deadeb763191b53",
+  "description": "俯视镜头从高于主体眼睛的位置斜向下拍摄，并非垂直向下。画面中地面更多，人物所占比例更小，呈现从上方观察的视角。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "较高的机位加向下倾斜，会让人物显得地位较低。俯视可以表现怜悯、监视，或冷静交代谁能走到门边的空间关系。"
+        },
+        {
+          "index": 1,
+          "text": "脸仍应清晰可辨：既能看到头顶和肩膀，也不能只剩头皮。Eye Level会遮住的路线和距离变得清楚；地面像示意图，墙壁仍保留向后延伸的透视。"
+        },
+        {
+          "index": 2,
+          "text": "需要真正的平面图时并不适用。若桌面必须是长方形、人物像棋子，应选择Overhead Top-Down或角度陡峭的Bird's-Eye View。"
+        },
+        {
+          "index": 3,
+          "text": "表现权力对峙时也未必适用。俯视本应威严的上司，会与场面的意图相抵触。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将摄影机升到主体眼睛上方，再向下倾斜。常用高度约从踏凳到短梯，倾角20至45度，并通过服装与明暗确保人物仍可辨认。"
+        },
+        {
+          "index": 1,
+          "text": "机位更接近悬挂的灯具，因此顶光与天花板上的实景灯更容易成为主光。保持横滚水平；倾斜的俯视镜头相当于同时使用两种技法。"
+        },
+        {
+          "index": 2,
+          "text": "提示词可指定向下看的俯视镜头、显得较小的人物、地面多于天空，以及不是垂直顶拍。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合表现脆弱、监视感，或交代平视无法清楚展示的房间布局。例如从车站灯具上方拍摄站台上孤独的人物，让地板上的行李箱也清楚可见。"
+        },
+        {
+          "index": 1,
+          "text": "镜头必须严格垂直向下时，不要使用斜向下的俯视。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Eye Level保持眼睛高度的水平视线，不赋予地位高低。Bird's-Eye View从很高处陡峭或垂直向下拍，让人物成为地图的一部分。"
+        },
+        {
+          "index": 1,
+          "text": "Overhead Top-Down以90度垂直向下，呈现平铺物品或房间平面图。Low Angle则是相反的向上拍摄。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Over是一种摄影机运动，可以最终到达俯视或垂直顶拍视角。"
+        },
+        {
+          "index": 3,
+          "text": "Bird's-Eye View\n让生活像棋盘游戏或仪式。"
+        },
+        {
+          "index": 4,
+          "text": "Low Angle\n表现权力、纪念碑感或威胁。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n坦率中立的基本视角。没有意图时，不要俯拍或仰拍。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bird's-Eye View"
+        },
+        {
+          "index": 2,
+          "alt": "Low Angle"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的应用案例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Psycho用陡峭的俯视拍摄楼梯，在袭击前将Arbogast放入房屋的几何结构中。The Shawshank Redemption从高处拍摄监狱，让人物尺度被包围在墙壁之内。"
+        },
+        {
+          "index": 1,
+          "text": "Citizen Kane与Prisoners也在需要人物感到被监视或渺小时使用俯视。应借鉴向下的倾角和可读的地面布局，而非照搬海报。"
+        },
+        {
+          "index": 2,
+          "text": "Psycho 1960\n从上方呈现Arbogast在楼梯遭遇的场面。"
+        },
+        {
+          "index": 3,
+          "text": "The Shawshank Redemption 1994\n高处视角交代监狱及其中受到限制的人物尺度。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Psycho 1960"
+        },
+        {
+          "index": 1,
+          "alt": "The Shawshank Redemption 1994"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "模型常误生成Bird's-Eye View或Overhead Top-Down，变成无人机平面图。只见头顶、桌面成为完美长方形、看不见脸，都是判断信号。"
+        },
+        {
+          "index": 1,
+          "text": "指定向下约30度、眼睛与嘴仍可辨认、墙壁向后延伸。另一种错误是只升高机位却保持水平：这只是较高的观察位置，并不是俯视镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的俯视镜头是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从高于主体眼睛的位置向下拍摄的镜头。由于是斜向下，人物仍可辨认，只是在其所在空间中显得较小。"
+        },
+        {
+          "index": 2,
+          "text": "俯视与鸟瞰有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "俯视保留面孔与房间的透视关系。鸟瞰的高度更高、角度更陡，往往接近垂直向下，让生活看起来像地图。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用俯视？"
+        },
+        {
+          "index": 5,
+          "text": "人物脆弱、被监视，或房间布局比体现权力的面孔更重要时使用。不要将它当作戏剧性肖像的默认角度。"
+        },
+        {
+          "index": 6,
+          "text": "如何为AI图像或视频编写俯视提示词？"
+        },
+        {
+          "index": 7,
+          "text": "可写High-angle shot looking down on [Subject], figure diminished, more floor than ceiling, face still readable, not top-down。若模型持续将房间拍成平面图，可注明大致倾角。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "High Angle随时间变化的帧画面"
+    },
+    {
+      "index": 3,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 5,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 7,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 8,
+      "alt": "Psycho 1960"
+    },
+    {
+      "index": 9,
+      "alt": "The Shawshank Redemption 1994"
+    },
+    {
+      "index": 10,
+      "alt": "High Angle"
+    }
+  ]
+}

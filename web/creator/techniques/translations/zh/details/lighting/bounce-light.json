@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/bounce-light",
+  "sourceHtmlSha256": "e445d6618bddb792f4acf1e86b6ee9eb51bd8b8d3ea73ab3b69f4081deeec761",
+  "description": "Bounce Light 在照到主体前先从墙、天花板、反光板或卡片反射，使大表面成为视在光源；方向仍在，阴影边缘更柔和并有包裹感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保留窗户或灯所在方向，但减少裸光源的强硬感。面孔被包裹、房间像有人生活，反射面位于真实位置，因此主光仍有方向。"
+        },
+        {
+          "index": 1,
+          "text": "年代室内与日光房间可用它柔化皮肤；需要锐利阴影、投影图案或硬分割光时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "Bounce 是方法而非面部图案，不等于 Rembrandt、Split 或 Butterfly；过度反射会消除这些图案。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把灯或太阳照向白色或中性表面，再由该表面照主体；反射面越大、越近，光越柔。"
+        },
+        {
+          "index": 1,
+          "text": "光会带上表面颜色：白墙较中性，奶油色墙偏暖，绿墙会染绿；主光方向来自反射面，而非其后的灯。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Bounce light on [Subject], key ricocheted off a white wall or poly, wrapping, gentle, large-source softness."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合需要柔化但保留方向的脸，如白墙旁肖像或低矮房间的天花板反射；需要锐利鼻影或百叶窗投影时不要反射。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Soft Light 也可来自灯前大型柔光布；Bounce 特指先经过反射。Window Light 入室后常由墙反射。"
+        },
+        {
+          "index": 1,
+          "text": "Fill Light 是反射光常承担的任务；Motivated Lighting 可用反射模拟故事中的墙。"
+        },
+        {
+          "index": 2,
+          "text": "Hard Light 是反射会削弱的光质。"
+        },
+        {
+          "index": 3,
+          "text": "Soft Light\n表现美感、记忆或温柔。"
+        },
+        {
+          "index": 4,
+          "text": "Window Light\n让日光室内看起来自然。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Window Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《呼喊与细语》使用墙与房间反射的包裹光，使面孔发亮但没有硬边；《生命之树》常让阳光进入室内并反射到皮肤。"
+        },
+        {
+          "index": 1,
+          "text": "方法是反射，不是名为柔和的滤镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是裸硬主光，或并非反射的正面柔光布：鼻影锐利，或光源仍显得很小。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：让面孔前最后一个发光表面成为大墙或板，并明确指定该表面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Bounce Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "先照到表面再照主体的光；该表面成为更大、更柔的光源，同时保留部分方向。"
+        },
+        {
+          "index": 2,
+          "text": "Bounce Light 与 Soft Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Soft Light 是光质，即大视在光源；Bounce 是从墙、天花板或板反射以获得柔光的方法之一。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Bounce Light？"
+        },
+        {
+          "index": 5,
+          "text": "需要包裹和柔和阴影，同时保留主光侧方向时使用；需要硬图形阴影时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Bounce Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "说明主光先从白墙或反光板反射再照主体，指定反射侧及包裹感，不要让小裸光源直接照脸。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Bounce Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 2,
+      "alt": "Window Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Bounce Light"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/reverse-angle",
+  "sourceHtmlSha256": "d95ba7e722cbc117f1c00a985ba7caa7441f327860b57b4720deb28a187b3231",
+  "description": "Reverse Angle 从相对方向展示同一空间关系，完成视线、对白或对峙的轴线；空间反转但遵守 180 度线，使画面方向一致。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "有人看，反打展示另一端的人或物。"
+        },
+        {
+          "index": 1,
+          "text": "餐馆里是另一侧卡座，枪战中是另一只枪套。"
+        },
+        {
+          "index": 2,
+          "text": "匹配景别和高度可让剪辑不似新场景；反打可为干净 Single 或 Over-the-Shoulder，名称指轴线而非前景肩膀。"
+        },
+        {
+          "index": 3,
+          "text": "不展示反打是另一种剪辑选择：《女巫布莱尔》和《罗斯玛丽的婴儿》以视线、反应和拒绝回答制造限制。"
+        },
+        {
+          "index": 4,
+          "text": "Reverse Angle 本身是回答的摄影机，而非拒绝。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保持 180 度线，从对方方向拍摄并留在轴线同一侧；匹配新主体坐站或成人儿童的镜头高度。"
+        },
+        {
+          "index": 1,
+          "text": "除非有意强化剪辑，景别应匹配前镜头；视线穿过同一片空隙。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：reverse angle, opposing view of the dialogue or standoff, 180-line respected, geography flipping."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要完成轴线并展示对方时使用，例如隔桌看后，以相同景别单人镜头展示对方和相反视线。"
+        },
+        {
+          "index": 1,
+          "text": "场景力量来自不展示所看对象时不要反打。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder 是常用于反打的带近肩构图；反打也可为干净 Single。POV 展示所见，可能不是脸。"
+        },
+        {
+          "index": 1,
+          "text": "双方可以都用 Eye Level，但反打是相对方向而非高度；侧面双人镜头也可反打成相对侧面。"
+        },
+        {
+          "index": 2,
+          "text": "Over-the-Shoulder Coverage\n为对白提供空间连续感。"
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n脆弱、监视或房间地图。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Over-the-Shoulder Coverage"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 3,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《盗火线》餐馆以两个四分之三单人镜头保持相反方向；《黄金三镖客》沿同一轴线构建墓地对峙。"
+        },
+        {
+          "index": 1,
+          "text": "《闪灵》红色浴室对话使用令人惊讶的相对空间；《邻居》（1920）是保持方向的早期例子。"
+        },
+        {
+          "index": 2,
+          "text": "《女巫布莱尔》（1999）\n角色反应和受限录像遮住大部分威胁。"
+        },
+        {
+          "index": 3,
+          "text": "《罗斯玛丽的婴儿》（1968）\n局部视野和延迟信息让观众无法掌握全貌。"
+        },
+        {
+          "index": 4,
+          "text": "《盗火线》（1995）\n餐馆会面保持清晰相反的画面方向。"
+        },
+        {
+          "index": 5,
+          "text": "《邻居》（1920）\n剪辑保持动作空间方向。"
+        },
+        {
+          "index": 6,
+          "text": "《闪灵》（1980）\n与格雷迪的红色浴室对话使用相对空间视角。"
+        },
+        {
+          "index": 7,
+          "text": "《东京物语》（1953）\n对白覆盖采用不同于传统好莱坞轴线连续性的空间系统。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是新机位越过轴线或无理由改变景别：两张脸都看向画面右侧，或广景回答极近特写。"
+        },
+        {
+          "index": 1,
+          "text": "保持相反视线、匹配高度和景别、遵守 180 度线；角色所看的空门是 POV，而非对另一人的反打。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Reverse Angle 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从相对方向展示同一空间关系，在保持 180 度线的同时完成视线或对白轴线。"
+        },
+        {
+          "index": 2,
+          "text": "Reverse Angle 与 Over-the-Shoulder 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Reverse 是轴线上相对的摄影机；OTS 是常用作反打、前景有近肩的构图，反打也可以是干净单人镜头。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Reverse Angle？"
+        },
+        {
+          "index": 5,
+          "text": "观众需要看到视线、对话或对峙的另一端时；故意不展示对象时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Reverse Angle 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Reverse angle on [Subject], opposing view of the dialogue or standoff, 180-line respected, matching size, eyeline opposite the first shot. 指定要反转的空间关系。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Reverse Angle 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Over-the-Shoulder Coverage"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "High Angle"
+    },
+    {
+      "index": 8,
+      "alt": "Reverse Angle"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/under-light",
+  "sourceHtmlSha256": "aac959ab98f10c0da0268ab403dbcbec6835cc5a05170d1872720d06df9a15c5",
+  "description": "Underlighting 又称 Uplighting，从脸下方向上照，使阴影爬上颧骨与眼窝；面部塑形与日光相反，常显诡异。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "光源可以是火、地面屏幕、下巴下手电或怪物；眉骨变暗，鼻孔和下巴变亮。"
+        },
+        {
+          "index": 1,
+          "text": "恐怖与篝火谈话使用相同物理，只是对象不同；天花板下普通对话不适合。"
+        },
+        {
+          "index": 2,
+          "text": "桌上蜡烛低于下巴时可形成底光，但 Candlelight 是光源类型，也可放在脸旁；Underlighting 是方向。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "灯、火焰或面板放在下巴下方朝上；靠近面孔使平方反比衰减让光到天花板前消失。"
+        },
+        {
+          "index": 1,
+          "text": "常用硬光或小型柔光，如手机屏幕；颜色可为火焰暖色、屏幕冷色或戏剧绿色，阴影向上爬是标志。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：A lamp on the table below [Subject]'s chin, pointing up. Shadows climb the cheekbones and eye sockets."
+        },
+        {
+          "index": 3,
+          "text": "光源在脸下方，不在侧面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合脸下火光、地面屏幕或下巴下的威胁；除非需要不安感，否则不要把白卡底部补光当作默认美颜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Top Light 方向相反；低火焰可形成底光，但脸高烛台更像小型正面或侧主光。"
+        },
+        {
+          "index": 1,
+          "text": "Practical Lighting 指可见物体；Underlighting 指位置。Glam 可用很弱的下方反射补光，但必须远低于主光以免反转面孔。"
+        },
+        {
+          "index": 2,
+          "text": "Top Light\n椅中的权力或内疚。"
+        },
+        {
+          "index": 3,
+          "text": "Candlelight\n年代夜景或仪式。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Top Light"
+        },
+        {
+          "index": 1,
+          "alt": "Candlelight"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "James Whale 的《科学怪人》（1931）从下方照怪物，使眉骨与眼窝反转；《遗传厄运》用低位光源和仪式光形成类似诡异感。"
+        },
+        {
+          "index": 1,
+          "text": "阴影必须向上爬，而非横向滑动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Side Lighting 或侧面的蜡烛：出现左右分割，而不是向上爬的阴影。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：光源降到下颌下方并朝上。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Underlighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从脸下方照明，使阴影爬上脸颊与眼窝，反转普通日光塑形，常显诡异。"
+        },
+        {
+          "index": 2,
+          "text": "Underlighting 与 Top Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Top Light 从上方照，使眼窝深陷；Underlighting 从下方照亮下巴和鼻孔，使眉骨变暗。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Underlighting？"
+        },
+        {
+          "index": 5,
+          "text": "脸下火光、地面屏幕或恐怖反转时使用；普通日光对话不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Underlighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "将灯或火焰放在下巴下方朝上，说明阴影爬上颧骨与眼窝，光源在脸下而非侧面。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Underlighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Top Light"
+    },
+    {
+      "index": 2,
+      "alt": "Candlelight"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Underlighting"
+    }
+  ]
+}

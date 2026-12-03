@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/visual-weight",
+  "sourceHtmlSha256": "17007cb4fb9b6821ad6f78ab3070e52abcff3239b22f4d57b62ad77a13f28f4b",
+  "description": "Visual Weight 是元素因大小、反差、颜色、位置、焦点、面孔或运动而吸引注意的强度；小亮点可以平衡大暗块。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "图示是一组重量而非尺子：光池中的香烟可能比沙发更重。"
+        },
+        {
+          "index": 1,
+          "text": "即使很小的脸也可能胜过山，除非降低其反差；空间归属取决于第一眼及后续设计的视线。"
+        },
+        {
+          "index": 2,
+          "text": "只写 visual weight 而不选主角只是愿望。"
+        },
+        {
+          "index": 3,
+          "text": "两个重量互相争夺可能使节拍混乱，除非竞争本身是重点；面孔和运动具有额外吸引力。"
+        },
+        {
+          "index": 4,
+          "text": "人物一转身会改变静态平衡，动作开始后需重新检查。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "列出各块面的大小、明暗、色度、清晰度、位置、面孔和运动；降低次要元素亮度、饱和度或焦点。"
+        },
+        {
+          "index": 1,
+          "text": "硬主光照小物是增加重量的一种方式。提示词：Composition balancing visual weight around [Subject], a bright small thing equal to a large dark mass, scale of attention."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "桌上交易、窗中孩子或灰街红衣等多元素争夺注意时使用；不要把所有表面照得一样并期待剧本替你指向。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Asymmetry 常以不等重量形成平衡；Tonal Contrast 专指明暗冲突。"
+        },
+        {
+          "index": 1,
+          "text": "Visual Weight 还包括颜色、脸和运动；Figure-Ground 首先区分主体和背景。"
+        },
+        {
+          "index": 2,
+          "text": "Triangular Composition 以几何分配等级，但错误照亮顶点可改变重量。"
+        },
+        {
+          "index": 3,
+          "text": "Asymmetry\n生活不是图表。"
+        },
+        {
+          "index": 4,
+          "text": "Tonal Contrast\n让画面成为海报。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Asymmetry"
+        },
+        {
+          "index": 1,
+          "alt": "Tonal Contrast"
+        },
+        {
+          "index": 2,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "绘画式电影通过亮手、暗衣和窗户控制重量；《巴里·林登》等烛光画面让小暖色块平衡房间。"
+        },
+        {
+          "index": 1,
+          "text": "西部与沙漠电影可通过线条和明暗孤立使小骑手平衡巨大山丘；借用注意力语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是均匀礼貌照明：每件物体同样亮、同样清晰，像商品目录。"
+        },
+        {
+          "index": 1,
+          "text": "选定获胜元素，让其他部分更暗、更柔、更小或较低饱和。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Visual Weight 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "元素通过大小、反差、颜色、位置、焦点、面孔或运动吸引视线的强度；第一眼应符合故事。"
+        },
+        {
+          "index": 2,
+          "text": "Visual Weight 与 Tonal Contrast 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Tonal Contrast 是明暗对抗；Visual Weight 还包括颜色、面孔和运动，运动中的中灰色脸也可胜过静止白墙。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Visual Weight？"
+        },
+        {
+          "index": 5,
+          "text": "画面有多个注意力竞争者时，尤其小物或远人须胜过大布景；不要无意把房间照成展厅。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Visual Weight 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Composition balancing visual weight around [Subject], a bright small thing equal to a large dark mass, scale of attention. 指定两个重量及第一眼的主体。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Visual Weight 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Asymmetry"
+    },
+    {
+      "index": 2,
+      "alt": "Tonal Contrast"
+    },
+    {
+      "index": 3,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 4,
+      "alt": "Visual Weight"
+    }
+  ]
+}

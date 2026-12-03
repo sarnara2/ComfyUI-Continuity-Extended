@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/object-pov",
+  "sourceHtmlSha256": "2eea5d8691ee3374dacfc953edf5fc107e8af115346d581b734baeb462cfbe00",
+  "description": "Object POV 是工具、球、子弹、手机或车辆的视点：摄影机固定于道具，道具在画面中稳定，世界相对移动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主动权从隐形观察者转给机器或物件；自行车前叉留在角落，鹅卵石飞过。"
+        },
+        {
+          "index": 1,
+          "text": "车身固定，沙漠掠过；手机沿桌面滑向一张脸。"
+        },
+        {
+          "index": 2,
+          "text": "体育转播长期使用冰球、球门柱或头盔机位；固定装置不能独立漂移，因此运动有触感。"
+        },
+        {
+          "index": 3,
+          "text": "它不是有手与呼吸的人体 First-Person，也不是偶然从道具附近起飞的自由无人机。"
+        },
+        {
+          "index": 4,
+          "text": "锚定物在画面中游走意味着绑定失效。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在指定物体上使用专业固定装置或刚性虚拟父级，显示枪管、橡胶、镀铬或玻璃边等锚点。"
+        },
+        {
+          "index": 1,
+          "text": "保留物体自身振动，不增加第二个操作者路径；因安装距离近通常用广角。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：object POV as if [Subject] were seen from a tool, a ball, a bullet, a phone: the thing looking."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "道具需要有眼睛时使用，如武器、车辆、抛出物或故事内摄影机；手机滑向脸时边框固定在画面边缘。"
+        },
+        {
+          "index": 1,
+          "text": "不要用无视物体的漂亮环绕飞行替代。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "First-Person 是人体拥有镜头；POV 是角色光学插镜，通常没有设备边框。"
+        },
+        {
+          "index": 1,
+          "text": "Locked-On 将主体固定于画面；Object POV 从物体看并常保留前景物体。Trunk Shot 是人打开并向内看的容器。"
+        },
+        {
+          "index": 2,
+          "text": "FPV Drone 自身是飞行身体。"
+        },
+        {
+          "index": 3,
+          "text": "First-Person\n观众成为角色。"
+        },
+        {
+          "index": 4,
+          "text": "Point of View\n强制认同，观众成为角色。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "First-Person"
+        },
+        {
+          "index": 2,
+          "alt": "Point of View"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《疯狂的麦克斯：狂暴之路》让追逐机器的一部分固定而沙漠掠过；《利维坦》（2012）将摄影机固定在捕鱼设备与海上身体。"
+        },
+        {
+          "index": 1,
+          "text": "体育转播的冰球和车辆机位使用相同语法；《硬核亨利》在人体第一人称影片中插入设备视点。"
+        },
+        {
+          "index": 2,
+          "text": "《疯狂的麦克斯：狂暴之路》（2015）\n车辆机位固定机器部件，沙漠飞过。"
+        },
+        {
+          "index": 3,
+          "text": "《利维坦》（2012）\n摄影机随捕鱼设备和海上身体运动。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mad Max: Fury Road 2015"
+        },
+        {
+          "index": 1,
+          "alt": "Leviathan 2012"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是人体手部的 First-Person 或自由飞行；呼吸、手指或手机在画面里漂移是信号。"
+        },
+        {
+          "index": 1,
+          "text": "将摄影机绑定指定道具并锁住其可见边缘；人打开盖子向内看则需要 Trunk Shot。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Object POV 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "道具或车辆的视点，摄影机附着在物件上，使物件在画面中固定而世界移动。"
+        },
+        {
+          "index": 2,
+          "text": "Object POV 与 First-Person 的区别"
+        },
+        {
+          "index": 3,
+          "text": "First-Person 是人体的手、呼吸和眼高；Object POV 是工具、球、子弹、手机或机器作为机位。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Object POV？"
+        },
+        {
+          "index": 5,
+          "text": "需要道具观看时，如车辆追逐、抛出的摄影机或故事内设备；人物的一瞥应使用 POV 或 First-Person。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Object POV 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Object POV from [named prop], a piece of the object locked in the foreground, [Subject] seen from that mount, world moving around a rigid camera. 视频中物体移动但摄影机不脱离。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Object POV 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "First-Person"
+    },
+    {
+      "index": 5,
+      "alt": "Point of View"
+    },
+    {
+      "index": 7,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 8,
+      "alt": "Mad Max: Fury Road 2015"
+    },
+    {
+      "index": 9,
+      "alt": "Leviathan 2012"
+    },
+    {
+      "index": 10,
+      "alt": "Object POV"
+    }
+  ]
+}

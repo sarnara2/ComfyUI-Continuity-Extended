@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/slit-scan",
+  "sourceHtmlSha256": "bb454264e5c5326664c2445546075fb62d8cd0d3872306f997da0b0f1023c122",
+  "description": "Slit-Scan 通过狭窄缝隙持续曝光移动的画作或摄影机，将时间沿一个轴累积成有结构的光带与走廊。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "只有缝隙开放，画作或光源相对于缝隙移动。"
+        },
+        {
+          "index": 1,
+          "text": "每帧或每次曝光积累一个薄切片，叠成通向消失点的彩色走廊。"
+        },
+        {
+          "index": 2,
+          "text": "旅程穿过的是曝光，而非拍摄到的街道。"
+        },
+        {
+          "index": 3,
+          "text": "适合星门、意识展开或时间化成建筑的片头；镜面万花筒、真实街道延时或星云火花不适合。"
+        },
+        {
+          "index": 4,
+          "text": "随机霓虹颗粒无法再现狭缝扫描的几何结构。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典光学法使用狭缝遮罩、轨道上的发光画作及受控相对运动长时间积累；数字法可用稳定消失点、有序平面及单轴长曝光条纹。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：slit-scan streaking, time smeared along one axis, a corridor of light, ordered perspective, no random sparks."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合持续穿过向中心汇聚的发光层，例如星门；不要把无结构粒子称作 Slit-Scan。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Time-Lapse 定时采样真实场景，世界仍是现实空间。"
+        },
+        {
+          "index": 1,
+          "text": "Slit-Scan 从狭缝重建空间；Kaleidoscope 以镜面重复碎片。"
+        },
+        {
+          "index": 2,
+          "text": "镜面属于空间对称，不是时间拖影；Motion Blur 则在普通照片中拖动运动物体。"
+        },
+        {
+          "index": 3,
+          "text": "Slit-Scan 是狭缝曝光形成的图像。"
+        },
+        {
+          "index": 4,
+          "text": "Time-Lapse\n展示天气、施工或夜变晨。"
+        },
+        {
+          "index": 5,
+          "text": "Kaleidoscope\n装饰、主观体验或舞者图案。"
+        },
+        {
+          "index": 6,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Kaleidoscope"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《2001太空漫游》的星门由道格拉斯·特朗布尔使用狭缝扫描形成有结构的光走廊；后来的电影引用这一隧道。"
+        },
+        {
+          "index": 1,
+          "text": "它不是生成随机烟花的理由。"
+        },
+        {
+          "index": 2,
+          "text": "《2001太空漫游》（1968）\n星门段落。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是万花筒、星空或普通长曝光火花：粒子混乱、没有狭缝轴和消失点，或出现镜像花朵。"
+        },
+        {
+          "index": 1,
+          "text": "使用单一拖影轴、重复平面和受控汇聚。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Slit-Scan 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通过窄缝对移动画作或摄影机曝光，积累出条纹与走廊，使时间成为空间轴。"
+        },
+        {
+          "index": 2,
+          "text": "Slit-Scan 与 Kaleidoscope 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Kaleidoscope 将碎片镜像成径向对称；Slit-Scan 随时间通过狭缝积累条纹。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Slit-Scan？"
+        },
+        {
+          "index": 5,
+          "text": "旅程不应像真实地点的摄影时；火花、星云或镜像图案不能替代。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Slit-Scan 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求 structured light corridor、single-axis smear、stable vanishing point，禁止随机颗粒和万花筒切片。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Slit-Scan 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Kaleidoscope"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Slit-Scan"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/cinemagraph",
+  "sourceHtmlSha256": "7669a4596667db39471b3595fcf136f446ca8f08debefe8f1f82bc3a8f5c560f",
+  "description": "Cinemagraph 是一张静态照片，其中蒸汽、窗上雨水、头发或眨眼等单一局部循环运动，其余画面冻结；不是全画面定格，也不是整个片段循环。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面看似静止，水壶却在呼吸；外套不动。"
+        },
+        {
+          "index": 1,
+          "text": "只有雨水滑过窗户，时间只在一个遮罩区域流动。"
+        },
+        {
+          "index": 2,
+          "text": "其余部分是静帧。适合不愿完全停止的照片，如时尚、活海报或仅有一处运动的记忆。"
+        },
+        {
+          "index": 3,
+          "text": "运动部分必须能合理循环；整个场景都动或所有动作停止时不适合。"
+        },
+        {
+          "index": 4,
+          "text": "所有元素都循环是整个镜头的 Infinite Loop；整段正反播放则是另一种 Boomerang。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定摄影机，选择可循环的单一动作，如蒸汽、雨或闪烁。"
+        },
+        {
+          "index": 1,
+          "text": "后期遮罩该区域，其余部分取自同一静帧；循环活动区域并隐藏接缝。提示几乎静止、仅一个指定元素循环、固定摄影机、没有其他运动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如雨窗旁的人保持静止，只有雨水和一缕蒸汽循环；不要同时让人眨眼、窗帘飘动和霓虹闪烁。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Freeze Frame 停止一切；Infinite Loop 重复整个镜头。"
+        },
+        {
+          "index": 1,
+          "text": "Boomerang 将整个动作正反播放；Cinemagraph 冻结大部分画面，只循环局部。"
+        },
+        {
+          "index": 2,
+          "text": "Time-Lapse 让整个世界分步前进。"
+        },
+        {
+          "index": 3,
+          "text": "Infinite Loop\n持续但没有进展。"
+        },
+        {
+          "index": 4,
+          "text": "Freeze Frame\n结尾、笑点或证据。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Infinite Loop"
+        },
+        {
+          "index": 2,
+          "alt": "Freeze Frame"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "这种形式来自 Jamie Beck 和 Kevin Burg 的时尚静帧及广告，而非单部电影；时尚影片和橱窗常在静帧中保留一个活细节。"
+        },
+        {
+          "index": 1,
+          "text": "《堤》与静帧和运动有关，但不是 Cinemagraph 循环。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是定格、全镜头循环或普通动态拍摄：多个动作同时存在、接缝明显，或整帧静止没有活动区域。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：一个遮罩元素、隐藏接缝，其余部分来自同一静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cinemagraph 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "静态图像中只有一个独立元素循环运动，其余部分冻结，介于照片和片段之间。"
+        },
+        {
+          "index": 2,
+          "text": "Cinemagraph 与 Freeze Frame 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Freeze Frame 停止所有运动；Cinemagraph 几乎全部静止，但保留一个循环元素。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Cinemagraph？"
+        },
+        {
+          "index": 5,
+          "text": "静帧需要一处活细节，如蒸汽、雨或闪烁时使用；整个场景都要动或完全不动时不适用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cinemagraph 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "说明几乎静止、固定摄影机，并指定唯一循环元素；禁止额外运动和可见循环切点。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Cinemagraph 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Infinite Loop"
+    },
+    {
+      "index": 5,
+      "alt": "Freeze Frame"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Cinemagraph"
+    }
+  ]
+}

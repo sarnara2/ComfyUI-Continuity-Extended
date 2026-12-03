@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/through-object-in",
+  "sourceHtmlSha256": "27db4e813be1ddd1032ff0dab803f975b49b2ccacc478b01bed987a39c533c81",
+  "description": "Through Object Inはカップ、鍵穴、スピーカー、口などを扉としてカメラが入り、被写体へ到着します。物理カメラでは通れない一貫した3D経路で縮尺が変わることもあります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "物を通って入ります。不可能な発見、ギャグ、壁を無視する家の見学に。普通の壁ではなく指定した物が扉です。"
+        },
+        {
+          "index": 1,
+          "text": "通過中も物の厚みと形を保ちます。カップから顔へ切るだけではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Flying Cam Transitionは建築を抜け、こちらは小道具を抜けます。実務上は空間の連続が重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "3D経路を作り、実写素材をデジタルの内部へつなぎます。自然なレンズの挙動と速度変化を選びます。"
+        },
+        {
+          "index": 1,
+          "text": "物、通過、到着を明示。例: Through-object-in on [Subject], the camera entering via a cup, keyhole, speaker, or mouth, matter as a door."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "指定した物を通る不可能な発見に。単純なカットを通過と呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pass Throughは壁や身体を使い、Object Portalは物を扉にする考え方です。"
+        },
+        {
+          "index": 1,
+          "text": "Through Object Outは逆方向の退出。Inは小道具の後に被写体へ到着します。"
+        },
+        {
+          "index": 2,
+          "text": "Pass Through\n映像ではなく建物を切ります。"
+        },
+        {
+          "index": 3,
+          "text": "Object Portal\n小道具がワームホールになります。"
+        },
+        {
+          "index": 4,
+          "text": "Through Object Out\n物を通って出ます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pass Through"
+        },
+        {
+          "index": 2,
+          "alt": "Object Portal"
+        },
+        {
+          "index": 4,
+          "alt": "Through Object Out"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『パニック・ルーム』は物理的に入れない開口部を通って家を探索し、『ファイト・クラブ』の冒頭は微視的な神経から語り手の目前の危機へ進みます。"
+        },
+        {
+          "index": 1,
+          "text": "『瞳の奥の秘密』は空撮から群衆への一続きに見える移動を作り、『マルコヴィッチの穴』は物の中の入口を扉として扱います。"
+        },
+        {
+          "index": 2,
+          "text": "Panic Room 2002\n家を探索し物理的に入れない開口部を通過します。"
+        },
+        {
+          "index": 3,
+          "text": "Fight Club 1999\n微視的な神経から語り手の目前の危機へ進みます。"
+        },
+        {
+          "index": 4,
+          "text": "The Secret in Their Eyes 2009\n競技場への接近と追跡が空撮から群衆への一続きに見える移動を作ります。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Panic Room 2002"
+        },
+        {
+          "index": 1,
+          "alt": "Fight Club 1999"
+        },
+        {
+          "index": 2,
+          "alt": "The Secret in Their Eyes 2009"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カップから顔へのカットとの混同。物の内部と厚みがないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "指定した小道具を通過し、形を保ち、向こう側に到着します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のThrough Object Inとは？"
+        },
+        {
+          "index": 1,
+          "text": "鍵穴、カップ、スピーカー、口など指定した物を通って入り被写体へ到着する連続経路で、縮尺が変わることも多いです。"
+        },
+        {
+          "index": 2,
+          "text": "Through Object InとPass Throughの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Pass Throughは建築や身体を使い、Through Object Inは指定した小道具を扉にして縮尺を変えることが多いです。"
+        },
+        {
+          "index": 4,
+          "text": "Through Object Inを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "ギャグ、不可能な家の見学、入口など物を通って場面へ入る場合に。カットで偽りません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "物、通過、到着を明示。例: Through-object-in on [Subject], the camera entering via a cup, keyhole, speaker, or mouth, matter as a door."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "物を通る進入の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Pass Through"
+    },
+    {
+      "index": 5,
+      "alt": "Object Portal"
+    },
+    {
+      "index": 7,
+      "alt": "Through Object Out"
+    },
+    {
+      "index": 9,
+      "alt": "Panic Room 2002"
+    },
+    {
+      "index": 10,
+      "alt": "Fight Club 1999"
+    },
+    {
+      "index": 11,
+      "alt": "The Secret in Their Eyes 2009"
+    },
+    {
+      "index": 12,
+      "alt": "物を通る進入"
+    }
+  ]
+}

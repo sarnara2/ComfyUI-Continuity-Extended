@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/shallow-focus",
+  "sourceHtmlSha256": "50b45aed8a896d4b9f9a3db5c574f8ec555b42e99962b858e9974a58dc48f266",
+  "description": "Shallow Focus 只让狭窄距离范围清晰，前景或背景逐渐虚化；景深由距离、焦距和光圈共同决定，不是单一模糊按钮。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "近眼真实，耳朵、壁纸和窗外街道逐渐虚化。"
+        },
+        {
+          "index": 1,
+          "text": "世界仍在，只是光学系统没有清晰报告；亲密感来自排除。"
+        },
+        {
+          "index": 2,
+          "text": "售票员、拥挤车站或公寓中的脸需要孤立时使用，模糊应明确观众与谁同在。"
+        },
+        {
+          "index": 3,
+          "text": "纵深调度、地理或背景反应须可读时不适合；头发像抠图贴纸、背景无散景圆斑的涂抹不似摄影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "结合较大光圈、较长焦距或较近摄影机，以及真实主体与背景距离；演员移动时保持重要眼睛为焦点。"
+        },
+        {
+          "index": 1,
+          "text": "散景性格由镜头决定，光圈不是唯一控制。"
+        },
+        {
+          "index": 2,
+          "text": "指定光圈值、清晰平面（通常近眼）和自然光学虚化，而非替换背景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "年长售票员的近眼清晰，车站人群变为不可辨形状时使用；远门进入者仍须可见的广景不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bokeh 是模糊区域的外观；Shallow Focus 是模糊存在的景深状态。"
+        },
+        {
+          "index": 1,
+          "text": "Deep Focus 让远近可读；Rack Focus 在浅景深中移动焦点。"
+        },
+        {
+          "index": 2,
+          "text": "85mm Portrait 常形成此效果，但其他焦距靠近并开大光圈也可浅景深。"
+        },
+        {
+          "index": 3,
+          "text": "Bokeh\n只有一个平面可以真实。"
+        },
+        {
+          "index": 4,
+          "text": "Deep Focus\n让观众在整个房间寻找故事。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bokeh"
+        },
+        {
+          "index": 1,
+          "alt": "Deep Focus"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《中央车站》将人物从繁忙环境中隔开；《她》让西奥多位于柔和城市前的窄焦平面。"
+        },
+        {
+          "index": 1,
+          "text": "《花样年华》以选择性焦点同时表现拥挤和私密；《大师》让脸处于狭窄清晰范围。"
+        },
+        {
+          "index": 2,
+          "text": "《中央车站》（1998）\n肖像将个人从繁忙环境中隔开。"
+        },
+        {
+          "index": 3,
+          "text": "《她》（2013）\n亲密特写让西奥多与环境分离。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Central Station 1998"
+        },
+        {
+          "index": 1,
+          "alt": "Her 2013"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是主体抠图或深景上加假模糊；头发贴纸边缘、双耳和近眼同样清晰且无圆形高光是信号。"
+        },
+        {
+          "index": 1,
+          "text": "建立真实距离差，以一只眼为焦平面并使用光学渐变与可辨散景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Shallow Focus 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "狭窄距离范围清晰、前景或背景柔化的景深状态，由光圈、焦距和距离共同决定。"
+        },
+        {
+          "index": 2,
+          "text": "Shallow Focus 与 Bokeh 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Shallow Focus 是狭窄清晰范围；Bokeh 是离焦区域的光学外观。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Shallow Focus？"
+        },
+        {
+          "index": 5,
+          "text": "只邀请一个人或物件时；房间、远门或背景反应仍须可读时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Shallow Focus 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定光圈、清晰平面（通常近眼）、主体背景距离及光学模糊，避免遮罩式背景。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Shallow Focus 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Bokeh"
+    },
+    {
+      "index": 4,
+      "alt": "Deep Focus"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Central Station 1998"
+    },
+    {
+      "index": 9,
+      "alt": "Her 2013"
+    },
+    {
+      "index": 10,
+      "alt": "Shallow Focus"
+    }
+  ]
+}

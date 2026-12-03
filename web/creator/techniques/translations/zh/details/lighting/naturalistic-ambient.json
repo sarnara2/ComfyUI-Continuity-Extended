@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/naturalistic-ambient",
+  "sourceHtmlSha256": "6c8d2e67270163d553352cc8a34be3aa285b31368b8bf72913823697a343eede",
+  "description": "Naturalistic Ambient 用柔和且方向合理的室内或天空色调包裹主体，即使加灯也让制作看似没有造型；阴影可信，没有明显电影灯痕迹。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "看不见的技艺：厨房、汽车或度假公寓的光像空间本身，观众不再注意布光。"
+        },
+        {
+          "index": 1,
+          "text": "独立剧情片用它避免以硬主光条强调情绪；故事需要戏剧切线、Butterfly 或演唱会边缘时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "包裹过度使方向消失会照平房间；自然主义仍有窗户一侧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从真实窗户或顶灯开始，沿同轴增加大型柔光或反射，保持温和比例，常低于 4:1。"
+        },
+        {
+          "index": 1,
+          "text": "光质柔和，颜色匹配空间，如透窗日光或暮色暖钨丝混合；避免无法解释为天花板的发光和无法解释为灯的 Kicker。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Naturalistic ambient wrap on [Subject], soft room tone, believable shadow, window-motivated without theatricality."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合不应显得刻意布光的安静当代剧情或记忆；黑色电影图形阴影或 Glam 不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Available Light 禁止添加灯具；此效果可以加灯。Soft Light 是通常使用的光质。"
+        },
+        {
+          "index": 1,
+          "text": "Motivated Lighting 是来源依据；Naturalistic Ambient 是整体无造型包裹感。Bounce Light 是常用方法。"
+        },
+        {
+          "index": 2,
+          "text": "High-Key 比大多数有人生活的房间更亮、更均匀。"
+        },
+        {
+          "index": 3,
+          "text": "Soft Light\n表现美感、记忆或温柔。"
+        },
+        {
+          "index": 4,
+          "text": "Available Light\n接受现有时刻。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Available Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《晒后假日》让度假房间与天空像自然发现；《海边的曼彻斯特》以可信包裹光表现新英格兰室内和冬日日光。"
+        },
+        {
+          "index": 1,
+          "text": "即使可能用了灯，两部影片都不会明显宣告主光位置。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是三点布光或无遮正午阳光：出现天花板无法解释的轮廓光，或要求安静却得到刺烈未塑形阳光。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：让每盏灯与窗户对齐并柔化，使方向只作为温和一侧保留。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Naturalistic Ambient 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "经过设计但看似普通室内或天空光的包裹照明；可加灯，但方向、硬度和颜色必须符合空间。"
+        },
+        {
+          "index": 2,
+          "text": "Naturalistic Ambient 与 Available Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Available Light 只用现有光；Naturalistic Ambient 模拟现有光，可隐藏灯以保持面孔可读。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Naturalistic Ambient？"
+        },
+        {
+          "index": 5,
+          "text": "适合不应显得布光明显的安静剧情；图形阴影或美颜是重点时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Naturalistic Ambient 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求柔和室内包裹、可信阴影、有窗户依据，禁止戏剧发光和硬 Kicker，并指定窗户一侧。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Naturalistic Ambient 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 2,
+      "alt": "Available Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Naturalistic Ambient"
+    }
+  ]
+}

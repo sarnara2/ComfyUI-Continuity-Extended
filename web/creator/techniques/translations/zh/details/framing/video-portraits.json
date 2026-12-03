@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/video-portraits",
+  "sourceHtmlSha256": "5fa25f5488b44d388368334e1570f6be51efe9f6fcc1f368f28b038baaab8894",
+  "description": "Video Portrait 是以稳定景别和耐心时长持续观察一人；面孔本身就是事件，时间带来亲密感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Video Portrait 不是说完台词就切走的特写，而是持续停留。"
+        },
+        {
+          "index": 1,
+          "text": "眨眼、呼吸、吞咽和面部微小生命成为内容，更像允许活着的绘画而非对白覆盖。"
+        },
+        {
+          "index": 2,
+          "text": "需要乒乓式覆盖、情节 Insert 或游览房间时不适合；冻结一切只循环一个元素则是 Cinemagraph。"
+        },
+        {
+          "index": 3,
+          "text": "这里人物以细微方式活着，时间本身是重点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定摄影机，使用 Close-Up 或 Medium Close-Up。"
+        },
+        {
+          "index": 1,
+          "text": "简单稳定的主光，停留数秒或更久，让时长被感知。"
+        },
+        {
+          "index": 2,
+          "text": "除非要求微推，否则不要移动。静帧提示词：Video portrait of [Subject], a held face, duration as intimacy."
+        },
+        {
+          "index": 3,
+          "text": "运动提示词：A long held portrait of [Subject], tiny life in the face, almost still."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一个人已经足够时使用，如 Screen Test 或会呼吸的近静止研究；不要游览或一出现思想就切走，停留就是作品。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Close-Up 是覆盖景别，通常会切走；Cinemagraph 冻结大部分画面并循环一个孤立动作。"
+        },
+        {
+          "index": 1,
+          "text": "Single 是场景覆盖中一人的占位；Video Portrait 以时长和静止的人作为完整事件。"
+        },
+        {
+          "index": 2,
+          "text": "Interview 证词有提问者，此处可没有。"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up\n读取微表情，适合重要对白。"
+        },
+        {
+          "index": 4,
+          "text": "Cinemagraph\n拒绝死去的照片。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Cinemagraph"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "沃霍尔的《屏幕测试》以人物、停留和时间构成基本语法；《爱尔兰人》也使用耐心长特写，虽然艺术历史语境不同。"
+        },
+        {
+          "index": 1,
+          "text": "保持人物。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是等待反打的对白 Close-Up，或身体冻结、蒸汽循环的 Cinemagraph；摄影机运动、台词处切走或完全冻结是信号。"
+        },
+        {
+          "index": 1,
+          "text": "固定镜头，让人物微微活着并停留。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Video Portrait 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以稳定景别持续研究一人，面孔或身形几乎静止但仍有细微生命，时长本身构成亲密。"
+        },
+        {
+          "index": 2,
+          "text": "Video Portrait 与 Close-Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up 常为台词或反应而存在然后切走；Video Portrait 可用类似裁切，但停留本身是重点。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Video Portrait？"
+        },
+        {
+          "index": 5,
+          "text": "一人足够且停留本身是作品时；普通正反打或未要求的循环 Cinemagraph 不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Video Portrait 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Video portrait of [Subject], a held face, duration as intimacy. 运动可用 A long held portrait of [Subject], tiny life in the face, almost still. 固定摄影机，只允许眨眼、呼吸或吞咽。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Video Portraits 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 4,
+      "alt": "Cinemagraph"
+    },
+    {
+      "index": 6,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 8,
+      "alt": "Video Portraits"
+    }
+  ]
+}

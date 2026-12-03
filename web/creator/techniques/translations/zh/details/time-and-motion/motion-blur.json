@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/motion-blur",
+  "sourceHtmlSha256": "4c1c55886f5f038c5b14ef30ec071bb809947e30de1b0f74e7f762bc1348ff2d",
+  "description": "Motion Blur 是曝光期间主体或摄影机运动造成的条纹或柔化；相对运动而言曝光越长，边缘越容易有意模糊。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "速度或创伤需要涂抹感时使用：车灯成长带、身体难以计数、甩镜暂时抹去空间；普通 180 度快门已有一定模糊。"
+        },
+        {
+          "index": 1,
+          "text": "此风格进一步让边缘失效；需要离散清晰碎片的断续战斗不适合。"
+        },
+        {
+          "index": 2,
+          "text": "那是短快门，虽然常被与相同战争电影混淆；高采样慢动作反而可更清晰。"
+        },
+        {
+          "index": 3,
+          "text": "不要在锐利镜头上加模糊叠层就称为快门效果。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "延长曝光或提高运动速度，使边缘在画格内形成条纹；Whip Pan 是短暂爆发。"
+        },
+        {
+          "index": 1,
+          "text": "固定摄影机拍快速主体是另一方式；夜灯有助形成光带。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Long-shutter motion blur on [Subject] or the world, streaks of light, bodies smearing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜街或恐慌摄影机运动需要拖影，如奔跑时灯光拉带；需要《拯救大兵瑞恩》清晰分段雨滴时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Motion Blur 是曝光拖影；本库 Low Shutter 是短快门角、低模糊和断续边缘。"
+        },
+        {
+          "index": 1,
+          "text": "Whip Pan 是快到抹去中间空间的摄影机旋转；高帧率慢动作每帧曝光较短，常更清晰。"
+        },
+        {
+          "index": 2,
+          "text": "Step Printing 同时拖影和跳步；不要混淆摄影的低快门速度与电影的低快门角。"
+        },
+        {
+          "index": 3,
+          "text": "Whip Pan\n转场、笑点或突然转移注意力。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        },
+        {
+          "index": 5,
+          "text": "Fast Motion\n真实时间容不下如此多生活。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 2,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Fast Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《科洛弗档案》让手持恐慌模糊怪物与街道；《谍影重重》等甩镜动作以模糊暂时失去地理。"
+        },
+        {
+          "index": 1,
+          "text": "《拯救大兵瑞恩》常被误列，但奥马哈海滩主要是短快门断续，而非长拖影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是短快门角的 Low Shutter：清晰雨滴和离散肢体但没有光带。"
+        },
+        {
+          "index": 1,
+          "text": "延长曝光或提高运动，使灯光成条；若需要《拯救大兵瑞恩》节奏，应换技法而非加模糊滤镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Motion Blur 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "快门打开时主体或摄影机运动产生的条纹与柔化，是曝光时间与速度共同作用。"
+        },
+        {
+          "index": 2,
+          "text": "Motion Blur 与 Low Shutter 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Motion Blur 是相对运动的较长曝光拖影；本库 Low Shutter 指短快门角、较少模糊和清晰断续帧。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Motion Blur？"
+        },
+        {
+          "index": 5,
+          "text": "速度或创伤应像绘画：夜灯光带、抹去中间的甩镜或难以计数的身体时。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Motion Blur 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明长快门条纹、拖动灯光与模糊身体，避免雨滴和肢体全部清晰。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Motion Blur 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 5,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Motion Blur"
+    }
+  ]
+}

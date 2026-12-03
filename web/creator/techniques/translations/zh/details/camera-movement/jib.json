@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/jib",
+  "sourceHtmlSha256": "cc77e8a3ca9d000473c461832c976b72e30d6d1c0fdce9164ba8655bfb31c9cd",
+  "description": "Jib Shot 使用短旋转臂升高、降低或扫动摄影机几英尺，是用于桌面、行走或双人镜头的紧凑型摇臂。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "几英尺就足够：音乐视频和对话可用它在鼓组上方、从盘子上升或轻轻离开双人镜头。"
+        },
+        {
+          "index": 1,
+          "text": "目标不是把人物变成城市全景；需要城市结尾或无弧线的直柱升降时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "臂长达数十英尺则接近 Technocrane。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "短臂围绕底座旋转，用遥控或液压云台补偿构图；移动通常为桌面到站姿等人物尺度。"
+        },
+        {
+          "index": 1,
+          "text": "视差真实但有限。提示词：short jib move, compact crane arm lifting or sweeping a few feet, more intimate than a full Technocrane."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小幅高度变化就足够时使用，尤其适合音乐视频和对话，例如从餐桌双人镜头抬起让房间重新出现。"
+        },
+        {
+          "index": 1,
+          "text": "叙事需要城市全景时不应使用小摇臂。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Up 可让地理空间成为主体；Pedestal Up 沿立柱直线上升，没有弧线。"
+        },
+        {
+          "index": 1,
+          "text": "Jib 会画出短弧；只需转头则使用 Tilt Up。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Up\n结束场景或揭示城市。"
+        },
+        {
+          "index": 3,
+          "text": "Pedestal Up\n不带摇臂弧线地升高。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Up"
+        },
+        {
+          "index": 2,
+          "alt": "Pedestal Up"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《爱乐之城》同时使用小升降和大摇臂；小臂案例应保持人物尺度。《爆裂鼓手》在鼓组附近以短臂强调汗水和鼓槌。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴几英尺的旋转语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是大型 Crane Up 或 Pedestal Up；迹象是天际线或完全垂直无弧线的立柱运动。"
+        },
+        {
+          "index": 1,
+          "text": "明确短臂、几英尺位移和亲密尺度终点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Jib Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "短旋转臂使摄影机升高、降低或扫动几英尺，是摇臂家族的紧凑版本。"
+        },
+        {
+          "index": 2,
+          "text": "Jib Shot 与 Crane Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crane Up 可移动数十英尺并将人物变成风景；Jib 常用于桌面、鼓组和短距离双人镜头。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Jib Shot？"
+        },
+        {
+          "index": 5,
+          "text": "小幅升降或扫动足以形成强调时；不适合以城市全景结束电影。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Jib Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 compact jib arm, a few feet of lift or sweep, intimate scale, no Technocrane skyline，并指定起终高度。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Jib Shot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Up"
+    },
+    {
+      "index": 5,
+      "alt": "Pedestal Up"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Jib Shot"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/wandering",
+  "sourceHtmlSha256": "05a3722deaaf5b7b72cb38593f57cd26349cf035a884c083582bbe5a202eec40",
+  "description": "Wandering 让摄影机带着好奇在主体附近游移，尚未确定目标时，寻找本身就是动作。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观看就是行动：开场、派对和街道中镜头像尚未决定何者重要的客人。"
+        },
+        {
+          "index": 1,
+          "text": "重点是发现而非预先锁定英雄；摄影机知道目标并直奔时，游移就结束。"
+        },
+        {
+          "index": 2,
+          "text": "追猎是跟拍；永远没有发现的游览也空洞，好奇仍需要值得探索的世界。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用稳定器或手持，人物高度，不锁定轴线；速度有意不均匀。"
+        },
+        {
+          "index": 1,
+          "text": "让画面掠过群众、角落和未完成事件，再抵达发现。提示词：Wandering camera near [Subject], unmotivated drift that becomes curiosity, a search without a target yet."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合探索地点的开场或摄影机尚未选择立场的搜索；场景权力关系已由调度明确时不应游移。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Handheld 是身体持机及抖动，也可明确瞄准；Steadicam 可游移也可精确跟随。"
+        },
+        {
+          "index": 1,
+          "text": "Wandering 描述发现的动机；固定支架 Pan 从一点巡视，而 Wandering 实体移动。"
+        },
+        {
+          "index": 2,
+          "text": "Handheld\n紧迫感与身体现场感。"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n穿过建筑的平滑连接运动。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Handheld"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《人类之子》开场先让摄影机发现街道，再让事件发生；《大玩家》开场游移搜索并逐渐形成叙事。"
+        },
+        {
+          "index": 1,
+          "text": "语法：先看，后知道。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Hero Cam 或干净跟拍：主体从一开始就居中且势不可挡。"
+        },
+        {
+          "index": 1,
+          "text": "先漂移、错过再找到，让空间先于目标存在。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Wandering 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机尚未选定目标而搜索空间，漂移之后才发现内容。"
+        },
+        {
+          "index": 2,
+          "text": "Wandering 与 Handheld 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Handheld 描述支撑与抖动；Wandering 描述好奇而非预先瞄准的动机，也可用稳定器平滑执行。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Wandering？"
+        },
+        {
+          "index": 5,
+          "text": "开场或摄影机尚未选择立场的搜索；场景调度已是重点时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Wandering 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定通过漂移发现而非锁定目标。例如：Wandering camera near [Subject], unmotivated drift that becomes curiosity, a search without a target yet."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Wandering 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Handheld"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Wandering"
+    }
+  ]
+}

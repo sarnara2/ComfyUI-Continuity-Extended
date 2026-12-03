@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/photography",
+  "sourceHtmlSha256": "0ad3cafb825cc91ef77d0ef92b4be948703aae80bc134a79b4a300c84dc29843",
+  "description": "映画を一枚の写真のプリントのように扱い、決定的な構図と整えた光を重視する表現です。動きは可能ですが、一枚として成立することが基準です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保持します。これが一枚の写真です。"
+        },
+        {
+          "index": 1,
+          "text": "ろうそくの室内を絵画のように配置し、川の写真は空に露出を合わせます。"
+        },
+        {
+          "index": 2,
+          "text": "人物は場面ではなくシャッターが閉じるように配置されます。Arthouseの忍耐に近いものの同じではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Arthouseは空で少し不格好な長い画面も使えます。Photographyは時間がなくても成立する決まった瞬間と光を求めます。"
+        },
+        {
+          "index": 4,
+          "text": "カメラが探し回るなら静止写真の表現ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "三脚と一つの構図を使います。"
+        },
+        {
+          "index": 1,
+          "text": "人物を配置するか静かな仕草を待ち、窓、ろうそく、一つの整えた主光を使います。"
+        },
+        {
+          "index": 2,
+          "text": "35〜85mmや写真の切り取りとしてのズームを使います。一枚の決定的な画面、整えた光、プリントのような映画を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肖像、風景、ろうそくのTableauなど一枚の画像が主題の場合に。編集用の移動や構図を拒む空の時間には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Photographyはプリントの文法、Tableauは配置された群像です。"
+        },
+        {
+          "index": 1,
+          "text": "Centered Compositionは配置規則で、Arthouseは決定的瞬間を避ける場合もあります。"
+        },
+        {
+          "index": 2,
+          "text": "Static Locked-Offはカメラの固定だけです。動いていても各フレームが写真として成立すればPhotographyになれます。"
+        },
+        {
+          "index": 3,
+          "text": "不自然な余白の空の固定画面はArthouseに近くなります。"
+        },
+        {
+          "index": 4,
+          "text": "Tableau\n配置を保つ。"
+        },
+        {
+          "index": 5,
+          "text": "Centered Composition\n支配、儀式、コメディ、運命を表す。"
+        },
+        {
+          "index": 6,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tableau"
+        },
+        {
+          "index": 1,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Barry Lyndonはろうそくの静止画と画家の切り取りのようなズームを使います。The New Worldは自然光で露光された一枚のような画面を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arthouseの空の時間や歩きながらの会話とは異なります。一枚として成立しない画面や探すカメラは違います。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを固定し、プリントとして構成し、一つの光を整えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPhotographyとは？"
+        },
+        {
+          "index": 1,
+          "text": "決定的な構図と写真のような光を使い、映画を一枚のプリントとして扱う表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Arthouseとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "両方がカメラを固定できますが、Arthouseは不完全でも時間と余白を使い、Photographyは一枚として成立する瞬間を求めます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "肖像、風景、ろうそくのTableauなど一枚の画像が主題の場合に。探す記録カメラや構図を拒む空の時間には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Still-photography grammar on [Subject], a single decisive frame, posed light, tripod, the movie pretending to be a print. プリントの種類を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "写真風の映画表現の例"
+    },
+    {
+      "index": 1,
+      "alt": "Tableau"
+    },
+    {
+      "index": 2,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Photography"
+    }
+  ]
+}

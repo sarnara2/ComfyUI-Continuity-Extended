@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/car-chasing",
+  "sourceHtmlSha256": "faa86f8a5e9739cf3831c0bc5cbce60b748a7c97ac7cd923924b64c9cf5a864e",
+  "description": "Car Chasingは別の車から速度を合わせて追跡を撮影し、道路を舞台に二台の位置関係を見せる手法です。固定された車内視点ではなく、追う側の視点です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "二台の車の攻防を描きます。カメラは追う車、または二台に速度を合わせる撮影車に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "両車が動くため、木、街灯、車線が視差で流れます。駐車中の会話には必要ありません。"
+        },
+        {
+          "index": 2,
+          "text": "駐車場に二台あるだけでは追跡になりません。空撮を意図しない限りドローン視点に切り替えず、別車両から速度を合わせる表現を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "撮影用トレーラー、追跡車、または速度を合わせた仮想経路を使います。望遠では距離が圧縮され、広角では二台と道路を収められます。"
+        },
+        {
+          "index": 1,
+          "text": "進行方向と位置関係を保ちます。プロンプト例：[Subject]のカーチェイス、別の車から追跡、速度を合わせ、道路を舞台にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "車同士の追跡に使います。一台が駐車しているだけの場面には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Road Rushは地面近くの路面が主役です。Buckle Upは一台の車内視点です。"
+        },
+        {
+          "index": 1,
+          "text": "Tracking Shotは歩く人物も追えますが、Car Chasingは道路を進み追われる車を被写体にします。"
+        },
+        {
+          "index": 2,
+          "text": "Road Rush\n道路自体を主役にします。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n歩く人物に伴走し、移動を旅として捉えます。"
+        },
+        {
+          "index": 4,
+          "text": "Buckle Up\n車を三脚のように使います。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Road Rush"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Buckle Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『マッドマックス 怒りのデス・ロード』は砂漠が流れる中で追跡車両の関係を保ちます。『フレンチ・コネクション』は車から列車を追う攻防を描きます。"
+        },
+        {
+          "index": 1,
+          "text": "二台の速度と位置関係を合わせる表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは一台の車を美しく見せるだけの撮影です。二台目、流れる背景、追跡の位置関係がないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "別車両から速度を合わせて追い、周囲の何かが流れるようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるCar Chasingとは？"
+        },
+        {
+          "index": 1,
+          "text": "道路を舞台に、別の車から速度を合わせて二台の追跡関係を撮る手法です。"
+        },
+        {
+          "index": 2,
+          "text": "Car ChasingとBuckle Upの違い"
+        },
+        {
+          "index": 3,
+          "text": "Buckle Upは一台の車内に固定した視点です。Car Chasingは別車両から追う側の視点で追跡関係を保ちます。"
+        },
+        {
+          "index": 4,
+          "text": "Car Chasingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "二台が追跡しているときです。駐車中の会話や一台だけの製品紹介には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCar Chasingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "別車両からの追跡と速度合わせを指定します。例：[Subject]のカーチェイス、別の車から追跡、速度を合わせ、道路を舞台にする。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Car Chasingの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Road Rush"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Buckle Up"
+    },
+    {
+      "index": 9,
+      "alt": "Car Chasing"
+    }
+  ]
+}

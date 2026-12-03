@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/through-object-in",
+  "sourceHtmlSha256": "27db4e813be1ddd1032ff0dab803f975b49b2ccacc478b01bed987a39c533c81",
+  "description": "Through Object In 让摄影机通过杯子、钥匙孔、扬声器或嘴等具体物件进入，沿连续空间路径抵达主体，常伴随尺度变化。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从物件进入：用于不可能的揭示、笑点或无视墙壁的房屋游览；具体道具是门，而非普通墙面。"
+        },
+        {
+          "index": 1,
+          "text": "穿越过程中物体必须保持厚度与形状；从杯子直接切至脸不是这一技法。"
+        },
+        {
+          "index": 2,
+          "text": "Flying Cam Transition 穿越建筑门槛，此处穿过道具；关键是空间连续。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "建立三维路线，将实拍与数字内部连接，选择可信的镜头行为和速度变化。"
+        },
+        {
+          "index": 1,
+          "text": "指定物件、穿越及到达。提示词：Through-object-in on [Subject], the camera entering via a cup, keyhole, speaker, or mouth, matter as a door."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合通过具体物件完成不可能的揭示；不要用直接切镜伪装穿越。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pass Through 使用墙或身体；Object Portal 把物件当门。"
+        },
+        {
+          "index": 1,
+          "text": "Through Object Out 是反向退出；Through Object In 通过道具后抵达主体。"
+        },
+        {
+          "index": 2,
+          "text": "Pass Through\n切开建筑而非影片。"
+        },
+        {
+          "index": 3,
+          "text": "Object Portal\n道具是虫洞。"
+        },
+        {
+          "index": 4,
+          "text": "Through Object Out\n从物件中离开。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pass Through"
+        },
+        {
+          "index": 2,
+          "alt": "Object Portal"
+        },
+        {
+          "index": 4,
+          "alt": "Through Object Out"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《战栗空间》穿过实体摄影机无法进入的开口探索联排房屋；《搏击俱乐部》开场从微观神经影像进入叙述者处境。"
+        },
+        {
+          "index": 1,
+          "text": "《谜一样的双眼》从航拍连续感进入人群；《成为约翰·马尔科维奇》把物件中的入口当作门。"
+        },
+        {
+          "index": 2,
+          "text": "《战栗空间》（2002）\n摄影机探索住宅并穿过实体上难以到达的开口。"
+        },
+        {
+          "index": 3,
+          "text": "《搏击俱乐部》（1999）\n开场从微观神经影像到叙述者眼前处境。"
+        },
+        {
+          "index": 4,
+          "text": "《谜一样的双眼》（2009）\n体育场靠近与追逐形成从空中到人群的连续感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Panic Room 2002"
+        },
+        {
+          "index": 1,
+          "alt": "Fight Club 1999"
+        },
+        {
+          "index": 2,
+          "alt": "The Secret in Their Eyes 2009"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是杯子切至脸：没有物体内部和厚度。"
+        },
+        {
+          "index": 1,
+          "text": "实际穿过指定道具，保持形状并抵达另一侧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Through Object In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机沿连续路径通过钥匙孔、杯子等具体物件进入并抵达主体，常改变尺度。"
+        },
+        {
+          "index": 2,
+          "text": "Through Object In 与 Pass Through 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Pass Through 使用建筑或身体；Through Object In 以具体道具为门，常伴随尺度变化。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Through Object In？"
+        },
+        {
+          "index": 5,
+          "text": "从物件进入场景、完成笑点、不可能的房屋游览或入口时；不要用切镜伪造。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Through Object In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定物件、穿越和到达。例如：Through-object-in on [Subject], the camera entering via a cup, keyhole, speaker, or mouth, matter as a door."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Through Object In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Pass Through"
+    },
+    {
+      "index": 5,
+      "alt": "Object Portal"
+    },
+    {
+      "index": 7,
+      "alt": "Through Object Out"
+    },
+    {
+      "index": 9,
+      "alt": "Panic Room 2002"
+    },
+    {
+      "index": 10,
+      "alt": "Fight Club 1999"
+    },
+    {
+      "index": 11,
+      "alt": "The Secret in Their Eyes 2009"
+    },
+    {
+      "index": 12,
+      "alt": "Through Object In"
+    }
+  ]
+}

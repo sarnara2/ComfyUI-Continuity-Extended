@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/eyes-in",
+  "sourceHtmlSha256": "fa8b1c04a8fec6ee9ecdf36614f0e0f62ddb7aa233a872329764c22507a3b57d",
+  "description": "Eyes In 让摄影机实体推进至目光内部，直到虹膜占满画面，肖像成为眼球内部空间。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "思想在眼睛中：顿悟、谎言或记忆通过移动抵达，而非直接切至极特写。"
+        },
+        {
+          "index": 1,
+          "text": "脸部周围世界消失，眼睛成为房间；不动的美容特写不是此镜头。"
+        },
+        {
+          "index": 2,
+          "text": "眼睛不是目标时停在中近景即可；Mouth In 的目标是嘴，不要混淆。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从脸开始，在眼睛内部结束；缓慢推进、不俯仰、保持眼神光。"
+        },
+        {
+          "index": 1,
+          "text": "最后几厘米可使用微距或近摄镜，身份必须保持一致。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Eyes-in push on [Subject], the camera traveling into the gaze until the irises own the frame, a portrait that becomes an interior."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合决定、谎言或记忆落在瞳孔中的内向时刻；不应作为默认肖像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Push In 可停在整张脸的特写；Extreme Close-Up 是景别，不一定有运动。"
+        },
+        {
+          "index": 1,
+          "text": "Mouth In 进入嘴唇和牙齿；Eyes In 的目标是虹膜。"
+        },
+        {
+          "index": 2,
+          "text": "Push In\n让念头落地，不必急促。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Close-Up\n细节本身成为场景。"
+        },
+        {
+          "index": 4,
+          "text": "Mouth In\n语言或饥饿成为场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Push In"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 4,
+          "alt": "Mouth In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《梦之安魂曲》推进瞳孔直到眼睛成为地点；《圣女贞德蒙难记》将眼睛作为建筑般空间，常无需实际推进。"
+        },
+        {
+          "index": 1,
+          "text": "语法：目光成为房间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是漂亮但静止的大眼极特写：仍是整张脸，没有进入虹膜。"
+        },
+        {
+          "index": 1,
+          "text": "指定虹膜填满终帧、缓慢推进并保持身份。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Eyes In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机向目光推进直至虹膜充满画面，使肖像成为内部空间。"
+        },
+        {
+          "index": 2,
+          "text": "Eyes In 与 Extreme Close-Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "极特写是可静止的景别；Eyes In 是以虹膜为终点的运动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Eyes In？"
+        },
+        {
+          "index": 5,
+          "text": "顿悟、谎言或记忆应落在眼睛中时；不应作为美容默认效果。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Eyes In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定最终虹膜填满画面的推进。例如：Eyes-in push on [Subject], the camera traveling into the gaze until the irises own the frame."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Eyes In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Push In"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Mouth In"
+    },
+    {
+      "index": 9,
+      "alt": "Eyes In"
+    }
+  ]
+}

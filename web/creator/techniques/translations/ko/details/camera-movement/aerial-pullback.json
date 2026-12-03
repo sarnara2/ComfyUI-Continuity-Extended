@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/aerial-pullback",
+  "sourceHtmlSha256": "c52ca15d3425b28c2ba539193a77a6a485cc16370d429a86cca1df3c283675d6",
+  "description": "에어리얼 풀백은 높은 곳에서 상승하며 뒤로 물러나 인물이나 건물이 풍경 속의 작은 점이 되게 한다. 지상 크레인이 아닌 헬리콥터나 높은 드론 높이에서 장면의 중심을 지형으로 넘긴다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "한 장을 마무리하며 지형이 화면을 지배한다."
+        },
+        {
+          "index": 1,
+          "text": "연속성을 확인할 수 있을 만큼 인물을 추적한 뒤 땅, 도시 또는 군대가 화면을 채운다. 타이밍에 따라 해방감이나 지워지는 느낌이 달라진다."
+        },
+        {
+          "index": 2,
+          "text": "얼굴이 아직 필요한 장면의 시작이나 수십 피트의 테크노크레인으로 충분한 경우에는 적합하지 않다. 사람 높이의 공기를 벗어나지 않았다면 크레인 이동이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "헬리콥터, 높은 드론 또는 가상 카메라를 상승과 후퇴가 이어지는 경로로 움직인다. 규모가 바뀌어도 알아볼 수 있는 기준점을 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "수평선은 유지할 수 있다. 인물이 지형 속 작은 점이 될 때까지 상승하며 물러나는 항공 풀백을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "지형이 중심이 되며 한 장을 마무리할 때 사용한다. 예를 들어 능선의 기수가 사막 속 작은 점이 된다."
+        },
+        {
+          "index": 1,
+          "text": "마지막 화면이 같은 인물의 중간 전신 구도라면 풀백을 사용하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Up은 사람 높이에서 팔로 시작해 광장 정도만 드러낼 수 있다. Extreme Long Shot은 그러한 마지막 구도의 정지 화면일 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Aerial Push In은 지도에서 인물로 향하는 반대 경로다. Aerial Pullback은 고도와 후퇴를 결합해 땅이 화면을 지배하게 한다."
+        },
+        {
+          "index": 2,
+          "text": "Crane Up\n장면을 끝내거나 도시를 드러내고 인물을 풍경의 일부로 만든다."
+        },
+        {
+          "index": 3,
+          "text": "Extreme Long Shot\n규모 자체가 감정이다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Up"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lawrence of Arabia는 사막의 규모로 인물을 지우면서도 규정한다. The Lord of the Rings는 높은 풀백으로 일행이 산맥과 평원 속 작은 점처럼 보이게 한다."
+        },
+        {
+          "index": 1,
+          "text": "산을 복사하기보다 장면의 중심을 땅으로 넘기는 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Up이나 Extreme Long Shot으로 잘라 넘기는 방식으로 잘못 표현될 수 있다. 지브 정도의 높이만 올라가거나 규모가 갑자기 뛰는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "높은 곳에서 연속적으로 상승하고 후퇴하며 인물을 계속 추적할 수 있게 하고 마지막에는 땅이 화면을 지배하게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Aerial Pullback이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "높은 카메라가 상승하며 물러나 인물이나 건물이 풍경 속에서 작아지면서 장면의 중심을 지형으로 넘기는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback과 Crane Up의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Crane Up은 지상의 팔로 이동해 도시 한 블록이나 광장에서 끝날 수 있습니다. Aerial Pullback은 헬리콥터나 높은 드론 고도에서 지도 같은 풍경이 지배할 때까지 이동합니다."
+        },
+        {
+          "index": 4,
+          "text": "Aerial Pullback은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "얼굴이 아니라 땅, 군대 또는 도시로 한 장을 끝낼 때 사용합니다. 장식적인 드론 정지 비행에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Aerial Pullback을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]에서 상승하며 물러나 풍경이 지배하게 하고 헬리콥터나 높은 드론 시점에서 인물이 추적되다가 작은 점이 된다고 지정하세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Aerial Pullback 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Up"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 8,
+      "alt": "Aerial Pullback"
+    }
+  ]
+}

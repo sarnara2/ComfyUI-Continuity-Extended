@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/epiphany",
+  "sourceHtmlSha256": "c1080d7d7e4cd2d5def5529d8282cbe72bff87c5c45b0fdad338cf1cab02fca1",
+  "description": "Epiphany Lightingは気付きの瞬間に合わせて光が変化し、人物を部屋の中で最も明るく読める存在にする照明です。静的な設定ではなく、理解と共に光が人物を見つけます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "思考を見えるようにします。暗い室内、森、礼拝堂で、雲、扉、隠れた照明、マッチなどが変化し、考えがランプを点けたかのように顔へ主光が当たります。"
+        },
+        {
+          "index": 1,
+          "text": "精神的・内面的な映画では、露出の変化を洞察として読ませます。単に美しい場面全体や突然の驚かせる閃光には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "光だまりが変化しなければCameoや静止した光線です。光線が雰囲気だけなら、思考を伴わないVolumetric Lightです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗い状態から始め、雲間の太陽、開く扉、明るくなる実用光、遮光を外した照明など、理由のある光を顔に当てます。与えられた光に感じさせるため、上方や後方から使うことが多いです。"
+        },
+        {
+          "index": 1,
+          "text": "柔らかい包む光にも急な光線にもでき、前の暗さより暖かく明瞭な色を使うことがあります。動画では変化そのものがショットです。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]にEpiphany Light、考えがランプを点けたように突然分かりやすく明るくなる。動作：気付きと共に光が[Subject]を見つけ、顔が部屋で最も明るくなる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "決断、救い、告白など、理解を目に見えるようにしたいときに使います。物語上の理由のない無作為な明るさの変化にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cameo Lightingは静的な光だまりに人物を分離します。Volumetric Lightは空気中の光線であり、Epiphanyでも使えますが目的は気付きに合わせた顔の変化です。"
+        },
+        {
+          "index": 1,
+          "text": "Spotlightは舞台の器具であり思考とは限りません。High-Keyは画面全体の明暗比であり、光の到来ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Cameo Lighting\n世界を消し人物を残します。"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light\n被写体だけでなく空気も写します。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cameo Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ツリー・オブ・ライフ』は太陽や室内光が注意そのものを明るくしたように現れます。『沈黙－サイレンス－』は精神的な危機の瞬間に、顔へ突然または与えられた光を使います。"
+        },
+        {
+          "index": 1,
+          "text": "レンズフレアの飾りではなく、変化が重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは静的なCameoや装飾的なVolumetric Lightです。変化がない、または明るさに理由がないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "暗い状態から始め、思考の瞬間に理由のある光が顔を見つけるようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるEpiphany Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "気付きの瞬間に合わせて光を変化させ、人物を突然最も明るく読める存在にする方法です。"
+        },
+        {
+          "index": 2,
+          "text": "EpiphanyとCameo Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Cameoは暗い背景の静的な光だまりです。Epiphanyは思考と共に、理由のある光が顔を見つける変化です。"
+        },
+        {
+          "index": 4,
+          "text": "Epiphany Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "決断や洞察を露出の変化として見せたいときです。内面の転換がない場面の装飾には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でEpiphanyを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "気付きと共に顔が突然分かりやすく明るくなると指定します。動画では暗い状態から光が被写体を見つける変化を示し、その原因も明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Epiphanyの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Cameo Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 6,
+      "alt": "Epiphany"
+    }
+  ]
+}

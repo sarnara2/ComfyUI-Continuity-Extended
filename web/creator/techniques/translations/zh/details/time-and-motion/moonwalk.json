@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/moonwalk",
+  "sourceHtmlSha256": "0e7e6c8edbcf7cc91a1ba573046a8582b065a348d8b07c17ef60abdaf50714b1",
+  "description": "Moonwalk 是向后滑行却产生向前行走错觉的舞步：躯干直立，一只脚滑动、另一只推动，地面保持接触；世界时间仍向前。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "步态本身是奇观时使用，如舞蹈、不服从地面的反派或像冰的街道；湿沥青或舞台有助识别。"
+        },
+        {
+          "index": 1,
+          "text": "衣摆应跟随滑动而非像走步般弹跳；碎石追逐、悲伤倒回或玩具循环不适合。"
+        },
+        {
+          "index": 2,
+          "text": "Reverse Motion 会倒放整个世界；Boomerang 会来回循环。"
+        },
+        {
+          "index": 3,
+          "text": "Double Dolly 让人物和摄影机同平台移动，使世界滑动但双脚可正常走；Moonwalk 的错觉来自身体。"
+        },
+        {
+          "index": 4,
+          "text": "不要同时旋转或漂浮。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "描述向后滑、躯干直立、一脚滑动另一脚推动；摄影机可固定或侧向跟踪。"
+        },
+        {
+          "index": 1,
+          "text": "保持与地面接触。提示词：Moonwalk of [Subject], backward glide that reads as forward myth, slide as dance grammar."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "步态是戏法时使用，如湿夜沥青上的后滑；不要以普通步行倒放替代。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Moonwalk 不是整条街道倒转的 Reverse Motion，也不是 Boomerang 循环。"
+        },
+        {
+          "index": 1,
+          "text": "Double Dolly 可通过人物和摄影机共同移动制造相似漂浮，但脚可正常走；Moonwalk 去掉普通步行的抬脚跟节奏。"
+        },
+        {
+          "index": 2,
+          "text": "Infinite Loop 可连接滑行，但它是接合而非步态。"
+        },
+        {
+          "index": 3,
+          "text": "Double Dolly\n内在状态外化：人物被一种想法带走。"
+        },
+        {
+          "index": 4,
+          "text": "Boomerang\n把手势变成玩具。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Double Dolly"
+        },
+        {
+          "index": 2,
+          "alt": "Boomerang"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《月球漫步》和迈克尔·杰克逊音乐视频是此语法：静帧应是滑动中途而非休息姿势。"
+        },
+        {
+          "index": 1,
+          "text": "斯派克·李的 Double Dolly 是摄影机平台近亲，物理原因不同。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是普通向后走或 Reverse Motion；普通抬脚跟、走路摆臂或雨向上升是信号。"
+        },
+        {
+          "index": 1,
+          "text": "平滑后退、躯干直立、脚接触地面，世界仍向前运行。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Moonwalk 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "向后滑行的舞步，身体平滑移动，脚不表现普通走路，世界仍按正常时间前进。"
+        },
+        {
+          "index": 2,
+          "text": "Moonwalk 与 Double Dolly 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Double Dolly 让表演者与摄影机共同移动、世界滑动；Moonwalk 是双脚的滑行错觉，可固定或侧向跟拍。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Moonwalk？"
+        },
+        {
+          "index": 5,
+          "text": "步态本身是奇观、地面应像冰时；无法表现滑行的地形不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Moonwalk 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定 backward glide、upright torso、一脚滑动及非普通抬脚跟；世界正常向前，避免倒放和漂浮。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Moonwalk 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Double Dolly"
+    },
+    {
+      "index": 5,
+      "alt": "Boomerang"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Moonwalk"
+    }
+  ]
+}

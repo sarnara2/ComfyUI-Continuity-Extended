@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/knights-diary",
+  "sourceHtmlSha256": "b3c3be701780af28f6eaaddcafe21d2e616c9c05cb661e89f376f644cf7eacea",
+  "description": "Knight's Diaryは金箔の光、鉄の質感、布の泥、外を歩いた聖人のように疲れた顔で、泥のついた装飾写本のページとして画面を扱います。プラスチックの城祭りではなく時代の物質感です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "探求、告白、中世風の色調をまとった現代人に。ハイライトの金、鎖か板金の質感、奥行きの浅い室内か濡れた野原を使います。Agamemnonは王に当たる古代の太陽です。"
+        },
+        {
+          "index": 1,
+          "text": "こちらは戦争の書。清潔なコスプレ、光る剣、観光地の城壁には不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "泥も金もなければ単に中世という言葉だけです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の高さ、35〜50mm、固定。金箔はフィルターではなくハイライトとして使います。"
+        },
+        {
+          "index": 1,
+          "text": "硬いかやや柔らかい昼光、布の泥、重みのある鉄。一人の人物を判別できるようにします。"
+        },
+        {
+          "index": 2,
+          "text": "きれいすぎる衣装の鋼は避けます。例: Knight's-diary image of [Subject], illuminated-manuscript gold, iron, mud, a page from a crusade."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "探求の静止画、告白、生きた顔のある十字軍のページに。ぴかぴかの祭りの騎士には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Agamemnonは悪い空の下の青銅色の夕暮れと悲劇の規模。Knight's Diaryは金箔、鉄、泥、生きた絵としての写本です。"
+        },
+        {
+          "index": 1,
+          "text": "Hard Lightは照明。ここでは泥に当たる金色の光です。"
+        },
+        {
+          "index": 2,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        },
+        {
+          "index": 3,
+          "text": "Hard Light\n荒さ、正午の日光、尋問。"
+        },
+        {
+          "index": 4,
+          "text": "Ink Riot\n画像からインクがあふれます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Agamemnon"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Ink Riot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『グリーン・ナイト』は疲れた探求者を泥、金属、不思議な金色で囲み、『ROCK YOU!』にも冗談の前に鉄と華やかな儀式の静かな画面があります。"
+        },
+        {
+          "index": 1,
+          "text": "ページと泥を共存させます。画面をコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "光る剣のファンタジー素材やAgamemnonの暗い夕暮れへの逸脱。鏡のような鋼と泥のなさが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "金箔、鉄の重み、泥、疲れた聖人を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のKnight's Diaryとは？"
+        },
+        {
+          "index": 1,
+          "text": "装飾写本の金、鉄、泥、十字軍のページにいる生きた顔による中世の物質感。城の紹介ショットではなく質感と光です。"
+        },
+        {
+          "index": 2,
+          "text": "Knight's DiaryとAgamemnonの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Agamemnonは青銅色の太陽と暗い空。Knight's Diaryは金箔と泥、写本の原理。同じ古い金属でも別のページです。"
+        },
+        {
+          "index": 4,
+          "text": "Knight's Diaryを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "探求、告白、疲れた顔への時代的な色調に。清潔なコスプレや光る剣は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "鉄、泥、光としての金と Knight's-diary image of [Subject], illuminated-manuscript gold, iron, mud, a page from a crusade. を指定。固定カメラと判別できる一人の人物を保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "騎士の日記の例"
+    },
+    {
+      "index": 1,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Ink Riot"
+    },
+    {
+      "index": 5,
+      "alt": "騎士の日記"
+    }
+  ]
+}

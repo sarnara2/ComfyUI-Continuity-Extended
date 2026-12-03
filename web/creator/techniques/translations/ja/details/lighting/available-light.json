@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/available-light",
+  "sourceHtmlSha256": "2f4ada557e1ca1e5fc1ad01f428beb46717f7f8e59f19c401939ea8129b357df",
+  "description": "Available Lightは撮影側が照明を追加・変更する前から現場にある太陽、空、既存の室内照明だけを使う手法です。その時間帯と元のコントラストを受け入れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "その日の光が照明担当になります。天井灯一つの台所やナトリウム灯の駅など、そこにある光に露出を合わせ、人物をその中に配置します。"
+        },
+        {
+          "index": 1,
+          "text": "ドキュメンタリーや一部の劇映画では、この制限自体が映像の特徴になります。夜間照明の制御、太陽が維持できない頬の三角形、三時間にわたる場面の一致が必要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "反射板を追加した時点で、純粋なAvailable LightではなくBounceや自然に見せる補助になります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "照明を追加せず、太陽の角度、天候、既存の設備を選びます。"
+        },
+        {
+          "index": 1,
+          "text": "硬さは太陽や空に従い、晴天は硬く曇天は柔らかくなります。色温度もその時間の実際の光に従います。真昼は約5600K、夕方は暖かく、室内は設置された照明によります。"
+        },
+        {
+          "index": 2,
+          "text": "明暗差が大きい場合は顔か空のどちらかに露出を合わせます。プロンプト例：[Subject]を太陽、空、既存の室内照明だけで照らすAvailable Light、ドキュメンタリー的な控えめさ、照明追加なし。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "その時間と場所の光を受け入れられる尾根、実際の台所、物語に必要な時間の街路などに使います。HMIを追加しながらAvailable Lightと呼ばないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Motivated Lightingは現場の光を模した隠れた照明を追加します。Naturalistic Ambientは演出を感じさせないよう作る光で、照明を追加する場合があります。"
+        },
+        {
+          "index": 1,
+          "text": "Golden HourとBlue Hourは特定の自然光の状態です。Practical Lightingは既存の器具を増強せずに使う場合、Available Lightにもなれます。"
+        },
+        {
+          "index": 2,
+          "text": "Naturalistic Ambient\n照明の技術を感じさせない自然な光です。"
+        },
+        {
+          "index": 3,
+          "text": "Motivated Lighting\n世界の光を模しながら制御します。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Naturalistic Ambient"
+        },
+        {
+          "index": 1,
+          "alt": "Motivated Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『天国の日々』は一日の自然光が変わる時間を待ち、『レヴェナント：蘇えりし者』は現場の太陽、曇り空、その場の火に合わせて撮影しました。"
+        },
+        {
+          "index": 1,
+          "text": "『自然』というフィルターではなく、時間と場所に合わせて待つ考え方です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはMotivated LightingをAvailable Lightとして扱うことです。真昼の直射日光の中で影側の頬に完璧な補助光があることなどが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "追加照明を外すか、設定をMotivated Lightingと呼びます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるAvailable Lightとは？"
+        },
+        {
+          "index": 1,
+          "text": "撮影側が追加や変更をする前から現場にある太陽、空、既存の照明です。"
+        },
+        {
+          "index": 2,
+          "text": "Available LightとNaturalistic Ambientの違い"
+        },
+        {
+          "index": 3,
+          "text": "Available Lightは照明を追加しません。Naturalistic Ambientは既存の光を模し、顔を見せるため隠れた照明を使うことがあります。"
+        },
+        {
+          "index": 4,
+          "text": "Available Lightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "実際の時間と場所が重要で、その条件に合わせて撮影を予定できるときです。連続性や特定の人物照明を固定する必要がある場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でAvailable Lightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "太陽、空、既存の設備のみ、追加照明なし、と指定し、時刻と実際の光の方向を明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Available Lightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Naturalistic Ambient"
+    },
+    {
+      "index": 2,
+      "alt": "Motivated Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Available Light"
+    }
+  ]
+}

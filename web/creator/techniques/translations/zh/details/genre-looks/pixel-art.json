@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/pixel-art",
+  "sourceHtmlSha256": "5512544ae73f96e58149456c55a6b3de9d8680642b6db87a2d7792e0206f58ca",
+  "description": "Pixel Art 用可见方块或低分辨率网格构成图像；世界由离散像素组成，而非连续颗粒。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "整个世界是方块。如果实际需要可玩游戏的表现，应选择 Video Game。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "风格由光线、色板、镜头和调度共同构成，不能只写风格名称。提示词：Pixel-art treatment of the subject, chunky samples, limited palette, game-sprite cinema."
+        },
+        {
+          "index": 1,
+          "text": "写明开始状态、一次变化和可供下一镜继承的结束画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "当世界应由方块构成时使用；不要仅为让画面显得昂贵而使用。"
+        },
+        {
+          "index": 1,
+          "text": "如果实际需要可玩游戏的效果，优先使用 Video Game。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pixel Art 容易与 Video Game、Animation 混淆；如果世界由方块构成，应选择 Pixel Art。"
+        },
+        {
+          "index": 1,
+          "text": "如果情节重点是可玩游戏，则选择 Video Game。"
+        },
+        {
+          "index": 2,
+          "text": "Video Game\n世界可以游玩。"
+        },
+        {
+          "index": 3,
+          "text": "Animation\n世界是被构建的，而非拍摄所得。"
+        },
+        {
+          "index": 4,
+          "text": "Film Noir\n犯罪、罪恶感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Video Game"
+        },
+        {
+          "index": 2,
+          "alt": "Animation"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "可参考《无敌破坏王》相关视觉和独立游戏；借鉴摄影机、光线与主体关系，不复制受版权保护的静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见问题是要求 Pixel Art 却得到 Video Game；它也容易与 Animation 混淆。"
+        },
+        {
+          "index": 1,
+          "text": "当世界由方块构成时坚持 Pixel Art；重点是可玩游戏时改选 Video Game。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Pixel Art 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "用可见方块或低分辨率网格构成图像；世界是离散方格而非连续颗粒。"
+        },
+        {
+          "index": 2,
+          "text": "Pixel Art 与 Video Game 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Pixel Art 强调方块构成的世界；Video Game 强调可游玩的世界，两者也容易与 Animation 混淆。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Pixel Art？"
+        },
+        {
+          "index": 5,
+          "text": "当世界应由方块构成时使用，不要只为显得昂贵；如果重点是可玩游戏，选择 Video Game。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Pixel Art 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "先写谁在做什么，再写摄影机、光线和风格，不要用情绪形容词替代物理关系。静帧提示：Pixel-art treatment of the subject, chunky samples, limited palette, game-sprite cinema. 每个片段最多一次有依据的运镜，最后一帧应供下一镜继承。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Pixel Art 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Video Game"
+    },
+    {
+      "index": 3,
+      "alt": "Animation"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Pixel Art"
+    }
+  ]
+}

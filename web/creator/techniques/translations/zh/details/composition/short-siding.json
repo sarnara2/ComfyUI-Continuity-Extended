@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/short-siding",
+  "sourceHtmlSha256": "345601a1dd9d9b5638db45b2c35b4ed8094012868e91e292a994413c30925d03",
+  "description": "Short Siding 将脸放在其视线所朝的画面边缘附近，压缩前方视线空间，把多余留白放在脑后，使面对的边缘像墙一样形成压迫。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不给人物留空间，不必切近也能制造紧张：审讯者、说谎者或刚看到可怕事物的人几乎望向画面边缘。"
+        },
+        {
+          "index": 1,
+          "text": "脑后的大片空间成为无法使用的余地；不适合普通覆盖镜头。"
+        },
+        {
+          "index": 2,
+          "text": "无意使用会像学生匆忙摇镜；每个特写都用则失去困住人物的意义。"
+        },
+        {
+          "index": 3,
+          "text": "它不同于一般的大面积空墙；如果人物望向宽阔空间，那是视线方向的 Negative Space。"
+        },
+        {
+          "index": 4,
+          "text": "Short Siding 特指压缩视线前方空间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将眼睛放在人物所望方向的边缘附近，较大空间留在脑后。"
+        },
+        {
+          "index": 1,
+          "text": "侧面或明显的四分之三角度可使压迫更清楚；仍可使用 50 或 75 毫米镜头。"
+        },
+        {
+          "index": 2,
+          "text": "造成压迫的是裁切而非广角；不要在摇镜时把它重新修正。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Short-sided framing of [Subject], look space crushed, the face near the frame edge they look toward, trapped or urgent."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合审讯、内疚、恐慌或下一步仿佛不可及的时刻；不要作为默认肖像构图。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lead Room 是礼貌的相反做法：视线前方留空间。Negative Space 可以围绕小人物存在，而不压缩视线。"
+        },
+        {
+          "index": 1,
+          "text": "Short Siding 可以在脑后保留大量负空间，将其用作陷阱；Look Space 是被故意压缩的空间。"
+        },
+        {
+          "index": 2,
+          "text": "Close-Up 会放大压迫，但并非必需。"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room\n即使站着，人物也像要前往某处。"
+        },
+        {
+          "index": 4,
+          "text": "Negative Space\n孤独需要空间。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n动态平衡的基准，可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Lead Room"
+        },
+        {
+          "index": 1,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《沉默的羔羊》将面孔靠近视线边缘，使中景对话也像牢笼；《囚徒》将头部压向所望边缘，把空间浪费在身后。"
+        },
+        {
+          "index": 1,
+          "text": "重点是剥夺空间而非滤镜；用于施压，不要作为默认裁切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是意外糟糕构图：场景并非困境，人物却贴在视线边缘，常由匆忙摇镜造成。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：除非情节需要困住人物，否则提供 Lead Room；需要压迫时保持拥挤，不必重新平衡。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Short Siding 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "面孔靠近所望方向的画面边缘，视线空间被压缩，多余空间留在脑后，让人物在画面中仿佛没有前路。"
+        },
+        {
+          "index": 2,
+          "text": "Short Siding 与 Lead Room 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room 把余量放在视线或行进方向前方；Short Siding 把余量放在身后并压缩前方，是刻意打破常规以制造压力。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Short Siding？"
+        },
+        {
+          "index": 5,
+          "text": "人物应感到被困、内疚或无路可走时，如审讯、恐惧或得不到回应的凝视；不适合日常单人镜头。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Short Siding 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "明确边缘和被压缩的视线。例如：Short-sided framing of [Subject], look space crushed, the face near the frame edge they look toward, trapped or urgent. 明确禁止视线前方留白。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Short Siding 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Lead Room"
+    },
+    {
+      "index": 2,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Short Siding"
+    }
+  ]
+}

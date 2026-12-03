@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/natural-grade",
+  "sourceHtmlSha256": "be0989232f240da9575064e7ed7cbfeebb9359c3f06c60e89bfe6387728a80f9",
+  "description": "ナチュラルグレードは肌色を忠実に保ち、彩度を抑え、場所本来の色を基準にする。様式的な色分離、銀の硬さ、熱に浮かされた色を避け、色相への主張を控える仕上げだ。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "スタイルを付けると嘘になる場面に使う。悲しみを含む休暇の映像、本物の日光の村、醜いまま見せるべき蛍光灯の店など、ルックブックでなく場所を信じさせる。"
+        },
+        {
+          "index": 1,
+          "text": "忠実さが目的であり、間違いがすべて偽物らしさとして見えるためLUTより難しい。PaletteやColor Shiftで物語の版を色に担わせる場合や、容赦ない銀のBleach Bypassには向かない。"
+        },
+        {
+          "index": 2,
+          "text": "Filmic Fadedは黒を持ち上げても色相を自然に保てる。ナチュラルグレードはまず色の忠実さを重視する。Available Lightは撮影光源のことで、その素材も様式的な色調整で損なうことがある。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "場所と時間に自然な白へバランスを合わせる。血色やメラニンのある実際の肌色範囲を保ち、ティールの顔やプラスチックのようなオレンジを避ける。"
+        },
+        {
+          "index": 1,
+          "text": "彩度を抑え、存在しない補色の壁を作らない。コントラストは予告編風でなく、撮影した光に合わせる。"
+        },
+        {
+          "index": 2,
+          "text": "例：Natural grade on [Subject], faithful skin, restrained saturation, no stylized split, the location's real color science."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "記録的なドラマや、普通のままであるべき日なたの記憶など、様式を付けると嘘になる場合に使う。設計したパレット、熱、補色のポスターが狙いなら使わない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Available Lightは撮影に使う光源。Filmic Fadedはプリントの階調曲線であり、色相は忠実にもできる。"
+        },
+        {
+          "index": 1,
+          "text": "Teal and OrangeやSplit Toningは色相環に表現上の操作を加える。Warm AmberとCool Blueは全体の色の偏りだ。"
+        },
+        {
+          "index": 2,
+          "text": "ナチュラルグレードは場所にもともとあるもの以外、そうした偏りを付けない。"
+        },
+        {
+          "index": 3,
+          "text": "Available Light\n今ある時間帯の光を引き受ける。"
+        },
+        {
+          "index": 4,
+          "text": "Filmic Faded\nHDRでなくプリントの像。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Available Light"
+        },
+        {
+          "index": 1,
+          "alt": "Filmic Faded"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aftersunは休暇の光を自然に保ち、悲しみを見た目の衣装にしない。Timbuktuは砂漠と村の色をそのまま保つ。"
+        },
+        {
+          "index": 1,
+          "text": "静止画との一致でなく、抑制の表現原理を参考にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "弱いTeal and Orangeや、なお色相を分離するFilmic FadedのLUTに化けやすい。「自然」なのに影がシアン、または肌がプラスチック的ならその兆候だ。"
+        },
+        {
+          "index": 1,
+          "text": "肌を忠実に、壁や空を現場の色に保ち、補色の規則を課さず、彩度を抑える。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のNatural Gradeとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "肌を忠実に保ち、彩度を抑え、場所本来の色を主役にする仕上げです。様式的な分離や熱に浮かされた色を避けます。"
+        },
+        {
+          "index": 2,
+          "text": "Natural GradeとFilmic Fadedの違い"
+        },
+        {
+          "index": 3,
+          "text": "Filmic Fadedは黒の持ち上げとハイライトの圧縮というプリント曲線の話です。ナチュラルグレードは色相の忠実さの話で、併用できます。ただしフェードしたプリントがティールとオレンジなら、自然な色とはいえません。"
+        },
+        {
+          "index": 4,
+          "text": "Natural Gradeはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "様式的な見た目が嘘になるときに使います。パレット、熱、銀、補色の分離が表現の中心なら別の技法を選びます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でNatural Gradeをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Natural grade on [Subject], faithful skin, restrained saturation, no stylized split, the location's real color scienceと書き、場所と時間を明記します。ティールとオレンジや過度な彩度を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Natural Gradeの例"
+    },
+    {
+      "index": 1,
+      "alt": "Available Light"
+    },
+    {
+      "index": 2,
+      "alt": "Filmic Faded"
+    },
+    {
+      "index": 3,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 4,
+      "alt": "Natural Grade"
+    }
+  ]
+}

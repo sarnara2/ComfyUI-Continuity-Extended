@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/arc-left",
+  "sourceHtmlSha256": "f1e46d87619f9e5dd99bc7487729c545b4d46f10df3a04bb6fd7dae8570ebfd8",
+  "description": "Arc Left 是沿曲线向左绕主体移动的一部分轨道镜头，镜头始终对准主体，通常约四分之一圈，无切镜改变对话或房间轴线。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "改变谁占据背景：四分之三侧脸变为侧面，窗户取代墙壁，房间另一半出现。"
+        },
+        {
+          "index": 1,
+          "text": "主体保持中心而世界滑动；需要完整旋转、直线横移或固定机位摇摄时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "半径缩小意味着意外变成推进。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "铺设曲线轨道或按固定半径行走，始终朝向人物，距离大致不变。"
+        },
+        {
+          "index": 1,
+          "text": "多数镜头 90 度足够。提示词：90-degree arc left around the subject, curved dolly, always facing the figure, background sliding."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合不切镜改变对话轴线或揭示房间另一半，例如正面双人镜头转为侧面，露出门口的倾听者。"
+        },
+        {
+          "index": 1,
+          "text": "除非追求炫目效果，否则不要绕完整圈。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360-Degree Orbit 完成整圈；Arc Right 是反方向，根据需要揭示的墙面选择。"
+        },
+        {
+          "index": 1,
+          "text": "Dolly Left 为直线，除非主体也移动，否则距离会改变；Arc Left 沿固定半径改变方位。"
+        },
+        {
+          "index": 2,
+          "text": "Arc Right\n相同功能，反方向。"
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n让时间围绕人物或产品汇聚。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Arc Right"
+        },
+        {
+          "index": 2,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《好家伙》以弧形靠近表现社交氛围，与其 Copa 直线跟拍不同；《赎罪》的长镜头用弧线重新定位人群与房间。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴四分之一转向，不必复制整个场面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Dolly Left 或完整 Orbit：直线移动使主体偏离，或旋转不停。"
+        },
+        {
+          "index": 1,
+          "text": "保持曲线路径、恒定半径、约 90 度，并将镜头对准人物。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Arc Left 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机向左沿部分圆弧绕主体移动并保持对准，改变背景与脸部角度。"
+        },
+        {
+          "index": 2,
+          "text": "Arc Left 与 360-Degree Orbit 的区别"
+        },
+        {
+          "index": 3,
+          "text": "360 Orbit 完成整圈并常成为事件本身；Arc Left 通常约 90 度，用于改变拍摄轴线。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Arc Left？"
+        },
+        {
+          "index": 5,
+          "text": "对话或房间需要无切镜改变轴线时；不必为此完整绕圈。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Arc Left 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 90-degree arc left, curved dolly, always facing [Subject], constant distance, background sliding；除非改变技法，否则禁止完整 360 度。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Arc Left 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Arc Right"
+    },
+    {
+      "index": 5,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Arc Left"
+    }
+  ]
+}

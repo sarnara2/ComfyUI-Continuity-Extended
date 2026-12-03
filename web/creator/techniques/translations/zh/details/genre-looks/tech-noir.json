@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/tech-noir",
+  "sourceHtmlSha256": "83d3a282e0b1123ff55687b71ea9846d43d5c4bba78ce59ff6f9df34417983e6",
+  "description": "Tech Noir（未来黑色或赛博黑色）将黑色电影的硬光、雨及罪感构图与科幻设计结合：屏幕、LED 和企业高楼成为数字城市中的实际光源。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "未来湿冷且充满罪感，侦探、逃亡者或机器行走在被广告与屏幕照亮的雨中。"
+        },
+        {
+          "index": 1,
+          "text": "人物半张脸仍在阴影里，主光不再只有街灯。"
+        },
+        {
+          "index": 2,
+          "text": "广告牌、终端、警用扫描器都可能成为光源；它不等于所有反乌托邦或新黑色电影。"
+        },
+        {
+          "index": 3,
+          "text": "Dystopian 可以是白天的官僚城市而没有犯罪情节；Neo-Noir 可以只有当代钠灯车库。"
+        },
+        {
+          "index": 4,
+          "text": "Tech Noir 同时需要调查构图与机器城市。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保持黑色电影的硬主光、未补光脸颊和湿地；用屏幕及 LED 作为有依据的主光，可辅以钠灯或霓虹。"
+        },
+        {
+          "index": 1,
+          "text": "烟或雨形成体积；使用 35mm 或 40mm 变形镜头，夜景中可偶用长焦压缩高楼。"
+        },
+        {
+          "index": 2,
+          "text": "人物先在招牌下显得渺小，再以屏幕照亮特写；提示未来犯罪、屏幕光、雨、企业夜景及数字城市里的黑色电影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合未来城市同时是犯罪现场、屏幕照亮罪感时；干净乌托邦界面或没有科幻设计的当代犯罪不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tech Noir 是黑色电影加科幻光源；Neo-Noir 是不一定包含未来技术的彩色黑色电影。"
+        },
+        {
+          "index": 1,
+          "text": "Dystopian 侧重磨损的社会体制，常以国家为对手；Neon Practicals 只是灯具。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noir 是银色祖先；没有屏幕、高楼或机器光源，通常仍是 Neo-Noir。"
+        },
+        {
+          "index": 3,
+          "text": "Neo-Noir\n彩色时代的黑色电影。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n城市就是照明组。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Neo-Noir"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手》将雨、霓虹和侦探故事放进机器城市；《终结者》以夜间街道和俱乐部表现未来机器与犯罪。"
+        },
+        {
+          "index": 1,
+          "text": "《攻壳机动队》（1995）以屏幕、雨及调查探讨身份；学习视觉语言而非复制。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是当代霓虹犯罪的 Neo-Noir，或没有调查结构的灰色反乌托邦；缺少屏幕光源和潮湿的罪感夜景。"
+        },
+        {
+          "index": 1,
+          "text": "增加显示屏主光、雨、高楼，以及孤立人物的犯罪调度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Tech Noir 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "融合黑色照明、犯罪叙事和科幻设计，以屏幕和企业夜景作为实用光源，保留雨与调查。"
+        },
+        {
+          "index": 2,
+          "text": "Tech Noir 与 Neo-Noir 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Neo-Noir 是后期或当代世界的彩色黑色电影；Tech Noir 要求未来技术成为光源和威胁。《银翼杀手》兼具两者。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Tech Noir？"
+        },
+        {
+          "index": 5,
+          "text": "未来湿夜犯罪现场需要屏幕照亮面孔时；银色 1940 年代、白天的社会反乌托邦或没有调查的粉彩 Vaporwave 不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Tech Noir 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Tech-noir on [Subject], future crime, screens as practicals, rain, corporate night, hard unfilled key. 指定显示屏，不能只有霓虹雨而无科幻城市。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Tech Noir 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Neo-Noir"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Tech Noir"
+    }
+  ]
+}

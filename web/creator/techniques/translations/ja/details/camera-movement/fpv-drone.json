@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/fpv-drone",
+  "sourceHtmlSha256": "14419be09646fada225b571e22bcf8c729fc4263bf303c7b9b9b4e47cb8a791e",
+  "description": "FPV Droneは一人称視点の空中飛行で、カメラが高速で傾き、急降下し、建築の隙間を通り抜けます。ゆっくりしたクレーンや高所の静止空撮ではなく、レンズを持つ競技機の接近と速度です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "速度を伴う不可能な近さ。窓、梁、肩は遠くの構図の小道具ではなく飛行経路上の障害物です。"
+        },
+        {
+          "index": 1,
+          "text": "機体が傾くため地平も回ります。章を閉じるAerial Pullbackや二人の会話には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "ドローンが三脚のように飛ぶなら別の空撮です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人称視点で操縦する小型クアッドを使い、カメラは固定か軽く安定化します。傾いた旋回、速い加速、端のモーションブラー、面への接近を指定します。"
+        },
+        {
+          "index": 1,
+          "text": "経路と終点の構図を明示。人物の近くを競走するFPVドローン、一人称飛行、傾く旋回、建築への接近、端のブラーを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不可能な近さと速度に。例えば格納庫を抜け、機体の横を通り、ドアから空へ出ます。"
+        },
+        {
+          "index": 1,
+          "text": "静かなインタビューに使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aerial Pullbackは通常水平な高いヘリやドローンで地形が主役になるまで上昇・後退します。Crash Zoom Inは固定位置からの光学的な急拡大で飛行ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "Crane Upは地上のアームで数十フィート動き、ミサイルの経路ではありません。FPVは6自由度の飛行です。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback\n章を閉じ地形を主役にします。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n打撃、気づき、コミカルなアクセントを強調します。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『トップガン マーヴェリック』の第二班撮影は高速の接近を長編映画の表現にし、ミュージックビデオのFPVは競技速度で建築や身体を通り抜ける動きを広めました。"
+        },
+        {
+          "index": 1,
+          "text": "特定の機体ではなく傾いた経路とすれ違いを参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "遅いAerial PullbackやCrane Upとの混同。水平で停止した地平と傾きのなさが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "一人称飛行、傾き、速度、明示した障害物、物理的な終点を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFPV Droneとは？"
+        },
+        {
+          "index": 1,
+          "text": "小型機としてカメラが飛び、高速で傾きながら空間を通り抜ける一人称視点のドローン経路です。"
+        },
+        {
+          "index": 2,
+          "text": "FPV DroneとAerial Pullbackの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullbackは通常高く水平に後退して人物を地図の点にし、FPVは近くを飛び傾き、建築をコースとして扱います。"
+        },
+        {
+          "index": 4,
+          "text": "FPV Droneを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "近さと速度が情報になる場面に。風景を穏やかに見せる用途には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "FPVドローン、一人称飛行、傾く旋回、構造物への接近、端のブラー、経路と終点を指定。遅く水平なクレーンは避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "FPVドローンの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "FPVドローン"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/glam",
+  "sourceHtmlSha256": "886e90ae8511a4d7ea7e517bc8d4e571af34c593bf2a108337fa0636b9bb09ec",
+  "description": "Glam 使用大型美颜主光、眼内反光和轻微皮肤柔化来突出面孔；它是光源大小、正面或近正面位置和皮肤处理的组合，不是单一鼻影图案。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "时尚、明星或镜前歌手：毛孔柔和、眼睛有神，面孔成为摄影机喜爱的产品；主光大且常略高，补光足以让两侧脸颊都可见。"
+        },
+        {
+          "index": 1,
+          "text": "粗粝、疾病或暗酒吧里的说谎者不适合。Glam 不默认等于 Butterfly：后者是 Paramount 鼻影，Glam 也可用 Loop 或近正面光。"
+        },
+        {
+          "index": 2,
+          "text": "整个布景也明亮才是 High-Key；它也不等于普通 Soft Light，大型侧光可很柔但不美颜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "大型柔光源靠近摄影机、略高于镜头，可在下方反射补光以避免眼窝深陷。"
+        },
+        {
+          "index": 1,
+          "text": "颜色为中性美颜或略暖的钨丝灯、日光，不用病态绿色；暗布景可加弱头发边缘光。"
+        },
+        {
+          "index": 2,
+          "text": "镜头或光源柔化使高光温和；眼神光应作为灯的反射位于虹膜内，不是在脸上投影网格。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Soft beauty key on [Subject], large source, catchlights inside the eyes, a little diffusion on skin. No projected squares or grids on the face."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合突出面孔，如明星特写、美容静帧或故事希望观众爱上的浪漫主角；尸体、拳击伤口或应显真实的纪录采访不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Butterfly 是 Glam 中常用的高位轴线鼻影；Soft Light 只描述硬度。"
+        },
+        {
+          "index": 1,
+          "text": "High-Key 描述画面反差；Eye Light 是眼神光子集。"
+        },
+        {
+          "index": 2,
+          "text": "Three-Point 若主光足够大且靠近正面也可美颜，但包含 Glam 可省略的背光；Naturalistic Ambient 有意隐藏这套布光。"
+        },
+        {
+          "index": 3,
+          "text": "Butterfly Lighting\n有结构的美颜布光。"
+        },
+        {
+          "index": 4,
+          "text": "Soft Light\n表现美感、记忆或温柔。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Butterfly Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《一个明星的诞生》的演唱特写及改造过程在明星身份成为产品时使用大型美颜主光；时尚电影以及《卡罗尔》《霓裳魅影》附近的作品以大光源、眼神光和受控皮肤突出面孔，故事变粗粝时再撤掉。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是小型硬光 Butterfly，或把眼神光网格投到皮肤：锐利鼻影、深眼窝或脸颊方形投影。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：扩大主光、移近镜头，并让眼神光只存在于虹膜内。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Glam 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "大型美颜主光配眼神光和轻微柔化，以突出面孔；它是光源大小与位置的组合，不只是情绪词。"
+        },
+        {
+          "index": 2,
+          "text": "Glam 与 Butterfly Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Butterfly 是高位轴线主光形成鼻下小阴影；Glam 常用该图案，也可用无严格蝴蝶影的大型近正面主光，并包含眼神光与皮肤柔化。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Glam？"
+        },
+        {
+          "index": 5,
+          "text": "面孔是产品时，如时尚、明星或故事希望突出浪漫；粗粝、恐怖和真实纪录感不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Glam 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定靠近摄影机的大型柔美颜主光、眼内反光、轻微皮肤柔化，禁止脸上投影网格。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Glam 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Butterfly Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Glam"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/race-track",
+  "sourceHtmlSha256": "07ff32feb2649d1091717b71cb3f0eec8a6fbd4ba2751138488c2ad6f5e74bcd",
+  "description": "Race Track 以椭圆赛道、彩色路肩、防护网和看台表现速度的封闭循环，而非普通公路上的汽车。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于运动、追逐或只在一圈中感到活着的人物；用足够宽或高的视角看清赛道，或用长焦压缩直道但保留赛道标线。Road Rush 是路面主观速度。"
+        },
+        {
+          "index": 1,
+          "text": "这是速度的竞技场；无防护的普通公路和可读的赞助商文字不适合。"
+        },
+        {
+          "index": 2,
+          "text": "不要依赖模型生成文字，应展示赛道特有的标线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "实现方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用高或宽机位看清椭圆：内场 24mm 或直道 135mm；加入彩色路肩、防护网与看台。"
+        },
+        {
+          "index": 1,
+          "text": "车辆可带热浪或运动感，不放可读赞助商文字。"
+        },
+        {
+          "index": 2,
+          "text": "指定人物所在的椭圆赛道、彩色路肩、看台和封闭循环的速度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于一圈比赛、作为运动的追逐或滞留内场的人物；不要用于普通高速公路。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "相似技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Road Rush 是路面飞驰的主观镜头；Car Chasing 是追逐的拍法。"
+        },
+        {
+          "index": 1,
+          "text": "Race Track 是椭圆、标线与看台构成的封闭场地；看不出赛道便只是道路。"
+        },
+        {
+          "index": 2,
+          "text": "Road Rush：道路是主体。"
+        },
+        {
+          "index": 3,
+          "text": "Car Chasing：两台机器的对抗。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon：古代与宿命。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Road Rush"
+        },
+        {
+          "index": 2,
+          "alt": "Car Chasing"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的运用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Grand Prix（1966）把赛道当作建筑；Ford v Ferrari 将人物和机器置于赛道标线与看台之间。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴封闭速度循环，不复制特定弯道。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见错误与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是普通高速公路或可读标志；缺少椭圆和标线是信号。"
+        },
+        {
+          "index": 1,
+          "text": "加入路肩、防护网、看台与封闭赛道。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Race Track 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以赛道几何、彩色路肩和看台表现封闭速度循环的场景，而非高速公路。"
+        },
+        {
+          "index": 2,
+          "text": "与 Road Rush 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "Road Rush 是路面的速度主观视角；Race Track 是椭圆、标线和看台形成的竞技场。"
+        },
+        {
+          "index": 4,
+          "text": "何时使用？"
+        },
+        {
+          "index": 5,
+          "text": "用于赛车运动、追逐或围绕一圈展开的故事；不用于普通公路。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频描述？"
+        },
+        {
+          "index": 7,
+          "text": "指定椭圆、路肩、看台与封闭循环，禁止生成可读赞助商文字。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Race Track 随时间变化的画面"
+    },
+    {
+      "index": 3,
+      "alt": "Road Rush"
+    },
+    {
+      "index": 5,
+      "alt": "Car Chasing"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "Race Track"
+    }
+  ]
+}

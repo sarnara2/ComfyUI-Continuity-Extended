@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/diagonal-composition",
+  "sourceHtmlSha256": "d213648fd4893dbcba3a29e843593021b03b9626c288219d788a8b085f7d1933",
+  "description": "대각선 구도는 계단, 총, 비, 기울어진 몸이나 사선으로 멀어지는 거리 같은 선과 덩어리로 에너지, 불안정 또는 깊이를 만든다. 세트 자체가 대각선을 제공하므로 카메라는 수평일 수 있다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "폭동, 계단 추격이나 반듯하지 않은 도시를 고요하게 담으면 상황과 어긋난다. 대각선은 시선을 밀고 차분한 가구의 수평 구도를 거부한다."
+        },
+        {
+          "index": 1,
+          "text": "정식 조약, 질서에 관한 농담 또는 제단처럼 보여야 하는 얼굴에는 적합하지 않다. 없는 대각선을 만들려고 카메라를 돌리면 다른 의미의 Dutch Angle이 된다."
+        },
+        {
+          "index": 2,
+          "text": "난간, 그림자나 총처럼 강한 선 하나로도 충분하다. 우연한 기울기로 화면을 채우는 것은 구도가 아니다."
+        },
+        {
+          "index": 3,
+          "text": "그것은 단지 비뚤어진 세트다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "진정으로 더치를 원하지 않는다면 카메라를 수평으로 둔다. 동선이나 건축물에서 대각 벡터를 찾아 인물을 그 위나 반대편에 둔다."
+        },
+        {
+          "index": 1,
+          "text": "광각은 멀어지는 대각선의 추진력을 키운다. 강한 빛으로 대각선 그림자를 두 번째 선으로 만들 수도 있다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]를 가로지르는 대각 구도와 불안정한 에너지, 비나 계단의 선을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "계단, 거리 모퉁이, 비, 전투처럼 반듯한 구도가 장면을 지나치게 차분하게 만들 때 사용한다. 장소에 없는 선을 만들려고 카메라를 돌리지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Angle은 카메라를 돌려 수평선 자체를 기울인다. 대각 구도는 수평선을 유지하면서 계단과 몸이 비스듬히 가로지를 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Leading Lines는 대각선일 수 있지만 축상의 직선 복도일 수도 있다. One-Point Perspective는 보통 반듯하고 의식적인 터널이다."
+        },
+        {
+          "index": 2,
+          "text": "Asymmetry는 비스듬한 선 없이 덩어리를 치우치게 둔다."
+        },
+        {
+          "index": 3,
+          "text": "Dutch Angle\n세계가 균형을 잃는다. 장식으로 남용하지 않는다."
+        },
+        {
+          "index": 4,
+          "text": "Leading Lines\n건축물이 방향을 가리켜야 한다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Leading Lines"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Battleship Potemkin은 총, 계단과 군중을 대각선으로 배치해 학살이 정지하지 못하게 한다. The Third Man은 적절한 위치에서 빈의 거리, 계단과 젖은 그림자를 대각선 함정으로 만든다."
+        },
+        {
+          "index": 1,
+          "text": "기울기 프리셋보다 불안정한 구도 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Angle이 될 수 있다. 건축물의 대각선 없이 수평선만 기울어졌는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "카메라를 수평으로 두고 화면을 실제로 가로지르는 계단, 모퉁이나 몸짓을 찾는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Diagonal Composition이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "계단, 거리, 비, 몸과 그림자 같은 대각 벡터로 에너지와 불안정을 만드는 구도입니다. 카메라는 수평일 수 있고 세트가 선을 제공합니다."
+        },
+        {
+          "index": 2,
+          "text": "Diagonal Composition과 Dutch Angle의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Angle은 카메라를 돌려 세계 전체를 기울입니다. 대각 구도는 장면 안의 선을 사용합니다. 함께 쓸 수 있지만 한쪽이 자동으로 다른 쪽을 뜻하지 않습니다."
+        },
+        {
+          "index": 4,
+          "text": "Diagonal Composition은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "추격, 계단, 거리의 폭력이나 비처럼 반듯한 구도가 상황을 잘못 차분하게 만들 때 사용합니다. 조용한 실내에 기본적으로 적용하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Diagonal Composition을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]를 가로지르는 계단이나 비 등 실제 대각선과 에너지를 지정하세요. 원치 않는 더치를 막으려면 수평선 유지도 적습니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Diagonal Composition example"
+    },
+    {
+      "index": 1,
+      "alt": "Dutch Angle"
+    },
+    {
+      "index": 3,
+      "alt": "Leading Lines"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Diagonal Composition"
+    }
+  ]
+}

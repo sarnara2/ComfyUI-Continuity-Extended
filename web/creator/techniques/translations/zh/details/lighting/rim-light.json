@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/rim-light",
+  "sourceHtmlSha256": "377eb7ffe35970ac4a541d4ab49ba8430506ef2c356d6e078309b76668cd0b83",
+  "description": "Rim Light 是通常由遮挡背光形成的细窄亮边，使主体与背景分离而不照亮面孔；帽檐、头发和衣服受光，皮肤大多保持暗。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "镜头像图形：侧面或四分之三人物由一线曝光勾勒；保留足够皮肤细节，让人知道是真人而非纸偶。"
+        },
+        {
+          "index": 1,
+          "text": "犯罪、谍战和夜城常用它让身体从湿沥青或黑墙中显现；需要读出双眼的对话特写不适合。"
+        },
+        {
+          "index": 2,
+          "text": "亮边变成脸颊光条则是 Kicker；人物完全变黑、天空成为主体则是 Silhouette。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在主体后方略偏一侧使用小型硬光源，配遮光板或束光筒，让光只轻触轮廓；除非需要光幕，否则不要照进镜头。"
+        },
+        {
+          "index": 1,
+          "text": "常用白色或略冷轮廓对比暖而暗的主光，或用暖边对比夜蓝；不要包到面部正面。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Photographic backlight on [Subject] from behind, a thin natural highlight on hat brim, hair, and coat edge, faces staying dark. Not a neon outline."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合图形化夜间人物、屋顶间谍或黑街上的外套；观众需要看清嘴部说台词时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Backlight 是较宽泛的后方光方向，Rim Light 是细窄结果；Kicker 从后侧打在脸颊、下颌或肩膀，照亮更多皮肤。"
+        },
+        {
+          "index": 1,
+          "text": "Hair Light 只从后上方照头发；Silhouette 不保留亮边，而是按背景曝光。"
+        },
+        {
+          "index": 2,
+          "text": "Backlight\n让暗人物与暗背景分离。"
+        },
+        {
+          "index": 3,
+          "text": "Kicker\n在远侧加入一片魅力或威胁。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Backlight"
+        },
+        {
+          "index": 2,
+          "alt": "Kicker"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手》在烟雾室内勾勒人物，使外套与头发从黑暗中显现；《007：大破天幕杀机》夜外景使用自然细亮边，面孔保持暗而轮廓可辨。"
+        },
+        {
+          "index": 1,
+          "text": "这些边缘来自光源，不是贴纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是霓虹描边或完整剪影：身体周围发光闭合线，或完全没有高光。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：以真实后方光源只在头发和衣物上形成细亮边。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Rim Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "使主体与背景分离的细窄亮边；脸保持暗，帽檐、头发和衣物捕获高光。"
+        },
+        {
+          "index": 2,
+          "text": "Rim Light 与 Kicker 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Rim 描绘轮廓；Kicker 是后侧照在下颌、脸颊或肩膀的较硬光条，照亮更多皮肤。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Rim Light？"
+        },
+        {
+          "index": 5,
+          "text": "形状比表情更重要，且暗人物仍需与暗背景分离时使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Rim Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定后方光在头发与外套上产生自然细亮边、面孔保持暗、没有霓虹描边，并说明后方光源。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Rim Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Backlight"
+    },
+    {
+      "index": 3,
+      "alt": "Kicker"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Rim Light"
+    }
+  ]
+}

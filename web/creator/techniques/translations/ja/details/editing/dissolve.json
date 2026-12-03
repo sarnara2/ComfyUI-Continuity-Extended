@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "editing/dissolve",
+  "sourceHtmlSha256": "805ce6040be6a4d918d9de462fd13e3e9480217573d7c93b7cdcbe4254049f18",
+  "description": "Dissolveは前のショットを徐々に薄くしながら次のショットを重ね、一定時間二つの映像を同じ画面に見せる場面転換です。中間では二つの像が重なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔が薄れ、その向こうに風景が濃く現れます。"
+        },
+        {
+          "index": 1,
+          "text": "時間や記憶の移行を、扉を強く閉めるようなカットを使わず表します。回想、経過、場面の穏やかな終わりに使います。"
+        },
+        {
+          "index": 2,
+          "text": "次の映像を衝撃的に見せたい場合はSmash Cutが適しています。"
+        },
+        {
+          "index": 3,
+          "text": "形の対応を急にはっきり見せる場合はMatch CutやGraphic Matchです。重なり自体を意味として長く保つ場合はDouble Exposureに近くなります。"
+        },
+        {
+          "index": 4,
+          "text": "Dissolve自体が何年もの経過を意味するとは限りません。長さ、音、文脈がそれを伝えます。"
+        },
+        {
+          "index": 5,
+          "text": "二フレーム程度のDissolveは柔らかいカットに近くなります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "二つの映像を通常は十数フレームから数秒かけて混ぜます。重なりを読みやすくするには、扇風機と回転翼、顔と天井など、共通する構図の手掛かりを保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "音も映像と共に移行するか先に橋渡しするか決めます。これは光学的またはデジタルの混合であり、カメラ移動ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]から別の時間や場所へDissolve、二つの像がカットより長く重なる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "記憶、時間経過、急に止めず穏やかに終えたい場面に使います。動作のつながりの失敗を隠すためには使いません。"
+        },
+        {
+          "index": 1,
+          "text": "二つの場面を衝突させたい場合は明確にカットします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fade In / Fade Outは黒や色の一様な画面へ移り、場面のない瞬間を作ります。Dissolveでは次の映像がすでに現れ、画面は空になりません。"
+        },
+        {
+          "index": 1,
+          "text": "Double Exposureは二つの映像を重ねて意味を持続させます。Morphは輪郭を変形させ、Dissolveは透明度だけを変えます。"
+        },
+        {
+          "index": 2,
+          "text": "Wipeは混合ではなく移動する境界を使います。"
+        },
+        {
+          "index": 3,
+          "text": "Fade In / Fade Out\n場面を本の章のように区切ります。"
+        },
+        {
+          "index": 4,
+          "text": "Double Exposure\n二つの時間や自己を同じ画面に置きます。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n二つの映像を同じ発想でつなぎます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fade In / Fade Out"
+        },
+        {
+          "index": 2,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 3,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『市民ケーン』は人生の時間経過をDissolveで表します。『ゴッドファーザー』は権力の変化に伴い顔や部屋を重ねます。"
+        },
+        {
+          "index": 1,
+          "text": "『地獄の黙示録』はホテルの扇風機、ジャングル、ヘリコプターの映像と音を重ねます。『三十九夜』は叫び声を列車の汽笛へつなぎ、音による同様の橋渡しを行います。"
+        },
+        {
+          "index": 2,
+          "text": "見た目をコピーせず、重なりの文法を参考にします。"
+        },
+        {
+          "index": 3,
+          "text": "Apocalypse Now 1979\nヘリコプターの映像とホテルの扇風機の知覚が音と映像で結び付きます。"
+        },
+        {
+          "index": 4,
+          "text": "The 39 Steps 1935\n叫び声が列車の汽笛へつながります。"
+        },
+        {
+          "index": 5,
+          "text": "The Stendhal Syndrome 1996\n絵画と主観的な没入が映像の重なりで結び付きます。"
+        },
+        {
+          "index": 6,
+          "text": "Apocalypse Now 1979\n冒頭で風景、顔、室内の映像が重なります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは途中で画面が空になるFadeやMorphです。画面が黒になる、または一方の形が他方へ変形することが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "二つの映像をそのまま保ち、透明度だけを変え、中間で両方が読めるようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるDissolveとは？"
+        },
+        {
+          "index": 1,
+          "text": "前のショットと次のショットを一定時間重ねて見せる手法です。一方が薄れ他方が現れ、途中に空白の画面はありません。"
+        },
+        {
+          "index": 2,
+          "text": "DissolveとFade In / Fade Outの違い"
+        },
+        {
+          "index": 3,
+          "text": "Fadeは黒や色の一様な画面へ移り、場面のない間を作ります。Dissolveは二つの映像を混ぜて引き継ぎます。"
+        },
+        {
+          "index": 4,
+          "text": "Dissolveはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "記憶、経過時間、場面を穏やかに終えるときです。次の映像を激しくぶつけたい場合や、硬い形の対応が目的の場合には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でDissolveを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "二つのショットと重なる時間を指定します。例：[Subject]から別の時間や場所へDissolve、二つの像が重なる。モーフィングではなく混合であることも明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dissolveの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Fade In / Fade Out"
+    },
+    {
+      "index": 5,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 6,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 8,
+      "alt": "Dissolve"
+    }
+  ]
+}

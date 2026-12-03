@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/arc",
+  "sourceHtmlSha256": "32ef843078eed698486770e438e38890c90872cbfc4cbc73fed00f3566811b03",
+  "description": "Arc Shotはレンズを被写体に向けたまま円の一部に沿ってカメラを移動します。四分の一か半周で十分で、カットせず場面の軸を変え背景を流します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "視点を変えるために使います。席、キス、対決をカットせず正面から横顔、反対側へ変え、視差によって関係を書き換えます。"
+        },
+        {
+          "index": 1,
+          "text": "被写体は静止でき、世界のほうが回ります。完全な360度は別の約束です。"
+        },
+        {
+          "index": 2,
+          "text": "新しい視線だけなら四分の一周が明快。部屋の中の位置関係が重要でなければ単なる装飾です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "曲線のレールやドリー、または一定半径を歩くSteadicamを使い、カメラを内側へ向けます。高さは通常、目か胸で一定にします。"
+        },
+        {
+          "index": 1,
+          "text": "手前の柱、椅子、通行人が奥の壁より速くずれるようにします。例: Arc around [Subject], camera traveling a curve while facing them, background sliding, a quarter or half orbit."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カットせず軸を変える場面に。テーブルが二人のショットになる、後ろに立つ人を見せるなど。すべての台詞で180度回らず、力関係の変化のために使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc LeftとArc Rightは移動方向を示します。360-Degree Orbitは一周し、通常は身体を空間で全方向から見ます。"
+        },
+        {
+          "index": 1,
+          "text": "Panは固定位置から首を振るだけで、背景の視差が同じにはなりません。"
+        },
+        {
+          "index": 2,
+          "text": "Arc Left\n会話の軸や部屋の見える側を変えます。"
+        },
+        {
+          "index": 3,
+          "text": "Arc Right\nArc Leftの逆方向。"
+        },
+        {
+          "index": 4,
+          "text": "360-Degree Orbit\n一人の周囲で時間を凝縮します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Arc Left"
+        },
+        {
+          "index": 2,
+          "alt": "Arc Right"
+        },
+        {
+          "index": 4,
+          "alt": "360-Degree Orbit"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『グッドフェローズ』は同盟関係の変化に合わせて席やテーブルを回り、『つぐない』は長回しの曲線移動でカットせず場面の向きを変えます。"
+        },
+        {
+          "index": 1,
+          "text": "軸を変える文法を参考にし、画面はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Panとの混同。カメラ本体が動かず首だけを振り、手前の物に視差がないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "曲線を移動しレンズを人物に向けたまま、背景を流します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のArcとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体を向いたまま円の一部に沿ってカメラを動かし、背景を流してカットせず場面の軸を変えるショットです。"
+        },
+        {
+          "index": 2,
+          "text": "Arcと360-Degree Orbitの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Arcは軸を変える四分の一か半周。360度のOrbitは一周し、人物を全方向から見ること自体が出来事になります。"
+        },
+        {
+          "index": 4,
+          "text": "Arcを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "テーブル、対決、人物の背後の発見など、カットせず場面の向きを変えるとき。四分の一周で足りるなら一周しません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "常に人物へ向く曲線移動と四分の一か半周を指定。例: Arc around [Subject], camera traveling a curve while facing them, background sliding."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "弧状移動の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Arc Left"
+    },
+    {
+      "index": 5,
+      "alt": "Arc Right"
+    },
+    {
+      "index": 7,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 9,
+      "alt": "弧状移動"
+    }
+  ]
+}

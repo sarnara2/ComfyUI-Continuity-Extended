@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/freeze-frame",
+  "sourceHtmlSha256": "a0740389d9a99cd643f95a184ceb7ee3ac463a52405fa88a8e43da180fb17891",
+  "description": "Freeze Frame 保持一张静帧，使叙事时间停止，摄影机、主体和世界都不再产生新帧；可用于结尾、笑点或将面孔作为证据。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面本身就是事实时使用：海边男孩、旁白给一生贴标签，或不应继续到下一秒的胜利；颗粒、灰尘和表情一起静止。"
+        },
+        {
+          "index": 1,
+          "text": "声音可继续，如旁白、歌曲或人群，使定格像字幕而非系统崩溃。停止的身体周围仍需运动，或摄影机需绕瞬间移动时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "那是 Frozen in Motion 和 Bullet Time；群众仍在呼吸的摆拍静态场景不是定格。"
+        },
+        {
+          "index": 3,
+          "text": "不要定格一句意义在下一个词里的台词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择一帧并重复或保持所需时长。对该静帧做光学推近，如《四百击》结尾，是在照片上移动，不是新的真实动作。"
+        },
+        {
+          "index": 1,
+          "text": "快门不再采样。提示词：Freeze frame on [Subject], the world stopping on a decisive pose, grain holding, a still torn out of time."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合结尾、笑点或证据，如逃跑男孩在海滩的最后静帧；颗粒悬停但摄影机仍移动时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Freeze Frame 不同于继续采样动作但速度更慢的 Slow Motion，也不同于特定人物或摄影机可继续移动的 Frozen in Motion。"
+        },
+        {
+          "index": 1,
+          "text": "Bullet Time 是围绕速度雕塑移动；Tableau 是活时间中的摆拍静止，群众仍呼吸，不是保持一帧。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        },
+        {
+          "index": 3,
+          "text": "Tableau\n保持排列。"
+        },
+        {
+          "index": 4,
+          "text": "Fast Motion\n现实时间容不下的生活。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 2,
+          "alt": "Tableau"
+        },
+        {
+          "index": 3,
+          "alt": "Fast Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《四百击》以 Antoine 在水边定格结束，使男孩不能继续奔跑；《好家伙》定格 Henry，让旁白在动作中给一生贴标签。"
+        },
+        {
+          "index": 1,
+          "text": "《洛奇》常被用来说明胜利静帧附近的标点能量；《猜火车》被列在定格语言附近，更多因为开场冲击，而非要复制某个定格。"
+        },
+        {
+          "index": 2,
+          "text": "Goodfellas 1990\nLayla 的钢琴段落伴随发现尸体的蒙太奇。"
+        },
+        {
+          "index": 3,
+          "text": "Trainspotting 1996\n开场奔跑段落使用显著歌曲提示。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Goodfellas 1990"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Frozen in Motion 或 Bullet Time：雨或衣摆悬停但视角继续移动，或空中雕塑产生视差。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：摄影机与世界都停止在同一帧；需要绕瞬间行走则更换手法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Freeze Frame 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从运动画面中取出并保持的一张静帧，使故事时间停在一张图上。"
+        },
+        {
+          "index": 2,
+          "text": "Freeze Frame 与 Frozen in Motion 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Freeze Frame 保持整张画面，包括摄影机；Frozen in Motion 让世界大部分停止，但特定人物或视角可继续移动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Freeze Frame？"
+        },
+        {
+          "index": 5,
+          "text": "静帧本身是重点，如结尾、笑点或作为证据的面孔；需要字幕感时可让声音继续。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Freeze Frame 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明动作冻结成一张静帧并保持，包括颗粒和停止的摄影机；禁止环绕、悬停碎片和继续脚步。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Freeze Frame 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 5,
+      "alt": "Tableau"
+    },
+    {
+      "index": 6,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 8,
+      "alt": "Goodfellas 1990"
+    },
+    {
+      "index": 9,
+      "alt": "Freeze Frame"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/through-object-in",
+  "sourceHtmlSha256": "27db4e813be1ddd1032ff0dab803f975b49b2ccacc478b01bed987a39c533c81",
+  "description": "스루 오브젝트 인은 카메라가 컵, 열쇠구멍, 스피커, 입 같은 물체를 문처럼 통과해 피사체에 도착한다. 실제 카메라가 지나가기 어려운 3D 경로에서 크기가 바뀔 수 있다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "구체적인 물체를 통해 들어가 불가능한 공개나 농담, 벽을 무시하는 집 탐색을 만든다. 일반적인 벽이 아니라 지정한 소품이 문이다."
+        },
+        {
+          "index": 1,
+          "text": "통과 중 물체의 두께와 모양이 유지되어야 한다. 컵에서 얼굴로 컷하는 것은 이 방식이 아니다."
+        },
+        {
+          "index": 2,
+          "text": "플라잉캠 전환이 건축물을 통과한다면 이 방식은 소품을 통과한다. 공간의 연속성이 중요하다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "3D 경로를 만들고 실사 화면을 디지털 내부에 연결한다. 자연스러운 렌즈 동작과 속도 변화를 선택한다."
+        },
+        {
+          "index": 1,
+          "text": "물체, 통과 경로, 도착 지점을 명시한다. 컵, 열쇠구멍, 스피커 또는 입을 문처럼 통과한다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "특정 물체를 통한 불가능한 공개에 사용한다. 단순한 컷을 통과라고 부르지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "패스 스루는 벽이나 몸을 사용한다. 오브젝트 포털은 물체를 문으로 삼는 개념이다."
+        },
+        {
+          "index": 1,
+          "text": "스루 오브젝트 아웃은 반대로 밖으로 나간다. 인은 소품을 지나 피사체에게 도착한다."
+        },
+        {
+          "index": 2,
+          "text": "패스 스루: 벽이나 몸을 컷 없이 통과한다."
+        },
+        {
+          "index": 3,
+          "text": "오브젝트 포털: 소품을 통로로 사용한다."
+        },
+        {
+          "index": 4,
+          "text": "스루 오브젝트 아웃: 물체를 통해 밖으로 나간다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pass Through"
+        },
+        {
+          "index": 2,
+          "alt": "Object Portal"
+        },
+        {
+          "index": 4,
+          "alt": "Through Object Out"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Panic Room은 실제로 통과하기 어려운 틈을 통해 주택을 탐색한다. Fight Club은 미세한 신경 이미지에서 화자의 상황으로 이동하며 시작한다."
+        },
+        {
+          "index": 1,
+          "text": "The Secret in Their Eyes는 항공 시점에서 군중까지 연속적으로 접근한다. Being John Malkovich는 물체 속 통로를 문처럼 사용한다."
+        },
+        {
+          "index": 2,
+          "text": "Panic Room (2002): 실제로 접근하기 어려운 틈을 통과해 주택을 탐색한다."
+        },
+        {
+          "index": 3,
+          "text": "Fight Club (1999): 미세한 신경 이미지에서 화자의 위기 상황으로 이동한다."
+        },
+        {
+          "index": 4,
+          "text": "The Secret in Their Eyes (2009): 경기장 항공 시점에서 군중 속 추격으로 이어진다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Panic Room 2002"
+        },
+        {
+          "index": 1,
+          "alt": "Fight Club 1999"
+        },
+        {
+          "index": 2,
+          "alt": "The Secret in Their Eyes 2009"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "컵에서 얼굴로 컷하는 것과 혼동하기 쉽다. 물체 내부나 두께가 보이지 않으면 다르다."
+        },
+        {
+          "index": 1,
+          "text": "지정된 소품을 통과하며 모양을 유지하고 반대편에 도착한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "스루 오브젝트 인이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "열쇠구멍, 컵, 스피커, 입 같은 물체를 연속적으로 통과해 피사체에 도착하는 경로입니다."
+        },
+        {
+          "index": 2,
+          "text": "스루 오브젝트 인과 패스 스루의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "패스 스루는 건축물이나 몸을 사용합니다. 스루 오브젝트 인은 지정한 소품을 문으로 삼고 크기가 바뀔 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "스루 오브젝트 인은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "물체를 통해 장면에 들어가는 농담, 불가능한 집 탐색, 포털에 사용합니다. 컷으로 통과를 흉내 내지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 스루 오브젝트 인을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "통과할 물체와 연속 이동, 도착 지점을 지정합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Through Object In 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Pass Through"
+    },
+    {
+      "index": 5,
+      "alt": "Object Portal"
+    },
+    {
+      "index": 7,
+      "alt": "Through Object Out"
+    },
+    {
+      "index": 9,
+      "alt": "Panic Room 2002"
+    },
+    {
+      "index": 10,
+      "alt": "Fight Club 1999"
+    },
+    {
+      "index": 11,
+      "alt": "The Secret in Their Eyes 2009"
+    },
+    {
+      "index": 12,
+      "alt": "Through Object In"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/gobo-lighting",
+  "sourceHtmlSha256": "62bb7ccc2bbeb4f05951854297c51bad716568a3bf8814b353072da3431c5aec",
+  "description": "Gobo Lighting 在光束中放置图案或遮挡物，使百叶、栅栏或树枝的图形阴影落在脸、身体及墙面上，仿佛房间在人物身上写字。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "百叶、栏杆、设计过的枝影、风扇或格栅使角色穿上建筑；黑色电影及政治室内可让人开口前已像在笼中。"
+        },
+        {
+          "index": 1,
+          "text": "不可见自然主义或不希望被设计感的随机树影不适合；不规则树冠斑光可选 Dappled Light。"
+        },
+        {
+          "index": 2,
+          "text": "光源须足够硬，使遮片图案可辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让小硬光穿过百叶、镂空遮板或灯具中的金属 Gobo；图案到主体的距离决定影子锐度。"
+        },
+        {
+          "index": 1,
+          "text": "主光方向由灯位决定，常位于高处偏轴；颜色可用白色月光或硬钨丝光。"
+        },
+        {
+          "index": 2,
+          "text": "遮住溢光避免图案被洗掉。提示词：Gobo-patterned light on [Subject], venetian blinds, bars, or branches throwing graphic shadows across face and wall."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "房间应在人物身上留下标记，如骗子脸上的百叶或囚徒身上的栏杆时使用；不要作为每个特写的默认纹理。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dappled Light 常为不规则自然光；Hard Light 是 Gobo 常需的光质。"
+        },
+        {
+          "index": 1,
+          "text": "穿过百叶的 Window Light 是有动机的 Gobo；Split Lighting 将脸分两半但无图案。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noir 是常用此工具的类型风格。"
+        },
+        {
+          "index": 3,
+          "text": "Hard Light\n粗粝、正午阳光或审讯。"
+        },
+        {
+          "index": 4,
+          "text": "Dappled Light\n以自然或百叶窗作遮片。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n易教授的肖像基础，可再打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 1,
+          "alt": "Dappled Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《同流者》将建筑百叶与图形阴影投到面孔和墙；经典黑色电影用百叶和栏杆形成牢笼。"
+        },
+        {
+          "index": 1,
+          "text": "图案应被放置设计，而非偶然树叶散点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是不规则树影或柔光吞掉百叶；模糊光斑或无图案是信号。"
+        },
+        {
+          "index": 1,
+          "text": "强化光源硬度，并在光束中放真实百叶或镂空遮板。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Gobo Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在光束中放图案或物件，使主体和布景出现图形阴影，常见百叶与栏杆。"
+        },
+        {
+          "index": 2,
+          "text": "Gobo Lighting 与 Dappled Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Gobo 是有设计的遮挡，如镂空板、百叶或栏杆；Dappled 常是不规则树叶或水光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Gobo Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "建筑应在脸上留下百叶、栏杆或格栅标记时；未修饰自然主义不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Gobo Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定硬光束中的百叶、栏杆或镂空板，以及脸和墙上的图形阴影，保持光源足够硬。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Gobo Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 2,
+      "alt": "Dappled Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Gobo Lighting"
+    }
+  ]
+}

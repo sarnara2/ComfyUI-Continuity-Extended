@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/broken-mirror",
+  "sourceHtmlSha256": "fda6b093edb7d2cf300e1264532d93eb5fb689b60be1167bf2d257ab4474464f",
+  "description": "Broken Mirrorは割れた鏡の破片ごとに同じ顔を異なる角度や時間で映し、一致しない自己を表現します。一枚の顔にひびを重ねるだけでは足りません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "精神の崩壊、虚栄、嘘に。浴室や楽屋の実光源、手前の鏡、ガラスに映る室内の断片を使います。Argusは多数の目です。"
+        },
+        {
+          "index": 1,
+          "text": "こちらは一つの顔が分かれたもの。集合写真には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "破片に室内の異なる部分が映らない場合や、割れていないReflectionsを求める場合には不適切です。ガラスをカットとして使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ガラス越しの固定カメラ、35〜50mm、浴室の実光源。割れた鏡と同じ人物の複数の断片を、万華鏡フィルターではなくガラスとして描きます。"
+        },
+        {
+          "index": 1,
+          "text": "例: Broken-mirror of [Subject], silver shards, one face that does not agree with itself."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "鏡の前での崩壊、分裂する虚栄、嘘に。集合写真や一枚の肖像にひびを重ねるだけの表現には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fragmentsは編集による映像の断片。Reflectionsは割れていないガラスです。"
+        },
+        {
+          "index": 1,
+          "text": "Broken Mirrorは撮影時の割れた鏡で、破片ごとに顔と室内の別の部分を映します。すべてが同じならフィルターです。"
+        },
+        {
+          "index": 2,
+          "text": "Fragments\n全体を一度に見せません。"
+        },
+        {
+          "index": 3,
+          "text": "Reflections\n見る人と見られるものを同時に見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fragments"
+        },
+        {
+          "index": 2,
+          "alt": "Reflections"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ブラック・スワン』の楽屋では鏡が踊り手を分割します。フィルム・ノワールの浴室も鏡を道徳的な切断として使います。"
+        },
+        {
+          "index": 1,
+          "text": "ガラスによるカットという手法であり、浴室を複製するものではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔にひびだけを重ねる、または割れていない鏡にすること。すべての破片が同じ角度なのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "ガラスの破片、室内の異なる部分、一致しない顔を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のBroken Mirrorとは？"
+        },
+        {
+          "index": 1,
+          "text": "割れた鏡を自己の分裂として使い、一つの顔を破片ごとに異なる角度や時間で映す表現。ひびのシールではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Broken MirrorとReflectionsの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Reflectionsは割れていないガラス、Broken Mirrorは異なる像を映す破片です。鏡が無傷ならReflectionsです。"
+        },
+        {
+          "index": 4,
+          "text": "Broken Mirrorを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "崩壊、虚栄、嘘に。集合写真やひびの重ね貼りには向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "浴室の実光源と Broken-mirror of [Subject], silver shards, one face that does not agree with itself. を指定。各破片に室内の違う部分を映します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "割れた鏡の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Fragments"
+    },
+    {
+      "index": 5,
+      "alt": "Reflections"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "割れた鏡"
+    }
+  ]
+}

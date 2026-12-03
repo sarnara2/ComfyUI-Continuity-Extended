@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/sketch",
+  "sourceHtmlSha256": "dd4533174659a817c5cbab13649f4b135bce504e57a62f4067922edc82bbc484",
+  "description": "探るような輪郭、影のハッチング、明部に残した紙を使い、人物が読める未完成の線画として見せる表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "制作過程、記憶、作られつつある物語に使います。写真の構造を下に残し、人物として読めるようにします。"
+        },
+        {
+          "index": 1,
+          "text": "Canvasは絵具で、Sketchはその前の段階です。"
+        },
+        {
+          "index": 2,
+          "text": "完成した油絵、高級広告、完全なアニメーションとは異なります。探る線がなければ完成したイラストです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肖像の距離の50〜85mmを固定し、紙の白を明部、鉛筆やインクの線とハッチングを影に使います。"
+        },
+        {
+          "index": 1,
+          "text": "きれいな完成イラストにしません。プロンプト: Sketch treatment of [Subject], line, paper tooth, unfinished hatching, a drawing that still looks."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "制作中の静止画、描かれる記憶、未完成の物語に。きれいなベクターの表紙にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Canvasは筆跡のある油絵、Animationは動き全体を描けます。"
+        },
+        {
+          "index": 1,
+          "text": "Sketchは写真の構造を残した未完成の紙の線、Hand Paintは濡れた色の制作過程です。"
+        },
+        {
+          "index": 2,
+          "text": "Canvas\n素材を絵具にする。"
+        },
+        {
+          "index": 3,
+          "text": "Animation\n世界を撮影せず構築する。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代と運命を示す。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Canvas"
+        },
+        {
+          "index": 1,
+          "alt": "Animation"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Waltz with Bashirは描いた線を動く映像に使います。Loving Vincentの習作は油絵の前の段階を示します。"
+        },
+        {
+          "index": 1,
+          "text": "未完成であることが中心です。画像を複製しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "きれいなベクターの肖像や完成したCanvasとは異なります。探る線がなければ違います。"
+        },
+        {
+          "index": 1,
+          "text": "ハッチング、残した紙、未完成の輪郭、読める顔を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSketchとは？"
+        },
+        {
+          "index": 1,
+          "text": "紙の質感、未完成の輪郭、ハッチングで人物を読めるようにする、絵具の前の線画の表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Canvasとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Canvasは完成した油絵、Sketchは線とハッチングの段階です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "制作、記憶、発明の過程に。完成した高級な表紙やギャラリーの画像には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Sketch treatment of [Subject], line, paper tooth, unfinished hatching, a drawing that still looks. 固定した肖像と探る線、残した紙を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "スケッチの例"
+    },
+    {
+      "index": 1,
+      "alt": "Canvas"
+    },
+    {
+      "index": 2,
+      "alt": "Animation"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Sketch"
+    }
+  ]
+}

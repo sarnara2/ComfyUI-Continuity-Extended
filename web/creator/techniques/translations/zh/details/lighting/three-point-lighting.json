@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/three-point-lighting",
+  "sourceHtmlSha256": "556f35e71a1e5b1342a3f4df69856d88367a0d710bbd169bacdd356db82a6182",
+  "description": "Three-Point Lighting 用主光、补光和背光塑造面部：主光决定方向，补光打开阴影，背光使人物与背景分离；后两者以主光为比例基准。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典肖像布光使双眼可读、颧骨有明暗两面、头发不融入墙壁；传统覆盖以此让正反打匹配，并使特写与主镜头属于同一房间。"
+        },
+        {
+          "index": 1,
+          "text": "房间已有单一可信光源，或故事需要半张脸被抹去时不适合；作为教学布光仍然有用。"
+        },
+        {
+          "index": 2,
+          "text": "每个夜间室内都藏三盏电影灯，会让犯罪现场看起来像化妆品广告。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光大约偏离摄影机轴线 45 度、高于眼睛 30 至 45 度；除非场景粗粝，否则光源应足够大而略柔。降低补光使阴影侧仍有皮肤细节。"
+        },
+        {
+          "index": 1,
+          "text": "背光放在后上方，常略偏主光相反侧，可用暖色或白色并遮挡，勾出头发和肩膀而不照进镜头。提示词：Classic three-point lighting on [Subject]: key at 45 degrees, soft fill opening shadows, warm backlight rim, modeled volume."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合教学性谈话肖像或需要全场景保持可读的影棚特写；本应由一盏灯照亮的夜间室内不要只使用这种语言。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Key Light 是此布置中的主导光源，不是整个系统；Fill Light 只打开主光阴影，并不构成第三方向。"
+        },
+        {
+          "index": 1,
+          "text": "Backlight 从后方分离人物；Rembrandt Lighting 与 Loop Lighting 是主光可形成的面部图案，其他两点仍可存在。"
+        },
+        {
+          "index": 2,
+          "text": "Key Light\n决定世界的光从哪里来，其他随之而定。"
+        },
+        {
+          "index": 3,
+          "text": "Fill Light\n控制阴影中仍能看清多少。"
+        },
+        {
+          "index": 4,
+          "text": "Backlight\n让暗人物与暗背景分离。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Key Light"
+        },
+        {
+          "index": 1,
+          "alt": "Fill Light"
+        },
+        {
+          "index": 2,
+          "alt": "Backlight"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《卡萨布兰卡》和《蝴蝶梦》展示经典好莱坞方式：主光、补光和发光或背部轮廓按比例控制，使明星各景别都保持立体；借鉴手法，不复制海报。"
+        },
+        {
+          "index": 1,
+          "text": "后来影片即使把灯藏在实景光源中，也保留这三个职责。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是把单个正面柔光称作三点布光：两侧脸颊均匀、没有头发轮廓、鼻子无阴影。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：偏移主光、降低补光，并加遮挡过的后方轮廓光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Three-Point Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "主光、补光和背光的传统布置。主光决定方向与曝光，补光打开阴影侧，背光让主体与背景分离。"
+        },
+        {
+          "index": 2,
+          "text": "Three-Point Lighting 与 Key Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Key Light 是一个主光源；Three-Point Lighting 是三种职责的系统，主光配合较暗补光和后方分离光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Three-Point Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "面孔在不同覆盖镜头中必须充分可读且一致时使用；单一合理光源应主导房间时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Three-Point Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定主光约 45 度、另一侧脸颊的柔和补光以及暖色或白色背光轮廓；指明主光方向，避免面孔被照平。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Three-Point Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Key Light"
+    },
+    {
+      "index": 2,
+      "alt": "Fill Light"
+    },
+    {
+      "index": 3,
+      "alt": "Backlight"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Point Lighting"
+    }
+  ]
+}

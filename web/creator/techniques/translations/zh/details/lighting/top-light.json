@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/top-light",
+  "sourceHtmlSha256": "b7a609990e371e6b75253c3b8bb4381d024c1b4f061cb052106ddb057e60f8e0",
+  "description": "Top Light 从主体正上方照射，照亮额头、鼻梁与肩膀，同时使眼窝和下巴底部变暗；光源是天花板、吊架或高位实景灯，不是正面美颜主光。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "椅中权力或内疚：头部像有光顶盖的骷髅。犯罪头目、审讯和部分夜外景用顶光让眼睛退入阴影。"
+        },
+        {
+          "index": 1,
+          "text": "人物仍是人，瞳孔不能自行发光；美颜不适合。"
+        },
+        {
+          "index": 2,
+          "text": "光源移到头部前方会变成 Butterfly；需要眼神光时可加极小 Eye Light，而不是把顶光降成正面主光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "灯或天花板实景灯置于正上方并遮光，使其不从正面掠过鼻子。裸灯可产生硬骷髅效果，带罩吊灯可稍柔。"
+        },
+        {
+          "index": 1,
+          "text": "常用钨丝色，有时冷工业色；曝光放在额头而非眼窝，除非另加小眼神光。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：A lamp directly above [Subject], light falling on forehead and shoulders, eye sockets in shadow, human eyes, no light emitting from the pupils."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合椅中的权力人物、餐厅吊灯或车库灯下内疚的脸；美颜不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Underlighting 来自下方，方向相反；Butterfly 虽高但仍在脸前。"
+        },
+        {
+          "index": 1,
+          "text": "Low-Key 常容纳顶光；Hair Light 位于后上方，不是向下照额头的主光。"
+        },
+        {
+          "index": 2,
+          "text": "Cameo 可用顶部光池，但其重点是把人物孤立在虚无中。"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n神秘、犯罪或道德黑夜。"
+        },
+        {
+          "index": 4,
+          "text": "Underlighting\n光源可以是火、地面屏幕或怪物。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Underlighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《教父》著名办公室顶光照额头与双手，让眼睛落入深影；《新蝙蝠侠》（2022）用顶上雨光与实景灯，让脸处于光的顶盖下。"
+        },
+        {
+          "index": 1,
+          "text": "眼窝有意保持暗。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Butterfly 或发光眼睛：鼻下蝴蝶影且眼窝开放，或瞳孔像 LED 发光。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：光源真正移到正上方，眼睛作为暗的人体表面，最多保留极小反光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Top Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "正上方照亮额头与肩膀、让眼窝落入阴影的向下主光，不是头发轮廓光。"
+        },
+        {
+          "index": 2,
+          "text": "Top Light 与 Butterfly Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Butterfly 位于高处但仍在脸前，双眼开放、鼻下有小阴影；Top Light 足够靠上，使眼窝深陷。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Top Light？"
+        },
+        {
+          "index": 5,
+          "text": "适合权力、内疚、桌上吊灯或椅中老板；美颜不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Top Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "灯放在正上方，额头与肩膀受光、眼窝在阴影中、眼睛保持真人眼睛、瞳孔不发光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Top Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Underlighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Top Light"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/falling",
+  "sourceHtmlSha256": "2f3b48a8f99f89a2f44c9e97af6a55dcc4745fecd77994593d2c536ea5391157",
+  "description": "Falling Camera 让镜头带着重量和风穿过空气下坠；地面上升，地平线可能失稳，重力决定路径。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "重力就是情节：跳跃、滑倒或身体离开屋顶时，镜头持续下落的数秒，可与主体一起落下或成为主体视角。"
+        },
+        {
+          "index": 1,
+          "text": "Crane Down 不是下落；摇臂支撑且速度可控时属于升降，不是失重坠落。"
+        },
+        {
+          "index": 2,
+          "text": "平缓下降的无人机也不是这一镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "通过钢索、下降器或虚拟路径使摄影机向下加速，模拟重量；广角或中广角有助于呈现地面逼近。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Falling camera with [Subject], the lens dropping through air, weight, and wind, a body or viewpoint in free fall. Video: six seconds of drop, rushing air, ground rising."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合跳跃、滑倒、人物离开建筑等坠落事件；不适合只是时髦地进入大厅。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "FPV Drone 可以下降，也可以转弯、爬升、穿越；Falling 始终受重力约束。"
+        },
+        {
+          "index": 1,
+          "text": "Ground Level 是终点高度，不是下降过程；Crane Down 是受支撑、速度可控的下降。"
+        },
+        {
+          "index": 2,
+          "text": "FPV Drone\n极近距离和速度。"
+        },
+        {
+          "index": 3,
+          "text": "Ground Level\n从地面开始。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 2,
+          "alt": "Ground Level"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《云中行走》让视点和身体进入城市上空；《惊爆点》把自由落体作为场景本身。"
+        },
+        {
+          "index": 1,
+          "text": "语法：重量、风、地面逼近。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是摇臂或无人机下降：速度恒定、地平线稳定、缺少重量。"
+        },
+        {
+          "index": 1,
+          "text": "向下加速，让地面逼近，加入风和较短时长。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Falling 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机在重力作用下穿过空气坠落，地面逼近并感受到风，而非受支撑的摇臂下降。"
+        },
+        {
+          "index": 2,
+          "text": "Falling 与 Crane Down 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crane Down 是受支撑且速度可控的下降；Falling 带重量加速，可与身体共同坠落或成为身体视角。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Falling？"
+        },
+        {
+          "index": 5,
+          "text": "跳跃、滑倒或从屋顶落下等重力本身是情节时；不适合装饰性进入房间。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Falling 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定坠落、急风和地面逼近。例如：Falling camera with [Subject], the lens dropping through air, weight, and wind, a body or viewpoint in free fall."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Falling 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 5,
+      "alt": "Ground Level"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 8,
+      "alt": "Falling"
+    }
+  ]
+}

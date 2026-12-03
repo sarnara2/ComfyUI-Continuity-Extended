@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/bleach-bypass",
+  "sourceHtmlSha256": "e46a0cd79ec961f2fc0c11526c55ba5fabf588815b507c46988246eb9f9f07d6",
+  "description": "ブリーチバイパスは現像時に銀を残す、またはその効果を再現し、色素の像に金属的な濃度を重ねる処理。コントラストと粒状感が増し、彩度は落ち、ハイライトは鮮やかさよりも硬さを帯びる。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界が荒々しく、汚染され、疲れ切ったように見える。戦闘、犯罪、容赦のない都市に合うのは、色を上品に分離したのでなく、痛め付けたように見せるからだ。"
+        },
+        {
+          "index": 1,
+          "text": "肌は真鍮色や灰色に寄り、黒は濃く詰まる。"
+        },
+        {
+          "index": 2,
+          "text": "単に色相を取り除くのでなく、階調全体を連動させる仕組みだ。スタジオ作品の補色による華やかさが欲しい場合には向かない。"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orangeは肌を暖色、空をシアンに保つが、ブリーチバイパスは色相環を華やかに使い分けない。完全なMonochromeとも違い、つぶされながらも色は少し残る。"
+        },
+        {
+          "index": 4,
+          "text": "銀によるコントラストを伴わない単純なDesaturationは、より淡く柔らかい近縁の表現になる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "デジタル再現ではコントラスト、彩度、ハイライトの減衰を別々に調整し、肌を確認する。詰まっているべき黒は持ち上げない。"
+        },
+        {
+          "index": 1,
+          "text": "白黒が目的でなければ色相を少し残す。元のフィルムではネガ、中間素材、プリントのどの段階で処理するかが異なるため、現像処方を一つと決めつけない。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：Bleach-bypass look on [Subject], retained silver, crushed color, harsh contrast, metallic midtones."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "上陸作戦、雨の中の追跡、蛍光灯下の尋問など、戦争、犯罪、容赦のない世界に使う。ティールとオレンジの派手なアクション仕上げの同義語にはせず、低彩度の映像すべてをブリーチバイパスと呼ばない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Desaturationは彩度だけを落とし、コントラストや銀のような濃度は穏やかなままでもよい。Monochromeは色相を完全に取り除く。"
+        },
+        {
+          "index": 1,
+          "text": "Teal and Orangeは肌を暖かく保つ補色のグレーディング。Tonal Contrastは画面内の明暗の配置であり、現像処理ではない。"
+        },
+        {
+          "index": 2,
+          "text": "Desaturation\n完全な白黒にせず、世界の色を抜く。"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        },
+        {
+          "index": 4,
+          "text": "Monochrome\n線と明暗の描写へそぎ落とす。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Desaturation"
+        },
+        {
+          "index": 1,
+          "alt": "Teal and Orange"
+        },
+        {
+          "index": 2,
+          "alt": "Monochrome"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Saving Private Ryanの戦闘映像は、銀を残す処理と結び付けられる、硬い低彩度と高コントラストが特徴。Se7enは室内や都市を濃密な影と抑えた色で満たす。"
+        },
+        {
+          "index": 1,
+          "text": "Minority Reportも、冷たく濃密で色の抜けた近い仕上がりの例に挙げられる。画面を複製するのでなく、濃度の表現原理を参考にする。"
+        },
+        {
+          "index": 2,
+          "text": "Saving Private Ryan 1998\n戦闘映像は硬く低彩度で、高コントラストに仕上げられている。"
+        },
+        {
+          "index": 3,
+          "text": "Se7en 1995\n暗い室内と都市を、濃密な影と抑えた色で描く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Saving Private Ryan 1998"
+        },
+        {
+          "index": 1,
+          "alt": "Se7en 1995"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Teal and Orangeや弱いDesaturationに化けやすい。シアンの夜に桃色の肌が浮く、または濃度の増加がない平坦な灰色になるのが目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "黒を濃く詰め、ハイライトを硬くし、色を完全には消さずに抜き、中間調を金属的にする。見た目の名称だけで、特定の公開版のどの感光処理段階かまで断定はできない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のBleach Bypassとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "銀を残す現像処理、またはそのデジタル再現で、像に金属的な濃度が残ります。コントラストと粒状感が増し、彩度が下がり、ハイライトが硬くなります。"
+        },
+        {
+          "index": 2,
+          "text": "Bleach BypassとDesaturationの違い"
+        },
+        {
+          "index": 3,
+          "text": "Desaturationは彩度だけを下げます。ブリーチバイパスはさらに像を濃密にし、深い黒、硬いハイライト、金属的な残り方を作ります。その濃度を伴わない色抜きはブリーチバイパスではありません。"
+        },
+        {
+          "index": 4,
+          "text": "Bleach Bypassはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "戦争、犯罪など、容赦なく荒々しい世界に使います。スタジオ風の補色の華やかさや、純粋な白黒には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でBleach Bypassをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Bleach-bypass look on [Subject], retained silver, crushed color, harsh contrast, metallic midtonesと書きます。肌をティールとオレンジに分ける処理や、お菓子のような高彩度を避けるよう指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Bleach Bypassの時間に沿ったフレーム変化"
+    },
+    {
+      "index": 3,
+      "alt": "Desaturation"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Monochrome"
+    },
+    {
+      "index": 7,
+      "alt": "Saving Private Ryan 1998"
+    },
+    {
+      "index": 8,
+      "alt": "Se7en 1995"
+    },
+    {
+      "index": 9,
+      "alt": "Bleach Bypass"
+    }
+  ]
+}

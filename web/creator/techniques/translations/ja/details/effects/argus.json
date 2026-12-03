@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/argus",
+  "sourceHtmlSha256": "0b08056e7086a90747a183f6c12c7451d315f1c7fe9b67cc6b143107d9167f4a",
+  "description": "身体の多数の瞳、視点の群れ、目に覆われた生物や都市など、見る器官やカメラを画面に増やす表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "監視が身体になり、カメラの壁になります。"
+        },
+        {
+          "index": 1,
+          "text": "瞳に覆われた神になります。偏執、神性、ネットワークによる過剰な視線を見せる場合に使います。"
+        },
+        {
+          "index": 2,
+          "text": "一人の自然な肖像や二つの場面を整然と分ける場合には不向きです。同じ人物の複製はDuplicationです。"
+        },
+        {
+          "index": 3,
+          "text": "画面を区切ればSplit Screen、鏡で一画像を繰り返せばKaleidoscopeです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目の数を決め、肌、壁、静かな中心の周囲の視点として配置します。"
+        },
+        {
+          "index": 1,
+          "text": "群れに中心ができるよう被写体を読めるように保ちます。目であれば小さな光の反射を付けます。"
+        },
+        {
+          "index": 2,
+          "text": "カメラであれば各レンズに小さな光を与え、ノイズに溶かしません。"
+        },
+        {
+          "index": 3,
+          "text": "多数の目、多数の視点、見る生物や都市を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "偏執、神、見つめるネットワークに。自然な一対の目だけが必要な肖像には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Duplicationは人物を繰り返し、Argusは身体全体とは限らず見る器官を増やします。"
+        },
+        {
+          "index": 1,
+          "text": "Split Screenは画面を区切ります。Argusは一つの画面に多数の目を置けます。"
+        },
+        {
+          "index": 2,
+          "text": "Kaleidoscopeは鏡像の断片で、Argusは目自体が主題です。"
+        },
+        {
+          "index": 3,
+          "text": "Duplication\n一人を複数の実体として見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Split Screen\n二つの部屋、一つの瞬間。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Duplication"
+        },
+        {
+          "index": 2,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Doctor Strangeの万華鏡的な表現は多くの角度を作り、The Fountainは幻視を増やします。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず視線の群れの文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔のフレアやSplit Screenとは異なります。物としての追加の目がない、整然と二分される場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "数えられる瞳や視点と、その群れの中心を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のArgusとは？"
+        },
+        {
+          "index": 1,
+          "text": "多数の目や視点を生物や都市に置き、見る行為を群れとして見せる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Duplicationとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Duplicationは人物を複製し、Argusは目や視点を増やします。身体は一つでも成立します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "偏執、神、監視のネットワークに。一人の自然な肖像や二画面の動作には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Argus image of [Subject], many eyes, many viewpoints. 数を指定し、中心を保ち、フレアではなく物としての目を作ります。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "多数の視線の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Duplication"
+    },
+    {
+      "index": 5,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Argus"
+    }
+  ]
+}

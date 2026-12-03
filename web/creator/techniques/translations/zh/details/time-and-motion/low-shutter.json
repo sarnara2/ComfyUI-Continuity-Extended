@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/low-shutter",
+  "sourceHtmlSha256": "3e17a7588b6f3a4940b1289b478996cceec3170c85a0b3921c14c66607c57231",
+  "description": "本库的 Low Shutter 指短快门角或短曝光，使运动边缘每帧更清晰；正常速度下动作显得突兀断续，而非长曝光拖影。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "冲击或感官压力须暴露时使用：雨像珠粒、肢体呈离散位置、落地不被柔化；场景没有加速。"
+        },
+        {
+          "index": 1,
+          "text": "去掉通常连接动作碎片的模糊，适合战斗和恐慌。"
+        },
+        {
+          "index": 2,
+          "text": "夜间车灯光带、抒情拖影或丝滑慢动作不适合；摄影术语低快门速度常指相反的长曝光。"
+        },
+        {
+          "index": 3,
+          "text": "电影短快门角则减少模糊；灯光形成长带表示拍到了 Motion Blur。"
+        },
+        {
+          "index": 4,
+          "text": "不要跳帧后称为短快门。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24fps 下 180 度快门约 1/48 秒，45 度约 1/192 秒：模糊更少，也需要更多光。"
+        },
+        {
+          "index": 1,
+          "text": "补偿曝光；生成影像应要求低运动模糊和清晰水滴，而非缺帧。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Low-shutter (short shutter angle) of [Subject], reduced motion blur, crisp rain and limb edges, staccato cadence."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "落地、救援奔跑或战斗需要离散碎片般的感觉时使用；灯光应拖成长带时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "此处 Low Shutter 与 Motion Blur 相反；Whip Pan 快速旋转通常造成拖影。"
+        },
+        {
+          "index": 1,
+          "text": "Slow Motion 因高帧率短曝光也可能清晰，但时间被拉长；Stutter 则跳帧。"
+        },
+        {
+          "index": 2,
+          "text": "短快门、低帧率、跳帧和速度变化是独立控制。"
+        },
+        {
+          "index": 3,
+          "text": "Motion Blur\n速度或创伤，清晰反而失真。"
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan\n转场、笑点或突然转移注意力。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Motion Blur"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《拯救大兵瑞恩》奥马哈海滩登陆以清晰、强烈分段动作表现；《角斗士》部分战斗画面也有不连续感。"
+        },
+        {
+          "index": 1,
+          "text": "《科洛弗档案》的混乱更多是手持拖影，属于近亲。"
+        },
+        {
+          "index": 2,
+          "text": "《拯救大兵瑞恩》（1998）\n奥马哈海滩动作清晰而强烈分段。"
+        },
+        {
+          "index": 3,
+          "text": "《角斗士》（2000）\n部分战斗画面采用强烈不连续的运动处理。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Saving Private Ryan 1998"
+        },
+        {
+          "index": 1,
+          "alt": "Gladiator 2000"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Motion Blur，或误解“低快门速度”；灯光长带和无法辨认的雨是信号。"
+        },
+        {
+          "index": 1,
+          "text": "指定短快门角或约 1/200 秒曝光、低运动模糊和清晰断续边缘；需要绘画拖影则换技法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Low Shutter 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "此处指短快门角，每帧曝光短，使运动清晰、断续而非拖影。"
+        },
+        {
+          "index": 2,
+          "text": "Low Shutter 与 Motion Blur 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Motion Blur 由曝光期间运动形成拖影；短快门角减少拖影，使动作碎片更锐利。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Low Shutter？"
+        },
+        {
+          "index": 5,
+          "text": "击打、奔跑或落地在正常速度下需显得离散尖锐，而非丝滑或车灯长带时。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Low Shutter 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 short shutter angle、reduced motion blur、正常播放的清晰雨滴或肢体，不要求长曝光光带。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Low Shutter 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Motion Blur"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Saving Private Ryan 1998"
+    },
+    {
+      "index": 10,
+      "alt": "Gladiator 2000"
+    },
+    {
+      "index": 11,
+      "alt": "Low Shutter"
+    }
+  ]
+}

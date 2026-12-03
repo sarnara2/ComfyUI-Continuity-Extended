@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/establishing-shot",
+  "sourceHtmlSha256": "bc1a715ef966a03d11a7fd53cb9ea203387ea1463bf9ce085c199fb380e5efe3",
+  "description": "Establishing Shotは場所、地理、時刻、社会的な状況を紹介または再確認するショットです。編集上の役割であり、Wide ShotやExtreme Long Shotの同義語ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "撮影の切り返しが始まる前や場面の位置関係が分からなくなったとき、建物、街路、時刻、天候、時には場所の社会的な性格を示します。"
+        },
+        {
+          "index": 1,
+          "text": "後のRe-establishing Shotで、移動後に同じ場所の関係を確認できます。動作全体の骨格が必要ならMaster Shotです。"
+        },
+        {
+          "index": 2,
+          "text": "意味のない絵葉書のような挿入にも向きません。空の部屋すべてがPillow Shotではなく、配置と長さが役割を作ります。"
+        },
+        {
+          "index": 3,
+          "text": "時計、看板、扉でも場所を示せます。次のカットにつながらない巨大な風景は役割を果たしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "誰がどの扉に届くか、都市がどちらか、光がどうかなど、空間の関係を示す視点を選びます。Wide ShotやExtreme Long Shotが多いですが、外観、空撮、人物のいない間でも構いません。"
+        },
+        {
+          "index": 1,
+          "text": "時刻が読めるだけ保持し、静止画の指示でも環境音を編集上考慮します。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]と場所を共に示すWide Establishing Shot、撮影の切り返し前に時刻と空間の関係を明示する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "青い時間帯のホテル、朝のもやの中の裁判所、時間飛躍後の場所の再確認などに使います。場所が変わらない切り返しごとに挿入せず、場面全体を演じるMasterと混同しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Master Shotは劇的な動作と人物配置をカバーします。Establishing Shotは場所と時間を示し、議論を含む必要はありません。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Long Shotはこの役割によく使うサイズです。Wide Shotは場面内で場所を優先する画であり、自動的に導入画にはなりません。"
+        },
+        {
+          "index": 2,
+          "text": "Long Shotは人物を土地に置くサイズで、場所の最初の画とは限りません。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Long Shot\n規模そのものを感情として見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Master Shot\n場面全体を押さえ、必要に応じて後から寄ります。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Master Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ブレードランナー』の冒頭の都市は時間と社会秩序を示します。『シャイニング』は室内に入る前にオーバールック・ホテルへの接近を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "『東京物語』や『晩春』は空の部屋や街路で人物の間にも世界が続くことを示します。『北京オペラブルース』はパーティーを広い画で再確認します。"
+        },
+        {
+          "index": 2,
+          "text": "構図をコピーせず、場所と時間を示す文法を参考にします。"
+        },
+        {
+          "index": 3,
+          "text": "Tokyo Story 1953\n空の部屋、街路、工業風景が家族の物語を区切ります。"
+        },
+        {
+          "index": 4,
+          "text": "Late Spring 1949\n静物や部屋の映像が人物のやり取りを中断または延長します。"
+        },
+        {
+          "index": 5,
+          "text": "Peking Opera Blues 1986\n冒頭のパーティーを広い画で紹介し、後に再確認します。"
+        },
+        {
+          "index": 6,
+          "text": "12 Angry Men 1957\n広い室内の画で陪審員の配置の変化を明確にします。"
+        },
+        {
+          "index": 7,
+          "text": "Black Narcissus 1947\nヒマラヤの修道院と断崖の環境を示します。"
+        },
+        {
+          "index": 8,
+          "text": "Star Wars 1977\n格納庫や宇宙基地がセットの外へ広がるように見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは動作の骨格を示すMaster Shotや、次のカットと関係しない美しいExtreme Long Shotです。風景の絵葉書だけ、または場面全体を演じる広い画を導入画と呼ぶことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "場所と時間に答えてから、場面の撮影を始めます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるEstablishing Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "場所、地理、時刻、社会的な状況を紹介または再確認する編集上の役割です。広い画が多いですが、看板、時計、建物でも示せます。"
+        },
+        {
+          "index": 2,
+          "text": "Establishing ShotとMaster Shotの違い"
+        },
+        {
+          "index": 3,
+          "text": "Masterは場面の動作と人物配置を全体的にカバーします。Establishingは場所と時間を示し、議論を含む必要はありません。"
+        },
+        {
+          "index": 4,
+          "text": "Establishing Shotはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "場面を開くときや時間・場所の飛躍後に再確認するときです。切り返しごとの装飾にせず、動作全体が必要な場合はMasterを使います。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でEstablishing Shotを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]と場所を共に示すWide Establishing Shotと書き、時刻と空間の関係を明記します。次の画と場所が一致するようにします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Establishing Shotの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Master Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Establishing Shot"
+    }
+  ]
+}

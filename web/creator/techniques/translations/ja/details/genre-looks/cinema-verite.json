@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/cinema-verite",
+  "sourceHtmlSha256": "19ea7c328ac52e69d028a936e3c242bef2af9df81d0d66a170e07744d85503c2",
+  "description": "その場の光、ズームで瞬間を探す構図、撮影者の存在を通して、作り込まれていない出来事を記録するドキュメンタリーの方法です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主照明のために生活を配置せず、人物の発言をズームで探し、窓や灯りを使います。撮影者の質問や接近が出来事を変えることもあります。"
+        },
+        {
+          "index": 1,
+          "text": "画面が遅れ、中央から外れ、窓が白飛びすることも表現の一部です。"
+        },
+        {
+          "index": 2,
+          "text": "磨き上げることが目的の場合や、架空のビデオカメラ自体が物語の場合には不向きです。Blockbuster Glossはこの場面では宣伝のように見えます。"
+        },
+        {
+          "index": 3,
+          "text": "Found Footageは物語内の撮影者、Documentaryはインタビューやアーカイブも含む広い形式です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "その場の光か、部屋の光に見える小さな反射を使います。16mmや長いENGズームで焦点と構図を探します。"
+        },
+        {
+          "index": 1,
+          "text": "目線の手持ちや一脚で反応し、電球と昼光の混合を残します。"
+        },
+        {
+          "index": 2,
+          "text": "きれいな縁取りや逆光を加えず、実際の光、飾らない画面、ズームで探す動き、演出されていない生活を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "部屋を美化すると嘘になり、撮影者の存在が出来事の一部になる場合に。三点照明の脚本場面への揺れフィルターにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cinéma Véritéは現実の出来事への参加とその場の光、Documentaryは固定したインタビューやアーカイブも含みます。"
+        },
+        {
+          "index": 1,
+          "text": "French New Waveは同じ道具をフィクションに使いジャンプカットなどを加えます。Handheldはカメラの持ち方です。"
+        },
+        {
+          "index": 2,
+          "text": "Available Lightは光源、Found Footageは物語内のテープです。"
+        },
+        {
+          "index": 3,
+          "text": "Handheld\n緊急性、記録性、落ち着かない意識。"
+        },
+        {
+          "index": 4,
+          "text": "Available Light\nその場の光を使う。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Handheld"
+        },
+        {
+          "index": 2,
+          "alt": "Available Light"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Don't Look Backは楽屋でズームが人物を探します。Primaryは選挙活動をその場の光と室内のカメラで見せます。"
+        },
+        {
+          "index": 1,
+          "text": "The Battle of Algiersは演出された報道映像風の関連例です。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Found Footageや美しく照らしたインタビューとは異なります。タイムスタンプ、三点照明、ヘアライトが兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "映画用の照明を抑え、ズームに探させ、撮影者をホラーの操作者でなく室内の存在として扱います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCinéma Véritéとは？"
+        },
+        {
+          "index": 1,
+          "text": "その場の光、ズームで探す構図、撮影者の存在で、演出されていない生活を目撃または促すドキュメンタリーの方法です。"
+        },
+        {
+          "index": 2,
+          "text": "Documentaryとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Documentaryはインタビューやアーカイブも含む広い形式、Véritéはその場の光、ズーム、存在を使う具体的な方法です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "部屋を美化すると宣伝のようになり、撮影者の存在が重要な場合に。発見されたテープや美しい縁取りには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Cinéma vérité treatment of [Subject], available light, unpretty frames, zooming to find, mixed color, life unstaged. 実際の光源を指定し、タイムスタンプやヘアライトを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "シネマ・ヴェリテの例"
+    },
+    {
+      "index": 1,
+      "alt": "Handheld"
+    },
+    {
+      "index": 3,
+      "alt": "Available Light"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Cinéma Vérité"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/object-portal",
+  "sourceHtmlSha256": "a503665d285722d331a1a629da1a3b6c8c12ef09d37ad07f7ed27f5c75820d90",
+  "description": "鞄、画面、戸口などの小道具が本来つながらない別の空間への入口になる効果です。物そのものが場面の継ぎ目になります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "書類棚がトンネルにつながり、鏡が廊下になります。"
+        },
+        {
+          "index": 1,
+          "text": "電話が身体を飲み込みます。実際の小道具を通して場所を飛び越えたい場合に使います。"
+        },
+        {
+          "index": 2,
+          "text": "特別な物なしにカメラが壁を通り抜ける場合や、壁に映像を投影するだけの場合とは異なります。物質を無視する移動はPass Throughです。"
+        },
+        {
+          "index": 3,
+          "text": "建築に映像が映るならProjectionです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小道具を厚み、縁、照明のある実物として撮り、開口部に別の空間を合成または投影します。"
+        },
+        {
+          "index": 1,
+          "text": "縁と内部に視差を作って穴の奥行きを見せます。小道具の周囲の部屋は元の世界に保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "手、縁、接触影で開口部を自然にします。鞄、画面、戸口などが別の空間に開くよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物が小道具に入り、部屋に収まらない別の場所へ到着する場面に。普通の戸口を光らせるだけの装飾にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pass Throughは建築を物質がないかのようにカメラが通過します。Object Portalは開口部となる小道具を必要とします。"
+        },
+        {
+          "index": 1,
+          "text": "Projectionsは表面に画像を映し、Portalは物の内部が別の空間に開きます。"
+        },
+        {
+          "index": 2,
+          "text": "Pass Through\n建物を通過する。"
+        },
+        {
+          "index": 3,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        },
+        {
+          "index": 4,
+          "text": "Anamorphic Flare\n夜の灯りがレンズに筋を描く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pass Through"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Being John Malkovichは小さな扉から人物を頭の中へ送ります。The Matrixは鏡などを世界間の通路に使います。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず小道具を通路にする文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "光るだけの戸口や壁のPass Throughとは異なります。厚みのある物がない、セット全体が溶ける場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "読める物、視差のある穴、縁で接する二つの場所を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のObject Portalとは？"
+        },
+        {
+          "index": 1,
+          "text": "鞄、画面、戸口などが、その部屋に収まらない別の空間に開く効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Pass Throughとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Pass Throughは壁などをカメラが通過し、Object Portalは縁のある物の内部に別の世界を置きます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "人物や視線が小道具を通って別の場所へ移る場合に。建築を通過するカメラ移動だけなら使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Object portal through [Subject], a thing opening onto another space. 小道具、厚み、開口部の中の場所を指定し、外側の部屋を安定させます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "物の入口の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Pass Through"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Object Portal"
+    }
+  ]
+}

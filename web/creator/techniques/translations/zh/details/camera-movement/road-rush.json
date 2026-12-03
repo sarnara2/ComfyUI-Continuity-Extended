@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/road-rush",
+  "sourceHtmlSha256": "009671f04d4ecedf82a1ce19cb7a4265104c4c437cf6cbcb2abf64739d95b0ab",
+  "description": "Road Rush 将摄影机放在靠近沥青的低位，让速度形成拖影，车灯和车道线像武器般掠过。道路是主体，车辆可以不入镜。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合追车开场、夜间高速或驾驶噩梦：降低机位，让路面填满画面；车道虚线拉成长线，灯光如颜料。"
+        },
+        {
+          "index": 1,
+          "text": "站立高度的汽车广告不是此镜头；FPV 是飞行，这里强调路面。"
+        },
+        {
+          "index": 2,
+          "text": "除非有意以此结束，否则不要抬高成漂亮的四分之三侧面展示。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "低位固定，保险杠高度或更低，广角，快门允许光线拖影。表现车道线、反光道钉和湿沥青。"
+        },
+        {
+          "index": 1,
+          "text": "用运动模糊作画。提示词：Road-rush of [Subject], low to the asphalt, speed as smear, headlights and lane lines as weapons."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "当道路是事件主体时使用，不要默认用胸部高度拍汽车肖像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Car Chasing 保持两辆车的追逐关系；FPV Drone 离开地面。"
+        },
+        {
+          "index": 1,
+          "text": "Motion Blur 是快门现象，Road Rush 将其作为视觉语言；画面可以完全没有车。"
+        },
+        {
+          "index": 2,
+          "text": "Car Chasing\n两辆机器，一场争斗。"
+        },
+        {
+          "index": 3,
+          "text": "FPV Drone\n极近距离与速度，像带镜头的导弹。"
+        },
+        {
+          "index": 4,
+          "text": "Motion Blur\n表现速度或创伤，清晰反而不真实。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Car Chasing"
+        },
+        {
+          "index": 2,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 4,
+          "alt": "Motion Blur"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《创：战纪》的高速路把车道线变成光的武器；《死亡证据》让摄影机贴近沥青，制造威胁感。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：低、快，道路是主体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是站立高度的汽车广告：整辆车清晰可见，沥青只占一小条。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：降低到路面，让车道线形成拖影，由道路占据画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Road Rush 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "高速行进的摄影机贴近沥青，车道线和车灯形成拖影，道路是主体。"
+        },
+        {
+          "index": 2,
+          "text": "Road Rush 与 Car Chasing 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Car Chasing 从另一辆车拍追逐；Road Rush 可以忽略追逐者，让路面、车道线与拖影成为重点。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Road Rush？"
+        },
+        {
+          "index": 5,
+          "text": "适合夜间高速、追车开场和充满威胁的驾驶；不适合站立高度的产品展示。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Road Rush 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明贴近沥青高速前进及车道拖影。例如：Road-rush of [Subject], low to the asphalt, speed as smear, headlights and lane lines as weapons."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Road Rush 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Car Chasing"
+    },
+    {
+      "index": 5,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 7,
+      "alt": "Motion Blur"
+    },
+    {
+      "index": 9,
+      "alt": "Road Rush"
+    }
+  ]
+}

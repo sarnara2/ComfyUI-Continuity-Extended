@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/dust-storm",
+  "sourceHtmlSha256": "4103ba14ff6344b77446f1808e3578e35bb2f5694e062ed3e8eb2ddd0b662ff3",
+  "description": "Dust and Sand 风暴是风驱矿物颗粒，使太阳像暗淡硬币、人物变成剪影；沙尘占据近空气并抹去地平线，比只让远处变浅的 Haze 更具攻击性。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "骑手成为剪纸，太阳变成可以直视的圆盘。"
+        },
+        {
+          "index": 1,
+          "text": "沙砾爬过金属和牙齿，这不是诗意的远山。"
+        },
+        {
+          "index": 2,
+          "text": "土地进入肺部；适合环境成为敌人的边境沙漠、车队或围城。"
+        },
+        {
+          "index": 3,
+          "text": "只需清晰主角背后浅色山脉应选 Atmospheric Haze；安静室内光束中悬浮颗粒应选 Dust Motes。"
+        },
+        {
+          "index": 4,
+          "text": "硬太阳穿过风暴成为棕色圆盘；除非风暴尚未到达，否则不要保留清晰白太阳和干净面孔。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "近景与中景空气充满风驱颗粒，如实际沙土或数字砂砾，使工作距离内反差下降，并保持强风方向。"
+        },
+        {
+          "index": 1,
+          "text": "以逆光或穿过沙尘的太阳形成剪影；皮肤与车辆高光上出现细沙。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：dust or sandstorm wrapping [Subject], sun as a dull coin, silhouettes, grit in the highlights."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合伏击、穿越或应显得难以生存的道路；不要只在平静沙丘上加暖调。"
+        },
+        {
+          "index": 1,
+          "text": "旗帜无风且毛孔干净，就没有风暴。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Atmospheric Haze 是数公里范围的平静大气透视，主体仍清晰；Fog 是灰白水雾，不一定需要强风。"
+        },
+        {
+          "index": 1,
+          "text": "Smoke 有火源；Hard Light 是太阳光质，风暴中的太阳会被过滤。"
+        },
+        {
+          "index": 2,
+          "text": "沙尘暴是近处、风驱、矿物颗粒。"
+        },
+        {
+          "index": 3,
+          "text": "Atmospheric Haze\n展示公里级距离。"
+        },
+        {
+          "index": 4,
+          "text": "Hard Light\n表现粗粝、正午阳光或审讯。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《边境杀手》让沙漠颗粒抹去边缘，使日光充满敌意；《疯狂的麦克斯：狂暴之路》驶过沙墙，太阳如硬币。"
+        },
+        {
+          "index": 1,
+          "text": "《阿拉伯的劳伦斯》也用飞沙作为攻击，而非只作远处薄霾；使用风和近处不透明度，不要仅套棕色 LUT。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是主体清晰、远城堡变浅的 Atmospheric Haze，或棕色调色：毛孔干净、旗帜不动、太阳白、地平线清晰。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：风、近空气沙砾、剪影、暗淡太阳圆盘和高光上的颗粒。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dust and Sand 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "风驱矿物颗粒在空气中形成沙尘暴，浓到人物成为剪影、太阳像暗淡硬币，近处光路被沙尘占据。"
+        },
+        {
+          "index": 2,
+          "text": "Dust and Sand 与 Atmospheric Haze 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Haze 让远平面变浅、主体保持清晰；沙尘暴攻击近景、降低能见度并需要风，一个表现距离，另一个像袭击。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Dust and Sand？"
+        },
+        {
+          "index": 5,
+          "text": "土地应像敌人时使用，如穿越、车队或围城；不要只作为静止沙漠肖像的暖滤镜。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dust and Sand 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求风驱沙砾和暗淡太阳。例如：dust or sandstorm wrapping [Subject], sun as a dull coin, silhouettes, grit in the highlights. 工作距离内空气必须脏。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Dust and Sand 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Dust and Sand"
+    }
+  ]
+}

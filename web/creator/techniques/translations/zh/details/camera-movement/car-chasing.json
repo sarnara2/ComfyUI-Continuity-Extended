@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/car-chasing",
+  "sourceHtmlSha256": "faa86f8a5e9739cf3831c0bc5cbce60b748a7c97ac7cd923924b64c9cf5a864e",
+  "description": "Car Chasing 从第二辆车拍摄追逐并匹配速度，以道路为场景，维持两辆车之间的运动关系，而非固定在车内。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "两辆机器，一场争斗。摄影机在追逐车辆中，或在与两车匹配速度的拍摄车上。"
+        },
+        {
+          "index": 1,
+          "text": "树木、路灯和车道线因两车运动而产生相对位移；停车交谈不需要这种镜头。"
+        },
+        {
+          "index": 2,
+          "text": "停车场里的两辆车不是追逐；除非有意采用航拍，否则不要切换无人机。重点是从另一辆车匹配速度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用拍摄拖车、追拍车辆或匹配的虚拟路径。长焦压缩距离；广角可同时容纳两辆车与道路。"
+        },
+        {
+          "index": 1,
+          "text": "保持运动方向关系。提示词：Car-chase coverage of [Subject], pursuit from a second vehicle, matching speed, road as the set."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于车辆追逐，不适合单辆停放的车。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Road Rush 以贴地沥青为主体；Buckle Up 在单个车厢内。"
+        },
+        {
+          "index": 1,
+          "text": "Tracking Shot 也可跟随步行者；这里路径是道路，主体是被追逐的车辆。"
+        },
+        {
+          "index": 2,
+          "text": "Road Rush\n道路是主体。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n陪伴行走者，镜头是一段旅程。"
+        },
+        {
+          "index": 4,
+          "text": "Buckle Up\n汽车就是三脚架。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Road Rush"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Buckle Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《疯狂的麦克斯：狂暴之路》保持追逐车辆间的关系，沙漠从旁掠过；《法国贩毒网》从车上追逐列车。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：两辆机器，匹配速度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是单辆车的漂亮展示：没有第二辆车、拖影或运动关系。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：从另一辆车匹配速度追逐，让环境产生拖影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Car Chasing 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从第二辆车匹配速度拍摄追逐，以道路为场景并保留两车关系。"
+        },
+        {
+          "index": 2,
+          "text": "Car Chasing 与 Buckle Up 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Buckle Up 固定在一个车厢内；Car Chasing 从另一辆车的追逐视角保持追逐关系。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Car Chasing？"
+        },
+        {
+          "index": 5,
+          "text": "适合两辆车互相追逐，不适合停车交谈或单车产品展示。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Car Chasing 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明从第二辆车追逐并匹配速度。例如：Car-chase coverage of [Subject], pursuit from a second vehicle, matching speed, road as the set."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Car Chasing 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Road Rush"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Buckle Up"
+    },
+    {
+      "index": 9,
+      "alt": "Car Chasing"
+    }
+  ]
+}

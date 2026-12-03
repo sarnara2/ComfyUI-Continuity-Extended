@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/slider",
+  "sourceHtmlSha256": "c86bc3975455f3562480e811008b7ed0b3c5f0e48fa057e52d4857915feb93f6",
+  "description": "Slider Shotは通常60〜120cmの小型レール上で行う短く精密な直線移動です。長いドリーレールなしでインタビュー、商品、固定ショットに視差を加えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "完全なドリーでは大きすぎる場合に。数cmの移動で手前のマイクが顔に対してずれ、ボトルが窓に対して変わり、室内の奥行きを示せます。"
+        },
+        {
+          "index": 1,
+          "text": "小さい動きであることが目的。街区を進む場合や商品の周囲の曲線が必要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "レールが数メートルならDolly、経路が円ならOrbitです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "短いレールを固定し水平にし、一定速度を選びます。横移動か小さな接近に留め、ズームを隠して加えません。"
+        },
+        {
+          "index": 1,
+          "text": "60〜120cmの短い横移動、商品やインタビューの視差、精密で小さな動きを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "完全なDollyでは大きすぎ、固定画に少し視差が必要な場面に。例えばインタビューの手前のランプが6秒かけて顔に対しずれます。"
+        },
+        {
+          "index": 1,
+          "text": "追跡には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Leftは室内や街路の規模での同じ直線の考え方。360-Degree Orbitは長い曲線です。"
+        },
+        {
+          "index": 1,
+          "text": "Push Inはスライダーをレールとして使えますが、Push Inは奥行き軸への思考で、Sliderは短い直線の道具を示します。建築を通る経路ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Left\n向きを変えず空間を見渡すか歩く人に伴走します。"
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n一人の周囲で時間を凝縮します。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Left"
+        },
+        {
+          "index": 2,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "特定の有名な一場面より、卓上の商品映像、記録映画のインタビュー、長編内の小さなテーブル移動という商業・インタビューの文法です。60〜120cmの視差を参考にし、広告をコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "完全なDolly Leftや小さな360-Degree Orbitとの混同。数メートルの移動や曲線が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "短いレール、直線、控えめな視差、同じ部屋の中で終わることを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSlider Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "通常約120cm以下の小型レール上の短い直線移動で、静止した設定に小さな視差を加えます。"
+        },
+        {
+          "index": 2,
+          "text": "Slider ShotとDolly Leftの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Leftは部屋や街路を移動でき、Sliderはインタビュー、商品、顔に対してずれるランプなどの小型レール版です。"
+        },
+        {
+          "index": 4,
+          "text": "Slider Shotを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "固定画が平坦で長いレールは大きすぎる場合に。歩行の描写の代わりには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "短いスライダー、60〜120cm、横移動、控えめな視差、6秒を指定。長いドリーや円形の周回は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "スライダーの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Left"
+    },
+    {
+      "index": 5,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "スライダー"
+    }
+  ]
+}

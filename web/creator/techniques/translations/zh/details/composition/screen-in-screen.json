@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/screen-in-screen",
+  "sourceHtmlSha256": "f48063e6f5254058b6d1f1413a3c4bf907f09216c0bf364d76042c936eafd39e",
+  "description": "Screen in Screen 将显示器、手机、电视或影院嵌入画面，使人观看另一个人的画面；内部图像有自己的裁切、延迟和伪影。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画中画改变所有权：内部人物已被导演、黑客、父母或神先行框定。"
+        },
+        {
+          "index": 1,
+          "text": "我们观看观看者，或界面占据外画面时成为观看者；内部屏幕无法辨认时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "文字、面孔或时序不可读就只是布景；桌面电影依靠准确文字和光标行为。"
+        },
+        {
+          "index": 3,
+          "text": "这不是 Split Screen 的两个并列现在。"
+        },
+        {
+          "index": 4,
+          "text": "Screen in Screen 是具有权力关系的嵌套世界。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "设计真实时间线和可读内框；将内部影像作为素材拍摄或生成，再以正确透视、刷新与反射放入显示器。"
+        },
+        {
+          "index": 1,
+          "text": "文字重要时不要要求生成器一次创造稳定 UI 和准确文字。提示词：Screen-in-screen of [Subject], a monitor, phone, or cinema inside the cinema, nested looking."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观看已经通过监视、直播、电脑搜索、放映或控制室媒介进行时使用；不要加入播放无关内容的电视。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frame 通常是建筑；Screen in Screen 是拥有自身影像的显示器。"
+        },
+        {
+          "index": 1,
+          "text": "Split Screen 并列同时发生的画面；Windows 叠放建筑窗格中的生活。"
+        },
+        {
+          "index": 2,
+          "text": "Voyeur 可观看屏幕，但其重点是隐藏立场；Reflections 可把脸叠在暗屏幕上。"
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frame\n有人被观看、困住或呈现。"
+        },
+        {
+          "index": 4,
+          "text": "Split Screen\n两个房间，同一时刻。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《楚门的世界》让世界成为被屏幕观看的制作；《录像带谋杀案》通过电视感染观看者。"
+        },
+        {
+          "index": 1,
+          "text": "《网络谜踪》和《解除好友》用界面文字与时序覆盖调查及恐怖；《福尔摩斯二世》"
+        },
+        {
+          "index": 2,
+          "text": "让放映员进入内画面。借用嵌套观看，而非堆放屏幕壁纸。"
+        },
+        {
+          "index": 3,
+          "text": "《网络谜踪》（2018）\n调查通过屏幕、通话与数字活动呈现。"
+        },
+        {
+          "index": 4,
+          "text": "《解除好友》（2014）\n动作在电脑界面和群组通话中展开。"
+        },
+        {
+          "index": 5,
+          "text": "《福尔摩斯二世》（1924）\n放映员进入银幕世界。"
+        },
+        {
+          "index": 6,
+          "text": "《司汤达综合征》（1996）\n安娜的感知将她带入画作。"
+        },
+        {
+          "index": 7,
+          "text": "《红辣椒》（2006）\n图像与屏幕成为梦境空间之间的通道。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是模糊电视或假 Split Screen；文字不可读、UI 融化或没有设备的并列图像是信号。"
+        },
+        {
+          "index": 1,
+          "text": "把内部画面当作有真实文字的设计 Insert，并使用物理上合理的显示器。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Screen in Screen 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "镜头内的显示器、手机或银幕承载自身画面，让人观看另一个人的图像；内部裁切、延迟与伪影都是语法。"
+        },
+        {
+          "index": 2,
+          "text": "Screen in Screen 与 Split Screen 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Split Screen 以图形并列多个现在；Screen in Screen 将一幅画面放在另一画面中的设备里，体现媒介及权力关系。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Screen in Screen？"
+        },
+        {
+          "index": 5,
+          "text": "观看已被监视、搜索、录像或节目媒介化时；不要加入没有内容的发光面板。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Screen in Screen 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Screen-in-screen of [Subject], a monitor, phone, or cinema inside the cinema, nested looking. 指定设备和内部内容；文字必须准确时应确定性渲染。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Screen in Screen 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Screen in Screen"
+    }
+  ]
+}

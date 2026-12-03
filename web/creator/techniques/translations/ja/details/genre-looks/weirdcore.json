@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/weirdcore",
+  "sourceHtmlSha256": "af359a9cffa10acf613720f1bda93e09645e7da8cb20556ff63853edf0bd6fe6",
+  "description": "低解像度、初期ウェブの圧縮、ずれた切り取り、字幕によって馴染みのあるものを不正確に表現し、冗談と脅威を同時に感じさせる表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔が画面端で切られ、標準フォントの字幕が置かれます。"
+        },
+        {
+          "index": 1,
+          "text": "JPEGのブロックが見え、暗い玩具が面白くも不気味にもなります。"
+        },
+        {
+          "index": 2,
+          "text": "解像度が道具です。寝室、商店街、笑顔などを意図的に不正確に記録します。"
+        },
+        {
+          "index": 3,
+          "text": "柔らかいアナログ風の空間であるDreamcoreとは異なります。"
+        },
+        {
+          "index": 4,
+          "text": "Weirdcoreはデジタルの劣化、字幕、クリップアートに近い表現です。Altered Stateの知覚の残像でもありません。"
+        },
+        {
+          "index": 5,
+          "text": "歪みは圧縮と切り取りによるもので、幻覚の変形ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "解像度を下げ、JPEGの欠損や240pの粗さを許します。"
+        },
+        {
+          "index": 1,
+          "text": "顔を不自然に切り、カメラ上のフラッシュや露出不足の暗い室内を使います。"
+        },
+        {
+          "index": 2,
+          "text": "必要なら字幕を加え、古いパソコン時代の室内、フラッシュの肌、潰れた黒を使います。"
+        },
+        {
+          "index": 3,
+          "text": "初期ウェブの不安、低解像度、冗談と脅威の同居を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "馴染みのあるものを不正確に記録されたように見せたい場合に。柔らかい記憶の廊下、幻覚の歪み、磨かれたパステルのVaporwaveには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Weirdcoreは低解像度、切り取り、字幕による脅威、Dreamcoreは柔らかい空の部屋です。"
+        },
+        {
+          "index": 1,
+          "text": "Altered Stateは知覚を歪め、Vaporwaveはパステルや大理石の懐古を使います。"
+        },
+        {
+          "index": 2,
+          "text": "Stylistic Suckは素人映像を作品の声にしますが、Weirdcoreは初期ウェブの不正確さに特化します。"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcore\n安全を失った懐かしさ。"
+        },
+        {
+          "index": 4,
+          "text": "Altered State\n意識が場所になる。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dreamcore"
+        },
+        {
+          "index": 1,
+          "alt": "Altered State"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Skinamarinkは暗いアナログの室内、玩具、見せない顔でインターネットホラーに近い表現を使います。初期ウェブの画像も参考になります。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dreamcoreの柔らかい廊下やVaporwaveのパステルとは異なります。滑らかな高解像度のパステルは違います。"
+        },
+        {
+          "index": 1,
+          "text": "ファイルを粗くし、切り取りをずらし、安いフラッシュや字幕を加え、冗談を脅威にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のWeirdcoreとは？"
+        },
+        {
+          "index": 1,
+          "text": "低解像度、ずれた切り取り、字幕、初期ウェブの欠損で馴染みのあるものを不正確に見せる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Dreamcoreとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcoreは柔らかい記憶の空間、Weirdcoreはデジタルの劣化と字幕による不安です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "古いファイルが間違って開いたように馴染みのあるものを見せたい場合に。柔らかい懐古や知覚の残像には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Weirdcore image of [Subject], early-web dread, low-res sacred, wrong crop, JPEG artifacts, a joke that is also a threat. Dreamcore風に磨きすぎません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "ウィアードコアの例"
+    },
+    {
+      "index": 1,
+      "alt": "Dreamcore"
+    },
+    {
+      "index": 2,
+      "alt": "Altered State"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Weirdcore"
+    }
+  ]
+}

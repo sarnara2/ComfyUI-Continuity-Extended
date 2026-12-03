@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/omnidirectional",
+  "sourceHtmlSha256": "6d0ef67bc44702345887eb1c682ecb40b9512622a8e25146b8965a5efd7cd8a0",
+  "description": "Omnidirectional 使用 360 摄影机记录球形空间，观众可向任意方向看，摄影机后方不再是可隐藏的画外。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机没有后方：调度必须在球面各方向成立，工作人员、灯和未完成墙面不能藏在操作者背后。"
+        },
+        {
+          "index": 1,
+          "text": "传统电影矩形画面只是后期裁切，或作品本身是真正 VR；经典覆盖拍摄不适合。"
+        },
+        {
+          "index": 2,
+          "text": "需要画外威胁时应使用有边界的定向画框；360 文件若始终只看固定广景则浪费球面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用球形设备或两支鱼眼拼接成等距柱状空间，镜头节点是房间中的一点而非矩形画框。"
+        },
+        {
+          "index": 1,
+          "text": "支架需藏在上方或布景中，光源必须融入空间。提示词：Omnidirectional capture of [Subject], a world that can look every way, spherical space, no off-screen."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合 VR 或观众必须能向各方向看的房间；不要把它当作 Orbit 的花哨同义词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360-Degree Orbit 是有画框的摄影机绕圈，仍有画外；First-Person 是人物身体视角，通常为带手的矩形画面。"
+        },
+        {
+          "index": 1,
+          "text": "Omnidirectional 是球形记录；Pan 只在固定支架上转动有限角度。"
+        },
+        {
+          "index": 2,
+          "text": "360-Degree Orbit\n时间围绕人物或产品汇聚。"
+        },
+        {
+          "index": 3,
+          "text": "First-Person\n观众成为人物。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 2,
+          "alt": "First-Person"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "VR 电影是原生应用；《硬核亨利》是主观第一人称近亲，但不是球形摄影。"
+        },
+        {
+          "index": 1,
+          "text": "不要将该片称为 360 度拍摄。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Orbit 360：有明确画框，摄影机绕人移动，仍有摄像机背后。"
+        },
+        {
+          "index": 1,
+          "text": "使用球形空间、任意方向观看、隐藏工作人员且没有画外。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Omnidirectional 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "360 摄影机记录球形空间，使观众可向任何方向看，没有操作者背后可隐藏的区域。"
+        },
+        {
+          "index": 2,
+          "text": "Omnidirectional 与 360-Degree Orbit 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Orbit 360 是普通有画框摄影机绕圈；Omnidirectional 是没有画外的球形拍摄。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Omnidirectional？"
+        },
+        {
+          "index": 5,
+          "text": "VR 或所有方向都必须成立的场景；画外威胁是重点时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Omnidirectional 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明球形空间和任意方向观看。例如：Omnidirectional capture of [Subject], a world that can look every way, spherical space, no off-screen."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Omnidirectional 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 5,
+      "alt": "First-Person"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Omnidirectional"
+    }
+  ]
+}

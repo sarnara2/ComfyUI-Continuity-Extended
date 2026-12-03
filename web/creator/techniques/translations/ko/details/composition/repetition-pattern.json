@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/repetition-pattern",
+  "sourceHtmlSha256": "b8f8d92c73068ad6dff333e99b7f5f933e7733fd9eb1e80055e4469416b20e58",
+  "description": "반복과 패턴 구도는 형태, 색, 선, 위치 또는 행동을 반복해 기둥, 창문, 병사나 호텔 문이 하나의 체계로 읽히게 한다. 패턴이 기대를 만든 뒤 그 균열이 이야기가 되는 경우가 많다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "체계, 군대, 호텔과 공장에 어울리는 구도다. 격자가 공간을 차지한다."
+        },
+        {
+          "index": 1,
+          "text": "사람은 일치하지 않기 전까지 하나의 단위다. 빈 책상, 빨간 코트나 늦은 병사 같은 불일치가 더 가까운 렌즈 없이도 중심이 된다."
+        },
+        {
+          "index": 2,
+          "text": "장소가 고유하고 불규칙하다면 적합하지 않다. 인물이 질서를 강요하는 상황이 아니라면 어수선한 아파트에 패턴을 억지로 만드는 것은 부정확하다."
+        },
+        {
+          "index": 3,
+          "text": "같은 동선을 다른 날 반복하는 시간상의 패턴도 있다. 이는 구조적 반복이다."
+        },
+        {
+          "index": 4,
+          "text": "구도로서는 관객이 변화를 비교할 수 있는 알아볼 만한 공간의 반복이 필요하다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "반복 단위를 찾고 건물 정면, 긴 렌즈로 압축한 줄 또는 책상의 오버헤드처럼 단위가 반복되는 위치에 카메라를 둔다. 반복을 셀 수 있게 정렬한다."
+        },
+        {
+          "index": 1,
+          "text": "빠진 단위, 다른 색 또는 행진 중 멈춘 인물 같은 예외를 중요한 위치에 둔다. [Subject] 주변의 기둥, 창문이나 병사와 패턴의 균열을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "호텔, 사무실, 군대, 데이터 센터 또는 합창단처럼 체계와 복제에 사용한다. 깨질 수 있는 것이 없다면 벽지처럼 사용하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Symmetry는 축을 기준으로 거울처럼 대응하는 한 종류의 반복이다. 패턴은 대칭 없이 한 줄이나 영역으로 이어질 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Bird's-Eye View는 수평선을 제거해 패턴을 드러낸다. Architexture는 재질과 건물 정면이 중심이어서 사람이 세부가 된다."
+        },
+        {
+          "index": 2,
+          "text": "패턴은 그 질감 안에서 셀 수 있는 격자다. One-Point Perspective는 반복을 터널로 향하게 할 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "Symmetry\n세계가 설계되었거나 그렇게 보인다."
+        },
+        {
+          "index": 4,
+          "text": "Bird's-Eye View\n삶을 보드게임이나 의식처럼 보여 준다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 1,
+          "alt": "Bird's-Eye View"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Grand Budapest Hotel은 제복, 문과 과자 상자를 반복해 작은 흠집이 드러나게 한다. The Matrix는 복제들을 철학적인 패턴으로 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "Shaun of the Dead는 변한 세계에서 같은 가게 이동을 반복한다. Jaws와 The Empire Strikes Back은 반복되는 음악 동기가 체계가 되는 청각적 유사 사례다."
+        },
+        {
+          "index": 2,
+          "text": "Shaun of the Dead 2004\n동네 가게로 가는 반복된 길이 세계의 변화에 따라 다른 의미를 갖는다."
+        },
+        {
+          "index": 3,
+          "text": "Jaws 1975\n반복되는 음악 동기가 상어의 위협과 연결된다."
+        },
+        {
+          "index": 4,
+          "text": "The Empire Strikes Back 1980\nImperial March가 제국의 반복되는 음악적 정체성이 된다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "복잡한 미술이 될 수 있다. 물건은 많지만 셀 수 있는 단위가 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "하나의 모티프를 골라 반복되게 카메라를 맞추고 한 가지 불일치를 분리한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Repetition and Pattern이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "형태, 색, 선, 위치 또는 행동이 반복되어 체계로 읽히는 구도입니다. 패턴이 기대를 만들고 그 균열이 중심이 될 수 있습니다. 다른 날 반복되는 구조도 가능합니다."
+        },
+        {
+          "index": 2,
+          "text": "Repetition and Pattern과 Symmetry의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Symmetry는 축을 기준으로 대응합니다. Pattern은 줄, 격자 또는 시간 안에서 단위를 반복하며 좌우가 같을 필요는 없습니다."
+        },
+        {
+          "index": 4,
+          "text": "Repetition and Pattern은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "군대, 호텔, 공장, 사무실 또는 합창단 같은 체계와 그 안의 예외를 보여 줄 때 사용합니다. 인물이 질서를 강요하는 경우가 아니라면 불규칙한 사적 공간에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Repetition and Pattern을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject] 주변에 반복할 기둥, 창문 또는 병사와 패턴의 예외를 지정하세요. 가능하면 단위 수와 균열을 밝힙니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Repetition and Pattern example"
+    },
+    {
+      "index": 1,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 2,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Repetition and Pattern"
+    }
+  ]
+}

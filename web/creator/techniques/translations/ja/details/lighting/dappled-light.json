@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/dappled-light",
+  "sourceHtmlSha256": "4cde8e5f2d4de71bfd57d68f3dbe5fce1c092ca7341aa15d15d3c5f0f81b685d",
+  "description": "Dappled Lightは葉、水、ブラインドなど不規則な遮蔽物が硬い光を分断して作る、まだらな光と影です。模様は有機的で、動くことも多いです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "木がコートに模様を描きます。ジャングル、果樹園、寝室のブラインドが人物を光の斑点で覆います。"
+        },
+        {
+          "index": 1,
+          "text": "自然や建築がGoboの役割を果たしますが、ロゴのように設計された印象にはしません。きれいな美顔の接写や、明確な牢獄の格子を示す場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "鋭いロゴや完全に平行なスラットならGobo Lightingに近づきます。Dappledは不規則な葉の形や水面の光模様です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "比較的硬い太陽やランプと、光源と被写体の間の葉、木、水面、汚れたガラスなどが必要です。遮蔽物と被写体の距離で模様の柔らかさが変わります。"
+        },
+        {
+          "index": 1,
+          "text": "通常は昼光の色を使い、風や水で斑点が動きます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：木の葉越しの太陽が[Subject]を照らし、コートと馬に不規則な光の斑点と葉の形の影、頭上に本物の木。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "森の散歩、木の下の昼寝など、自然やブラインドで主光を分断したいときに使います。遮られない光を作ってから斑点をステッカーのように重ねません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Gobo Lightingは切り抜き板、格子、ブラインドで意図的な図形を作ります。Dappledは不規則で通常は自然由来です。"
+        },
+        {
+          "index": 1,
+          "text": "鋭い斑点にはHard Lightが必要です。外の木を通るWindow Lightにも使えます。"
+        },
+        {
+          "index": 2,
+          "text": "Volumetric Lightは空気中の光線を見せ、Dappledは表面の斑点を見せます。"
+        },
+        {
+          "index": 3,
+          "text": "Gobo Lighting\n部屋の模様を人物に投影します。"
+        },
+        {
+          "index": 4,
+          "text": "Hard Light\n荒々しさ、正午の太陽、尋問を表します。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gobo Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『シン・レッド・ライン』はジャングルの木々で太陽を分断し兵士に落とします。『ムーンライト』は昼と夜の光を分断し、身体に不規則な斑点を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "質感の重ね合わせではなく実際の遮蔽物を使う表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは遮られない主光や設計された格子のGoboです。均一な肌や完全に平行なスラットが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "硬い光の中に実際の木、水、不規則な葉を置きます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるDappled Lightとは？"
+        },
+        {
+          "index": 1,
+          "text": "葉、水などの不規則な遮蔽物が硬い光を分断して作る有機的な光と影の斑点です。"
+        },
+        {
+          "index": 2,
+          "text": "Dappled LightとGobo Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Dappledは通常自然由来の不規則な模様です。Gobo Lightingは切り抜き板、ブラインド、格子など設計された模様を投影します。"
+        },
+        {
+          "index": 4,
+          "text": "Dappled Lightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "木の下、水辺、汚れたガラス越しなど、周囲で主光を分断したいときに使います。きれいな美顔や牢獄の格子を強調する場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でDappled Lightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "硬い太陽光の中に実際の木や不規則な遮蔽物を置き、布や肌に葉の形や水面の光模様を指定します。均一な主光や平行な格子にはしません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Dappled Lightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Gobo Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Dappled Light"
+    }
+  ]
+}

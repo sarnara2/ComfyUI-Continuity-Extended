@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/maximalism",
+  "sourceHtmlSha256": "b4d95a4266c04b07d1ec84b587757787e61a963887ac6557de14d6ef33bb5586",
+  "description": "Maximalism 以密度为目的：过多色彩与图案填满各区域，照明让杂物仍然可辨；刻意拥挤表达丰富，而非偶然。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "壁纸与服装争夺注意，糕点与制服竞争。"
+        },
+        {
+          "index": 1,
+          "text": "粉色与紫色竞争；可用中心轴组织噪声，也可让颜色冲突拒绝休息。"
+        },
+        {
+          "index": 2,
+          "text": "速度和规模可加入，但核心是丰富；它不是 Giallo。"
+        },
+        {
+          "index": 3,
+          "text": "Giallo 在较稀疏时尚空间用原色制造威胁；Maximalism 为图案本身填满空间。"
+        },
+        {
+          "index": 4,
+          "text": "Hyper-Saturation 只是调色，空沙漠即使饱和也不一定极繁。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用 24mm 至 40mm 短至中焦塞入家具及图案，使用多个彩色实用灯。"
+        },
+        {
+          "index": 1,
+          "text": "高色度、高细节，常用对称或中心线组织密度；光圈足以保持壁纸清晰，除非特写另有需要。"
+        },
+        {
+          "index": 2,
+          "text": "提示过多颜色、过多图案及密度本身。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "装饰性、戏剧化或拥挤世界不应被稀疏画面歪曲时使用；空房间加鲜艳调色或单一色片 Giallo 威胁不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Maximalism 是密集布景加色度；Giallo 是时尚威胁原色。"
+        },
+        {
+          "index": 1,
+          "text": "Hyper-Saturation 只指调色；Blockbuster Gloss 可以干净精致。"
+        },
+        {
+          "index": 2,
+          "text": "Arthouse 留空；三种彼此竞争的图案同时清晰可见则偏向极繁。"
+        },
+        {
+          "index": 3,
+          "text": "Giallo\n恐怖也是时尚。"
+        },
+        {
+          "index": 4,
+          "text": "Hyper-Saturation\n情绪比事实更响亮。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Giallo"
+        },
+        {
+          "index": 1,
+          "alt": "Hyper-Saturation"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《布达佩斯大饭店》以居中密度、制服、糕点和壁纸构成建筑；《红磨坊》"
+        },
+        {
+          "index": 1,
+          "text": "使用戏剧性色彩、图案室内和作为装饰的速度；学习语言而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Giallo 单一暴力色片，或空墙加高饱和；大片负空间和单一色相是信号。"
+        },
+        {
+          "index": 1,
+          "text": "各区域填入图案并保持清晰，让多种颜色竞争。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Maximalism 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以可辨照明将装饰、图案与色度塞满各区域的密集风格；丰富是核心而非副作用。"
+        },
+        {
+          "index": 2,
+          "text": "Maximalism 与 Giallo 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Giallo 在相对稀疏的时尚室内用原色制造威胁；Maximalism 为愉悦或戏剧性过度填满图案。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Maximalism？"
+        },
+        {
+          "index": 5,
+          "text": "克制会歪曲酒店、舞台或拥挤公寓的世界时；空旷艺术片、银色 Noir 或单色走廊不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Maximalism 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Maximalist frame of [Subject], too much color, too much pattern, density as the point, multiple practicals, clutter sharp. 指定壁纸，不要清空画面。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Maximalism 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Giallo"
+    },
+    {
+      "index": 2,
+      "alt": "Hyper-Saturation"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Maximalism"
+    }
+  ]
+}

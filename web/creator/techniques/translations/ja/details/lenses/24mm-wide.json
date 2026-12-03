@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lenses/24mm-wide",
+  "sourceHtmlSha256": "e538203619a3d5b28e61541aa464c0ffd345fa8674fc5c7a0a9d885de9c17934",
+  "description": "人物と周囲の場所を極端に伸ばさず同じ画面に収める適度な広角レンズです。身体と建築の両方を見せます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物の顔を不自然にせず、手、床、戸口を見せる環境ポートレートに適します。"
+        },
+        {
+          "index": 1,
+          "text": "記録的な室内、街、歩行の画面で部屋を相手として扱います。空間が顔を圧倒する場合や、顔が空間を消す場合には不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "近い14mmは前景を大きくし、85mmは部屋を柔らかな色にします。"
+        },
+        {
+          "index": 3,
+          "text": "会話と少しの環境なら35mmが控えめな標準です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "まず数フィート離れた位置を選びます。24mmは広い範囲を適度な遠近の伸びで収めます。"
+        },
+        {
+          "index": 1,
+          "text": "力関係を示さない限り目線に近い高さに置き、手や前景の家具が大きく見えることを考えて配置します。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: 24mm wide on [Subject], environmental portrait, body in space, moderate stretch, reportage coverage."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "台所の兵士や街を歩く人など、人物と場所を同じ重さで見せる場合に。14mmの侵入感や85mmの孤立には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "近い14mmは近景と遠景の差を強調し、35mmは空間と伸びを少し抑えます。"
+        },
+        {
+          "index": 1,
+          "text": "同じ位置の50mmは環境を狭く切り取り、Anamorphicは焦点距離でなく圧縮方式です。"
+        },
+        {
+          "index": 2,
+          "text": "35mm Moderate Wide\n会話と場所を自然に見せる。"
+        },
+        {
+          "index": 3,
+          "text": "14mm Ultra-Wide\n広すぎる空間や近さの中に置く。"
+        },
+        {
+          "index": 4,
+          "text": "50mm Normal\nレンズの主張を抑える。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "35mm Moderate Wide"
+        },
+        {
+          "index": 1,
+          "alt": "14mm Ultra-Wide"
+        },
+        {
+          "index": 2,
+          "alt": "50mm Normal"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Children of MenやThe Hurt Lockerは人物と脅威のある部屋や街を同時に読める広さで見せます。"
+        },
+        {
+          "index": 1,
+          "text": "画像の複製ではなく共有する空間を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "14mmの迫る前景や誇張された端、35mmの狭くなった環境とは区別します。"
+        },
+        {
+          "index": 1,
+          "text": "少し離れ、全身または膝上と読める建築を保ち、伸びを適度にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の24mm Wideとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物と適度な周囲を極端な遠近の誇張なしに収める広角です。"
+        },
+        {
+          "index": 2,
+          "text": "35mmとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "同じ位置なら24mmは建築を広く見せ、遠近の伸びも少し強くなります。35mmは会話に近い標準です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "人物と場所を同じ重さで見せる場合に。近い肖像や超広角の侵入感には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "24mm wide on [Subject], environmental portrait, body in space, moderate stretch, reportage coverage. 部屋を指定し魚眼の曲がりや望遠のぼけを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "24mm広角の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "35mm Moderate Wide"
+    },
+    {
+      "index": 4,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 5,
+      "alt": "50mm Normal"
+    },
+    {
+      "index": 6,
+      "alt": "24mm Wide"
+    }
+  ]
+}

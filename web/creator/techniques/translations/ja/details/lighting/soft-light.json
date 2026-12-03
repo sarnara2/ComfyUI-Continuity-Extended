@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/soft-light",
+  "sourceHtmlSha256": "1d98340ec2529ea517c21f65a1846d394d849f9945527a9654b65df1b95cc8a8",
+  "description": "Soft Lightは被写体から見て大きな光源による照明で、顔や身体を包み、影の境界を緩やかにします。ハイライトは広く弱くなり、質感が目立ちにくくなります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "優しさ、記憶、曇天、北向きの窓を感じさせます。主光には方向がありつつ、鼻の影が緩やかなグラデーションになり、肌や部屋が穏やかに見えます。"
+        },
+        {
+          "index": 1,
+          "text": "補助光を弱くすればコントラストは保てるため、柔らかさはHigh-Keyと同義ではありません。ブラインドの模様、正午の対決、鋭い境界のSplit Lightingには向きません。"
+        },
+        {
+          "index": 2,
+          "text": "光源が被写体を囲むほど大きくなると方向が失われ、平坦な環境光になります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "被写体の直前にある光る面を、ディフューザー、ブックライト、曇り空、大きな窓、反射壁などで大きくします。近く大きいほど柔らかくなります。"
+        },
+        {
+          "index": 1,
+          "text": "拡散した5600K程度の昼光や大きなシェードを通したタングステン光などを使い、主光の方向を保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]を大きな光源からの柔らかく包む光で照らす、緩やかな影の境界、明るい肌、北向きの窓の昼光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "美しさ、記憶、優しさ、昼間の室内、毛穴を強調しすぎない接写に使います。投影模様や尋問の鋭い影には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hard Lightは反対の光の質です。Bounce Lightは柔らかい光を作る方法です。"
+        },
+        {
+          "index": 1,
+          "text": "Window Lightは建築上大きく柔らかいことが多いです。Glamは柔らかい主光、拡散、キャッチライトを組み合わせます。"
+        },
+        {
+          "index": 2,
+          "text": "High-Keyは柔らかい光源と多くの補助光を使います。大きな柔らかい主光を限定すればSoftなLow-Keyも可能です。"
+        },
+        {
+          "index": 3,
+          "text": "Bounce Light\n方向を失わず光を柔らかくします。"
+        },
+        {
+          "index": 4,
+          "text": "Window Light\n照明を感じさせず昼の室内を見せます。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bounce Light"
+        },
+        {
+          "index": 1,
+          "alt": "Window Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ツリー・オブ・ライフ』や『君の名前で僕を呼んで』は大きな昼光で肌と部屋を包みます。柔らかさはグローフィルターではなく、空や窓の大きさによるものです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはHard Lightや方向のない環境光です。鋭い影の境界、または主光の方向が全くないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "光源を大きくし、顔の片側から当てて方向を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるSoft Lightとは？"
+        },
+        {
+          "index": 1,
+          "text": "大きく見える光源が被写体を包み、影の境界を緩やかにする光です。質感は抑えられますが、方向は残せます。"
+        },
+        {
+          "index": 2,
+          "text": "Soft LightとBounce Lightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Softは光の質で、Bounceは大きな面に反射させて作る方法の一つです。ランプの前にディフューザーを置く方法もあります。"
+        },
+        {
+          "index": 4,
+          "text": "Soft Lightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "優しさ、記憶、多くの昼間の室内に使います。図形的な影や鋭い投影模様が必要な場合には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でSoft Lightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "大きな光源、包む光、緩やかな影の境界を指定します。片側の窓やディフューザーを明記し、方向を保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Soft Lightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Bounce Light"
+    },
+    {
+      "index": 2,
+      "alt": "Window Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Soft Light"
+    }
+  ]
+}

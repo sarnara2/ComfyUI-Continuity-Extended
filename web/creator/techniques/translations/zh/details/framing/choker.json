@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/choker",
+  "sourceHtmlSha256": "8030d4ab45ec7ab686572b7bf8af2e3f5cede236deed6e5537e6ce5120a1f705",
+  "description": "Choker Shot 又称 Big Close-Up（BCU），从发际线紧裁到下巴，头部边缘常被切掉，不含肩膀且背景极少。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Choker 将人物困在自己的脸中：无处做手势，没有衣领和房间角落可隐藏。"
+        },
+        {
+          "index": 1,
+          "text": "情绪必须发生在眼、嘴和细小肌肉；仍需吞咽、肩膀或胸前手势时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "只要单个器官的毛孔应使用更紧局部；可在忏悔、崩溃或无处逃避的凝视时停留，避免变成证件照。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "上缘在发际线，下缘在下巴，耳朵常被裁切。"
+        },
+        {
+          "index": 1,
+          "text": "头顶空间几乎为零；肖像距离用 75mm 至 100mm 可防面部膨胀，近距离广角会扭曲头骨。"
+        },
+        {
+          "index": 2,
+          "text": "除非需要权力倾斜，否则摄影机平视，对焦近眼。"
+        },
+        {
+          "index": 3,
+          "text": "光可硬到看见汗水，也可包裹柔和。提示词：Choker shot of [Subject] from hairline to chin, almost no background."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "情绪无处隐藏时使用，如低声承认或桌对面如牢笼般的凝视；仍需上身语言或只需眼、嘴等单一局部时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Extreme Close-Up 比整脸更紧，只显示一个部位；Close-Up 包含上肩和少量头部周围空间。"
+        },
+        {
+          "index": 1,
+          "text": "Choker 或 BCU 是两者间的牢笼：完整脸而无身体；不要把 BCU 和 ECU 当同义词。"
+        },
+        {
+          "index": 2,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up\n读取微表情，适合重要对白。"
+        },
+        {
+          "index": 4,
+          "text": "Medium Close-Up\n交谈但不丢失身体语言。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 2,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 3,
+          "alt": "Medium Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《假面》让面孔占满画面并开始交换身份；《黑天鹅》在表演无处逃离时使用这种接近。"
+        },
+        {
+          "index": 1,
+          "text": "借用压迫语言，而非模仿人物外观。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是仅眼睛的 Extreme Close-Up，或仍有肩膀的 Close-Up；没有下巴的局部或出现衣领及头顶空间是信号。"
+        },
+        {
+          "index": 1,
+          "text": "让发际线和下巴成为边界，下颌以下不入画。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Choker Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "又称 BCU，从发际线至下巴紧裁整脸，几乎无背景和肩膀，不是单个部位的极特写。"
+        },
+        {
+          "index": 2,
+          "text": "Choker 与 Close-Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up 包含头和上肩；Choker 截在发际与下巴，整脸成为唯一主体，出现锁骨或衣领则偏普通特写。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Choker Shot？"
+        },
+        {
+          "index": 5,
+          "text": "忏悔、恐慌或凝视成为场景、面孔无处隐藏时；普通对白或单一部位重点不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Choker 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Choker shot of [Subject] from hairline to chin, almost no background. 排除肩膀；视频中锁定裁切，避免点头露出胸部或天空。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Choker Shot 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 3,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 4,
+      "alt": "Medium Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Choker Shot (BCU)"
+    }
+  ]
+}

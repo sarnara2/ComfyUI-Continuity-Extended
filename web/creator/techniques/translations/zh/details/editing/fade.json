@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/fade",
+  "sourceHtmlSha256": "202b47f30a993315303ff46b4821762a4b348e8cf7f4403819e022776d5c4843",
+  "description": "Fade In 或 Fade Out 让画面从均匀黑色或色场出现，或消失至该色场；一侧是世界，另一侧是空无、睡眠、死亡或章节间隔。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "房间消失，只剩红色或黑色，停留得像合上的书。"
+        },
+        {
+          "index": 1,
+          "text": "另一房间随后从同一色场出现；Fade 是标点，不是两个故事混合。"
+        },
+        {
+          "index": 2,
+          "text": "章节、意识中断或需要观众休息的停顿适用；两幅画需同时柔和重叠时应使用 Dissolve。"
+        },
+        {
+          "index": 3,
+          "text": "只想以缩小圆圈指向脸时用 Iris；Fade 不自动意味着很长时间过去。"
+        },
+        {
+          "index": 4,
+          "text": "黑画面上声音继续可表示短暂昏迷；声音随画面消失可表示结束。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让图像归于均匀色场或从色场出现；黑色适合中性章节，红或白可让色场本身带情绪。"
+        },
+        {
+          "index": 1,
+          "text": "决定空画面时声音是否延续；不要用雾或烟伪造，图像必须消失而不是天气变浓。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：fade to or from black around [Subject], chapter punctuation, sleep, death, or the start of a world."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影开场、结束一幕或意识中断时使用；除非有意追求年代节奏，不要在每个现代对白场景间使用。"
+        },
+        {
+          "index": 1,
+          "text": "两幅画应重叠时使用 Dissolve。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dissolve 重叠两场景；Fade 先清空画面。Iris 以移动遮罩指向细节而非整个画面均匀淡出。"
+        },
+        {
+          "index": 1,
+          "text": "Wipe 以移动边界保留两个画面；Vignette 是活画面上的光学衰减，不是转场。"
+        },
+        {
+          "index": 2,
+          "text": "Dissolve\n记忆、流逝或场景温柔地结束。"
+        },
+        {
+          "index": 3,
+          "text": "Iris\n用遮罩本身指向。"
+        },
+        {
+          "index": 4,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dissolve"
+        },
+        {
+          "index": 2,
+          "alt": "Iris"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《呼喊与细语》以红色场作为房间与危机之间的情绪标点；《1917》用黑场区分昏迷和恢复意识。"
+        },
+        {
+          "index": 1,
+          "text": "经典影棚电影常用淡黑分章；借用停顿而非复制色彩标志。"
+        },
+        {
+          "index": 2,
+          "text": "《呼喊与细语》（1972）\n红色转场提供独特情绪标点。"
+        },
+        {
+          "index": 3,
+          "text": "《1917》（2019）\n黑场区分主角失去和恢复意识。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是两画面混合的 Dissolve 或用雾伪造 Fade；应到均匀色场、停留，再让下一场景出现。"
+        },
+        {
+          "index": 1,
+          "text": "不重叠，不以天气替代。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Fade In / Fade Out 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "画面从均匀黑色或色场出现或消失至其中；一侧是场景，另一侧是空无，而非另一画面叠加。"
+        },
+        {
+          "index": 2,
+          "text": "Fade 与 Dissolve 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dissolve 同时重叠两镜；Fade 在世界之间插入黑色或色场。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Fade？"
+        },
+        {
+          "index": 5,
+          "text": "章节间隔、开头、结尾、睡眠或失去意识时；两画面应共存时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Fade 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Fade to or from black around [Subject], chapter punctuation. 指定色场及声音是否继续，不用烟伪造。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Fade In / Fade Out 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dissolve"
+    },
+    {
+      "index": 5,
+      "alt": "Iris"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Fade In / Fade Out"
+    }
+  ]
+}

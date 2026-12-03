@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/skatedog",
+  "sourceHtmlSha256": "f3dc45f7437bba5ea5eb09884bfdc2108d953c27761ac2bfeda06f9b3af5cd99",
+  "description": "Skatedog 以贴近地面的广角镜头、前景沥青和参与街头运动的人或动物制造认真演出的笑点；站立高度会失去效果。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于街头喜剧、动物参与人类运动与青春：烈日或钠灯下，脏轮子或爪子暗示运动；不该擅长的骑者却很厉害就是笑点。"
+        },
+        {
+          "index": 1,
+          "text": "英雄轮廓光会变成 Mighty Fighter；法庭、美容照和成人站立高度不适合。"
+        },
+        {
+          "index": 2,
+          "text": "如果感觉不到路面的质感，机位就太高了。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "实现方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "镜头离地 15–40 厘米，14–24mm，沿沥青看去；固定或短距离低位追逐。"
+        },
+        {
+          "index": 1,
+          "text": "使用正午硬光或钠灯，画面中同时保留骑者或动物及滑板或奔跑动作。"
+        },
+        {
+          "index": 2,
+          "text": "指定人物周围的低位广角、路面与街头运动，以运动认真呈现笑点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于街头笑点、动物运动和脏地面上的青春；避免站立高度和英雄轮廓光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "相似技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Ground Level 只指定高度；FPV Drone 是快速冲刺的轴线。"
+        },
+        {
+          "index": 1,
+          "text": "Skatedog 在低位光学上加入骑者笑点；Mighty Fighter 虽低但追求纪念碑式姿态。"
+        },
+        {
+          "index": 2,
+          "text": "镜头要贴近路面。"
+        },
+        {
+          "index": 3,
+          "text": "Ground Level：从地面开始。"
+        },
+        {
+          "index": 4,
+          "text": "FPV Drone：不可能的接近与速度。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon：古代与宿命。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Ground Level"
+        },
+        {
+          "index": 1,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的运用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Kids（1995）和滑板视频将镜头放在脏地面，人物看似未经摆拍；借鉴低位广角与沥青，不复制动作。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见错误与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误区是站立高度拍可爱动物或变成 Mighty Fighter；只有天空、没有沥青颗粒便偏离了效果。"
+        },
+        {
+          "index": 1,
+          "text": "镜头贴地、使用广角与路面，把笑点当作运动认真拍摄。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Skatedog 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "贴近路面的低位广角街头运动表达，让骑者或动物认真呈现荒诞笑点；高度是关键。"
+        },
+        {
+          "index": 2,
+          "text": "与 Ground Level 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "Ground Level 只说明机位；Skatedog 加上街头运动与骑者笑点。"
+        },
+        {
+          "index": 4,
+          "text": "何时使用？"
+        },
+        {
+          "index": 5,
+          "text": "用于街头喜剧、青春和动物参与人类运动；避开法庭与英雄轮廓光。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频描述？"
+        },
+        {
+          "index": 7,
+          "text": "指定镜头离沥青的厘米数、广角、路面与运动中的人物或动物，展示轮子或爪子。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Skatedog 随时间变化的画面"
+    },
+    {
+      "index": 3,
+      "alt": "Ground Level"
+    },
+    {
+      "index": 4,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Skatedog"
+    }
+  ]
+}

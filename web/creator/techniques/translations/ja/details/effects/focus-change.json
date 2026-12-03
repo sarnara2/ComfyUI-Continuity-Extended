@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/focus-change",
+  "sourceHtmlSha256": "4b714d1f6296df60f8163ca4636516364f023772ae11bc107e3f7241601dcf10",
+  "description": "一つのショットで焦点面を新しい対象へ素早く移す手法です。途中のぼけを短くし、新しい対象がすぐ画面の主役になります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "グラスがぼけ、顔に素早く焦点が合います。"
+        },
+        {
+          "index": 1,
+          "text": "視線が移ります。焦点の移動過程より、新しい主役が重要な場合に使います。"
+        },
+        {
+          "index": 2,
+          "text": "焦点が部屋をゆっくり移る様子や、両面を同時に鮮明に見せる場合には不向きです。ゆっくりした移動はFocal Shiftです。"
+        },
+        {
+          "index": 3,
+          "text": "Rack Focusは標準的な二点間の操作です。ここでは移動後の変化を重視します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを固定またはほぼ固定し、浅い被写界深度を使います。"
+        },
+        {
+          "index": 1,
+          "text": "フォローフォーカスでAからBへ素早く移し、途中のぼけに長く留まりません。"
+        },
+        {
+          "index": 2,
+          "text": "新しい対象に鮮明に着地します。75〜100mmは変化を強くします。"
+        },
+        {
+          "index": 3,
+          "text": "広角では弱くなります。焦点面が新しい情報へ移るよう指定します。"
+        },
+        {
+          "index": 4,
+          "text": "動画では一方の面から人物へ、または人物から別の面へ移します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手がかり、銃、盗み聞きする人物がすぐ主役になる場面に。複数の面をゆっくり探す場面には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Focal Shiftはゆっくりした移動や複数回の移動を含み、Focus Changeは素早い移動と着地を重視します。"
+        },
+        {
+          "index": 1,
+          "text": "Rack Focusは二点間の標準操作です。こちらは急な移動を強調します。"
+        },
+        {
+          "index": 2,
+          "text": "Focal Shift\nカットせず主役を変える。"
+        },
+        {
+          "index": 3,
+          "text": "Rack Focus\nカットせず主役を変える。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Focal Shift"
+        },
+        {
+          "index": 2,
+          "alt": "Rack Focus"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Graduateは焦点で視線を移す参考になり、ここではより素早い受け渡しとして扱います。There Will Be Bloodも固定された室内で鮮明な対象を変えます。"
+        },
+        {
+          "index": 1,
+          "text": "同じ参考作品でもタイミングは異なります。画面ではなく文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ゆっくりしたFocal Shiftやカットとは異なります。長いぼけの移動、または焦点移動のないカットが兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "浅い焦点で素早く移し、新しい対象を鮮明にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFocus Changeとは？"
+        },
+        {
+          "index": 1,
+          "text": "ショット中に焦点面を新しい対象へ素早く移し、途中のぼけを長く見せない技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Focal Shiftとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Focal Shiftは焦点面の移動過程を重視し、Focus Changeは素早い移動と新しい対象を重視します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "新しい面がすぐ画面を支配する場面に。ゆっくりした移動や両面の鮮明さが必要な場合は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Focus change on [Subject], the plane of sharpness jumping or sliding to a new fact. 二つの面と短い途中のぼけを指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "焦点変化の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Focal Shift"
+    },
+    {
+      "index": 5,
+      "alt": "Rack Focus"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Focus Change"
+    }
+  ]
+}

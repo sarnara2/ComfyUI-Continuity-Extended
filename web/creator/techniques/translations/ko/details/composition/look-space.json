@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/look-space",
+  "sourceHtmlSha256": "7b5c63ba508c016a0d809a609086cde1c7c9f9f12cbf68026e65faa62656a89d",
+  "description": "룩 스페이스는 시선 앞에 놓인 화면 공간이다. 중요한 대상이 화면 밖에 있을 때 그 빈 공간이 시선을 소유하며 편집으로 인물이 보는 대상과 연결될 수 있다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "얼굴과 빈 공간만으로도 하나의 장면이 된다. 들어올 사람, 그림 또는 안뜰의 창문을 기다리게 한다."
+        },
+        {
+          "index": 1,
+          "text": "남는 공간은 인물이 아닌 보이지 않는 대상의 것이다."
+        },
+        {
+          "index": 2,
+          "text": "시선이 없을 때는 적합하지 않다. 렌즈를 보는 얼굴 옆의 빈 공간은 룩 스페이스가 아니다."
+        },
+        {
+          "index": 3,
+          "text": "화면에 대상을 보여 줘야 한다면 실제로 넣고 빈 공간을 신비처럼 취급하지 않는다."
+        },
+        {
+          "index": 4,
+          "text": "룩 스페이스는 구도이고 POV 컷은 그 시선의 완성이다."
+        },
+        {
+          "index": 5,
+          "text": "시선을 유지하되 끝내 대상을 보여 주지 않는 것은 다른 잔인한 선택이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Short Siding이 아니라면 머리 뒤보다 시선 방향에 더 많은 공간을 둔다. 다음 화면에서 대상을 보여 준다면 시선의 높이와 방향을 맞춘다."
+        },
+        {
+          "index": 1,
+          "text": "측면이나 스리쿼터 구도는 시선이 차지한 공간을 명확히 보여 준다. 경쟁이 목적이 아니라면 다른 얼굴로 그 공간을 채우지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]의 화면 밖 시선 앞에 넓은 공간을 두어 보이지 않는 것에 긴장감을 만든다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "관찰자, 화가, 저격수 또는 문 앞 연인처럼 중요한 대상이 화면 밖에 있거나 곧 들어올 때 사용한다. 카메라를 보는 인터뷰 옆의 남는 여백을 룩 스페이스라 부르지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lead Room은 걷는 방향의 공간과 일반적인 시선 여백을 포함한다. Look Space는 특히 화면 밖 대상을 향한 시선 관계다."
+        },
+        {
+          "index": 1,
+          "text": "POV는 인물이 보는 화면이고 Look Space는 바라보는 인물의 화면이다."
+        },
+        {
+          "index": 2,
+          "text": "Short Siding은 이 공간을 빼앗는다. Reaction Shot은 얼굴이 전부라면 공간이 거의 없는 시선일 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frame은 시선 공간 안의 창문에 대상을 둘 수 있다."
+        },
+        {
+          "index": 4,
+          "text": "Lead Room\n서 있어도 향할 곳이 있다는 느낌을 준다."
+        },
+        {
+          "index": 5,
+          "text": "Point of View\n관객이 인물의 시선을 경험하게 한다."
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Lead Room"
+        },
+        {
+          "index": 1,
+          "alt": "Point of View"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rear Window는 Jeff의 시선을 쌓고 안뜰의 행동으로 그 시선에 응답한다. Portrait of a Lady on Fire는 화가와 모델 사이 공간에서 바라보는 행위 자체를 중심에 둔다."
+        },
+        {
+          "index": 1,
+          "text": "The Stendhal Syndrome은 Anna의 시선과 박물관 그림을 연결한다. 관광 풍경보다 시선의 관계를 참고한다."
+        },
+        {
+          "index": 2,
+          "text": "Rear Window 1954\nJeff가 바라본 뒤 안뜰의 활동을 보여 준다."
+        },
+        {
+          "index": 3,
+          "text": "The Stendhal Syndrome 1996\nAnna의 시선과 박물관 그림을 연결한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "남은 벽지나 잘못된 시선 연결이 될 수 있다. 얼굴의 반대편에 빈 공간이 있거나 다음 화면이 그 시선으로 닿을 수 없는 위치인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "시선 방향에 여백을 두고 대상을 보여 줄 때 높이와 각도를 맞춘다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Look Space란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "주로 눈앞에서 시선이 차지하는 화면 공간입니다. 중요한 대상이 화면 밖에 있으면 빈 공간이 긴장을 만들며 편집으로 보이는 대상과 연결할 수 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Look Space와 Lead Room의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room은 이동 방향의 공간과 정지된 시선 여백을 포함합니다. Look Space는 보이거나 숨겨진 대상과 시선의 관계입니다. 달리는 사람은 Lead Room, 안뜰을 보는 사람은 Look Space가 중심입니다."
+        },
+        {
+          "index": 4,
+          "text": "Look Space는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "중요한 것이 화면 밖에 있거나 곧 들어오고 바라보는 얼굴이 현재의 사건일 때 사용합니다. 인터뷰의 남는 여백과 혼동하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Look Space를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "시선 방향을 정하고 그 앞을 비우세요. [Subject]의 화면 밖 시선이 넓은 공간을 차지하고 보이지 않는 것에 긴장이 있다고 지정합니다. 영상에서는 두 번째 POV 화면을 추가할 수 있습니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Look Space example"
+    },
+    {
+      "index": 1,
+      "alt": "Lead Room"
+    },
+    {
+      "index": 2,
+      "alt": "Point of View"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Look Space"
+    }
+  ]
+}

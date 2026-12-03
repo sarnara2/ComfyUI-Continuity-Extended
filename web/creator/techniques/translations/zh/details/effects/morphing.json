@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/morphing",
+  "sourceHtmlSha256": "e60ffb0607974c3bb3f6b9dfa6704d16f1bf838d42dd02a6adb2df1e288060ed",
+  "description": "Morphing 通过插值对应几何，让一个形状或图像连续变成另一个，而非仅改变透明度；观众能看到轮廓的变成。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一张脸变成另一张，眼睛保持对齐；身体向新轮廓插值。"
+        },
+        {
+          "index": 1,
+          "text": "需要观众看到对应特征的连续变化，而非切换或淡化时使用；人物保持稳定、房间改变或化妆表演可分阶段完成时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "若只有透明度变化，就是 Dissolve。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "锁定两端姿势、视线和主光，匹配眼对眼、嘴对嘴、轮廓对轮廓等特征点。"
+        },
+        {
+          "index": 1,
+          "text": "分离前景与背景，避免变形拖动房间；决定哪些特征先变。"
+        },
+        {
+          "index": 2,
+          "text": "中间状态应有意设计而非随意融化。提示主体 morph into another state：continuous transformation, identity as a dissolve you can watch."
+        },
+        {
+          "index": 3,
+          "text": "视频中在镜头期间 morph into another form。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一个形状须在几秒内连续变成另一个时使用；没有共同特征的无关镜头不适合用花哨变形连接。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "作为剪辑的 Morph 用变形连接两镜；Morphing 此处指几何插值本身。"
+        },
+        {
+          "index": 1,
+          "text": "Transformation 可用化妆、布景变化或稳定身体周围换世界；Morphing 指特征点几何而非新房间。"
+        },
+        {
+          "index": 2,
+          "text": "Morph\n身份不稳定。"
+        },
+        {
+          "index": 3,
+          "text": "Transformation\n变化就是场景。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Morph"
+        },
+        {
+          "index": 2,
+          "alt": "Transformation"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《终结者2》让金属与人形之间的对应几何连续变化；迈克尔·杰克逊《Black or White》让面孔经对齐特征点变化。"
+        },
+        {
+          "index": 1,
+          "text": "《风云际会》在生物形态之间插值；借用语法。"
+        },
+        {
+          "index": 2,
+          "text": "《风云际会》（1988）\n变形段落在不同形态间可见插值。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Dissolve：两图透明度互换而无共同轮廓，或脸随意液化而没有设计中间态。"
+        },
+        {
+          "index": 1,
+          "text": "匹配姿势、光线及移动的特征点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Morphing 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通过几何插值让一个形状或图像连续变为另一个，轮廓移动而非只淡化。"
+        },
+        {
+          "index": 2,
+          "text": "Morphing 与 Dissolve 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dissolve 改变透明度；Morphing 改变形状，交叉叠化本身不连续变换几何。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Morphing？"
+        },
+        {
+          "index": 5,
+          "text": "身份或形态须按匹配特征点连续变成另一形态时；稳定人物周围房间变化或简单淡化不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Morphing 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写 Morph of [Subject] into another state, continuous transformation，指定两端、对齐眼睛和先变特征；视频中整镜变化而非切换。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Morphing 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Morph"
+    },
+    {
+      "index": 5,
+      "alt": "Transformation"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Morphing"
+    }
+  ]
+}

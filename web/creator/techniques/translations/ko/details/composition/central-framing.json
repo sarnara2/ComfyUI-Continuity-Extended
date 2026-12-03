@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/central-framing",
+  "sourceHtmlSha256": "40cd13ae2096a5fa3c559d7ef025bf1ad8a591aebc88caeafcab30edab798320",
+  "description": "센트럴 프레이밍은 피사체를 렌즈의 광학 중심축, 즉 화면의 정중앙에 둔다. 양쪽 무게가 모일 수 있지만 우선 조건은 인물의 위치이며 방 전체의 대칭이 필수는 아니다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "인물을 정중앙에 두면 화면의 관계가 바뀐다. 중심에서 벗어난 공간은 더 이상 시선 앞의 여백이 아니다."
+        },
+        {
+          "index": 1,
+          "text": "양쪽의 남는 공간이 비슷한 보조 영역이 되고 피사체가 축을 차지한다."
+        },
+        {
+          "index": 2,
+          "text": "다른 인물은 주변에 놓인다. 추격, 도주 또는 엿듣는 인물에는 적합하지 않다."
+        },
+        {
+          "index": 3,
+          "text": "군중 속 스파이를 중심에 두면 포스터처럼 보인다. 신, 의상을 입은 아이, 독재자 또는 코믹한 인물을 중심에 두면 격식이 드러난다."
+        },
+        {
+          "index": 4,
+          "text": "어수선한 방에서도 얼굴을 중심에 둘 수 있으며 여전히 센트럴 프레이밍이다."
+        },
+        {
+          "index": 5,
+          "text": "건축물이 함께 정렬될 필요는 없다. 방 전체가 축에 맞춰지면 Centered Composition 또는 Symmetry가 된다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "렌즈 축을 흉골이나 콧등에 맞춘다. 농담이나 위협을 의도하지 않는다면 수직선을 똑바로 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "65~85mm의 긴 렌즈는 중앙 인물을 분리한다. 넓은 렌즈는 방도 축에 맞았는지 보여 준다."
+        },
+        {
+          "index": 2,
+          "text": "양쪽 귀 주변의 여백이 비슷한지 확인하고 그 균형이 목적인지 정한다. [Subject]를 광학 축의 정중앙에 두는 격식 있는 구도를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "문으로 들어오는 인물, 격식 있는 인물상 또는 렌즈를 바라보는 코믹한 시선처럼 인물을 제시하거나 판단할 때 사용한다. 눈앞에 여백이 필요한 화면 밖 시선에는 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Centered Composition은 화면 전체를 축 주변으로 정렬한다. Central Framing은 몸만 중앙에 있어도 된다."
+        },
+        {
+          "index": 1,
+          "text": "Symmetry는 좌우 덩어리가 대응한다. 비대칭 거리에서도 얼굴을 중앙에 둘 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "Rule of Thirds는 의도적으로 깨는 기본 구도다. One-Point Perspective는 같은 축에 소실점을 더한다."
+        },
+        {
+          "index": 3,
+          "text": "Centered Composition\n통제, 의식, 웃음 또는 운명을 표현한다."
+        },
+        {
+          "index": 4,
+          "text": "Symmetry\n세계가 설계되었거나 그렇게 보인다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 2,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Grand Budapest Hotel은 안내원과 손님을 도장처럼 중앙에 둔다. Moonrise Kingdom도 제복을 입은 아이들을 정면 중앙에 제시한다."
+        },
+        {
+          "index": 1,
+          "text": "격식이 웃음과 다정함을 만든다. 의상 세트보다 배치 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "약간만 치우친 삼등분 구도가 될 수 있다. 머리 뒤보다 시선 방향에 여백이 더 많은지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "인물을 옮겨 양쪽 여백을 맞추거나 Lead Room이 목적이라면 치우친 상태를 유지한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Central Framing이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "인물을 광학 중심축의 정중앙에 두는 구도입니다. 몸이 화면의 중심에 놓이고 양쪽 여백이 비슷해 인물을 정면으로 제시합니다."
+        },
+        {
+          "index": 2,
+          "text": "Central Framing과 Centered Composition의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Central Framing은 몸의 위치가 중심축이라는 뜻입니다. Centered Composition은 가구, 벽과 다른 인물을 포함한 화면 전체가 축에 맞는 구도입니다."
+        },
+        {
+          "index": 4,
+          "text": "Central Framing은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "정식 입장, 인물상, 제복을 입은 아이 또는 책상의 독재자처럼 제시하거나 판단하고 웃음을 만들 때 사용합니다. 시선 앞 여백이 필요하다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Central Framing을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]를 광학 축의 정중앙에 두고 양쪽 무게와 정면 카메라를 지정하세요. 인물상이라고만 쓰면 삼등분으로 배치될 수 있습니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Central Framing example"
+    },
+    {
+      "index": 1,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 3,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Central Framing"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/pass-through",
+  "sourceHtmlSha256": "01fd0233bfb01e71bcdb9693300537683489c78acdba8bd6dd916e5a7254c8ad",
+  "description": "Pass Through 让摄影机连续穿过墙、身体或窗户，仿佛物质并非障碍；路径依次经历屏障一侧、其厚度和另一侧空间。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "切开建筑而非影片：房屋变成机制，俱乐部成为连续房间，身体成为门。"
+        },
+        {
+          "index": 1,
+          "text": "观众获得全知式空间访问；若在驶过的卡车上隐藏切镜，那是 Invisible Cut，不是穿透。"
+        },
+        {
+          "index": 2,
+          "text": "墙或身体的厚度必须短暂占据镜头，否则技巧会穿帮。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "建立三维路径或可拆墙布景，再合成以保持物体厚度与形状；镜头行为保持一致，墙面不要融化。"
+        },
+        {
+          "index": 1,
+          "text": "穿过屏障时可减速。提示词：Pass-through of [Subject], the camera traveling through a wall, a body, a window as if matter were optional."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合不切镜进入下一房间或让房屋像机器；不要作为任何两个镜头间的默认转场。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Flying Cam Transition 是穿越门槛并落入新房间的设计性连接；Through Object In 通过具体道具且常改变尺度。"
+        },
+        {
+          "index": 1,
+          "text": "Object Portal 把物件当门；FPV Drone 可穿过真实开口，Pass Through 则可忽略实体。"
+        },
+        {
+          "index": 2,
+          "text": "Object Portal\n道具是虫洞。"
+        },
+        {
+          "index": 3,
+          "text": "FPV Drone\n极近距离和速度。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Object Portal"
+        },
+        {
+          "index": 2,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《遁入虚无》穿过东京房间和身体；《搏击俱乐部》将房屋视为连续机制。"
+        },
+        {
+          "index": 1,
+          "text": "语法：先经过厚度，再进入新空间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是在黑帧或经过物体上切镜：突然进入新房间，没有屏障厚度。"
+        },
+        {
+          "index": 1,
+          "text": "实际穿越屏障并在过程中保持形状。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Pass Through 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机沿连续路径穿过墙、身体或窗户，同时保持另一侧空间连贯。"
+        },
+        {
+          "index": 2,
+          "text": "Pass Through 与 Through Object In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Pass Through 多用建筑或身体作屏障；Through Object In 经钥匙孔、杯子等具体道具进入，常改变尺度。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Pass Through？"
+        },
+        {
+          "index": 5,
+          "text": "需要不切镜换房间或使建筑像机制时；不要用作廉价擦除转场。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Pass Through 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定屏障和到达空间，保持路径连续。例如：Pass-through of [Subject], the camera traveling through a wall, a body, a window as if matter were optional."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Pass Through 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Object Portal"
+    },
+    {
+      "index": 5,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Pass Through"
+    }
+  ]
+}

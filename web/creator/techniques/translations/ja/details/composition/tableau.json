@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/tableau",
+  "sourceHtmlSha256": "f81b88900ca4a37cb90c840ef4cca0bb96508966a87301ddad51d9d93cdeb34c",
+  "description": "人物や物を配置し、ほぼ固定された画面の中で意味が展開する生きた絵画のような構図です。カットの代わりに持続時間で見せます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "配置を保つことで観客は立ち位置、動かない人、小さな仕草を自分の速度で読めます。静止は小さな動きを際立たせます。"
+        },
+        {
+          "index": 1,
+          "text": "喜劇、儀式、恐怖はこの時間を使います。追跡の位置関係や嘘をつく顔の接写が必要な場面には不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "すぐに細かくカットすると配置の効果が失われます。関係性が読めない配置は単なる装飾です。"
+        },
+        {
+          "index": 3,
+          "text": "中央配置は必須ではありません。戸口越しに見せるなら画面の縁を遮ることもできます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "動きを加える前にシルエット、間隔、視線を配置し、同じ画面内のそれぞれのタイミングを練習します。"
+        },
+        {
+          "index": 1,
+          "text": "必要な点が読める被写界深度を確保します。固定した三脚が基本です。"
+        },
+        {
+          "index": 2,
+          "text": "ゆっくり近づく動きは別の表現です。プロンプト: Tableau of [Subject], arranged bodies, a living painting, duration instead of coverage."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "儀式、群像喜劇、行列など、観客が画面全体を見て発見する場面に。美しく並べただけで意味のない配置は保持しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Static Locked-Offはカメラの固定です。Tableauは固定を使う配置された画面です。"
+        },
+        {
+          "index": 1,
+          "text": "Centered Compositionはよく使われますが必須ではありません。Group Shotは人数を示すサイズです。"
+        },
+        {
+          "index": 2,
+          "text": "Tableauは持続時間と配置です。Triangular Compositionはその中の幾何学になれます。"
+        },
+        {
+          "index": 3,
+          "text": "Long Takeは移動する場合もありますが、Tableauは通常その場に留まります。"
+        },
+        {
+          "index": 4,
+          "text": "Centered Composition\n支配、儀式、コメディ、運命を表す。"
+        },
+        {
+          "index": 5,
+          "text": "Static Locked-Off\n配置と時間に任せる。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 2,
+          "alt": "Static Locked-Off"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Barry Lyndonは絵画的な宮廷を保持し、視線一つを出来事にします。Roy Anderssonの映画は静かな部屋の小さな失敗を喜劇と不安に変えます。"
+        },
+        {
+          "index": 1,
+          "text": "PlayTimeは広い固定画面にギャグを分配します。The Color of Pomegranatesは人物や物を儀式的に配置します。"
+        },
+        {
+          "index": 2,
+          "text": "静止画ではなく時間の使い方です。"
+        },
+        {
+          "index": 3,
+          "text": "PlayTime 1967\n広い構図の中にオフィスやレストランの喜劇を分配する。"
+        },
+        {
+          "index": 4,
+          "text": "The Color of Pomegranates 1969\n人物と物の正面からの儀式的な配置。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "PlayTime 1967"
+        },
+        {
+          "index": 1,
+          "alt": "The Color of Pomegranates 1969"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "すぐ切り刻む予定のマスターショットや、関係性のない美しい静止画とは異なります。近接ショットだけが意味を担うなら配置が働いていません。"
+        },
+        {
+          "index": 1,
+          "text": "各人物に役割を与え、保持した画面そのものを見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTableauとは？"
+        },
+        {
+          "index": 1,
+          "text": "ほぼ固定された画面に人物や物を配置し、カットの代わりに時間の中で意味を展開させる生きた絵画です。"
+        },
+        {
+          "index": 2,
+          "text": "Static Locked-Offとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Staticはカメラが動かないこと、Tableauは静止を使う意味のある配置です。固定カメラだけではTableauになりません。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "儀式、群像喜劇、行列など、画面全体を読ませたい場面に。追跡中の単なる美しい休止にはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "配置と保持を指定します。例: Tableau of [Subject], arranged bodies, a living painting, duration instead of coverage. 動画では固定カメラと予定した一つの仕草を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "タブロー構図の例"
+    },
+    {
+      "index": 1,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 3,
+      "alt": "Static Locked-Off"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "PlayTime 1967"
+    },
+    {
+      "index": 7,
+      "alt": "The Color of Pomegranates 1969"
+    },
+    {
+      "index": 8,
+      "alt": "Tableau"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/rack-focus",
+  "sourceHtmlSha256": "e26e024176e61104680086e3b9672f15a36fdb2635b1f36d83d8c573d9ea35d9",
+  "description": "Rack Focus 在连续镜头中将清晰焦平面从一个主体或距离移动到另一个，构图基本不变；注意力随对焦移动而非剪辑或推轨。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "桌上黄铜钥匙清晰，门口女人模糊。"
+        },
+        {
+          "index": 1,
+          "text": "约两秒内钥匙变虚、脸变清晰，人物没有移动。"
+        },
+        {
+          "index": 2,
+          "text": "观众在同一空间感到注意力交接；可用于追者与被追者、线索与面孔或听者与进入者。"
+        },
+        {
+          "index": 3,
+          "text": "慢拉焦像一句话，快速拉焦像一拳。"
+        },
+        {
+          "index": 4,
+          "text": "两个平面须同时清晰或摄影机应物理移动时不适合；细节变形而非虚实变化意味着生成了叠化。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "标记两个距离，与跟焦员排练时机。"
+        },
+        {
+          "index": 1,
+          "text": "演示时固定机头，或与小幅运动协调；大光圈使变化更明显。"
+        },
+        {
+          "index": 2,
+          "text": "镜头呼吸可能轻微改变视野，需决定是否保留。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：locked camera, named near and far subjects, a two-second pull, shallow depth of field, no zoom."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "焦点先在前景钥匙，再约两秒拉到门口人物时使用；两张脸须同时清晰或剪辑更清楚时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Shallow Focus 是静止的薄焦平面；Rack Focus 是该平面移动。"
+        },
+        {
+          "index": 1,
+          "text": "Split Diopter 通过接缝同时保持两个距离清晰；Deep Focus 让连续范围清晰，无需拉焦。"
+        },
+        {
+          "index": 2,
+          "text": "Push In 移动摄影机；Rack 只改变焦点，不改变空间地图。"
+        },
+        {
+          "index": 3,
+          "text": "Shallow Focus\n不邀请其他内容。"
+        },
+        {
+          "index": 4,
+          "text": "Split Diopter\n两个距离必须同时真实。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Shallow Focus"
+        },
+        {
+          "index": 2,
+          "alt": "Split Diopter"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《刀马旦》在同一构图内从被追者拉焦至警察；《毕业生》用选择性焦点组织本杰明及周围人。"
+        },
+        {
+          "index": 1,
+          "text": "《大玩家》将焦点转移当作漫长的注意力句子。"
+        },
+        {
+          "index": 2,
+          "text": "《刀马旦》（1986）\n焦点从被追人物转向追逐警察。"
+        },
+        {
+          "index": 3,
+          "text": "《毕业生》（1967）\n选择性焦点在本杰明及周围人物间组织注意力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Peking Opera Blues 1986"
+        },
+        {
+          "index": 1,
+          "alt": "The Graduate 1967"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是剪切、变形、两个平面都清晰或以变焦冒充拉焦。"
+        },
+        {
+          "index": 1,
+          "text": "保持构图，一层变虚同时另一层变清晰，身份稳定。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Rack Focus 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "镜头过程中将焦点从一个距离平面拉到另一个，画面基本不动而注意力移动。"
+        },
+        {
+          "index": 2,
+          "text": "Rack Focus 与 Shallow Focus 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Shallow Focus 是薄焦平面的状态；Rack Focus 是让该平面移动的动作。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Rack Focus？"
+        },
+        {
+          "index": 5,
+          "text": "需要无剪辑揭示或交接注意力时；两个平面须同时清晰时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Rack Focus 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "视频中固定摄影机、指定近远主体和约两秒时长；静帧可描述一层变清晰、另一层变虚。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Rack Focus 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Shallow Focus"
+    },
+    {
+      "index": 5,
+      "alt": "Split Diopter"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Peking Opera Blues 1986"
+    },
+    {
+      "index": 10,
+      "alt": "The Graduate 1967"
+    },
+    {
+      "index": 11,
+      "alt": "Rack Focus"
+    }
+  ]
+}

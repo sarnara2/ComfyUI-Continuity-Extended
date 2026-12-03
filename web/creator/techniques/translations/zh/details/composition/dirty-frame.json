@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/dirty-frame",
+  "sourceHtmlSha256": "5e1bd4db935ac8d11d4dab7849b7c5fc122b9b9d13c078c67a457d46c9cf8b3f",
+  "description": "Dirty Frame 用柔焦肩膀、玻璃、树叶或人群占据画面边缘，使摄影机处于有人和物的空间，而非干净影棚轴线上。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "脏与干净边缘是一种道德示意：干净像画面被允许。"
+        },
+        {
+          "index": 1,
+          "text": "脏边缘像画面被偷看、挤压或幸存；前景肩膀、切过角落的植物、窗上雨滴意味着近处空间属于别人。"
+        },
+        {
+          "index": 2,
+          "text": "商品、正式肖像或仪式祭坛不适合；未清场的杂乱不是有意的窥视层次。"
+        },
+        {
+          "index": 3,
+          "text": "脏框仍可精心构图；遮挡物应有意选择，不是吊杆或咖啡杯。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将物体放近所需边缘，开大光圈使其融化，除非清晰肩膀是偷听者。"
+        },
+        {
+          "index": 1,
+          "text": "长焦可压叠人群到边缘；广角则需要物件真正贴近镜头。"
+        },
+        {
+          "index": 2,
+          "text": "确保面孔在中间开口中可见。提示词：Dirty frame around [Subject], out-of-focus shoulders, glass, foliage, or crowd chewing the edges, voyeur layers."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "监视、派对、街道或视角应显得未经允许、拥挤时使用；仪式单人或商品静镜不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Foreground Interest 是一处突出的近物；Dirty Frame 特指边缘被占据，常遍及四周。"
+        },
+        {
+          "index": 1,
+          "text": "Frame within Frame 形成清晰内部边界；脏物通常柔和不规则。"
+        },
+        {
+          "index": 2,
+          "text": "Voyeur 是常产生脏边缘的隐藏立场；Clean Frame 则以空边缘和整洁孤立。"
+        },
+        {
+          "index": 3,
+          "text": "Layered Depth 若各层承担动作，也可让边缘清晰。"
+        },
+        {
+          "index": 4,
+          "text": "Foreground Interest\n在观众和主体之间放入空气与障碍。"
+        },
+        {
+          "index": 5,
+          "text": "Frame within Frame\n有人被观看、困住或呈现。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Foreground Interest"
+        },
+        {
+          "index": 1,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《窃听大阴谋》透过人群、玻璃及占据的空间观看，使隐私已被侵犯；《人类之子》让碎屑、身体和近物进入画面。"
+        },
+        {
+          "index": 1,
+          "text": "这是占据空间而非模糊贴纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是意外杂乱，或干净画面加假暗角；吊杆、商标或不是物件的模糊椭圆是信号。"
+        },
+        {
+          "index": 1,
+          "text": "选择遮挡物并放在边缘，开大光圈使其柔化但不遮住嘴。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dirty Frame 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "近处或柔焦肩膀、玻璃、树叶、人群占据边缘，让视角像处于未被邀请的空间或无法散开的人群。"
+        },
+        {
+          "index": 2,
+          "text": "Dirty Frame 与 Clean Frame 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dirty 占据边缘并以遮挡制造共谋感；Clean 清除意外边缘并以整洁孤立。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dirty Frame？"
+        },
+        {
+          "index": 5,
+          "text": "监视、派对、街道或视角应显得被偷取、拥挤、具有现场感时；正式祭坛和商品不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dirty Frame 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Dirty frame around [Subject], out-of-focus shoulders, glass, foliage, or crowd chewing the edges, voyeur layers. 指定遮挡物和边缘，要求边缘被占据。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dirty Frame 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Foreground Interest"
+    },
+    {
+      "index": 4,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "Dirty Frame"
+    }
+  ]
+}

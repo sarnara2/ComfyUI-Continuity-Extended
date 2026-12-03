@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/wide-shot",
+  "sourceHtmlSha256": "556efee82951383b6dfb7e0631711ecb41af80287111e988872c7b2f72cdfb55",
+  "description": "와이드 샷은 인물을 충분한 환경 속에 담아 사람이 작게 보이면서도 장소가 계속 의미를 전달하게 한다. 인물을 아직 고립하지 않는 장소 중심의 구도다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "누가 문에 닿을 수 있는지, 거리가 어디로 이어지는지, 날씨가 어떤지 공간을 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "사람은 장소의 크기를 알리는 기준이지만 장소도 여전히 말한다. 너무 빨리 인물을 고립하면 공간 지도를 잃는다."
+        },
+        {
+          "index": 2,
+          "text": "얼굴, 권총집이나 전신 의상 인물상이 핵심이라면 적합하지 않다. 사람이 알아볼 수 없는 점이 된 익스트림 롱이나 장면 전 건물만 소개하는 에스태블리싱 역할과도 구분한다."
+        },
+        {
+          "index": 3,
+          "text": "공간 관계를 유지한 뒤 새로운 사실에 더 좁은 구도가 필요하면 크기를 바꾼다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "문, 길과 날씨를 읽을 수 있을 만큼 건축물, 거리 또는 환경을 남긴다. 사람은 전신 인물상처럼 화면 높이를 채우지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "방 안의 24mm나 광장 건너편의 긴 렌즈 모두 와이드가 될 수 있다. 장소가 여전히 의미를 전달하는 화면인지가 핵심이다. [Subject]와 충분한 환경을 담고 사람이 작게 보이게 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "누가 문에 닿고 플랫폼이 얼마나 길며 두 집단이 서로 보이는지 알아야 하여 아직 고립하면 안 될 때 사용한다. 전신 패션 화면이나 장면의 경로와 관계없는 빈 엽서로 만들지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Full Body는 머리부터 발끝까지 인물이 중심이고 장소는 테두리다. Long Shot은 알아볼 수 있는 전신과 지형을 함께 담는다."
+        },
+        {
+          "index": 1,
+          "text": "Extreme Long Shot은 인물이 점인 풍경이다. Establishing Shot은 와이드를 자주 쓰는 장소·시간 소개 역할이다."
+        },
+        {
+          "index": 2,
+          "text": "Master Shot은 행동의 뼈대로 동선에 따라 와이드일 수 있다. Wide는 장소 중심의 구도이며 이 네 가지의 동의어가 아니다."
+        },
+        {
+          "index": 3,
+          "text": "Long Shot\n사람을 압도할 만큼 큰 세계에 인물을 둔다."
+        },
+        {
+          "index": 4,
+          "text": "Establishing Shot\n장면을 열고 언제 어디인지 알려 준다."
+        },
+        {
+          "index": 5,
+          "text": "Extreme Long Shot\n규모 자체가 감정이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Establishing Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Long Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Once Upon a Time in the West는 역과 사막을 중심에 두고 사람을 작게 보여 준다. Lawrence of Arabia는 지형이 아직 점 규모의 중심이 아닌 장면의 공간으로 남을 때 이 크기를 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "인물상보다 공간 지도를 유지하는 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "사람이 화면 높이를 채우는 Full Body나 공간 관계 없이 와이드라고 부른 Long Shot이 될 수 있다. 의상 인물상이나 장면 경로가 없는 점 규모의 풍경인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "장소가 의미를 전달하고 인물은 작게 유지하며 다음 컷에서 쓸 공간 관계를 남긴다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Wide Shot이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "인물을 충분한 환경 속에 작게 담아 장소가 의미를 전달하는 구도입니다. Full Body, Long Shot이나 Establishing Shot의 동의어가 아닙니다."
+        },
+        {
+          "index": 2,
+          "text": "Wide Shot과 Full Body의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Full Body는 전신 인물이 중심이고 환경은 테두리입니다. Wide Shot은 문, 거리와 날씨가 중심이며 사람은 화면 높이를 채우지 않습니다."
+        },
+        {
+          "index": 4,
+          "text": "Wide Shot은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "공간 관계를 유지하고 인물을 아직 고립하지 않아야 할 때 사용합니다. 전신 인물상이나 인물을 점으로 만들 규모에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Wide Shot을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]를 충분한 환경에 담고 사람이 작아 장소가 의미를 전달하게 지정하세요. 건축물과 날씨를 밝히고 인물이 화면 높이를 채우지 않게 합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Wide Shot example"
+    },
+    {
+      "index": 1,
+      "alt": "Long Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Establishing Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Wide Shot (WS)"
+    }
+  ]
+}

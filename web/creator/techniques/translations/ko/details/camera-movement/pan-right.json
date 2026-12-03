@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/pan-right",
+  "sourceHtmlSha256": "4d1035191f94da46ff7f31a03c2779fa645a3638ff69f3601548604f7e6c3fa3",
+  "description": "팬 라이트는 고정된 카메라를 오른쪽으로 수평 회전해 한 지점에서 연속적인 움직임으로 같은 공간의 두 부분을 연결한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "벽이 아니라 이야기의 핵심에서 멈춘다. 오른쪽 회전으로 화면 밖을 향한 시선, 자동차 또는 대사를 따라갈 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "카메라가 이동하지 않으므로 돌아볼 수는 있지만 뒤따르지는 못하는 관찰자의 시점이다. 속도를 맞춰야 하는 추격이나 컷처럼 블러가 필요한 강조에는 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "플루이드 헤드로 수평 방향 회전만 하고 수평선을 유지하며 미리 정한 끝 구도에 부드럽게 멈춘다. 창문 쪽으로 회전한다면 노출 변화도 고려한다."
+        },
+        {
+          "index": 1,
+          "text": "고정 삼각대에서 느린 오른쪽 팬, 플루이드 헤드 회전, 수평선 유지와 연속적인 수평 드러내기를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pan Left와 같은 역할이며 방향만 반대다. 이야기의 핵심에서 멈춘다."
+        },
+        {
+          "index": 1,
+          "text": "예를 들어 말하는 사람이 끝나면 팬으로 결정을 내릴 듣는 사람을 보여 준다. 지나치게 회전한 뒤 다시 찾지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pan Left는 반대 방향 회전이고 Dolly Right는 본체를 옆으로 움직인다."
+        },
+        {
+          "index": 1,
+          "text": "Whip Pan은 같은 축에서 의도적으로 블러를 만든다. 지지대가 이동하면 팬이 아니다."
+        },
+        {
+          "index": 2,
+          "text": "Pan Left\n지지대를 움직이지 않고 같은 공간의 두 대상을 연결한다."
+        },
+        {
+          "index": 3,
+          "text": "Whip Pan\n전환, 웃음의 핵심 또는 갑작스러운 시선 이동에 사용한다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pan Left"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "There Will Be Blood는 한 지점에서 실내와 풍경을 돌아보며 석유, 기도, 땅을 연결한다. The Rules of the Game은 성 안을 부드럽게 팬해 계급과 사냥을 깊은 공간에 함께 담는다."
+        },
+        {
+          "index": 1,
+          "text": "구체적인 배치보다 회전의 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Right나 끝내 정리되지 않는 Whip Pan으로 잘못 표현될 수 있다. 원치 않는 시차 또는 멈추지 않는 블러를 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "삼각대를 고정하고 오른쪽으로 회전하며 수평선을 유지하고 깔끔하게 멈춘다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Pan Right란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "고정된 삼각대에서 카메라를 오른쪽으로 회전해 지지대 이동 없이 시야를 수평으로 훑는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Pan Right와 Dolly Right의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Right는 카메라가 옆으로 이동합니다. Pan Right는 회전만 하므로 같은 위치에서 공간의 다른 부분을 봅니다."
+        },
+        {
+          "index": 4,
+          "text": "Pan Right는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "다음 정보가 오른쪽에 있고 회전만으로 연결할 수 있을 때 사용합니다. 거리를 따라가는 트래킹을 흉내 낼 때는 쓰지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Pan Right를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "고정 삼각대, 오른쪽 팬, 수평 회전만 사용, 수평선 유지와 본체 이동 없음을 적고 마지막 구도를 명시하세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Pan Right 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Pan Left"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Pan Right"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/spotlight",
+  "sourceHtmlSha256": "914895ea4326d58d3f254fb866ca793605c301192a34202ecf829c3f5f7a25c6",
+  "description": "Spotlightは舞台照明などを集光して硬い境界の光だまりを作り、その周囲を暗くする照明です。人物をその円の中の演者として見せます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "舞台は一つの光の円になります。ドラマー、演説者、ダンサーが光の中にいて、円から出ることが場面から出ることになります。"
+        },
+        {
+          "index": 1,
+          "text": "劇場やコンサートではそのランプ自体が世界の一部です。普通の室内や、円のない柔らかいCameo Lightingには向きません。"
+        },
+        {
+          "index": 2,
+          "text": "光だまりの境界がなければ暗い部屋の一般的な主光です。人物だけを分離しても大きなディフューザーを使うならCameoです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "エリプソイダル、フォロースポット、狭角のPARなどの集光器具を使い、シャッターやアイリスで明確な境界を作ります。舞台では高い正面か斜め前方に置くことが多いです。"
+        },
+        {
+          "index": 1,
+          "text": "光は硬く、円の端で急に暗くなります。白か舞台用の色フィルターを使います。"
+        },
+        {
+          "index": 2,
+          "text": "周囲は照らしません。プロンプト例：[Subject]にSpotlight、硬い光だまり、周囲は劇場の暗闇、人物を演者として見せる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ソロ、演説、クラブの演目など、舞台が光の円になるときに使います。その器具がない普通の台所の主光にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cameo Lightingは人物を分離する結果で、Spotlightは見える硬い円を作れる一つの器具です。Hard Lightは光の質です。"
+        },
+        {
+          "index": 1,
+          "text": "Top Lightは上からの光ですが、円形のシャッター付き光だまりとは限りません。Cross Lightingは二つの舞台用主光で、円形スポットとは限りません。"
+        },
+        {
+          "index": 2,
+          "text": "Epiphanyは物語上のタイミングに合わせた変化で、Spotlightの点灯を使うこともできます。"
+        },
+        {
+          "index": 3,
+          "text": "Cameo Lighting\n世界を消し人物を残します。"
+        },
+        {
+          "index": 4,
+          "text": "Hard Light\n荒々しさ、正午の太陽、尋問を表します。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cameo Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『セッション』は演奏者を硬い舞台の光だまりに置きます。『バードマン』の劇場場面はフォロースポットや舞台灯を演目の世界として扱います。"
+        },
+        {
+          "index": 1,
+          "text": "光の円の境界がセットの境界になります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは柔らかいCameoや一般的な硬い主光です。円がない、または床が均等に柔らかく照らされることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "集光器具をアイリスで絞り、光だまりの境界を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるSpotlightとは？"
+        },
+        {
+          "index": 1,
+          "text": "舞台照明などによる、周囲が暗く境界の硬い集光された光だまりです。人物は光の円の中に立ちます。"
+        },
+        {
+          "index": 2,
+          "text": "SpotlightとCameo Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Spotlightは器具と硬い光だまりです。Cameoは人物を黒背景から分離する結果で、円の見えない柔らかい主光でも作れます。"
+        },
+        {
+          "index": 4,
+          "text": "Spotlightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "舞台、コンサート、光の円から出ることが場面を離れる意味を持つときに使います。その器具のない普通の部屋には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でSpotlightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "硬い光だまり、周囲の劇場の暗闇、見える円形またはシャッターの境界を指定します。床を柔らかく均等に照らしません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Spotlightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Cameo Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Spotlight"
+    }
+  ]
+}

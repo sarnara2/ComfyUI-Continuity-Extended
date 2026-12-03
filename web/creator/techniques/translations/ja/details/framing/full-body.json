@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/full-body",
+  "sourceHtmlSha256": "c7bdcc7ff2c06bf1ff274aa7d90abce3683e8c833ffc2d8f8f4bb74528d9b0cb",
+  "description": "Full Bodyは人物を頭から足先まで完全に収め、輪郭の周囲に少し環境を残すショットです。人物が主役で、場所は画面の縁にあります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "衣装、人物の配置、歩き方を見せます。靴、裾、腰への重心、扉への経路などが必要な場合に使います。"
+        },
+        {
+          "index": 1,
+          "text": "人物が画面の高さの大部分を占めるため、谷の地図ではなく空間内の身体の肖像です。土地が人物を圧倒する場合や、顔だけが重要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "全身が入る画をすべてLong ShotやWide Shotと呼ぶとこのサイズの違いが消えます。人物が画面内で大きく、足が入っていればFull Bodyです。"
+        },
+        {
+          "index": 3,
+          "text": "人物が天候の中の小さな点になれば、もっと遠いショットです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "頭と足を両方入れ、床と頭上に少し余白を残します。人物が縦方向の大部分を占めます。"
+        },
+        {
+          "index": 1,
+          "text": "十分な距離から35〜50mm程度を使うと脚の伸びを抑えられます。24mmで近すぎると足が誇張されます。24mmによる部屋のWide Shotとは区別します。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]のFull Body、頭から足先まで全身を収め、輪郭の周囲の環境も読める。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "新しいコートでの歩行、扉に立つ姿、全身を見せる必要など、衣装、配置、歩き方が重要なときに使います。土地を主役にする場合や、手を見せる太ももから上で十分な場合には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cowboy Shotは太ももで切り、足を含みません。Long Shotは全身に加え広い場所を見せ、人物が小さくなります。"
+        },
+        {
+          "index": 1,
+          "text": "Wide Shotは場所を主役にし、人物がさらに小さい場合もあります。Full Bodyは人物全体が主役です。"
+        },
+        {
+          "index": 2,
+          "text": "Extreme Long Shotでは人物が小さな点になります。"
+        },
+        {
+          "index": 3,
+          "text": "Cowboy Shot\n全身を見せずに手、武器、姿勢を示します。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Long Shot\n規模そのものを感情として見せます。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cowboy Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『捜索者』は扉や砂漠の端に立つ人物の全身で、土地が主役になる前に衣装と姿勢を見せます。『ドライヴ』は夜の歩行を頭から足まで保ち、歩き方とサソリ柄のジャケットを見せます。"
+        },
+        {
+          "index": 1,
+          "text": "人物全体を主役にし、場所を余白にする表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは人物が小さいLong Shotや、足の入らないCowboy Shotです。天候の中の小さな人物、または膝で切れた画が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "頭と足を入れ、人物を画面内で大きく保ちます。全身が入るだけでWide ShotやLong Shotと呼ばないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるFull Bodyとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物を頭から足先まで完全に見せ、輪郭の周囲に環境を少し残すショットです。人物が主役で、Long ShotやWide Shotと同義ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Full BodyとLong Shotの違い"
+        },
+        {
+          "index": 3,
+          "text": "Full Bodyでは人物が画面の高さの大部分を占め、場所は周囲に残ります。Long Shotでは人物が広い場所の中で小さくなります。"
+        },
+        {
+          "index": 4,
+          "text": "Full Bodyはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "衣装、配置、歩き方を見せるときです。規模や風景を主役にする場合や、太ももから上の手だけで十分な場合には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でFull Bodyを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]のFull Body、頭から足先まで全身を収め、輪郭の周囲の環境も読める、と指定します。人物が風景内の点になる結果を避け、足を見せます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Full Bodyの例"
+    },
+    {
+      "index": 1,
+      "alt": "Cowboy Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Full Body（WS）"
+    }
+  ]
+}

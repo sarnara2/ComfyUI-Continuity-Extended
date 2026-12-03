@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/high-key",
+  "sourceHtmlSha256": "ec017b14600f6755c116cf13480d8da70f7fec38f503a837cb57348c4990e169",
+  "description": "하이키 조명은 낮은 대비, 밝은 노출과 제한된 깊은 그림자로 화면을 개방적이고 읽기 쉽게 만든다. 노출을 무조건 날리라는 뜻이 아니라 대비 비율에 관한 방식이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "코미디, 천국, 병원이나 사탕 가게처럼 안전하고 깨끗하거나 인위적으로 완벽한 세계에 어울린다. 강한 색도 가능하며 그림자가 검게 떨어지지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "그 밝음 속의 불쾌한 연기는 약속이 거짓임을 보여 줄 수도 있다. 범죄, 밤 또는 숨을 곳이 필요한 장면에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "밝음과 하이라이트가 날아감은 다르다. 모든 표면이 같은 흰색이면 재질과 얼굴을 잃는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "큰 광원, 충분한 필과 벽·천장의 반사광으로 보통 2:1 이하의 낮은 대비를 만든다. 주광 방향은 여전히 있을 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "피부, 장식과 벽의 하이라이트 세부를 유지한다. 주광색이나 파스텔에 적합한 색을 쓰며 멸균된 공간은 약간 차갑게, 사탕 같은 공간은 따뜻하게 만들 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]에 밝고 균일한 조명, 적은 그림자와 최대 약 3분의 1스톱의 밝은 노출을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "개방적인 코미디 실내, 전시장, 병원 또는 장난감 세계에 사용한다. 노출 과다와 같은 말로 쓰지 않으며 살인 현장에는 아이러니가 목적일 때만 사용한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low-Key는 선택적 조명과 많은 그림자의 반대 비율이다. Soft Light는 빛의 성질이므로 부드러운 Low-Key도 가능하다."
+        },
+        {
+          "index": 1,
+          "text": "Glam은 큰 주광으로 얼굴을 아름답게 만들지만 대비가 큰 방에서도 가능하다. Cameo는 인물을 검은 공간에 고립해 개방적인 하이키와 반대다."
+        },
+        {
+          "index": 2,
+          "text": "Soft Light\n아름다움, 기억 또는 친절함."
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n미스터리, 범죄 또는 도덕적 어둠."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Umbrellas of Cherbourg는 밝은 색 실내를 개방적으로 비춰 인공적이고 명확한 로맨스를 만든다. Barbie는 하이라이트 세부를 유지한 밝은 Barbieland를 설계한다."
+        },
+        {
+          "index": 1,
+          "text": "2001: A Space Odyssey의 Discovery 공간은 하이키로 깨끗하게 보이며 Marie Antoinette도 밝은 방을 자주 사용한다."
+        },
+        {
+          "index": 2,
+          "text": "The Umbrellas of Cherbourg 1964\n밝은 색 실내가 인공적인 로맨스의 세계를 유지한다."
+        },
+        {
+          "index": 3,
+          "text": "Barbie 2023\n밝고 세심하게 제어된 Barbieland."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Umbrellas of Cherbourg 1964"
+        },
+        {
+          "index": 1,
+          "alt": "Barbie 2023"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "노출 과다나 어두운 방의 부드러운 빛이 될 수 있다. 벽의 하이라이트가 날아갔거나 검은 공간에 밝은 얼굴만 있는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "세트 전체의 대비를 낮추고 하이라이트 세부를 유지한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 High-Key Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "밝고 대비가 낮으며 깊은 그림자가 제한된 조명입니다. 색과 형태를 유지할 수 있고 자동으로 노출 과다는 아닙니다."
+        },
+        {
+          "index": 2,
+          "text": "High-Key와 Low-Key의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "High-Key는 대비를 낮춰 화면을 개방적으로 유지합니다. Low-Key는 높은 대비와 넓은 그림자를 사용합니다."
+        },
+        {
+          "index": 4,
+          "text": "High-Key는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "코미디, 멸균된 공간, 전시장 또는 밝은 장난감 세계에 사용합니다. 어둠이 정보를 숨겨야 할 때는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 High-Key를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "밝고 균일한 조명, 적은 그림자, 큰 광원과 보존된 하이라이트 질감을 지정하세요. 노출을 높여도 3분의 1스톱 이하로 제한합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 High-Key Lighting 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 4,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 6,
+      "alt": "The Umbrellas of Cherbourg 1964"
+    },
+    {
+      "index": 7,
+      "alt": "Barbie 2023"
+    },
+    {
+      "index": 8,
+      "alt": "High-Key Lighting"
+    }
+  ]
+}

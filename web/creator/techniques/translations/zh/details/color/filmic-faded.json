@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/filmic-faded",
+  "sourceHtmlSha256": "f5446abc952f3006dfe517788e604b747abb2d6757075fc138a731cfc8c98e9c",
+  "description": "Filmic Faded 模拟胶片印片：黑位抬离纯黑，高光柔和压缩而非视频式硬削波，反差接近光化学放映；它不是 HDR 冲击，也不自动等于年代服装。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面像可能经过放映机，阴影有空气感。"
+        },
+        {
+          "index": 1,
+          "text": "明亮窗户变得奶油般柔和而非数字削波；浪漫与记忆常用此效果，但色相仍可现代。"
+        },
+        {
+          "index": 2,
+          "text": "需要压实无情黑位时应选 Bleach Bypass 或硬数字反差；需要过期染料和整体年代化学效果应选 Vintage。"
+        },
+        {
+          "index": 3,
+          "text": "Vintage Cine Glass 是拍摄镜头，现代镜头也可使用褪色印片曲线；Film Grain 是可添加纹理，不是褪色本身。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "抬高暗部曲线，使黑色位于低灰而非零；压缩高光肩部以避免硬削波。"
+        },
+        {
+          "index": 1,
+          "text": "除非故事需要糖果色，否则保持适中饱和度。印片模拟 LUT 可作为起点，仍需检查肤色与黑位，避免意外变成乳褐色。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Filmic faded grade on [Subject], lifted blacks, rolled-off highlights, print-emulation, slightly expired romance."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "希望显示像印片而非 HDR 时使用，如夏日记忆或接近年代感的现代场景；需要压黑时不适合，也不要用褪色代替复古镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vintage 是更广泛的过去化学处理，包括染料褪色；Vintage Cine Glass 是镜头。"
+        },
+        {
+          "index": 1,
+          "text": "Film Grain 是颗粒；Bleach Bypass 压实密度而非抬暗部。"
+        },
+        {
+          "index": 2,
+          "text": "Natural Grade 可有或没有印片感，它强调色相真实，而非暗部与高光曲线。"
+        },
+        {
+          "index": 3,
+          "text": "Film Grain\n让画面像冲洗所得而非渲染。"
+        },
+        {
+          "index": 4,
+          "text": "Vintage Cine Glass\n以记忆、年代或美感优先于分辨率。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Film Grain"
+        },
+        {
+          "index": 2,
+          "alt": "Vintage Cine Glass"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《大师》常用类似印片的反差，黑位有空气；《请以你的名字呼唤我》让夏日高光柔和过渡，而非视频式刺烈。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴暗部和高光曲线，不复制桃子静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是压实刺烈的 Bleach Bypass，或乳褐色洗层：黑位压死，或画面雾蒙蒙但高光没有柔和压缩。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：抬暗部、压高光、保留色相和印片式反差。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Filmic Faded 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "印片模拟调色：抬黑、柔和高光过渡，反差像光化学放映而非 HDR 视频；色相仍可保留。"
+        },
+        {
+          "index": 2,
+          "text": "Filmic Faded 与 Vintage Cine Glass 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Vintage Cine Glass 是拍摄镜头的镀膜、旋转与光学溢光；Filmic Faded 是印片暗部与高光调色曲线。现代定焦可褪色，旧镜头也可不抬黑。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Filmic Faded？"
+        },
+        {
+          "index": 5,
+          "text": "画面应像印片而非 HDR 时使用；黑位必须压实或只需要颗粒、老镜头时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Filmic Faded 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Filmic faded grade on [Subject], lifted blacks, rolled-off highlights, print-emulation, slightly expired romance. 禁止 Bleach Bypass 压黑与 HDR 削波。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Filmic Faded 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Film Grain"
+    },
+    {
+      "index": 3,
+      "alt": "Vintage Cine Glass"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Filmic Faded"
+    }
+  ]
+}

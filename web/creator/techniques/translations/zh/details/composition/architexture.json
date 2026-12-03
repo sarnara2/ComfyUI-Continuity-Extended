@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/architexture",
+  "sourceHtmlSha256": "aa2a5befc2fcce643b62e7317e6d225fabb1357f044abe1020067870f82933fd",
+  "description": "Architexture 将建筑当作主体，让立面、网格和材料填满画面，人物成为建筑细节或尺度参照；纹理、模块与体量主导空间。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "布景成为主体时，人类情节像访客；混凝土、玻璃、地毯和窗带负责表达。"
+        },
+        {
+          "index": 1,
+          "text": "人物提供尺度后消失在图案中；谎言的面部特写是场景重点时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "建筑无法表现眼部抽动；将对白淹没在立面中只是拍建筑而非交谈。"
+        },
+        {
+          "index": 3,
+          "text": "它不自动是一点透视仪式；平立面、粗野主义底面或重复办公天花板都可没有消失隧道。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "按材料曝光：掠射光表现起伏，平光表现图形网格；用长焦将楼层压成纹理，或广角贴墙使身体相对单一平面显得渺小。"
+        },
+        {
+          "index": 1,
+          "text": "纹理是重点时收光圈保持砖和接缝清晰。提示词：Architecture as texture around [Subject], facades, grids, and materials filling the frame until the person is a detail of the building."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "地点比人物更重要时使用，如初到城市、机器中的工人或纪念碑评论；不要作为亲密场景唯一覆盖。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "One-Point Perspective 把空间指向隧道；Architexture 可是平而有触感的墙。"
+        },
+        {
+          "index": 1,
+          "text": "Repetition and Pattern 强调可计数单位；Architexture 可是不规则浇筑或染污材料。"
+        },
+        {
+          "index": 2,
+          "text": "Extreme Long Shot 让人在土地中变小；此处让人在建筑材料中变小。"
+        },
+        {
+          "index": 3,
+          "text": "Windows 以开口为主体；Architexture 的开口中可几乎无人。"
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n命运有一个消失点。"
+        },
+        {
+          "index": 5,
+          "text": "Repetition and Pattern\n系统、军队、酒店与工厂。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 2,
+          "alt": "Repetition and Pattern"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《玩乐时间》让现代巴黎吞没访客，以玻璃、网格和候车室形成材质喜剧；《粗野派建筑师》式语言让浇筑体量和材料先于舒适。"
+        },
+        {
+          "index": 1,
+          "text": "人物仍作为尺度存在；这是建筑语法而非旅游明信片。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是人物肖像背后放著名建筑；大脸加一小片明信片式立面是信号。"
+        },
+        {
+          "index": 1,
+          "text": "后退或使用较长焦距，使身体成为模块中的一个模块；若需要肖像则明确放弃建筑主体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Architexture 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以建筑为主体的构图：立面、网格和材料填满画面，人物只是细节或尺度参照。"
+        },
+        {
+          "index": 2,
+          "text": "Architexture 与 One-Point Perspective 的区别"
+        },
+        {
+          "index": 3,
+          "text": "One-Point 是后退平行线形成的隧道；Architexture 关注材料和模块，可是平墙、天花板网格或浇筑体量，两者可结合但不必。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Architexture？"
+        },
+        {
+          "index": 5,
+          "text": "建筑就是故事，如抵达、劳动、纪念碑或房间系统时；需要读脸的亲密场景不可只靠它。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Architexture 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Architecture as texture around [Subject], facades, grids, and materials filling the frame until the person is a detail of the building. 指定混凝土、玻璃或网格，避免肖像裁切。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Architexture 示例"
+    },
+    {
+      "index": 1,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 3,
+      "alt": "Repetition and Pattern"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Architexture"
+    }
+  ]
+}

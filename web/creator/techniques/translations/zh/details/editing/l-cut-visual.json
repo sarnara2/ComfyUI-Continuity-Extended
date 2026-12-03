@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/l-cut-visual",
+  "sourceHtmlSha256": "2a75c50717ffbc78176670e4d0c710ad6ffbed0f403cb2e87234d76f6afbc6ff",
+  "description": "J-Cut 或 L-Cut 的视觉设置为声音先于或晚于画面剪接而设计：一边的脸、房间或听者可停留，另一空间已开始或仍在发声。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "J-Cut 先听见下一房间，画面仍在行人身上；L-Cut 画面已转向听者，说话者声音继续。"
+        },
+        {
+          "index": 1,
+          "text": "声音提前或滞后，面孔成为桥梁。"
+        },
+        {
+          "index": 2,
+          "text": "声音与画面不必同帧切换时使用；两房须同时可见应选 Split Screen，无重叠声音的静音反应也不同。"
+        },
+        {
+          "index": 3,
+          "text": "随机不匹配音乐不自动构成有意义对位；应明确滞后揭示恐惧、反讽或无法离开的声音。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "时间线上，J-Cut 让新声音在旧画面下先开始；L-Cut 让旧声音在新画面下继续。"
+        },
+        {
+          "index": 1,
+          "text": "选择能承受重叠的视觉，如 Reaction Shot、走向门或空办公室；声源须足够清楚以提供信息。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：a frame of [Subject] designed as the picture half of an L-cut or J-cut, reaction holding while another space is already speaking."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面进入房间前先进入对话、忏悔后停留听者或歌曲跨入收拾场景时使用；双方口型和画面须同步时不要默认使用。"
+        },
+        {
+          "index": 1,
+          "text": "需要同时地理关系可用 Cross-Cutting。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Reaction Shot 是画面；J/L-Cut 是该画面与另一空间声音的接合方式。Cross-Cutting 交替整条行动线。"
+        },
+        {
+          "index": 1,
+          "text": "画面切点上声音猛烈撞击更接近 Smash Cut；欢乐音乐对残酷画面可通过 L-Cut 延续，但此处重点是错位接合。"
+        },
+        {
+          "index": 2,
+          "text": "Reaction Shot\n重要动作是观看。"
+        },
+        {
+          "index": 3,
+          "text": "Cross-Cutting\n“与此同时”是动力。"
+        },
+        {
+          "index": 4,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Reaction Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Cross-Cutting"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《社交网络》和《盗火线》让讲话延续到听者面孔；《窃听大阴谋》让传入声音先于画面成为威胁。"
+        },
+        {
+          "index": 1,
+          "text": "《一一》先听见钢琴再定位来源；《发条橙》和《落水狗》以欢乐音乐对照令人不安的行为。"
+        },
+        {
+          "index": 2,
+          "text": "借用错位而非复制配乐。"
+        },
+        {
+          "index": 3,
+          "text": "《发条橙》（1971）\n欢乐表演对照令人不安的行为。"
+        },
+        {
+          "index": 4,
+          "text": "《落水狗》（1992）\n电台歌曲与仓库酷刑场景形成对比。"
+        },
+        {
+          "index": 5,
+          "text": "《一一》（2000）\n钢琴声在视觉定位声源前出现。"
+        },
+        {
+          "index": 6,
+          "text": "《盗火线》（1995）\n可研究对白延续到听者画面；精确重叠需核对版本。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是画音同时切换的静音 Reaction 或没有声音重叠的 Cross-Cutting；画面切入时新房间嘴已同步说话、没有提前声音是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持第一画面直到第二声音开始，或画面改变后继续第一声音。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 J-Cut / L-Cut（视觉设置）是什么？"
+        },
+        {
+          "index": 1,
+          "text": "J-Cut 让下一镜声音先于画面开始；L-Cut 让上一镜声音在画面改变后继续。视觉须能在另一空间发声时停留。"
+        },
+        {
+          "index": 2,
+          "text": "J-Cut / L-Cut 与 Reaction Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Reaction Shot 是倾听画面；J/L-Cut 是它与另一空间声音的错位连接方式。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 J-Cut / L-Cut？"
+        },
+        {
+          "index": 5,
+          "text": "声音应提前引入场景或在离开后延续时；画音必须同时重击时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 J-Cut / L-Cut 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：A frame of [Subject] as the picture half of an L-cut or J-cut, reaction holding while another space is already speaking. 视频中指定哪条音轨提前或延续。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "J-Cut / L-Cut (Visual Setup) 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Reaction Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Cross-Cutting"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "J-Cut / L-Cut (Visual Setup)"
+    }
+  ]
+}

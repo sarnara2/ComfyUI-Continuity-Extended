@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/feedback",
+  "sourceHtmlSha256": "40da0f2f9c1acb9aa21b8e47628be4fe0736c6eeb16eeea11039834098964f6a",
+  "description": "カメラを自身のライブ映像を表示するモニターへ向け、同じ映像が繰り返し撮影されて縮小する画面の回廊を作るビデオフィードバックです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "媒体が自身を見つめます。画面の顔が何度も再撮影され、同じ視点の回廊になります。"
+        },
+        {
+          "index": 1,
+          "text": "放送、見る行為、信号から抜け出せない意識を表す場合に使います。単純な動作のループとは異なります。"
+        },
+        {
+          "index": 2,
+          "text": "最後のフレームが最初につながるだけなら時間的な循環であり、カメラがモニターを撮る再帰ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ライブ出力を表示する画面にカメラを向けます。少し角度を付けると回廊ができます。"
+        },
+        {
+          "index": 1,
+          "text": "正面では四角が入れ子になります。増幅、遅延、画面のにじみでトンネルの変化を調整します。"
+        },
+        {
+          "index": 2,
+          "text": "最初の像が読めるよう人物を画面近くに置きます。カメラが自身の出力を見て同じ顔の回廊を作るよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物が放送やモニターの中に閉じ込められる場面やタイトルに。位置関係が必要な会話の背景の飾りにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Kaleidoscopeは一つの画像を鏡で対称にし、Feedbackは撮影した世代を入れ子にします。"
+        },
+        {
+          "index": 1,
+          "text": "Infinite Loopは時間上の終わりと始まりをつなぎます。Feedbackは光学的な再帰です。"
+        },
+        {
+          "index": 2,
+          "text": "Kaleidoscope\n装飾や放射状の模様。"
+        },
+        {
+          "index": 3,
+          "text": "Infinite Loop\n進行しない持続。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Kaleidoscope"
+        },
+        {
+          "index": 1,
+          "alt": "Infinite Loop"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "1960年代の映像実験ではカメラをモニターに向けてトンネルを作りました。Doctor Whoのhowlaroundタイトルは有名な放送例です。"
+        },
+        {
+          "index": 1,
+          "text": "音楽映像でも同じ再帰的な回廊が使われます。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Kaleidoscopeや単純な動画ループとは異なります。鏡のくさびや画面の入れ子がない反復歩行は違います。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを自身の出力に向け、世代ごとに縮小するトンネルを作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFeedbackとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラが自身の出力を撮り続け、同じ映像を入れ子の回廊として再撮影する効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Kaleidoscopeとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Kaleidoscopeは一画像を対称に反射し、Feedbackはライブ映像を何世代も再撮影します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "放送や催眠など信号が自身を見ることが主題の場面に。通常の動作ループには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "カメラが自身の出力を見るビデオフィードバックと同じ顔の回廊を指定し、最初の像を読めるようにします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ビデオフィードバックの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Kaleidoscope"
+    },
+    {
+      "index": 4,
+      "alt": "Infinite Loop"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Feedback"
+    }
+  ]
+}

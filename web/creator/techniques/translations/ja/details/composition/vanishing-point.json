@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/vanishing-point",
+  "sourceHtmlSha256": "81da6dc3173098b2a54c4becb9517302f9b608c37a5bd98e7d6ef59beb74c793",
+  "description": "Vanishing Pointは遠近法で平行線が見かけ上集まる点です。線路、道路、柱廊の到達点となり、人物をその手前の通過点にも、建築が指す対象にもできます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "点が人物の先にあれば、道はまだ遠くまで続き、空間が未来を占めます。"
+        },
+        {
+          "index": 1,
+          "text": "身体は祭壇ではなく通過点です。点が顔にあれば建築は人物を武器や祝福のように指します。"
+        },
+        {
+          "index": 2,
+          "text": "奥へ続く平行線のない平坦な正面には向きません。収束しない背景画に消失点を指定しても根拠がありません。"
+        },
+        {
+          "index": 3,
+          "text": "一点、二点、三点透視のいずれにも消失点があります。"
+        },
+        {
+          "index": 4,
+          "text": "どこに点を置き、人物がそれを遮る、占める、無視されるかを選びます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "線路、高速道路、柱廊など実際の平行線が奥へ続く位置に立ちます。目線の高さでは点が地平線付近になり、低いカメラでは相対的に高くなります。"
+        },
+        {
+          "index": 1,
+          "text": "人物を点の上、手前、または外側に置きます。広角は奥への引き込みを強めます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]の先に深いVanishing Point、線路や道路が視線を遠方へ引き、人物を通過点にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "道路、線路、着陸地点、これから歩む人生など、距離そのものに意味があるときに使います。奥へ続く線のない浅く平坦な部屋には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "One-Point Perspectiveはカメラを正面に置き、一つの主要な消失点を使う特定の場合です。Vanishing Pointは建物の角の二点透視でも使えます。"
+        },
+        {
+          "index": 1,
+          "text": "Leading Linesは視線を導きますが、画面内で必ずしも交わりません。Extreme Long Shotは遠い点を含むことが多いです。"
+        },
+        {
+          "index": 2,
+          "text": "消失点は構図上の位置でありショットサイズではありません。"
+        },
+        {
+          "index": 3,
+          "text": "One-Point Perspective\n一つの消失点で方向を決めます。"
+        },
+        {
+          "index": 4,
+          "text": "Leading Lines\n建築で視線を導きます。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 2,
+          "alt": "Leading Lines"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『パリ、テキサス』は人物が止まっても道路や線路が地平線へ続くように見せます。『未知との遭遇』は着陸地点の遠近を、点から到来するものとの出会いに使います。"
+        },
+        {
+          "index": 1,
+          "text": "駅、港、砂漠の高速道路では無限の距離を一つの登場人物のように扱えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは収束線のない中央の人物です。平坦な場所の中央に人物を置き、消失点とだけ指定していることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "実際に奥へ続く平行線を入れるか、遠近法を主張せずCentered Compositionに切り替えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるVanishing Pointとは？"
+        },
+        {
+          "index": 1,
+          "text": "平行線が画面内で見かけ上集まる点です。道路、線路、廊下が向かい、人物の先、人物上、または横に置ける到達点です。"
+        },
+        {
+          "index": 2,
+          "text": "Vanishing PointとOne-Point Perspectiveの違い"
+        },
+        {
+          "index": 3,
+          "text": "One-Point Perspectiveは正面の一つの消失点を使う構図です。消失点自体は建物の角の二点透視にも存在します。"
+        },
+        {
+          "index": 4,
+          "text": "Vanishing Pointはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "道路、線路、教会の身廊など、遠くへ続く距離に意味を持たせるときです。奥へ続く線のない浅く平坦な部屋には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でVanishing Pointを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "平行線と集まる位置を明記します。例：[Subject]の先に深いVanishing Point、線路や道路が視線を遠方へ引き、人物を通過点にする。人物上に置きたい場合は胸に消失点などと指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Vanishing Pointの例"
+    },
+    {
+      "index": 1,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 3,
+      "alt": "Leading Lines"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Vanishing Point"
+    }
+  ]
+}

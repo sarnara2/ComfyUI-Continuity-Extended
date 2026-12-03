@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/pov",
+  "sourceHtmlSha256": "280ebf54d00b259c5dc8252c75cfe73669a85bed06fd360c5cbe04696bbfd20d",
+  "description": "POV는 카메라를 인물의 눈높이에서 그 인물이 보는 광학적 시점으로 사용한다. 인물의 머리와 어깨는 화면에 보이지 않으며, 관객은 뒤에 앉아 있는 것이 아니라 그 시선을 경험한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "고전적인 POV는 인물이 바라보고, 보이는 대상으로 컷한 뒤, 종종 반응으로 돌아오는 하나의 문장이다. Rear Window가 이런 방식을 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "카메라는 인물의 눈높이에서 시선을 따라가며 뒷머리는 보여 주지 않는다. 관객이 잠시 인물 자체가 되므로 동일시가 강해진다."
+        },
+        {
+          "index": 2,
+          "text": "관찰자의 어깨를 남겨 함께 보는 Over-the-Shoulder Coverage와 다르다. 손, 호흡과 이동을 오랫동안 담는 First-Person과도 다르다."
+        },
+        {
+          "index": 3,
+          "text": "POV는 한 번의 정지된 삽입 화면일 수 있다. First-Person은 몸이 계속 바라보는 경험이다."
+        },
+        {
+          "index": 4,
+          "text": "귀울림이나 조용해진 해변 같은 주관적인 소리는 POV나 객관적 화면 모두에 얹을 수 있다. 청각 필터 자체를 광학적 시점과 혼동하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라를 지정한 인물의 눈높이에 두고 시선 방향을 향한다. 쌍안경처럼 보는 장면은 긴 렌즈, 불안하게 둘러보는 장면은 넓은 화각 등 관심에 맞게 렌즈를 선택한다."
+        },
+        {
+          "index": 1,
+          "text": "Halloween의 마스크나 바이저처럼 시야 장치가 이야기 속에 존재하는 경우 외에는 인물의 몸을 화면에 넣지 않는다. 어깨가 들어오면 OTS다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]의 눈높이에서 보이는 세계, 뒷머리와 관찰자의 어깨 없음을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "관객이 그 시선 동안 인물이 되도록 동일시할 때 사용한다. 예를 들어 화면 밖을 바라본 뒤 눈높이의 빈 철로, 증기와 등불을 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "같은 화면에서 관찰자의 얼굴도 필요하다면 적합하지 않다. 바라보는 얼굴 다음 POV로 컷하거나 OTS를 사용한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder Coverage는 가까운 어깨와 먼 얼굴을 보여 주어 관찰자와 함께 서게 한다. First-Person은 손, 호흡과 시간이 흐르는 몸의 경험을 더한다."
+        },
+        {
+          "index": 1,
+          "text": "Object POV는 사람이 아닌 도구나 차량의 시점이다. Fourth Wall은 인물이 관객의 렌즈를 바라보는 반대 시선이다."
+        },
+        {
+          "index": 2,
+          "text": "SnorriCam은 카메라를 몸에 부착해 인물의 얼굴을 바라본다."
+        },
+        {
+          "index": 3,
+          "text": "SnorriCam\n벗어날 수 없는 몸 안에 관객을 가둔다."
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n기본적인 수평 시선이다. 의도가 없으면 위나 아래로 기울이지 않는다."
+        },
+        {
+          "index": 5,
+          "text": "High Angle\n취약함, 감시 또는 방의 배치를 보여 준다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "SnorriCam"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 3,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rear Window는 Jeff의 모습에서 쌍안경 시선에 맞춘 안뜰 화면으로 컷한다. Halloween 도입부는 마스크를 통한 관찰자의 광학적 시점을 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "Gravity는 헬멧 높이의 시선으로 이동한다. Saving Private Ryan은 광학적 충격과 Miller의 둔해진 청각을 결합하지만 소리는 이 구도의 정의가 아니다."
+        },
+        {
+          "index": 2,
+          "text": "Saving Private Ryan 1998\n오마하 해변 공격 중 Miller의 지각이 둔해진다."
+        },
+        {
+          "index": 3,
+          "text": "Sound of Metal 2019\nRuben의 변화하는 청각 경험으로 소리가 반복해 전환된다."
+        },
+        {
+          "index": 4,
+          "text": "Gravity 2013\n연속적으로 보이는 장면이 우주비행사, 주변 우주와 헬멧 높이의 주관적 시점 사이를 이동한다."
+        },
+        {
+          "index": 5,
+          "text": "Halloween 1978\n도입부에서 관찰자를 드러내기 전 살인자의 광학적 시점을 사용한다."
+        },
+        {
+          "index": 6,
+          "text": "Lady in the Lake 1947\n장시간 이어지는 1인칭 탐정 이야기."
+        },
+        {
+          "index": 7,
+          "text": "Rear Window 1954\nJeff의 관찰에 맞춘 쌍안경과 망원 시점."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gravity 2013"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder Coverage나 카메라를 보는 얼굴로 잘못 표현될 수 있다. 흐린 어깨, 뒷머리 또는 관찰자가 관객을 보는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "관찰자 몸을 제외하고 장면을 향한 시선과 앞서 보여 준 인물의 눈높이를 맞춘다. 손과 총이 계속 들어오면 First-Person에 가까워진다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 POV란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "인물의 눈높이에서 그가 보는 것을 보여 주는 구도입니다. 카메라가 눈을 대신하며 인물의 머리와 어깨는 화면에 없습니다."
+        },
+        {
+          "index": 2,
+          "text": "POV와 오버숄더의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "POV는 인물이 되어 관찰자의 몸 없이 세계만 봅니다. 오버숄더는 가까운 어깨와 먼 얼굴을 보여 주어 인물과 함께 바라봅니다."
+        },
+        {
+          "index": 4,
+          "text": "POV는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "인물이 바라본 뒤 안뜰, 위협 또는 바이저를 그 시선으로 경험하게 할 때 사용합니다. 대화를 이것만으로 모두 촬영하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 POV를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]가 눈높이에서 보는 장면, 뒷머리와 관찰자의 어깨 없음, 화면을 채울 시선 대상을 지정하세요. 누구의 시점인지 밝힙니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Point of View 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "High Angle"
+    },
+    {
+      "index": 8,
+      "alt": "Gravity 2013"
+    },
+    {
+      "index": 9,
+      "alt": "Point of View"
+    }
+  ]
+}

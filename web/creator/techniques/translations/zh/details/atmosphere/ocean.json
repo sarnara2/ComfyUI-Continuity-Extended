@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/ocean",
+  "sourceHtmlSha256": "52e5e51ed23ef3ced0b764412ca1b1c40b6db007141c09b1d5ebc0d0207dd18b",
+  "description": "Ocean 将海视为另一个演员：涌浪、地平线、盐雾光和不断起伏的地面与人物形成尺度对比；镜头位于空气、船体或岩石上，而非水下。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "防波堤、船和人都很渺小，地平线可能夺命。"
+        },
+        {
+          "index": 1,
+          "text": "涌浪有周期，逆光盐雾构成天气。"
+        },
+        {
+          "index": 2,
+          "text": "海本身是另一位演员，适合流放、工作、敬畏和船舷战争。"
+        },
+        {
+          "index": 3,
+          "text": "镜头离开水面应使用 Underwater；静湖作为摆拍背景也不属于此技法。"
+        },
+        {
+          "index": 4,
+          "text": "没有浪涌和尺度就不是海洋；浴缸、泳池和无风浪港口用途不同。"
+        },
+        {
+          "index": 5,
+          "text": "明确浪涌。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用足够广的画面展示尺度，拍摄有周期的真实涌浪、白浪或长浪。"
+        },
+        {
+          "index": 1,
+          "text": "逆光照亮水雾，以 Atmospheric Haze 让远处海水变浅。"
+        },
+        {
+          "index": 2,
+          "text": "除非故事聚焦船舷人物面部，否则让人或船渺小；镜头上的真实水珠可以保留，假丝绸般的水不行。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：ocean world of [Subject], swell, horizon, salt light, a person against water that does not care."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合海洋必须作用于人物或环境的渡海、灯塔岩石、战火防波堤及潜水员水面世界；不要当成平静时尚背景。"
+        },
+        {
+          "index": 1,
+          "text": "镜头潜入水中后应切换技法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Underwater 将镜头浸入水中；Atmospheric Haze 是海面上空的距离修饰。"
+        },
+        {
+          "index": 1,
+          "text": "Rain 可以拍打水面却不是涌浪；Ocean 的核心是水面重力、地平线和尺度。"
+        },
+        {
+          "index": 2,
+          "text": "湿街不是海。"
+        },
+        {
+          "index": 3,
+          "text": "Underwater\n离开空气。"
+        },
+        {
+          "index": 4,
+          "text": "Atmospheric Haze\n展示公里而非仅仅米。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Underwater"
+        },
+        {
+          "index": 2,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 3,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《碧海蓝天》将水面作为工作场所和诱惑；《灯塔》让人物面对无情的海与岩石。"
+        },
+        {
+          "index": 1,
+          "text": "《敦刻尔克》将防波堤、船体及涌浪拍成敌意建筑；表现重量与天气，不要套图库海景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是平静图库海景或干沙滩上出现水下焦散：没有浪、人物过大、水面如镜且无飞沫。"
+        },
+        {
+          "index": 1,
+          "text": "缩小人物、给海浪周期、逆光照盐雾，并保持真实地平线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Ocean 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "人物或船面对真实涌浪、地平线、盐雾和飞沫；海是参与行动的角色。"
+        },
+        {
+          "index": 2,
+          "text": "Ocean 与 Underwater 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Ocean 位于水面，拥有天空、浪涌与地平线；Underwater 将镜头浸入另一种介质。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Ocean？"
+        },
+        {
+          "index": 5,
+          "text": "海必须作用于人、船或岩石时；静湖、泳池和水下镜头不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Ocean 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定浪涌、地平线和尺度，例如：ocean world of [Subject], swell, horizon, salt light. 让波浪有周期并逆光照飞沫。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Ocean 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Underwater"
+    },
+    {
+      "index": 5,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 6,
+      "alt": "Rain"
+    },
+    {
+      "index": 7,
+      "alt": "Ocean"
+    }
+  ]
+}

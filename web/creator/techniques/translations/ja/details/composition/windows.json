@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/windows",
+  "sourceHtmlSha256": "92e1cd6345c31f3726294762fe1a18e1f4943e16a317cb4e59048a5e78f06732",
+  "description": "窓を主題として、建物の複数の開口部にそれぞれの生活を見せる構図です。一人の顔を囲む一つの戸口ではなく、複数の画面の格子を作ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜の外壁は他人の部屋を並べた写真集のようです。中庭は窓の劇場です。"
+        },
+        {
+          "index": 1,
+          "text": "料理する人、眠る人、争う人、空の台所など、窓ごとに空間の主が変わります。建物はカットしないモンタージュになります。"
+        },
+        {
+          "index": 2,
+          "text": "一つの出会いを囲む内枠だけが必要ならFrame within Frameが適しています。"
+        },
+        {
+          "index": 3,
+          "text": "他の窓に役割がなければ家を撮っただけです。室内から雨や街を見ることも、外から複数の窓を見ることもできます。"
+        },
+        {
+          "index": 4,
+          "text": "ガラスのどちら側にいるか、反射で別の世界を重ねるかを決めます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "中庭、集合住宅、オフィスの外壁など実際の格子を探します。望遠で窓を平面的に並べるか、室内から向かいの窓を見るなら広角を使います。"
+        },
+        {
+          "index": 1,
+          "text": "複数の室内が見える露出にするか、重要な一室以外を暗くします。プロンプト: Windows as the true subject around [Subject], stacked apertures, lives in rectangles, a building of frames."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "多くの人が建物を共有する場合や、一人の生活が多数の窓の一つである場合に。他の部屋が意味を持たない肖像の雨窓には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frameは通常一つの内枠です。Windowsは複数の開口部を並べます。"
+        },
+        {
+          "index": 1,
+          "text": "Screen in Screenは電子映像を入れ子にします。こちらは建築の窓です。"
+        },
+        {
+          "index": 2,
+          "text": "Voyeurは隠れて一つの窓を見ることがありますが、Windowsは公の外壁にも使えます。"
+        },
+        {
+          "index": 3,
+          "text": "Repetition and Patternは格子を数えます。Windowsでは各窓の内容が重要です。"
+        },
+        {
+          "index": 4,
+          "text": "Reflectionsは同じガラスに街を重ねられます。"
+        },
+        {
+          "index": 5,
+          "text": "Frame within Frame\n見られる、囲まれる人物を示す。"
+        },
+        {
+          "index": 6,
+          "text": "Screen in Screen\n誰かが誰かの映像を見る。"
+        },
+        {
+          "index": 7,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Screen in Screen"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rear Windowは中庭の窓を同時に進む短編の集合にします。The Hoursは窓を室内の生活と街の天候を分ける境界にします。"
+        },
+        {
+          "index": 1,
+          "text": "建物全体をカットせず編集のように見せます。単なる雨の窓ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雨の窓越しの一人の肖像や、一つの戸口だけでは複数の窓の構図になりません。"
+        },
+        {
+          "index": 1,
+          "text": "窓の格子を見せ、別の一室にもランプと空椅子だけでも生活の気配を与えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のWindowsとは？"
+        },
+        {
+          "index": 1,
+          "text": "複数の窓を主題にし、建物を生活の画面の格子として見せる構図です。一人が一つの窓にいても、他の窓にも意味があります。"
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frameとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frameは通常一つの内枠、Windowsは複数の開口部を並べます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "夜の集合住宅、オフィス、中庭、街区など、複数の生活を見せたいときに。一つの出会いだけなら不要です。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "複数の窓と生活を指定します。例: Windows as the true subject around [Subject], stacked apertures, lives in rectangles, a building of frames. 外壁や中庭、複数の明るい室内を明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "複数の窓を使った構図の例"
+    },
+    {
+      "index": 1,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Screen in Screen"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Windows"
+    }
+  ]
+}

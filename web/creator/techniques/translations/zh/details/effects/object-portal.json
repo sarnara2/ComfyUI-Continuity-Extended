@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/object-portal",
+  "sourceHtmlSha256": "a503665d285722d331a1a629da1a3b6c8c12ef09d37ad07f7ed27f5c75820d90",
+  "description": "Object Portal 将袋子、屏幕或门等道具视为通往另一空间的虫洞；物件本身承担空间转换。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "文件柜通往隧道，镜子变成走廊。"
+        },
+        {
+          "index": 1,
+          "text": "手机吞下身体；适合让空间通过观众已相信的道具跳转。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机仅穿墙且没有特殊物件，或墙只是光屏时不适合；镜头无视物质属于 Pass Through。"
+        },
+        {
+          "index": 3,
+          "text": "图像沿建筑表面移动则属于投影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把道具拍成有厚度、边缘和可抠像区域的真实物体，再将远处空间合成或投影进开口。"
+        },
+        {
+          "index": 1,
+          "text": "让边缘与内部产生视差，使洞口有深度；道具周围房间保持原世界。"
+        },
+        {
+          "index": 2,
+          "text": "手、边缘与接触阴影强化入口。提示词：object portal through the subject: a thing opening onto another space, a bag, a screen, a doorway that should not lead there."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合人物爬入道具并到达房间不可能容纳的空间；普通门上的泛光不需要此技法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pass Through 让摄影机穿过建筑或身体；Object Portal 需要道具作为入口。"
+        },
+        {
+          "index": 1,
+          "text": "投影将图像放在表面；Portal 在物件内部打开另一空间。"
+        },
+        {
+          "index": 2,
+          "text": "Pass Through\n切开建筑而非影片。"
+        },
+        {
+          "index": 3,
+          "text": "Lens Flare\n强光进入镜头。"
+        },
+        {
+          "index": 4,
+          "text": "Anamorphic Flare\n夜灯和车灯在镜头上留下光痕。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pass Through"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《成为约翰·马尔科维奇》让身体通过小门进入头脑；《黑客帝国》用镜子及其他道具连接世界。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴物件作为虫洞的语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是只有发光门口或穿墙：缺少有厚度的道具，或整个布景融化。"
+        },
+        {
+          "index": 1,
+          "text": "保持可辨物件、有视差的洞口和在边缘相接的两个空间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Object Portal 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "把袋子、屏幕或门等道具当作通往另一空间的虫洞，物件本身承担空间转换。"
+        },
+        {
+          "index": 2,
+          "text": "Object Portal 与 Pass Through 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Pass Through 让摄影机穿墙或身体；Object Portal 需要有边缘的具体物件，另一世界位于物件内部。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Object Portal？"
+        },
+        {
+          "index": 5,
+          "text": "人物或视线需通过道具进入另一空间时；仅穿过建筑不需要。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Object Portal 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Object portal through [Subject], a thing opening onto another space，指定道具、厚度和入口内空间，保持外部房间稳定。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Object Portal 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Pass Through"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Object Portal"
+    }
+  ]
+}

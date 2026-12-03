@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/dolly-zoom-out",
+  "sourceHtmlSha256": "808d1e69e2aa243b78bbc2ac7d0e4a908e8c14dc7e3a489a97bbc58bd7fd1293",
+  "description": "돌리 줌 아웃은 카메라가 뒤로 물러나는 동안 렌즈를 줌 인해 인물 크기는 유지하거나 천천히 줄이고 주변 공간은 늘어난 듯 표현한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "멀어지면서도 얼굴은 화면에 유지한다. 복도가 길어지고 방이 터널처럼 바뀌며 인물이 늘어난 공간에 남겨진 것처럼 보인다."
+        },
+        {
+          "index": 1,
+          "text": "카메라는 실제로 물러나지만 렌즈가 이를 상쇄해 인물이 단순히 점처럼 작아지지 않는다. 일반 Pull Out은 자연스럽게 인물이 작아진다."
+        },
+        {
+          "index": 2,
+          "text": "일반 줌 인은 고정된 위치에서 화면을 좁힌다. 이 복합 기법은 얼굴을 유지하면서 공간을 늘린다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "렌즈 축을 따라 돌리 아웃하면서 더 긴 초점 거리로 줌 인한다. 인물 크기가 유지되거나 천천히 줄어들도록 타이밍을 맞춘다. 후퇴하면서 망원 쪽으로 가기 때문에 배경이 압축되며 멀어지는 듯 변한다."
+        },
+        {
+          "index": 1,
+          "text": "프롬프트에 [Subject]를 향한 돌리 줌 아웃과 인물 크기의 유지 또는 완만한 감소, 늘어나는 방을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "얼굴은 유지한 채 인물에게서 멀어지고 공간을 늘리고 싶을 때 사용한다. 단순히 화면 위쪽 여백을 만드는 세련된 Pull Out으로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Zoom은 상위 개념이다. Pull Out은 자연스러운 원근으로 물러난다."
+        },
+        {
+          "index": 1,
+          "text": "Dolly Zoom In은 반대 렌즈 조작을 하면서 접근한다. 아웃은 Vertigo의 탑처럼 후퇴하며 깊이가 늘어나는 느낌이다."
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom\n발밑이 불안정하다는 깨달음을 표현한다. 한 번만 사용한다."
+        },
+        {
+          "index": 3,
+          "text": "Pull Out\n감정을 둘러싼 공간을 보여 준다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 바꾸지 않고 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Zoom"
+        },
+        {
+          "index": 2,
+          "alt": "Pull Out"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Poltergeist는 인물을 놓아주지 않는 후퇴처럼 복도를 늘린다. Goodfellas도 공간이 불안하게 느껴져야 할 때 이 복합 효과를 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "멀어지되 얼굴은 유지하고 방을 늘리는 원리에 주목한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "일반 Pull Out으로 잘못 표현될 수 있다. 인물만 작아지고 방의 원근이 자연스럽게 남는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "돌리 아웃과 줌 인을 함께 사용해 배경은 늘어나고 얼굴 크기는 유지되거나 천천히 줄어들게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Dolly Zoom Out이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라가 물러나면서 줌 인해 인물 크기는 유지되거나 천천히 줄고 배경은 늘어나는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom Out과 Pull Out의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Pull Out은 자연스러운 원근으로 물러나 인물이 작아집니다. Dolly Zoom Out은 줌 인으로 후퇴를 상쇄해 공간을 변형합니다."
+        },
+        {
+          "index": 4,
+          "text": "Dolly Zoom Out은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "얼굴을 화면에 유지하면서 인물에게서 멀어지고 공간을 늘릴 때 사용합니다. 단순한 화면 여백 조정에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Dolly Zoom Out을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "돌리 아웃과 줌 인을 함께 지정하세요. 예: Dolly zoom out on [Subject], the figure shrinking or holding while space yawns, a retreat that stretches the room."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Dolly Zoom Out 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Zoom"
+    },
+    {
+      "index": 5,
+      "alt": "Pull Out"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Dolly Zoom Out"
+    }
+  ]
+}

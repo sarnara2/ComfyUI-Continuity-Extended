@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/hip-level",
+  "sourceHtmlSha256": "df99343df7e04bd716a6cc23d03aee064bc788038d8b3fc8b13800e930c6a188",
+  "description": "Hip Level 将摄影机放在腰带或枪套高度，使手、步态和武器处于同一焦平面；通常保持水平地平线，强调由双手决定的动作。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "西部片使用这种高度，因为拔枪发生在腰间。面孔仍在画面上方，故事重点却是手指、腰带扣和手腕旁的衣摆。"
+        },
+        {
+          "index": 1,
+          "text": "人物抬头前就能感到紧张；犯罪片也用此高度表现交谈时可能拔出的枪。"
+        },
+        {
+          "index": 2,
+          "text": "它不是 Cowboy Shot：后者是大腿中部以上的景别，可从视平高度拍摄。除非镜头向上倾斜，否则也不是 Low Angle。"
+        },
+        {
+          "index": 3,
+          "text": "腰部高度可以保持水平，让枪套成为画面中线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将摄影机升降到站立成年人腰带高度，约 90 至 110 厘米，保持水平。"
+        },
+        {
+          "index": 1,
+          "text": "可略微仰视；典型 Hip Level 常穿过双手拍向对面人物。景深应容纳枪套和对面身体。"
+        },
+        {
+          "index": 2,
+          "text": "广角会拉长腿部，长焦则压缩对峙距离。提示词：hip-level camera, gunbelt height, hands and holster in the plane of focus."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合双手决定结果的时刻，如对峙、口袋里的武器或腰间传递钥匙：两人站立，腰带成线，手指靠近皮革枪套。"
+        },
+        {
+          "index": 1,
+          "text": "如果只有面孔是重点，应升至 Shoulder Level 或 Eye Level。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cowboy Shot 是大腿中部的裁切景别；Hip Level 是镜头高度。Ground Level 贴近地面，更强调靴子。"
+        },
+        {
+          "index": 1,
+          "text": "Low Angle 向上倾斜以制造纪念碑感；Shoulder Level 更接近面部，像同行者。"
+        },
+        {
+          "index": 2,
+          "text": "Eye Level 不强调腰带。"
+        },
+        {
+          "index": 3,
+          "text": "Cowboy Shot\n展示双手、武器或站姿，不必拍全身。"
+        },
+        {
+          "index": 4,
+          "text": "Ground Level\n从地面开始。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n平视是自然基准；除非有意，否则不要俯仰。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cowboy Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Ground Level"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《黄金三镖客》在对峙时将枪套与双手保持在镜头线上；《老无所依》使用腰带和口袋高度，让枪械与面孔同样重要。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴双手所在高度，不复制沙漠。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是向上倾斜的 Low Angle，或站立视平高度拍 Cowboy Shot：看到鼻孔与天花板，或从胸部以上拍摄大腿裁切。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：摄影机位于腰带，穿过双手取景，地平线水平。只有靴子清晰则过低，接近 Ground Level。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Hip Level 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机位于腰带或枪套高度，双手、步态和武器处于焦平面，面孔仍在画面上方。"
+        },
+        {
+          "index": 2,
+          "text": "Hip Level 与 Cowboy Shot 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Hip Level 指腰带处的摄影机高度；Cowboy Shot 指大腿中部以上的景别。二者可以组合，但 Cowboy Shot 也可从视平拍摄。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Hip Level？"
+        },
+        {
+          "index": 5,
+          "text": "当双手和可能的拔枪是重点时使用；不适合坐着交谈或面孔必须填满画面的情节。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Hip Level 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Hip-level camera on [Subject], gunbelt height, hands and holster in the plane of focus, horizon through the hands, not a low-angle tilt."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Hip Level 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Cowboy Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Ground Level"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "Hip Level"
+    }
+  ]
+}

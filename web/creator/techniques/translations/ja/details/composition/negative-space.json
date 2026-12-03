@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/negative-space",
+  "sourceHtmlSha256": "1dcc662509e1ebffd883a588bbbb082acaef9528f886612c26f0449b730c862d",
+  "description": "Negative Spaceは被写体の周囲や横に大きく比較的空いた領域を残し、不在を一つの重みとして使う構図です。空、壁、雪、海など、その空白は世界の一部として残ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "孤独、恐怖、待つ時間には空間が必要です。"
+        },
+        {
+          "index": 1,
+          "text": "大きな建築の下の顔、砂漠の小さな人物、空の壁を相手にする女性など、空白がもう一人の登場人物になります。物語上の要素で混み合う場面には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "空の壁が単なる照明不足なら意味のある空白ではありません。空であるだけでは十分ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "不均衡な構図やShort Sidingは関連しますが同義ではありません。頭上、視線の横、小さな人物の周囲など、さまざまな方向に空白を置けます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画を広げる前に空白が何を意味するか決め、視線、Headroom、背景の細部を制御します。"
+        },
+        {
+          "index": 1,
+          "text": "長いレンズで小さな人物を単純な背景に分離するか、広角で実際に広い空間を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "自動的に均衡を取り直さず、天候の質感が必要なら絞り、色面に溶かしたいなら開きます。"
+        },
+        {
+          "index": 3,
+          "text": "プロンプト例：[Subject]の周囲に広いNegative Space、小さな人物、不在を重みとして使うアントニオーニ風の空虚。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空の下の人物、天井の下の顔、淡い壁の端の身体など、孤立、待機、土地が人物より大きな意味を持つときに使います。単なる背景と意図して世界を消すVoidを混同せず、不均衡が目的なら自動補正しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Extreme Long Shotはこの空間を作ることの多いサイズですが、Negative Spaceは接写の顔を天井の下に押し込むこともできます。"
+        },
+        {
+          "index": 1,
+          "text": "Short Sidingは視線の前の余白を奪います。Negative Spaceはどの方向にも置けます。"
+        },
+        {
+          "index": 2,
+          "text": "Voidはセットを消し、Negative Spaceは世界の一部を残します。"
+        },
+        {
+          "index": 3,
+          "text": "Clean Frameは被写体を小さくせず画面の端を整理します。Headroomは垂直方向の余白です。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Long Shot\n規模そのものを感情として見せます。"
+        },
+        {
+          "index": 5,
+          "text": "Short Siding\n人物の前の余白を奪います。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Short Siding"
+        },
+        {
+          "index": 2,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『イーダ』は建築と空の広い面の下に顔を低く置きます。『情事』は島や空の海岸を探す人物より大きく見せます。"
+        },
+        {
+          "index": 1,
+          "text": "『her／世界でひとつの彼女』は淡い室内と街の空気を小さな身体の相手にします。"
+        },
+        {
+          "index": 2,
+          "text": "『ターナー、光に愛を求めて』は人物を天候の下に置きます。『ノーカントリー』は風景を慰めのない存在にします。"
+        },
+        {
+          "index": 3,
+          "text": "砂漠の素材をコピーせず、不在の表現を参考にします。"
+        },
+        {
+          "index": 4,
+          "text": "Ida 2013\n建築と空の広い領域の下に顔を低く置きます。"
+        },
+        {
+          "index": 5,
+          "text": "Mr. Turner 2014\n人物を広い空間や大気の下に置きます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Ida 2013"
+        },
+        {
+          "index": 1,
+          "alt": "Mr. Turner 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは背景が混み合ったExtreme Long Shotです。小さな人物に対し、細部が視線を奪うことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "空いた領域を単純にするか、雑然さ自体をArchitextureとして意図的に使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるNegative Spaceとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体の周囲や横の大きな空白でありながら、空、壁、雪、海など世界の一部として読める領域です。空白自体に重みを与えます。"
+        },
+        {
+          "index": 2,
+          "text": "Negative SpaceとVoidの違い"
+        },
+        {
+          "index": 3,
+          "text": "Negative Spaceは場所の中の空白です。Voidは場所を消し、人物を黒、白、何もない場所に置きます。どちらも孤立を示せますが、前者には場所が残ります。"
+        },
+        {
+          "index": 4,
+          "text": "Negative Spaceはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "孤立、待機、人に無関心な土地など、不在自体を働かせたいときです。照明や装飾を忘れた壁としてではなく、場面の圧力に結び付けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でNegative Spaceを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "人物の位置と空白を明記します。例：[Subject]の周囲に広いNegative Space、小さな人物、不在を重みとして使う。画面の下や端など位置を指定し、空白に余計な小道具を置きません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Negative Spaceの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Short Siding"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Ida 2013"
+    },
+    {
+      "index": 7,
+      "alt": "Mr. Turner 2014"
+    },
+    {
+      "index": 8,
+      "alt": "Negative Space"
+    }
+  ]
+}

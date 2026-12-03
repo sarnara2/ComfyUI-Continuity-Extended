@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/follow",
+  "sourceHtmlSha256": "80db4dc489333b72432f44f10edae49f3b76d86f5235cdfff991711eb6c12f2d",
+  "description": "Follow Shot 通常从后方以固定距离跟随移动主体，后脑成为前景、前方空间逐渐展开，使追逐或进入房间具有亲历感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观众被带着同行，而不是从侧面观看；门口像对跟踪者或守护者一样逐渐显露。"
+        },
+        {
+          "index": 1,
+          "text": "脸部被隐藏，距离和高度可使效果显得亲密或具有掠食性；需要看清对话双方脸部或摄影机固定在胸前反拍时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "从后方跟随与身体固定相机是不同选择。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "以固定相对距离沿主体路线移动；可使用 Steadicam、云台或手持，关键是后方机位而非背心。"
+        },
+        {
+          "index": 1,
+          "text": "保持头部为稳定前景。提示词：follow shot behind the subject, camera trailing at a fixed offset, back of the head as foreground, the world opening ahead."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合追逐、萦绕不去的跟随感或陪伴进入房间，例如从后面跟随骑三轮车的孩子通过不断转弯的走廊。"
+        },
+        {
+          "index": 1,
+          "text": "需要看清双方眼神的双人对话不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tracking Shot 常从侧面展示完整身体动作；Steadicam 是跟随常用的支撑。"
+        },
+        {
+          "index": 1,
+          "text": "SnorriCam 固定在表演者身上并朝向其脸，脸被固定而世界晃动；Follow 从后方看背影。"
+        },
+        {
+          "index": 2,
+          "text": "Tracking Shot\n陪伴行走者。"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n穿过建筑的长连接运动。"
+        },
+        {
+          "index": 4,
+          "text": "SnorriCam\n让观众困在无法逃离的身体视角中。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "SnorriCam"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《闪灵》从后方跟随丹尼，走廊转角随着他前进而出现；《遁入虚无》以尾随和漂浮表达死后视角。"
+        },
+        {
+          "index": 1,
+          "text": "《好家伙》的 Copa 入场从跟随发展成进入社交场域；借鉴路径语法，不必复制酒店。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是侧向 Tracking Shot 或 SnorriCam；迹象是完整侧脸，或脸被固定而世界滑动。"
+        },
+        {
+          "index": 1,
+          "text": "从后方保持固定距离，头部作为前景，空间在前方展开。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Follow Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机通常从后方沿移动者路径跟随，使观众与人物一起进入空间。"
+        },
+        {
+          "index": 2,
+          "text": "Follow Shot 与 Tracking Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Tracking 是广义的跟随移动，常从侧面拍摄；Follow 指尾随机位，后脑在前、世界在前方。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Follow Shot？"
+        },
+        {
+          "index": 5,
+          "text": "希望从后方体验追逐或进入时；需要看清对话双方脸部时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Follow Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 camera follows behind [Subject], fixed offset, back of the head in foreground, matching movement，禁止侧向跟拍和胸前反拍相机。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Follow Shot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 9,
+      "alt": "Follow Shot"
+    }
+  ]
+}

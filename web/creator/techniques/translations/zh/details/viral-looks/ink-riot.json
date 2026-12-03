@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/ink-riot",
+  "sourceHtmlSha256": "dd30f7d462dabb6566629dff64c3216f261f37241cf340c4ad51713b3e06fbc5",
+  "description": "Ink Riot 让液态书法墨色在仍具摄影感的主体周围绽放、滴落和飞溅，人物面孔仍需可辨。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面像一张反抗的纸，但人物保持稳定。"
+        },
+        {
+          "index": 1,
+          "text": "墨水承担冲击：脸颊旁绽开、遮住房门或黑潮尚未抵达眼睛；适合片头、音乐和内心混乱的人物。"
+        },
+        {
+          "index": 2,
+          "text": "需要地理、视线或干净插入的程序性犯罪覆盖不适合，除非用于片头。"
+        },
+        {
+          "index": 3,
+          "text": "脸完全淹没时只是颜料素材循环，不再是场景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定机位或微小手持，不追逐每次飞溅；眼平 35 至 50mm，主体清晰。"
+        },
+        {
+          "index": 1,
+          "text": "用钠灯、窗或实景灯照亮真实身体，使其有阴影；将墨水描述为绽放、滴落并占据空气的物质。"
+        },
+        {
+          "index": 2,
+          "text": "限制为一组配色，保持眼睛清楚。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Ink riot around [Subject], black and color blooming in liquid, calligraphy as explosion, a page that fights."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合片头卡、崩溃或让房间溢出的音乐静帧；需要对白切换的双人镜头不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Collage 是干燥剪纸与边缘，不是液体；Mixed Media 叠加不同素材及技法。"
+        },
+        {
+          "index": 1,
+          "text": "Akrill 是附着世界的厚颜料；Ink Riot 是摄影脸部周围空气中的液态书法。"
+        },
+        {
+          "index": 2,
+          "text": "Collage\n叠加多个图像。"
+        },
+        {
+          "index": 3,
+          "text": "Mixed Media\n没有单一媒介占据全部真实。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Collage"
+        },
+        {
+          "index": 1,
+          "alt": "Mixed Media"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "张艺谋《英雄》用水中墨色作为人物周围的天气；《罪恶之城》片头让墨成为世界。"
+        },
+        {
+          "index": 1,
+          "text": "画面应显得湿润，借鉴液体规律。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主体被淹没，或同时添加 Comic 半色调与油画；眼睛消失或媒介混杂是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "只用一组墨色、摄影感面孔、固定机位和空气中的墨水。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Ink Riot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "墨色像天气一样在摄影主体周围绽放、滴落的图形外观，摄影机与面孔仍需可辨。"
+        },
+        {
+          "index": 2,
+          "text": "Ink Riot 与 Collage 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Collage 是有干燥边缘的剪贴片；Ink Riot 是空气中的液体墨色。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Ink Riot？"
+        },
+        {
+          "index": 5,
+          "text": "片头、音乐或人物内心向外溢出时；需要干净视线和程序性覆盖时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Ink Riot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定人物、固定机位和主光，再写 Ink riot around [Subject], black and color blooming in liquid, calligraphy as explosion, a page that fights；保留眼睛和一组墨色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Ink Riot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Collage"
+    },
+    {
+      "index": 4,
+      "alt": "Mixed Media"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Ink Riot"
+    }
+  ]
+}

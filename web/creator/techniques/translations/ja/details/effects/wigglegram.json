@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/wigglegram",
+  "sourceHtmlSha256": "a953d003427e57d533fe613c532f81681060be0bf01db3ac8963eb76a760ce2b",
+  "description": "数センチ離れた二〜三の視点の画像を短く往復させ、立体感を小刻みな揺れとして見せる表現です。連続したカメラ移動ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "安価なレンチキュラーポストカードのように写真が動き、被写体はほぼ静止しています。"
+        },
+        {
+          "index": 1,
+          "text": "部屋が二つの目の視点の間で揺れます。移動せず立体感を持つGIFに使います。"
+        },
+        {
+          "index": 2,
+          "text": "実際の追跡撮影やカメラの手ぶれとは異なります。層が連続的にずれるなら移動によるParallaxです。"
+        },
+        {
+          "index": 3,
+          "text": "同じ視点だけが揺れるならWiggleやStutterです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "同じ高さとレンズで数センチ離れた二〜三枚を撮り、A-B-Aと切り替えます。"
+        },
+        {
+          "index": 1,
+          "text": "前景は背景より大きくずれます。パンによる動きぼけは使いません。"
+        },
+        {
+          "index": 2,
+          "text": "照明は揃え、位置だけを変えます。被写体の二〜三枚が揺れる立体的な画像を指定します。"
+        },
+        {
+          "index": 3,
+          "text": "動画では二つの視点の短い往復にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肖像、商品、立体的な冗談など、レンチキュラーや立体GIFの感覚に。部屋を通る実際のドリーの代わりには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Parallaxはカメラの移動で層が連続的にずれ、Wigglegramは二つの固定視点を往復します。"
+        },
+        {
+          "index": 1,
+          "text": "Stutter / Stop-Stutterは一つの映像の時間的な反復、Wiggleは支持部の小さな揺れです。"
+        },
+        {
+          "index": 2,
+          "text": "Parallax\n世界に層があることを示す。"
+        },
+        {
+          "index": 3,
+          "text": "Stutter / Stop-Stutter\n意識が飛ぶ。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Parallax"
+        },
+        {
+          "index": 2,
+          "alt": "Stutter / Stop-Stutter"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンチキュラー写真や立体GIF、初期のウェブ画像などで知られる表現です。映画もその小刻みな立体感を借ります。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず二つの目の文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手ぶれや小さなDolly Inとは異なります。動きぼけや連続した経路は違います。"
+        },
+        {
+          "index": 1,
+          "text": "数センチ離れた鮮明な二枚を交互に見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のWigglegramとは？"
+        },
+        {
+          "index": 1,
+          "text": "少し異なる二〜三の視点を往復させ、視差を小刻みな立体感として見せる画像です。"
+        },
+        {
+          "index": 2,
+          "text": "Parallaxとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Parallaxは移動による連続的な層のずれ、Wigglegramは固定された二つの立体視点の短い往復です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "レンチキュラーポストカードや立体GIFのような感覚が必要な場合に。実際の追跡撮影には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Wigglegram of [Subject], two or three frames rocking, a cheap stereo shiver. 被写体を静止させ、二つの視点の距離を小さくします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ウィグルグラムの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Parallax"
+    },
+    {
+      "index": 5,
+      "alt": "Stutter / Stop-Stutter"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Wigglegram"
+    }
+  ]
+}

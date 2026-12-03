@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/cyclope",
+  "sourceHtmlSha256": "056ff7cb471bf7933fbe1dc007811b9ba92cec5c0d0aab67e5690a7b775d826d",
+  "description": "Cyclope 是一只巨大虹膜的观看视角：极近的鱼眼像怪物的单眼，镜头本身就是生物。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "机器在凝视，灯塔在凝视。"
+        },
+        {
+          "index": 1,
+          "text": "神明在凝视；畸变就是角色的一部分。"
+        },
+        {
+          "index": 2,
+          "text": "主体逼近，边缘向外弯曲，一点眼神光让孔洞像器官。不适合美化特写，也不适合手入镜的人类第一人称视角。"
+        },
+        {
+          "index": 3,
+          "text": "如果只需要极广角空间，使用 Fisheye；如果有身体拥有摄影机，则是 First-Person。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "要求极端鱼眼或圆形虹膜遮罩，让主体接近镜头，使鼻子或机器填满孔洞。"
+        },
+        {
+          "index": 1,
+          "text": "边缘呈桶形畸变，保留一点眼神光。"
+        },
+        {
+          "index": 2,
+          "text": "除非生物本身歪斜，否则不要加入荷兰角；摄影机就是眼睛。"
+        },
+        {
+          "index": 3,
+          "text": "机位由生物高度决定，通常略高或正面。提示为一只巨大的虹膜、怪物鱼眼和一个正在观看的孔洞。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合监控、怪物、类似 HAL 的机器或非人凝视；不适合需要美化人物的肖像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fisheye 只是光学鱼眼与桶形世界；Cyclope 把这种镜头作为单个器官。"
+        },
+        {
+          "index": 1,
+          "text": "First-Person 暗示人的身体、手和呼吸；Cyclope 是一个观看的孔洞。"
+        },
+        {
+          "index": 2,
+          "text": "Fisheye\n让心智扭曲，或让空间呈穹顶。"
+        },
+        {
+          "index": 3,
+          "text": "First-Person\n观众就是角色。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fisheye"
+        },
+        {
+          "index": 2,
+          "alt": "First-Person"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《2001太空漫游》的 HAL 以红色虹膜观看；《灯塔》把凝视变成令人目眩的器官。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴单眼的视觉语言，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用只是轻微广角特写：鼻子正常，房间仍呈矩形。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：极近主体如山、房间如球，只保留一只虹膜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cyclope 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一只巨大虹膜的凝视，以鱼眼表现怪物之眼；摄影机是极近的单孔，畸变构成角色。"
+        },
+        {
+          "index": 2,
+          "text": "Cyclope 与 Fisheye 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Fisheye 是造成桶形畸变的镜头；Cyclope 把畸变作为生物或机器眼睛，通常具有圆形孔洞和眼神光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Cyclope？"
+        },
+        {
+          "index": 5,
+          "text": "适合监控、怪物或机器的非人凝视，不适合美化特写或带手的人类第一视角。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cyclope 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Cyclope view of [Subject], a single giant iris, fisheye as a monster eye, one hole looking. 要求桶形畸变、眼神光和一只眼睛。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Cyclope 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Fisheye"
+    },
+    {
+      "index": 5,
+      "alt": "First-Person"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Cyclope"
+    }
+  ]
+}

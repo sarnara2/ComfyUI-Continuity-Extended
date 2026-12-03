@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/bullet-time",
+  "sourceHtmlSha256": "f052ec04bb57a3f84c950a4d858fc3b609e5d10347c62e1f6c928d5bc76dfadd",
+  "description": "動作を停止または極端に遅くしながら、その周囲を視点が移動する技法です。カメラと被写体の時間を分け、瞬間を空間として見せます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一瞬の決断を建築のように観察し、出来事の中の人物には不可能な視点を観客に与えます。"
+        },
+        {
+          "index": 1,
+          "text": "破片、雨、コートが止まる周囲を通常一つの弧で移動します。"
+        },
+        {
+          "index": 2,
+          "text": "食事、詩的な歩行、固定カメラの衝撃観察には不向きです。カメラも固定するならFrozen in MotionやFreeze Frameです。"
+        },
+        {
+          "index": 3,
+          "text": "人物が遅く動きカメラが固定ならSlow Motionです。別の目的がなければ周回にズームを重ねません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "同期または時間差のある複数カメラと補間、または制御された3D空間を使います。視点が変わる間、人物の形を停止またはほぼ停止させます。"
+        },
+        {
+          "index": 1,
+          "text": "粒子を数えられる状態で保ち、周回中の形の整合を保ちます。プロンプト: Bullet time around [Subject], the moment frozen while the camera orbits, a slice of time as a sculpture."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "銃撃の中の回避、跳躍、衝撃を周囲から観察したい場合に。手ぶれのスローモーションの同義語にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Motionは動作を遅くしますが、停止した瞬間の周囲を視点が移動する必要はありません。360-Degree Orbitは通常の時間を回ります。"
+        },
+        {
+          "index": 1,
+          "text": "Freeze Frameはカメラも止め、Frozen in Motionは停止した世界で選んだ人物が動けます。"
+        },
+        {
+          "index": 2,
+          "text": "Bullet Timeは出来事をほぼ止め、その周囲をカメラが移動します。"
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n人物の周囲を回る。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Fast Motion\n実時間では収まらない動き。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 2,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Fast Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Matrixの屋上でNeoが銃撃を避ける場面は複数カメラによる代表例です。Wantedは弾道を空間として見せます。"
+        },
+        {
+          "index": 1,
+          "text": "商標ではなく身体の時間とカメラの時間の分離を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "The Matrix 1999\n屋上でNeoが銃撃を避ける。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Matrix 1999"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手持ちのSlow Motionや視差のないFreeze Frameとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "人物をほぼ止め、指定した弧でカメラを回し、破片と影の整合を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のBullet Timeとは？"
+        },
+        {
+          "index": 1,
+          "text": "出来事を停止または極端に遅くし、その周囲を視点が移動する技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Motionとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motionは動作を引き伸ばし、Bullet Timeは動作をほぼ止めてカメラを回します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "回避、跳躍、衝撃など一瞬を空間として観察したい場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "被写体の周囲の時間が止まる中でカメラが周回し、破片と形が固定されるよう指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "バレットタイムの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 5,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 9,
+      "alt": "The Matrix 1999"
+    },
+    {
+      "index": 10,
+      "alt": "Bullet Time"
+    }
+  ]
+}

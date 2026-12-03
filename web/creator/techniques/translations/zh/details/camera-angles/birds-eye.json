@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/birds-eye",
+  "sourceHtmlSha256": "d02e49094dda4a86c5c3d6a954c9ff896c8c705d2d4edd4db52e09412e90b565",
+  "description": "Bird’s-Eye 从很高处陡峭或垂直俯视，让人和家具变成地图；关键是高度，生活像从空中观看的棋盘或仪式。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "身体从高处看像棋子，流动、分组和庭院或桌子的形状成为重点。"
+        },
+        {
+          "index": 1,
+          "text": "它把打斗、晚餐或街道变成参与者看不到的图案；与近距离 Overhead Top-Down 不同，这里仍能感觉到高度和落差。"
+        },
+        {
+          "index": 2,
+          "text": "需要面孔、对白或仅表现房间里人物渺小时不适合；后者常可用阳台 High Angle。"
+        },
+        {
+          "index": 3,
+          "text": "如果模型飞行并游览，便从静态视点变成无人机运动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把摄影机放在行动上方很高处，向下倾斜约 70 至 90 度，可用大厅顶角、摇臂、屋顶或高栅格。"
+        },
+        {
+          "index": 1,
+          "text": "人体透视缩短，头肩像圆盘；坐姿群像应避免多余肢体。"
+        },
+        {
+          "index": 2,
+          "text": "顶光会压平画面，掠射主光则在地板上画出阴影。提示词：bird’s-eye straight down from a great height, floor as a map, no extra limbs."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "群体生活需要像棋盘或仪式时使用，例如从天花板看一个人和桌上盘子、手的关系。"
+        },
+        {
+          "index": 1,
+          "text": "故事仍聚焦人物时不要当作观光飞越。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "High Angle 斜向俯视，脸仍可辨；Overhead Top-Down 是常较近的 90 度俯拍平铺或房间平面。"
+        },
+        {
+          "index": 1,
+          "text": "Crane Over 是可到达鸟瞰的路径；Aerial 和 FPV Drone 加入飞行，而鸟瞰可以固定。"
+        },
+        {
+          "index": 2,
+          "text": "Overhead Top-Down\n桌子、犯罪现场或舞蹈队形。"
+        },
+        {
+          "index": 3,
+          "text": "High Angle\n脆弱、监视或房间地图。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Overhead Top-Down"
+        },
+        {
+          "index": 2,
+          "alt": "High Angle"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《布达佩斯大饭店》使用陡峭俯视，让酒店、桌面和仪式成为设计图；《梦之安魂曲》让公寓和身体变成习惯图案。"
+        },
+        {
+          "index": 1,
+          "text": "借用高度和地图感，不要复制大厅。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是高度不足的 High Angle，或太近而像商品摄影的 Overhead Top-Down；小梯子上仍可辨的站姿肖像或无落差桌面是信号。"
+        },
+        {
+          "index": 1,
+          "text": "将摄影机升高并陡峭俯视，缩短人体透视，让地板成为地形；坐姿群体避免多余手臂。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Bird’s-Eye 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从很高处陡峭或垂直向下看，让人物和家具像地图，关键是高度。"
+        },
+        {
+          "index": 2,
+          "text": "Bird’s-Eye 与 Overhead 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Bird’s-Eye 强调高度和地点地图；Overhead Top-Down 为 90 度且通常更近，例如桌面或舞蹈平面。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Bird’s-Eye？"
+        },
+        {
+          "index": 5,
+          "text": "分组、仪式或流动比某张脸更重要时；对白或桌面商品不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Bird’s-Eye 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Bird’s-eye view straight down on [Subject] from a great height, floor as a map, bodies foreshortened, no extra limbs. 明确不是高角度肖像或桌面平铺。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Bird's-Eye View 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Overhead Top-Down"
+    },
+    {
+      "index": 5,
+      "alt": "High Angle"
+    },
+    {
+      "index": 7,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 8,
+      "alt": "Bird's-Eye View"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/haze",
+  "sourceHtmlSha256": "22ae88d7b89b4b88806e9e32249eed0caee91ed1b3de92afd351a44bb816d962",
+  "description": "Atmospheric Haze 是长距离空气散射：远平面变浅且常偏冷，使数公里空气成为纵深线索；颗粒太小无法分辨，应以层叠山脊而非近灯光球表现。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "城堡比骑手更浅，下一座悬崖更浅。"
+        },
+        {
+          "index": 1,
+          "text": "展示公里而非几米；纵深是天气，不是演员脚边的第二台雾机。"
+        },
+        {
+          "index": 2,
+          "text": "适合需要向远处延伸的沙漠、城市、海洋或广景；五米外人物应消失时用 Fog，室内需要可用手切开的光束时用 Volumetric Light。"
+        },
+        {
+          "index": 3,
+          "text": "Haze 是大气透视而非近处雾幕；前景乳白意味着雾化了镜头，而非远处。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "近景保持相对干净，让连续远平面亮度上升、反差下降，常偏向天空颜色。"
+        },
+        {
+          "index": 1,
+          "text": "灰尘、湿度或污染可真实存在；调色也可模拟大气透视，但必须符合物理。硬太阳穿过薄霾会变成圆盘。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：atmospheric haze stacking distance around [Subject], aerial perspective, far planes paler, depth as weather."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合山脊、天际线、山谷或大城市网格；不要用它在走廊隐藏怪物。"
+        },
+        {
+          "index": 1,
+          "text": "惊吓发生在房间里时，用 Fog、Smoke 或黑暗。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mist 是人物尺度的局部层状湿气；Fog 浓且近。"
+        },
+        {
+          "index": 1,
+          "text": "Volumetric Light 是颗粒显现的光束，常在室内；Dust and Sand 是风驱沙砾，也会冲击近景。"
+        },
+        {
+          "index": 2,
+          "text": "Haze 保持主体清晰，让世界向后退。"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light\n不仅拍主体，也要拍空气。"
+        },
+        {
+          "index": 4,
+          "text": "Mist\n比雾更柔和的神秘感，偏抒情。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 1,
+          "alt": "Mist"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《阿拉伯的劳伦斯》让沙漠远处变浅，直到军队像天气；《银翼杀手 2049》叠加橙色与浅色平面，使城市呈现公里尺度。"
+        },
+        {
+          "index": 1,
+          "text": "使用逐层变浅的山脊，不要雾化近景特写。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是演员身上的 Fog，或所有层面同样低反差的调色：面孔乳白，或远处城堡与马同样清晰。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：近清远浅、多层距离、颗粒小到无法分辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Atmospheric Haze 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "长距离空气散射，使远处层面变浅、反差降低，近主体仍可辨，让公里尺度可见。"
+        },
+        {
+          "index": 2,
+          "text": "Atmospheric Haze 与 Mist 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Mist 是步行距离内常带湿气的局部薄幕；Haze 是数公里的大气透视。Mist 可打湿外套，Haze 让山脉变浅。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Atmospheric Haze？"
+        },
+        {
+          "index": 5,
+          "text": "广景需要向远处延伸时，如沙漠、城市、海洋或山谷；不要用于在房间中隐藏人物。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Atmospheric Haze 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "保持主体清晰、远处变浅。例如：atmospheric haze stacking distance around [Subject], far planes paler. 指定连续山脊或城市街区，不要镜头前浓雾。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Atmospheric Haze 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 2,
+      "alt": "Mist"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Atmospheric Haze"
+    }
+  ]
+}

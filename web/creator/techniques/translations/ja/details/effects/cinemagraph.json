@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/cinemagraph",
+  "sourceHtmlSha256": "7669a4596667db39471b3595fcf136f446ca8f08debefe8f1f82bc3a8f5c560f",
+  "description": "静止写真の一部分だけがループして動き、残りは静止する表現です。全体の静止画や、ショット全体のループとは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "静止した写真の中でやかんの蒸気だけが動き、コートは止まっています。"
+        },
+        {
+          "index": 1,
+          "text": "窓の雨だけが動くなど、マスクした一領域に時間を残します。"
+        },
+        {
+          "index": 2,
+          "text": "残りは静止画です。広告や生きたポスター、記憶の中の一つの動きに使います。"
+        },
+        {
+          "index": 3,
+          "text": "動く部分は自然に循環できる必要があります。場面全体が動く場合やすべてが止まるFreeze Frameとは異なります。"
+        },
+        {
+          "index": 4,
+          "text": "すべての要素が循環するならショット全体のループです。全体を往復させるBoomerangも別の技法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを固定し、蒸気、雨、明滅など循環可能な一つの動きを選びます。"
+        },
+        {
+          "index": 1,
+          "text": "その領域をマスクして残りを一枚のフレームで固定し、継ぎ目が見えないよう動く部分をループします。プロンプト: almost a still, only one named element loops, locked camera, no other motion."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雨の窓の人物を静止させ、雨と一本の蒸気だけを循環させます。瞬き、カーテン、ネオンを同時に動かしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Freeze Frameはすべてを止め、Infinite Loopはショット全体を繰り返します。"
+        },
+        {
+          "index": 1,
+          "text": "Boomerangは動作全体を往復させます。Cinemagraphは大部分を止め、一部分だけをループします。"
+        },
+        {
+          "index": 2,
+          "text": "Time-Lapseは世界全体を段階的に進めます。"
+        },
+        {
+          "index": 3,
+          "text": "Infinite Loop\n進行しない持続。"
+        },
+        {
+          "index": 4,
+          "text": "Freeze Frame\n終わり、冗談、証拠。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Infinite Loop"
+        },
+        {
+          "index": 2,
+          "alt": "Freeze Frame"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Jamie BeckとKevin Burgのファッション写真や広告で知られる形式です。静止画の中の一つの動きを使います。"
+        },
+        {
+          "index": 1,
+          "text": "La Jeteeは静止画と動きの関連例ですが、Cinemagraphのループではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Freeze Frame、ショット全体のループ、通常の動画とは異なります。複数の動き、見える継ぎ目、動きのない完全な静止が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "一つのマスク領域を滑らかにループし、残りを一枚の静止画にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCinemagraphとは？"
+        },
+        {
+          "index": 1,
+          "text": "一つの部分だけがループし、残りが静止した画像です。写真と動画の中間にあります。"
+        },
+        {
+          "index": 2,
+          "text": "Freeze Frameとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Freeze Frameはすべてを止め、Cinemagraphはほぼすべてを止めつつ一つの動きを保ちます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "蒸気、雨、明滅など一つの動きを静止画に残したい場合に。全体が動く必要がある場合や何も動かない場合には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "ほぼ静止、固定カメラ、一つのループする要素を指定し、追加の動きや見える継ぎ目を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "シネマグラフの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Infinite Loop"
+    },
+    {
+      "index": 5,
+      "alt": "Freeze Frame"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Cinemagraph"
+    }
+  ]
+}

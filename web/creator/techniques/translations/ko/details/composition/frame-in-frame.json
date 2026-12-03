@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/frame-in-frame",
+  "sourceHtmlSha256": "7ee618d62d409fe1f89b46c7e119cab311116da991a6d4599f469c2581a1fc1e",
+  "description": "프레임 속 프레임은 문, 창문, 아치, 거울 또는 틈처럼 화면 안의 두 번째 경계로 피사체를 감싼다. 내부 경계를 넘는 행동은 장식이 아니라 장면의 중요한 순간이 된다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "누군가 감시당하거나 갇히거나 그림처럼 보인다. 내부 프레임이 화면 속 화면에 누가 들어갈 수 있는지 결정한다."
+        },
+        {
+          "index": 1,
+          "text": "문간의 사람은 문틀 어느 쪽에 관객이 서느냐에 따라 집으로 돌아오거나 밖에 갇힌다. 중앙 인물 뒤의 예쁜 아치만 필요하다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "누구도 그 입구를 드나들 수 없다면 장식물을 붙인 것에 가깝다. 더티 프레임은 바깥 가장자리를 가린다."
+        },
+        {
+          "index": 3,
+          "text": "프레임 속 프레임은 내부에 명확한 경계를 만든다. 더티한 바깥 화면과 선명한 문을 함께 쓸 수 있다."
+        },
+        {
+          "index": 4,
+          "text": "어느 경계가 피사체를 차지하는지 결정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "두 개의 사각형을 구성한다. 내부 입구의 양옆, 위쪽과 가능하면 문턱이 읽히도록 카메라를 둔다."
+        },
+        {
+          "index": 1,
+          "text": "따뜻한 실내와 차가운 실외 또는 그 반대처럼 두 공간의 노출을 조절한다. 약 32~40mm의 적당한 광각은 두 경계를 함께 보여 준다."
+        },
+        {
+          "index": 2,
+          "text": "내부 프레임이 바깥 화면을 삼키면 단순히 다시 자른 것이다. [Subject] 주위에 문, 창, 거울 또는 아치를 두 번째 경계로 둔다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "도착, 작별, 복도에서의 만남 또는 건물이 사람을 그림처럼 담을 때 사용한다. 인물상 뒤에 무작위 예쁜 아치를 두는 데 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frame은 흐린 물체가 바깥 가장자리를 차지한다. Frame-in-Frame은 흔히 선명한 내부 경계다."
+        },
+        {
+          "index": 1,
+          "text": "Windows는 여러 개구부를 쌓아 건물을 화면 격자로 만든다. Screen in Screen은 내부 그림 자체가 디스플레이다."
+        },
+        {
+          "index": 2,
+          "text": "Negative Space는 작은 내부 프레임을 빈 공간으로 둘러쌀 수 있다. Voyeur는 숨은 채 그 입구를 통해 바라보는 시선의 입장이다."
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frame\n원래 볼 수 없어야 할 장면을 보는 느낌."
+        },
+        {
+          "index": 4,
+          "text": "Negative Space\n외로움에는 공간이 필요하다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dirty Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Searchers는 시작과 끝의 문간 구도로 문틀 양쪽의 사막과 집을 구분한다. In the Mood for Love는 문틀과 복도의 틈으로 공개될 수 없는 만남을 감싼다."
+        },
+        {
+          "index": 1,
+          "text": "내부 경계를 드나드는 행동이 별도 컷 없이 장면 전환 역할을 한다."
+        },
+        {
+          "index": 2,
+          "text": "The Searchers 1956\n시작과 끝의 문간 구도."
+        },
+        {
+          "index": 3,
+          "text": "In the Mood for Love 2000\n문틀과 복도가 만남을 감싼다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Searchers 1956"
+        },
+        {
+          "index": 1,
+          "alt": "In the Mood for Love 2000"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "장식적인 아치가 될 수 있다. 누구도 통과할 수 없는 곡선 뒤에 인물이 이미 화면을 채우는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "내부 경계를 최소 세 면에서 보여 주고 문턱에 역할을 준다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Frame within Frame이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "문, 창문, 아치, 거울 또는 틈 같은 화면 안의 건축적·그래픽 경계로 피사체를 감싸는 구도입니다. 내부 경계가 소속, 배제 또는 관찰을 결정합니다."
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frame과 Dirty Frame의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frame은 어깨, 유리, 나뭇잎 등으로 바깥 가장자리를 흔히 흐리게 가립니다. Frame within Frame은 행동 주위의 두 번째 내부 경계입니다. 둘을 결합할 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Frame within Frame은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "건물이 인물을 감시하거나 가두고 환영하거나 그림처럼 보여 줄 때 사용합니다. 문턱을 넘는 행동에 의미가 있어야 하며 예쁜 인물상 장식으로 쓰지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Frame within Frame을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject] 주변의 두 번째 경계가 문, 창문, 거울 또는 아치라고 지정하세요. 관객이 문턱의 어느 쪽에 있는지와 두 공간의 노출 차이도 적습니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Frame within Frame 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Dirty Frame"
+    },
+    {
+      "index": 5,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 7,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 8,
+      "alt": "The Searchers 1956"
+    },
+    {
+      "index": 9,
+      "alt": "In the Mood for Love 2000"
+    },
+    {
+      "index": 10,
+      "alt": "Frame within Frame"
+    }
+  ]
+}

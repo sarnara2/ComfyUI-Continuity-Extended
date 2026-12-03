@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/step-printing",
+  "sourceHtmlSha256": "dfd6da43fc2bb2ddad21b29951f64a3ed708aee155d3cf9f344c765714cb3179",
+  "description": "Step Printing 通过光学或数字方式重复或省略画格，使动作以可见时间步进；低采样率结合长曝光可产生帧内拖影和帧间顿挫。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合无法正常速度移动的渴望：雨中行走、像记忆的追逐或从城市奔流中孤立的人物；拖影在帧内。"
+        },
+        {
+          "index": 1,
+          "text": "步进在帧间，两者让记忆不稳定，无需数字故障叠层。"
+        },
+        {
+          "index": 2,
+          "text": "需要清晰冲击研究、机械可读战斗或焦虑跳帧时，Slow Motion 或 Stutter 更合适。"
+        },
+        {
+          "index": 3,
+          "text": "不要用插值消除节奏；行走变得丝滑就失去技法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "以低时间采样率和足够长的曝光捕捉或生成，再复制画格至交付帧率，规划节奏。"
+        },
+        {
+          "index": 1,
+          "text": "让实用灯饱和，孤独人物比人群更可辨。提示词：Step-printed motion of [Subject], frames duplicated, stuttering lyric delay, long-exposure smear inside each frame."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雨中行走或夜间柜台的一人需从城市奔流中分离时使用；需要清晰 120fps 冲击解剖时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Motion 以密集采样平滑放慢；Stutter 可重复或跳帧形成焦虑节奏，不要求长曝光拖影。"
+        },
+        {
+          "index": 1,
+          "text": "Motion Blur 可发生在正常节奏；Stop Motion 在曝光间手工摆姿势，不是复制真人画格。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        },
+        {
+          "index": 3,
+          "text": "Stutter / Stop-Stutter\n思绪跳帧。"
+        },
+        {
+          "index": 4,
+          "text": "Fast Motion\n真实时间容不下如此多生活。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 2,
+          "alt": "Stutter / Stop-Stutter"
+        },
+        {
+          "index": 4,
+          "alt": "Fast Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《重庆森林》让拥挤街道具有模糊、顿挫的时间质感；《堕落天使》用不规则城市运动和拖影表现孤独步态。"
+        },
+        {
+          "index": 1,
+          "text": "《花样年华》的延迟常是逐格复制质感，而非高帧率丝滑慢动作。"
+        },
+        {
+          "index": 2,
+          "text": "《重庆森林》（1994）\n拥挤街道与追逐具有模糊顿挫质感。"
+        },
+        {
+          "index": 3,
+          "text": "《堕落天使》（1995）\n城市段落使用表现性不规则运动及模糊。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Chungking Express 1994"
+        },
+        {
+          "index": 1,
+          "alt": "Fallen Angels 1995"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是清晰高帧率 Slow Motion，无步进也无拖影，或加入数据故障叠层。"
+        },
+        {
+          "index": 1,
+          "text": "指定低采样率、长快门、复制画格及可数的节奏。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Step Printing 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "重复或省略画格，常结合低采样率长曝光，使动作在帧内拖影、在帧间步进。"
+        },
+        {
+          "index": 2,
+          "text": "Step Printing 与 Slow Motion 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motion 以密集采样平滑放慢；Step Printing 以复制画格产生步进和拖影。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Step Printing？"
+        },
+        {
+          "index": 5,
+          "text": "行走、追逐或夜街应像延迟记忆而非被检视的物理运动时。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Step Printing 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定 duplicated frames、stuttering lyric delay 和 long-exposure smear，避免平滑 120fps 慢动作及普通数字故障。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Step Printing 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 5,
+      "alt": "Stutter / Stop-Stutter"
+    },
+    {
+      "index": 7,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Chungking Express 1994"
+    },
+    {
+      "index": 10,
+      "alt": "Fallen Angels 1995"
+    },
+    {
+      "index": 11,
+      "alt": "Step Printing"
+    }
+  ]
+}

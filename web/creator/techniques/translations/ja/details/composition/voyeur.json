@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/voyeur",
+  "sourceHtmlSha256": "66a49f80773e0284d24253b1bf4bc15f477609dba2bca758241251e0ed19a0cc",
+  "description": "葉、ガラス、格子、遠い窓などの隠れ場所から被写体を見せ、観客が立ち入ってはいけない視点を取る手法です。画面の縁を遮ることも多くあります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "観客は立ち入ってはいけない場所から見ています。それ自体が意味です。"
+        },
+        {
+          "index": 1,
+          "text": "ブラインド越しの男女、広場越しの会話、夜のテント。私たちは隠れ場所におり、被写体はカメラに向かっていません。"
+        },
+        {
+          "index": 2,
+          "text": "人物が振り向けば見つかります。許された親密な視点には不向きです。"
+        },
+        {
+          "index": 3,
+          "text": "人物がカメラを知っている接写は覗き見ではありません。会話相手の肩越しのショットも、縁を遮っていても通常の会話撮影です。"
+        },
+        {
+          "index": 4,
+          "text": "隠れ場所では視界が限られるため、口笛や中庭、テントの外の音を使うこともあります。技法の中心は音でなく隠れたカメラです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズと被写体の間に実物を置き、覗く人が立てる場所から撮ります。遠い顔を保ちつつ、葉や布、隙間をぼかす程度に絞りを開きます。"
+        },
+        {
+          "index": 1,
+          "text": "距離を取るには通常望遠を使います。設計された覗き穴でない限り、装飾の輪のように中央に置きません。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: Voyeur frame of [Subject], watching from concealment, dirty edges, a view we should not have."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "密会、監視、隣人、狩りなど、見ることが侵入になる場面に。カメラに向けた演技に単なる葉の飾りを加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frameは縁を遮る画面の文法です。Voyeurは隠れて見る立場です。"
+        },
+        {
+          "index": 1,
+          "text": "パーティーの群衆の中で縁を遮っても隠れているとは限りません。Over-the-Shoulder Coverageは相手が存在を知る会話撮影です。"
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frameの窓は見ることを許された場合もあります。Windowsは複数の生活を並べます。"
+        },
+        {
+          "index": 3,
+          "text": "Voyeurは一つの隠れ場所を選び、Point of Viewは特定の人物の視点を示します。"
+        },
+        {
+          "index": 4,
+          "text": "Voyeurは誰でもないはずの者が見ている感覚を作れます。"
+        },
+        {
+          "index": 5,
+          "text": "Dirty Frame\n見えてはいけない視点。"
+        },
+        {
+          "index": 6,
+          "text": "Over-the-Shoulder Coverage\n空間関係をつなぐ会話撮影。"
+        },
+        {
+          "index": 7,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dirty Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Over-the-Shoulder Coverage"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rear Windowは中庭を覗く行為を物語にします。The Conversationは記録と監視によって私生活を侵します。"
+        },
+        {
+          "index": 1,
+          "text": "Cache (Hidden)は遠い無許可の視点を保持し、カメラ自体を攻撃者にします。MやThe Blair Witch Projectは限られた視界の外の存在を音でも示します。"
+        },
+        {
+          "index": 2,
+          "text": "葉の飾りではなく侵入の構図です。"
+        },
+        {
+          "index": 3,
+          "text": "M 1931\n殺人者の口笛が画面外の存在を示す。"
+        },
+        {
+          "index": 4,
+          "text": "The Blair Witch Project 1999\n夜の音がテントと画面の外の動きを示唆する。"
+        },
+        {
+          "index": 5,
+          "text": "The Usual Suspects 1995\n最後の詳細が語られた物語を揺るがす。"
+        },
+        {
+          "index": 6,
+          "text": "Fight Club 1999\n後の情報が以前の関係の意味を変える。"
+        },
+        {
+          "index": 7,
+          "text": "The Sixth Sense 1999\n結末が以前の場面の理解を組み替える。"
+        },
+        {
+          "index": 8,
+          "text": "Rear Window 1954\nJeffの位置が中庭について知れる範囲を制限する。"
+        },
+        {
+          "index": 9,
+          "text": "Alien 1979\n怪物と船内を選択的に見せる。"
+        },
+        {
+          "index": 10,
+          "text": "Jaws 1975\nサメを直接見せず効果や反応で示唆することが多い。"
+        },
+        {
+          "index": 11,
+          "text": "Touch of Evil 1958\n観客は日常の街の動きより先に爆弾を見る。"
+        },
+        {
+          "index": 12,
+          "text": "Rope 1948\n客は知らないが観客は隠された遺体の位置を知っている。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "被写体から見える美しい遮蔽や、会話相手の肩越しとは異なります。カメラへの目線や、単なる周辺減光だけの隠れ場所は誤りです。"
+        },
+        {
+          "index": 1,
+          "text": "実際の遮蔽物と妥当な隠れ場所を作り、被写体をカメラに向けません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のVoyeurとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラが隠れて被写体を見て、観客に侵入している感覚を与える手法です。被写体はその視点を提供していません。"
+        },
+        {
+          "index": 2,
+          "text": "Dirty Frameとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frameは画面の縁を物で遮ること、Voyeurは隠れて見る理由です。混雑した街は隠れずに縁を遮れ、遠い監視映像は遮蔽物なしでも覗き見になります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "隣人、スパイ、狩人、密会など見ることが侵入になる場面に。通常のカメラ向けの演技に飾りとして使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "隠れ場所と気づいていない被写体を指定します。例: Voyeur frame of [Subject], watching from concealment, dirty edges, a view we should not have. ブラインドや葉、望遠を指定し、カメラへの目線を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "覗き見る視点の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dirty Frame"
+    },
+    {
+      "index": 5,
+      "alt": "Over-the-Shoulder Coverage"
+    },
+    {
+      "index": 7,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 8,
+      "alt": "Voyeur"
+    }
+  ]
+}

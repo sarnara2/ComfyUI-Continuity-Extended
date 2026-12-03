@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/epiphany",
+  "sourceHtmlSha256": "c1080d7d7e4cd2d5def5529d8282cbe72bff87c5c45b0fdad338cf1cab02fca1",
+  "description": "에피퍼니 조명은 깨달음의 순간에 빛이 바뀌어 인물이 갑자기 방에서 가장 밝고 읽히는 대상이 되게 한다. 정적인 조명이 아니라 이해의 타이밍에 빛이 인물을 찾는다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "생각을 보이게 만든다. 어두운 실내, 숲이나 예배당에서 구름, 문, 숨은 조명 또는 성냥이 바뀌며 생각이 램프를 켠 듯 얼굴에 주광이 닿는다."
+        },
+        {
+          "index": 1,
+          "text": "영적이고 내면적인 영화는 노출의 변화로 통찰을 보여 준다. 장면 전체가 단지 예쁘거나 갑작스러운 공포의 번쩍임이 필요할 때는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "빛 영역이 변하지 않으면 정적인 카메오나 빛줄기다. 빛줄기가 대기 효과일 뿐 생각과 연결되지 않으면 Volumetric Light다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "어두운 상태에서 시작해 구름 사이 태양, 열리는 문, 밝아지는 설비 또는 가려졌다 드러난 조명처럼 근거 있는 광원을 얼굴에 올린다. 정면 뷰티 키보다 위나 뒤에서 주어 주어진 빛처럼 느껴지게 할 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "부드럽게 감싸거나 갑작스러운 빛줄기일 수 있으며 앞선 어둠보다 따뜻하거나 명확해지는 경우가 많다. 영상에서는 변화 자체가 장면이다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]의 깨달음에 맞춰 얼굴이 방에서 가장 밝아지는 분명한 빛의 변화를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "결정, 은총 또는 고백이 이해되는 순간을 노출로 보여 줄 때 사용한다. 이야기상 원인 없는 무작위 밝기 변화는 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cameo Lighting은 정적인 고립 빛이다. Volumetric Light는 공기 속 빛줄기이며 에피퍼니에 쓰일 수 있지만 핵심은 얼굴에 맞춰진 변화다."
+        },
+        {
+          "index": 1,
+          "text": "Spotlight는 연극 광원으로 반드시 생각과 연결되지 않는다. High-Key는 화면 전체의 대비이지 드러나는 순간이 아니다."
+        },
+        {
+          "index": 2,
+          "text": "Cameo Lighting\n세계를 지우고 사람은 남긴다."
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light\n피사체뿐 아니라 공기도 촬영한다."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cameo Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Tree of Life는 시선이 밝아지듯 태양과 실내 빛이 도착하게 한다. Silence는 영적 위기의 순간에 갑자기 주어지는 빛을 얼굴에 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "렌즈 플레어 장식보다 변화 자체를 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "정적인 카메오나 장식적인 빛줄기가 될 수 있다. 변화가 없거나 밝아지는 원인이 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "어둡게 시작해 생각의 순간에 근거 있는 광원이 얼굴을 찾게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Epiphany Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "깨달음이 도착하는 순간 인물이 갑자기 가장 밝고 읽히는 대상이 되도록 시간을 맞춘 조명 변화입니다."
+        },
+        {
+          "index": 2,
+          "text": "Epiphany와 Cameo Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Cameo는 어두운 배경의 정적인 고립광입니다. Epiphany는 생각에 맞춰 광원이 얼굴을 찾아오는 변화입니다."
+        },
+        {
+          "index": 4,
+          "text": "Epiphany Lighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "결정이나 통찰이 노출 변화로 보여야 할 때 사용합니다. 내면의 전환이 없는 장면의 장식으로 쓰지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Epiphany Lighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "깨달음에 맞춰 얼굴이 갑자기 밝아진다고 지정하세요. 영상은 더 어둡게 시작해 빛이 인물을 찾게 하고 그 원인을 밝힙니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Epiphany 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Cameo Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 6,
+      "alt": "Epiphany"
+    }
+  ]
+}

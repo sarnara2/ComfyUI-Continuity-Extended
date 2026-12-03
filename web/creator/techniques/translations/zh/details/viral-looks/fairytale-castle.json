@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/fairytale-castle",
+  "sourceHtmlSha256": "ba15c567c21388d5a65de8706ce8714d951083e851bb22ebee5701777a0de530",
+  "description": "Fairytale Castle 以故事书般石墙、不可能的塔楼和插画式黄昏包围小人物；建筑是主体而非摄影机运动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合王国抵达、流放或爱情故事：堤道、窗格、靛蓝与金色时刻，人物足够小让建筑叙事；石头应同时像插画又真实。"
+        },
+        {
+          "index": 1,
+          "text": "天气与时刻必须存在；没有时刻的塑料 CG 城垛只是背景画。"
+        },
+        {
+          "index": 2,
+          "text": "普通欧洲旅游地标全景或人物占满画面时不适合，除非游客本身是笑点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "路径上略低或眼平的 24 至 35mm 固定广角，人物占画面三分之一以下。"
+        },
+        {
+          "index": 1,
+          "text": "以黄昏为主光：靛蓝空气、金色石边；要求插画级石材和摄影雾感，而非游戏引擎砖块。"
+        },
+        {
+          "index": 2,
+          "text": "指定通往门口的路径。提示词：Fairytale-castle world around [Subject], storybook stone, impossible turrets, dusk as illustration."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合抵达王国、流放回望或需要建筑作为命运的爱情故事；真实城堡游客明信片不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Magical Realism 保持真实空气并增加一个不可能规则；Fairytale Castle 让建筑本身成为故事。"
+        },
+        {
+          "index": 1,
+          "text": "Diorama 是桌面玩具尺度；Lost in a Book 以书页作为世界入口。"
+        },
+        {
+          "index": 2,
+          "text": "Magical Realism\n不以奇观表现奇迹。"
+        },
+        {
+          "index": 3,
+          "text": "Diorama\n将宏大场景缩至架上。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Magical Realism"
+        },
+        {
+          "index": 1,
+          "alt": "Diorama"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《坠入》将王国建成包围人物的插画空间；《潘神的迷宫》让石头与黄昏服从童话规则。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴空间规律，不必复制某工作室的城堡。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "没有天气的普通奇幻背景画或旅游全景：游戏引擎砖块和占满画面的英雄是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "指定时刻、路径、插画级石材和一个小人物。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Fairytale Castle 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "黄昏下不可能的塔楼与故事书石材构成地点外观，人物足够小以让建筑叙事。"
+        },
+        {
+          "index": 2,
+          "text": "Fairytale Castle 与 Magical Realism 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Magical Realism 是普通环境加一个不可能规则；Fairytale Castle 的建筑本身属于故事。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Fairytale Castle？"
+        },
+        {
+          "index": 5,
+          "text": "王国抵达、流放或需要王国的爱情故事；真实旅游地点和人物大于城门的远景不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Fairytale Castle 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定城堡、路径、黄昏和小型 [Subject]，再写 Fairytale-castle world around [Subject], storybook stone, impossible turrets, dusk as illustration，固定广角并保持人物小。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Fairytale Castle 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Magical Realism"
+    },
+    {
+      "index": 2,
+      "alt": "Diorama"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "Fairytale Castle"
+    }
+  ]
+}

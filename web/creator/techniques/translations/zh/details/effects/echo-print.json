@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/echo-print",
+  "sourceHtmlSha256": "879201c80bcabfbb14d94415ac56050dc064db4ea5ceed128b0fafa3bd3a6043",
+  "description": "Echo Print 留下时间或位置略微错开的半透明残像，使上一姿势像污迹一样印在当前画面上。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "动作已经发生，但现在无法摆脱它：人物转头，旧侧脸在旁边停留几个像素。"
+        },
+        {
+          "index": 1,
+          "text": "一步留下身体淡影，时间看似发生套准误差。"
+        },
+        {
+          "index": 2,
+          "text": "需要两个清晰、真实的人对话时不适合；两个完整同等曝光图像属于叠印，不是残迹。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定摄影机或使用短路径，复制上一帧并沿运动方向略微错位，以较低不透明度叠印。"
+        },
+        {
+          "index": 1,
+          "text": "光学印片可通过轻微错位实现，视频回声则使用延迟。"
+        },
+        {
+          "index": 2,
+          "text": "真实身体仍由一套主光照亮，残影没有第二套主光。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：afterimage offset in time or register, the last frame still printed on this one."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合目光、击打或离开后让上一姿势残留；需要两个实体人物共享房间时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Exposure 组合两幅完整图像；Echo Print 是同一动作的淡化错位残像。"
+        },
+        {
+          "index": 1,
+          "text": "Step Printing 重复离散帧以减慢或跳动；回声是套准拖影而非停帧。"
+        },
+        {
+          "index": 2,
+          "text": "Double Exposure\n两个时间或自我共处一帧。"
+        },
+        {
+          "index": 3,
+          "text": "Step Printing\n无法正常速度前进的渴望。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 1,
+          "alt": "Step Printing"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "实验性光学印片和片头设计中的人物或字幕残影，以及采用延迟的视频回声音乐作品，都属于这一语法。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴残迹，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Double Exposure：两个同样实体、清晰且各自照明的身体。"
+        },
+        {
+          "index": 1,
+          "text": "保留一个真实主体及同一姿势较淡的错位复制，不增加第二盏灯。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Echo Print 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "时间或套准位置略错的半透明残像，仿佛上一帧仍印在当前帧上。"
+        },
+        {
+          "index": 2,
+          "text": "Echo Print 与 Double Exposure 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposure 组合两幅完整图像；Echo Print 以较低强度重印同一动作的延迟或错位副本。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Echo Print？"
+        },
+        {
+          "index": 5,
+          "text": "转头、击打或离开需要留下痕迹时；需要两个实体人物时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Echo Print 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定主体及 ghosted afterimage offset in time or register，保持一套主光，让上一帧仍印在当前帧；视频中残像应跟随姿势。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Echo Print 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 4,
+      "alt": "Step Printing"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Echo Print"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/incline",
+  "sourceHtmlSha256": "299d83f2e3809012eec8ec08784c642e214e11a323e65bc90b5542a9f361a42e",
+  "description": "Incline 是轻微摄影机横滚，让地面与地平线偏离水平几度；它暗示斜坡或不安，但不像完整 Dutch Angle 那样明显倾倒世界。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "20 至 30 度 Dutch Angle 是轴线破裂的宣言；Incline 则是低语。"
+        },
+        {
+          "index": 1,
+          "text": "走廊有约 6 至 12 度的不对劲、街道像斜坡或心理暗示、对话尚未成为危机；一眼就能量出大倾斜通常已过度。"
+        },
+        {
+          "index": 2,
+          "text": "它仍是横滚而非俯仰；水平摄影机拍真实上坡不属于 Incline。"
+        },
+        {
+          "index": 3,
+          "text": "Incline 在观众心中而非布景中改变重力。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机横滚约 5 至 12 度并锁定；建筑仍可辨、人物在真实世界中站直，只有画框偏斜。"
+        },
+        {
+          "index": 1,
+          "text": "不要与广角鱼眼混合，否则轻微倾斜淹没在畸变中；可用水平反打对比。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：inclined camera, a gentle cant, not a full Dutch, the floor suggesting slope or unease."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "完整 Dutch 过强，而地面只需暗示坡度或不安时使用，例如酒店走廊横滚 8 度，壁纸仍是网格。"
+        },
+        {
+          "index": 1,
+          "text": "不要替代真正坡道，也不要把 25 度称为轻微。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Angle 常为 20 至 30 度的明确倾斜；Dutch Roll 和 Camera Roll 是该轴随时间的运动。"
+        },
+        {
+          "index": 1,
+          "text": "水平 Eye Level 是对照；Low Angle 和 High Angle 是俯仰而非横滚。"
+        },
+        {
+          "index": 2,
+          "text": "水平拍真实倾斜布景属于布景设计，不是此技法。"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Angle\n世界偏离轴线，不要仅当装饰。"
+        },
+        {
+          "index": 4,
+          "text": "Dutch Roll\n不安随时间到来，而非静态倾斜。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Dutch Roll"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《第三人》含不同程度倾斜，较浅接近 Incline，较强属于 Dutch；《为所应为》也在冲突中改变横滚幅度。"
+        },
+        {
+          "index": 1,
+          "text": "把横滚度数当成调光器而非单一开关。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是完整 Dutch Angle：25 度以上、海报式明显斜地平线。"
+        },
+        {
+          "index": 1,
+          "text": "改为 5 至 12 度、接近水平，只暗示坡度；另一错误是俯仰却称为 Incline。"
+        },
+        {
+          "index": 2,
+          "text": "检查横滚轴：地平线左右倾斜，不是看天花板。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Incline 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机轻微横滚，使地板和地平线偏离水平几度，暗示坡度或不安而不构成明显 Dutch。"
+        },
+        {
+          "index": 2,
+          "text": "Incline 与 Dutch Angle 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dutch 常明显倾斜 20 至 30 度；Incline 较柔和，约 5 至 12 度。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Incline？"
+        },
+        {
+          "index": 5,
+          "text": "走廊、对话或街道仅需暗示不安，完整 Dutch 会夸张时；需要明显倾斜则不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Incline 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Inclined camera on [Subject], gentle cant about 8 degrees, not a full Dutch, horizon slightly off, walls rigid. 锁定横滚，除非需要 Dutch Roll。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Incline 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Dutch Angle"
+    },
+    {
+      "index": 3,
+      "alt": "Dutch Roll"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "Incline"
+    }
+  ]
+}

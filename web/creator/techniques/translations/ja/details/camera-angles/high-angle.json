@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/high-angle",
+  "sourceHtmlSha256": "dd915c7e999f96402f321a1cc0196758e7bb4211336a7ee31deadeb763191b53",
+  "description": "ハイアングルは、被写体の目より高い位置から斜めに見下ろすショット。真下への撮影ではない。床が多く入り、人物の画面内の比率が小さくなり、上から観察する視点になる。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "高い位置と下向きの傾きが、人物の立場を小さく見せる。同情、監視、誰が扉までたどり着けるかを冷静に示す空間図にも使える。"
+        },
+        {
+          "index": 1,
+          "text": "顔は顔として読める必要がある。頭頂部と肩に加え、顔も見せる。Eye Levelでは隠れる経路や距離が分かり、奥へ続く壁とともに床が図面のように読める。"
+        },
+        {
+          "index": 2,
+          "text": "正確な平面図が必要なら適さない。卓上を長方形に、人物を駒のように見せたいなら、Overhead Top-Downや急角度のBird's-Eye Viewを選ぶ。"
+        },
+        {
+          "index": 3,
+          "text": "権力をめぐる対立にも必ずしも適さない。威圧感が必要な上司を見下ろせば、場面の狙いに逆らってしまう。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを被写体の目より高く上げ、下に傾ける。通常は踏み台から短いはしご程度の高さ、20〜45度ほどの傾きで、衣装や明暗からも人物を識別できるようにする。"
+        },
+        {
+          "index": 1,
+          "text": "つり下げた光源に近づくため、トップライトや天井の実景照明が主光源になりやすい。左右の水平は保つ。傾いたハイアングルは二つの技法を同時に使うことになる。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプトには見下ろすハイアングル、小さく見える人物、空より多い床、真上からではないことを指定する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "弱さ、監視、目の高さでは示せない部屋の配置に使う。例えば駅のホームに一人でいる人物を照明より高い位置から撮り、床板の上のスーツケースも読めるようにする。"
+        },
+        {
+          "index": 1,
+          "text": "厳密に真上から撮る必要がある場面で、斜めのハイアングルを使わない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Eye Levelは目線上で水平を保ち、序列を付けない。Bird's-Eye Viewは非常に高い位置から急角度または真下に向け、人々を地図のように見せる。"
+        },
+        {
+          "index": 1,
+          "text": "Overhead Top-Downは90度で見下ろすフラットレイや間取り図。Low Angleは反対に上を向く角度だ。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Overは、ハイアングルや真上の視点へ移ることができるカメラの動きだ。"
+        },
+        {
+          "index": 3,
+          "text": "Bird's-Eye View\n生活を盤上のゲームや儀式のように見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Low Angle\n権力、記念碑的な威厳、威圧感を示す。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n率直で中立的な基本の視点。意図なく見下ろしたり見上げたりしない。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bird's-Eye View"
+        },
+        {
+          "index": 2,
+          "alt": "Low Angle"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Psychoは階段を急なハイアングルで捉え、襲撃前にArbogastを家の構造の中へ配置する。The Shawshank Redemptionは刑務所を高い位置から撮り、壁に囲まれた人間の小ささを示す。"
+        },
+        {
+          "index": 1,
+          "text": "Citizen KaneとPrisonersも、人物が監視されたり小さく感じられたりする場面で見下ろす。ポスターをまねるよりも、下向きの傾きと読みやすい床の構造を参考にする。"
+        },
+        {
+          "index": 2,
+          "text": "Psycho 1960\nArbogastが階段で遭遇する場面を上から見下ろす。"
+        },
+        {
+          "index": 3,
+          "text": "The Shawshank Redemption 1994\n高い視点で刑務所の構造と、その中に制限された人間の尺度を示す。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Psycho 1960"
+        },
+        {
+          "index": 1,
+          "alt": "The Shawshank Redemption 1994"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bird's-Eye ViewやOverhead Top-Downに化け、ドローンの平面図のようになることが多い。頭頂部しか見えない、卓上が完全な長方形、顔が見えない状態が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "30度ほど見下ろし、目と口は読め、壁が奥へ続くと指定する。カメラだけを上げて水平を保つのも別の失敗だ。それは高い観察位置であり、ハイアングルではない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のハイアングルとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "被写体の目より高い位置から見下ろすショットです。斜めに傾けるため人物を識別でき、周囲の空間に対して小さく見えます。"
+        },
+        {
+          "index": 2,
+          "text": "ハイアングルとバーズアイビューの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "ハイアングルは顔と部屋の遠近感を残して見下ろします。バーズアイビューはさらに高く急な角度で、多くは真下に近く、生活を地図のように見せます。"
+        },
+        {
+          "index": 4,
+          "text": "ハイアングルはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "人物が弱い立場にいる、監視されている、権力を感じさせる顔より部屋の配置が重要なときに使います。劇的な肖像の標準設定にはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "High-angle shot looking down on [Subject], figure diminished, more floor than ceiling, face still readable, not top-downと書きます。モデルが空間を平面化するなら、およその傾斜角も指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "High Angleの時間に沿ったフレーム変化"
+    },
+    {
+      "index": 3,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 5,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 7,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 8,
+      "alt": "Psycho 1960"
+    },
+    {
+      "index": 9,
+      "alt": "The Shawshank Redemption 1994"
+    },
+    {
+      "index": 10,
+      "alt": "High Angle"
+    }
+  ]
+}

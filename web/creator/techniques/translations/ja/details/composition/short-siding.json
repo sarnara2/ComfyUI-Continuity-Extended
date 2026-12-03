@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/short-siding",
+  "sourceHtmlSha256": "345601a1dd9d9b5638db45b2c35b4ed8094012868e91e292a994413c30925d03",
+  "description": "Short Sidingは人物が見ている方向の画面端に顔を近づけ、視線の前の余白を狭め、頭の後ろに広い空間を残す構図です。向かう端が壁のようになり、画面内の未来を奪います。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物の前の空間を奪うと、レンズを近づけずに圧迫感が生まれます。尋問される人、嘘つき、最悪の光景を見た人がほとんど何もない方向を見ます。"
+        },
+        {
+          "index": 1,
+          "text": "頭の後ろの広い空間は本人が使えない場所になります。通常の撮影には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "偶然行うとカメラ操作の失敗に見え、すべての接写で使うと罠の意味が薄れます。"
+        },
+        {
+          "index": 3,
+          "text": "単に大きな空の壁があることとは異なります。視線の先に広い空間があるならNegative Spaceです。"
+        },
+        {
+          "index": 4,
+          "text": "Short Sidingは視線の前の余白を意図的に奪います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目を見ている方向の画面端に近づけ、広い空間を頭の後ろに残します。"
+        },
+        {
+          "index": 1,
+          "text": "横顔や強い斜め向きなら圧迫が明確になります。50mmや75mmでも使えます。"
+        },
+        {
+          "index": 2,
+          "text": "広角レンズではなく切り取りで圧迫し、パンで修正しません。"
+        },
+        {
+          "index": 3,
+          "text": "プロンプト例：[Subject]をShort-Sided Framing、視線の余白を狭め、向いている画面端に顔を置き、閉じ込められた緊迫感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "尋問、罪悪感、パニック、次のものへ届かない感覚に使います。普通の肖像の標準にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lead Roomは視線の前に空間を与える反対の構図です。Negative Spaceは小さな人物の周囲に空間を置いても、視線の余白を奪うとは限りません。"
+        },
+        {
+          "index": 1,
+          "text": "頭の後ろに大きなNegative Spaceを残して罠にすることもできます。Look Spaceはこの手法が奪う余白です。"
+        },
+        {
+          "index": 2,
+          "text": "Close-Upは圧迫を強めますが必須ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room\n立っていても進行方向を感じさせます。"
+        },
+        {
+          "index": 4,
+          "text": "Negative Space\n孤独を空間で見せます。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Lead Room"
+        },
+        {
+          "index": 1,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『羊たちの沈黙』は顔を視線側の端に寄せ、会話を檻のように感じさせます。『プリズナーズ』も頭を向いている端へ押し付け、後ろに使えない空間を残します。"
+        },
+        {
+          "index": 1,
+          "text": "フィルターではなく余白を奪う表現であり、標準の切り取りではなく圧迫に使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは偶然の悪い構図です。閉塞を狙わない場面で、急いだパンによって顔が視線側の端に接することが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "閉じ込める場面でなければLead Roomを与え、意図した閉塞なら狭さを保って無理に均衡を直しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるShort Sidingとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物が向いている画面端に顔を置き、視線の前の空間を狭くし、頭の後ろに余白を残す構図です。"
+        },
+        {
+          "index": 2,
+          "text": "Short SidingとLead Roomの違い"
+        },
+        {
+          "index": 3,
+          "text": "Lead Roomは視線や歩行の前に余白を置きます。Short Sidingは余白を後ろに置き、視線の前を狭めて圧迫します。"
+        },
+        {
+          "index": 4,
+          "text": "Short Sidingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "尋問、恐怖、答えのない視線など、人物が閉じ込められたり行き場を失ったりするときです。普通の単独画の標準にはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でShort Sidingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "視線方向の端と狭い余白を指定します。例：[Subject]をShort-Sided Framing、視線の余白を狭め、向いている画面端に顔を置き、閉じ込められた緊迫感。前方に広い余白を作らないと明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Short Sidingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Lead Room"
+    },
+    {
+      "index": 2,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Short Siding"
+    }
+  ]
+}

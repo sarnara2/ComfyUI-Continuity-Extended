@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/diagonal-composition",
+  "sourceHtmlSha256": "d213648fd4893dbcba3a29e843593021b03b9626c288219d788a8b085f7d1933",
+  "description": "Diagonal Composition 利用楼梯、枪、雨、倾斜身体或街角等对角线及块面增加能量、不稳定或纵深；摄影机可以保持水平，由场景提供斜线。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暴动、楼梯追逐或无法安稳的城市若用平静方正构图会失真；对角线推动视线。"
+        },
+        {
+          "index": 1,
+          "text": "正式条约、秩序笑话或需如祭坛般呈现的脸不适合；旋转摄影机伪造斜线是不同的 Dutch Angle。"
+        },
+        {
+          "index": 2,
+          "text": "一道强斜线如扶手、影子或枪就可能足够；随机斜线塞满画面不是构图。"
+        },
+        {
+          "index": 3,
+          "text": "那只是歪斜的布景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "除非真正需要 Dutch，否则保持摄影机水平；在调度或建筑中找到斜向量，让主体位于其上或与之对抗。"
+        },
+        {
+          "index": 1,
+          "text": "广角可加强后退对角线的冲力；硬光可投出第二条斜影。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Diagonal composition through [Subject], energy on the bias, unstable, rain or stairs as the line."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "楼梯、街角、雨、战斗或水平构图会使情节过于平静时使用；不要旋转摄影机伪造地点不存在的线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Angle 横滚摄影机使地平线倾斜；Diagonal Composition 可保持水平地平线，让楼梯和身体斜穿。"
+        },
+        {
+          "index": 1,
+          "text": "Leading Lines 可以斜向，也可以是轴线上的直走廊；One-Point Perspective 常是方正仪式隧道。"
+        },
+        {
+          "index": 2,
+          "text": "Asymmetry 使重量偏移，但不要求斜线。"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Angle\n世界偏离轴线，不要仅当装饰。"
+        },
+        {
+          "index": 4,
+          "text": "Leading Lines\n建筑应有所指向。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Leading Lines"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《战舰波将金号》让枪、楼梯和人群沿斜线推动，使屠杀无法静止；《第三人》让维也纳街道、楼梯和湿影形成斜向陷阱。"
+        },
+        {
+          "index": 1,
+          "text": "借用不稳定的构图，而非倾斜预设。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Dutch Angle：地平线倾斜但没有建筑对角线。"
+        },
+        {
+          "index": 1,
+          "text": "让摄影机水平，寻找真正切过画面的楼梯、街角或手势。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Diagonal Composition 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "由楼梯、街道、雨、身体或阴影的斜向量组织画面，能量与不稳定来自这些线，摄影机可保持水平。"
+        },
+        {
+          "index": 2,
+          "text": "Diagonal Composition 与 Dutch Angle 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dutch 横滚摄影机使整个世界倾斜；对角构图利用场景已有线条，两者可结合但并不相同。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Diagonal Composition？"
+        },
+        {
+          "index": 5,
+          "text": "追逐、楼梯、街头暴力或斜切天气需要动态时；平静室内不应默认倾斜。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Diagonal Composition 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Diagonal composition through [Subject], energy on the bias, unstable, rain or stairs as the line. 指定斜线，并要求水平地平线以避免意外 Dutch。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Diagonal Composition 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Dutch Angle"
+    },
+    {
+      "index": 3,
+      "alt": "Leading Lines"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Diagonal Composition"
+    }
+  ]
+}

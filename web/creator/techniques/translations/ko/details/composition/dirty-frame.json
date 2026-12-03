@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/dirty-frame",
+  "sourceHtmlSha256": "5e1bd4db935ac8d11d4dab7849b7c5fc122b9b9d13c078c67a457d46c9cf8b3f",
+  "description": "더티 프레임은 흐린 어깨, 유리, 나뭇잎이나 군중이 화면 가장자리를 일부 가리게 한다. 카메라가 정돈된 스튜디오 축이 아닌 사람과 물체가 있는 공간 안에 놓인 듯 보인다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "더티와 클린 가장자리는 시선의 관계를 나타낸다. 클린은 허락된 화면처럼 보인다."
+        },
+        {
+          "index": 1,
+          "text": "더티는 훔쳐보거나 군중에 끼거나 살아남은 듯 보인다. 전경 어깨, 모서리를 가르는 화분이나 창의 빗물처럼 다른 것이 가까운 공간을 차지한다."
+        },
+        {
+          "index": 2,
+          "text": "제품, 격식 있는 인물상이나 의식의 제단에는 적합하지 않다. 세트를 치우지 않아 가장자리가 지저분한 것은 의도적인 관찰의 층이 아니다."
+        },
+        {
+          "index": 3,
+          "text": "더티 프레임도 구성할 수 있다. 마이크 붐이나 커피잔의 우연이 아닌 의도적인 형태여야 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "네 가장자리 또는 차지되어야 할 경계 가까이에 물체를 둔다. 선명한 어깨가 엿듣는 사람을 뜻하는 경우가 아니라면 조리개를 열어 흐리게 한다."
+        },
+        {
+          "index": 1,
+          "text": "긴 렌즈는 군중을 가장자리로 압축한다. 광각은 물체가 렌즈에 실제로 가까워야 한다."
+        },
+        {
+          "index": 2,
+          "text": "얼굴이 가운데의 열린 공간에 보이는지 확인한다. [Subject] 주변 가장자리를 흐린 어깨, 유리, 나뭇잎이나 군중이 가리는 관찰의 층을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "감시, 파티, 거리 또는 허락받지 않았거나 혼잡한 느낌의 시점에 사용한다. 의식적인 단독 인물상이나 제품 화면에는 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Foreground Interest는 한 영역의 눈에 띄는 전경 물체다. Dirty Frame은 가장자리가 차지된 상태에 초점을 둔다."
+        },
+        {
+          "index": 1,
+          "text": "Frame within Frame은 단단한 내부 경계를 만든다. Dirty의 물체는 보통 부드럽고 불규칙하다."
+        },
+        {
+          "index": 2,
+          "text": "Voyeur는 더티한 가장자리를 자주 만드는 숨은 관찰자의 위치다. Clean Frame은 우연한 물체 없이 정돈해 고립한다."
+        },
+        {
+          "index": 3,
+          "text": "Layered Depth는 가장자리의 층이 행동을 담으면 선명하게 유지할 수 있다."
+        },
+        {
+          "index": 4,
+          "text": "Foreground Interest\n관객과 인물 사이에 거리와 장애물을 둔다."
+        },
+        {
+          "index": 5,
+          "text": "Frame within Frame\n인물이 감시당하거나 갇히거나 그림처럼 보인다."
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Foreground Interest"
+        },
+        {
+          "index": 1,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Conversation은 군중, 유리와 점유된 공간 너머로 보게 해 사생활이 이미 침해된 느낌을 만든다. Children of Men은 잔해와 몸을 근경에 두어 포스터처럼 정돈되지 않은 미래를 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "흐림 스티커가 아닌 공간이 차지된 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "우연한 잡동사니나 가짜 비네트를 넣은 Clean Frame이 될 수 있다. 마이크 붐, 로고 또는 실제 물체가 아닌 흐린 타원인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "가릴 물체를 골라 가장자리에 두고 입을 가리지 않을 만큼 흐리게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Dirty Frame이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "어깨, 유리, 나뭇잎이나 군중 같은 가까운 물체가 화면 가장자리를 차지하는 구도입니다. 허락받지 않은 공간이나 비켜주지 않는 군중 안에 카메라가 있는 듯 보입니다."
+        },
+        {
+          "index": 2,
+          "text": "Dirty Frame과 Clean Frame의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Dirty는 가장자리를 차지하고 Clean은 우연한 물체 없이 정돈합니다. 전자는 가림과 공모로, 후자는 정리로 고립을 표현합니다."
+        },
+        {
+          "index": 4,
+          "text": "Dirty Frame은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "감시, 파티, 거리 또는 비밀스러운 만남처럼 훔쳐보거나 혼잡하고 물리적인 시점에 사용합니다. 격식 있는 제단이나 제품에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Dirty Frame을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "가릴 물체와 가장자리를 지정하세요. [Subject] 주위에 흐린 어깨, 유리, 나뭇잎 또는 군중이 가장자리를 차지하는 관찰의 층을 명시합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Dirty Frame 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Foreground Interest"
+    },
+    {
+      "index": 4,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "Dirty Frame"
+    }
+  ]
+}

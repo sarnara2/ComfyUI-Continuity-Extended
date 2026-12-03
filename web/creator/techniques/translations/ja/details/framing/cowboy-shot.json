@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/cowboy-shot",
+  "sourceHtmlSha256": "b927b96daad5b1fa21ca8d2bbc66649cc0044c52e920b3f762ebd46c6c76370a",
+  "description": "Cowboy Shotは人物を太ももの中央か膝から上で捉え、ホルスター付近に下ろした手を画面に残すショットです。アメリカンショットとも呼ばれ、腰から上や全身の画とは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手が物語に関わるため生まれたサイズです。銃、瓶、拳、太もものコートの裾など、立ち姿が意味を持ちます。"
+        },
+        {
+          "index": 1,
+          "text": "足や床の余白を使わずに顔と脅威や余裕を同じ画に収めます。歩き方、靴、全身の衣装が重要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "食卓の会話にも向きません。立った対決、武器、姿勢に使い、目を見せるなら寄り、歩行を見せるなら広げます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "下端を太ももの中央に置き、ホルスター、下ろした手、コートの端を見えるようにします。"
+        },
+        {
+          "index": 1,
+          "text": "数歩離れた35〜50mm程度が一般的です。Hip Levelと組み合わせるとレンズが銃帯付近に来ますが、カメラの高さと画の大きさは別の選択です。"
+        },
+        {
+          "index": 2,
+          "text": "目線の高さからも撮れます。プロンプト例：[Subject]を太ももの中央から上のCowboy Shot、ホルスター付近の手を見せる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ベルトの上に浮かぶ手、下げた瓶、構えた姿勢など、全身を見せずに手、武器、立ち姿を示すときに使います。足や歩行、顔だけが重要な場合には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Medium Shotは腰で切り、ホルスターと下ろした手を含みません。Full Bodyは頭から足先と床の一部を含みます。"
+        },
+        {
+          "index": 1,
+          "text": "Cowboy Shotは太ももの中央から上のアメリカンショットです。腰の画や全身の画ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Medium Shot\n多くの場面で使う基本サイズです。"
+        },
+        {
+          "index": 3,
+          "text": "Full Body\n衣装、人物配置、歩き方を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Medium Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Full Body"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『続・夕陽のガンマン』は目へ寄る前に銃と顔を同じ画に収めます。『ジャンゴ 繋がれざる者』も手と武器を読める範囲に保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "風景でも腰から上の会話でもなく、立ち姿と顔の表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは腰で切るMedium Shotや足の入るFull Bodyです。ベルトだけ、または靴が見えることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "下端を太ももに置き、手を入れ足を外します。西部劇だからといって座ったMedium ShotをCowboy Shotと呼ばないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるCowboy Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "太ももの中央か膝から上を映し、ホルスター付近の手を見せるショットです。アメリカンショットとも呼ばれ、姿勢や武器を示します。"
+        },
+        {
+          "index": 2,
+          "text": "Cowboy ShotとFull Bodyの違い"
+        },
+        {
+          "index": 3,
+          "text": "Full Bodyは足と床の一部を含みます。Cowboy Shotは太ももで切り、手を残して足や歩行を外します。"
+        },
+        {
+          "index": 4,
+          "text": "Cowboy Shotはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "歩行を見せずに手、武器、姿勢が重要なときです。食卓の会話や足が必要な衣装・歩行の場面には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCowboy Shotを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]を太ももの中央から上のCowboy Shot、ホルスター付近の手を見せる、と指定します。必要ならAmerican Shotも書き、足と腰だけの切り取りを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cowboy Shotの例"
+    },
+    {
+      "index": 1,
+      "alt": "Medium Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Full Body"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Cowboy Shot"
+    }
+  ]
+}

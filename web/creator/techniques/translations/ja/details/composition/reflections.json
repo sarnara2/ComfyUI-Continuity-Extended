@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/reflections",
+  "sourceHtmlSha256": "7fd12a3872201e5079c4fd72a297fe69b311a27ff3b1fd9654427312acc1bcdd",
+  "description": "ガラス、水、金属、鏡の反射を使い、見る人と見られる人や二つの空間を一つの画面に重ねます。フィルターではなく光学的な反射が重なりを作ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "見る人と見られる人を同時に示せばカットを省けます。男女が仕切り越しに話します。"
+        },
+        {
+          "index": 1,
+          "text": "店の窓に顔と街が重なり、ディゾルブなしで自己を分裂させられます。"
+        },
+        {
+          "index": 2,
+          "text": "反射が読めないほどぼけていたり、頭の動きに鏡像が応じなかったりすると不自然です。視線の経路を説明できなければ、観客も違和感を覚えます。"
+        },
+        {
+          "index": 3,
+          "text": "反射は画面の縁を遮ったり、内側に別の世界を作ったりできます。どちら側を明るくするか決めます。"
+        },
+        {
+          "index": 4,
+          "text": "明るい側が暗いガラスに映ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "照明の前に光学的な経路を決めます。ガラスの反射を見せるには反射する側を明るくします。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを隠すか、意図的に映します。視線と反射の幾何学を正しく保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "偏光フィルターで反射を抑制・調整します。水面は角度と、静止または動く水面を選びます。"
+        },
+        {
+          "index": 3,
+          "text": "プロンプト: Reflections of [Subject] in glass, water, or chrome, observer and observed in one plane."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "分裂した自己、対面できない会話、窓に映る街、棚の鏡に映る親などに使います。理由なく鏡を加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frameは明確な内枠を作ります。反射はぼけ、重なり、明瞭な像のいずれにもなります。"
+        },
+        {
+          "index": 1,
+          "text": "Silhouetteはガラスに輪郭として映ることがあります。Screen in Screenは電子画面や投影であり、反射ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Dirty Frameではガラスが縁を遮る物になることがあります。ここではガラスの反射そのものが主題です。"
+        },
+        {
+          "index": 3,
+          "text": "Windowsにも反射はありますが、窓を複数重ねて生活を見せる手法です。"
+        },
+        {
+          "index": 4,
+          "text": "Frame within Frame\n見られる、囲まれる人物を示す。"
+        },
+        {
+          "index": 5,
+          "text": "Silhouette\n顔より形を重視する。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Lady from Shanghaiは鏡の迷路で位置を増やし、狙うことを難しくします。Paris, Texasはマジックミラー越しの会話で互いの見え方の非対称を示します。"
+        },
+        {
+          "index": 1,
+          "text": "In the Mood for Loveはガラスと雨に人物を映します。Contactは廊下を走る子どもと棚の鏡で空間を示します。"
+        },
+        {
+          "index": 2,
+          "text": "Paris, Texas 1984\nマジックミラー越しにTravisとJaneが話す。"
+        },
+        {
+          "index": 3,
+          "text": "The Lady from Shanghai 1947\n鏡の迷路で位置が幾重にも映る。"
+        },
+        {
+          "index": 4,
+          "text": "Contact 1997\n父の倒れた姿を見た幼いEllieが洗面所の薬棚へ走る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Paris, Texas 1984"
+        },
+        {
+          "index": 1,
+          "alt": "The Lady from Shanghai 1947"
+        },
+        {
+          "index": 2,
+          "alt": "Contact 1997"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "貼り付けたような二重像や、頭の動きを無視する鏡像は誤りです。角度、明るさ、動きの不一致が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "明るい側、正しい視線、双方を映せる面を使い、実際の光学的な関係を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の反射とは？"
+        },
+        {
+          "index": 1,
+          "text": "ガラス、水、金属、鏡で二つの空間を一つの画面に重ねます。角度、明るさ、動きは光学的に一致させます。"
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frameとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frameは戸口などの第二の枠です。反射は面に映る像や重なりで、窓は照明次第で両方の役割を持てます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "見る人と見られる人を同時に見せる、自己を分裂させる、対面できない会話を表す場合に。役割のない家具として鏡を置きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "反射面と双方を指定します。例: Reflections of [Subject] in glass, water, or chrome, observer and observed in one plane. 動画では頭の動きと反射を一致させるよう指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "反射を使った構図の例"
+    },
+    {
+      "index": 1,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Paris, Texas 1984"
+    },
+    {
+      "index": 7,
+      "alt": "The Lady from Shanghai 1947"
+    },
+    {
+      "index": 8,
+      "alt": "Contact 1997"
+    },
+    {
+      "index": 9,
+      "alt": "Reflections"
+    }
+  ]
+}

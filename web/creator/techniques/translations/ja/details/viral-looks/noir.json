@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/noir",
+  "sourceHtmlSha256": "a071e544562f5b15e93294419191308310710d5bd9e37db4a9542bc7460204eb",
+  "description": "Noirは濡れた街路、ブラインド状のゴボ、光の中に潜む犯罪を表します。根拠のある硬いキーライトと深い黒で顔を半分隠し、青緑の暗い写真とは区別します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "犯罪、良心、裁く街に。奥に一つの実光源を置き、煙は任意、コントラストを規則にします。フィルム・ノワールの文法をまとめたプリセットです。"
+        },
+        {
+          "index": 1,
+          "text": "銀色のままでも、指定すれば濡れたネオンでも構いません。シットコムの台所ではノワール自体が冗談でない限りブラインドは不要です。"
+        },
+        {
+          "index": 2,
+          "text": "キーライトが柔らかく黒が濁る場合には不適切。それは雰囲気のある暗さでありNoirではありません。"
+        },
+        {
+          "index": 3,
+          "text": "カラー時代の憂鬱ならNeo-Noirを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の高さかやや低く、35mm、固定。根拠のある硬いキーライト、ゴボの斜線、濡れたアスファルト、半分が黒に沈む顔を使います。"
+        },
+        {
+          "index": 1,
+          "text": "奥に一つの実光源。例: Noir look on [Subject], wet streets, venetian gobos, a crime already in the lighting."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "犯罪、良心、裁く街に。柔らかく暗い色調や、ブラインドが冗談でないシットコムの台所には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Film Noirは1940年代の犯罪映像の言語。Neo-Noirはカラー時代のネオンや後年の技術を加えます。"
+        },
+        {
+          "index": 1,
+          "text": "Noirは濡れた街路、ゴボ、硬いキーライトの組み合わせ。黒が濁るなら単なる雰囲気です。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        },
+        {
+          "index": 3,
+          "text": "Neo-Noir\nカラー時代以降のノワール。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Film Noir"
+        },
+        {
+          "index": 1,
+          "alt": "Neo-Noir"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『第三の男』は硬い夜、濡れた石、道徳的な影を使います。『ドライヴ』はネオンを指定する場合のカラー時代の参考です。"
+        },
+        {
+          "index": 1,
+          "text": "影が主題であり、画面をコピーするものではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗い青緑の写真や柔らかいキーライト。濁った黒が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "根拠のある硬いキーライト、ゴボの斜線、濡れた街路、半分消えた顔を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のNoirとは？"
+        },
+        {
+          "index": 1,
+          "text": "濡れた街路、ブラインド状のゴボ、根拠のある硬い光で犯罪を予感させる夜の表現。暗いLUTではなくコントラストの規則です。"
+        },
+        {
+          "index": 2,
+          "text": "NoirとNeo-Noirの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Film Noirやこのプリセットは銀色のままでも成立します。Neo-Noirは同じ罪悪感をカラーと後年の技術で作り直します。ネオンの憂鬱ならNeo-Noir、ゴボと濡れた黒ならNoirです。"
+        },
+        {
+          "index": 4,
+          "text": "Noirを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "犯罪、良心、裁く街に。シットコムの台所や柔らかく暗い色調には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "硬いキーライトと濡れた街路を指定し Noir look on [Subject], wet streets, venetian gobos, a crime already in the lighting. と書きます。コントラストを保ち、濁った青緑を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "ノワールの例"
+    },
+    {
+      "index": 1,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 2,
+      "alt": "Neo-Noir"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "ノワール"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/dystopian",
+  "sourceHtmlSha256": "f6ebb8785396a9184e2d96d684338156b20f5c418de624daa453d30d433b3970",
+  "description": "Dystopian 让社会体制成为对手：磨损建筑、薄霾、等级和标识组成寒冷且已被使用的未来；既可以是白天官僚环境，也可以是夜景。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "检查站，高塔。"
+        },
+        {
+          "index": 1,
+          "text": "长焦压缩人群，或手持走过垃圾与混凝土；天空很少干净。"
+        },
+        {
+          "index": 2,
+          "text": "服装、队列和墙上标志给人物划分等级；它不自动等于 Tech Noir。"
+        },
+        {
+          "index": 3,
+          "text": "Tech Noir 是潮湿罪感夜景和屏幕调查；反乌托邦也可以是没有侦探的灰色午后、难民营或橙色工业雾。"
+        },
+        {
+          "index": 4,
+          "text": "Bleach Bypass 可以降低银色饱和，但只是工艺而非整个社会设计。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "两种常见模式：35mm 脏污手持、混合现场光和镜头污迹表现社会崩坏；或用薄霾、雾及受控橙灰色的宏大广景表现国家规模。保留污渍、标识与等级。"
+        },
+        {
+          "index": 1,
+          "text": "除非政权本身如此照明，否则避免英雄轮廓光；提示寒冷社会规模、薄霾、标识、等级和磨损未来。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街道必须展示体制而非单个恶人时使用；普通灰色科幻或没有社会等级的霓虹犯罪不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dystopian 是磨损的社会未来；Tech Noir 是机器夜景中的黑色犯罪。"
+        },
+        {
+          "index": 1,
+          "text": "Bleach Bypass 是去饱和银色工艺；Blockbuster Gloss 抛光冒险。"
+        },
+        {
+          "index": 2,
+          "text": "潮湿霓虹调查可能更适合 Tech Noir；天空干净且有英雄轮廓光则偏离反乌托邦。"
+        },
+        {
+          "index": 3,
+          "text": "Tech Noir\n未来湿冷且充满罪感。"
+        },
+        {
+          "index": 4,
+          "text": "Bleach Bypass\n战争、犯罪或没有怜悯的世界。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tech Noir"
+        },
+        {
+          "index": 1,
+          "alt": "Bleach Bypass"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《人类之子》使用手持社会污迹、35mm 和长镜街道表现磨损的近未来；《银翼杀手 2049》使用宏大雾、橙色、等级和尺度。"
+        },
+        {
+          "index": 1,
+          "text": "学习语言，而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是霓虹雨夜调查的 Tech Noir，或海报般干净的 Blockbuster Gloss；只有黑色电影阴影而无社会等级，或轮廓光天空是信号。"
+        },
+        {
+          "index": 1,
+          "text": "弄脏表面，增加标识和薄霾，并选择手持社会视角或宏大雾景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dystopian 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以社会规模、磨损表面、薄霾、标识和等级使体制成为对手的风格；白天的官僚环境与夜雨同样有效。"
+        },
+        {
+          "index": 2,
+          "text": "Dystopian 与 Tech Noir 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Tech Noir 是未来屏幕与夜间犯罪；Dystopian 是队列、高塔、污染及等级构成的磨损体制，常在白天，两者可重叠。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dystopian？"
+        },
+        {
+          "index": 5,
+          "text": "必须让体制作为威胁可见时；银色 1940 年代犯罪、粉彩 Vaporwave、精致冒险或没有社会等级的霓虹侦探不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dystopian 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Dystopian view of [Subject], civic scale gone cold, haze, signage, and rank, used surfaces. 指定队列或高塔，不默认霓虹侦探雨。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Dystopian 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Tech Noir"
+    },
+    {
+      "index": 2,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Dystopian"
+    }
+  ]
+}

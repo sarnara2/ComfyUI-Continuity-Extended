@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/giallo-look",
+  "sourceHtmlSha256": "0c41a2f91bed7acff4cbbb46353ee8c5bbf3068174457cdd3c9f72e290c66eb9",
+  "description": "Giallo 是意大利惊悚视觉语言：色片窗户与玻璃制造高度饱和的原色，搭配时尚室内和变焦逼近威胁；受害者仍被美化照明。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "恐怖也关乎服装：钴蓝窗户、红色走廊和前景黑皮革。"
+        },
+        {
+          "index": 1,
+          "text": "手套出现之前画面仍很时髦；主观威胁来自颜色、变焦与荷兰角，而非黑色湿巷。"
+        },
+        {
+          "index": 2,
+          "text": "低调犯罪或以密度作装饰时不适合；Film Noir 以黑暗隐藏信息。"
+        },
+        {
+          "index": 3,
+          "text": "Maximalism 用图案填满区域；Giallo 常在相对稀疏的时尚室内把原色当作武器。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用色片让主光透过窗或彩玻呈红、绿、钴蓝，保持高反差但色度更高。"
+        },
+        {
+          "index": 1,
+          "text": "室内可用 35mm Techniscope 广景，杀戮或凝视时轻微倾斜。"
+        },
+        {
+          "index": 2,
+          "text": "前景放黑手套、刀片或时尚物件；提示高饱和原色、黑皮革、Argento 式彩色犯罪以及面部美化光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "时尚室内需通过颜色、变焦和戴手套的手转为敌意时使用；不要泛化成普通饱和恐怖或红调 Noir。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Giallo 是色片原色和时尚威胁；Film Noir 是无补光的银色。"
+        },
+        {
+          "index": 1,
+          "text": "Hyper-Saturation 只是调色；Giallo 还包含变焦、倾斜和黑手套调度。Maximalism 塞满装饰，Giallo 常保留时尚负空间。"
+        },
+        {
+          "index": 2,
+          "text": "Dutch Angle 只是倾斜，是 Giallo 多种工具之一。"
+        },
+        {
+          "index": 3,
+          "text": "Hyper-Saturation\n情绪比事实更响亮。"
+        },
+        {
+          "index": 4,
+          "text": "Dutch Angle\n世界偏离轴线，不要仅当装饰。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hyper-Saturation"
+        },
+        {
+          "index": 1,
+          "alt": "Dutch Angle"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《阴风阵阵》（1977）以彩玻作为合理主光、舞蹈学校作为陷阱；《深红》使用变焦插镜与原色室内。"
+        },
+        {
+          "index": 1,
+          "text": "学习语言，而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Film Noir 或只有高饱和调色：没有手套、色片窗和变焦，或出现青橙雨夜。"
+        },
+        {
+          "index": 1,
+          "text": "选一个原色作主光，向威胁倾斜或变焦，并在前景放深色时尚物件。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Giallo 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "意大利悬疑恐怖风格，结合色片原色、时尚室内、变焦、荷兰角与风格化暴力。"
+        },
+        {
+          "index": 2,
+          "text": "Giallo 与 Film Noir 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Noir 用黑暗和湿银色街道隐藏；Giallo 在设计室内用红、绿、钴蓝攻击。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Giallo？"
+        },
+        {
+          "index": 5,
+          "text": "恐怖需要先像时尚大片，直到手套进入时；银色犯罪、未来霓虹调查或没有威胁的繁复装饰不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Giallo 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Giallo look on [Subject], hyper-saturated primaries, gelled window key, black leather in the foreground, 35mm zoom implied. 指定原色，不要银色 Noir 或泛泛饱和调色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Giallo 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Hyper-Saturation"
+    },
+    {
+      "index": 2,
+      "alt": "Dutch Angle"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Giallo"
+    }
+  ]
+}

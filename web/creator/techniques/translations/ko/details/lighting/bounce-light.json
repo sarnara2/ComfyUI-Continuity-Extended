@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/bounce-light",
+  "sourceHtmlSha256": "e445d6618bddb792f4acf1e86b6ee9eb51bd8b8d3ea73ab3b69f4081deeec761",
+  "description": "바운스 조명은 빛을 벽, 천장, 흰 판이나 반사판에 먼저 반사해 피사체를 비춘다. 그 표면이 큰 광원이 되어 방향을 유지하면서 그림자를 부드럽게 감싼다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "맨 광원의 거친 느낌 없이 창문이나 조명 쪽의 방향을 유지한다. 반사면이 실제 공간을 차지하므로 얼굴은 부드럽고 방은 사람이 사는 듯하면서 주광 방향도 남는다."
+        },
+        {
+          "index": 1,
+          "text": "시대극 실내와 낮의 방에서 피부를 거칠게 보이지 않게 한다. 날카로운 그림자, 고보 무늬나 강한 스플릿에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "바운스는 방법이지 Rembrandt, Split 또는 Butterfly 같은 얼굴 무늬가 아니다. 지나치게 반사하면 그런 무늬가 사라진다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "조명이나 태양을 흰색 또는 중립색 표면에 비춘 뒤 그 표면이 인물을 비추게 한다. 반사면이 크고 가까울수록 부드럽다."
+        },
+        {
+          "index": 1,
+          "text": "표면 색이 빛에 섞인다. 흰색은 중립적이고 크림색 벽은 따뜻하며 녹색 벽은 녹색 빛을 준다. 주광 방향은 뒤의 조명이 아닌 반사면 쪽이다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]를 향한 주광이 흰 벽이나 판에 반사되어 크고 부드럽게 감싼다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "흰 벽 옆의 얼굴이나 낮은 방의 천장 반사처럼 방향을 잃지 않고 부드럽게 만들 때 사용한다. 선명한 코 그림자나 블라인드 무늬가 필요하면 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Soft Light는 조명 앞의 큰 확산천으로도 가능하지만 Bounce는 먼저 반사한다. Window Light는 들어온 뒤 벽에 반사되는 경우가 많다."
+        },
+        {
+          "index": 1,
+          "text": "Fill Light는 바운스가 자주 수행하는 역할이다. Motivated Lighting은 실제 벽을 모방하는 바운스를 사용할 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "Hard Light는 바운스로 부드러워지는 성질이다."
+        },
+        {
+          "index": 3,
+          "text": "Soft Light\n아름다움, 기억 또는 친절함."
+        },
+        {
+          "index": 4,
+          "text": "Window Light\n조명한 티가 나지 않는 낮 실내."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Window Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cries and Whispers는 벽과 방의 반사로 얼굴이 강한 경계 없이 빛나게 한다. The Tree of Life는 실내에 들어온 햇빛이 피부에 반사되게 한다."
+        },
+        {
+          "index": 1,
+          "text": "소프트라는 필터 이름보다 표면에서 반사되는 방법을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "맨 하드 키나 반사되지 않은 정면 확산천이 될 수 있다. 날카로운 코 그림자나 여전히 작아 보이는 광원인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "얼굴 앞 마지막 표면을 큰 벽이나 판으로 만들고 그 표면을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Bounce Light란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "빛이 표면에 닿은 뒤 피사체에 도달하는 방식입니다. 표면이 더 큰 부드러운 광원이 되면서 방향도 일부 유지됩니다."
+        },
+        {
+          "index": 2,
+          "text": "Bounce Light와 Soft Light의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Soft는 큰 겉보기 광원의 빛 성질입니다. Bounce는 벽, 천장이나 판에 반사하여 그 성질을 만드는 한 방법입니다."
+        },
+        {
+          "index": 4,
+          "text": "Bounce Light는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "주광 방향을 유지하면서 감싸는 빛과 부드러운 그림자가 필요할 때 사용합니다. 선명한 그래픽 그림자에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Bounce Light를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "주광이 흰 벽이나 판에 반사된 뒤 피사체를 비추고 어느 쪽에서 감싸는지 지정하세요. 작은 맨 광원이 얼굴을 직접 비추지 않게 합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Bounce Light example"
+    },
+    {
+      "index": 1,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 2,
+      "alt": "Window Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Bounce Light"
+    }
+  ]
+}

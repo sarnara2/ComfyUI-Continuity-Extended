@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/wandering",
+  "sourceHtmlSha256": "05a3722deaaf5b7b72cb38593f57cd26349cf035a884c083582bbe5a202eec40",
+  "description": "Wanderingは被写体の近くを好奇心で漂い、まだ対象を決めずに探すカメラです。既知の情報へ構図を変えるのではなく、何かを見つけるまで見ること自体が行動です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "見ることが行動です。導入、パーティー、街路で、何が重要か決めていない客のようにレンズが振る舞います。"
+        },
+        {
+          "index": 1,
+          "text": "目的は発見であり、最初から狙った主人公ではありません。カメラが対象を知って突き進めばWanderingは終わります。"
+        },
+        {
+          "index": 2,
+          "text": "狩りはTrackingです。何も見つけない見学も空虚であり、好奇心には探す価値のある世界が必要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Steadicamか手持ちで人の高さを使い、軸を固定しません。速度は意図的に不均一にします。"
+        },
+        {
+          "index": 1,
+          "text": "通行人、角、未完の出来事に視線をかすめてから到達します。例: Wandering camera near [Subject], unmotivated drift that becomes curiosity, a search without a target yet."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "場所を発見する導入や、まだ立場を選んでいないカメラなど探すことが主題の場面に。力関係がすでに分かっている場面では漂いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Handheldは身体と揺れであり、狙いを定めることもできます。Steadicamは漂うことも一直線に進むこともできる安定装置です。"
+        },
+        {
+          "index": 1,
+          "text": "Wanderingは狙いではなく発見という動機。三脚からのPanは一点から見渡し、Wanderingは移動します。"
+        },
+        {
+          "index": 2,
+          "text": "Handheld\n緊迫感、記録の真実、落ち着かない心。"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n建築の中をつなぐ長い移動。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Handheld"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『トゥモロー・ワールド』の冒頭は出来事が起こる前に街を発見し、『ザ・プレイヤー』の冒頭は多くを漂う探索が一つの文章になります。"
+        },
+        {
+          "index": 1,
+          "text": "知る前に見るという文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主人公を追うカメラや明確なTrackingとの混同。人物が最初から中央にいて必然的に見えるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "漂い、外し、見つける順にし、狙う前に空間を存在させます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のWanderingとは？"
+        },
+        {
+          "index": 1,
+          "text": "まだ対象を決めず空間を探索するカメラ。見ることが行動で、漂った後に発見が来ます。"
+        },
+        {
+          "index": 2,
+          "text": "WanderingとHandheldの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Handheldは支持方法と揺れ。Wanderingは最初から狙うのでなく好奇心で探す動機で、ベスト上で滑らかに漂うこともできます。"
+        },
+        {
+          "index": 4,
+          "text": "Wanderingを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "カメラがまだ立場を選んでいない導入や探索に。配置自体が目的の場面では漂いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "狙いを定めず発見する漂いを指定。例: Wandering camera near [Subject], unmotivated drift that becomes curiosity, a search without a target yet."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "漂うカメラの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Handheld"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "漂うカメラ"
+    }
+  ]
+}

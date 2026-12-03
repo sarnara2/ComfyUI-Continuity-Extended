@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/desaturation",
+  "sourceHtmlSha256": "001ef86bcfffaa9c9febb1c18237ccd71a503670fb2d2972a75d9ac1306e0757",
+  "description": "Desaturation 降低色彩强度但保留色相，让世界如冬季或蒙尘；剩余色彩仍能表达情绪，但不再鲜艳喧闹。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "降低色彩而不变成全黑白：灰绿的英国、蒙尘边境或灰烬色道路；情绪落在残留的红色尾灯或苍白面孔上。"
+        },
+        {
+          "index": 1,
+          "text": "观众感受到克制；如果需要银盐般浓重对比和刺眼高光，则不适合。"
+        },
+        {
+          "index": 2,
+          "text": "那是 Bleach Bypass。完全移除色相应选 Monochrome；情绪色彩超过现实则选 Hyper-Saturation。"
+        },
+        {
+          "index": 3,
+          "text": "青橙分离可以与中等饱和度共存；不要把互补色调色与降低色度混为一谈。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "整体降低色度，再决定保留哪些重点色，如实景灯、服装或血液。独立控制反差：降低饱和度不必然提高反差。"
+        },
+        {
+          "index": 1,
+          "text": "皮肤仍应可辨，只是色彩更克制。提示词：Desaturated palette on [Subject], chroma pulled back, dusty, wintered, emotion in leftover color accents."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合难民道路、冬季城市或道德困境，降低色彩但不变成全灰；不要当作 Bleach Bypass，除非需要黑白，否则不要完全去色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bleach Bypass 在降低色彩之外增加银盐反差和金属中间调；Monochrome 没有色度。"
+        },
+        {
+          "index": 1,
+          "text": "Cool Blue 是色相类别，仍可高饱和；Hyper-Saturation 是相反调节方向。"
+        },
+        {
+          "index": 2,
+          "text": "Bleach Bypass\n战争、犯罪或无情的世界。"
+        },
+        {
+          "index": 3,
+          "text": "Cool Blue\n冰冷机构、夜晚或疏离。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bleach Bypass"
+        },
+        {
+          "index": 2,
+          "alt": "Cool Blue"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《人类之子》让近未来英国如冬季般褪色，使残余色彩更有力量；《边境杀手》让边境蒙尘，色彩变得稀缺。"
+        },
+        {
+          "index": 1,
+          "text": "《末日危途》更接近灰烬；借鉴克制色相的手法，不复制天空。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Bleach Bypass 或 Monochrome：出现金属般压黑和粗颗粒，或完全没有色相。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：降低色度但保留可辨颜色，反差独立设定。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Desaturation 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "降低色彩强度但保留色相；画面如蒙尘或冬季，剩余色彩承担情绪。"
+        },
+        {
+          "index": 2,
+          "text": "Desaturation 与 Bleach Bypass 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Desaturation 是色度调节；Bleach Bypass 是银盐保留，伴随更强反差、金属高光和压低色彩。可以温和去饱和而不产生这些效果。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Desaturation？"
+        },
+        {
+          "index": 5,
+          "text": "当世界应褪色但不能完全灰色时使用；不适合无情银盐效果或响亮光亮的色彩。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Desaturation 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Desaturated palette on [Subject], chroma pulled back, dusty, wintered, emotion in leftover color accents. 禁止完全黑白和 Bleach Bypass 金属感。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Desaturation 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 3,
+      "alt": "Cool Blue"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Desaturation"
+    }
+  ]
+}

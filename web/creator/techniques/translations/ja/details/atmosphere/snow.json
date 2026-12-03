@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/snow",
+  "sourceHtmlSha256": "7814e60c7fd795eefbe8ea3ac32faa25aea684b4f61259349026d4d119d6d0d1",
+  "description": "雪は空中を落ちて地面に積もる氷です。逆光の大きな雪片、静かな空気、通過した人の足跡を作ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街灯を燃えない火花のような雪片が横切り、肩に白く積もります。"
+        },
+        {
+          "index": 1,
+          "text": "足跡が道を記し、世界が静かになります。"
+        },
+        {
+          "index": 2,
+          "text": "低いコントラストと落下する物で静けさを見せます。空と地面の両方を冬にしたいときに使います。"
+        },
+        {
+          "index": 3,
+          "text": "積もらない薄い空気はMist、液体が落ちる場合はRainです。"
+        },
+        {
+          "index": 4,
+          "text": "雨は濡れて反射し、雪は覆って足跡を記録します。明るい空の小さく速い粒は映像ノイズに見えます。"
+        },
+        {
+          "index": 5,
+          "text": "雪片の大きさを決め、逆光で照らします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "読める大きさの雪片を実際またはデジタルで空中に置き、逆光か横光で照らします。衣服、髪、手すり、地面に積もらせます。"
+        },
+        {
+          "index": 1,
+          "text": "暗い背景で雪片を分けるか、白地に白の静けさを選びます。風によって漂い方を決めます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: falling snow around [Subject], large flakes in backlight, muffled world, tracks, winter silence you can see."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ホームでの待機、狩り、地方の犯罪、静かな夜の街に。積もらない白い雨にはしません。"
+        },
+        {
+          "index": 1,
+          "text": "肩が乾き路面が濡れているだけなら雨です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rainは筋と反射を作ります。Mistは漂い、積雪しません。"
+        },
+        {
+          "index": 1,
+          "text": "Blue Hourは雪と組み合わせやすい空の状態で天候ではありません。Dust Motesは室内の光の筋の粒です。"
+        },
+        {
+          "index": 2,
+          "text": "Snowは降り、着地し、積もります。"
+        },
+        {
+          "index": 3,
+          "text": "Mist\n霧より柔らかく詩的な謎。"
+        },
+        {
+          "index": 4,
+          "text": "Blue Hour\n日没後も空に光が残る。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mist"
+        },
+        {
+          "index": 1,
+          "alt": "Blue Hour"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fargoは雪を地面、空気、孤立として使います。Let the Right One Inは雪片と静かな郊外を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "The Revenantは降雪と積雪の中に身体を置きます。ノイズの重ね合わせでなく積雪と逆光を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "白く着色した雨や粒子ノイズとは異なります。濡れた反射、積雪なし、大きさの分からない粒が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "逆光の大きな雪片、表面の積雪、足跡、柔らかなコントラストを作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSnowとは？"
+        },
+        {
+          "index": 1,
+          "text": "空中に降り地面に積もる氷を使う効果です。雪片、積雪、足跡で空間と通過を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "Rainとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "雨は液体で筋や反射を作り、雪は結晶が漂って積もります。路面が反射しコートが暗いままなら雨です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "冬の静けさや足跡を見せたいときに。積もらない白い雨にはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "逆光の大きな雪片と積雪を指定します。例: falling snow around [Subject], large flakes in backlight, muffled world, tracks. 衣服や地面の積雪を明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "雪の例"
+    },
+    {
+      "index": 1,
+      "alt": "Mist"
+    },
+    {
+      "index": 2,
+      "alt": "Blue Hour"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Snow"
+    }
+  ]
+}

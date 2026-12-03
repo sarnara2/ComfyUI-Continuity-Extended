@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/symmetry",
+  "sourceHtmlSha256": "b944ec0bdf0252246747c494c79f53adff4547e13847534e76cfa9f9d4213a73",
+  "description": "对称构图围绕一条轴线平衡视觉重量，通常以垂直中线为轴，让左右互相呼应。无论中央是否有人，整个世界都会显得经过设计，或刻意装作如此。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "左右互为镜像时，画面任何一边都没有独占的隐秘空间，整个空间带上仪式感。"
+        },
+        {
+          "index": 1,
+          "text": "歪掉的领带、缺失的灯、偏离轴线一步的人物，这些小小的破坏便成为全部事件。需要生活显得未经安排时，它并不合适。"
+        },
+        {
+          "index": 2,
+          "text": "厨房争吵、追逐、纪实街景中强行制造镜像会显得虚假，除非展厅、体制或梦境中的这种人为感正是目的。对称不等于把脸放在中央。"
+        },
+        {
+          "index": 3,
+          "text": "镜像般的走廊可能吞没稍晚才到达站位的人物。构图的秩序仍由建筑主导。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将摄影机放在布景中心线上，让实景灯、家具与竖线左右对应。"
+        },
+        {
+          "index": 1,
+          "text": "使用水平仪。一点透视建筑有帮助，但不是必要条件；平面拍摄建筑正立面，也能在没有纵深隧道的情况下形成镜像。"
+        },
+        {
+          "index": 2,
+          "text": "两翼都必须清晰时，收小光圈。可写Perfect symmetry around [Subject], mirrored architecture, a central axis, obsessive order。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "地点本身是一台秩序机器时使用，例如酒店、礼拜堂、飞船、法庭或玩偶屋。不要把它当作装饰，硬贴在没有轴线的地点上。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Centered Composition将主体放在轴线上。对称则让整个画面左右呼应，与是否存在该主体无关。"
+        },
+        {
+          "index": 1,
+          "text": "One-Point Perspective是一种透视结构，往往能产生对称；但没有纵深通道的浅平画面，也能让左右两翼匹配。Repetition and Pattern只重复单元，不要求镜像。"
+        },
+        {
+          "index": 2,
+          "text": "Asymmetry则拒绝这种左右对应。"
+        },
+        {
+          "index": 3,
+          "text": "Centered Composition\n表现控制、仪式、喜剧或命运。"
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n给命运一个消失点。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n动态平衡的基本构图，之后可以有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 2,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的应用案例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Grand Budapest Hotel将酒店当作服务体系的镜像图。2001: A Space Odyssey以轴向、双侧的秩序，宣告未来经过设计。"
+        },
+        {
+          "index": 1,
+          "text": "这种秩序上的一枚指纹般的小瑕疵，会被读成错误或预兆。这是构图语法，而不是滤镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是在左右不匹配的房间里，仅把演员摆在中央。脸正对画心，窗户却只在左侧，就是明显信号。"
+        },
+        {
+          "index": 1,
+          "text": "将摄影机移到建筑轴线上；或者放弃对称目标，改用具有真实平衡力量的Asymmetry。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的Symmetry是什么？"
+        },
+        {
+          "index": 1,
+          "text": "画面中的视觉重量围绕轴线平衡，通常是垂直中心线。左右呼应，世界显得经过设计。人物可以位于轴线上，也可以由建筑本身成为对称主体。"
+        },
+        {
+          "index": 2,
+          "text": "Symmetry与Centered Composition的区别"
+        },
+        {
+          "index": 3,
+          "text": "中央构图关注主体在轴线上的位置；对称关注视觉重量的镜像关系。可以在非对称房间里居中拍人物，也可以在对称大厅中让演员偏离中央。它们常一起出现，但不是同一种图式。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用Symmetry？"
+        },
+        {
+          "index": 5,
+          "text": "秩序本身就是意义时使用，例如仪式、控制带来的喜剧、科幻设计或体制建筑。不要强加给没有轴线的街道。"
+        },
+        {
+          "index": 6,
+          "text": "如何为AI图像或视频编写Symmetry提示词？"
+        },
+        {
+          "index": 7,
+          "text": "明确要求镜像与轴线。例如Perfect symmetry around [Subject], mirrored architecture, a central axis, obsessive order。指定匹配的实景灯和中心线上的摄影机；如果故事重点是唯一的不匹配元素，也将它写明。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Symmetry示例"
+    },
+    {
+      "index": 1,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 3,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Symmetry"
+    }
+  ]
+}

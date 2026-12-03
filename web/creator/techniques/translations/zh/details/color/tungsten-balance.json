@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/tungsten-balance",
+  "sourceHtmlSha256": "c8c165eb0e572e1e094cdf01aca0aaaac34e8d3e2b8c5aba90ee0f79af2dd2ea",
+  "description": "Tungsten Balance 将摄影机或胶片设为约 3200K，使钨丝实景灯近中性或略暖，日光等更冷光源变蓝；不同光源颜色作为信息保留。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "房间温暖，外面的世界不暖。酒店走廊、圣诞派对或被雪封住的酒店：3200K 灯具主导室内，窗户变冷。"
+        },
+        {
+          "index": 1,
+          "text": "混合光源不需字幕便能说明内外关系；安全与暴露可被一片玻璃分开。"
+        },
+        {
+          "index": 2,
+          "text": "整张图应是没有残余冷色的蜂蜜色时不适合，那是 Warm Amber 整体调色。"
+        },
+        {
+          "index": 3,
+          "text": "没有光源依据却把脸两半涂成青橙也不适合；这是真实灯具之间的白平衡关系，不是名为混合光的 LUT。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "白平衡设在约 3200K，或使用钨丝胶片；让 5600K 窗光、月光或冷 LED 变蓝。"
+        },
+        {
+          "index": 1,
+          "text": "保留 3200K 实景灯作为室内主光；色片可将其他光源向该平衡转换或远离。"
+        },
+        {
+          "index": 2,
+          "text": "彩光应一致地照在附近表面。提示词：Tungsten-balanced interior on [Subject], 3200K warmth, windows going cold blue, mixed sources telling inside versus out."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "房间暖而世界冷时使用，如冷窗的夜间室内或雪景前的派对；不要无光源依据地假造互补调色，也不要把所有灯归一为同一种白。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Warm Amber 是不一定混合光源的整体蜂蜜色；Cool Blue 让整个画面变冷。"
+        },
+        {
+          "index": 1,
+          "text": "Practical Lighting 提供此平衡拍摄的灯；Moonlight Gel 是现场冷主光，在钨丝平衡下会更冷。"
+        },
+        {
+          "index": 2,
+          "text": "Split Toning 在调色中给高光和阴影着色；这里是在拍摄时记录光源颜色。"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\n让布景照亮面孔。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        },
+        {
+          "index": 5,
+          "text": "Bleach Bypass\n战争、犯罪或无情的世界。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        },
+        {
+          "index": 3,
+          "alt": "Bleach Bypass"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《闪灵》让暖室内光与冷蓝窗光对比；《大开眼戒》让暖实景灯和冷夜光共存于房间。"
+        },
+        {
+          "index": 1,
+          "text": "《盗火线》和《她》也使用混合色温室内；借鉴 3200K 与日光关系，不复制墙纸。"
+        },
+        {
+          "index": 2,
+          "text": "The Shining 1980\n暖室内光源与冷蓝窗光对比。"
+        },
+        {
+          "index": 3,
+          "text": "Eyes Wide Shut 1999\n暖实景灯与冷夜光共存。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 1,
+          "alt": "Eyes Wide Shut 1999"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是没有冷色的 Warm Amber，或直接涂在脸上的 Teal and Orange：房间均匀蜂蜜色，或脸分色却没有窗或灯造成。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：3200K 平衡、可见暖实景灯、变蓝的日光或夜窗，以及一致溢光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Tungsten Balance 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "白平衡或胶片设置为约 3200K；钨丝灯近白或略暖，日光窗等较冷光源变蓝，混合颜色被保留为信息。"
+        },
+        {
+          "index": 2,
+          "text": "Tungsten Balance 与 Warm Amber 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Warm Amber 是让整幅图偏蜂蜜色的调色；Tungsten Balance 是让 3200K 光源正常、较冷光源变蓝的拍摄设置，混合室内不一定整体偏琥珀。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Tungsten Balance？"
+        },
+        {
+          "index": 5,
+          "text": "需要室内暖、室外冷，或灯具真实而窗户变蓝时使用；所有光源都应匹配同一白色时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Tungsten Balance 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Tungsten-balanced interior on [Subject], 3200K warmth, windows going cold blue, mixed sources telling inside versus out. 要求真实灯具，禁止无依据双色面孔。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Tungsten Balance 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 4,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 6,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 7,
+      "alt": "Eyes Wide Shut 1999"
+    },
+    {
+      "index": 8,
+      "alt": "Tungsten Balance"
+    }
+  ]
+}

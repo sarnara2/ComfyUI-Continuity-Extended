@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/flying-cam-transition",
+  "sourceHtmlSha256": "a5e2cacd64865505ccecbc9c92c10933e0b3e858c1ba21b0d7c9b13144250e13",
+  "description": "Flying Cam Transition 以一次连续飞行穿过墙或窗并抵达新房间，让建筑成为连接空间的隧道。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不切镜换房间：炫技开场、梦境或像思维的房屋，摄影机沿清晰路径穿过指定门槛抵达。"
+        },
+        {
+          "index": 1,
+          "text": "经过卡车隐藏切镜不是此技法；Through Object 使用道具，此处使用建筑。"
+        },
+        {
+          "index": 2,
+          "text": "空间关系必须可辨，否则特技只是噪声。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "沿规划好的三维或实体路径使用 FPV 式能量：窗户、洞口、门，随后在第二空间停稳；主体可等在另一侧或随摄影机同行。"
+        },
+        {
+          "index": 1,
+          "text": "一次运动。提示词：Flying-cam transition through [Subject]'s world, one continuous flight that punches a wall or window and lands in a new room."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合通过一次飞行换房间；不要在每个场景之间默认使用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pass Through 可把穿墙作为直线、无视物质的路径；FPV Drone 是飞行平台，此处重点是抵达新空间的设计性连接。"
+        },
+        {
+          "index": 1,
+          "text": "Set Transition 是更广的设计性连接；Through Object 使用杯子或钥匙孔，而非建筑墙面隧道。"
+        },
+        {
+          "index": 2,
+          "text": "Pass Through\n切开建筑而非影片。"
+        },
+        {
+          "index": 3,
+          "text": "FPV Drone\n极近距离和速度。"
+        },
+        {
+          "index": 4,
+          "text": "Set Transition\n空间本身完成剪辑。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pass Through"
+        },
+        {
+          "index": 2,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 4,
+          "alt": "Set Transition"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《遁入虚无》连续飞过墙与窗；《鸟人》以空间连续性穿越门槛。"
+        },
+        {
+          "index": 1,
+          "text": "语法：飞行、洞口、落点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是在黑帧隐藏切镜：突然进入新房间，没有穿洞过程。"
+        },
+        {
+          "index": 1,
+          "text": "飞过指定门槛并停稳，保持空间可读。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Flying Cam Transition 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一次连续飞行穿过墙或窗并抵达新房间，不切镜转换空间。"
+        },
+        {
+          "index": 2,
+          "text": "Flying Cam Transition 与 Pass Through 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Pass Through 强调可无视物质的路径；Flying Cam Transition 特指以建筑为隧道的飞行与设计性落点。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Flying Cam Transition？"
+        },
+        {
+          "index": 5,
+          "text": "开场或梦境中需要一次飞行换房间时；不应作为默认场景连接。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Flying Cam Transition 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定通过具体门槛进入新空间的一次飞行。例如：Flying-cam transition through [Subject]'s world, one continuous flight that punches a wall or window and lands in a new room."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Flying Cam Transition 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Pass Through"
+    },
+    {
+      "index": 5,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 7,
+      "alt": "Set Transition"
+    },
+    {
+      "index": 9,
+      "alt": "Flying Cam Transition"
+    }
+  ]
+}

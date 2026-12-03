@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/conveyor",
+  "sourceHtmlSha256": "f48d4ad7424246d55ca3e8edfc267456f647270bbc07007cf6cfe829602a0b65",
+  "description": "Conveyorは世界をベルトのように扱い、工場や無限の生産ラインに沿って一定速度で横へ移動します。被写体は静止したまま、次の品目が画面を通過できます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "工業、工程、ラインから逃れられない状況に。身体、箱、顔が一定速度で現れて去り、労働を機械として見せます。"
+        },
+        {
+          "index": 1,
+          "text": "コメディにも妄想的な不安にも使えます。伴走すべき歩行者には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "人物が道を選ぶならTruckingかTrackingで追います。感情に合わせて加減速するConveyorはベルトではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "横向きのドリー、スライダー、ベルト状のセットを一定速度で動かし、反復する品目を収める広角か準広角を使います。手前の機械が奥の壁より速く横切るようにします。"
+        },
+        {
+          "index": 1,
+          "text": "硬い実光源、緑やナトリウム灯など工業的な露出を使い、美顔照明は避けます。例: Conveyor move past [Subject], the world sliding on a belt, factory or infinite product line, relentless lateral travel."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "工場、顔の列、止まらない工程に。気軽な歩きながらの会話には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Truckingは歩く人の横に留まり速度は人間的。Tracking Shotは選ばれた道を追います。"
+        },
+        {
+          "index": 1,
+          "text": "Conveyorは人を気にしないライン。Dollyは任意の方向へ動けますが、こちらは横向きで規則的です。"
+        },
+        {
+          "index": 2,
+          "text": "Tracking Shot\n歩く人に伴走します。"
+        },
+        {
+          "index": 3,
+          "text": "Trucking\n歩く人の横に留まります。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Trucking"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『モダン・タイムス』は工場を身体が抜け出せないベルトにし、『パララックス・ビュー』は工業工程と試験映像の幾何学を罠にします。"
+        },
+        {
+          "index": 1,
+          "text": "一定の横速度と繰り返す品目が文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "歩く人に伴走するTruckingとの混同。人物が散歩しカメラが丁寧に付き添うのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "一定の横速度、反復する品目、ライン上の一品としての人物を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のConveyorとは？"
+        },
+        {
+          "index": 1,
+          "text": "世界が工場のベルトのように一定速度で横へ流れるカメラ。人物が静止していても品目が次々現れます。"
+        },
+        {
+          "index": 2,
+          "text": "ConveyorとTruckingの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Truckingは歩く人の横に留まります。Conveyorは一定速度、反復する品目、逃れられない工業的な工程です。"
+        },
+        {
+          "index": 4,
+          "text": "Conveyorを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "工場、工程、人を飲み込むシステムに。気軽な歩きながらの会話には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "一定の横速度とベルトや生産ラインを指定。例: Conveyor move past [Subject], the world sliding on a belt, factory or infinite product line, relentless lateral travel."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "コンベヤー移動の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Trucking"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "コンベヤー移動"
+    }
+  ]
+}

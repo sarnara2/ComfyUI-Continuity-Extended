@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/volumetric-light",
+  "sourceHtmlSha256": "3dc33ebed4de5b5803ab69dde38e1c1b20e8b4702c3130704c85f78e291c90f9",
+  "description": "Volumetric Light 利用薄霾、雾、尘、烟等颗粒使光束在空气中可见；光束明显时也称 God Rays 或 Crepuscular Rays。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空气也必须被拍摄：教堂、森林或烟雾档案室中，光束就是建筑。"
+        },
+        {
+          "index": 1,
+          "text": "光源暗示画外世界；没有颗粒时只看见光落在哪里，看不到其路径。"
+        },
+        {
+          "index": 2,
+          "text": "干净空气中仍要求光束，或薄霾浓到压平所有纵深时不适合；没有灯的漂浮发光条纹只是贴纸。"
+        },
+        {
+          "index": 3,
+          "text": "不是体积光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要方向性光源，通常偏后或高位硬光，以及薄霾、灰尘、雨或烟等散射介质。摄影机通常需看到部分光束角度，因此背光有帮助。"
+        },
+        {
+          "index": 1,
+          "text": "颜色随光源，如暖阳、冷窗或白探照灯；限制薄霾浓度以保持前后景分离。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Volumetric rays through haze around [Subject], visible beams, dust in the shaft, cathedral or forest light as architecture."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空气是画面一部分时使用，如烟雾室内、森林早晨或探照灯；不要添加没有光源和介质的漂浮条纹。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Backlight 是常用于显现体积的后方方向；Atmospheric Haze 是介质。"
+        },
+        {
+          "index": 1,
+          "text": "Dappled Light 在表面形成图案，Volumetric Light 在空气中形成图案；Epiphany 可使用突然光束，但重点是与领悟同步的变化。"
+        },
+        {
+          "index": 2,
+          "text": "人物保持暗色时 Silhouette 可位于明亮光束中。"
+        },
+        {
+          "index": 3,
+          "text": "Atmospheric Haze\n展示公里级距离。"
+        },
+        {
+          "index": 4,
+          "text": "Backlight\n让暗人物与暗背景分离。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 1,
+          "alt": "Backlight"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手 2049》让尘与薄霾使室内光束具有实体；《生命之树》让森林与室内阳光成为可见建筑。"
+        },
+        {
+          "index": 1,
+          "text": "《银翼杀手》（1982）探照灯穿过烟雾使用相同物理。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是空气不可见的背光轮廓，或绘制的 God Rays 贴纸：条纹不受灯和身体影响。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：添加散射介质和真实后方或高位光源，让身体中断光束。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Volumetric Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "由薄霾、雾、尘、烟或颗粒显现的光束；拍摄光的路径，而不仅是其落点。"
+        },
+        {
+          "index": 2,
+          "text": "Volumetric Light 与 Backlight 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Backlight 是从后方来的方向；Volumetric Light 是介质中可见的光束，背光常有助于看见它。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Volumetric Light？"
+        },
+        {
+          "index": 5,
+          "text": "空气、尘或烟应成为可见建筑时使用；干净空气或薄霾会压平所有层次时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Volumetric Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定真实光源和散射介质、可见光束及束中灰尘；身体可中断光束，不要无来源发光条纹。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Volumetric Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 2,
+      "alt": "Backlight"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Volumetric Light"
+    }
+  ]
+}

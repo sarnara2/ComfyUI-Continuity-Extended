@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/shadow-box",
+  "sourceHtmlSha256": "4327615696f7c7b47d3cb8f1aaa933f157aa8d155acdba786a98ff4f03b26314",
+  "description": "Shadow Box 用多层剪影讲述故事，以背光前堆叠的平面形成深度，如黑暗构成的纸剧场。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一列黑色剪影：骑手、树和宫殿各占一层；适合纸卡戏剧感，而非有补光的立体房间。"
+        },
+        {
+          "index": 1,
+          "text": "真实地点中的单个逆光人物或有彩绘面孔的微缩模型不适合；只有一层黑影是 Silhouette。"
+        },
+        {
+          "index": 2,
+          "text": "完整布景和立体尺度属于 Diorama。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将人物与建筑剪成独立图层，在硬背光前按深度间隔排列。"
+        },
+        {
+          "index": 1,
+          "text": "面部不补光，边缘保持图形感。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机缓慢移动时，各层可产生视差；光源在后方。"
+        },
+        {
+          "index": 3,
+          "text": "摄影机在前方；若有颜色，来自背光或少量染色层，不是有体积的皮肤。"
+        },
+        {
+          "index": 4,
+          "text": "提示词：shadow-box of the subject: layered cut-outs, depth as stacked silhouettes, a diorama of darkness."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合像纸制夜间戏剧的场景；脸部需要皮肤纹理和眼神光时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Silhouette 通常是现实空间中的单个逆光人物；Shadow Box 堆叠多层剪影。"
+        },
+        {
+          "index": 1,
+          "text": "Diorama 是有立体体积的微缩世界；Shadow Box 是黑色平面而非补光小布景。"
+        },
+        {
+          "index": 2,
+          "text": "Silhouette\n形状比身份重要。"
+        },
+        {
+          "index": 3,
+          "text": "Diorama\n将宏大场景缩至架上。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 2,
+          "alt": "Diorama"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《阿基米德王子历险记》以层叠戏剧方式制作剪影动画；卡拉·沃克的剪纸队列是静态与装置艺术近亲。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴层叠黑色语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是单个 Silhouette 或照亮的 Diorama：出现皮肤纹理或只有一层黑影。"
+        },
+        {
+          "index": 1,
+          "text": "堆叠剪纸层、背后硬光、人物无补光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Shadow Box 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以层叠剪纸和剪影表达深度的黑暗纸剧场，而非自然主义补光空间。"
+        },
+        {
+          "index": 2,
+          "text": "Shadow Box 与 Silhouette 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Silhouette 通常是单个逆光身体；Shadow Box 将多层剪影按深度堆叠。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Shadow Box？"
+        },
+        {
+          "index": 5,
+          "text": "队列、寓言或纸剪夜景应读作多层黑色时；脸部需要皮肤和主光时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Shadow Box 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Shadow-box of [Subject], layered cut-outs, depth as stacked silhouettes，要求多层、硬背光和不补光的人物。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Shadow Box 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 5,
+      "alt": "Diorama"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Shadow Box"
+    }
+  ]
+}

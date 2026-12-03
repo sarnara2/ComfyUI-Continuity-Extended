@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/deep-focus",
+  "sourceHtmlSha256": "08c239397d3eb4cb049bcb1a1802f204aabb934c3ab4f36a482380f2f3a768c2",
+  "description": "一つの画像で近景から遠景まで複数の距離を連続して鮮明に見せる手法です。奥行きに動作を配置することと、焦点が全体に合うことは別です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズ近くで手が書類に判を押し、遠い戸口で来客が待っています。"
+        },
+        {
+          "index": 1,
+          "text": "両方が読めるため、焦点移動やカットで指定されず観客が視線を選べます。"
+        },
+        {
+          "index": 2,
+          "text": "原因と結果が同じ部屋にあります。窓の外の子どもと書類に署名する大人など、空間全体が物語の場合に使います。"
+        },
+        {
+          "index": 3,
+          "text": "演出は人物の配置が担い、レンズは一つを選びません。"
+        },
+        {
+          "index": 4,
+          "text": "世界を排除したい親密な場面や、小さな絞りに必要な光がない場合には不向きです。二つの鮮明な層の間がぼけるならSplit Diopterや合成です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "短めの焦点距離、小さな絞り、十分な光、被写体との距離を調整します。有名な例にはカメラ内合成を使ったものもあります。"
+        },
+        {
+          "index": 1,
+          "text": "見た目だけで一回の撮影方法とは断定できません。プロンプト: everything sharp from a named near object to the far plane, no rack, no seam, continuous space."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手前の事務員の手と遠い戸口の不安な来客を同時に鮮明に見せます。ぼけの境界で画面が分かれている場合はDeep Focusではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Shallow Focusは一つの層を分離し、Deep Focusは両方を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Split Diopterは二つの距離を鮮明にする代わりに境界やぼけの帯を生みます。Layered Depthは奥行きの配置です。"
+        },
+        {
+          "index": 2,
+          "text": "配置は浅い焦点でも深い焦点でも撮れます。Rack Focusは観客の視線を選びます。"
+        },
+        {
+          "index": 3,
+          "text": "Deep Focusは選択を観客に任せます。Forced Perspectiveでは縮尺の錯覚をぼけで暴かないために深い焦点が必要な場合もあります。"
+        },
+        {
+          "index": 4,
+          "text": "Layered Depth\n歩いて入れるような奥行き。"
+        },
+        {
+          "index": 5,
+          "text": "Split Diopter\n二つの距離を同時に鮮明にする。"
+        },
+        {
+          "index": 6,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Layered Depth"
+        },
+        {
+          "index": 2,
+          "alt": "Split Diopter"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Citizen Kaneは大人の背後の窓の外にいる少年を読めるように保ちます。Touch of Evilは近くと遠くの人物を同じ構図に見せます。"
+        },
+        {
+          "index": 1,
+          "text": "The Best Years of Our Livesは部屋全体で同時に動作を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "Citizen Kane 1941\n大人の背後の窓の外の少年が見える。"
+        },
+        {
+          "index": 3,
+          "text": "Touch of Evil 1958\n近くと遠くの人物が明瞭な構図を共有する。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Citizen Kane 1941"
+        },
+        {
+          "index": 1,
+          "alt": "Touch of Evil 1958"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "二つの鮮明な層の間がぼけるSplit Diopterや合成は別物です。縦のぼけの帯や粒子の不一致、焦点移動が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "遠近を合わせ、継ぎ目なく連続した空間の近くと遠くを鮮明にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDeep Focusとは？"
+        },
+        {
+          "index": 1,
+          "text": "広い距離範囲を一つの画像で鮮明にし、近景と遠景の動作を焦点移動なしに読めるようにする手法です。"
+        },
+        {
+          "index": 2,
+          "text": "Split Diopterとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Deep Focusは空間を連続して鮮明にします。Split Diopterは二つの距離を鮮明にする半分のレンズで、その間にぼけの境界ができます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "部屋全体から観客が物語を見つける場合に。被写体の分離が目的の場合や光が足りない場合は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "手前の物と遠景を指定し、両方を鮮明に、焦点移動と継ぎ目なしで遠近を連続させるよう求めます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "深い焦点の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Layered Depth"
+    },
+    {
+      "index": 5,
+      "alt": "Split Diopter"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Citizen Kane 1941"
+    },
+    {
+      "index": 10,
+      "alt": "Touch of Evil 1958"
+    },
+    {
+      "index": 11,
+      "alt": "Deep Focus"
+    }
+  ]
+}

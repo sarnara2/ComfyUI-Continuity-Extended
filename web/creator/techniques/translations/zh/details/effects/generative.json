@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/generative",
+  "sourceHtmlSha256": "5410c298b6b2c44edaa217ccc0f90485ca83bd51a16547f03ebeb69c7af68c32",
+  "description": "Generative Visuals 展示规则、颗粒与迭代形成画面的过程，使系统本身可见，而非只展示完成的照片。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "身体、城市或云不是摆放出来，而是生长出来。"
+        },
+        {
+          "index": 1,
+          "text": "细胞、颗粒或代理反复迭代直到人物出现；适合强调图像如何生成。"
+        },
+        {
+          "index": 2,
+          "text": "编解码损坏或人物变成野兽不适合；运动向量破坏属于 Datamosh。"
+        },
+        {
+          "index": 3,
+          "text": "身体连续变成另一身体属于 Transformation。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把形成中的物质当作可照明的实体，指定规则、颗粒尺度和掠过它们的硬光或柔光。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机可固定，让生长本身成为运动；保持主体可辨。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：generative image of the subject: forms grown by rule, particles, and iteration, cinema made by a system."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合世界或面孔仍在组装的时刻；已完成且不需要规则的肖像不应只加风格滤镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Datamosh 是关键帧缺失、运动向量拖影造成的压缩故障；Generative Growth 是生成规则。"
+        },
+        {
+          "index": 1,
+          "text": "Transformation 在连续画面中改变身体或房间；Generative 显示构建画面的系统。"
+        },
+        {
+          "index": 2,
+          "text": "Datamosh\n有意破坏文件。"
+        },
+        {
+          "index": 3,
+          "text": "Transformation\n变化本身是场景。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Datamosh"
+        },
+        {
+          "index": 2,
+          "alt": "Transformation"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《失衡生活》相关的过程电影让系统和时间塑造画面；音乐视频中的生成段落以迭代为事件。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴过程语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Datamosh 或无规则融化：块状编码拖影，或脸部无规则液化。"
+        },
+        {
+          "index": 1,
+          "text": "指定迭代规则、可数颗粒和系统最终形成的主体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Generative 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通过规则、颗粒与迭代生长形状，让形成图像的系统可见。"
+        },
+        {
+          "index": 2,
+          "text": "Generative 与 Datamosh 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Datamosh 有意破坏文件；Generative 通过规则迭代构建图像。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Generative？"
+        },
+        {
+          "index": 5,
+          "text": "城市组装、颗粒生成人体等按规则生成本身是场景时；已完成静帧上的普通滤镜不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Generative 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Generative image of [Subject], forms grown by rule, particles, and iteration，指定规则、颗粒尺度、光线和可辨终态。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Generative 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Datamosh"
+    },
+    {
+      "index": 5,
+      "alt": "Transformation"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Generative"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/cross-lighting",
+  "sourceHtmlSha256": "529b391aa18e2c752e4e6db5d93be3e74e445670e7d28ee130d1d63be7972b03",
+  "description": "크로스 라이팅은 반대쪽 방향에서 두 주광을 사용해 각 인물이나 몸의 양쪽에 주광과 먼 쪽 윤곽광을 만든다. 대화, 무대와 콘서트에 자주 사용한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "두 도덕적 광원일 수도, 얼굴이 모두 보여야 하는 두 사람일 수도 있다. 드러머의 땀, 듀엣 또는 싸움에서 각 조명이 상대에게 주광이 되므로 양쪽에 윤곽이 생긴다."
+        },
+        {
+          "index": 1,
+          "text": "연극적인 에너지는 연기만이 아니라 두 윤곽광에서 나온다. 광원 하나의 방, 램프 하나로 설명되는 밤 실내 또는 한 얼굴의 진정한 스플릿에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "두 주광이 모두 정면이면 화면이 평평해진다. 한쪽만 주광이면 Side Lighting이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "두 주광을 대략 서로 반대에 두고 각 광원은 카메라와 피사체의 축에서 약 70~110도 옆에 둔다. 보통 약간 뒤에 두어 주광과 윤곽광을 함께 만든다. 콘서트는 강하고 대화는 더 부드러울 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "색을 맞추거나 따뜻함과 차가움처럼 각 쪽에 다른 색 필터를 쓸 수 있다. 플래그로 렌즈를 가린다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]에 서로 반대인 두 주광과 양쪽의 윤곽광을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "무대, 땀 또는 두 사람을 서로 반대쪽 광원으로 비춰야 할 때 사용한다. 한 램프의 아파트를 콘서트처럼 보이게 할 의도가 없다면 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Side Lighting은 한 방향이다. Rim Light는 두 번째 주광이 아닌 얇은 뒤쪽 윤곽이다."
+        },
+        {
+          "index": 1,
+          "text": "Kicker는 하나의 먼 쪽 강조다. Three-Point Lighting은 두 반대 주광이 아닌 키, 필과 역광을 쓴다."
+        },
+        {
+          "index": 2,
+          "text": "Split은 한 주광으로 얼굴 하나를 나눈다."
+        },
+        {
+          "index": 3,
+          "text": "Rim Light\n인물의 일부를 남기는 그래픽적인 윤곽."
+        },
+        {
+          "index": 4,
+          "text": "Side Lighting\n얼굴을 조각처럼 빚는다."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rim Light"
+        },
+        {
+          "index": 1,
+          "alt": "Side Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Whiplash는 밴드를 교차 조명해 양쪽에서 윤곽과 땀이 읽히게 한다. A Star Is Born의 콘서트와 무대 장면도 반대 주광을 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "두 광원과 두 경계가 핵심이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "한쪽 주광이나 정면의 필 두 개가 될 수 있다. 윤곽이 한쪽뿐이거나 양쪽 뺨이 평평한지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "강하거나 중간 성질의 주광을 서로 반대쪽의 약간 뒤에 두어 각각 먼 경계를 만들게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Cross Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "반대 방향에서 조명해 한 인물의 양쪽이나 두 인물에게 각각 주광과 윤곽을 만드는 방식입니다. 대화, 무대와 콘서트에 흔합니다."
+        },
+        {
+          "index": 2,
+          "text": "Cross Lighting과 Side Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Side Lighting은 한쪽의 주광입니다. Cross Lighting은 서로 반대인 두 주광으로 양쪽 또는 두 사람을 비춥니다."
+        },
+        {
+          "index": 4,
+          "text": "Cross Lighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "무대, 콘서트 또는 두 사람의 얼굴을 각각 비춰야 하는 촬영에 사용합니다. 하나의 자연스러운 램프가 주광인 장면에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Cross Lighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "서로 반대인 두 주광과 두 윤곽광을 지정하고 빛의 성질과 색 차이를 밝히세요. 한쪽만 가르는 조명과 구분합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cross Lighting example"
+    },
+    {
+      "index": 1,
+      "alt": "Rim Light"
+    },
+    {
+      "index": 2,
+      "alt": "Side Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Cross Lighting"
+    }
+  ]
+}

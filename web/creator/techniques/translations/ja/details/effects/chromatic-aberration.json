@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/chromatic-aberration",
+  "sourceHtmlSha256": "69b8802a9d445eac0608395c1009dbe6f60b92a09ffbfa92080edadce71b62c0",
+  "description": "波長ごとの焦点や倍率の違いで輪郭に色の縁が生じる収差です。画面端ほど強い赤とシアンなどの縁や、焦点面の前後で異なる色のぼけが現れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "安価、広角、古いレンズでは色が同じ面に集まらず、枝や肩、ネオンの縁に色が付きます。"
+        },
+        {
+          "index": 1,
+          "text": "意図的または古いレンズの不完全さを示します。ローファイな夜、光学的な夢、開放の広角に使えます。"
+        },
+        {
+          "index": 2,
+          "text": "色の縁はコントラストの強い輪郭に沿い、端で強くします。画面全体のRGB分離はチャンネルのずれであり収差ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "画像全体が三色のコピーになるならデジタル処理です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "広角、開放、単純または古いレンズを使います。倍率色収差は画面中央からの距離に応じて強くなります。"
+        },
+        {
+          "index": 1,
+          "text": "軸上色収差は焦点面の前後で異なる色のぼけになります。画像全体の色チャンネルをずらさず、明暗差の強い縁に色を加えます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: red-cyan fringing at high-contrast edges, stronger at the frame edge, cheap or vintage glass."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雨の高架下でネオンと人物の縁に赤とシアンの色を付けます。人物全体をRGB分離しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lens Flareは散乱やゴーストで、色の縁ではありません。Fisheyeは極端な樽型歪みです。"
+        },
+        {
+          "index": 1,
+          "text": "色収差を伴うことはありますが、Fisheyeは幾何学的な歪みです。Vintage Cine Glassには色収差、霞、周辺減光が含まれることがあります。"
+        },
+        {
+          "index": 2,
+          "text": "Distortionsは空間の変形、色収差は焦点や倍率による色の誤差です。"
+        },
+        {
+          "index": 3,
+          "text": "Fisheye\n空間をドーム状に歪める。"
+        },
+        {
+          "index": 4,
+          "text": "Vintage Cine Glass\n記憶、時代、解像度より美しさ。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fisheye"
+        },
+        {
+          "index": 2,
+          "alt": "Vintage Cine Glass"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Spring Breakersはパーティーの灯りに安価なレンズ風の色の縁やアナログの乱れを使います。音楽映像でも夜の開放撮影を表すために強調されます。"
+        },
+        {
+          "index": 1,
+          "text": "Enter the Voidは主観的な夜に光学的な誤差を使います。表面を複製するのでなく文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "全画面のRGB分離、フレア、魚眼の伸びとは異なります。人物全体が三色のコピーになる、または輪郭の色がなく虹の筋だけがある場合は別物です。"
+        },
+        {
+          "index": 1,
+          "text": "色を強い明暗差の輪郭に限定し、中央より端を強くして、画像の本体は重ねたままにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のChromatic Aberrationとは？"
+        },
+        {
+          "index": 1,
+          "text": "波長ごとの焦点や倍率の違いで生じる色の縁です。倍率色収差は輪郭、軸上色収差は焦点の前後のぼけに色を付けます。"
+        },
+        {
+          "index": 2,
+          "text": "Lens Flareとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "フレアはレンズ内の散乱光によるゴーストや幕、色収差は焦点や倍率の違いによる輪郭の色です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "古いレンズ、広角の夜、不完全で不安定な印象を出す場合に。画面全体のチャンネル分離は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "明暗差の強い輪郭の赤とシアンなどの色縁を指定し、端ほど強くします。全画面RGBずれは避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "色収差の例"
+    },
+    {
+      "index": 1,
+      "alt": "Fisheye"
+    },
+    {
+      "index": 3,
+      "alt": "Vintage Cine Glass"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Chromatic Aberration"
+    }
+  ]
+}

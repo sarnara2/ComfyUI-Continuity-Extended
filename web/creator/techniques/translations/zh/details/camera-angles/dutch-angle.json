@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/dutch-angle",
+  "sourceHtmlSha256": "4880ef67d5a0877a1b6b9dbe54167dc311d7357d3e5ead47baabc03c1168419c",
+  "description": "Dutch Angle 沿镜头轴旋转摄影机，让地平线和垂直线倾斜；通常保持静态，使重力方向不再指向画面底部。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "俯仰是向上或向下看，横滚则使地面倾斜。"
+        },
+        {
+          "index": 1,
+          "text": "Dutch 是关于重力而非高度权力的选择，适合道德或精神已失衡的城市、战斗或人物。"
+        },
+        {
+          "index": 2,
+          "text": "相邻水平镜头让倾斜有意义；每个机位都倾斜就失去对比。"
+        },
+        {
+          "index": 3,
+          "text": "它不是 Low Angle：水平横滚的仰视属于另一轴。"
+        },
+        {
+          "index": 4,
+          "text": "它也不是镜头中逐渐旋转的 Dutch Roll；静态 Dutch 是冻结的决定。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "绕镜头轴旋转，常用约 15 至 30 度；超过 45 度常像错误。"
+        },
+        {
+          "index": 1,
+          "text": "有意构图楼梯扶手、街道及身体对角线，保持布景刚性。"
+        },
+        {
+          "index": 2,
+          "text": "感觉应来自视点而非弯曲墙壁；决定反打是否保持水平作对比。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Dutch angle, camera rolled 20 to 30 degrees, diagonal horizon."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界失衡时使用，例如楼梯间对峙：扶手斜穿画面，双脚仍踩在真实台阶。"
+        },
+        {
+          "index": 1,
+          "text": "不要把它当作每个反派或夜街的装饰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "水平地平线的 Eye Level 是对照；Incline 是较轻微的几度倾斜。"
+        },
+        {
+          "index": 1,
+          "text": "Dutch Roll 和 Camera Roll 是该轴上的运动；Low Angle 向上俯仰，High Angle 向下俯仰。"
+        },
+        {
+          "index": 2,
+          "text": "只有加入横滚才是 Dutch。"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Roll\n不安随时间到来，而非静态倾斜。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        },
+        {
+          "index": 5,
+          "text": "High Angle\n脆弱、监视或房间地图。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Roll"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 3,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《第三人》倾斜维也纳街道与相遇，使战后城市失衡；《为所应为》只在选定冲突中倾斜。"
+        },
+        {
+          "index": 1,
+          "text": "《碟中谍》使用倾斜布拉格镜头；后来的旋转保险库是布景运动。借用有动机的静态横滚而非永久倾斜。"
+        },
+        {
+          "index": 2,
+          "text": "《第三人》（1949）\n倾斜观察维也纳街道与相遇。"
+        },
+        {
+          "index": 3,
+          "text": "《为所应为》（1989）\n倾斜构图强化选定冲突。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Low Angle 俯仰或运动中的 Dutch Roll：天花板入画但地平线水平，或希望静止却发生旋转。"
+        },
+        {
+          "index": 1,
+          "text": "保持俯仰水平，横滚 20 至 30 度并锁定；另一个错误是每个机位都装饰性倾斜 60 度。"
+        },
+        {
+          "index": 2,
+          "text": "下一个镜头也倾斜则失去对比。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dutch Angle 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通过横滚摄影机使地平线和垂直线倾斜，通常静态地故意改变画面与重力的关系。"
+        },
+        {
+          "index": 2,
+          "text": "Dutch Angle 与 Low Angle 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Low Angle 从眼睛下方向上俯仰；Dutch Angle 横滚使地板倾斜。两者可以结合，但属于不同轴。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dutch Angle？"
+        },
+        {
+          "index": 5,
+          "text": "需要用几何表现失衡、侵略性或病态世界时；不要默认用于所有夜景或反派。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dutch Angle 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Dutch angle of [Subject], camera rolled 20 to 30 degrees, diagonal horizon, static cant, walls not warped. 明确不是仰视或旋转运动。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dutch Angle 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dutch Roll"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "High Angle"
+    },
+    {
+      "index": 8,
+      "alt": "Dutch Angle"
+    }
+  ]
+}

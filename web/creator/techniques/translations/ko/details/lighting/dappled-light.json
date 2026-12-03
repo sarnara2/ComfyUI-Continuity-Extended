@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/dappled-light",
+  "sourceHtmlSha256": "4cde8e5f2d4de71bfd57d68f3dbe5fce1c092ca7341aa15d15d3c5f0f81b685d",
+  "description": "대플드 라이트는 강한 빛이 나뭇잎, 물, 블라인드 등 불규칙한 가림물에 의해 나뉘어 생기는 밝고 어두운 반점이다. 유기적인 무늬가 종종 움직인다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "나무가 코트 위에 무늬를 그린다. 정글, 과수원이나 침실 블라인드는 인물을 여러 반점으로 나눈다."
+        },
+        {
+          "index": 1,
+          "text": "자연이나 건축물이 로고처럼 설계된 느낌 없이 고보 역할을 한다. 깨끗한 뷰티 클로즈업이나 명확한 감옥 창살 표현에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "선명한 로고나 완벽한 평행 블라인드라면 Gobo Lighting에 가깝다. Dappled는 불규칙한 잎 모양이나 물의 반사 무늬를 원한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "비교적 강한 태양이나 조명과 그 사이의 잎, 나무, 수면 또는 더러운 유리 같은 가림층이 필요하다. 가림물과 피사체의 거리가 반점의 부드러움을 결정한다."
+        },
+        {
+          "index": 1,
+          "text": "보통 자연광 색을 사용한다. 바람이나 물에 따라 무늬가 움직인다."
+        },
+        {
+          "index": 2,
+          "text": "실제 나무 아래에서 [Subject]에 닿는 잎 사이 햇빛, 불규칙한 밝은 반점과 잎 모양 그림자를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "숲길이나 나무 아래 낮잠처럼 자연이나 블라인드가 주광을 나누어야 할 때 사용한다. 가림 없는 깨끗한 주광에 후반 작업으로 반점을 스티커처럼 그리지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Gobo Lighting은 쿠콜로리스, 창살이나 블라인드로 그래픽을 만드는 설계된 방식이다. Dappled는 대개 자연의 불규칙한 무늬다."
+        },
+        {
+          "index": 1,
+          "text": "선명한 반점에는 Hard Light가 필요하다. 창밖 나무를 통과한 Window Light도 대플드가 될 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "Volumetric Light는 공기의 빛줄기이고 Dappled는 표면의 반점이다."
+        },
+        {
+          "index": 3,
+          "text": "Gobo Lighting\n방의 무늬가 인물에 새겨진다."
+        },
+        {
+          "index": 4,
+          "text": "Hard Light\n거친 질감, 한낮의 태양 또는 심문."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gobo Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Thin Red Line은 정글 나뭇잎이 병사 위의 햇빛을 나누게 한다. Moonlight는 나뉜 낮과 밤의 광원으로 몸에 불규칙한 반점을 만든다."
+        },
+        {
+          "index": 1,
+          "text": "질감 오버레이가 아닌 실제 가림물이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "깨끗한 주광이나 설계된 창살 고보가 될 수 있다. 피부가 균일하거나 완벽하게 평행한 판자인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "실제 나무, 물 또는 불규칙한 잎을 강한 빛의 경로에 둔다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Dappled Light란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "강한 빛 앞의 나뭇잎, 물 또는 유사한 불규칙한 가림물로 생기는 빛과 그림자 반점입니다. 유기적인 무늬가 특징입니다."
+        },
+        {
+          "index": 2,
+          "text": "Dappled Light와 Gobo Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Dappled는 대개 자연에서 생긴 불규칙한 무늬입니다. Gobo는 쿠콜로리스, 블라인드나 창살 같은 설계된 무늬를 투사합니다."
+        },
+        {
+          "index": 4,
+          "text": "Dappled Light는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "나무 아래, 물가 또는 얼룩진 유리를 통해 주변 세계가 주광을 나눠야 할 때 사용합니다. 깨끗한 글래머나 감옥 창살 표현에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Dappled Light를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "강한 태양 앞에 실제 나무나 불규칙한 가림물을 두고 옷과 피부에 잎 모양이나 물 반사 반점을 지정하세요. 깨끗한 주광과 평행 창살은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Dappled Light example"
+    },
+    {
+      "index": 1,
+      "alt": "Gobo Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Dappled Light"
+    }
+  ]
+}

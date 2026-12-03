@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/match-action",
+  "sourceHtmlSha256": "9a5bc5ccbd5f064fa4bb58587fa3f0e65f98dc9db7316a9d3cc3b4df28334198",
+  "description": "Match on Action 在一个连续动作中切换摄影机位置，让第一镜开始、第二镜完成同一手势，以动作桥接景别或角度变化。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "广景中手伸向门把，近景中同一只手、同速度、同袖子完成转动。"
+        },
+        {
+          "index": 1,
+          "text": "观众跟随动作而非检查剪接；任务是在运动中隐藏切口。"
+        },
+        {
+          "index": 2,
+          "text": "动作不连续或希望观众看到时间跳跃时不适合；相似画面中跳时间是 Jump Cut。"
+        },
+        {
+          "index": 3,
+          "text": "同轴切近但没有桥接手势是 Axial Cut；换手、方向反转或重复太多动作会破坏连续。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "重复动作并匹配速度、手、物件位置和身体方向；在加速或中点等可读阶段切换，而非动作结束后。"
+        },
+        {
+          "index": 1,
+          "text": "检查画面方向和声音连续性；两侧是同一事件的不同视图。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：the motion started in one shot and finished in the next, same hand, same object, two framings."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "开门、出拳、坐下或倒水的同一动作需换景别或角度时使用；不要跳到另一天或另一房间。"
+        },
+        {
+          "index": 1,
+          "text": "世界改变而运动向量继续时属于 Match Motion。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Match Cut 呼应两个不同图像；Match on Action 是一个动作、两个视角。"
+        },
+        {
+          "index": 1,
+          "text": "Axial Cut 同轴跳距离，不需桥接手势；Match Motion 可让身体在不同地点或现实中以相似方向速度继续。"
+        },
+        {
+          "index": 2,
+          "text": "Invisible Cut 用遮挡或模糊隐藏剪接，不依赖可读手势。"
+        },
+        {
+          "index": 3,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        },
+        {
+          "index": 4,
+          "text": "Axial Cut\n改变景别而不改变角度。"
+        },
+        {
+          "index": 5,
+          "text": "Graphic Match\n形状带你跨越时间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Match Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Axial Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Graphic Match"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "巴斯特·基顿的《邻居》在不同视角间连接庭院运动；《黑客帝国》让手势贯穿不同景别和视点。"
+        },
+        {
+          "index": 1,
+          "text": "经典连续喜剧和动作都依靠这种连接；借用原则而非复制拳击。"
+        },
+        {
+          "index": 2,
+          "text": "《邻居》（1920）\n基顿的庭院运动跨镜头连接。"
+        },
+        {
+          "index": 3,
+          "text": "《黑客帝国》（1999）\n动作跨越变化的景别和视角。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Jump Cut 跳时间或 Axial Cut 跳尺度但无桥接动作；近镜换另一只手、走向反转或动作完成两次是信号。"
+        },
+        {
+          "index": 1,
+          "text": "匹配手、速度、物件和方向，在运动中而非结束后剪接。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Match on Action 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在连续手势进行中剪接，让第一视角开始动作、第二视角完成动作。"
+        },
+        {
+          "index": 2,
+          "text": "Match on Action 与 Match Cut 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Match on Action 保持同一事件并隐藏视角变化；Match Cut 连接形式、空间、声音或概念相呼应的不同图像。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Match on Action？"
+        },
+        {
+          "index": 5,
+          "text": "开门、击打或坐下等同一连续动作需换景别角度时；跳时间或换地点不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Match on Action 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "描述一个镜头开始、下一镜完成的手势，指定手、物件及运动中的切点，例如：Match on action through [Subject]’s gesture, continuity glue."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Match on Action 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Axial Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Graphic Match"
+    },
+    {
+      "index": 9,
+      "alt": "Match on Action"
+    }
+  ]
+}

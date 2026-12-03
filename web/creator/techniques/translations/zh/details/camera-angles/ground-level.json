@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/ground-level",
+  "sourceHtmlSha256": "148ee2bad5a2a735eb6760fe0c35b13340cb3245e30a1daee12b19917e8c5bdf",
+  "description": "Ground Level 将镜头放在几乎贴地的位置，让靴子、衣摆、车轮与泥土成为主体；关键是地面高度，可沿街水平看或大幅仰拍。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从泥土高度看，行走是脚底的连续动作；拖地外套、车轮、掉落的枪或蛇视角的街道都让地面成为前景，建筑在上方显得巨大。"
+        },
+        {
+          "index": 1,
+          "text": "西部片和汽车电影常使用此高度，因为决定发生在地面；Worm’s-Eye View 是向上看直到街道消失、只剩天顶的近亲。"
+        },
+        {
+          "index": 2,
+          "text": "Low Angle 可从腰部拍摄而不触地；Hip Level 强调双手与枪套。"
+        },
+        {
+          "index": 3,
+          "text": "Ground Level 是贴近地板的机位高度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用低板、沙袋或地坑让传感器离地仅几厘米；广角夸大近靴与远地平线。"
+        },
+        {
+          "index": 1,
+          "text": "可沿地面看轨道、轮胎或衣摆，也可仰拍外套占满天空；近景保留沙砾、湿地或灰尘以体现高度。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：ground-level camera, lens nearly on the floor, boots and trailing coat, horizon very low."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合故事从地面开始：步行到达、汽车或道路上的身体。例如靴子踏上尘土街道，衣摆位于近景，城镇在远处升起。"
+        },
+        {
+          "index": 1,
+          "text": "普通步行对话不要默认使用；应选 Shoulder Level 或 Eye Level。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Worm’s-Eye View 从此高度剧烈向上看，竖线汇聚而地平线消失；Low Angle 是眼睛下方向上倾斜，不要求镜头贴地。"
+        },
+        {
+          "index": 1,
+          "text": "Hip Level 在腰带高度以保持双手焦平面；Overhead Top-Down 是相反极点，把地面当平面图而非前景。"
+        },
+        {
+          "index": 2,
+          "text": "Worm’s-Eye View\n主体如高塔，观众如尘土。"
+        },
+        {
+          "index": 3,
+          "text": "Low Angle\n表现力量、纪念碑感或威胁。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n坦率中立的基本视角。没有意图时，不要俯拍或仰拍。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Worm's-Eye View"
+        },
+        {
+          "index": 1,
+          "alt": "Low Angle"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《西部往事》让站台木板、铁轨和靴子主导开场，地面成为持续时间；《亡命驾驶》让汽车、沥青和鞋位于近景，使街道成为世界。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴低机位与近地纹理。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是跪姿高度的 Low Angle：地面干净、全脸可见，没有近地纹理和靴子，机位显然高于膝盖。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：镜头几乎贴地，前景沙砾或路面清晰；如果只剩鼻孔与天空，则偏向 Worm’s-Eye View。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Ground Level 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "镜头几乎贴地，靴子、衣摆、车轮与路面成为近景主体，世界从地面向上延伸。"
+        },
+        {
+          "index": 2,
+          "text": "Ground Level 与 Worm’s-Eye View 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Ground Level 是高度，可沿靴子水平看或沿外套仰看；虫视是从该高度极端仰拍，竖线汇聚，几乎没有街道地平线。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Ground Level？"
+        },
+        {
+          "index": 5,
+          "text": "地面是事件一部分时，如步行、汽车、掉落物或西部人物到达；普通坐姿对话不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Ground Level 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Ground-level camera, lens nearly on the floor, boots and trailing coat in the near field, horizon low. 说明是沿地面看还是剧烈仰视。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Ground Level 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Worm's-Eye View"
+    },
+    {
+      "index": 2,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 4,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 5,
+      "alt": "Ground Level"
+    }
+  ]
+}

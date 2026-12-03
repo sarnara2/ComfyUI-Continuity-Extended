@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/timelapse-glam",
+  "sourceHtmlSha256": "32ba75e5bc79b8b31c8688ddc432e219aaa485f4ffa67919af0e21d56f8ab8c0",
+  "description": "Timelapse Glam 以间隔摄影快速展示服装、发型和妆容变化，同时保持面孔身份稳定；人物是静止轴，造型是变化的天气。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将转变展示为劳动过程，而非直接切到新服装；造型师蜂拥而上。"
+        },
+        {
+          "index": 1,
+          "text": "衣架飞舞，身份必须在变化中保持，否则脸会变形。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机通常固定，时钟属于化妆间而非街道。"
+        },
+        {
+          "index": 3,
+          "text": "风景昼夜、快速人群或世界冻结不适合；城市为过程时选 Time-Lapse 或 Timelapse Landscape。"
+        },
+        {
+          "index": 4,
+          "text": "交通中的静止人像则用 Timelapse Human，不应让头骨漂移。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "锁定身份、视线和摄影机，以间隔采样使服装和头发按可辨步骤改变。"
+        },
+        {
+          "index": 1,
+          "text": "造型师的手可形成拖影，脸不应如此。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Timelapse glam of [Subject], styling swarm, clothes and hair changing while the face holds."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定面孔周围造型师高速更换裙装、公开展示造型组装过程时使用；城市天际线延时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "这是 Time-Lapse 特例，不只是 Glam 照明；Timelapse Human 是固定一人而人群加速。"
+        },
+        {
+          "index": 1,
+          "text": "Timelapse Landscape 固定地理而天气加速；服装变化的剪辑 Montage 不等于间隔采样。"
+        },
+        {
+          "index": 2,
+          "text": "Time-Lapse\n展示天气、建造或夜变晨。"
+        },
+        {
+          "index": 3,
+          "text": "Glam\n突出面孔。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Glam"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《Vogue》变装短片及时装周过程记录是自然语境；音乐视频也可在固定明星脸部时以间隔变化服装。"
+        },
+        {
+          "index": 1,
+          "text": "剧情片更常以 Montage 剪接；相关叙事应思考过程而非复制片头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是服装 Montage 或脸部 Morph；头骨变化或只有城市延时而无造型过程是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持身份和摄影机，间隔采样服装，让造型师的手形成快速群动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Timelapse Glam 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以间隔摄影记录造型过程，使衣服和头发快速变化，而面孔身份稳定。"
+        },
+        {
+          "index": 2,
+          "text": "Timelapse Glam 与 Time-Lapse 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Time-Lapse 是间隔摄影的总方法；Timelapse Glam 限定为固定人物及其变化的服装发型。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Timelapse Glam？"
+        },
+        {
+          "index": 5,
+          "text": "转变本身是重点且应作为组装过程而非直接切到新服装时。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Timelapse Glam 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定静止面孔、蜂拥造型师及高速变化服装，锁定身份，避免头骨变形和仅有城市延时。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Timelapse Glam 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Glam"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 8,
+      "alt": "Timelapse Glam"
+    }
+  ]
+}

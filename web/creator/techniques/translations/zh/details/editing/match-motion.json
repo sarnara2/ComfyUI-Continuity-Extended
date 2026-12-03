@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/match-motion",
+  "sourceHtmlSha256": "85c5212276abbce88fd195d85510bcb1af02b277d70f180295747e4fd630d983",
+  "description": "Match Motion 在剪接前后延续运动方向和速度，即使地点、时间或现实变化，动作向量仍带观众跨过接合。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "跌向床垫变成跌向草地；跳入泳池完成为扑到床上。"
+        },
+        {
+          "index": 1,
+          "text": "切口藏在向量中，身体提供连续性，房间可以改变。"
+        },
+        {
+          "index": 2,
+          "text": "适用于从梦到街道、跨城市追逐或不可能转场；同一房间同一手势换机位应使用 Match on Action。"
+        },
+        {
+          "index": 3,
+          "text": "只匹配脸而没有相同动作阶段不能隐藏跳跃；Whip Pan 可提供模糊，但关键仍是身体方向和速度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "剪接处匹配姿势、画面位置、摄影机角度、运动方向和速度，将两镜成对规划。"
+        },
+        {
+          "index": 1,
+          "text": "在下落、转身或跨步中间等可读阶段切换；前后世界可不同，向量不能不同。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：match-motion cut on [Subject], direction and speed continuing across the join so the cut rides the movement."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从梦中离开、跨城追逐或舞蹈跨年代延续时使用；同一走廊中的普通覆盖不适合。"
+        },
+        {
+          "index": 1,
+          "text": "同一事件用 Match on Action；只有静态轮廓相同可用 Graphic Match 或 Match Cut。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Match on Action 在同一世界同一事件的两个视图间连接；Match Motion 可在向量保持时改变世界。"
+        },
+        {
+          "index": 1,
+          "text": "Whip Pan 用摄影机模糊隐藏剪接；Match Motion 用主体运动，两者可结合。Match Cut 可静止。"
+        },
+        {
+          "index": 2,
+          "text": "Invisible Cut 用遮挡隐藏接合；动作匹配是可读的延续。"
+        },
+        {
+          "index": 3,
+          "text": "Match on Action\n在运动中隐藏剪接。"
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan\n转场、笑点或突然转移注意力。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Match on Action"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《毕业生》以本杰明的运动连接泳池和卧室；《红辣椒》让动作跨不相容梦境延续。"
+        },
+        {
+          "index": 1,
+          "text": "《极盗车神》以音乐和车辆运动跨越接合；《阿拉伯的劳伦斯》火柴到太阳更偏静态 Match Cut。"
+        },
+        {
+          "index": 2,
+          "text": "借用向量而非服装。"
+        },
+        {
+          "index": 3,
+          "text": "《毕业生》（1967）\n本杰明的运动连接泳池与卧室影像。"
+        },
+        {
+          "index": 4,
+          "text": "《红辣椒》（2006）\n梦境转场使动作在不同空间延续。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是同室 Match on Action 或静态 Match Cut；步态重置、速度变化或双方静止是信号。"
+        },
+        {
+          "index": 1,
+          "text": "匹配阶段、方向和速度，让地理跳跃，在运动中切换。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Match Motion 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "剪接两侧延续方向和速度，使动作向量跨越地点、时间或现实变化。"
+        },
+        {
+          "index": 2,
+          "text": "Match Motion 与 Match on Action 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Match on Action 在同一世界的连续事件中隐藏机位变化；Match Motion 可将向量带入另一地点、时间或梦境。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Match Motion？"
+        },
+        {
+          "index": 5,
+          "text": "身体应带观众穿过不可能的世界变化时；同一房间普通手势覆盖不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Match Motion 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Match-motion cut on [Subject], direction and speed continuing across the join. 描述世界变化、匹配姿势和硬切，不做变形。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Match Motion 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Match on Action"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Match Motion"
+    }
+  ]
+}

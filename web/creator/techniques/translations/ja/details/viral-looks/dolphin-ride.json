@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/dolphin-ride",
+  "sourceHtmlSha256": "1cbd2ecb8fdbeeda2706598a6587e91863817776e931d4b15329933323018faa",
+  "description": "Dolphin Rideは人物がイルカに乗り、明るい水面を進む不可能な観光を真顔で描きます。正しい水平線と見える水しぶきが必要で、近くを泳ぐだけではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "休暇の神話、夢の移動、ありえない絵葉書に。顔は真剣か喜びを見せ、ふざけてカメラに合図しません。動物が乗り物と分かる広さにします。"
+        },
+        {
+          "index": 1,
+          "text": "奇跡を記録するドキュメンタリー風カメラ。ただし自然記録として扱うものではありません。野生動物を尊重する作品や人物が水中で近くにいるだけの場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "Penguin Rideは氷上版、Puffin Rideは崖へ移ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "広角、正しい水平線、乗り手の高さか水面の少し上、24〜35mm。明るい太陽、水面の反射、物理的な水しぶき。"
+        },
+        {
+          "index": 1,
+          "text": "人物が乗って移動し、動物が判別できるようにします。ロゴは不要。"
+        },
+        {
+          "index": 2,
+          "text": "静止画: Dolphin-ride of [Subject], a body carried by a sea creature, impossible tourism, joy as a gag. 動画: [Subject] rides a dolphin through bright water, a tourist miracle."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ギャグ、休暇の神話、水上の夢の移動に。野生動物を尊重する記録や横を泳ぐだけの構図には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Penguin Rideは氷と飛べない乗り物。Puffin Rideは崖と飛べる海鳥です。"
+        },
+        {
+          "index": 1,
+          "text": "Underwaterは騎乗ギャグを伴わない水中。Dolphin Rideは明るい水と乗り物としてのクジラ類です。"
+        },
+        {
+          "index": 2,
+          "text": "Penguin Ride\n乗り物自体がギャグです。"
+        },
+        {
+          "index": 3,
+          "text": "Underwater\n空気の世界から離れます。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Penguin Ride"
+        },
+        {
+          "index": 2,
+          "alt": "Underwater"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『だれもがクジラを愛してる。』などの救出ドラマは現実的な水と動物の体の参考になります。騎乗ギャグはネット上のAI映像で知られます。"
+        },
+        {
+          "index": 1,
+          "text": "ありえない絵葉書として演じ、画面はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "イルカの近くを泳ぐ人やカメラへの合図。乗っておらず動物が乗り物になっていないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "人物を動く動物に乗せ、水しぶきを上げ、表情は真剣にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDolphin Rideとは？"
+        },
+        {
+          "index": 1,
+          "text": "明るい水面でイルカに乗る人物を真顔で描くギャグ。ドキュメンタリー風の不可能な観光で、近くを泳ぐだけではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Dolphin RideとPenguin Rideの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dolphinは海、水しぶき、クジラ類。Penguinは氷や不似合いな街、飛べない鳥。同じ絵葉書の規則でも動物の物理が異なります。"
+        },
+        {
+          "index": 4,
+          "text": "Dolphin Rideを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "ギャグ、休暇の神話、夢の旅行に。野生動物を尊重する記録には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "広い水面と騎乗した人物に続けて Dolphin-ride of [Subject], a body carried by a sea creature, impossible tourism, joy as a gag. 動画なら [Subject] rides a dolphin through bright water. と指定。真剣な表情でロゴを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "イルカ騎乗の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Penguin Ride"
+    },
+    {
+      "index": 5,
+      "alt": "Underwater"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "イルカに乗る"
+    }
+  ]
+}

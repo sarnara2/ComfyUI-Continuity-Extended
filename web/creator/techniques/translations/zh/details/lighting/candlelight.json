@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/candlelight",
+  "sourceHtmlSha256": "1efecdc08a54e65fda42320ca0f71f0d2e2680d523244953cfd3e94ba1495b39",
+  "description": "Candlelight 是小型暖色实景火焰或模拟火焰，色温约 1800K、衰减快并会闪烁；火焰塑造附近面孔，房间其余部分可渐暗。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "年代夜景和仪式依赖此物理：光走不远，人们因此靠近；纸牌桌、守夜或小屋中的面孔从房间浮现，而不是为观众分别布光。"
+        },
+        {
+          "index": 1,
+          "text": "黑暗仍是有人生活的空间；需要均匀看清的广阔宫廷或现代厨房不适合。"
+        },
+        {
+          "index": 2,
+          "text": "并非所有年代片只用蜡烛；《巴里·林登》的方法有具体记录，使用高速镜头，有时也用匹配火焰的隐藏增强光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把真实或 LED 蜡烛成组放在面孔附近。单火焰视在面积小，阴影较硬；多个火焰会有少量包裹。"
+        },
+        {
+          "index": 1,
+          "text": "小光源遵循平方反比，衰减很快；颜色深暖，明显低于钨丝灯色温。"
+        },
+        {
+          "index": 2,
+          "text": "蜡烛位于下巴下方会产生底光；在眼高则是小型正面或四分之三主光。提示词：Candlelight on [Subject], warm 1800K flicker, faces carved by flame, deep falloff."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合年代夜景、仪式、纸牌桌或祈祷；如果大厅有均匀现代补光，不要声称只靠蜡烛。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Practical Lighting 是更大类别；蜡烛是小火焰子类。Underlighting 是方向，低位蜡烛可造成底光。"
+        },
+        {
+          "index": 1,
+          "text": "Motivated Lighting 可沿相同方向隐藏匹配 1800K 的灯；Chiaroscuro 是这种衰减常形成的反差语言。"
+        },
+        {
+          "index": 2,
+          "text": "Glam 会与快速衰减冲突。"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\n让布景照亮面孔。"
+        },
+        {
+          "index": 4,
+          "text": "Underlighting\n光源可以是火、地面屏幕或怪物。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Underlighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《巴里·林登》的蜡烛纸牌桌和晚间室内有记录，使用高速光学与可信衰减；《女巫》让火焰成为新英格兰黑夜的照明依据。"
+        },
+        {
+          "index": 1,
+          "text": "面孔随距离蜡烛组变远而变暗。"
+        },
+        {
+          "index": 2,
+          "text": "Barry Lyndon 1975\n蜡烛照亮的纸牌桌与晚间室内。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Barry Lyndon 1975"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是钨丝灯洗光或大型电影灯底光：离蜡烛十英尺仍均匀曝光，或只有巨大橙色色片。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：快速衰减并保持火焰色温。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Candlelight 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "温暖小火焰光源，衰减快且闪烁；火附近的面孔被塑造，房间其余部分可变暗。"
+        },
+        {
+          "index": 2,
+          "text": "Candlelight 与 Underlighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Candlelight 是光源类型；Underlighting 是下方照射方向。蜡烛在下巴下会形成底光，在眼高则是正面或侧主光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Candlelight？"
+        },
+        {
+          "index": 5,
+          "text": "适合年代夜景、守夜及人物必须靠近火焰的桌面；均匀现代室内不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Candlelight 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定暖色 1800K 闪烁、火焰塑造面孔、强衰减；蜡烛靠近成组，不要明亮现代补光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Candlelight 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Underlighting"
+    },
+    {
+      "index": 6,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 7,
+      "alt": "Barry Lyndon 1975"
+    },
+    {
+      "index": 8,
+      "alt": "Candlelight"
+    }
+  ]
+}

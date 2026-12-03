@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/cutaway",
+  "sourceHtmlSha256": "98bf5b24d4ec71f09b0ce4d22a29687ab06b7560f95f4c100ad7501df5482d1d",
+  "description": "컷어웨이는 주된 행동에서 벗어나 관련된 세부, 관찰자 또는 같은 세계의 다른 부분을 보여 준다. 맥락, 반응, 시간 압축이나 연속성 보정에 사용한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "시계, 주전자, 거리 또는 문간의 청자로 잠시 벗어난다. 가치는 단순히 나쁜 연결을 감추는 것이 아니라 추가되는 관계에 있다."
+        },
+        {
+          "index": 1,
+          "text": "기대감을 만들거나 주변이 논평하게 하고 시간 경과를 암시할 수 있다. 배우 손안의 물건이 줄거리의 중심이라면 Insert다."
+        },
+        {
+          "index": 2,
+          "text": "주된 행동으로 돌아갈 때 계속돼야 할 동작을 처음부터 다시 시작하면 적합하지 않다. 시간 논리를 확인한다."
+        },
+        {
+          "index": 3,
+          "text": "컷어웨이는 긴장을 풀 수 있지만 그 순간 존재할 수 없는 화면이라면 공간 관계를 속이게 된다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "지금 실제로 존재할 법한 세부를 선택한다. 주변 빛과 편집상의 방 소리를 맞춘다."
+        },
+        {
+          "index": 1,
+          "text": "악수의 같은 프레임이 아닌 동작이 더 진행된 시점으로 돌아온다. [Subject]에서 같은 세계의 관련 세부로 벗어나며 배우의 인서트는 아닌 정보나 긴장 완화 구도를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "컷을 감추거나 시계를 보여 주고 주변이 논평하게 할 때 사용한다. 예를 들어 다툼 중 떨리는 주전자나 인물이 바라보는 안뜰이다. 잘못된 시간을 암시하는 새 공간이나 손에 든 물건을 Cutaway라 부르지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Insert Shot은 행동 속 줄거리 물건을 가까이 보여 준다. Reaction Shot은 주로 얼굴인 사람의 반응이며 Cutaway는 청자일 수도 무생물일 수도 있다."
+        },
+        {
+          "index": 1,
+          "text": "Cut-in은 주된 장면에서 이미 보인 것을 같은 공간과 보통 같은 축에서 더 가깝게 보여 준다. Cutaway는 행동을 떠난다."
+        },
+        {
+          "index": 2,
+          "text": "Insert Shot\n나중에 중요해질 물건을 보여 준다."
+        },
+        {
+          "index": 3,
+          "text": "Reaction Shot\n바라보는 행동이 중요하다."
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Insert Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Reaction Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hot Fuzz는 Cutaway를 농담과 장면 연결에 사용한다. The Conversation은 청자 주변의 세계가 논평하게 한다."
+        },
+        {
+          "index": 1,
+          "text": "Dancer in the Dark는 Bill의 차 안 대화를 넓고 가까운 화면으로 감싼다. Jurassic Park는 환경 세부와 관찰자로 다가오는 위협을 강조한다."
+        },
+        {
+          "index": 2,
+          "text": "떠나서 관계를 더하고 시간에 맞게 돌아오는 방식을 참고한다."
+        },
+        {
+          "index": 3,
+          "text": "Dancer in the Dark 2000\nBill의 차 안 대화를 넓고 가까운 화면으로 감싼다."
+        },
+        {
+          "index": 4,
+          "text": "Jurassic Park 1993\n환경의 세부와 관찰자로 다가오는 위협을 강조한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "행동 속 물건의 Insert나 무작위로 예쁜 세부가 될 수 있다. 주인공 손의 편지를 Cutaway라고 부르거나 돌아온 뒤 행동이 되감기는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "주된 행동에서 떠나 현재 시점에 그럴듯한 대상을 고르고 돌아올 때 시간을 확인한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Cutaway란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "주된 행동에서 벗어나 맥락, 반응, 시간 압축이나 연속성 보정에 쓰는 화면입니다. 시계, 거리, 관찰자 또는 방의 일부일 수 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Cutaway와 Insert Shot의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Insert는 행동 안의 물건이나 손을 가깝게 보여 줍니다. Cutaway는 행동을 떠나 관련된 다른 화면을 보여 줍니다. 손의 편지는 Insert, 다툼 중 난로의 주전자는 Cutaway입니다."
+        },
+        {
+          "index": 4,
+          "text": "Cutaway는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "관계를 더하거나 연결을 감추고 시간을 압축하거나 주변이 논평하게 할 때 사용합니다. 배우 손의 물건을 보여 주거나 돌아오면서 행동을 되감는 데는 쓰지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Cutaway를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]에서 같은 세계의 관련 세부로 벗어난다고 쓰고 그 대상을 지정하세요. 배우의 인서트가 아님을 밝히고 주 장면의 빛에 맞춥니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Cutaway 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Insert Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Reaction Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 9,
+      "alt": "Cutaway"
+    }
+  ]
+}

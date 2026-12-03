@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/bubbles",
+  "sourceHtmlSha256": "fe7b2b7f09b371918419e9f7ce307e886be363a413bf0766b74165c27af74830",
+  "description": "シャボン膜の虹色の縁や濡れたハイライトで被写体を屈折させる小さな球を空中に置きます。各泡はぼけた光の円ではなく小さな光学系です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "漂う球に顔が繰り返し映り、光によって喜びにも脅威にもなります。"
+        },
+        {
+          "index": 1,
+          "text": "空気をガラスのように見せたい場合に使います。会議室や膜のない火花には不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "固い粒ならParticles、鏡や濡れた地面の平面上の像ならReflectionsです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "逆光や横光でシャボン膜のハイライトと顔の屈折を見せます。虹色の縁と濡れた表面を保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "泡の群れの向こうの被写体も読めるようにし、浅い空間を使います。"
+        },
+        {
+          "index": 2,
+          "text": "焦点の外れた灯りで泡を代用しません。泡の屈折を喜びや脅威として指定します。"
+        },
+        {
+          "index": 3,
+          "text": "Bokehでなくシャボン玉や気泡を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "喜び、溺水、魔法、水中の呼吸に。シャボン膜のない夜の街で偽のBokehとして使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Particlesは塵や火花などの固い粒です。Bubblesは膜と屈折を持ちます。"
+        },
+        {
+          "index": 1,
+          "text": "Reflectionsはガラス、水、金属の平面上の像です。泡は空中の小さな閉じた光学系です。"
+        },
+        {
+          "index": 2,
+          "text": "Particles\n空気を数えられる粒にする。"
+        },
+        {
+          "index": 3,
+          "text": "Reflections\n見る人と見られる人を同時に示す。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Particles"
+        },
+        {
+          "index": 2,
+          "alt": "Reflections"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Shape of Waterは水の光学的な効果や漂う球を身体と同じ空間に置きます。音楽映像はシャボン膜の屈折を詩的に使います。"
+        },
+        {
+          "index": 1,
+          "text": "画面の複製ではなく空気をガラスとして見せる文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bokehの円や粒子の霧とは異なります。表面、屈折、濡れた縁のない円は泡に見えません。"
+        },
+        {
+          "index": 1,
+          "text": "シャボン膜を小さなレンズとして扱い、表面のハイライトを作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のBubblesとは？"
+        },
+        {
+          "index": 1,
+          "text": "虹色の縁や濡れたハイライトを持ち、被写体を屈折させるシャボン膜の球です。"
+        },
+        {
+          "index": 2,
+          "text": "Particlesとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Particlesは固い粒、Bubblesは膜と屈折を持つ空気の球です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "喜び、溺水、魔法など空気をガラスのように見せたい場合に。塵だけが必要な乾いた部屋では使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Bubbles around [Subject], refraction worlds. シャボン膜、虹色の縁、球に映る顔を指定し、ぼけた灯りと混同しません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "泡の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Particles"
+    },
+    {
+      "index": 5,
+      "alt": "Reflections"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Bubbles"
+    }
+  ]
+}

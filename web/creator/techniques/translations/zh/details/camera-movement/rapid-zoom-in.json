@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/rapid-zoom-in",
+  "sourceHtmlSha256": "f091a09e89cdc5f4568567ff3fe81ab93bee332cbafa4562f84448a5f178f9f9",
+  "description": "Rapid Zoom In 以比普通 Crash Zoom 更快的速度瞬间改变焦距，在几帧内将画面收紧，几乎像切镜，然后保持画面。摄影机机身不移动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "没有时间进行推轨时，可用它把强调变成一种武器：突显一张脸、一把枪或一个标识。"
+        },
+        {
+          "index": 1,
+          "text": "这次急促变焦短到近似轴向切镜，但保留了镜头变焦的运动痕迹。Crash Zoom 已经很快，而这种手法更快。"
+        },
+        {
+          "index": 2,
+          "text": "如果能感觉到画面从容地放大，就不算快速变焦；如果机身移动了，那就是推轨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "锁定三脚架，或稳住手持摄影机，让变焦镜头在极短时间内转到终点，然后保持画面，从广景变为紧景。"
+        },
+        {
+          "index": 1,
+          "text": "不产生视差。提示词：对准 [Subject] 极速光学变焦推近，比普通 Crash Zoom 更快，几乎像一次切镜，让世界瞬间收紧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让某个事实瞬间扑面而来，而不是通过摄影机移动逐渐靠近。不要每句台词都使用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom In 是仍能看清变焦过程的快速冲击；Rapid Zoom In 更接近切镜。"
+        },
+        {
+          "index": 1,
+          "text": "YoYo Zoom 会再次拉远。真正的切镜则不会留下光学变焦的运动痕迹。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom In\n强调一次打击、顿悟或喜剧式的突然转折。"
+        },
+        {
+          "index": 3,
+          "text": "YoYo Zoom\n同一轴线上连续两次冲击。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n在不改变空间位置的情况下增强压力：世界保持不动，注意力逐渐收紧。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "YoYo Zoom"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《热血警探》把急速变焦当作强烈的视觉标点；《杀死比尔》用它强调喜剧与暴力瞬间。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：几乎像切镜，然后保持画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是拍成 Dolly In 或较慢的 Crash Zoom。可从视差或从容的画面放大过程看出来。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：固定机身，几帧内迅速变焦到紧景，然后保持画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Rapid Zoom In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一种极快的光学变焦推近，几乎像切镜，随后保持画面；摄影机机身始终不动。"
+        },
+        {
+          "index": 2,
+          "text": "Rapid Zoom In 与 Crash Zoom In 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In 快速而有力，但仍看得清变焦过程；Rapid Zoom In 更快，更像带有光学运动痕迹的一次切镜。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Rapid Zoom In？"
+        },
+        {
+          "index": 5,
+          "text": "当没有时间进行推轨、需要某个事实瞬间收紧注意力时使用；不要每句台词都用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Rapid Zoom In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明极快的变焦推近及随后保持画面。例如：对准 [Subject] 极速光学变焦推近，比普通 Crash Zoom 更快，几乎像切镜，让世界瞬间收紧。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Rapid Zoom In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "YoYo Zoom"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Rapid Zoom In"
+    }
+  ]
+}

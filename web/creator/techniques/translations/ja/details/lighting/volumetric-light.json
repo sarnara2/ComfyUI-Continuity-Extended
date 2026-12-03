@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/volumetric-light",
+  "sourceHtmlSha256": "3dc33ebed4de5b5803ab69dde38e1c1b20e8b4702c3130704c85f78e291c90f9",
+  "description": "Volumetric Lightはもや、霧、埃、煙などの粒子によって光線を可視化し、被写体だけでなく空気も写す照明です。光の筋が明確な場合はGod Raysなどとも呼ばれます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空気そのものを写します。大聖堂、森、煙のある書庫では光線が建築のようになります。"
+        },
+        {
+          "index": 1,
+          "text": "光源は画面外の世界を暗示します。粒子がなければ光が当たった場所だけが見え、通った経路は見えません。"
+        },
+        {
+          "index": 2,
+          "text": "透明な空気の中で光線だけを見せたい場合や、もやが濃すぎて前後の層が平坦になる場合には向きません。光源のない発光線はVolumetric Lightではありません。"
+        },
+        {
+          "index": 3,
+          "text": "それはステッカーのような重ね合わせです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "方向性のある光源、通常は硬い後方や高い位置の光と、もや、埃、雨、煙など光を散乱させる媒質が必要です。カメラが光線の角度を見るため、後方光が役立ちます。"
+        },
+        {
+          "index": 1,
+          "text": "色は暖かい太陽、冷たい窓、白いサーチライトなど光源に従います。前景と背景を分離できるよう、もやを抑えます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]の周囲にVolumetric Rays、もやを通る見える光線、光の中の埃、大聖堂や森の建築としての光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "煙の室内、朝の森、サーチライトなど、空気を画面の一部にするときに使います。光源も媒質もない浮いた線を加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Backlightは光線を見せやすい後方からの方向、Atmospheric Hazeは散乱させる媒質です。"
+        },
+        {
+          "index": 1,
+          "text": "Dappled Lightは表面に模様を作り、Volumetric Lightは空気に模様を作ります。Epiphanyは理解の瞬間に合わせた変化で、突然の光線を使う場合もあります。"
+        },
+        {
+          "index": 2,
+          "text": "人物を暗く保てば明るい光線の中にSilhouetteを置けます。"
+        },
+        {
+          "index": 3,
+          "text": "Atmospheric Haze\n近距離だけでなく遠くまでの空間を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Backlight\n暗い世界から暗い人物を分離します。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 1,
+          "alt": "Backlight"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ブレードランナー 2049』は埃ともやで室内の光線を物理的に見せます。『ツリー・オブ・ライフ』は森や室内の太陽を見える建築のように使います。"
+        },
+        {
+          "index": 1,
+          "text": "『ブレードランナー』の煙を通るサーチライトも同じ原理です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは空気が見えないBacklightの縁光や、描き加えた光線です。ランプや身体を無視する線が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "散乱する媒質と実際の後方または高い位置の光源を加え、身体が光線を遮るようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるVolumetric Lightとは？"
+        },
+        {
+          "index": 1,
+          "text": "もや、霧、埃、煙、粒子によって見えるようになった光線です。光が当たる場所だけでなく経路を写します。"
+        },
+        {
+          "index": 2,
+          "text": "Volumetric LightとBacklightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Backlightは後方からの光の方向です。Volumetric Lightは媒質の中で見える光線で、Backlightはそれを見せるのに役立ちます。"
+        },
+        {
+          "index": 4,
+          "text": "Volumetric Lightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "空気、埃、煙を見える建築のようにしたいときです。透明な空気や、すべての層を平坦にする濃すぎるもやには向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でVolumetric Lightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "実際の光源と散乱媒質、見える光線、光の中の埃を指定します。身体が光線を遮れるようにし、光源のない発光線は使いません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Volumetric Lightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 2,
+      "alt": "Backlight"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Volumetric Light"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/film-noir",
+  "sourceHtmlSha256": "0949bebb6cf18b73cb18ecc69baa1c4a6f108b8a0f5359e302f8c0311dc19a4c",
+  "description": "Film Noir 使用低调、高反差照明：百叶窗或路灯遮片切割硬主光，一侧脸颊落入黑暗，湿路面反射银光；摄影机通常平视，使用 35mm 或 50mm 球面镜头，并以室内实用灯为光源依据。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "镜头隐藏房间，半张脸像面具。"
+        },
+        {
+          "index": 1,
+          "text": "罪感存在于剩下的一小片光中；画外音无需解释画面，湿街将夜间高光反射回镜头。"
+        },
+        {
+          "index": 2,
+          "text": "如果犯罪场景色彩鲜艳、时髦或未来感强，这不是合适工具；原色威胁可用 Giallo。"
+        },
+        {
+          "index": 3,
+          "text": "当代霓虹夜景用 Neo-Noir；建筑本身扭曲时用 German Expressionism。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在镜头一侧 45 至 90 度，使用硬 Fresnel 或开面灯穿过百叶，压低补光至约 8:1；湿地面返光。"
+        },
+        {
+          "index": 1,
+          "text": "台灯、咖啡招牌或路灯的方向应与主光一致；街景用 35mm，面部用 50mm，以适中光圈让墙面暗下去。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机固定或短距离推轨，平视或稍低；提示遮片、未补光的脸颊、湿沥青和 1940 年代犯罪场面调度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适用于人物走入路灯而阴影仿佛在指控他的场景；不要将其泛用成鲜艳时尚室内的黑暗犯罪调色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Film Noir 银色、硬光且几乎无补光；Neo-Noir 保留孤立构图但用彩色实用灯。"
+        },
+        {
+          "index": 1,
+          "text": "Tech Noir 增加未来屏幕光；Giallo 则使用高度饱和的原色。"
+        },
+        {
+          "index": 2,
+          "text": "German Expressionism 扭曲布景；黑色电影通常依靠光线扭曲真实街道。相近技法包括 Low-Key Lighting、Gobo Lighting、Wet-Down 和 Chiaroscuro。"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n悬疑、犯罪或道德困境的夜晚。"
+        },
+        {
+          "index": 4,
+          "text": "Gobo Lighting\n让房间在人物身上写字。"
+        },
+        {
+          "index": 5,
+          "text": "Wet-Down\n让夜间外景闪亮。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Gobo Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Wet-Down"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《第三人》使用潮湿维也纳街道、硬侧光和门口面孔；《双重赔偿》使用百叶窗投影和昏暗客厅里的供述。"
+        },
+        {
+          "index": 1,
+          "text": "《大爵士乐队》以雾中的聚光灯勾勒犯罪现场；学习视觉语言，而非照搬画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是彩色霓虹雨的 Neo-Noir，或没有硬边缘的普通低照度；表现为阴影被填亮、路面干燥、墙上没有百叶纹理。"
+        },
+        {
+          "index": 1,
+          "text": "减少补光，增加百叶或树影遮片，弄湿地面并保持银色调。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Film Noir 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一种 1940 年代犯罪视觉风格，依靠无补光的硬主光、遮片纹理、湿街和 35mm 或 50mm 平视构图隐藏信息。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noir 与 Neo-Noir 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Film Noir 使用银色低调影像和钨丝实用灯；Neo-Noir 保留孤立结构，但使用钠灯、霓虹等彩色光源。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Film Noir？"
+        },
+        {
+          "index": 5,
+          "text": "门口、百叶窗办公室或湿巷需要遮住人物面孔时；鲜艳恐怖、未来屏幕或需要清晰补光的特写不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Film Noir 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Film-noir treatment of [Subject], hard venetian gobos, unfilled far cheek, wet-down street, 50mm spherical, 1940s crime blocking. 指定实用光源，不要加入彩色霓虹。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Film Noir 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Gobo Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Wet-Down"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    }
+  ]
+}

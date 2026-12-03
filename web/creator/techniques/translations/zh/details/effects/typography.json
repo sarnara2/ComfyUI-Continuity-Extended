@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/typography",
+  "sourceHtmlSha256": "dd9f33ec7ba544d5123f6f1a80d118928f2504213134d99de94db3008a1d81ae",
+  "description": "Typography 将动态文字作为镜头世界中的物件，让标题具有空间、尺度、视差和表面，而非固定字幕。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "名字走在街道中，片名刻在笔记本上。"
+        },
+        {
+          "index": 1,
+          "text": "文字追随人物；适合在动作前或动作中建立影片视觉规则，并让文字参与调度。"
+        },
+        {
+          "index": 2,
+          "text": "普通下三分之一字幕或单张精美标题卡不等于片头序列；实拍、绘画、素材等平等碰撞属于 Mixed Media。"
+        },
+        {
+          "index": 3,
+          "text": "纸层撕裂但没有可读文字物件则更接近 Collage。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择一条视觉规则，例如墨迹化为地图、字母立于布景或文字跟随身体；将场景中文字作为实体表面照明。"
+        },
+        {
+          "index": 1,
+          "text": "为准确拼写预留空间，在加入演职员名单前设计动画进程。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机可移动以让文字相对墙面产生视差。提示词：typography in the world of the subject: words as objects, titles that occupy space, kinetic type."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合文字必须与人物共享空间，或片头需要通过字母讲述小故事；不要在肖像上覆盖不可读涂鸦。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mixed Media 将多种采集方式碰撞；Typography 可存在于单一实拍世界。"
+        },
+        {
+          "index": 1,
+          "text": "Collage 叠加图像，可能包含文字，但不要求文字参与调度。"
+        },
+        {
+          "index": 2,
+          "text": "Mixed Media\n没有单一媒介占据全部真实。"
+        },
+        {
+          "index": 3,
+          "text": "Collage\n一幅图不够，需要叠加。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mixed Media"
+        },
+        {
+          "index": 2,
+          "alt": "Collage"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《迷魂记》的螺旋片头以文字与形状建立执念；《七宗罪》用手、笔记本与实体文字构造片头。"
+        },
+        {
+          "index": 1,
+          "text": "《猫鼠游戏》将追逐浓缩为动态字形；《安妮·霍尔》和《歪小子斯科特》让文字进入场景。"
+        },
+        {
+          "index": 2,
+          "text": "借鉴语法，不必复制画面。"
+        },
+        {
+          "index": 3,
+          "text": "《迷魂记》（1958）\n螺旋片头建立执念与不稳定感。"
+        },
+        {
+          "index": 4,
+          "text": "《七宗罪》（1995）\n手、笔记本和材料碎片构成令人不安的准备仪式。"
+        },
+        {
+          "index": 5,
+          "text": "《猫鼠游戏》（2002）\n动画追逐浓缩身份游戏。"
+        },
+        {
+          "index": 6,
+          "text": "《安妮·霍尔》（1977）\n字幕揭示与屋顶对话不同的想法。"
+        },
+        {
+          "index": 7,
+          "text": "《歪小子斯科特》（2010）\n文字和图形成为表现性动作的一部分。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是标题卡或字幕：AI 文字不可读，或文字贴在画框上而不属于布景空间。"
+        },
+        {
+          "index": 1,
+          "text": "使用准确文字、明确表面及可推进的视觉规则。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Typography 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "此处指镜头世界中的动态文字，文字像物件一样占据空间，而不是普通字幕。"
+        },
+        {
+          "index": 2,
+          "text": "Typography 与 Mixed Media 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Mixed Media 碰撞实拍、绘画、文字和素材；Typography 可只在一个实拍空间中让文字成为事件。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Typography？"
+        },
+        {
+          "index": 5,
+          "text": "文字需占据场景，或片头需以字母讲述小故事时；普通名牌或不可读叠层不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Typography 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Typography in the world of [Subject], words as objects, kinetic type，指定准确文字、表面和光线，不要求不可读装饰字。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Typography 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Mixed Media"
+    },
+    {
+      "index": 5,
+      "alt": "Collage"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Typography"
+    }
+  ]
+}

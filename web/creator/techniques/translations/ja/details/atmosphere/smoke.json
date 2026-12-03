@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/smoke",
+  "sourceHtmlSha256": "ce151514fc5d1667044b2b7a9fc3c7740837aea952515edaa579f0e7c19b30ef",
+  "description": "煙草、煙突、タイヤ、戦場などの発生源と方向を持つ燃焼粒子です。光が室内の煙を照らし、筋や渦として空気の量を見せます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "灯りが灰色の空気に光の楔を作り、煙草の煙が帯を描きます。"
+        },
+        {
+          "index": 1,
+          "text": "部屋の空気を写します。壁だけでなく空気自体が見えるようになります。"
+        },
+        {
+          "index": 2,
+          "text": "室内の空間や戦場、煙突、クラブの煙を見せる場合に。火のない天候の幕ならFogやMistです。"
+        },
+        {
+          "index": 3,
+          "text": "冷気と水が出会うマンホールの白い雲はSteamです。照らさなければ煙は見えません。"
+        },
+        {
+          "index": 4,
+          "text": "照らさない煙を室内に満たすと顔が濁ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "煙草、香、油、戦場などの発生源と粒子を選び、空気の流れで方向を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "横光か逆光で量を見せ、光の筋が必要なら硬い光を使います。顔への視線を遮らない部分を残します。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: smoke around [Subject], cigarette, chimney, or battle, shafts of light catching it, volume in the room."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "アパート、寺院、機関室、戦闘後に。晴れた台所に理由なく加えません。"
+        },
+        {
+          "index": 1,
+          "text": "閉ざされた部屋の静けさなら光の筋のDust Motesで十分な場合もあります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Atmospheric Hazeは遠景の大気遠近です。舞台の人工霞は煙に近いですが、光で量を示す必要があります。"
+        },
+        {
+          "index": 1,
+          "text": "Fogは水分の霧、Steamは熱で上昇し凝結する白い水蒸気です。"
+        },
+        {
+          "index": 2,
+          "text": "Dust Motesは光の中の個別の粒で、煙の帯ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Atmospheric Haze\n数キロの距離を見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Volumetric Light\n被写体だけでなく空気を写す。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 1,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "In the Mood for Loveは狭い部屋に煙草の帯を置きます。Blade Runnerは室内の光の筋を空気に見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Apocalypse Nowは戦場やジャングルの空気を量として示します。灰色の色処理ではなく発生源と光を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "発生源のないFogや、顔を濁らせる照明のない煙とは異なります。発生源や光の筋がなく、顔が濁っているのが兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "発生源、横光または逆光、目を見せる空間を確保します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSmokeとは？"
+        },
+        {
+          "index": 1,
+          "text": "発生源から出た燃焼粒子で空気の量を見せる効果です。方向や渦と存在する理由を持ちます。"
+        },
+        {
+          "index": 2,
+          "text": "Atmospheric Hazeとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Hazeは遠い層を薄くし、Smokeは室内や戦場の量を作ります。煙には発生源と光が必要です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "部屋の空気、煙突、煙草、戦場を写すときに。天候の霧として使わず、顔を照らされない粒子で覆いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "発生源と照明を指定します。例: smoke around [Subject], cigarette, chimney, or battle, shafts of light catching it. 顔の見やすさも指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "煙の例"
+    },
+    {
+      "index": 1,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 2,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Smoke"
+    }
+  ]
+}

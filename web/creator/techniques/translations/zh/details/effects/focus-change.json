@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/focus-change",
+  "sourceHtmlSha256": "4b714d1f6296df60f8163ca4636516364f023772ae11bc107e3f7241601dcf10",
+  "description": "Focus Change 将清晰平面快速跳转或滑向新的信息，途中模糊短暂，新平面一旦清晰便主导镜头。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "杯子变模糊，面孔瞬间清晰。"
+        },
+        {
+          "index": 1,
+          "text": "注意力转移；重点是画面新的主人，而非穿过模糊的诗意过程。"
+        },
+        {
+          "index": 2,
+          "text": "需要看焦平面缓慢走过房间，或两个平面必须同时清晰时不适合；抒情的移动应选 Focal Shift。"
+        },
+        {
+          "index": 3,
+          "text": "标准双标记拉焦是 Rack Focus；此处强调离散变化。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机固定或基本固定，使用浅景深。"
+        },
+        {
+          "index": 1,
+          "text": "跟焦从距离 A 突然切换或快速滑到 B，不在模糊中停留。"
+        },
+        {
+          "index": 2,
+          "text": "结束时新主体清晰；75 至 100 毫米会让跳变更强烈。"
+        },
+        {
+          "index": 3,
+          "text": "较广镜头效果更弱。提示主体的焦点变化，清晰平面跳向或滑向新信息。"
+        },
+        {
+          "index": 4,
+          "text": "视频中焦点移向主体或离开主体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "线索、枪或偷听者必须立刻夺走镜头时使用；不要把它当作穿过多个平面的缓慢搜索。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Focal Shift 强调平面移动过程，可缓慢或多次拉焦；Focus Change 强调跳转或快速滑动后的新位置。"
+        },
+        {
+          "index": 1,
+          "text": "Rack Focus 是按两个标记进行的受控过程；这里不掩饰快速跳变。"
+        },
+        {
+          "index": 2,
+          "text": "Focal Shift\n不剪辑地改变谁拥有镜头。"
+        },
+        {
+          "index": 3,
+          "text": "Rack Focus\n不剪辑地改变谁拥有镜头。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Focal Shift"
+        },
+        {
+          "index": 2,
+          "alt": "Rack Focus"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《毕业生》提供通过焦点改变注意力的语言，此处可理解为更强烈的交接；《血色将至》的室内让清晰度在固定构图中转移。"
+        },
+        {
+          "index": 1,
+          "text": "与相近拉焦手法可参考相同影片，但时机不同；借鉴语言，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是缓慢 Focal Shift 或直接剪切：模糊过程过长，或硬切但从未拉焦。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：一个浅景深、快速跳转或滑动、新主体清晰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Focus Change 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在镜头内让清晰平面跳转或滑向新信息，不剪辑地转移注意力，途中模糊不久留。"
+        },
+        {
+          "index": 2,
+          "text": "Focus Change 与 Focal Shift 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Focal Shift 把平面移动过程作为重点，可缓慢或连续多次；Focus Change 强调离散转移，新信息立刻主导。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Focus Change？"
+        },
+        {
+          "index": 5,
+          "text": "新平面必须立刻夺走镜头时使用；希望观看模糊缓慢移动或两主体都清晰时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Focus Change 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Focus change on [Subject], the plane of sharpness jumping or sliding to a new fact. 指定两个平面；视频中焦点移向或离开主体，途中模糊短暂。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Focus Change 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Focal Shift"
+    },
+    {
+      "index": 5,
+      "alt": "Rack Focus"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Focus Change"
+    }
+  ]
+}

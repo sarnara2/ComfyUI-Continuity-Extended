@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/shoulder-level",
+  "sourceHtmlSha256": "6c739974f2f71926497257812a70a9fa5eb08dfa244aae703b46376cdc189781",
+  "description": "Shoulder Levelは目より少し下、歩く相手の肩の高さにカメラを置きます。Eye Levelより形式的でなくLow Angleほど威圧的でもなく、瞳ではなく肩の高さから顔を捉えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "混乱した手持ち映像にせず動く人物と一緒にいます。街路で隣を歩く身体の位置にレンズがあり、少し低く、多少の揺れを受けられます。"
+        },
+        {
+          "index": 1,
+          "text": "『ハート・ロッカー』の兵士の歩行や『グッドフェローズ』のクラブへの接近は、人が歩くように移動できるこの高さを使います。Over-the-Shoulder Coverageではありません。"
+        },
+        {
+          "index": 2,
+          "text": "OTSは別の人物の肩を手前に入れます。Shoulder Levelは手前の肩なしのSingleやFollow Shotにもできます。"
+        },
+        {
+          "index": 3,
+          "text": "名前が示すのはカメラの高さです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "鎖骨か三角筋の高さ、通常は目より5〜20cm下に置きます。地平をほぼ水平にし、自然なわずかな見上げが威圧的な傾きにならないようにします。"
+        },
+        {
+          "index": 1,
+          "text": "35mmは歩く相手によく使われます。SteadicamやGimbalで揺れを様式にせず高さを保てます。"
+        },
+        {
+          "index": 2,
+          "text": "例: shoulder-level camera, slightly below the eyes, walking companion's view."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "室内や街路で動く人物と伴走する場面に。例えば兵士やホストの数歩横で、レンズを肩の高さに置き顔を見せ、床を主役にしません。"
+        },
+        {
+          "index": 1,
+          "text": "乱れた手持ちの代わりには使わず、高さだけを意味しない限りOTSをこの名前で呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Eye Levelは瞳の高さで対等な肖像。Hip Levelはベルトまで下がります。"
+        },
+        {
+          "index": 1,
+          "text": "Low Angleは意図的に見上げます。Over-the-Shoulder Coverageは手前の人物の肩を入れますが、Shoulder Levelには不要です。"
+        },
+        {
+          "index": 2,
+          "text": "Point of Viewは伴侶を消し動く人物の目になります。Follow Shotは経路、Shoulder Levelはその高さです。"
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n弱さ、監視、部屋の地図。"
+        },
+        {
+          "index": 5,
+          "text": "Low Angle\n力、記念碑性、威圧。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 1,
+          "alt": "High Angle"
+        },
+        {
+          "index": 3,
+          "alt": "Low Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ハート・ロッカー』は街路や室内を兵士の高さに留まり、バルコニーから観察せず歩行を共有します。『グッドフェローズ』のコパカバーナへの道は厨房を伴侶の高さで進み、ヘンリーの目やクレーンではなく彼と一緒に到着します。"
+        },
+        {
+          "index": 1,
+          "text": "カメラの高さを参考にし、移動経路全体はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "高く形式的すぎるEye Levelや上向きすぎるLow Angleとの混同。瞳が同じ高さ、または天井を大きく捉えるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "肩の高さ、せいぜいわずかな見上げ、伴侶の距離にします。別の俳優のぼけた肩が画面を占めればOTSです。"
+        },
+        {
+          "index": 2,
+          "text": "本人の手が自分のものとして入ればFirst-Personです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のShoulder Levelとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物の目より少し下、歩く伴侶の肩の高さにカメラを置き、通常は地平をほぼ水平にする高さの選択です。"
+        },
+        {
+          "index": 2,
+          "text": "Shoulder LevelとEye Levelの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Eye Levelは瞳を合わせ対等で形式的。Shoulder Levelは少し低く、隣を歩く人のようで肖像の固定感が少なくなります。"
+        },
+        {
+          "index": 4,
+          "text": "Shoulder Levelを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "威圧的な見上げや形式的な目線合わせをせず動く人に伴走する場面に。対等な静止やホルスター面での対決には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Shoulder-level camera on [Subject], slightly below the eyes, walking companion's view, horizon nearly level. と指定。Eye LevelやLow Angleではないことを伝え、動く場合もその高さで追います。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "肩の高さの例"
+    },
+    {
+      "index": 1,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 2,
+      "alt": "High Angle"
+    },
+    {
+      "index": 4,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 6,
+      "alt": "肩の高さ"
+    }
+  ]
+}

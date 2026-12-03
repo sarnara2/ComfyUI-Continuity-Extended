@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/cross-lighting",
+  "sourceHtmlSha256": "529b391aa18e2c752e4e6db5d93be3e74e445670e7d28ee130d1d63be7972b03",
+  "description": "Cross Lighting 从相反侧方向主体布置主光，使每个人或身体两侧分别得到主光与远侧边缘光；常用于对话覆盖、舞台与演唱会。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "两个道德光源，或只是两位都需要看清面孔的人。鼓手的汗、二重唱或打斗可出现两侧亮边，因为每盏灯也是另一人的主光。"
+        },
+        {
+          "index": 1,
+          "text": "舞台能量来自双亮边，而非只有烟；单光源房间、只有一盏灯的合理夜景或单脸真实 Split 不适合。"
+        },
+        {
+          "index": 2,
+          "text": "两个主光都过于正面会把人物照平；只有一侧主光则回到 Side Lighting。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "两个主光大致相对，各距摄影机主体轴线约 70 至 110 度，常略靠后，使其既作主光又形成边缘；演唱会常用硬光，对话可较柔。"
+        },
+        {
+          "index": 1,
+          "text": "颜色可一致，也可两侧用暖冷不同色片代表两个世界；遮住镜头避免眩光。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Cross lighting on [Subject] from two opposing keys, dual rims, theatrical or concert edges on both sides."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合舞台、汗水或两人分别需要从对方一侧得到主光；除非想让单灯公寓像演唱会，否则不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Side Lighting 只有一个方向；Rim Light 是细后缘，不是第二主光。"
+        },
+        {
+          "index": 1,
+          "text": "Kicker 是单个远侧强调光；Three-Point Lighting 用主光、补光和背光，不是两个相对主光。"
+        },
+        {
+          "index": 2,
+          "text": "Split 是一盏灯把一张脸切开。"
+        },
+        {
+          "index": 3,
+          "text": "Rim Light\n图形化轮廓，保留少量身体细节。"
+        },
+        {
+          "index": 4,
+          "text": "Side Lighting\n像雕塑一样刻画面孔。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rim Light"
+        },
+        {
+          "index": 1,
+          "alt": "Side Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《爆裂鼓手》用交叉光让乐队两侧的边缘和汗水可读；演唱会电影与《一个明星的诞生》舞台段落把相对主光作为表演语言。"
+        },
+        {
+          "index": 1,
+          "text": "两个光源、两条边缘。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是只有一盏侧主光或两个正面补光：只有一条轮廓光，或两侧脸颊平坦。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：硬或中等主光相对放置、略靠后，让每盏灯形成远侧边缘。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cross Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从相反两侧照明，让主体或两人从两个方向得到主光，常同时形成边缘光；对话、舞台和演唱会常用。"
+        },
+        {
+          "index": 2,
+          "text": "Cross Lighting 与 Side Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Side Lighting 是一盏 90 度主光；Cross Lighting 是两盏相对主光，使身体两侧或两个人都有边缘。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Cross Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "适合舞台、演唱会或需要同时照亮两张脸的对话；单一合理灯源不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cross Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定两个相对主光和双边缘，说明硬度及色彩分离；不要只用单侧半脸切割。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cross Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Rim Light"
+    },
+    {
+      "index": 2,
+      "alt": "Side Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Cross Lighting"
+    }
+  ]
+}

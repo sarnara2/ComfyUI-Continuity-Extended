@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/split-lighting",
+  "sourceHtmlSha256": "98788f4310a4d35284c2a34b629a9ce623930ff702fd2b045658022407d52ef6",
+  "description": "Split Lighting 将主光放在与鼻子约 90 度处，使面孔分成受光和阴影两半，中央形成垂直边界；没有伦勃朗三角或环形鼻影。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用几何表现双重性：英雄与说谎者、警察与罪犯、同一个人被切成两半；观众看到一只眼受光，另一只几乎消失。"
+        },
+        {
+          "index": 1,
+          "text": "音乐、犯罪和道德争论利用这条真实切线；需要魅力、浪漫或两侧脸颊都可见时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "补光越过中线会变成包裹侧光；主光升高并向前移可能意外形成 Rembrandt。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把较硬主光放在面部 90 度、约眼高，使阴影边界沿额头、鼻子和下巴中央下降；补光接近零。"
+        },
+        {
+          "index": 1,
+          "text": "可用硬白光或戏剧色片，重点是切线而非漂亮。必要时用遮光板消除越过鼻子的包裹光。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Split lighting on [Subject], one half of the face in light, the other in shadow, a vertical moral cut."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合人物同时具有两面、侧聚光下的鼓手或思考中的权力人物；初次约会特写不适合，除非需要威胁。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Side Lighting 是更广泛的 90 度方向，仍可包裹身体或房间；Split 是面部中央硬边界图案。"
+        },
+        {
+          "index": 1,
+          "text": "Rembrandt 在暗脸颊保留三角光，Split 没有；Loop 更接近正面。"
+        },
+        {
+          "index": 2,
+          "text": "暗脸颊朝镜头时 Short Lighting 可包含 Split，但 Short 描述镜头看到哪侧脸；Butterfly 相反，两侧开放。"
+        },
+        {
+          "index": 3,
+          "text": "Side Lighting\n像雕塑一样刻画面孔。"
+        },
+        {
+          "index": 4,
+          "text": "Short Lighting\n塑造面部，让摄影机近侧保持神秘。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Side Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Short Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《教父》办公室用半明面孔让思绪像一条切线；《爆裂鼓手》以硬侧聚光照亮演奏者，常在舞台上分割面孔。"
+        },
+        {
+          "index": 1,
+          "text": "重点是中央边界，而非情绪词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Rembrandt 或包裹侧光：暗脸颊仍有光区，或柔光越过鼻子。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：主光移至 90 度并消除补光，让中线清晰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Split Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "主光约 90 度，照亮半张脸并让另一半处于阴影，边界沿面部中央垂直下降。"
+        },
+        {
+          "index": 2,
+          "text": "Split Lighting 与 Rembrandt Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Split 的暗脸颊没有三角光；Rembrandt 在阴影侧眼下保留小三角亮区。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Split Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "适合双重性、审讯或戏剧侧聚光；台词需要双眼双颊充分可见时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Split Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "主光放在 90 度，指定半张脸亮、另一半暗、无补光、无 Rembrandt 三角。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Split Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Side Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Short Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Split Lighting"
+    }
+  ]
+}

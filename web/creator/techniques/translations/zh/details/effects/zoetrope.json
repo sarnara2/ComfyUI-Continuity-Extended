@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/zoetrope",
+  "sourceHtmlSha256": "1f32895910a6a7502d2f7292e557b9cb8e9e69822fa09a067392411a3080e5ea",
+  "description": "Zoetrope 将运动显示为旋转动作的频闪切片，让观众看见构成运动的一圈姿势，而非平滑模糊。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "马腿变成一圈静帧，旋转身体成为一鼓切片。"
+        },
+        {
+          "index": 1,
+          "text": "适合让运动由帧组成这一事实可见，类似视觉暂留玩具；普通慢动作或不旋转的逐格木偶不适合。"
+        },
+        {
+          "index": 2,
+          "text": "重复连续镜头帧以产生跳动是 Step Printing；桌面逐帧摆放物件是 Stop Motion。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用频闪采样动作，或沿旋转排列离散姿势，像鼓上的缝隙；每个切片保持清晰。"
+        },
+        {
+          "index": 1,
+          "text": "间隔是重点，短促硬光或频闪冻结每个姿势。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机可固定在鼓或重复动作上。提示词：zoetrope of the subject: stroboscopic slices of a spinning action, motion as a drum of frames."
+        },
+        {
+          "index": 3,
+          "text": "视频中使用重复动作的频闪切片。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合维多利亚运动玩具或将旋转采样成姿势；普通行走没有一圈姿势时不要随意套用断续效果。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Stop Motion 逐帧摆放物件；Zoetrope 将旋转或重复动作采样成一圈切片。"
+        },
+        {
+          "index": 1,
+          "text": "Step Printing 重复实拍帧以减速或跳动；Zoetrope 显示姿势鼓。"
+        },
+        {
+          "index": 2,
+          "text": "Stop Motion\n运动应有制作感。"
+        },
+        {
+          "index": 3,
+          "text": "Step Printing\n无法正常速度前进的渴望。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Stop Motion"
+        },
+        {
+          "index": 2,
+          "alt": "Step Printing"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《奔马》是科学前身：将步态采样为静帧序列；《蝙蝠侠：侠影之谜》将走马灯影像作为故事中的运动玩具。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴采样旋转的语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Slow Motion 或 Stutter：运动仍流畅，或行走只是断续却没有一圈切片。"
+        },
+        {
+          "index": 1,
+          "text": "使用围绕重复旋转的清晰频闪姿势。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Zoetrope 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "像旋转动作的频闪切片一样显示运动内部帧，使运动读作一鼓姿势。"
+        },
+        {
+          "index": 2,
+          "text": "Zoetrope 与 Stop Motion 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Stop Motion 逐帧摆放物件；Zoetrope 将旋转或重复动作采样成一圈切片。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Zoetrope？"
+        },
+        {
+          "index": 5,
+          "text": "需要观众看到旋转、步态或维多利亚运动玩具的采样时；普通镜头不应随意变断续。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Zoetrope 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Zoetrope of [Subject], stroboscopic slices of a spinning action, motion as a drum of frames；视频重复频闪切片，每个姿势清晰。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Zoetrope 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Stop Motion"
+    },
+    {
+      "index": 5,
+      "alt": "Step Printing"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Zoetrope"
+    }
+  ]
+}

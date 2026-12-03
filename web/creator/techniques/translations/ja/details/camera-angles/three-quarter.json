@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/three-quarter",
+  "sourceHtmlSha256": "6f66735ae466c69cdf72efb0f784db8fed31a815a4fb535b81c368fa82e47cfe",
+  "description": "Three-Quarter Angleは顔をカメラに対して約45度回し、両目を見せたまま奥の頬を後退させます。真正面や真横ではなく立体感を持つ標準的な物語の肖像です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "話す顔の多くはこの角度で撮られます。両目、鼻筋、奥へ向かう頬が見え、照明に十分な頭の立体と聞く表情を読むための視線を保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "頭を立体的にしながら画面外の相手と自然な視線でつながれます。硬貨のような横顔ならProfile、レンズへの告白ならFourth Wallです。"
+        },
+        {
+          "index": 2,
+          "text": "これは高さではありません。Eye Level、Low Angle、High Angleのどれからも撮れます。名前は上下ではなく左右の回転です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物の鼻の方向から約30〜50度ずれた位置にカメラを置きます。両方の虹彩を残し、奥の耳を隠すとしてもわずかにします。"
+        },
+        {
+          "index": 1,
+          "text": "50〜85mmは手前の目を伸ばさず頭を保ちます。狭い側か広い側に応じて奥か手前からキーライトを当て、角度で顔の面を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "例: three-quarter angle, face turned about 45 degrees, both eyes, classic portrait dimensionality."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔に立体感を持たせ場面とのつながりも必要な標準的な物語の肖像に。例えば食堂の一人を45度開き、左の画面外の相手を見て両目にピントを合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "隠すことが目的ならProfileへ回します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Profileは90度で片耳、奥の目は消えます。Eye Levelはカメラの高さ、Three-Quarterは頭の向きです。"
+        },
+        {
+          "index": 1,
+          "text": "Over-the-Shoulder Coverageは手前の肩と奥の三分の四の顔をよく使います。真正面でレンズを見るのはFourth Wallかインタビューの視線です。"
+        },
+        {
+          "index": 2,
+          "text": "Profile\n彫像、秘密、建築のような鼻。"
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n弱さ、監視、部屋の地図。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Profile"
+        },
+        {
+          "index": 1,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 2,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ヒート』の食堂の対面は二人を三分の四に置き、画面上の方向を保ちながらそれぞれの頭の立体を残します。古典的なスタジオ時代のクローズアップや室内劇も45度の向きで頬を立体化します。"
+        },
+        {
+          "index": 1,
+          "text": "左右の角度と両目を参考にし、席をコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "回しすぎたProfileや正面すぎる証明写真との混同。奥の目が消える、または両耳が等しく見えるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "約45度、両方の虹彩、片耳を優勢にします。Low AngleをThree-Quarterと呼ぶのも誤りです。"
+        },
+        {
+          "index": 2,
+          "text": "上下と左右の角度は別なので両方を明示します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のThree-Quarter Angleとは？"
+        },
+        {
+          "index": 1,
+          "text": "顔をカメラに対し約45度回し、両目を見せて奥の頬を後退させる標準的な物語の肖像です。"
+        },
+        {
+          "index": 2,
+          "text": "Three-Quarter AngleとProfileの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Three-Quarterは両目と後退する頬を残し、Profileは90度の横顔で片耳と鼻の線が見え奥の目は隠れます。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Quarter Angleを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "画面外の相手とのつながりが必要な多くの会話の肖像に。隠すならProfile、観客を認めるならレンズへの視線を使います。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Three-quarter angle on [Subject], face turned about 45 degrees, both eyes visible, far cheek receding. と指定。カメラの高さを別に明示し、横顔やレンズへの視線を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "三分の四角度の例"
+    },
+    {
+      "index": 1,
+      "alt": "Profile"
+    },
+    {
+      "index": 2,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 3,
+      "alt": "High Angle"
+    },
+    {
+      "index": 5,
+      "alt": "三分の四角度"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/camera-roll",
+  "sourceHtmlSha256": "bfa04f39476da9c56b4e87f474be903fef308c748b372b9771e3c487c1a5729f",
+  "description": "Camera Roll 绕镜头轴线旋转画面，或让房间围绕有重量的身体旋转，使上下方向失稳，比轻微 Dutch 倾斜更强。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "熟悉的走廊可变为不稳定的物理系统；身体有重量、表面坚固时效果最强，人物仿佛在墙上行走。"
+        },
+        {
+          "index": 1,
+          "text": "仅需轻微倾斜的不安感，或后期无重量地倾斜画面时不适合；倾斜静帧不等于房间实体旋转。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "持续绕光轴滚转摄影机，或设计旋转布景与摄影机的关系；实拍需要工程化布景、固定物件及特技协调。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：full camera roll, the frame rotating as if the world has lost its up, or a rotating corridor with weighted bodies."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合重力方向失效，例如酒店走廊打斗中地板变成墙。"
+        },
+        {
+          "index": 1,
+          "text": "平静对话只需 Dutch 倾斜时不要整幅滚转。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Roll 是缓慢转入倾斜；Dutch Angle 是静止倾斜。"
+        },
+        {
+          "index": 1,
+          "text": "360-Degree Orbit 围绕主体改变方位，而非绕镜头轴旋转地平线；Camera Roll 强调上下颠倒。"
+        },
+        {
+          "index": 2,
+          "text": "Dutch Roll\n随时间产生不安倾斜。"
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n时间围绕人物或产品汇聚。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Roll"
+        },
+        {
+          "index": 2,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《盗梦空间》的酒店走廊打斗使用旋转布景与有重量的身体；《2001太空漫游》的环形飞船内部重新定义向下。"
+        },
+        {
+          "index": 1,
+          "text": "区分旋转房间与简单倾斜画面。"
+        },
+        {
+          "index": 2,
+          "text": "《盗梦空间》（2010）\n亚瑟在旋转酒店走廊中打斗。"
+        },
+        {
+          "index": 3,
+          "text": "《2001太空漫游》（1968）\n穿过飞船环形内部。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Inception 2010"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Dutch Angle 或 360-Degree Orbit：画面只是静止倾斜，或摄影机绕主体走而水平线基本稳定。"
+        },
+        {
+          "index": 1,
+          "text": "绕镜头轴滚转或旋转房间，使上方不再固定于画面顶部。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Camera Roll 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "绕镜头轴旋转摄影机，或旋转布景，使地平线转动、上下方向不稳定。"
+        },
+        {
+          "index": 2,
+          "text": "Camera Roll 与 Dutch Roll 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Roll 缓慢进入倾斜；Camera Roll 继续旋转使重力方向受到质疑，也可使用旋转房间。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Camera Roll？"
+        },
+        {
+          "index": 5,
+          "text": "飞船、梦境建筑或重力失效的舞台等情节；不要作为默认的不安效果。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Camera Roll 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 camera rolls continuously around its lens axis，或 rotating room with weighted bodies，并指定旋转的是布景还是摄影机。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Camera Roll 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dutch Roll"
+    },
+    {
+      "index": 5,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Inception 2010"
+    },
+    {
+      "index": 10,
+      "alt": "Camera Roll"
+    }
+  ]
+}

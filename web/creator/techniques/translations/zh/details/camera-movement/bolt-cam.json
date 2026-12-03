@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/bolt-cam",
+  "sourceHtmlSha256": "ff299eb132ff0522d7d2ec8514c416499c07852f8e600ddaa3e39622420cab9d",
+  "description": "Bolt Cam 将超高速摄影机沿撞击轨道或气动装置投向接触点，再快速停住；冲击来自实体移动，不是变焦。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机本身就是一击；体育包装和音乐视频用它让接触像有重量的物体到达，而非仅裁切放大。"
+        },
+        {
+          "index": 1,
+          "text": "近物拖影，最后几帧可在击中时锁定；不适合表现安静的念头。"
+        },
+        {
+          "index": 2,
+          "text": "顿悟更适合 Push 或 Crash Zoom；没有接触点的 Bolt Cam 只是缺少叙事目的的快速轨道。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机沿撞击轨道、钢索或机器人投掷路径指向垫子、身体或球，常用高速快门，之后急停或按程序停稳。"
+        },
+        {
+          "index": 1,
+          "text": "镜头节点真实移动，视差强烈。提示词：bolt-cam strike toward [Subject], ultra-high-speed camera on a crash rig, the lens hurled at an impact then freezing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合拳击、踢击、碰撞测试或副歌冲击等接触事件；永远不抵达表面的远景不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom In 只在固定机位改变焦距；Bolt Cam 实体平移。"
+        },
+        {
+          "index": 1,
+          "text": "FPV Drone 能飞行并避开目标；Bolt Cam 沿装置瞄准撞击，Robo Arm 则可重复路径但未必带冲击感。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom In\n强调击打、顿悟或笑点。"
+        },
+        {
+          "index": 3,
+          "text": "FPV Drone\n极近距离和速度。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "体育撞击包装和音乐视频撞击装置是典型语法；这属于特技摄影，不是对话工具。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Crash Zoom：没有视差，背景只放大。"
+        },
+        {
+          "index": 1,
+          "text": "要求摄影机沿撞击装置实体移动、前景拖影，并在接触处停稳。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Bolt Cam 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "超高速摄影机沿撞击装置投向接触点后停住，以实体移动完成冲击。"
+        },
+        {
+          "index": 2,
+          "text": "Bolt Cam 与 Crash Zoom In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom 固定机位改变焦距；Bolt Cam 高速穿过空间，冻结前近物发生错动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Bolt Cam？"
+        },
+        {
+          "index": 5,
+          "text": "接触、特技或副歌冲击需要摄影机本身像拳头时；安静特写不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Bolt Cam 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定撞击装置和冻结。例如：Bolt-cam strike toward [Subject], ultra-high-speed camera on a crash rig, the lens hurled at an impact then freezing."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Bolt Cam 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Bolt Cam"
+    }
+  ]
+}

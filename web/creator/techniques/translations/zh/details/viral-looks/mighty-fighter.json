@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/mighty-fighter",
+  "sourceHtmlSha256": "4552f81bea2f5fde8828330b67616d37d2e21d98b830fbb52641216c59c36c97",
+  "description": "Mighty Fighter 将活生生的人物摆成格斗游戏机柜插画式冠军姿势：低位四分之三角、夸张站姿、硬轮廓光和玩具盒色彩。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合标题卡、登场或漫画动作：一个人物，低位四分之三角，宽站姿，背景像舞台；服装可风格化或街头化。"
+        },
+        {
+          "index": 1,
+          "text": "低声戏剧或疲惫写实人物不需要游戏角色；塑料商品则是其他效果。"
+        },
+        {
+          "index": 2,
+          "text": "纪实感皮肤缺少玩具盒色彩；出现玩偶关节则变成 Action Figure。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "低位四分之三角、24 至 35mm、固定机位；硬轮廓光与饱和但清晰的主光相对。"
+        },
+        {
+          "index": 1,
+          "text": "单个人物，图形式背景而非纪实街道。"
+        },
+        {
+          "index": 2,
+          "text": "禁止运动模糊。提示词：Mighty-fighter frame of [Subject], toy-box combat, oversized stance, a champion posed for a cabinet art."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合标题卡、登场或像胜利游戏角色的漫画动作；安静坦白不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hero Cam 强调低位英雄轴线但不一定有机柜插画色彩；Action Figure 强调聚合物关节和吸塑光。"
+        },
+        {
+          "index": 1,
+          "text": "Casual Monster Slayer 是日常商店场景近亲；Mighty Fighter 是活人的胜利姿势。"
+        },
+        {
+          "index": 2,
+          "text": "Hero Cam\n人物显得势不可挡。"
+        },
+        {
+          "index": 3,
+          "text": "Action Figure\n把人物作为盒装商品。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hero Cam"
+        },
+        {
+          "index": 2,
+          "alt": "Action Figure"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《街头霸王》开场以机柜插画方式摆出冠军；《功夫之王》（Kung Fury）使用类似站姿和硬轮廓光。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴站姿和轮廓光，不必复制精灵图。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通低角度没有玩具盒色彩，或变成 Action Figure 塑料；疲惫写实皮肤或可见玩偶关节是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "使用夸张站姿、轮廓光、机柜插画清晰度与活人身体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Mighty Fighter 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "活人冠军摆出低位四分之三角、夸张站姿、硬轮廓光与玩具盒色彩的机柜插画式构图。"
+        },
+        {
+          "index": 2,
+          "text": "Mighty Fighter 与 Action Figure 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Action Figure 是有聚合物和关节的商品玩偶；Mighty Fighter 是活人般的胜利游戏角色。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Mighty Fighter？"
+        },
+        {
+          "index": 5,
+          "text": "标题卡、登场与漫画动作；低声戏剧和纪实疲惫感不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Mighty Fighter 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定低位四分之三固定机位、硬轮廓光、一个人物，再写 Mighty-fighter frame of [Subject], toy-box combat, oversized stance, a champion posed for a cabinet art；禁止运动模糊。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Mighty Fighter 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Hero Cam"
+    },
+    {
+      "index": 5,
+      "alt": "Action Figure"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Mighty Fighter"
+    }
+  ]
+}

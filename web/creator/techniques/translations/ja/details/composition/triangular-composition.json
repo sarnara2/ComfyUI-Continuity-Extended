@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/triangular-composition",
+  "sourceHtmlSha256": "6fe6b95eff08768968202450dd0392b37832b761912d2dfe8cd1445ea54219c2",
+  "description": "Triangular Compositionは人物や視覚的な塊を三角形に配置し、三つの頂点で画面を支える構図です。頂点は権力、観察者、欲望の対象、底辺は支えや脅威を示すことが多いです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "二人と机、家族と扉、三人と銃など、構図の頂点が誰かを示します。この配置は映画以前のルネサンス絵画にもあります。"
+        },
+        {
+          "index": 1,
+          "text": "真の二人の関係を平坦な軸で見せる場合や、序列のない群衆には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "二人と植物で無理に三角形を作ると不自然です。頂点が低い位置の子ども、遺体、鞄でも画面を支配できます。"
+        },
+        {
+          "index": 3,
+          "text": "高さが自動的に序列になるのではなく、三角形の中の配置が重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "三つの塊を明確な頂点として配置します。通常27〜40mm程度、または距離を取った長いレンズで三つの形が読めるようにします。"
+        },
+        {
+          "index": 1,
+          "text": "必要な頂点に十分な被写界深度を確保します。Three-Shotは三人を見せる画です。"
+        },
+        {
+          "index": 2,
+          "text": "三角形はその中の幾何学です。プロンプト例：[Subject]を頂点に置くTriangular Composition、三つの塊で画面を支えるルネサンス風の配置。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ボスと二人の部下、秘密を持つ家族の肖像、交渉のテーブルなど、集団の序列を示すときに使います。場面に意味のない三つ目の物を形のためだけに作りません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Three-Shotは三人を撮る方法で、横一列でも成立します。Triangular Compositionは一つが扉やランプでも成立する三角形の幾何学です。"
+        },
+        {
+          "index": 1,
+          "text": "Visual Weightはどの頂点に目が行くかを決めます。Centered Compositionは頂点を中央の軸に置けます。"
+        },
+        {
+          "index": 2,
+          "text": "Tableauは三角形を長く固定できます。Symmetryは三角形を対称的な秩序にできます。"
+        },
+        {
+          "index": 3,
+          "text": "Three-Shot\n三人の関係や力学を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Visual Weight\n物語上重要な場所へ視線を導きます。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Three-Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Visual Weight"
+        },
+        {
+          "index": 2,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ゴッドファーザー』のオフィスは座る人、立つ人、扉で待つ人を権力のピラミッドとして配置します。中央の頂点と両側の集団を使う『最後の晩餐』の絵画的な表現がその先例です。"
+        },
+        {
+          "index": 1,
+          "text": "絵をコピーせず、序列を示す構図の文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは一列に並ぶ平坦なThree-Shotです。三人の頭が同じ高さでピラミッドがないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "一人を座らせ、一人を立たせ、三人目に扉や椅子を与えて三角形を明確にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるTriangular Compositionとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物や物を三角形に配置し、三つの頂点で画面を支える構図です。頂点は権力、欲望、判断される対象、底辺は支えや脅威を示すことが多いです。"
+        },
+        {
+          "index": 2,
+          "text": "Triangular CompositionとThree-Shotの違い"
+        },
+        {
+          "index": 3,
+          "text": "Three-Shotは三人を映す撮影で、横一列でも成立します。Triangular Compositionは形であり、頂点が物体や扉でも構いません。"
+        },
+        {
+          "index": 4,
+          "text": "Triangular Compositionはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "家族、法廷、取引、尋問など、集団に序列や第三の重要な要素があるときです。役割のない家具で無理に三点を作りません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でTriangular Compositionを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "頂点と残り二つの塊を明記します。例：[Subject]を頂点に置くTriangular Composition、三つの塊で画面を支えるルネサンス風の配置。高さが序列なら立つか座るかも指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Triangular Compositionの例"
+    },
+    {
+      "index": 1,
+      "alt": "Three-Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Visual Weight"
+    },
+    {
+      "index": 3,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 4,
+      "alt": "Triangular Composition"
+    }
+  ]
+}

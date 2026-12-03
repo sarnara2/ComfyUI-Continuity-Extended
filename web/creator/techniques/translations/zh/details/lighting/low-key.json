@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/low-key",
+  "sourceHtmlSha256": "02953572f7f60e55866de70c38c4c205c2a8179c370d897f39fabb57693c1ebd",
+  "description": "Low-Key Lighting 使用高反差、选择性照明与大量阴影，使画面大部分接近黑色；黑暗经过设计，不是偶然曝光不足。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "神秘、犯罪和道德黑夜常用此效果，因为观众无法看清整个房间；一张脸、枪或门口得到光池，其余被隐藏。"
+        },
+        {
+          "index": 1,
+          "text": "比例本身就是故事：谁可见、谁不可见。需要双眼可读的喜剧节奏或必须看清房间地理时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "把均匀照亮的办公室整体调暗成浑浊画面并非 Low-Key，只是均匀暗房。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "放置合理主光，用遮光板和黑布消除反射，补光比主光低数档，常达 8:1 或更高。硬光可形成图形化阴影；大型但局部的光源也可产生柔和 Low-Key。"
+        },
+        {
+          "index": 1,
+          "text": "常用黑房间中的钨丝灯或一条冷光。提示词：Low-key lighting on [Subject], most of the frame in deep shadow, one pool of light, 8:1 contrast, darkness as a designed space."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合犯罪特写、夜间办公室或只有一盏实景灯的走廊；不要把均匀照明的房间欠曝后称为 Low-Key。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Chiaroscuro 用 Low-Key 以绘画般明暗塑造体积和道德反差，但不是所有 Low-Key 都是 Chiaroscuro。Hard Light 是光质而非明暗比。"
+        },
+        {
+          "index": 1,
+          "text": "High-Key 相反；Cameo Lighting 完全抹去环境，Low-Key 仍可在黑暗中暗示房间。"
+        },
+        {
+          "index": 2,
+          "text": "Chiaroscuro\n光具有道德感，黑暗隐藏或评判。"
+        },
+        {
+          "index": 3,
+          "text": "Hard Light\n表现粗粝、正午阳光或审讯。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Chiaroscuro"
+        },
+        {
+          "index": 2,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《教父》让办公室处于选择性光池，与外面的明亮婚礼形成对比；《大组合》和《七宗罪》以高反差夜景作为实际工作空间，而非在明亮主镜头上贴调色。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴光池与遮光，不复制颗粒预设。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是将所有地方均匀调暗的 High-Key，或压黑到看不见脸；迹象是没有主光方向。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：放置一个光源、遮住溢光，按光池曝光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Low-Key Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "选择性照明、大量阴影和高反差的布光；黑暗经过塑形，而非仅仅欠曝。"
+        },
+        {
+          "index": 2,
+          "text": "Low-Key Lighting 与 Chiaroscuro 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key 是反差策略；Chiaroscuro 使用该反差塑造体积，常表现明暗之间的道德分裂。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Low-Key Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "适合神秘、犯罪或应隐藏空间的夜景；房间地理本身是笑点或情节时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Low-Key Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "让大部分画面处于深影，指定一个光池和如 8:1 的高反差，并说明唯一光源。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Low-Key Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Chiaroscuro"
+    },
+    {
+      "index": 3,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Low-Key Lighting"
+    }
+  ]
+}

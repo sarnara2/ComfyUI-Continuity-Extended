@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/bubbles",
+  "sourceHtmlSha256": "fe7b2b7f09b371918419e9f7ce307e886be363a413bf0766b74165c27af74830",
+  "description": "Bubbles 让空气充满微型透镜：肥皂膜折射主体，边缘呈彩虹色并有湿润高光。每个气泡都有光学表面，不是虚化光斑。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "面孔在漂浮球体中重复；光线决定它表现喜悦还是威胁。"
+        },
+        {
+          "index": 1,
+          "text": "适合空气应像玻璃般具有光学效果的场景；不适合会议室，也不适合没有薄膜表面的火花。"
+        },
+        {
+          "index": 2,
+          "text": "如果是固体颗粒，应选 Particles；如果是镜面或湿街，应选平面上的 Reflections。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从后方或侧方照亮肥皂膜，让每个球体有高光并折射面孔；保留表面、边缘薄膜色彩和湿润亮点。"
+        },
+        {
+          "index": 1,
+          "text": "主体在气泡群中仍应可辨；浅景深有帮助。"
+        },
+        {
+          "index": 2,
+          "text": "不要用失焦灯光代替气泡。提示主体周围气泡及折射小世界，可表达喜悦或威胁。"
+        },
+        {
+          "index": 3,
+          "text": "明确肥皂泡或气泡，而不是 Bokeh。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合喜悦、溺水、魔法或水下呼吸；不要用没有肥皂膜的夜街假光斑代替。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Particles 是可数的固体微粒，如灰尘、火花和花粉；Bubbles 有表面和折射。"
+        },
+        {
+          "index": 1,
+          "text": "Reflections 是玻璃、水或铬平面上的图像；气泡是空气中封闭的微型光学体。"
+        },
+        {
+          "index": 2,
+          "text": "Particles\n让空气中的颗粒清晰可辨。"
+        },
+        {
+          "index": 3,
+          "text": "Reflections\n同时展示观看者和被观看者。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Particles"
+        },
+        {
+          "index": 2,
+          "alt": "Reflections"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《水形物语》让水的光学效果与漂浮球体和身体共享空间；音乐视频将肥皂膜折射作为抒情画面。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴空气如玻璃的手法，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Bokeh 圆斑或颗粒雾：圆圈没有表面、折射和湿边。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：把肥皂膜作为小透镜，在空气的薄膜上呈现高光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Bubbles 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "空气中的小透镜：肥皂膜折射主体，具有彩虹边缘和湿润高光；不是模糊圆斑。"
+        },
+        {
+          "index": 2,
+          "text": "Bubbles 与 Particles 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Particles 是固体碎粒；Bubbles 有薄膜和折射，是带湿润表面的空气球体。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Bubbles？"
+        },
+        {
+          "index": 5,
+          "text": "空气应像玻璃时，如喜悦、溺水或魔法；只需要灰尘的干燥房间不适合，也不要用假 Bokeh。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Bubbles 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Bubbles around [Subject], refraction worlds. 要求肥皂膜表面、彩虹边缘以及面孔在球体中的重复，不要要求虚化灯光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Bubbles 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Particles"
+    },
+    {
+      "index": 5,
+      "alt": "Reflections"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Bubbles"
+    }
+  ]
+}

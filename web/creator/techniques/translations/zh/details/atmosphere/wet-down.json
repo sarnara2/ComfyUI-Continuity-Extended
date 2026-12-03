@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/wet-down",
+  "sourceHtmlSha256": "ffa63f23c028e7917c2eb935a3da228454f7ac8ae2ce6d4d551ba6c822e12621",
+  "description": "Wet-Down 洒湿路面、沥青和汽车，使夜间灯光在反射中加倍；空气中可以没有雨。效果在街道，水是表面处理而非天气。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "钠灯、霓虹和交通车灯都在黑色路面找到第二个影像，让夜外景闪亮。"
+        },
+        {
+          "index": 1,
+          "text": "影棚人员使用此技巧是因为干沥青吸收光；重点是反光，不是暴雨。"
+        },
+        {
+          "index": 2,
+          "text": "夜街、小巷或高架桥需要反射实景灯时使用；需要下落雨丝和雨伞作为节奏则加 Rain。"
+        },
+        {
+          "index": 3,
+          "text": "只有墙上灯管提供颜色、地面保持干燥时是没有镜面的 Neon Practicals；空气充满雨滴则是雨，通常叠加 Wet-Down。"
+        },
+        {
+          "index": 4,
+          "text": "空气空、地面像黑镜时就是单独 Wet-Down。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用水管或降雨装置将行进路径洒湿成水膜，放置钠灯、霓虹或商店窗，使倒影落在画面内。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机需足够低才能拍到镜面；除非同时下雨，否则空气中不需逆光。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：wet-down streets around [Subject], pavement sprayed for night, double the lights by reflection."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合夜间驾驶、人行道等待或霓虹街区；故事没有刚下雨的理由时，不要洒湿尘土正午街道。"
+        },
+        {
+          "index": 1,
+          "text": "硬太阳下的洒水可能像泄漏，而非夜景语言。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rain 让雨滴进入光路；Neon Practicals 是光源颜色，Wet-Down 让该颜色在地面加倍。"
+        },
+        {
+          "index": 1,
+          "text": "Fog 让空气中的灯产生光晕；Wet-Down 让地面上的灯产生倒影。"
+        },
+        {
+          "index": 2,
+          "text": "Atmospheric Haze 不会让沥青反光。"
+        },
+        {
+          "index": 3,
+          "text": "Rain\n让空气可见、地面反光。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n城市就是灯光部门。"
+        },
+        {
+          "index": 5,
+          "text": "Fog\n隐藏空间，延迟揭示。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rain"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Fog"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《亡命驾驶》和《借刀杀人》以湿沥青和实景灯构建洛杉矶夜景；《谁陷害了兔子罗杰》的夜街也用影棚洒水，让灯出现倒影。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴镜面，不复制汽车。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是空气中有雨丝的 Rain，或干路面的光亮调色：灯周围出现雨滴，或所谓湿街没有倒影。修正方法是洒湿地面、放可反射灯光；不需要雨时保持空气空。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Wet-Down 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "洒湿街道或表面，使夜间实景灯形成倒影；这是地面处理，雨是可选的。"
+        },
+        {
+          "index": 2,
+          "text": "Wet-Down 与 Rain 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Rain 是空气中的下落天气；Wet-Down 是地面水使灯光加倍。夜景常同时使用，但不是同一要求。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Wet-Down？"
+        },
+        {
+          "index": 5,
+          "text": "夜外景需要路面反光时使用；不要代替下落雨，也不要无故事理由洒湿正午干景。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Wet-Down 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求洒湿路面和实景灯倒影。例如：wet-down streets around [Subject], pavement sprayed for night, double the lights by reflection. 不需要雨时指定空气空。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Wet-Down 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Rain"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Fog"
+    },
+    {
+      "index": 4,
+      "alt": "Wet-Down"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/photogrammetry",
+  "sourceHtmlSha256": "d5f468681332ce4f80730eaca01c7b2f1dfeb2a86f465e9299d2b0ccd5759b25",
+  "description": "Photogrammetry Look 从多张重叠照片重建三维几何与纹理，让真实地点成为扫描网格，并保留轻微扫描误差。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机可围绕被拍摄而非搭建的庭院运动；石材看似照片，因为真实照片被贴到几何体上。"
+        },
+        {
+          "index": 1,
+          "text": "适合表现被测绘成模型的真实地点；手工微缩模型或物理模拟不适合。"
+        },
+        {
+          "index": 2,
+          "text": "黑洞可视化是模拟驱动的相关概念，不是扫描。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从多个方向拍摄重叠照片，三角测量构建网格，再把照片投射为纹理；掠射角处可能拉伸、底部缺失或覆盖不足处出现接缝。"
+        },
+        {
+          "index": 1,
+          "text": "可使用原本捕获的光线或给网格添加新 CG 主光；空间成为几何体后摄影机路径自由。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：photogrammetry look: scanned space, slightly wrong mesh, a real place turned into a model."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让真实地点看起来被捕获并建模、可检查且略显虚拟；不要将科学模拟称为扫描。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Diorama 是手工搭建并照明的微缩模型；Photogrammetry 将真实照片包裹在网格上。"
+        },
+        {
+          "index": 1,
+          "text": "Video Game 使用引擎灯光与制作资产；扫描外观保留照片纹理与扫描误差。"
+        },
+        {
+          "index": 2,
+          "text": "Diorama\n将宏大场景缩至架上。"
+        },
+        {
+          "index": 3,
+          "text": "Video Game\n世界可供游玩。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Diorama"
+        },
+        {
+          "index": 2,
+          "alt": "Video Game"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "实验纪录片和游戏过场可环绕扫描空间；《星际穿越》的黑洞与吸积盘属于模拟图像的近亲，不是摄影测量网格。"
+        },
+        {
+          "index": 1,
+          "text": "地点可用扫描外观；计算现象应描述为模拟。"
+        },
+        {
+          "index": 2,
+          "text": "《星际穿越》（2014）\n卡冈图雅及引力透镜化的吸积盘影像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Diorama 或干净引擎渲染：绘制的微缩质感，或没有照片纹理的塑料感。"
+        },
+        {
+          "index": 1,
+          "text": "用真实照片纹理包裹不完美几何，并保留接缝。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Photogrammetry 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通过多张重叠照片重建三维几何和纹理，真实地点成为带轻微误差的扫描网格。"
+        },
+        {
+          "index": 2,
+          "text": "Photogrammetry 与 Diorama 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Diorama 是实体搭建的微缩模型；Photogrammetry 从真实地点照片计算几何并贴图。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Photogrammetry？"
+        },
+        {
+          "index": 5,
+          "text": "希望地点读作被捕获后建模、可检查且略有误差时；手工微缩或未被拍摄的计算现象不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Photogrammetry 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Photogrammetry look of [Subject], scanned space, slightly wrong mesh，要求照片纹理、拉伸或空洞及可环绕模型的摄影机。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Photogrammetry 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Diorama"
+    },
+    {
+      "index": 5,
+      "alt": "Video Game"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Photogrammetry"
+    }
+  ]
+}

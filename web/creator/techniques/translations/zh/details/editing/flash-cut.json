@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/flash-cut",
+  "sourceHtmlSha256": "1b4e60e998c438862cb26c22ba4a5d5ada276480578946e5cca15f5fdc9afe1a",
+  "description": "Flash Cut 用几帧另一幅图像打断当前画面，随后返回或快速继续；插入像闪电，可能是想法、未来或伤口。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "房间中的脸，接三帧井、录像带或孩子。"
+        },
+        {
+          "index": 1,
+          "text": "再回到房间，观众来不及仔细清点，但图像已经造成影响。"
+        },
+        {
+          "index": 2,
+          "text": "三帧的想法可表现伪装成记忆的预言、创伤抽动或潜意识威胁。"
+        },
+        {
+          "index": 3,
+          "text": "另一画面应成为新场景时应使用 Crash Cut 或 Smash Cut。"
+        },
+        {
+          "index": 4,
+          "text": "只有曝光变化的白帧是 Light Flash，而非第二图像；插镜应足够真实，使稍后线索能重新定位。"
+        },
+        {
+          "index": 5,
+          "text": "神秘不等于没有线索。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保持当前镜头，插入 1 至 8 帧不同图像，可更高反差、更近或来自另一时间。"
+        },
+        {
+          "index": 1,
+          "text": "返回当前画面或串联闪切；不要叠化，短促本身是语法。"
+        },
+        {
+          "index": 2,
+          "text": "画面可静音或带一声短响。提示词：flash cut through [Subject], a few frames of another image interrupting, lightning in the edit."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "思想泄漏另一时间或威胁应短暂不可读但确实存在时使用；不要只是预告片装饰。"
+        },
+        {
+          "index": 1,
+          "text": "观众必须读懂插镜时应给它完整镜头，而非闪切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Cut 会停留在新画面；Light Flash 是光爆而非第二个故事画面。"
+        },
+        {
+          "index": 1,
+          "text": "Jump Cut 在相似构图跳时间而不插入外来画面；Smash Cut 把对比画面确立为新现在。"
+        },
+        {
+          "index": 2,
+          "text": "Flash Cut 是打断。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Cut\n下一画面应带来冲击。"
+        },
+        {
+          "index": 4,
+          "text": "Light Flash\n像光的伤口一样的剪切。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Light Flash"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《午夜凶铃》以偷来的画格造成污染；《天生杀人狂》像神经系统般喷出打断画面。"
+        },
+        {
+          "index": 1,
+          "text": "《降临》先让图像看似记忆，之后重新定位时间；借用短促与后续锚点。"
+        },
+        {
+          "index": 2,
+          "text": "《降临》（2016）\n初看像记忆的画面后来获得不同时间关系。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是没有第二图像的 Light Flash，或插镜一直停留的 Crash Cut；白色一闪或不再返回原场景是信号。"
+        },
+        {
+          "index": 1,
+          "text": "插入可数的少量不同画格，再硬切回原场景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Flash Cut 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在正在进行的镜头中插入几帧另一图像，短得不足以成为新场景，通常随后返回。"
+        },
+        {
+          "index": 2,
+          "text": "Flash Cut 与 Crash Cut 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crash Cut 落在并持续新画面；Flash Cut 短暂打断且通常返回。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Flash Cut？"
+        },
+        {
+          "index": 5,
+          "text": "思想、另一时间泄漏或短到无法清点的威胁适用；另一画面必须成为可读新现在时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Flash Cut 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Flash cut through [Subject], a few frames of another image interrupting. 指定当前画面、插镜和帧数，硬切后返回，不叠化。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Flash Cut 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Light Flash"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Flash Cut"
+    }
+  ]
+}

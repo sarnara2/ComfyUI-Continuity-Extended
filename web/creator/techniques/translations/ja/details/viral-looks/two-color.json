@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/two-color",
+  "sourceHtmlSha256": "dffe299bb98375915965e7eb9f64ec969ca4ea3b12e84bc712854b62098fd13d",
+  "description": "Two Colorは二色だけで画面を描くデュオトーンの規則です。印刷を映像に持ち込みます。多数の色が残るティール＆オレンジとは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ポスター、寓話、政治的な静止画に。二色を明暗または人物と背景に割り当て、他の色を消します。スポットカラーはコート、人物、変化する世界の状態に使えます。"
+        },
+        {
+          "index": 1,
+          "text": "一色を肌に割り当てなければ自然な肌色は規則を破ります。軽い色調処理や、動きの中で偶然ほかの色が漏れる表現には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "色の選択は安定させます。余分なインクは豊かさではなく漏れです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定カメラ、35〜50mm。衣装と壁を計画して二色だけを残し、残りはマスクや色調処理でその二色、またはモノクロと一色にします。"
+        },
+        {
+          "index": 1,
+          "text": "例: Two-color law on [Subject], a pair of hues doing all the drawing, print as cinematography. 二色を明示します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ポスター、寓話、政治的な静止画、唯一色を持つコートに。ティール＆オレンジの大作風や余分な色の漏れは避けます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Paletteは二色以上も含む制限された色群。Monochromeは一色です。"
+        },
+        {
+          "index": 1,
+          "text": "Two Colorは二色か、モノクロに一色を足す方法。ほかの色が残ればPaletteか規則違反です。"
+        },
+        {
+          "index": 2,
+          "text": "Palette\n色が多すぎるとノイズになります。"
+        },
+        {
+          "index": 3,
+          "text": "Monochrome\n線と濃淡に絞ります。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Palette"
+        },
+        {
+          "index": 1,
+          "alt": "Monochrome"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『シンドラーのリスト』はモノクロの中で赤いコートを信号として残し、『カラー・オブ・ハート』は状態の変化として色を登場させます。"
+        },
+        {
+          "index": 1,
+          "text": "『シン・シティ』は高コントラストのモノクロに選んだ色を差します。LUTではなく規則です。"
+        },
+        {
+          "index": 2,
+          "text": "選択を安定させます。"
+        },
+        {
+          "index": 3,
+          "text": "Schindler’s List 1993\nモノクロの中で少女の赤いコートが際立ちます。"
+        },
+        {
+          "index": 4,
+          "text": "Pleasantville 1998\n街と住人の変化に合わせて色が選択的に現れます。"
+        },
+        {
+          "index": 5,
+          "text": "Sin City 2005\n高コントラストのモノクロに選んだ色を差します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Schindler’s List 1993"
+        },
+        {
+          "index": 1,
+          "alt": "Pleasantville 1998"
+        },
+        {
+          "index": 2,
+          "alt": "Sin City 2005"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ティール＆オレンジの大作調や不規則な色漏れ。多くの余計な色が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "二色だけを割り当て、遮蔽中も安定させます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTwo Colorとは？"
+        },
+        {
+          "index": 1,
+          "text": "二色で画面全体を描く、またはモノクロの世界で一つの物に色を残す規則。軽い色調処理ではなく印刷的な映像表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Two ColorとMonochromeの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Monochromeは一色。Two Colorは二色かモノクロに選んだ信号色を足します。全体が灰色ならMonochrome、コートが赤ければこの系統です。"
+        },
+        {
+          "index": 4,
+          "text": "Two Colorを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "ポスター、寓話、政治的な静止画、繰り返す色の信号に。ティール＆オレンジの残色やマスク漏れは避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "二色を明示し衣装を計画して Two-color law on [Subject], a pair of hues doing all the drawing, print as cinematography. と指定。他の色を消し、動きの中でも規則を維持します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "二色表現の例"
+    },
+    {
+      "index": 1,
+      "alt": "Palette"
+    },
+    {
+      "index": 2,
+      "alt": "Monochrome"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "Schindler’s List 1993"
+    },
+    {
+      "index": 6,
+      "alt": "Pleasantville 1998"
+    },
+    {
+      "index": 7,
+      "alt": "Sin City 2005"
+    },
+    {
+      "index": 8,
+      "alt": "二色表現"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/reverse-motion",
+  "sourceHtmlSha256": "211dcf9ec6fb8341b4771686e1464fbb8dd519401cefb435dd11cf2c3d6d7833",
+  "description": "記録した動作を逆再生し、雨が上昇し、煙が吸い込まれ、壊れた物が戻るように見せる技法です。場面の順序を逆に語ることとは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手品、取り消したい悲しみ、逆向きの物理法則を見せる場合に使います。水、布、火花、足取りが逆向きになります。"
+        },
+        {
+          "index": 1,
+          "text": "一つの逆再生の仕草は儀式のように、戦い全体は時間が逆行するように感じられます。"
+        },
+        {
+          "index": 2,
+          "text": "往復する玩具のループや、映像は通常速度のままで場面順だけを逆にする物語とは異なります。Boomerangは同じ経路を往復します。"
+        },
+        {
+          "index": 3,
+          "text": "Mementoのような時間順序は通常再生の場面を並べ替えます。混同しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "自然な接触で動作を撮影し、映像を逆再生します。重力、水、布が逆行を示します。"
+        },
+        {
+          "index": 1,
+          "text": "衣服などの動きが元から自然である必要があります。プロンプト: Reverse motion of [Subject], time running backward, rain rising, a broken thing assembling."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "壊れた物が組み上がる、雨が上がるなど逆行を見せる場合に。通常再生の場面順を逆にする意味では使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "逆再生は逆順の物語とは異なり、Boomerangは同じ動作を往復します。"
+        },
+        {
+          "index": 1,
+          "text": "Slow Motionは速度を変えるだけ、Infinite Loopは順方向のまま終端と始点をつなぐこともできます。"
+        },
+        {
+          "index": 2,
+          "text": "Tenetは逆向きの映像を使い、MementoやIrréversibleは主に場面を並べ替えます。"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Fast Motion\n実時間では収まらない動き。"
+        },
+        {
+          "index": 5,
+          "text": "Speed Ramp\n一瞬を強調し速度を戻す。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 2,
+          "alt": "Fast Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Speed Ramp"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tenetは人物や物が時間に逆らう映像を使います。CocteauのOrphéeなども通常の動作を逆にして儀式のように見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Mementoは冒頭で逆再生を使い、その後主に場面順を逆にします。Irréversibleも大きな区間を逆順にします。"
+        },
+        {
+          "index": 2,
+          "text": "Memento 2000\nカラーの場面は物語上の時間を遡る。"
+        },
+        {
+          "index": 3,
+          "text": "Irréversible 2002\n主要な区間を逆順に提示する。"
+        },
+        {
+          "index": 4,
+          "text": "Memento 2000\n冒頭の写真と暴力が逆再生される。"
+        },
+        {
+          "index": 5,
+          "text": "Tenet 2020\n人物や物が時間に逆らって動く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Memento 2000"
+        },
+        {
+          "index": 1,
+          "alt": "Tenet 2020"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "場面の逆順やBoomerangとは異なります。通常再生の場面の並べ替えや往復は違います。"
+        },
+        {
+          "index": 1,
+          "text": "一つの動作を逆再生し、水、布、破片が一方向に逆行するようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のReverse Motionとは？"
+        },
+        {
+          "index": 1,
+          "text": "撮影した動作を逆再生し、慣性、水、接触を結果から原因へ戻す技法です。"
+        },
+        {
+          "index": 2,
+          "text": "逆順の物語との違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Reverse Motionは映像自体を逆にし、逆順の物語は通常再生の場面を結果から原因へ並べます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "雨の上昇、破片の再形成など映像自体の物理を逆にしたい場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "時間が逆行し雨が上がり煙が吸い込まれるよう、映像の逆再生を指定します。必要がなければ場面順は変更しません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "逆再生の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 5,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Speed Ramp"
+    },
+    {
+      "index": 9,
+      "alt": "Memento 2000"
+    },
+    {
+      "index": 10,
+      "alt": "Tenet 2020"
+    },
+    {
+      "index": 11,
+      "alt": "Reverse Motion"
+    }
+  ]
+}

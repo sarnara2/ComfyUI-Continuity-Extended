@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/candlelight",
+  "sourceHtmlSha256": "1efecdc08a54e65fda42320ca0f71f0d2e2680d523244953cfd3e94ba1495b39",
+  "description": "캔들라이트는 보통 약 1800K의 작은 따뜻한 실제 또는 가상 불꽃으로, 빠르게 약해지며 가까운 얼굴을 비추고 나머지 방은 어둡게 둔다. 깜박임은 색보정이 아닌 광원 자체의 특성이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "시대극의 밤과 의식에 어울리는 물리다. 빛이 멀리 가지 않으므로 사람들은 카드 테이블, 철야 기도나 오두막에서 불꽃 가까이 몸을 기울인다."
+        },
+        {
+          "index": 1,
+          "text": "어둠도 사람이 사는 공간으로 남는다. 넓은 궁정 전체가 고르게 보여야 하거나 현대식 부엌이라면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "모든 시대극이 촛불만 사용한 것은 아니다. Barry Lyndon의 접근은 밝은 렌즈와 때로 불꽃에 맞춘 숨은 보조광을 포함해 구체적으로 기록돼 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "실제 촛불이나 LED 촛불 여러 개를 얼굴 가까이에 둔다. 겉보기 광원이 작아 그림자는 비교적 강하지만 여러 불꽃이 조금 감싼다."
+        },
+        {
+          "index": 1,
+          "text": "작은 광원에서는 거리에 따라 빛이 빠르게 감소한다. 색온도는 텅스텐보다 훨씬 낮은 진한 따뜻한 색이다."
+        },
+        {
+          "index": 2,
+          "text": "촛불이 턱 아래면 아래에서 비추고 눈높이면 작은 정면 또는 스리쿼터 주광이 된다. [Subject]에 따뜻한 1800K 깜박임과 빠른 광량 감소를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "시대극의 밤, 카드 테이블이나 기도 같은 의식에 사용한다. 넓은 홀이 고른 현대식 필로 밝으면서 촛불만 사용했다고 주장하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Practical Lighting은 더 넓은 범주이고 촛불은 작은 불꽃이다. Underlighting은 아래쪽 방향으로 낮은 촛불이 이를 만들 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Motivated Lighting은 같은 1800K 방향에 맞춘 숨은 조명을 쓸 수 있다. Chiaroscuro는 이런 감쇠가 자주 만드는 명암 표현이다."
+        },
+        {
+          "index": 2,
+          "text": "Glam은 빠른 감쇠와 충돌할 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\n세트의 광원이 얼굴을 비추게 한다."
+        },
+        {
+          "index": 4,
+          "text": "Underlighting\n아래의 불, 화면 또는 위협적인 광원."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Underlighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Barry Lyndon은 밝은 광학과 실제에 가까운 감쇠를 사용한 촛불 카드 테이블과 밤 실내의 기록된 사례다. The Witch는 어두운 뉴잉글랜드의 밤에서 불꽃을 조명 원리로 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "촛불 무리에서 멀어질수록 얼굴이 어두워진다."
+        },
+        {
+          "index": 2,
+          "text": "Barry Lyndon 1975\n촛불로 비춘 카드 테이블과 밤의 실내."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Barry Lyndon 1975"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "고른 텅스텐 조명이나 큰 영화 조명의 언더라이트가 될 수 있다. 촛불에서 10피트 떨어져도 고르게 밝거나 거대한 주황색 필터 하나만 있는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "빛을 빠르게 약해지게 하고 불꽃의 색온도를 유지한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Candlelight란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "빠른 광량 감소와 깜박임을 가진 작은 따뜻한 불꽃 광원입니다. 불꽃 가까운 얼굴이 보이고 나머지 방은 어두워질 수 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Candlelight와 Underlighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Candlelight는 광원의 종류이고 Underlighting은 아래에서 오는 방향입니다. 턱 아래 촛불은 언더라이트이고 눈높이 촛불은 정면이나 측면 주광입니다."
+        },
+        {
+          "index": 4,
+          "text": "Candlelight는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "시대극의 밤, 철야 기도나 불꽃 쪽으로 몸을 기울이는 테이블에 사용합니다. 고르게 밝은 현대식 실내에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Candlelight를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "따뜻한 1800K 깜박임, 불꽃에 비친 얼굴과 빠른 감쇠를 지정하세요. 촛불을 가까이 모으고 밝은 현대식 필은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Candlelight 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Underlighting"
+    },
+    {
+      "index": 6,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 7,
+      "alt": "Barry Lyndon 1975"
+    },
+    {
+      "index": 8,
+      "alt": "Candlelight"
+    }
+  ]
+}

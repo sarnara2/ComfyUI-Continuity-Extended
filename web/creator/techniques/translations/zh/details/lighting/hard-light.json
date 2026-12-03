@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/hard-light",
+  "sourceHtmlSha256": "c5694fe6e86968983b1e8e51703119049c1c950317a268494ab3a96f4d8e25a5",
+  "description": "Hard Light 来自视角中面积较小的光源，在皮肤、金属和墙壁上产生清晰阴影边缘和镜面细节，增强纹理；衰减速度仍取决于距离。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "正午阳光、裸灯泡或审讯灯让毛孔、汗水与砖墙更具图形感。黑色电影和西部片用它让帽檐在脸上形成清晰三角形，人物在墙上投出明确影子。"
+        },
+        {
+          "index": 1,
+          "text": "不适合温柔、记忆或需要包裹感的美颜特写。硬光不等于明亮，也不等于低调布光。"
+        },
+        {
+          "index": 2,
+          "text": "黑房间可以有昏暗硬光，明亮沙漠也可以有强烈硬阳光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用相对主体视觉面积小的光源：远处太阳、裸钨丝灯、聚焦菲涅尔灯或束光 LED。距离越远，视觉面积越小，光越硬。"
+        },
+        {
+          "index": 1,
+          "text": "常用白色日光或钨丝灯色温；色片可保持饱和。结合遮光板可形成投影图案。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Hard light on [Subject] from a small distant source, razor shadow edges, texture amplified, noir graphic."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合粗粝、正午、审讯、正午街道或桌上裸灯；不要默认用于浪漫美颜特写。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Soft Light 相反：大光源、渐变阴影。Gobo Lighting 需要硬光投出清晰图案。"
+        },
+        {
+          "index": 1,
+          "text": "Low-Key 常使用硬光，但它描述明暗比；Split Lighting 常使用 90 度硬主光。"
+        },
+        {
+          "index": 2,
+          "text": "反射补光会削弱硬度。"
+        },
+        {
+          "index": 3,
+          "text": "Soft Light\n表现美感、记忆或温柔。"
+        },
+        {
+          "index": 4,
+          "text": "Gobo Lighting\n让房间的图案写在人物身上。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Gobo Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《大组合》和《七宗罪》使用小型硬光切割面部与房间；《西部往事》用硬阳光定义帽子、灰尘和木头。"
+        },
+        {
+          "index": 1,
+          "text": "阴影边缘是视觉语言的关键。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是高反差柔光：鼻子与桌子的阴影边缘仍模糊。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：缩小光源的视觉面积，例如移除柔光、移远光源，或使用晴空阳光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Hard Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "视觉面积小的光源产生清晰阴影和镜面纹理；正午太阳与裸灯泡是常见例子。"
+        },
+        {
+          "index": 2,
+          "text": "Hard Light 与 Soft Light 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "硬光：小光源、阴影边缘清晰、纹理更明显；柔光：大光源、阴影渐变、包裹感更强。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Hard Light？"
+        },
+        {
+          "index": 5,
+          "text": "适合粗粝、正午、审讯或图形化黑色电影；需要温柔表现面孔时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Hard Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定远处小光源、锐利阴影和增强纹理；不要柔光布、包裹光或阴天柔和感。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Hard Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 2,
+      "alt": "Gobo Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Hard Light"
+    }
+  ]
+}

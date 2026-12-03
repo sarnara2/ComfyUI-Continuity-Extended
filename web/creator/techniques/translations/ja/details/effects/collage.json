@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/collage",
+  "sourceHtmlSha256": "e770ab0f81c38945b1b6b6cd0b2f1cb5891f70324ccd8613a6379903abd9ad38",
+  "description": "切った紙、印刷物、異なるフィルム、実写などの断片を一つの画面に組み合わせ、継ぎ目を意図的に見せる構成です。滑らかな光学的な融合ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "写真の顔、別の建物、新聞、描かれた空。切り抜いた跡が見えます。"
+        },
+        {
+          "index": 1,
+          "text": "粒子やコントラストが異なり、テープがあることもあります。一枚では足りないため画面を組み立てます。"
+        },
+        {
+          "index": 2,
+          "text": "タイトル、風刺、スクラップブックの記憶など、素材の出所を残したい場合に使います。画像を濃度として融合させるDouble Exposureや、裂けた縁のない実写とアニメの合成とは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "Mixed Mediaは両方を含めますが、Collageは切り取った縁を重視します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "素材を撮影または収集して切ります。"
+        },
+        {
+          "index": 1,
+          "text": "境界、裂けた繊維、印刷のずれ、異なる粒子を残します。滑らかな合成でなく硬いまたは裂けたマスクを使います。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: torn layers, mixed stocks, cut paper and live action sharing one plane, visible joins, not a smooth double exposure."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実写の顔、街の断片、新聞で肖像を作り継ぎ目を見せます。幽霊のように透けて混ぜたものをCollageと呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Exposureは切り抜きのない光学的な重なりです。Mixed Mediaは実写とアニメなどを含む広い概念です。"
+        },
+        {
+          "index": 1,
+          "text": "Collageはその中の切り貼りの文法です。Split Screenは通常同時の実写画面を境界で分けます。"
+        },
+        {
+          "index": 2,
+          "text": "Collageは同じ時間軸を必要としません。"
+        },
+        {
+          "index": 3,
+          "text": "Mixed Media\n一つの媒体だけが真実を持たない。"
+        },
+        {
+          "index": 4,
+          "text": "Double Exposure\n二つの時間や自己を一画面に重ねる。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mixed Media"
+        },
+        {
+          "index": 2,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Terry GilliamのMonty Pythonは切り抜きコラージュを動かします。The Jinxのタイトルは文書と画像を図形として重ねます。"
+        },
+        {
+          "index": 1,
+          "text": "Bruce ConnerのA Movieは既存映像を切り合わせた作品です。外観ではなく切り貼りの文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double ExposureやきれいなSplit Screenとは異なります。半透明の融合、全断片で同じ粒子、紙や裂け目のない境界は違います。"
+        },
+        {
+          "index": 1,
+          "text": "異なる素材、切った縁、図形の重なりを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCollageとは？"
+        },
+        {
+          "index": 1,
+          "text": "異なる画像や素材の切った断片を一つの画面に組み立て、継ぎ目を見せる手法です。"
+        },
+        {
+          "index": 2,
+          "text": "Double Exposureとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposureは画像を濃度として混ぜ、Collageは紙や切り抜きの縁を残します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "一枚の写真では足りず、素材の出所を見せたい場合に。幽霊状の重なりや継ぎ目のない双子には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "裂けた層、異なるフィルムや紙、実写と切り抜き、見える継ぎ目を指定し、滑らかな二重露光を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "コラージュの例"
+    },
+    {
+      "index": 1,
+      "alt": "Mixed Media"
+    },
+    {
+      "index": 3,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Collage"
+    }
+  ]
+}

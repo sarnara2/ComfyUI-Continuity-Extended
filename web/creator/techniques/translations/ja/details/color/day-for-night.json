@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/day-for-night",
+  "sourceHtmlSha256": "82f5b2ea6b8911a02c8ba97152cef8494d83bd8f170063ba6b6620b2d24615f3",
+  "description": "デイ・フォー・ナイトは、実際の夜では隠れる地形を見せながら、昼間の撮影を夜に見せる手法。露出、空、ハイライトの制御で偽装するのであり、青く染めるだけでは成立しない。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜を待てない、あるいは砂漠、牧場、尾根を夜でも見せる必要がある。太陽を画面から外す、遮る、硬い月光として配置するといった工夫をする。"
+        },
+        {
+          "index": 1,
+          "text": "露出を下げて寒色へ寄せ、暗さを成立させるが、ヘッドライト、窓、目が何かを見つけられる明るさは残す。何キロもの地形が不要で、本物の夜にMoonlight Gelの立体的な光を作れる場合には向かない。"
+        },
+        {
+          "index": 2,
+          "text": "青い空、高い太陽の短く硬い影、照明のない暖色の窓など、昼の手掛かりを残したまま室内をCool Blueにすることとも違う。通常のデイ・フォー・ナイトと、特殊な高感度・赤外線撮影システムは同じ制作方法ではない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "太陽が低い時間や逆光を使うなどして昼光の方向を管理し、露出を下げる。薄青い天頂、太陽そのもの、光って見える雲など、明らかな昼の手掛かりを避ける。"
+        },
+        {
+          "index": 1,
+          "text": "色を月光へ寄せる。さらに高度な方法では、感度の異なる撮影素材を組み合わせる。"
+        },
+        {
+          "index": 2,
+          "text": "映像を青くするだけの処理とは考えない。例：Day-for-night treatment of [Subject], underexposed daylight, blue wash, skipped-over sun, moonlight as a lie that reads."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "砂漠の追跡や偽の月光に照らされた牧場など、夜を待てない場合や、夜でも地形を見せたい場合に使う。太陽が入った晴天の街に青いLUTを掛けることではない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cool Blueは実際の夜や室内にも使える色調整。Moonlight Gelは現場につるす寒色の主光源だ。"
+        },
+        {
+          "index": 1,
+          "text": "Blue Hourは本物の薄暮。Tungsten Balanceは混色によって昼光の窓を青くできるが、風景全体を夜に見せることとは違う。"
+        },
+        {
+          "index": 2,
+          "text": "Cool Blue\n冷たい組織、夜、疎外感。"
+        },
+        {
+          "index": 3,
+          "text": "Moonlight Gel\n暗くても立体感を保つ夜。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cool Blue"
+        },
+        {
+          "index": 1,
+          "alt": "Moonlight Gel"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "古典的な西部劇は馬や台地を見せるため、昼を夜に見せる撮影をよく使った。Mad Max: Fury Roadには砂漠を青く様式化した夜の場面がある。"
+        },
+        {
+          "index": 1,
+          "text": "Nopeの夜の牧場は固有の撮影方法を用いており、通常のデイ・フォー・ナイトに一括りにはできない。空を複製するのでなく、夜の地形を見せる考え方を参考にする。"
+        },
+        {
+          "index": 2,
+          "text": "Nope 2022\n夜に見える牧場と周囲の風景。"
+        },
+        {
+          "index": 3,
+          "text": "Mad Max: Fury Road 2015\n砂漠の夜を青く様式化した場面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Nope 2022"
+        },
+        {
+          "index": 1,
+          "alt": "Mad Max: Fury Road 2015"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "明らかな昼にCool BlueのLUTを掛けただけ、または露出は低いのに白い空や正午の短い影が残る状態になりやすい。太陽が画面にある青く染めた日光が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "太陽を外し、露出を下げ、主光源を寒色へ寄せ、地形を残しながら昼の空の手掛かりを取り除く。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDay for Nightとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "広い空間の情報を残しながら、昼の撮影を夜に見せる手法です。青みだけでなく、露出、空、ハイライトの制御が効果を生みます。"
+        },
+        {
+          "index": 2,
+          "text": "Day for NightとCool Blueの違い"
+        },
+        {
+          "index": 3,
+          "text": "Cool Blueはどんな撮影にも適用できる色調整です。デイ・フォー・ナイトは昼光を撮影・変換して夜として成立させる方法です。太陽や薄い天頂が明らかに残れば、昼を着色しただけです。"
+        },
+        {
+          "index": 4,
+          "text": "Day for Nightはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "照明できない地形を夜でも見せたい場合や、本物の夜の撮影が難しい場合に使います。実際の夜に月光の主光源を作れるなら別の方法を選び、昼を隠さず青いLUTだけを掛けることは避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でDay for Nightをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Day-for-night treatment of [Subject], underexposed daylight, blue wash, skipped-over sun, moonlight as a lie that readsと書きます。見える太陽や薄い昼の空を入れないよう指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Day for Nightの時間に沿ったフレーム変化"
+    },
+    {
+      "index": 3,
+      "alt": "Cool Blue"
+    },
+    {
+      "index": 4,
+      "alt": "Moonlight Gel"
+    },
+    {
+      "index": 5,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 6,
+      "alt": "Nope 2022"
+    },
+    {
+      "index": 7,
+      "alt": "Mad Max: Fury Road 2015"
+    },
+    {
+      "index": 8,
+      "alt": "Day for Night"
+    }
+  ]
+}

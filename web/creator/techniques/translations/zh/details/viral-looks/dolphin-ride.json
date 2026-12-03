@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/dolphin-ride",
+  "sourceHtmlSha256": "1cbd2ecb8fdbeeda2706598a6587e91863817776e931d4b15329933323018faa",
+  "description": "Dolphin Ride 以纪实镜头认真表现一个人骑着海豚穿越明亮海水的不可能旅行；仅在海豚旁游泳不算。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合度假神话和梦境旅行：人物表情认真或喜悦，不向镜头眨眼；画面足够宽以看清作为坐骑的海豚。"
+        },
+        {
+          "index": 1,
+          "text": "像纪录片一样拍摄不可能的场景；不适用于尊重野生动物的影片，也不是人与海豚并肩游泳。"
+        },
+        {
+          "index": 2,
+          "text": "Penguin Ride 是冰上的近亲，Puffin Ride 转向悬崖。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "实现方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "宽画幅、真实水平线，24–35mm 镜头位于骑者高度或略高于水面；明亮阳光、水面反光与真实水花。"
+        },
+        {
+          "index": 1,
+          "text": "人物骑在移动中的海豚上，动物清晰可辨；不放标志。"
+        },
+        {
+          "index": 2,
+          "text": "静帧表现不可能的海上旅行；视频表现人物骑海豚穿越明亮海水。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于笑点、度假神话、梦中的水上出行；避免自然纪录片和并肩游泳。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "相似技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Penguin Ride 是冰上不会飞的鸟；Puffin Ride 是悬崖与会飞的海鸟。"
+        },
+        {
+          "index": 1,
+          "text": "Underwater 只描述水下介质；Dolphin Ride 的亮水与海豚坐骑才是笑点。"
+        },
+        {
+          "index": 2,
+          "text": "Penguin Ride：交通工具本身就是笑点。"
+        },
+        {
+          "index": 3,
+          "text": "Underwater：离开空气。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon：古代与宿命。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Penguin Ride"
+        },
+        {
+          "index": 2,
+          "alt": "Underwater"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的运用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Big Miracle 等救援片可借鉴真实的海水与动物身体；不可能的骑乘则是网络图像中的笑点。"
+        },
+        {
+          "index": 1,
+          "text": "拍成不可能成真的明信片，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见错误与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人与海豚只是并排游泳，或对镜头眨眼；缺少坐骑与运动便失去效果。"
+        },
+        {
+          "index": 1,
+          "text": "让人物骑在移动的海豚上，水花飞起，表情认真。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dolphin Ride 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以纪实镜头认真表现人物骑海豚穿越亮水的荒诞旅行；在旁游泳不算。"
+        },
+        {
+          "index": 2,
+          "text": "与 Penguin Ride 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "前者是海水、浪花与鲸类；后者是冰雪或城市中不会飞的鸟。"
+        },
+        {
+          "index": 4,
+          "text": "何时使用？"
+        },
+        {
+          "index": 5,
+          "text": "用于笑点、度假神话与梦境旅行，不用于尊重野生动物的拍摄。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频描述？"
+        },
+        {
+          "index": 7,
+          "text": "指定宽阔水面、骑在海豚上的人物与水花；视频中海豚向前移动，人物认真表演，不加标志。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dolphin Ride 随时间变化的画面"
+    },
+    {
+      "index": 3,
+      "alt": "Penguin Ride"
+    },
+    {
+      "index": 5,
+      "alt": "Underwater"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "Dolphin Ride"
+    }
+  ]
+}

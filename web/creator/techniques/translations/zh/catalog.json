@@ -1,0 +1,1279 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "sourceCapturedAt": "2026-09-28T15:30:37.051936+00:00",
+  "items": {
+    "camera-movement/slow-zoom-in": {
+      "description": "Slow Zoom In 在摄影机机身固定时缓慢增加焦距，逐渐收紧画面。摄影机位置不变，画面放大并产生更明显的空间压缩感。"
+    },
+    "camera-movement/slow-zoom-out": {
+      "description": "Slow Zoom Out 在摄影机支撑设备保持固定时，通过缩短焦距逐渐扩大画面。更多建筑和留白进入视野，但摄影机没有实际移动，因此不会产生真正的视差。"
+    },
+    "camera-movement/crash-zoom-in": {
+      "description": "Crash Zoom In 通过迅速改变焦距从广景冲到细节，通常摄影机机身不动；这种明显的光学冲击比人走近更快。"
+    },
+    "camera-movement/crash-zoom-out": {
+      "description": "Crash Zoom Out 从紧构图突然快速变宽，通常机身不动，在不到一秒内把主体重新放回广阔环境。"
+    },
+    "camera-movement/dolly-in": {
+      "description": "Dolly In 将整个摄影机放在轮式支架或轨道上，以稳定速度朝主体前进；随着实际机位改变，前景和背景产生视差，环境逐渐退出画面。"
+    },
+    "camera-movement/dolly-out": {
+      "description": "Dolly Out 将整个摄影机沿轮式支撑或轨道后退；机位真实远离，画面因视差而展开，人物在建筑中显得越来越小。"
+    },
+    "camera-movement/dolly-left": {
+      "description": "Dolly Left 又称 Truck Left，摄影机整体沿轮子或轨道向左平移，镜头相对主体保持朝向，背景各层以视差滑过。"
+    },
+    "camera-movement/dolly-right": {
+      "description": "Dolly Right 或 Truck Right 使摄影机整体不摇摄地向右平移；新空间从画面一侧进入，另一侧退出，层次视差证明机位移动。"
+    },
+    "camera-movement/pan-left": {
+      "description": "Pan Left 将摄影机固定在三脚架或云台上，绕垂直轴向左水平旋转；支撑不移动，只有镜头方向变化。"
+    },
+    "camera-movement/pan-right": {
+      "description": "Pan Right 使固定机位的摄影机向右水平旋转，以一次连续转动连接同一空间的两部分。"
+    },
+    "camera-movement/tilt-up": {
+      "description": "Tilt Up 在固定位置向上俯仰旋转摄影机，从低处构图转向高处；三脚架不升高，视点高度不变。"
+    },
+    "camera-movement/tilt-down": {
+      "description": "Tilt Down 从固定位置向下俯仰，由较高构图转向较低构图；三脚架不移动，可从天空或建筑落到人物、物件。"
+    },
+    "camera-movement/whip-pan": {
+      "description": "Whip Pan 以极快速度水平摇摄，使画面变成横向拖影，然后迅速停在新构图；可在方向一致的模糊中连接两个镜头，仿佛一次快速转向。"
+    },
+    "camera-movement/whip-tilt": {
+      "description": "Whip Tilt 是极快速的垂直俯仰旋转，运动中产生模糊后突然停住；它是 Whip Pan 的上下方向近亲。"
+    },
+    "camera-movement/pedestal-up": {
+      "description": "Pedestal Up 垂直升高整个摄影机而不改变俯仰；镜头沿立柱上升、视线提高，建筑因视差向下滑。"
+    },
+    "camera-movement/pedestal-down": {
+      "description": "Pedestal Down 在不改变俯仰角的情况下垂直降低整个摄影机；沿单轴平静下降，不是低头或摇臂俯冲。"
+    },
+    "camera-movement/crane-up": {
+      "description": "Crane Up 使用摇臂或伸缩摄影臂升高摄影机，常同时略向后，让人类尺度的画面逐渐展现更大环境。"
+    },
+    "camera-movement/crane-down": {
+      "description": "Crane Down 使用摇臂让摄影机从高处全景实体下降到人物尺度；镜头占据新的高度，空间从地图收拢到面孔。"
+    },
+    "camera-movement/crane-over": {
+      "description": "Crane Over 使用摇臂上升并向前越过场景，同时改变角度直到俯视，地面逐渐成为地图。"
+    },
+    "camera-movement/jib": {
+      "description": "Jib Shot 使用短旋转臂升高、降低或扫动摄影机几英尺，是用于桌面、行走或双人镜头的紧凑型摇臂。"
+    },
+    "camera-movement/orbit-360": {
+      "description": "360-Degree Orbit 让摄影机通常以恒定半径完整绕主体一圈并持续对准主体，背景变成连续的带状空间。"
+    },
+    "camera-movement/arc-left": {
+      "description": "Arc Left 是沿曲线向左绕主体移动的一部分轨道镜头，镜头始终对准主体，通常约四分之一圈，无切镜改变对话或房间轴线。"
+    },
+    "camera-movement/arc-right": {
+      "description": "Arc Right 向右部分环绕主体，通常约四分之一圈；镜头保持对准主体，距离大致不变，背景滑动。"
+    },
+    "camera-movement/tracking": {
+      "description": "Tracking Shot 与移动主体并行、伴随、领先或跟随，通常沿平行路径匹配速度；摄影机保持距离、高度和景别，前中后景以视差滑过。"
+    },
+    "camera-movement/follow": {
+      "description": "Follow Shot 通常从后方以固定距离跟随移动主体，后脑成为前景、前方空间逐渐展开，使追逐或进入房间具有亲历感。"
+    },
+    "camera-movement/steadicam": {
+      "description": "Steadicam 使用稳定背心、机械臂和摄影机支架隔离脚步，让操作者行走时镜头平滑漂浮；其空间路径既非手持颤抖，也非轨道运行。"
+    },
+    "camera-movement/handheld": {
+      "description": "Handheld 是不使用稳定背心或云台的持机拍摄，呼吸、细微晃动和器材重量留在画面中，体现操作者身体感。"
+    },
+    "camera-movement/gimbal": {
+      "description": "Gimbal Shot 使用电动稳定设备平滑手持或车载运动；电子稳定抑制滚转和高频抖动，仍由人携带，比轨道自由、比原始手持平稳。"
+    },
+    "camera-movement/fpv-drone": {
+      "description": "FPV Drone 是第一人称无人机飞行镜头，以高速倾斜转弯、俯冲并穿过建筑；强调近距离与速度。"
+    },
+    "camera-movement/aerial-pullback": {
+      "description": "Aerial Pullback 从高空上升并后退，直到人物或建筑成为风景中的小点，将场景从人物交给地理空间。"
+    },
+    "camera-movement/aerial-push": {
+      "description": "Aerial Push In 从真正的高空开始下降或前进，从城市、人群或地形的地图尺度中找到一个人物。"
+    },
+    "camera-movement/push-in": {
+      "description": "Push In 让摄影机实体或虚拟地靠近主体，因位置移动而使主体变大；这是短距离施压式前进，常缓慢到观众先感到空间收紧才注意到运动。"
+    },
+    "camera-movement/pull-out": {
+      "description": "Pull Out 让摄影机实体或虚拟地远离主体，使更多环境进入人物或细节周围，不改变焦距地将亲密感扩展为背景。"
+    },
+    "camera-movement/static": {
+      "description": "Static Locked-Off 将摄影机固定在稳固三脚架上，完全不移动；构图、调度和时长承担表达，画面可以有生命但不巡视。"
+    },
+    "camera-movement/dolly-zoom": {
+      "description": "Dolly Zoom 结合摄影机移动与反方向变焦，保持主体大小大致不变，同时改变周围透视；不是单纯数字拉伸背景。"
+    },
+    "camera-movement/dutch-roll": {
+      "description": "Dutch Roll 随时间绕镜头轴旋转摄影机，使水平地平线变成倾斜构图；不安是一个动态过程。"
+    },
+    "camera-movement/camera-roll": {
+      "description": "Camera Roll 绕镜头轴线旋转画面，或让房间围绕有重量的身体旋转，使上下方向失稳，比轻微 Dutch 倾斜更强。"
+    },
+    "camera-movement/double-dolly": {
+      "description": "Double Dolly 让表演者和摄影机共乘一个移动平台，彼此位置固定，人物仿佛滑行而非正常行走。"
+    },
+    "camera-movement/snorricam": {
+      "description": "SnorriCam 将摄影机固定在表演者身体上并朝向佩戴者，使脸部相对画面稳定，而环境在身后摇晃。"
+    },
+    "camera-movement/locked-on": {
+      "description": "Locked-On 将摄影机牢固绑定一个物体或脸部，使它在画面中保持稳定，而环境从旁掠过。"
+    },
+    "camera-movement/walk-and-talk": {
+      "description": "Walk and Talk 随边走边说的人物移动，摄影机以前方或侧方中景跟拍，使对话信息与建筑空间一同展开。"
+    },
+    "camera-movement/hyperlapse": {
+      "description": "Hyperlapse 结合间隔拍摄与明显的摄影机空间移动，将漫长时间压缩成沿真实路径滑行的画面。"
+    },
+    "camera-movement/slider": {
+      "description": "Slider Shot 使用紧凑滑轨作短而精确的直线移动，常为 60 至 120 厘米，无需完整轨道便可为采访或产品增加视差。"
+    },
+    "camera-movement/lazy-susan": {
+      "description": "Lazy Susan 通常让主体在电动转盘上旋转而摄影机固定，也可用摄影机以恒定产品距离绕行；距离不变，尺度保持稳定。"
+    },
+    "camera-movement/bolt-cam": {
+      "description": "Bolt Cam 将超高速摄影机沿撞击轨道或气动装置投向接触点，再快速停住；冲击来自实体移动，不是变焦。"
+    },
+    "camera-movement/aerial": {
+      "description": "Aerial 从高空飞行摄影机俯瞰大范围区域，让地理空间如地图般清晰，人物或车辆在土地、城市中显得渺小。"
+    },
+    "camera-movement/arc": {
+      "description": "Arc Shot 让摄影机沿部分圆弧绕主体移动并始终对准主体；四分之一或半圈即可无切镜改变场景轴线，背景随之滑动。"
+    },
+    "camera-movement/choreo": {
+      "description": "Choreographed Camera 让人物和摄影机共享节拍，如一个动作乐句，动作结束后共同停下。"
+    },
+    "camera-movement/conveyor": {
+      "description": "Conveyor Camera 以恒定速度持续横向移动，把世界表现为工厂传送带或无限生产线。"
+    },
+    "camera-movement/dolly": {
+      "description": "Dolly 镜头使用可滚动的平台使摄影机在空间中移动。由于镜头节点的位置改变，前景、中景与背景产生视差；变焦做不到这一点。"
+    },
+    "camera-movement/falling": {
+      "description": "Falling Camera 让镜头带着重量和风穿过空气下坠；地面上升，地平线可能失稳，重力决定路径。"
+    },
+    "camera-movement/fixed-cam": {
+      "description": "Fixed Cam 锁定摄影机位置和俯仰，不摇摄、不移动；所有运动属于场景而非操作者。"
+    },
+    "camera-movement/omnidirectional": {
+      "description": "Omnidirectional 使用 360 摄影机记录球形空间，观众可向任意方向看，摄影机后方不再是可隐藏的画外。"
+    },
+    "camera-movement/pan": {
+      "description": "Pan 在固定位置围绕垂直轴水平旋转摄影机；支撑不移动，画面扫过环境时水平线保持平稳。"
+    },
+    "camera-movement/parallax": {
+      "description": "Parallax 是摄影机平移时远近物体的相对表观运动；近物移动较快、远物较慢，速度差体现空间层次。"
+    },
+    "camera-movement/pass-through": {
+      "description": "Pass Through 让摄影机连续穿过墙、身体或窗户，仿佛物质并非障碍；路径依次经历屏障一侧、其厚度和另一侧空间。"
+    },
+    "camera-movement/tilt": {
+      "description": "Tilt 在固定位置绕水平轴上下旋转摄影机；支撑不移动，通过角度而非升降揭示或隐藏高度。"
+    },
+    "camera-movement/trucking": {
+      "description": "Trucking 是摄影机在行走者身旁横向平移，匹配步速，使人物大小稳定而街道或走廊滑过。"
+    },
+    "camera-movement/wandering": {
+      "description": "Wandering 让摄影机带着好奇在主体附近游移，尚未确定目标时，寻找本身就是动作。"
+    },
+    "camera-movement/zoom": {
+      "description": "Zoom 在摄影机不移动时改变焦距；镜头节点固定，远近物体一起放大或缩小，不产生实体移动视差。"
+    },
+    "camera-movement/eyes-in": {
+      "description": "Eyes In 让摄影机实体推进至目光内部，直到虹膜占满画面，肖像成为眼球内部空间。"
+    },
+    "camera-movement/mouth-in": {
+      "description": "Mouth In 让摄影机进入说话或食欲的空间，直到嘴唇和牙齿成为布景，超越人物肖像，将口腔作为地景。"
+    },
+    "camera-movement/eating-zoom": {
+      "description": "Eating Zoom 是对准入口瞬间的急速变焦，筷子或勺子留在最近前景，用推近强调食欲。移动短促且由镜头变焦完成，最终画面应能辨认菜肴。"
+    },
+    "camera-movement/buckle-up": {
+      "description": "Buckle Up 将摄影机固定在载有主体的车厢内，让车辆成为三脚架；车内清晰，窗外因速度掠过。"
+    },
+    "camera-movement/car-chasing": {
+      "description": "Car Chasing 从第二辆车拍摄追逐并匹配速度，以道路为场景，维持两辆车之间的运动关系，而非固定在车内。"
+    },
+    "camera-movement/car-grip": {
+      "description": "Car Grip 将摄影机固定在引擎盖、车门或保险杠，让车身占据近景，路面在下方滑过。镜头与车辆刚性相连，金属和道路形成稳定关系。"
+    },
+    "camera-movement/road-rush": {
+      "description": "Road Rush 将摄影机放在靠近沥青的低位，让速度形成拖影，车灯和车道线像武器般掠过。道路是主体，车辆可以不入镜。"
+    },
+    "camera-movement/flying-cam-transition": {
+      "description": "Flying Cam Transition 以一次连续飞行穿过墙或窗并抵达新房间，让建筑成为连接空间的隧道。"
+    },
+    "camera-movement/through-object-in": {
+      "description": "Through Object In 让摄影机通过杯子、钥匙孔、扬声器或嘴等具体物件进入，沿连续空间路径抵达主体，常伴随尺度变化。"
+    },
+    "camera-movement/through-object-out": {
+      "description": "Through Object Out 让摄影机离开主体并通过一个物件进入更广空间，室内转为室外。"
+    },
+    "camera-movement/super-dolly-in": {
+      "description": "Super Dolly In 是长距离、快速而强烈的实体推进，以剧烈视差吞没房间，让脸突然逼近。"
+    },
+    "camera-movement/super-dolly-out": {
+      "description": "Super Dolly Out 是长距离快速实体后退，让房间迅速展开，人物被留在更大的环境系统中。"
+    },
+    "camera-movement/dolly-zoom-in": {
+      "description": "Dolly Zoom In 将摄影机实体推近并同时拉远变焦，使主体大小保持或增大，而背景透视向内扭曲。"
+    },
+    "camera-movement/dolly-zoom-out": {
+      "description": "Dolly Zoom Out 让摄影机实体后退，同时镜头变焦推近；人物大小保持或缓慢缩小，背景空间拉伸。"
+    },
+    "camera-movement/yoyo-zoom": {
+      "description": "悠悠球变焦沿光轴一收一放：快速推近后再拉远，机身保持不动，一气呵成地完成两个方向。"
+    },
+    "camera-movement/rapid-zoom-in": {
+      "description": "Rapid Zoom In 以比普通 Crash Zoom 更快的速度瞬间改变焦距，在几帧内将画面收紧，几乎像切镜，然后保持画面。摄影机机身不移动。"
+    },
+    "camera-movement/rapid-zoom-out": {
+      "description": "Rapid Zoom Out 从主体瞬间变焦至广景，让周围环境突然展现在画面中，然后保持广景。它可用于制造惊吓或笑点；摄影机机身本身不会移动。"
+    },
+    "camera-movement/head-tracking": {
+      "description": "Head Tracking 将摄影机相对头骨锁定，使脸部固定在画面中，人物转头时背景环绕滑动。"
+    },
+    "camera-movement/hero-cam": {
+      "description": "Hero Cam 是带轮廓光的低位四分之三角度跟拍行走，以步行速度呈现漫画式英雄登场。关键是低机位、跟随移动和明确的边缘光，不是静态低角度。"
+    },
+    "camera-movement/robo-arm": {
+      "description": "Robo Arm 使用机器人摄影臂执行可重复的程序化路径，适合产品几何、特效或特技匹配；没有操作者抖动。"
+    },
+    "camera-movement/wiggle": {
+      "description": "Wiggle 摄影机在两个相近视点间轻微摆动，以几厘米的立体摇晃赋予固定画面生命感，而不是进行推轨。"
+    },
+    "camera-movement/3d-rotation": {
+      "description": "3D Rotation 将主体视作虚拟空间转台上的雕塑，摄影机环绕展示各个侧面，背景可为摄影棚或虚空。"
+    },
+    "camera-movement/crane-over-the-head": {
+      "description": "Crane Over the Head 让摇臂上升越过人物，直到镜头近乎垂直向下，人物变成平面地图。"
+    },
+    "camera-movement/earth-zoom": {
+      "description": "Earth Zoom 从卫星或轨道尺度连续或看似连续地冲向街道与人物，使大陆到脸部的嵌套尺度沿一轴收拢。"
+    },
+    "camera-movement/jib-down": {
+      "description": "Jib Down 用短摇臂下降几英尺，近前景随之滑动，以人物尺度亲密地抵达场景。"
+    },
+    "camera-movement/jib-up": {
+      "description": "Jib Up 使用短摇臂上升，从桌面或面孔逐渐展示房间，保持人物尺度；可以揭示房间里的其他人，不必升到城市天际线。"
+    },
+    "framing/extreme-close-up": {
+      "description": "Extreme Close-Up 用眼睛、嘴、指尖或扳机等一个小细节填满画面，周围空间消失；裁切比完整面孔更紧。"
+    },
+    "framing/choker": {
+      "description": "Choker Shot 又称 Big Close-Up（BCU），从发际线紧裁到下巴，头部边缘常被切掉，不含肩膀且背景极少。"
+    },
+    "framing/close-up": {
+      "description": "Close-Up 紧密框住面孔，通常包括头和上肩，使细节重于环境；人物仍是完整头部，而非单个局部。"
+    },
+    "framing/medium-close-up": {
+      "description": "Medium Close-Up 通常从胸部或肩膀向上框住人物，保留对白距离；脸、肩及胸前抬起的手仍可辨。"
+    },
+    "framing/medium-shot": {
+      "description": "Medium Shot 通常从腰部以上构图，让面孔和手势共享画面，是场景覆盖的常用景别，也称腰部镜头。"
+    },
+    "framing/cowboy-shot": {
+      "description": "Cowboy Shot 从大腿中部或膝盖以上框住人物，使枪套位置的手仍可见；也称 American Shot 或 Knee Shot，不是腰部镜头或全身。"
+    },
+    "framing/full-body": {
+      "description": "Full Body 从头到脚完整展示人物，轮廓周围留可辨环境；人物仍是主体，世界只是边界。"
+    },
+    "framing/long-shot": {
+      "description": "Long Shot 展示完整主体及大范围环境，使人物在地景中显得较小，但仍可辨认；世界大到可以忽略这个人。"
+    },
+    "framing/extreme-long-shot": {
+      "description": "Extreme Long Shot 让环境、尺度、地理或孤立主导细节；人物若出现，只是可辨的小点，用于衡量空间。"
+    },
+    "framing/establishing-shot": {
+      "description": "Establishing Shot 在序列中引入或重新确认地点、地理、时间或社会环境；它是功能，不等同 Wide 或 Extreme Long Shot。"
+    },
+    "framing/master-shot": {
+      "description": "Master Shot 用一个机位覆盖场景完整戏剧动作与空间关系，是可完整播放、之后再切入近景的骨架。"
+    },
+    "framing/two-shot": {
+      "description": "Two-Shot 将两位主要人物共同放入构图，让观众比较距离和姿态；两人之间的空间也是表达的一部分。"
+    },
+    "framing/three-shot": {
+      "description": "Three-Shot 将三位主要人物置于同一构图，通过调度表现联盟和被孤立者；它不是三个单人镜头的剪辑。"
+    },
+    "framing/group-shot": {
+      "description": "Group Shot 将家庭、团队或陪审团等小型群体作为关系单位构图；位置、高度和光线表现归属与主导关系。"
+    },
+    "framing/insert": {
+      "description": "Insert Shot 紧拍与故事有关的物件、手部动作、屏幕或文字，以真实尺度指向将会重要的细节。"
+    },
+    "framing/cutaway": {
+      "description": "Cutaway 暂时离开主要动作，转向相关细节、观察者或同一世界的其他部分，用于环境、反应、压缩时间或修复连续性。"
+    },
+    "framing/reaction-shot": {
+      "description": "Reaction Shot 展示角色对事件、台词或未见刺激的反应；重要动作是观看，剪辑关注面孔或身体。"
+    },
+    "framing/over-the-shoulder-frame": {
+      "description": "Over-the-Shoulder（OTS）在前景放近处肩膀或头部，保持远处人物面孔清晰；成对反打维持双方的空间关系。"
+    },
+    "framing/single": {
+      "description": "Single 是只含一个主要角色的覆盖镜头，不是一镜到底；Clean Single 排除其他身体，Dirty Single 可在边缘留伙伴的一小片但不构成完整过肩。"
+    },
+    "framing/cut-ins": {
+      "description": "Cut-In 从较宽视图切近同一空间中已存在的细节，常沿相同轴线，证明广景无法证明的手、手机或伤口。"
+    },
+    "framing/gesture": {
+      "description": "Gesture 围绕独立的表达性身体动作选择景别和时长，例如手、一瞥或重心移动；情节在动作中而非静止物件。"
+    },
+    "framing/interview": {
+      "description": "Interview 是稳定的访谈构图：视线略偏离镜头，暗示旁边有听者；人物通常回答观众没有听到的问题。"
+    },
+    "framing/product": {
+      "description": "Product 以肖像对待面孔的方式照明和构图物件：英雄角度、商品目录清晰度和受控反光；物件本身是主体。"
+    },
+    "framing/video-portraits": {
+      "description": "Video Portrait 是以稳定景别和耐心时长持续观察一人；面孔本身就是事件，时间带来亲密感。"
+    },
+    "framing/wide-shot": {
+      "description": "Wide Shot 将主体置于完整环境中，人物足够小，使地点仍能表达信息；它是以环境为主的覆盖，暂不孤立人物。"
+    },
+    "camera-angles/eye-level": {
+      "description": "平视镜头将摄影机放在主体眼睛的高度，保持视线与地平线水平。这是表现平等关系的基本构图，不利用机位高度或俯仰角度赋予主体地位高低。"
+    },
+    "camera-angles/high-angle": {
+      "description": "俯视镜头从高于主体眼睛的位置斜向下拍摄，并非垂直向下。画面中地面更多，人物所占比例更小，呈现从上方观察的视角。"
+    },
+    "camera-angles/low-angle": {
+      "description": "Low Angle 从眼睛下方仰拍主体，使竖线汇聚、天花板或天空占据更多画面。关键是向上倾斜，不只是摄影机高度低，仰角可赋予人物威严或威胁感。"
+    },
+    "camera-angles/birds-eye": {
+      "description": "Bird’s-Eye 从很高处陡峭或垂直俯视，让人和家具变成地图；关键是高度，生活像从空中观看的棋盘或仪式。"
+    },
+    "camera-angles/worms-eye": {
+      "description": "Worm’s-Eye 从地面或主体下方陡峭仰视，极低俯仰让垂直线向内汇聚，主体如高塔，摄影机如尘土。"
+    },
+    "camera-angles/overhead": {
+      "description": "Overhead Top-Down 以接近 90 度垂直向下俯拍，将身体与空间压平成图形排列；轮廓、道具及桌面或房间平面替代面孔表达。"
+    },
+    "camera-angles/ground-level": {
+      "description": "Ground Level 将镜头放在几乎贴地的位置，让靴子、衣摆、车轮与泥土成为主体；关键是地面高度，可沿街水平看或大幅仰拍。"
+    },
+    "camera-angles/dutch-angle": {
+      "description": "Dutch Angle 沿镜头轴旋转摄影机，让地平线和垂直线倾斜；通常保持静态，使重力方向不再指向画面底部。"
+    },
+    "camera-angles/pov": {
+      "description": "POV 让摄影机成为角色眼睛：从其眼高展示所见，不显示观察者的头或肩，让观众短暂进入其视线。"
+    },
+    "camera-angles/profile": {
+      "description": "Profile 将摄影机置于头部侧面约 90 度，耳朵、下颌和鼻子形成清晰轮廓，视线指向画外；是真侧面而非四分之三角度，也应保留活人的体积感。"
+    },
+    "camera-angles/three-quarter": {
+      "description": "Three-Quarter Angle 使面部相对摄影机转约 45 度，两只眼睛仍可见，远侧脸颊后退；这是兼具立体感与叙事连接的常用肖像角度。"
+    },
+    "camera-angles/reverse-angle": {
+      "description": "Reverse Angle 从相对方向展示同一空间关系，完成视线、对白或对峙的轴线；空间反转但遵守 180 度线，使画面方向一致。"
+    },
+    "camera-angles/trunk-shot": {
+      "description": "Trunk Shot 将摄影机置于汽车后备箱或类似狭窄容器内，向上看打开它的人，箱盖与边缘框住向下的视线；它是有明确地点的低视点。"
+    },
+    "camera-angles/hip-level": {
+      "description": "Hip Level 将摄影机放在腰带或枪套高度，使手、步态和武器处于同一焦平面；通常保持水平地平线，强调由双手决定的动作。"
+    },
+    "camera-angles/shoulder-level": {
+      "description": "Shoulder Level 将摄影机放在略低于眼睛的同行者肩部高度，比真正 Eye Level 少些正式，比 Low Angle 少些威严；面孔仍是主体。"
+    },
+    "camera-angles/first-person": {
+      "description": "First-Person 让镜头成为角色身体的持续视点：手、呼吸、工具或移动进入画面，而非仅一次不含身体的视觉插镜。"
+    },
+    "camera-angles/fourth-wall": {
+      "description": "Fourth Wall 让主体直视摄影镜头，使场景承认观众存在；摄影机不再是隐形观察者，而成为房间里的人或被角色纳入的观众。"
+    },
+    "camera-angles/object-pov": {
+      "description": "Object POV 是工具、球、子弹、手机或车辆的视点：摄影机固定于道具，道具在画面中稳定，世界相对移动。"
+    },
+    "camera-angles/incline": {
+      "description": "Incline 是轻微摄影机横滚，让地面与地平线偏离水平几度；它暗示斜坡或不安，但不像完整 Dutch Angle 那样明显倾倒世界。"
+    },
+    "lighting/three-point-lighting": {
+      "description": "Three-Point Lighting 用主光、补光和背光塑造面部：主光决定方向，补光打开阴影，背光使人物与背景分离；后两者以主光为比例基准。"
+    },
+    "lighting/key-light": {
+      "description": "Key Light 是决定主体主要光线方向、形状和曝光的主导光源；阴影背离它，其他光都以它为比例基准。"
+    },
+    "lighting/fill-light": {
+      "description": "Fill Light 提亮主光照不到的区域或降低反差，通常位于对侧且更暗；它是控制明暗比例的工具，不是第二个太阳。"
+    },
+    "lighting/backlight": {
+      "description": "Backlight 从主体后方向摄影机照射，勾勒边缘并使人物与背景分离；可形成细轮廓光，也可在薄霾中形成可见光束。"
+    },
+    "lighting/rim-light": {
+      "description": "Rim Light 是通常由遮挡背光形成的细窄亮边，使主体与背景分离而不照亮面孔；帽檐、头发和衣服受光，皮肤大多保持暗。"
+    },
+    "lighting/kicker": {
+      "description": "Kicker 是位于主体后侧、照在脸颊、下颌、肩膀或物件边缘的较硬强调光，是一条局部光，不是完整包裹，也不是只照头发的轮廓光。"
+    },
+    "lighting/hair-light": {
+      "description": "Hair Light 是主体后上方的小光源，仅以轮廓光照亮头顶头发，使纹理与背景分离；面孔仍由主光照亮或处于较冷阴影。"
+    },
+    "lighting/eye-light": {
+      "description": "Eye Light 是小型正面光源，在虹膜中制造眼神光或轻微提亮眼睛，而不成为面部补光；脸可保持暗，眼睛仍像真人而非发光灯。"
+    },
+    "lighting/high-key": {
+      "description": "High-Key Lighting 使用较低反差、明亮曝光和有限深阴影，使画面开放可读；它是明暗比例，不是过曝命令。"
+    },
+    "lighting/low-key": {
+      "description": "Low-Key Lighting 使用高反差、选择性照明与大量阴影，使画面大部分接近黑色；黑暗经过设计，不是偶然曝光不足。"
+    },
+    "lighting/chiaroscuro": {
+      "description": "Chiaroscuro 以强烈明暗反差塑造体积并制造道德、心理或戏剧张力；暗部隐藏，受光平面是场景允许看见的部分。"
+    },
+    "lighting/rembrandt": {
+      "description": "Rembrandt Lighting 是肖像布光图案：主光位于高处、偏轴约 45 度，使鼻影与阴影侧脸颊相连，在远侧眼下留下小三角亮区，其余脸颊保持暗。"
+    },
+    "lighting/butterfly-lighting": {
+      "description": "Butterfly Lighting 又称 Paramount Lighting，将主光放在镜头轴线上方，使鼻下人中形成小蝴蝶形阴影，双颊和双眼保持受光。"
+    },
+    "lighting/loop-lighting": {
+      "description": "Loop Lighting 让鼻影向嘴角形成小环形逗号，但不连接脸颊阴影；主光略偏轴、略高，是 Butterfly 与 Rembrandt 之间的中间方式。"
+    },
+    "lighting/split-lighting": {
+      "description": "Split Lighting 将主光放在与鼻子约 90 度处，使面孔分成受光和阴影两半，中央形成垂直边界；没有伦勃朗三角或环形鼻影。"
+    },
+    "lighting/short-lighting": {
+      "description": "Short Lighting 照亮面部背向摄影机的一侧，使镜头看到更多阴影；近侧脸颊变暗，让头部显得更瘦、更立体。"
+    },
+    "lighting/broad-lighting": {
+      "description": "Broad Lighting 照亮朝向摄影机的面部一侧：近侧脸颊明亮，阴影落在远侧，表情显得开放、公开而少些神秘。"
+    },
+    "lighting/silhouette": {
+      "description": "Silhouette 将主体置于较亮背景前并保持暗色，使人物以形状而非立体面部细节可读；轮廓和姿态承担表达。"
+    },
+    "lighting/motivated-lighting": {
+      "description": "Motivated Lighting 让设计光线看似来自故事中可见或合理存在的窗、灯、招牌或天空；允许隐藏灯，但方向、硬度和颜色必须匹配。"
+    },
+    "lighting/practical-lighting": {
+      "description": "Practical Lighting 使用布景中可见或合理存在的灯具作为真实照明来源，如台灯、霓虹、蜡烛和屏幕；灯具或与其匹配的隐藏灯实际照亮面孔。"
+    },
+    "lighting/available-light": {
+      "description": "Available Light 是摄制组添加或改变灯具之前地点已有的照明，如太阳、天空或现有室内灯具；需要接受实际时间与现有反差。"
+    },
+    "lighting/naturalistic-ambient": {
+      "description": "Naturalistic Ambient 用柔和且方向合理的室内或天空色调包裹主体，即使加灯也让制作看似没有造型；阴影可信，没有明显电影灯痕迹。"
+    },
+    "lighting/bounce-light": {
+      "description": "Bounce Light 在照到主体前先从墙、天花板、反光板或卡片反射，使大表面成为视在光源；方向仍在，阴影边缘更柔和并有包裹感。"
+    },
+    "lighting/hard-light": {
+      "description": "Hard Light 来自视角中面积较小的光源，在皮肤、金属和墙壁上产生清晰阴影边缘和镜面细节，增强纹理；衰减速度仍取决于距离。"
+    },
+    "lighting/soft-light": {
+      "description": "Soft Light 来自视觉面积大的光源，在面部或身体形成渐变阴影与包裹感；高光更大更暗，纹理减弱。"
+    },
+    "lighting/side-lighting": {
+      "description": "Side Lighting 主要从主体一侧、约与摄影机轴线成 90 度照明，强调形状和纹理；形体一侧趋向亮，另一侧趋向暗。"
+    },
+    "lighting/top-light": {
+      "description": "Top Light 从主体正上方照射，照亮额头、鼻梁与肩膀，同时使眼窝和下巴底部变暗；光源是天花板、吊架或高位实景灯，不是正面美颜主光。"
+    },
+    "lighting/under-light": {
+      "description": "Underlighting 又称 Uplighting，从脸下方向上照，使阴影爬上颧骨与眼窝；面部塑形与日光相反，常显诡异。"
+    },
+    "lighting/cross-lighting": {
+      "description": "Cross Lighting 从相反侧方向主体布置主光，使每个人或身体两侧分别得到主光与远侧边缘光；常用于对话覆盖、舞台与演唱会。"
+    },
+    "lighting/window-light": {
+      "description": "Window Light 模拟通过窗户进入的照明：大型、有方向的光源向室内逐渐衰减，建筑本身成为修饰光线的工具。"
+    },
+    "lighting/candlelight": {
+      "description": "Candlelight 是小型暖色实景火焰或模拟火焰，色温约 1800K、衰减快并会闪烁；火焰塑造附近面孔，房间其余部分可渐暗。"
+    },
+    "lighting/neon-practical": {
+      "description": "Neon Practicals 是画面中可见的霓虹或类似灯管，实际作为主光或强强调光，以品红、青色等灯管颜色照亮主体，而非使用隐藏白光；城市灯具就是光源。"
+    },
+    "lighting/golden-hour": {
+      "description": "Golden Hour 是日出后或日落前、太阳靠近地平线时的低角度暖阳光；阴影变长，光线有方向、温暖且短暂。"
+    },
+    "lighting/blue-hour": {
+      "description": "Blue Hour 是日出前或日落后太阳位于地平线下、天空仍发光时的冷色暮光；没有硬阳光，天空成为大型冷光源，暖色实景灯常开始亮起。"
+    },
+    "lighting/dappled-light": {
+      "description": "Dappled Light 是树叶、水、百叶窗或其他不规则遮挡物阻断硬光后形成的明暗斑块；图案自然且常随风或水移动。"
+    },
+    "lighting/gobo-lighting": {
+      "description": "Gobo Lighting 在光束中放置图案或遮挡物，使百叶、栅栏或树枝的图形阴影落在脸、身体及墙面上，仿佛房间在人物身上写字。"
+    },
+    "lighting/volumetric-light": {
+      "description": "Volumetric Light 利用薄霾、雾、尘、烟等颗粒使光束在空气中可见；光束明显时也称 God Rays 或 Crepuscular Rays。"
+    },
+    "lighting/cameo-lighting": {
+      "description": "Cameo Lighting 将受光主体孤立在主要为暗色的环境中，使人物处于光池而世界落入黑暗；人物仍有立体塑形，布景被隐藏。"
+    },
+    "lighting/epiphany": {
+      "description": "Epiphany Lighting 在顿悟发生时改变照明，使面孔或人物突然成为房间中最明亮可读的重点；光找到人物，时机与理解同步，而非静态布光。"
+    },
+    "lighting/spotlight": {
+      "description": "Spotlight 是戏剧灯具或类似设备投射的聚焦硬边光池，圆圈周围保持黑暗；人物被当作光池中的表演。"
+    },
+    "lighting/glam": {
+      "description": "Glam 使用大型美颜主光、眼内反光和轻微皮肤柔化来突出面孔；它是光源大小、正面或近正面位置和皮肤处理的组合，不是单一鼻影图案。"
+    },
+    "composition/rule-of-thirds": {
+      "description": "Rule of Thirds 将画面分成九等格，让重要主体位于三分线或四个交点；地平线通常位于上或下三分线，人物常偏离中心并在视线方向保留较大空间。"
+    },
+    "composition/golden-ratio": {
+      "description": "Golden Ratio 以接近 φ、约八比五的比例或螺旋组织画面，而非三乘三网格；主体比三分线更靠近中心，视线沿次要块面形成的曲线移动。"
+    },
+    "composition/central-framing": {
+      "description": "Central Framing 将人物放在摄影机光轴正中央，像落在十字准星上；首要事实是人物位置，而非整个房间必须对称。"
+    },
+    "composition/centered-composition": {
+      "description": "Centered Composition 将主导主体放在中央垂直轴上或附近，并围绕该轴组织其余画面，使画面像正面静态场景：主体是祭坛而非偶然站位。"
+    },
+    "composition/symmetry": {
+      "description": "对称构图围绕一条轴线平衡视觉重量，通常以垂直中线为轴，让左右互相呼应。无论中央是否有人，整个世界都会显得经过设计，或刻意装作如此。"
+    },
+    "composition/asymmetry": {
+      "description": "Asymmetry 将主要视觉重量偏离中心，并以颜色、光、小面孔、暗空白或远门等不同重量回应；剩余空间成为配重而非镜像。"
+    },
+    "composition/leading-lines": {
+      "description": "Leading Lines 是边缘、铁轨、道路、走廊、阴影或姿态形成的方向线，引导视线朝向主体或穿过画面；它们是构图中的向量，不是居中面孔周围的装饰。"
+    },
+    "composition/frame-in-frame": {
+      "description": "Frame within Frame 在画面内部使用门、窗、拱、镜子或缝隙构成第二边界，包围主体；跨越内框应成为叙事事件而非装饰。"
+    },
+    "composition/negative-space": {
+      "description": "Negative Space 在主体周围或一侧保留大面积相对空白，让缺席具有重量；空白仍属于天空、墙、雪或海等世界，主体占据较小或不寻常位置。"
+    },
+    "composition/foreground-interest": {
+      "description": "Foreground Interest 在镜头与主体之间放置突出近物，如花、栅栏、玻璃、桌子或身体，以制造纵深、尺度、视觉入口或部分遮挡。"
+    },
+    "composition/layered-depth": {
+      "description": "Layered Depth 在一幅画面的至少两个距离安排重要动作，常用前景、中景和背景；空间调度与多少区域清晰的 Deep Focus 是独立选择。"
+    },
+    "composition/diagonal-composition": {
+      "description": "Diagonal Composition 利用楼梯、枪、雨、倾斜身体或街角等对角线及块面增加能量、不稳定或纵深；摄影机可以保持水平，由场景提供斜线。"
+    },
+    "composition/triangular-composition": {
+      "description": "Triangular Composition 将人物或视觉块面排列成三角形，以三个顶点锁定画面；顶点常代表权力、见证或欲望，底部可支持或威胁。"
+    },
+    "composition/headroom": {
+      "description": "Headroom 是头顶与画面上边缘之间的空间；空间紧迫会施压，宽松则让空气、建筑或天空占据上方。"
+    },
+    "composition/lead-room": {
+      "description": "Lead Room 又称鼻前空间或视线空间，是主体视线或移动方向前方的留白；行走或凝视前方的画面多于脑后，剩余空间成为路径。"
+    },
+    "composition/short-siding": {
+      "description": "Short Siding 将脸放在其视线所朝的画面边缘附近，压缩前方视线空间，把多余留白放在脑后，使面对的边缘像墙一样形成压迫。"
+    },
+    "composition/visual-weight": {
+      "description": "Visual Weight 是元素因大小、反差、颜色、位置、焦点、面孔或运动而吸引注意的强度；小亮点可以平衡大暗块。"
+    },
+    "composition/repetition-pattern": {
+      "description": "Repetition and Pattern 重复形状、颜色、线条、位置或动作，使观众读出柱、窗、士兵或酒店门的系统；打破重复常成为故事。"
+    },
+    "composition/figure-ground": {
+      "description": "Figure-Ground 通过明暗、颜色或焦点将人物或物件与背景分开，使主体能被迅速辨认；若数值相同，可能失去清晰分离。"
+    },
+    "composition/contrast-composition": {
+      "description": "Tonal Contrast 以最亮和最暗块面的冲突组织画面，让主体成为其中一极；图形冲击取代中灰混杂。"
+    },
+    "composition/one-point-perspective": {
+      "description": "One-Point Perspective 让摄影机正对平面，使后退的平行线汇聚于一个消失点，通常在中心轴上；走廊、教堂或酒店形成隧道纵深或仪式秩序。"
+    },
+    "composition/vanishing-point": {
+      "description": "Vanishing Point 是透视中平行线看似相交的位置，为铁轨、公路或柱廊提供目的地；人物可挡在其前或占据汇聚点。"
+    },
+    "composition/dirty-frame": {
+      "description": "Dirty Frame 用柔焦肩膀、玻璃、树叶或人群占据画面边缘，使摄影机处于有人和物的空间，而非干净影棚轴线上。"
+    },
+    "composition/clean-frame": {
+      "description": "Clean Frame 保持画面边缘没有无意闯入的物体，通过整洁而非虚化形成孤立感；即使在真实街道也能获得影棚海报般的清晰构图。"
+    },
+    "composition/look-space": {
+      "description": "Look Space 是视线前方所拥有的画面空间，重要对象常在画外；剪辑可将这一目光连接到所见对象。"
+    },
+    "composition/architexture": {
+      "description": "Architexture 将建筑当作主体，让立面、网格和材料填满画面，人物成为建筑细节或尺度参照；纹理、模块与体量主导空间。"
+    },
+    "composition/reflections": {
+      "description": "Reflections 利用玻璃、水、镀铬或镜子，让观察者与被观察者在同一平面出现；镜面对白及单向玻璃将两个空间叠入一幅画面。"
+    },
+    "composition/screen-in-screen": {
+      "description": "Screen in Screen 将显示器、手机、电视或影院嵌入画面，使人观看另一个人的画面；内部图像有自己的裁切、延迟和伪影。"
+    },
+    "composition/tableau": {
+      "description": "Tableau 是在相对固定画面内发展的布置构图：人物和物件形成活的画，时长代替分镜覆盖，摄影机固定或几乎固定。"
+    },
+    "composition/void": {
+      "description": "Void 以黑暗、白色或空白场消除布景，使人物站在无地点的虚空中；不同于仍属于某个场所的 Negative Space。"
+    },
+    "composition/voyeur": {
+      "description": "Voyeur 将摄影机藏在树叶、玻璃、格栅或远窗后，使观众像未经允许地窥视；脏边缘常见，但核心是隐藏的观看位置。"
+    },
+    "composition/windows": {
+      "description": "Windows 将窗格作为主体：叠放的开口、矩形中的生活和一栋由画面组成的建筑；重点是多个可能画面的网格。"
+    },
+    "lenses/ultra-wide-14mm": {
+      "description": "14mm Ultra-Wide 是极短焦距；在近站位纳入巨大视野并夸大远近尺寸。让前景面孔或物件膨胀的是近距离，而非焦距标记本身。"
+    },
+    "lenses/24mm-wide": {
+      "description": "24mm Wide 是适度广角定焦，让人物与相当多环境共同入画而不极端拉伸；身体和建筑共享画面。"
+    },
+    "lenses/35mm-moderate": {
+      "description": "35mm Moderate Wide 是常见的叙事广标准焦距：透视自然，比 50mm 纳入稍多环境，适合同时需要面孔和房间的覆盖。"
+    },
+    "lenses/50mm-normal": {
+      "description": "50mm Normal 是传统标准定焦：典型站位下既不夸大近处，也不明显压叠远处；透视仍由摄影机位置决定。"
+    },
+    "lenses/85mm-portrait": {
+      "description": "85mm Portrait 从较远位置使用短长焦，使头肩仍然占据画面，而背景变大且退居次要；人物成为风景。"
+    },
+    "lenses/135mm-telephoto": {
+      "description": "135mm Telephoto 从远处使用长焦裁切，使空间层次压叠、背景逼近人物，产生远距离窃听或监视感。"
+    },
+    "lenses/200mm-long": {
+      "description": "200mm Long Telephoto 从极远位置裁切，使空间各层尺寸差近乎消失；空气热浪、压叠地形及远距离亲密感共同构成画面。"
+    },
+    "lenses/anamorphic": {
+      "description": "Anamorphic 在拍摄时压缩一个画面维度，通常横向 2 倍，再在呈现时展开；不同镜头可能产生椭圆散景、定向眩光和特殊边缘，宽画幅本身并不等于变形镜头。"
+    },
+    "lenses/spherical": {
+      "description": "Spherical 镜头使用旋转对称光学元件，不进行变形宽银幕挤压，拍摄时已是显示比例。圆形光圈形成圆形散景，边缘除普通广角拉伸外保持直线。"
+    },
+    "lenses/fisheye": {
+      "description": "Fisheye 是极广曲线投影，尤其在中心以外使直线弯曲；世界仿佛围绕镜头，建筑成为碗而非直线盒子。"
+    },
+    "lenses/tilt-shift": {
+      "description": "Tilt-Shift 使镜头相对传感器倾斜以旋转焦平面，也可平移镜头控制透视；高角度和窄清晰带可让真实场景像微缩模型。"
+    },
+    "lenses/macro": {
+      "description": "Macro 使用近距离对焦光学，以高放大倍率（常接近 1:1）让小物件或表面占据画面，使纹理、昆虫、眼睛或机构成为整个场景。"
+    },
+    "lenses/probe-lens": {
+      "description": "Probe Lens 是细长近摄镜头，微小前镜片可进入狭小空间并从主体内部移动拍摄，而摄影机机身留在外面。"
+    },
+    "lenses/split-diopter": {
+      "description": "Split Diopter 是部分近摄附加镜，使一幅画面的近处和远处区域同时清晰，连接处可能有窄模糊带；它不是两种焦距、普通深焦或分屏。"
+    },
+    "lenses/vintage-cine": {
+      "description": "Vintage Cine Glass 是镀膜、反差与像差不同于现代锐利定焦的旧电影镜头；低反差、柔和高光晕染和可能旋转或滚动的边缘来自光学，而非仅给锐利数字画面加调色。"
+    },
+    "lenses/compression": {
+      "description": "Telephoto Compression 是远摄影机位置造成的透视效果：不同深度平面的尺寸差缩小，城市或人群似乎紧贴人物；长焦负责紧裁远距离视图。"
+    },
+    "lenses/magnification": {
+      "description": "Magnification 是主体在传感器上的成像尺寸与真实尺寸之比。高倍率可让一厘米世界填满画面；它是比例数值，不是景别名称，也不自动等于微距镜头。"
+    },
+    "color/teal-orange": {
+      "description": "Teal and Orange 将阴影及天空推向青绿，同时保护温暖肤色和暖光源，形成互补色分离；不是保银工艺或整体冷色覆盖。"
+    },
+    "color/bleach-bypass": {
+      "description": "Bleach Bypass 在冲洗中保留银盐或模拟该效果，使染料图像叠加金属密度；反差和颗粒增强、饱和度降低、高光变得刺烈。"
+    },
+    "color/monochrome": {
+      "description": "Monochrome 包括黑白摄影，移除或不记录色彩信息，使画面由明度、纹理和形状构成；色相消失，反差、颗粒与轮廓承担表达。"
+    },
+    "color/sepia": {
+      "description": "Sepia 将灰阶映射成棕金色而非中性银色，使白色接近褪色纸张、黑色接近深褐；这是化学印片般的过去，不是完整彩色画面的暖调。"
+    },
+    "color/desaturation": {
+      "description": "Desaturation 降低色彩强度但保留色相，让世界如冬季或蒙尘；剩余色彩仍能表达情绪，但不再鲜艳喧闹。"
+    },
+    "color/hyper-saturation": {
+      "description": "Hyper-Saturation 将颜色强度推过普通记录，使色相像亮漆、发烧或梦境；情绪比事实更响，色板不声称纪录真实。"
+    },
+    "color/cool-blue": {
+      "description": "Cool Blue 将阴影及常见的中间调推向钢色、青色或月光蓝；若保留暖色，通常留给一个实景灯或故事想要保护的面孔。"
+    },
+    "color/warm-amber": {
+      "description": "Warm Amber 将中间调和高光偏向钨丝灯蜂蜜色、蜡烛和实景灯光晕，使中间调带来安全、家庭或怀旧感。"
+    },
+    "color/filmic-faded": {
+      "description": "Filmic Faded 模拟胶片印片：黑位抬离纯黑，高光柔和压缩而非视频式硬削波，反差接近光化学放映；它不是 HDR 冲击，也不自动等于年代服装。"
+    },
+    "color/cross-process": {
+      "description": "Cross Process 模拟胶片用错误化学药水冲洗，例如反转片使用彩色负片显影，使原色偏离真实位置；反差常升高，青色阴影、品红或黄色肤色等化学意外成为色板。"
+    },
+    "color/day-for-night": {
+      "description": "Day for Night 将日光拍摄处理成夜晚，同时保留真实夜景可能隐藏的大范围地形；关键是曝光、天空和高光控制，而非只加蓝色。"
+    },
+    "color/tungsten-balance": {
+      "description": "Tungsten Balance 将摄影机或胶片设为约 3200K，使钨丝实景灯近中性或略暖，日光等更冷光源变蓝；不同光源颜色作为信息保留。"
+    },
+    "color/moonlight-gel": {
+      "description": "Moonlight Gel 用常偏青或钢绿的冷主光代替月亮，通常从高处或树间照射，使夜晚仍有方向、银色轮廓和深度欠曝。"
+    },
+    "color/split-tone": {
+      "description": "Split Toning 在调色中给高光和阴影分配不同色相，形成双色色调曲线；青橙只是其中一种。"
+    },
+    "color/natural-grade": {
+      "description": "Natural Grade 保持真实肤色和克制饱和度，使地点本来的色彩科学主导；不使用风格化分离、银盐压制或发烧色彩。"
+    },
+    "color/color-shift": {
+      "description": "Color Shift 是观众应注意到的色彩状态变化：单色转彩色、一个世界转另一个，或镜头中温度变化；颜色本身是事件。"
+    },
+    "color/vintage": {
+      "description": "Vintage 将画面表现为旧时代化学影像：褪色染料、可选光晕、柔和反差和随年代偏移的色彩；不是只用老镜头或只抬高印片曲线。"
+    },
+    "color/palette": {
+      "description": "Palette 将有限色相作为布景、服装、照明和调色共同遵守的规则；少数颜色可标识地点、时间线或故事状态，避免过多色彩成为噪声。"
+    },
+    "color/overexposed": {
+      "description": "Overexposed 有意让高光向白色截断或泛光，烧掉亮部信息；不同于明亮但仍可保留细节的 High-Key Lighting。"
+    },
+    "time-and-motion/slow-motion": {
+      "description": "Slow Motion 让动作在屏幕上持续的时间长于实际发生时间，通常以更高帧率拍摄再低帧率播放；额外采样能显示布料延迟、悬浮颗粒与冲击细节。"
+    },
+    "time-and-motion/fast-motion": {
+      "description": "Fast Motion 通过低帧率拍摄或重定时压缩画面时长，使动作比实际发生更快；人群形成拖影、云加速，劳动可能显得荒诞高效。"
+    },
+    "time-and-motion/speed-ramp": {
+      "description": "Speed Ramp 在单个镜头内改变拍摄或播放速度，而非维持一种变速比例；靠近与恢复保持活力，冲击、目光或转身等有依据的瞬间被拉长，然后时间恢复。"
+    },
+    "time-and-motion/freeze-frame": {
+      "description": "Freeze Frame 保持一张静帧，使叙事时间停止，摄影机、主体和世界都不再产生新帧；可用于结尾、笑点或将面孔作为证据。"
+    },
+    "time-and-motion/time-lapse": {
+      "description": "Time-Lapse 以较长间隔拍摄画格，再连续播放，使数小时变成数秒、阴影移动、人群化为流动；它是间隔摄影而非普通镜头加速。"
+    },
+    "time-and-motion/step-printing": {
+      "description": "Step Printing 通过光学或数字方式重复或省略画格，使动作以可见时间步进；低采样率结合长曝光可产生帧内拖影和帧间顿挫。"
+    },
+    "time-and-motion/reverse-motion": {
+      "description": "Reverse Motion 将已记录的动作倒放，使镜头内原因出现在结果之后：雨向上升、烟倒吸、碎物重新组合；这不是按倒序讲述场景。"
+    },
+    "time-and-motion/bullet-time": {
+      "description": "Bullet Time 冻结或极度放慢动作，同时让视点围绕它移动，使摄影机速度与主体时间脱钩；瞬间变成可检查的空间。"
+    },
+    "time-and-motion/long-take": {
+      "description": "Long Take 是异常延长且没有明显剪辑的镜头，保持表演、空间和时间连续，摄影机与调度共同构成一句话。"
+    },
+    "time-and-motion/one-er": {
+      "description": "Oner 被设计成看似一镜完成场景，没有可见剪辑；可是真正单次拍摄，也可将接合藏在甩镜、黑暗或经过的身体中。"
+    },
+    "time-and-motion/motion-blur": {
+      "description": "Motion Blur 是曝光期间主体或摄影机运动造成的条纹或柔化；相对运动而言曝光越长，边缘越容易有意模糊。"
+    },
+    "time-and-motion/stutter": {
+      "description": "Stutter 通过丢弃或重复画格让播放跳顿，仿佛世界时钟卡住；它是焦虑节奏，不是 Step Printing 的抒情拖影或 Jump Cut 的空间跳跃。"
+    },
+    "time-and-motion/boomerang": {
+      "description": "Boomerang 将短动作正放后沿相同帧倒放，常循环播放；动作沿同一路径往返，而非只单向倒退。"
+    },
+    "time-and-motion/infinite-loop": {
+      "description": "Infinite Loop 将最后一帧接回第一帧，使运动没有结尾；也可在叙事中重复一天，同时改变知识或选择。"
+    },
+    "time-and-motion/stop-motion": {
+      "description": "Stop Motion 逐帧拍摄实体物件，曝光间调整姿势，使连续姿势形成略带顿挫的动作，并保留真实材料触感。"
+    },
+    "time-and-motion/low-shutter": {
+      "description": "本库的 Low Shutter 指短快门角或短曝光，使运动边缘每帧更清晰；正常速度下动作显得突兀断续，而非长曝光拖影。"
+    },
+    "time-and-motion/timelapse-glam": {
+      "description": "Timelapse Glam 以间隔摄影快速展示服装、发型和妆容变化，同时保持面孔身份稳定；人物是静止轴，造型是变化的天气。"
+    },
+    "time-and-motion/timelapse-human": {
+      "description": "Timelapse Human 让一人近乎静止于正常时间，而人群经间隔采样化为快速烟流；孤立来自两种时钟的差异。"
+    },
+    "time-and-motion/timelapse-landscape": {
+      "description": "Timelapse Landscape 以间隔采样记录一处地点的光线与天气，使几小时的云和阴影在几秒内扫过。地景是主角，人物若出现则用于表现尺度。"
+    },
+    "time-and-motion/frozen-in-motion": {
+      "description": "Frozen in Motion 停止环境和大多数人，同时允许指定人物、视点或两者继续移动；谁能动是效果核心。"
+    },
+    "time-and-motion/moonwalk": {
+      "description": "Moonwalk 是向后滑行却产生向前行走错觉的舞步：躯干直立，一只脚滑动、另一只推动，地面保持接触；世界时间仍向前。"
+    },
+    "effects/lens-flare": {
+      "description": "Lens Flare 是杂散光在镜片、镀膜与镜筒中散射，形成鬼影、条纹或眩光。它发生在拍摄光学系统中，应随光源角度移动，被人物挡住时减弱。"
+    },
+    "effects/anamorphic-flare": {
+      "description": "Anamorphic Flare 是明亮点光打到变形镜头柱面元件时产生的水平条纹；它是镜头眩光的一种，通常伴随同一挤压机制产生的椭圆散景。"
+    },
+    "effects/halation": {
+      "description": "Halation 是强高光周围的红色或暖色光晕：光穿过乳剂、从胶片底反射并散射回图像。它是胶片特性，不是柔光滤镜或镜头内部眩光。"
+    },
+    "effects/film-grain": {
+      "description": "Film Grain 是乳剂中银盐晶体或染料云形成的随机纹理，也可用数字方式模拟；它应像冲洗出的表面，而不是干净画面上的 PNG 叠层。"
+    },
+    "effects/bokeh": {
+      "description": "Bokeh 指失焦成像的美学特征：模糊光点的形状、边缘与平滑度，而非仅指浅景深。镜头决定光斑是圆形、椭圆、描边还是旋转。"
+    },
+    "effects/double-exposure": {
+      "description": "Double Exposure 将两次或更多图像记录合在同一帧，可通过相机回卷、光学印片或数字叠加完成；除非遮罩完全隔开，否则画面共享同一胶片或文件。"
+    },
+    "effects/rack-focus": {
+      "description": "Rack Focus 在连续镜头中将清晰焦平面从一个主体或距离移动到另一个，构图基本不变；注意力随对焦移动而非剪辑或推轨。"
+    },
+    "effects/shallow-focus": {
+      "description": "Shallow Focus 只让狭窄距离范围清晰，前景或背景逐渐虚化；景深由距离、焦距和光圈共同决定，不是单一模糊按钮。"
+    },
+    "effects/deep-focus": {
+      "description": "Deep Focus 在同一画面中让近处与远处多个平面保持可辨清晰，是连续景深，而非仅将动作分层但镜头仍只对焦一处。"
+    },
+    "effects/forced-perspective": {
+      "description": "Forced Perspective 利用摄影机位置、主体距离和布景几何改变表观尺寸或距离；错觉仅从拍摄视点成立，身体、家具和视线必须一致。"
+    },
+    "effects/light-leak": {
+      "description": "Light Leak 是未通过拍摄镜头、从机身、片盒或片门缝隙进入乳剂或传感器的光；常从边缘或胶片路径刮痕处形成雾化，彩色负片上通常呈橙红色。"
+    },
+    "effects/vignette": {
+      "description": "Vignette 因镜头光学衰减、镜筒遮挡、滤镜或后期使画面边缘变暗、去饱和或降低反差；自然光学渐晕随镜头变化。"
+    },
+    "effects/chromatic-aberration": {
+      "description": "Chromatic Aberration 是不同波长在不同距离或倍率成像造成的色边。横向色差让高反差边缘出现红青等色边，越靠画面边缘越明显；纵向色差使焦平面前后的模糊呈不同颜色。"
+    },
+    "effects/infrared": {
+      "description": "Infrared 摄影记录约 700 至 900nm 的近红外反射而非热量；树叶常变浅、天空变暗、皮肤可能呈蜡感，地点仍是真实反射光摄影。"
+    },
+    "effects/night-vision": {
+      "description": "Night Vision 以设备放大残余光及可能的近红外照明，形成通常绿色、颗粒明显、灯光泛亮的荧光屏画面；不是普通夜景染绿。"
+    },
+    "effects/thermal": {
+      "description": "Thermal 映射物体发出的长波红外热辐射，而非反射光；设备将温度分配到白热、黑热或铁红等色板，使脸、引擎和血液按热量呈现。"
+    },
+    "effects/slit-scan": {
+      "description": "Slit-Scan 通过狭窄缝隙持续曝光移动的画作或摄影机，将时间沿一个轴累积成有结构的光带与走廊。"
+    },
+    "effects/kaleidoscope": {
+      "description": "Kaleidoscope 使用镜面或径向重复将主体分割并复制成对称图案，可由镜前棱镜或俯拍径向编舞实现。"
+    },
+    "effects/light-flash": {
+      "description": "Light Flash 是画面短暂烧至白色或近白后恢复的时间事件，可由灯泡、爆炸或记忆触发，剪接常隐藏在峰值中。"
+    },
+    "effects/projection-mapping": {
+      "description": "Projection Mapping 将影像投到屏幕或建筑表面，再由摄影机拍摄；包括正投影、背投及建筑投影映射。"
+    },
+    "effects/match-morph": {
+      "description": "Morph 通过随时间插值对应几何，让图像、面孔、形状或物件连续变成另一种；不是透明度交叉淡化或双重叠影。"
+    },
+    "effects/altered-state": {
+      "description": "Altered State 以拖影、残像、异常色彩和时间感表现主观意识，是有叙事动机的多种技法组合。"
+    },
+    "effects/anthropo": {
+      "description": "Anthropomorphic 将物件或动物当作表演者，通过人物尺度、手势、视线与反应镜头表现意志。"
+    },
+    "effects/cinemagraph": {
+      "description": "Cinemagraph 是一张静态照片，其中蒸汽、窗上雨水、头发或眨眼等单一局部循环运动，其余画面冻结；不是全画面定格，也不是整个片段循环。"
+    },
+    "effects/collage": {
+      "description": "Collage 将撕裂、剪裁或混合的不同图像与材料组合在同一平面，保留可见接缝；它是图形构造，而非平滑光学混合。"
+    },
+    "effects/datamosh": {
+      "description": "Datamosh 有意制造视频编解码预测故障，使上一幅图像的运动向量跨切镜拖入下一 GOP，产生块状时间污染。"
+    },
+    "effects/diorama": {
+      "description": "Diorama 拍摄实体比例模型，使其代替更大的物体或环境，让真实光线照在微缩表面。尺度由纹理、速度、景深和运动建立，而非玩具般的倾斜焦带。"
+    },
+    "effects/distortions": {
+      "description": "Distortions 用光学或透过物体使空间几何弯曲、拉伸或融化，包括桶形、枕形、胡须形、超广角拉伸，以及透镜、瓶子或雨水玻璃等物理扭曲；它改变几何，不是增加眩光。"
+    },
+    "effects/duplication": {
+      "description": "Duplication 让同一演员以多个实体身体同时出现在画面中，如双胞胎、桌子对面的自己或同一房间中的复制体；通常使用分割遮罩、运动控制或固定机位合成，而非半透明双重曝光。"
+    },
+    "effects/echo-print": {
+      "description": "Echo Print 留下时间或位置略微错开的半透明残像，使上一姿势像污迹一样印在当前画面上。"
+    },
+    "effects/feedback": {
+      "description": "Video Feedback 将摄影机对准显示自身实时输出的屏幕，重复拍摄形成同一图像逐层缩小的递归走廊。"
+    },
+    "effects/floating-ui": {
+      "description": "Floating UI 或 HUD 叠层将可读界面、标注和数据平面放入场景空间，让信息存在于空气中，而非只在实体屏幕上；房间就是驾驶舱。"
+    },
+    "effects/focal-shift": {
+      "description": "Focal Shift 在镜头进行中将清晰焦平面从一个主体或距离移到另一个，让注意力沿纵深移动。"
+    },
+    "effects/generative": {
+      "description": "Generative Visuals 展示规则、颗粒与迭代形成画面的过程，使系统本身可见，而非只展示完成的照片。"
+    },
+    "effects/levitation": {
+      "description": "Levitation 让身体或物件安静悬浮，违反普通重力并隐藏支撑；头发和布料仍向下垂，脚下空隙是证据。"
+    },
+    "effects/masking": {
+      "description": "Masking 用遮罩、取景物件或图形窗口切割画面，让观看动作本身具有形状，例如双筒望远镜或钥匙孔。"
+    },
+    "effects/mixed-media": {
+      "description": "Mixed Media 将实拍、文字、插画和素材放在同一画面，让不同媒介碰撞，而非融合成单一照片。"
+    },
+    "effects/morphing": {
+      "description": "Morphing 通过插值对应几何，让一个形状或图像连续变成另一个，而非仅改变透明度；观众能看到轮廓的变成。"
+    },
+    "effects/object-portal": {
+      "description": "Object Portal 将袋子、屏幕或门等道具视为通往另一空间的虫洞；物件本身承担空间转换。"
+    },
+    "effects/photogrammetry": {
+      "description": "Photogrammetry Look 从多张重叠照片重建三维几何与纹理，让真实地点成为扫描网格，并保留轻微扫描误差。"
+    },
+    "effects/ratio-switch": {
+      "description": "Aspect Ratio Switch 改变画面外边界，使画幅展开或收紧；图像通过裁切或揭示新区域变化，不拉伸主体。"
+    },
+    "effects/scale-shift": {
+      "description": "Scale Shift 让身体相对于同一房间突然变大或变小；家具、阴影与接触必须符合新的比例。"
+    },
+    "effects/shadow-box": {
+      "description": "Shadow Box 用多层剪影讲述故事，以背光前堆叠的平面形成深度，如黑暗构成的纸剧场。"
+    },
+    "effects/transformation": {
+      "description": "Transformation 让身体、房间或物件在连续视野中变成其他状态；摄影机持续观看，稳定锚点使变化可读。"
+    },
+    "effects/typography": {
+      "description": "Typography 将动态文字作为镜头世界中的物件，让标题具有空间、尺度、视差和表面，而非固定字幕。"
+    },
+    "effects/wigglegram": {
+      "description": "Wigglegram 在相距几厘米的两三个视点之间短暂交替，以轻微立体跳动表现深度，而非实体轨道运动。"
+    },
+    "effects/x-ray": {
+      "description": "X-ray 让画面仿佛穿透表面，显示骨骼、电线等内部结构，把身体呈现为图解；其物理基础是透射而非反射。"
+    },
+    "effects/zoetrope": {
+      "description": "Zoetrope 将运动显示为旋转动作的频闪切片，让观众看见构成运动的一圈姿势，而非平滑模糊。"
+    },
+    "effects/focus-change": {
+      "description": "Focus Change 将清晰平面快速跳转或滑向新的信息，途中模糊短暂，新平面一旦清晰便主导镜头。"
+    },
+    "effects/floating-fall": {
+      "description": "Floating Fall 是身体在缓慢下落中像悬挂般运动，头发和衣服对重力反应延迟，但路径仍向地面。"
+    },
+    "effects/smash-and-grab": {
+      "description": "Smash-and-Grab 将撞击、碎玻璃、抢取与手持混乱作为镜头覆盖，摄影机仿佛过近、过迟地闯入事件。"
+    },
+    "effects/cyclope": {
+      "description": "Cyclope 是一只巨大虹膜的观看视角：极近的鱼眼像怪物的单眼，镜头本身就是生物。"
+    },
+    "effects/particles": {
+      "description": "Particles 用尘埃、火星、花粉等可辨认的微粒充满空气，每个颗粒捕捉光线，而非形成均匀雾幕。"
+    },
+    "effects/argus": {
+      "description": "Argus 以许多眼睛或视点填满画面：身体上额外瞳孔、观察网络或满是眼睛的生物与城市。"
+    },
+    "effects/sticker-peel": {
+      "description": "Sticker Peel 让图像像标签般从底面剥离，显出厚度、卷曲及胶黏高光，而非静止撕纸拼贴。"
+    },
+    "effects/selfie-twin": {
+      "description": "Selfie Twin 在手臂距离的手机广角自拍画面里放入两张相同的脸，形成身份的双重观看。"
+    },
+    "effects/bubbles": {
+      "description": "Bubbles 让空气充满微型透镜：肥皂膜折射主体，边缘呈彩虹色并有湿润高光。每个气泡都有光学表面，不是虚化光斑。"
+    },
+    "editing/match-cut": {
+      "description": "Match Cut 通过观众可辨的视觉、空间、声音或概念对应连接两个完整镜头；共享形状、运动、物类或想法使剪接表达关系。"
+    },
+    "editing/graphic-match": {
+      "description": "Graphic Match 通过共同的主要形状、线条、颜色、位置或运动模式连接两张图，即使地点与时间改变；共同轮廓位于相同屏幕位置，让形式跨越剪接。"
+    },
+    "editing/match-action": {
+      "description": "Match on Action 在一个连续动作中切换摄影机位置，让第一镜开始、第二镜完成同一手势，以动作桥接景别或角度变化。"
+    },
+    "editing/jump-cut": {
+      "description": "Jump Cut 在相似机位内移除时间或略微改变构图，使不连续显而易见；前后画面足够接近，让缺失的时间被读成跳跃而非新镜头。"
+    },
+    "editing/smash-cut": {
+      "description": "Smash Cut 在画面、声音、语气、尺度或时间上进行突然高反差切换：前一侧已建立安静、祈祷或结束状态，后一侧直接打破它，不用柔和混合。"
+    },
+    "editing/dissolve": {
+      "description": "Dissolve 逐渐重叠离开的镜头和进入的镜头，使两张图在一段时间内同时占据画面；A 的不透明度下降，B 上升，中点像两个幽影。"
+    },
+    "editing/fade": {
+      "description": "Fade In 或 Fade Out 让画面从均匀黑色或色场出现，或消失至该色场；一侧是世界，另一侧是空无、睡眠、死亡或章节间隔。"
+    },
+    "editing/wipe": {
+      "description": "Wipe 通过移动边界用另一幅图像替换当前图像；边界一侧仍是 A，另一侧已是 B，这条线是有意可见的剪辑。"
+    },
+    "editing/iris": {
+      "description": "Iris 用移动的圆形或其他形状遮罩显露或隐藏画面；遮罩中心像指针，开合可聚焦面孔、细节或黑场。"
+    },
+    "editing/cross-cut": {
+      "description": "Cross-Cutting 在两个以上地点或动作线之间交替，通常暗示同时发生；每条线都是完整行动，剪辑表达“与此同时”。"
+    },
+    "editing/split-screen": {
+      "description": "Split Screen 在同一画面同时展示两个以上图像区域，使不同空间共享同一时刻；双方同时可见，而非等待下一次切换。"
+    },
+    "editing/montage": {
+      "description": "Montage 通过镜头的有序并置产生意义或压缩时间；每侧是完整图像，论点存在于顺序、碰撞或被压缩的时长中。"
+    },
+    "editing/axial-cut": {
+      "description": "Axial Cut 沿大致相同摄影机轴线向近或向远跳切，只改变景别而不改变角度；两个画面共享视点，距离瞬间改变。"
+    },
+    "editing/invisible-cut": {
+      "description": "Invisible Cut 通过运动、黑暗、遮挡、模糊、匹配几何或数字拼接隐藏剪辑，使两侧像一个连续镜头。"
+    },
+    "editing/l-cut-visual": {
+      "description": "J-Cut 或 L-Cut 的视觉设置为声音先于或晚于画面剪接而设计：一边的脸、房间或听者可停留，另一空间已开始或仍在发声。"
+    },
+    "editing/crash-cut": {
+      "description": "Crash Cut 让两幅完整图像无混合地猛烈相撞，接合本身造成刺痛；常从事件中途开始或从第一帧像鼓点般击打。"
+    },
+    "editing/flash-cut": {
+      "description": "Flash Cut 用几帧另一幅图像打断当前画面，随后返回或快速继续；插入像闪电，可能是想法、未来或伤口。"
+    },
+    "editing/match-motion": {
+      "description": "Match Motion 在剪接前后延续运动方向和速度，即使地点、时间或现实变化，动作向量仍带观众跨过接合。"
+    },
+    "editing/match-split": {
+      "description": "Match Split 让图形线条或动作跨越分界延续，使一个轮廓同时属于两个世界；两侧的共同边缘、地平线或动作形成匹配。"
+    },
+    "editing/quick-cuts": {
+      "description": "Quick Cuts 将短于一次呼吸的不同镜头串联，使时长本身成为节奏、压力或音乐；每个切口都是新视角，而非同一画面中跳时间。"
+    },
+    "editing/set-transition": {
+      "description": "Set Transition 让地点在镜头内改变：墙移动、建筑重写，一个空间不经硬切变成另一个；两个地点共享连续摄影机路径，布景成为剪辑者。"
+    },
+    "editing/transitions": {
+      "description": "Transitions 是有意设计的镜头接合：剪辑点作为观众能察觉的动作，而非隐藏的连续性黏合；A 与 B 两侧需要成对规划。"
+    },
+    "editing/fragments": {
+      "description": "Fragments 以局部视图构建事件，让观众推断比任何单镜更完整的动作；刀、嘴、排水口或迟来的手都是碎片，整体存在于空隙。"
+    },
+    "atmosphere/rain": {
+      "description": "Rain 是下落的水，让空气中的雨丝可见并使地面反光。雨滴需要逆光才能显现，地面也应打湿，否则暴雨下的街道仍会显得干燥。"
+    },
+    "atmosphere/fog": {
+      "description": "Fog 是局部浓密水滴悬浮层，会压缩纵深、使灯光形成光球，并延迟人物出现。空气在近景成为可见物质，空间要等人物靠近才显露。"
+    },
+    "atmosphere/mist": {
+      "description": "Mist 是比 Fog 更薄的悬浮水滴：浅色空气形成层次，但仍能看清下一层空间。它像清晨或山间的呼吸，而非浓雾墙。"
+    },
+    "atmosphere/haze": {
+      "description": "Atmospheric Haze 是长距离空气散射：远平面变浅且常偏冷，使数公里空气成为纵深线索；颗粒太小无法分辨，应以层叠山脊而非近灯光球表现。"
+    },
+    "atmosphere/smoke": {
+      "description": "Smoke 是有源头和方向的燃烧颗粒，密度足以让光照出房间空气的体积。与天气雾不同，它来自烟囱、香烟、轮胎或战场，可用逆光刻出光束与旋涡。"
+    },
+    "atmosphere/dust-motes": {
+      "description": "Dust Motes 是悬浮在光束中的独立微粒，缓慢到能让静止空气中的时间可见；它们几乎可以数清，位于光束内而不是整个房间的雾幕。"
+    },
+    "atmosphere/steam": {
+      "description": "Steam 是热源遇到冷空气形成的湿润白色蒸汽：从火车、井盖或淋浴处升起并消散，也可在镜头和毛织物上凝结；它不是燃烧烟雾。"
+    },
+    "atmosphere/snow": {
+      "description": "Snow 是冰晶飘落并积累：逆光中的大雪花、被雪吸收声响的世界，以及记录行人经过的脚印。雪覆盖地面并柔化反差。"
+    },
+    "atmosphere/wet-down": {
+      "description": "Wet-Down 洒湿路面、沥青和汽车，使夜间灯光在反射中加倍；空气中可以没有雨。效果在街道，水是表面处理而非天气。"
+    },
+    "atmosphere/sparks": {
+      "description": "Sparks and Embers 是焊接、火、打磨或香烟抛出的灼热颗粒，有短暂轨迹，如橙色天气；它们自行发光，不一定需要逆光。"
+    },
+    "atmosphere/dust-storm": {
+      "description": "Dust and Sand 风暴是风驱矿物颗粒，使太阳像暗淡硬币、人物变成剪影；沙尘占据近空气并抹去地平线，比只让远处变浅的 Haze 更具攻击性。"
+    },
+    "atmosphere/underwater": {
+      "description": "Underwater 将摄影机置于水中，以焦散、浮力、颗粒和消失的地平线改变轮廓；头发与布料在水中缓慢运动。"
+    },
+    "atmosphere/ocean": {
+      "description": "Ocean 将海视为另一个演员：涌浪、地平线、盐雾光和不断起伏的地面与人物形成尺度对比；镜头位于空气、船体或岩石上，而非水下。"
+    },
+    "genre-looks/film-noir": {
+      "description": "Film Noir 使用低调、高反差照明：百叶窗或路灯遮片切割硬主光，一侧脸颊落入黑暗，湿路面反射银光；摄影机通常平视，使用 35mm 或 50mm 球面镜头，并以室内实用灯为光源依据。"
+    },
+    "genre-looks/neo-noir": {
+      "description": "Neo-Noir 保留黑色电影的硬主光与孤立调度，将银色夜景换成钠灯、霓虹及钨丝灯染色的雨水和皮肤，形成当代犯罪影像。"
+    },
+    "genre-looks/german-expressionism": {
+      "description": "German Expressionism 将布景当作心理：强迫透视走廊、画出的影子和锯齿硬光替代自然建筑，摄影机常固定并略微倾斜。"
+    },
+    "genre-looks/giallo-look": {
+      "description": "Giallo 是意大利惊悚视觉语言：色片窗户与玻璃制造高度饱和的原色，搭配时尚室内和变焦逼近威胁；受害者仍被美化照明。"
+    },
+    "genre-looks/spaghetti-western": {
+      "description": "Spaghetti Western 以 Techniscope 2.35 重塑西部：尘土赭色景观、硬太阳主光，以及 24mm 广场广景切到长焦眼睛极特写，拔枪前的停留承载道德暧昧。"
+    },
+    "genre-looks/found-footage-look": {
+      "description": "Found Footage 将影像呈现为事件中人物录制、后来被发现或拼接的材料；摄像机是故事中的物件，设备、电池、时间戳和业余构图均构成限制。"
+    },
+    "genre-looks/cinema-verite": {
+      "description": "Cinéma Vérité 使用现场光、变焦寻找画面和摄影者的在场作为催化作用；不刻意美化的 16mm 或数码影像、混合色温及寻焦不是遗失业余录像。"
+    },
+    "genre-looks/french-new-wave": {
+      "description": "French New Wave 在实景拍摄虚构故事，使用街灯、手持 16mm 或 35mm 及跳切；咖啡馆、人行道和混合实用光的公寓构成坦然承认摄影机存在的生活。"
+    },
+    "genre-looks/wuxia-look": {
+      "description": "Wuxia 将武侠精神置于景观中：雾中竹林或沙漠丝绸、远景空间，以及像失重而非街头击打的威亚路径；颜色由服装和雾承载。"
+    },
+    "genre-looks/tech-noir": {
+      "description": "Tech Noir（未来黑色或赛博黑色）将黑色电影的硬光、雨及罪感构图与科幻设计结合：屏幕、LED 和企业高楼成为数字城市中的实际光源。"
+    },
+    "genre-looks/southern-gothic": {
+      "description": "Southern Gothic 以美国南方潮湿为视觉条件：病态的午后金光、苔藓斑驳光、门廊钨丝灯和薄霾包住热气；威胁来自家族、历史和腐朽。"
+    },
+    "genre-looks/cosmic-horror-look": {
+      "description": "Cosmic Horror 以人类渺小制造恐惧：极远景、略微不合理的几何、面部下照光和暴露过多的亮度，使威胁超越个人。"
+    },
+    "genre-looks/vaporwave-look": {
+      "description": "Vaporwave 是粉青渐变、大理石、棕榈、商场荧光灯和 VHS 色度溢出的低反差粉彩风格，像从未兑现的 1980 年代未来；摄影机常居中且静止。"
+    },
+    "genre-looks/documentary-look": {
+      "description": "Documentary 结合观察式拍摄、访谈和档案叙事：自然服装光、混合色温与寻找焦点的变焦镜头保持尊重而非美化；虚构作品也可借用其语言。"
+    },
+    "genre-looks/blockbuster-gloss": {
+      "description": "Blockbuster Gloss 是高反差、海报尺寸仍清晰的冒险大片完成风格：干净或设计过的天空、英雄式发肩轮廓光、体积光，以及常见的青色阴影与暖肤色。"
+    },
+    "genre-looks/arthouse": {
+      "description": "Arthouse 为思考留空间：固定摄影机、略显异常的头顶空间、自然或窗光，以及允许空旷的画面；即使静帧也暗示持续时间，不把画面包装成海报。"
+    },
+    "genre-looks/animation": {
+      "description": "Animation 以绘画、颜料或分帧 CG 构造光与运动：造型体积、设计主光和图形动作取代摄影曝光；只有主动选择时才模拟镜头物理。"
+    },
+    "genre-looks/bts": {
+      "description": "Behind the Scenes（BTS）将 C 型灯架、遮光板、布景边缘及工作人员与虚构场景同框，让制作过程暴露；工作灯与场景主光混合。"
+    },
+    "genre-looks/dreamcore": {
+      "description": "Dreamcore 是柔和的阈限室内风格：空房间、泳池和郊区走廊被略有异常的童年实用灯照亮，低反差和无法解释的空间保留怀旧，却失去安全感。"
+    },
+    "genre-looks/dystopian": {
+      "description": "Dystopian 让社会体制成为对手：磨损建筑、薄霾、等级和标识组成寒冷且已被使用的未来；既可以是白天官僚环境，也可以是夜景。"
+    },
+    "genre-looks/magical-realism": {
+      "description": "Magical Realism 在可辨认的现实世界中，把一个不可能事件当作天气般普通地呈现：窗光、35mm 覆盖和日常调度保持不变，摄影机不惊叹或扭曲。"
+    },
+    "genre-looks/maximalism": {
+      "description": "Maximalism 以密度为目的：过多色彩与图案填满各区域，照明让杂物仍然可辨；刻意拥挤表达丰富，而非偶然。"
+    },
+    "genre-looks/photography": {
+      "description": "Photography 将电影视作一张可悬挂的照片：决定性构图、摆拍或现场光，常用居中或 Tableau 调度；可以有运动，但静帧是核心。"
+    },
+    "genre-looks/pixel-art": {
+      "description": "Pixel Art 用可见方块或低分辨率网格构成图像；世界由离散像素组成，而非连续颗粒。"
+    },
+    "genre-looks/stylistic-suck": {
+      "description": "Stylistic Suck 是电影主动选择的业余影像：寻焦变焦、廉价视频、错误白平衡及过曝；不一定有角色的遗失录像，刻意不精致就是表达。"
+    },
+    "genre-looks/video-game": {
+      "description": "Video Game 使用可玩摄影机逻辑：跟随镜头、等距视角或第一人称视线，空间可读作关卡，HUD 可隐含；碰撞、镜头臂高度和路径像游戏引擎一样约束视角。"
+    },
+    "genre-looks/weirdcore": {
+      "description": "Weirdcore 将熟悉事物错误编码：早期网络压缩、低分辨率神圣图像、偏心裁切，以及同时有趣又危险的笑点。光线通常是机顶闪光或昏暗模拟房间，而非精心设计的主光。"
+    },
+    "viral-looks/agamemnon": {
+      "description": "Agamemnon 是硬太阳、青铜反光与淤青色黄昏组成的悲剧史诗调色，让活人仿佛古代金属。"
+    },
+    "viral-looks/ink-riot": {
+      "description": "Ink Riot 让液态书法墨色在仍具摄影感的主体周围绽放、滴落和飞溅，人物面孔仍需可辨。"
+    },
+    "viral-looks/fallen-angel": {
+      "description": "Fallen Angel 表现坠落后的神圣低调肖像：污浊教堂光束、暗调皮肤和以布料或阴影暗示的破损翅膀。"
+    },
+    "viral-looks/fairytale-castle": {
+      "description": "Fairytale Castle 以故事书般石墙、不可能的塔楼和插画式黄昏包围小人物；建筑是主体而非摄影机运动。"
+    },
+    "viral-looks/comic": {
+      "description": "Comic 将真人摄影画面赋予漫画印刷效果：硬墨线、阴影半色调和有限色块，同时保留真实镜头与身体。"
+    },
+    "viral-looks/cold-vision": {
+      "description": "Cold Vision 将世界视为温度与威胁：选择可见呼气和冰的北极摄影外观，或热量边缘明确的热成像伪彩色。"
+    },
+    "viral-looks/casual-monster-slayer": {
+      "description": "Casual Monster Slayer 用日常衣着和同样自然的光照表现不可思议的怪物战斗，以平静反差制造喜剧。"
+    },
+    "viral-looks/mighty-fighter": {
+      "description": "Mighty Fighter 将活生生的人物摆成格斗游戏机柜插画式冠军姿势：低位四分之三角、夸张站姿、硬轮廓光和玩具盒色彩。"
+    },
+    "viral-looks/canvas": {
+      "description": "Canvas 让摄影主体呈现油画材质：可见刷毛、画布纹理和高光厚涂，眼睛仍有神。"
+    },
+    "viral-looks/pigeons": {
+      "description": "Pigeons 是城市广场中的群鸽起飞：人物稳定，翅膀像彩纸充满空气，随后鸟群落定。"
+    },
+    "viral-looks/superstar": {
+      "description": "Superstar 用美容主光、眼神光、暗示的闪光墙或人群，以及富贵感服装，表现已被公众注视的明星。"
+    },
+    "viral-looks/pearl-earring": {
+      "description": "Pearl Earring 借用荷兰室内肖像的照明与色彩：单一北窗、深土色背景、绘画般皮肤和珠宝上的小高光。"
+    },
+    "viral-looks/lsd": {
+      "description": "LSD 风格以光线拖影、轻微重影、过饱和光源和缓慢起伏的墙壁表现感知失稳，而非描绘药物使用或简单的彩虹滤镜。"
+    },
+    "viral-looks/blue-depth": {
+      "description": "Blue Depth 让远近层次呈不同青蓝程度，距离越远蓝色越深，适合水下、夜间玻璃或浓厚空气。"
+    },
+    "viral-looks/knights-diary": {
+      "description": "Knight's Diary 将金箔般的高光、铁的重量、衣物上的泥与疲惫的人脸组合成一页仍有生命的中世纪手抄本。"
+    },
+    "viral-looks/2000s-paparazzi": {
+      "description": "2000s Paparazzi 模拟便携数码相机机顶闪光：偏绿白平衡、硬墙影、人行道眩光及尚未摆姿势的脸。"
+    },
+    "viral-looks/dolphin-ride": {
+      "description": "Dolphin Ride 以纪实镜头认真表现一个人骑着海豚穿越明亮海水的不可能旅行；仅在海豚旁游泳不算。"
+    },
+    "viral-looks/multiverse": {
+      "description": "Multiverse 将同一人物的多个版本放在不同房间、色调和服装中并行呈现；身份保持一致，各世界必须可区分。"
+    },
+    "viral-looks/skatedog": {
+      "description": "Skatedog 以贴近地面的广角镜头、前景沥青和参与街头运动的人或动物制造认真演出的笑点；站立高度会失去效果。"
+    },
+    "viral-looks/sketch": {
+      "description": "Sketch 是绘画之前的纸上线条：探索性的轮廓、阴影中的排线和高光处保留的纸白。画面应保持未完成感，而非干净的矢量肖像。"
+    },
+    "viral-looks/monet-muse": {
+      "description": "Monet Muse 将摄影场景融入破碎色块：花园点笔、水面笔触和观者眼中的视觉混色。光线是主体，简单失焦无法替代笔触。"
+    },
+    "viral-looks/akrill": {
+      "description": "Akrill 即丙烯颜料风格，把颜料呈现为覆盖世界的塑性质感：厚重笔触、海报般边缘、高饱和度，以及仿佛仍湿润的颜料。颜色附着在表面；如果颜色渗入材质，就更像淡彩。"
+    },
+    "viral-looks/magazine": {
+      "description": "Magazine 是设计感肖像：时尚布光、缩略图中仍清晰的服装，以及为不实际生成的刊头预留空间。重点是版面布局，虚构标题通常会生成乱码。"
+    },
+    "viral-looks/lost-in-a-book": {
+      "description": "Lost in a Book 将打开的书作为通往另一世界的门：前景纸页、装订处的门槛、从页面溢出的插画或天气，以及凝视或坠入的读者。"
+    },
+    "viral-looks/penguin-ride": {
+      "description": "Penguin Ride 认真表现人物骑着企鹅穿越冰雪、泥泞或不合时宜的城市：坐骑本身是笑点，企鹅仅站在旁边不算。"
+    },
+    "viral-looks/3d-render": {
+      "description": "3D Render 将人物呈现为计算产品可视化：干净全局光照、略显完美的着色皮肤、无缝背景与干净接触阴影。"
+    },
+    "viral-looks/action-figure": {
+      "description": "Action Figure 将人物变成商品玩具：塑料关节、涂装服装、吸塑包装式棚拍光和明确玩具尺度。"
+    },
+    "viral-looks/orbital-presence": {
+      "description": "Orbital Presence 将小小的人体悬在行星之上：真空、未经过滤的强烈太阳、深黑与清晰的行星弧线；人物像一颗卫星。"
+    },
+    "viral-looks/acid": {
+      "description": "Acid 是受损底片般的视觉风格：烧灼的色彩、融化边缘、偏移的银色和长时间暴晒的染料。节庆彩虹 LUT 并不能体现损坏。"
+    },
+    "viral-looks/noir": {
+      "description": "Noir 预设用湿街道、百叶窗遮光和有动机的硬光塑造犯罪感：深黑阴影中脸部一半消失。"
+    },
+    "viral-looks/race-track": {
+      "description": "Race Track 以椭圆赛道、彩色路肩、防护网和看台表现速度的封闭循环，而非普通公路上的汽车。"
+    },
+    "viral-looks/flash-comic": {
+      "description": "Flash Comic 将漫画墨线与闪光结合：墨线边缘、半色调网点和强烈白色闪光，仿佛漫画格突然爆发。只有安静的漫画墨线而没有闪光，则是另一种相近风格。"
+    },
+    "viral-looks/paper": {
+      "description": "Paper 风格将整个世界呈现为纸浆：撕裂的纸张、可见纤维，以及像页面剪纸般的人物。沿规则折线形成雕塑则属于 Origami。"
+    },
+    "viral-looks/random-glow": {
+      "description": "Random Glow 使用没有明确光源的光球与模拟漏光，让画面仿佛被游移的灯光萦绕；均匀的柔光并非这种效果。"
+    },
+    "viral-looks/toxic": {
+      "description": "有毒视觉风格将空气呈现为污染物：病态的绿色、黄色雾霭以及逆光可见的烟气。空气本身就是危险；没有颗粒的青绿色调色并不能表现毒气。"
+    },
+    "viral-looks/broken-mirror": {
+      "description": "Broken Mirror 通过破裂镜面将同一人物分割成多个碎片，每片反射略有不同的角度或时间。只在完整面孔上叠加裂纹并不够。"
+    },
+    "viral-looks/hand-paint": {
+      "description": "Hand Paint 在真实感画面上覆盖湿润笔触，让画家手腕或刚完成的笔触仍能被感知。Canvas 是完成的油画，此风格强调绘画过程。"
+    },
+    "viral-looks/lava": {
+      "description": "Lava 风格以熔岩发光：黑色硬壳、橙色裂口、自下而上的热光和空气中的热浪。普通街道加橙色调色并不具备地质质感。"
+    },
+    "viral-looks/marble": {
+      "description": "Marble 风格让石头像肌肤：带纹理的白色石材、冷光泽，以及仿佛仍在呼吸的雕像。没有石纹的苍白皮肤并不能体现矿物质感。"
+    },
+    "viral-looks/modern": {
+      "description": "Modern 将现代建筑作为主体：玻璃平面、设计过的留白及其中渺小的人物，强调空间设计而非时尚服饰。"
+    },
+    "viral-looks/puffin-ride": {
+      "description": "Puffin Ride 认真表现人物骑海鹦穿越悬崖与浪花：橙色喙清晰可见，能飞的海鸟是交通工具，而非背景中的同伴。"
+    },
+    "viral-looks/origami": {
+      "description": "Origami 风格把纸表现为遵循折痕的雕塑：清晰折线、平面色块，人物或城市化为折面。只有撕裂纸浆而没有折面，不属于这种风格。"
+    },
+    "viral-looks/two-color": {
+      "description": "Two Color 以两种色相或单色加一个重点色构成画面，采用印刷般严格的配色规则。"
+    },
+    "viral-looks/ultraviolet": {
+      "description": "Ultraviolet 以黑光灯产生荧光：白色衣物和牙齿强烈发亮，色彩由紫外光源决定，不是日光上叠紫色滤镜。"
+    }
+  }
+}

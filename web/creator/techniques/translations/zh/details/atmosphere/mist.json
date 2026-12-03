@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/mist",
+  "sourceHtmlSha256": "01e4a4bb6e443030df6e82325c76cb0c81ef30ea5487b2a6874104b90d69d9dc",
+  "description": "Mist 是比 Fog 更薄的悬浮水滴：浅色空气形成层次，但仍能看清下一层空间。它像清晨或山间的呼吸，而非浓雾墙。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "山脊像逐渐变浅的副本叠在一起：马可辨，第二层山脊可见，第三层更浅。"
+        },
+        {
+          "index": 1,
+          "text": "比 Fog 更柔和的神秘感，偏抒情。"
+        },
+        {
+          "index": 2,
+          "text": "适合黎明、河谷、寒冷高处或应发亮而非消失的庭院；杀手两米外出现且身后庭院完全消失，应选 Fog。"
+        },
+        {
+          "index": 3,
+          "text": "如果只有遥远沙漠变浅，应选 Atmospheric Haze；完全看不到主体则雾太浓。"
+        },
+        {
+          "index": 4,
+          "text": "每一层都同样锐利就没有薄雾。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用少量水滴或真实逆温层，逆光让各层分离，形成短至中距离的大气透视。"
+        },
+        {
+          "index": 1,
+          "text": "保留近处主体反差，让远处层次变亮、饱和度下降。提示词：light mist around [Subject], softer than fog, morning or mountain breath, layers of pale air."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合黎明追猎、山口或潮湿花园；不要做成恐怖浓雾。除非寒冷早晨窗户开着，否则不要充满室内。"
+        },
+        {
+          "index": 1,
+          "text": "室内可见体积通常更接近 Smoke 或人造薄霾。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fog 隐藏；Atmospheric Haze 是长距离散射，通常不会使近处皮肤潮湿。"
+        },
+        {
+          "index": 1,
+          "text": "Smoke 有源头，Rain 会下落。"
+        },
+        {
+          "index": 2,
+          "text": "Mist 悬浮成层，在工作距离内仍可透视。"
+        },
+        {
+          "index": 3,
+          "text": "Fog\n隐藏空间，延迟揭示。"
+        },
+        {
+          "index": 4,
+          "text": "Atmospheric Haze\n展示公里级距离。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fog"
+        },
+        {
+          "index": 1,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《荒野猎人》用清晨和山间湿气在人物周围形成浅色层次；《大红灯笼高高挂》让庭院空气乳白但不抹去建筑。"
+        },
+        {
+          "index": 1,
+          "text": "使用层叠的呼吸感，而非全白。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Fog 太浓，或 Atmospheric Haze 只让地平线变浅：人物消失，或只有天际线变浅而中景仍锐利。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：保持主体可辨，叠两三层浅色空间，用逆光照亮湿气。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Mist 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "轻薄水滴悬浮使空气分层，但不会抹去主体；比清澈空气浓，比 Fog 薄。"
+        },
+        {
+          "index": 2,
+          "text": "Mist 与 Fog 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Fog 在短距离压缩纵深、延迟人物出现；Mist 保留近景并叠加浅色层次。一个像墙，一个像呼吸。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Mist？"
+        },
+        {
+          "index": 5,
+          "text": "适合清晨、山地和人物尺度的抒情远景；需要完全隐藏空间制造惊吓时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Mist 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求层叠浅色空气和可辨主体。例如：light mist around [Subject], softer than fog, morning or mountain breath. 指定逆光，禁止全白。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Mist 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Fog"
+    },
+    {
+      "index": 2,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Mist"
+    }
+  ]
+}

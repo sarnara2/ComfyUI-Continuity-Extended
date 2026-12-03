@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/canvas",
+  "sourceHtmlSha256": "e1cc8b80bfe1a975e827a6944b3e7477560b7b154dcec8bf7cd2ba8aa17389d6",
+  "description": "実写の人物の構造を保ちながら、筆跡、キャンバスの織り、明るい部分の厚い油絵具を見せる完成した油絵の表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手作りの肖像、クレジット、記憶に使います。人物を撮影する構図を保ち、その素材を絵具にします。筆の方向を見せるためカメラは通常固定します。"
+        },
+        {
+          "index": 1,
+          "text": "筆跡が見えなければ色処理だけです。未完成の線、点の色、塗っている途中の表現とは異なります。"
+        },
+        {
+          "index": 2,
+          "text": "それぞれSketch、Monet Muse、Hand Paintです。高級広告ならMagazineが適する場合もあります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の50〜85mmを固定し、北側の窓や大きな柔らかい光で画家のアトリエのように照らします。"
+        },
+        {
+          "index": 1,
+          "text": "筆跡、キャンバスの織り、明るい部分の厚い絵具、その下の写真の構造を指定します。プロンプト: Canvas treatment of [Subject], visible brush, oil tooth, a painting that still has a face."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手作りの肖像、クレジット、完成した絵のような記憶に。筆跡のない滑らかなフィルターにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Monet Museは色の点を目で混ぜ、Sketchは絵具の前で止まります。"
+        },
+        {
+          "index": 1,
+          "text": "Hand Paintは濡れた制作過程、Akrillは表面に乗るプラスチック風の絵具です。"
+        },
+        {
+          "index": 2,
+          "text": "Canvasは完成した油絵です。"
+        },
+        {
+          "index": 3,
+          "text": "Monet Muse\n光を主題にする。"
+        },
+        {
+          "index": 4,
+          "text": "Sketch\n絵具の前で止める。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古代と運命を示す。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Monet Muse"
+        },
+        {
+          "index": 1,
+          "alt": "Sketch"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Loving Vincentは油絵を映像全体の素材にしながら顔を見せます。The Mill and the Crossは絵画の空間を生きた群衆として再構成します。"
+        },
+        {
+          "index": 1,
+          "text": "絵具を表面の飾りでなく物質として扱います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "筆跡のない滑らかなプラスチック風の絵やSketchとの混合とは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "筆、キャンバスの織り、厚い明部、見える顔を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCanvasとは？"
+        },
+        {
+          "index": 1,
+          "text": "筆跡とキャンバスの織りを見せながら顔を保つ、油絵を素材とした写真風の画面です。"
+        },
+        {
+          "index": 2,
+          "text": "Monet Museとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Canvasは筆跡と織り、Monet Museは目の中で混ざる分割された色を重視します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "手作りの肖像、クレジット、記憶に。未完成の線や筆跡のない滑らかな処理には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Canvas treatment of [Subject], visible brush, oil tooth, a painting that still has a face. 肖像のレンズと窓の光、筆跡と織りを指定し目を残します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "油絵のキャンバスの例"
+    },
+    {
+      "index": 1,
+      "alt": "Monet Muse"
+    },
+    {
+      "index": 2,
+      "alt": "Sketch"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Canvas"
+    }
+  ]
+}

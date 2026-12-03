@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/light-flash",
+  "sourceHtmlSha256": "49bc8909527191672fb3657a9d45f17344367c07740b79c631fec3c1eb3941de",
+  "description": "電球、爆発、記憶などで数フレーム画面が白または白に近く飛び、その後戻る時間的な効果です。頂点にカットを隠すこともあります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "数フレーム画像が消え、電球、銃口、写真、衝撃による露出の破綻だけになります。"
+        },
+        {
+          "index": 1,
+          "text": "次の画像、または同じ部屋が戻ります。閃光は傷であり継ぎ目です。"
+        },
+        {
+          "index": 2,
+          "text": "記憶の痛み、爆発、群衆の中のカメラ、意識の飛びなど、カットに衝撃を与えたい場面に。白が編集になります。"
+        },
+        {
+          "index": 3,
+          "text": "画面に残る太陽のゴーストや、白飛びのない暗い画面同士の急なカットとは異なります。光源に追従して残るのはフレアです。"
+        },
+        {
+          "index": 4,
+          "text": "白飛びなしの場面転換はSmash Cutです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ストロボや銃口などを白飛びさせるか、カット時に白い画面を作ります。復帰時に霞を残すこともできます。"
+        },
+        {
+          "index": 1,
+          "text": "写真家のフラッシュや日光への戸口も使えます。プロンプト: frame going to white then returning, bulb or explosion or memory sting, not a persistent source-linked flare."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "強い閃光で顔が白飛びし、次の記憶へ戻ります。白が消えた後に装飾の筋をレンズ上に残しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Smash Cutは白飛びを必須としない急な編集です。Light Flashはそのカットを隠せる白い露出です。"
+        },
+        {
+          "index": 1,
+          "text": "Lens Flareは光源がある間続く散乱です。Fade In / Fade Outはゆっくりした章の区切りです。"
+        },
+        {
+          "index": 2,
+          "text": "閃光は速く、Irisは円形に閉じます。"
+        },
+        {
+          "index": 3,
+          "text": "Irisは画面全体を白飛びさせません。"
+        },
+        {
+          "index": 4,
+          "text": "Smash Cut\n次の映像で衝撃を与える。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        },
+        {
+          "index": 6,
+          "text": "Anamorphic Flare\n夜の灯りがレンズに筋を描く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Smash Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mementoはポラロイドと現在の間の記憶に白い閃光を使います。Saving Private Ryanは銃口の光で戦闘の衝撃を与えます。"
+        },
+        {
+          "index": 1,
+          "text": "Raging Bullのリングのカメラフラッシュも同じ白飛びの例です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "持続するフレアや露出変化のないSmash Cutとは異なります。白くならない虹の筋や、細部が残るカットは違います。"
+        },
+        {
+          "index": 1,
+          "text": "数フレーム白または白近くに飛ばし、戻します。必要なら頂点にカットを隠します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のLight Flashとは？"
+        },
+        {
+          "index": 1,
+          "text": "一瞬画像を白く飛ばして戻す、衝撃またはカットのための露出変化です。"
+        },
+        {
+          "index": 2,
+          "text": "Lens Flareとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Lens Flareは光源に伴い持続するレンズ内の散乱、Light Flashは画面全体を一瞬白くする時間的な変化です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "記憶、爆発、写真のフラッシュなど、カットや衝撃を光で表す場合に。静かな場面の飾りにはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "動画では白飛びして戻る動きと電球、銃口、記憶などの原因を指定します。静止画では頂点または復帰時を見せます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "閃光の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Smash Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Light Flash"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/timelapse-human",
+  "sourceHtmlSha256": "f2573a99ac45b72c30cddc460155c058c2b63df656be5949147ca8ac268bb911",
+  "description": "Timelapse Human 让一人近乎静止于正常时间，而人群经间隔采样化为快速烟流；孤立来自两种时钟的差异。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主体等待、决定或悲伤时维持正常节奏，城市却经历数小时，通勤者变成流动。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机通常固定，主体可有轻微摇动，使速率对比可读。"
+        },
+        {
+          "index": 2,
+          "text": "主体以正常速度走过延时人群会改变这一约定；世界冻结而主体行走是 Frozen in Motion，天气为主体是 Timelapse Landscape。"
+        },
+        {
+          "index": 3,
+          "text": "《黑客帝国》大厅常被误归此处；它是围绕压缩瞬间旋转的 Bullet Time。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "锁定主体位置和摄影机；以长间隔采样路人，或把静止表演合成在人群延时上。"
+        },
+        {
+          "index": 1,
+          "text": "除非故事需要，主体影子不应经历完整一天的移动。提示词：Timelapse human of [Subject] frozen in a rushing crowd, people as smoke, one still will."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人停留在车站或广场，而人群化为烟流时使用；需要此人在冻结城市行走时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "这是对固定主角周围群演使用 Time-Lapse；Frozen in Motion 则冻结人群，让主体或摄影机移动。"
+        },
+        {
+          "index": 1,
+          "text": "Bullet Time 环绕近乎冻结的事件；Timelapse Landscape 加速天气而非行人。"
+        },
+        {
+          "index": 2,
+          "text": "Fast Motion 也会加速主角。"
+        },
+        {
+          "index": 3,
+          "text": "Time-Lapse\n展示天气、建造或夜变晨。"
+        },
+        {
+          "index": 4,
+          "text": "Frozen in Motion\n停止世界，保持姿势。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Frozen in Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《失衡生活》把人群变成系统；快速人群中静止人物的配方常见于广告和音乐视频。"
+        },
+        {
+          "index": 1,
+          "text": "《黑客帝国》大厅静止画面常被错误引用，实际属于 Bullet Time。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Frozen in Motion 或 Bullet Time：群演停止而主角行走，或摄影机环绕悬浮弹壳。"
+        },
+        {
+          "index": 1,
+          "text": "主体停留、人群加速、摄影机固定，路人像烟。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Timelapse Human 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一人近乎静止，而间隔采样的人群在周围快速流动，以时钟差表现孤立。"
+        },
+        {
+          "index": 2,
+          "text": "Timelapse Human 与 Frozen in Motion 的区别"
+        },
+        {
+          "index": 3,
+          "text": "前者让世界在人周围加速；后者停止世界，让选定人物或摄影机继续移动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Timelapse Human？"
+        },
+        {
+          "index": 5,
+          "text": "一人在车站、大厅或街道中停留，而人群变成流动时。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Timelapse Human 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 crowds time-lapsing around a still [Subject], people as smoke, camera locked；避免冻结人群中行走的主角及 Bullet Time 环绕。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Timelapse Human 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Frozen in Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Timelapse Human"
+    }
+  ]
+}

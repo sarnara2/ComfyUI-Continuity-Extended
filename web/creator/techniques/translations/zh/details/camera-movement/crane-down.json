@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/crane-down",
+  "sourceHtmlSha256": "6886a48d9142915d44d8d7d49ec24a74dc59bff01b370c957aeab67a023a7517",
+  "description": "Crane Down 使用摇臂让摄影机从高处全景实体下降到人物尺度；镜头占据新的高度，空间从地图收拢到面孔。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "无需重置注意力，从俯瞰视角抵达人物；一条路径可将全景变成亲密相遇。"
+        },
+        {
+          "index": 1,
+          "text": "某些著名下降镜头会从摇臂交接到地面支撑并继续行走；只需固定屋顶向下看或切镜更清楚时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "不要假设所有看似连续的下降都没有接缝。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "规划高处构图与人物终点；摇臂下降时常同时前进，遥控云台保持主体构图。"
+        },
+        {
+          "index": 1,
+          "text": "若交接支撑，需匹配方向、速度、高度和水平线。提示词：crane down from a high wide view into a closer frame, map collapsing to face."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合从俯瞰视角抵达人物，例如从满谷帐篷降至一名背包志愿者。"
+        },
+        {
+          "index": 1,
+          "text": "下降途中不要漫无目的地巡视。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Up 离开人物走向地图；Tilt Down 只在固定高度俯仰。"
+        },
+        {
+          "index": 1,
+          "text": "Pedestal Down 沿立柱降低摄影机、俯仰不变且几乎无摇臂运动；Aerial Push In 从更高的直升机或无人机高度开始。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Up\n结束场景、揭示城市或让人物融入风景。"
+        },
+        {
+          "index": 3,
+          "text": "Tilt Down\n先建立上方尺度再落到人物或物件。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Up"
+        },
+        {
+          "index": 2,
+          "alt": "Tilt Down"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《光荣之路》从移民营地的摇臂下降后继续地面行走；《超时空接触》的 VLA 镜头下降并随艾莉走向建筑。"
+        },
+        {
+          "index": 1,
+          "text": "《我是古巴》以非凡的连续感穿越空间；《闪灵》和《木兰花》也用下降摇臂抵达人物。"
+        },
+        {
+          "index": 2,
+          "text": "断言某镜头只用一套设备前，应先确认是否有接缝。"
+        },
+        {
+          "index": 3,
+          "text": "《光荣之路》（1976）\n移民营地镜头从摇臂下降后继续地面移动。"
+        },
+        {
+          "index": 4,
+          "text": "《超时空接触》（1997）\nVLA 镜头下降并随艾莉走向建筑。"
+        },
+        {
+          "index": 5,
+          "text": "《我是古巴》（1964）\n酒店和葬礼段落以连续感穿越空间。"
+        },
+        {
+          "index": 6,
+          "text": "《美人计》（1946）\n派对镜头从房间的社交尺度下降至艾丽西亚手中的钥匙。"
+        },
+        {
+          "index": 7,
+          "text": "《超时空接触》（1997）\nVLA 运动下降并接上艾莉行走。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bound for Glory 1976"
+        },
+        {
+          "index": 1,
+          "alt": "Contact 1997"
+        },
+        {
+          "index": 2,
+          "alt": "I Am Cuba 1964"
+        },
+        {
+          "index": 3,
+          "alt": "Notorious 1946"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Tilt Down 或航拍切特写：镜头点头却高度不变，或尺度突然跳变。"
+        },
+        {
+          "index": 1,
+          "text": "让机位连续下降、匹配水平线，并清楚抵达人物尺度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Crane Down 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机沿摇臂从高视角实体下降，进入更近的人物尺度构图。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Down 与 Tilt Down 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Tilt Down 从固定高度向下看；Crane Down 改变摄影机高度，实际抵达人物。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Crane Down？"
+        },
+        {
+          "index": 5,
+          "text": "希望不切镜地将全景变成相遇时；只需看一眼地面不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Crane Down 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 crane down from a high wide view into a closer frame on [Subject], continuous descent, no cut to aerial，并指定终点景别。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Crane Down 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Up"
+    },
+    {
+      "index": 5,
+      "alt": "Tilt Down"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Bound for Glory 1976"
+    },
+    {
+      "index": 10,
+      "alt": "Contact 1997"
+    },
+    {
+      "index": 11,
+      "alt": "I Am Cuba 1964"
+    },
+    {
+      "index": 12,
+      "alt": "Notorious 1946"
+    },
+    {
+      "index": 13,
+      "alt": "Crane Down"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/warm-amber",
+  "sourceHtmlSha256": "a6c2f928f96122a59e8999165906ececf21a787816b8d738eb7a18df9f0ee471",
+  "description": "Warm Amber 将中间调和高光偏向钨丝灯蜂蜜色、蜡烛和实景灯光晕，使中间调带来安全、家庭或怀旧感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "室内变成蜂蜜色，皮肤接受灯光颜色。"
+        },
+        {
+          "index": 1,
+          "text": "窗户可相对偏冷，但房间整体像邀请；记忆中的晚餐、童话酒店与家庭炉火都传达留下来的感觉。"
+        },
+        {
+          "index": 2,
+          "text": "过去应像调色印片时不适合；那是色度大多消失的棕金 Sepia。"
+        },
+        {
+          "index": 3,
+          "text": "需要真实表现 3200K 室内与 5600K 窗户的关系时应选 Tungsten Balance，而非只有蜂蜜 LUT。Golden Hour 是真实低太阳时段，不是同义词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "中间调偏向约 2800K 至 4000K 的暖色，可能时让实景灯和蜡烛承担主光。"
+        },
+        {
+          "index": 1,
+          "text": "除非需要过曝，否则不要让白色削成纸白；皮肤应有血色而非黄疸，钨丝灯偏病态时去除绿色。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Warm amber grade on [Subject], tungsten honey, candle and practical glow, safety or nostalgia in the mids."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合家、记忆或邀请，如夜间厨房或欢迎人的酒店走廊；不要当成 Sepia，也不要给应无情的犯罪现场加蜂蜜色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Sepia 是棕金调色灰阶而非完整彩色；Golden Hour 是一天中的时刻。"
+        },
+        {
+          "index": 1,
+          "text": "Tungsten Balance 是约 3200K 的摄影机白平衡，可让窗户变蓝；Teal and Orange 保暖皮肤并冷却世界。"
+        },
+        {
+          "index": 2,
+          "text": "Candlelight 是光源；Warm Amber 是整体调色。"
+        },
+        {
+          "index": 3,
+          "text": "Golden Hour\n短暂的真实光线。"
+        },
+        {
+          "index": 4,
+          "text": "Candlelight\n年代夜景或仪式。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Golden Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Candlelight"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《天使爱美丽》让室内保留邀请人的暖实景灯色彩，使巴黎像炉火；《布达佩斯大饭店》以设计过的暖色及粉彩邀请观众。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴中间调的待客感，不复制大厅。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Sepia 或 Teal and Orange：没有真实色相，或只有脸暖而街道为青色。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：整体偏琥珀、灯像炉火、服装和墙壁仍保留颜色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Warm Amber 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "整体暖色调色：中间调带钨丝灯蜂蜜色、蜡烛与实景灯光晕；世界显得温暖、家庭化或像记忆，仍有色相。"
+        },
+        {
+          "index": 2,
+          "text": "Warm Amber 与 Sepia 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Warm Amber 是偏蜂蜜色的彩色图像；Sepia 用棕金色替代灰阶，现代色度大多消失。一个像待客，另一个像过去的印片。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Warm Amber？"
+        },
+        {
+          "index": 5,
+          "text": "适合家庭、记忆或邀请；无情世界、调色印片式回忆和青橙互补夜景不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Warm Amber 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Warm amber grade on [Subject], tungsten honey, candle and practical glow, safety or nostalgia in the mids. 禁止 Sepia 调色和青色互补墙。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Warm Amber 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Golden Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Candlelight"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Warm Amber"
+    }
+  ]
+}

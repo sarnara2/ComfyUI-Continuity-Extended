@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/centered-composition",
+  "sourceHtmlSha256": "4374620ab43c70d676f6477ae9b2d22d5a94cdc2a6a57a8fbc8a80d3978718cd",
+  "description": "Centered Composition 将主导主体放在中央垂直轴上或附近，并围绕该轴组织其余画面，使画面像正面静态场景：主体是祭坛而非偶然站位。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "控制、仪式、喜剧和命运都适合此图表；人物不向三分区借空间。"
+        },
+        {
+          "index": 1,
+          "text": "房间服从人物或假装如此，建筑预先决定谁拥有空间。"
+        },
+        {
+          "index": 2,
+          "text": "偷听、追逐及大多数需要望向画外的对话不适合；两侧生活杂乱不等时，只是居中的头处于偏置画面。"
+        },
+        {
+          "index": 3,
+          "text": "Wes Anderson 让这种语言出名，因此更要准确：形式感是工具。"
+        },
+        {
+          "index": 4,
+          "text": "粉彩行李不是。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机对正后墙，匹配左右视觉体量，或让有意的不匹配成为唯一笑点。"
+        },
+        {
+          "index": 1,
+          "text": "镜头位于布景中心线，不要只靠随意手持近似；27 至 40 毫米可展示房间的服从。"
+        },
+        {
+          "index": 2,
+          "text": "更长焦会裁掉周围排列，只剩 Central Framing。提示词：Dead-center composition of [Subject], bilateral symmetry or frontal tableau, Wes Anderson formality, the subject as altar."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合仪式登场、权力办公桌、玩偶屋喜剧或显得被设计好的命运；追逐或应像偷听到的低语不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Central Framing 只要求身体在中心；Centered Composition 要求整个画面围绕轴线组织。"
+        },
+        {
+          "index": 1,
+          "text": "Symmetry 更进一步要求左右镜像；人物可以居中但房间不对称。"
+        },
+        {
+          "index": 2,
+          "text": "One-Point Perspective 在同一轴线上增加消失点，像隧道而非平面祭坛；Tableau 将排列保持在时间中。"
+        },
+        {
+          "index": 3,
+          "text": "Symmetry\n世界经过设计，或假装如此。"
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n命运有一个消失点。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n动态平衡的基准，可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 1,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《布达佩斯大饭店》把酒店室内构成正面祭坛；《月升王国》让帐篷、教堂和孩子成为布置好的图表。"
+        },
+        {
+          "index": 1,
+          "text": "轴线越干净，人物的小偏离越明显；借鉴构图，不套用布景服装。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是未构图房间里只有头居中：脸像靶心，一侧植物、另一侧门。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：摄影机对正、匹配体量；或改用 Central Framing，坦然保留杂乱。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Centered Composition 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "主导主体位于中央轴线，其余画面围绕轴线组织，形成正面静态场景；剩余空间不属于望向画外的视线。"
+        },
+        {
+          "index": 2,
+          "text": "Centered Composition 与 Symmetry 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Centered Composition 让主体位于轴线；Symmetry 要求两侧体量镜像。不对称办公室里的居中桌子可居中但不对称；无人居中的镜像走廊可对称但没有居中主角。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Centered Composition？"
+        },
+        {
+          "index": 5,
+          "text": "适合控制、仪式、喜剧或命运，如房间服从人物；角色应穿行寻找或躲在他人构图中时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Centered Composition 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求轴线和房间。例如：Dead-center composition of [Subject], bilateral symmetry or frontal tableau, Wes Anderson formality, the subject as altar. 写明摄影机对正后墙；只写居中面孔会得到肖像裁切。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Centered Composition 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 4,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "Centered Composition"
+    }
+  ]
+}

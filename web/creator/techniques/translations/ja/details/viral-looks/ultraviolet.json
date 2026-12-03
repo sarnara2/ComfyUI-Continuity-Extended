@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/ultraviolet",
+  "sourceHtmlSha256": "9d900684cea4952ef7ecb876b6ee9376c909e717934021b6fe513addea637acf",
+  "description": "Ultravioletはブラックライトの映像です。UVランプが白を強く発光させ、その光の下だけの色を作ります。昼光に紫のLUTをかけてもブラックライトにはなりません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "クラブ、科学捜査、ポスターのような夢に。歯や綿が放射状に光り、周囲は暗闇へ沈みます。Glamは美しい顔のためのキーライトです。"
+        },
+        {
+          "index": 1,
+          "text": "Neon Practicalsは看板として見える色付きの管。UVはランプの効果そのものが色彩になります。"
+        },
+        {
+          "index": 2,
+          "text": "昼の屋外に紫を重ねただけ、または綿と歯が普通のままでは不適切です。白が強く光らなければUVランプではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の高さ、35mm、固定カメラ。ブラックライトを画面内に置くか、唯一のキーライトとして存在を示唆します。"
+        },
+        {
+          "index": 1,
+          "text": "蛍光する白、鮮やかな紫、光る歯と綿を持つ顔。周囲は暗く落とします。"
+        },
+        {
+          "index": 2,
+          "text": "ネオン看板の文字を避けます。例: Ultraviolet light on [Subject], black-light cinema, whites that scream, colors that only exist under that lamp."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "クラブ、科学捜査、ポスター風の夢に。昼光への紫の着色で代用しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Glamは美顔用キーライトとキャッチライト。Neon Practicalsは目に見える色付きの管です。"
+        },
+        {
+          "index": 1,
+          "text": "Ultravioletはブラックライトによる蛍光が画像の中心。綿が光らなければUVではなく紫の色調です。"
+        },
+        {
+          "index": 2,
+          "text": "Glam\n顔の美しさを際立たせます。"
+        },
+        {
+          "index": 3,
+          "text": "Neon Practicals\n街そのものを照明にします。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Glam"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "クラブ映画やブラックライトを使う捜査写真では、ランプ自体が表現の主役です。『スプリング・ブレイカーズ』に近いパーティーの暗部も、ランプを指定すれば蛍光を共有できます。"
+        },
+        {
+          "index": 1,
+          "text": "紫のLUTや作品のコピーではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "紫のLUTやNeon Practicalsの看板に寄ること。歯と綿が普通のままなのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "ブラックライト、蛍光する白、人物の周りの暗闇を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のUltravioletとは？"
+        },
+        {
+          "index": 1,
+          "text": "ブラックライトによって白が強く発光し、その光だけの色が現れる照明表現。昼光に紫をかけたものではありません。"
+        },
+        {
+          "index": 2,
+          "text": "UltravioletとNeon Practicalsの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Neonはセット内に見える色付きの管。Ultravioletはブラックライトの蛍光が色彩を作ります。読めるネオン文字ならNeon、暗闇で歯が光るならUVです。"
+        },
+        {
+          "index": 4,
+          "text": "Ultravioletを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "クラブ、科学捜査、ポスター風の夢に。昼間の屋外への紫着色には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "ブラックライトを指定し Ultraviolet light on [Subject], black-light cinema, whites that scream, colors that only exist under that lamp. と書きます。綿と歯を発光させ、昼光の紫LUTを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "UV照明の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Glam"
+    },
+    {
+      "index": 4,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 5,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 6,
+      "alt": "紫外線照明"
+    }
+  ]
+}

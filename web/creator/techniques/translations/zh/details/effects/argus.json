@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/argus",
+  "sourceHtmlSha256": "0b08056e7086a90747a183f6c12c7451d315f1c7fe9b67cc6b143107d9167f4a",
+  "description": "Argus 以许多眼睛或视点填满画面：身体上额外瞳孔、观察网络或满是眼睛的生物与城市。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "监视成为解剖结构，墙上布满摄像机。"
+        },
+        {
+          "index": 1,
+          "text": "神祇全身都是虹膜；适合将偏执、神性或网络表现为过量观看。"
+        },
+        {
+          "index": 2,
+          "text": "普通单人肖像或整齐的双画面分割不适合；同一人物重复为克隆体属于 Duplication。"
+        },
+        {
+          "index": 3,
+          "text": "画面分成面板是 Split Screen；镜面重复图像碎片是 Kaleidoscope。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "数清眼睛，将它们作为物件放在皮肤、墙壁上，或围绕静止中心组成视点群。"
+        },
+        {
+          "index": 1,
+          "text": "保留可辨主体作为中心；若是器官，每个虹膜可有细小眼神光。"
+        },
+        {
+          "index": 2,
+          "text": "若是摄像机，为每个镜头提供小型实景灯，不要融化成噪声。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Argus image of the subject: many eyes, many viewpoints, a creature or a city of looking."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合偏执、神祇或凝视的网络；只需正常一双眼的肖像不应增加瞳孔。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Duplication 复制人物；Argus 增加观看，不一定复制整个身体。"
+        },
+        {
+          "index": 1,
+          "text": "Split Screen 将动作分成面板；Argus 可以是一幅布满眼睛的构图。"
+        },
+        {
+          "index": 2,
+          "text": "Kaleidoscope 镜像碎片，此处重点是眼睛。"
+        },
+        {
+          "index": 3,
+          "text": "Duplication\n一人不止一个自我。"
+        },
+        {
+          "index": 4,
+          "text": "Split Screen\n两个房间，同一时刻。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Duplication"
+        },
+        {
+          "index": 2,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《奇异博士》的万花筒影像将观看导向过多角度；《珍爱泉源》扩展了幻视。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴群体凝视的语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是脸上眩光或 Split Screen：没有额外眼睛作为物件，或只有整齐的双画面。"
+        },
+        {
+          "index": 1,
+          "text": "使用可数的瞳孔或视点，并保留中心。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Argus 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "许多眼睛与视点构成生物或城市般的观看群体，观看本身成为主体。"
+        },
+        {
+          "index": 2,
+          "text": "Argus 与 Duplication 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Duplication 复制人物；Argus 增加眼睛或视点，可以仍只有一个身体。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Argus？"
+        },
+        {
+          "index": 5,
+          "text": "表现偏执、神祇或监视网络时；普通肖像和只需两面板动作时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Argus 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Argus image of [Subject], many eyes, many viewpoints，指定数量并保留中心；眼睛应是物体而非眩光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Argus 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Duplication"
+    },
+    {
+      "index": 5,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Argus"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/selfie-twin",
+  "sourceHtmlSha256": "02940e310a16a3cd39e5e13904a474ce3c714f2b3f3641ec62e4ab73492cee02",
+  "description": "Selfie Twin 在手臂距离的手机广角自拍画面里放入两张相同的脸，形成身份的双重观看。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物与自己合影，其中一个稍靠近镜头。"
+        },
+        {
+          "index": 1,
+          "text": "两者共享廉价小光源，适合身份笑点、无法摆脱自身影像的人或社交式分身。"
+        },
+        {
+          "index": 2,
+          "text": "房间中双胞胎的广景，或只有一人看向电影摄影机，不适合；同一演员在戏剧画面中出现两次属于 Duplication。"
+        },
+        {
+          "index": 3,
+          "text": "一人看向拍摄镜头属于 Fourth Wall。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用手机手臂距离广角，暗示或显示手臂，略有桶形畸变，两张脸充满近景；匹配相同身份。"
+        },
+        {
+          "index": 1,
+          "text": "服装可有意相同或不同；两人由同一个屏幕、窗户或机顶小光源照亮。"
+        },
+        {
+          "index": 2,
+          "text": "除非人群是笑点，否则不要额外添加；提示词：selfie twin of the subject: two of the same face in a phone-arm frame, identity as a double take."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合分身看起来像人物自己拍的合影；相似陌生人的双人镜头不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Duplication 在戏剧性覆盖中复制人物，常用分割遮罩；Selfie Twin 是手机自拍语法。"
+        },
+        {
+          "index": 1,
+          "text": "Fourth Wall 是一个身体看向镜头；此处镜头像手机，画面有两张相同的脸。"
+        },
+        {
+          "index": 2,
+          "text": "Duplication\n一人不止一个自我。"
+        },
+        {
+          "index": 3,
+          "text": "Fourth Wall\n他们知道观众在场。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Duplication"
+        },
+        {
+          "index": 2,
+          "alt": "Fourth Wall"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《天生一对》让一名演员扮演两角；《宿敌》将分身作为威胁。"
+        },
+        {
+          "index": 1,
+          "text": "这些是戏剧近亲，Selfie Twin 是同一身份问题的随手自拍版本。"
+        },
+        {
+          "index": 2,
+          "text": "借鉴语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是相似者 Two-Shot：两张脸不同，或使用长焦而缺少手机自拍感。"
+        },
+        {
+          "index": 1,
+          "text": "同一身份出现两次，手臂距离，广角近景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Selfie Twin 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在手臂距离的手机自拍画面中出现两张相同的脸，像轻便相机而非隐藏影棚摄影机。"
+        },
+        {
+          "index": 2,
+          "text": "Selfie Twin 与 Duplication 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Duplication 是戏剧画面中的广义分身；Selfie Twin 特指手机广角、相同脸和自拍姿势。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Selfie Twin？"
+        },
+        {
+          "index": 5,
+          "text": "身份笑点或人物与自己合影时；双胞胎广景或非手机画面不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Selfie Twin 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Selfie twin of [Subject], two of the same face in a phone-arm frame，匹配面孔，保持手机畸变和手臂距离。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Selfie Twin 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Duplication"
+    },
+    {
+      "index": 5,
+      "alt": "Fourth Wall"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Selfie Twin"
+    }
+  ]
+}

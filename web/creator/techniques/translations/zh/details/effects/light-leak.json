@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/light-leak",
+  "sourceHtmlSha256": "65afbf2c4ec9876c77ccf8ee6a5a539576a9d2670e1d9c8d2cee2a1f9cff1687",
+  "description": "Light Leak 是未通过拍摄镜头、从机身、片盒或片门缝隙进入乳剂或传感器的光；常从边缘或胶片路径刮痕处形成雾化，彩色负片上通常呈橙红色。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面边缘受伤：橙、红或白色光层侵蚀镜头本未看到的密度。"
+        },
+        {
+          "index": 1,
+          "text": "它像受损时间：Super 8 片盒、未固定部件或片盒门。画面中的灯并非原因。"
+        },
+        {
+          "index": 2,
+          "text": "适合记忆、意外或模拟故障，让机身成为故事一部分；漏光可强调剪切，也可污染整个镜头。"
+        },
+        {
+          "index": 3,
+          "text": "干净数字室内默认套怀旧调色时不适合；光层在中央并跟随画面中的太阳是 Lens Flare，不是漏光。"
+        },
+        {
+          "index": 4,
+          "text": "只有高光边缘发亮则是 Halation。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "物理方式包括片盒缝隙、松动部件或装片时曝光；雾化常从一侧边缘扩散，并可能随胶片前进而变化。"
+        },
+        {
+          "index": 1,
+          "text": "模拟时从边缘产生暖色加法光雾，可削波，且不依赖布景光源。提示词：analog leak from the frame edge, orange or red, emulsion wound, not a lens flare from a lamp."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如公寓肖像左侧出现橙色侵蚀，仿佛片盒故障，而窗户实景灯保持正常；不要把画面太阳中心的金色光层称为漏光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lens Flare 从镜头玻璃进入并产生光源鬼影；Light Leak 绕过镜头。"
+        },
+        {
+          "index": 1,
+          "text": "Halation 是已成像高光周围的光晕；Film Grain 是纹理而非雾化。"
+        },
+        {
+          "index": 2,
+          "text": "Light Flash 是整个画面随时间短暂过曝，常用于剪切；Light Leak 是空间污渍，通常从边缘开始。"
+        },
+        {
+          "index": 3,
+          "text": "Halation\n让高光像胶片般溢散，而非像视频般削波。"
+        },
+        {
+          "index": 4,
+          "text": "Film Grain\n让画面像冲洗所得而非渲染。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Halation"
+        },
+        {
+          "index": 2,
+          "alt": "Film Grain"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《春假》用漏光和过曝边缘等模拟损伤表现派对记忆；《超级八》（2011）将片盒损伤作为年代意外。"
+        },
+        {
+          "index": 1,
+          "text": "家庭 Super 8 日记提供边缘雾化的参考，而非画面中的灯。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Lens Flare 或 Halation：彩色光层跟随画中灯，或灯泡红环存在但边缘干净。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：让雾化从画面边缘的机身缝隙出现，独立于画内光源。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Light Leak 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "光不经过拍摄镜头而从机身缝隙等处照到胶片或传感器，使图像雾化，常从边缘开始。"
+        },
+        {
+          "index": 2,
+          "text": "Light Leak 与 Lens Flare 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Flare 是画内或近画面光源在镜头内部散射；Light Leak 完全绕过镜头。一个产生灯的鬼影，另一个污染乳剂。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Light Leak？"
+        },
+        {
+          "index": 5,
+          "text": "记忆或模拟意外应留下画面痕迹时使用；不要作为默认暖色滤镜，也不要在画中太阳才是真正原因时误称漏光。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Light Leak 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定从边缘产生的橙或红雾、乳剂损伤，以及与场景灯光无关；禁止随光源移动的条纹。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Light Leak 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Halation"
+    },
+    {
+      "index": 3,
+      "alt": "Film Grain"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Light Leak"
+    }
+  ]
+}

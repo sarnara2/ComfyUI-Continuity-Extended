@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/forced-perspective",
+  "sourceHtmlSha256": "75b37fe928a41bb83b4a395ef99dc9e18510e0214fd447eb4503b5a9e4a1abeb",
+  "description": "Forced Perspective 利用摄影机位置、主体距离和布景几何改变表观尺寸或距离；错觉仅从拍摄视点成立，身体、家具和视线必须一致。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小成人与正常体型主人同桌，桌子按两种尺度建造。"
+        },
+        {
+          "index": 1,
+          "text": "从一个固定镜头看他们共享一餐，偏离轴线便会暴露接缝。"
+        },
+        {
+          "index": 2,
+          "text": "照片看似普通，实际尺寸并不普通。"
+        },
+        {
+          "index": 3,
+          "text": "可不靠数字缩小而让霍比特人和人同框、成人在巨大童年厨房中显小，或将微缩城市与实拍前景对齐。"
+        },
+        {
+          "index": 4,
+          "text": "自由移动摄影机若无运动控制配合不适合；整个世界是模型属于 Diorama，倾斜焦平面造成玩具感属于 Tilt-Shift。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先选择观看位置，将应显小的演员放远，或应显大的演员放近，并按比例设置其接触的布景。"
+        },
+        {
+          "index": 1,
+          "text": "匹配视线和脚底接触，两个距离以同一空间照明。"
+        },
+        {
+          "index": 2,
+          "text": "固定摄影机或只沿保持对齐的路径移动。提示词：in-camera scale by placement, shared table or floor, coherent eyelines, not a digital resize."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小成人客人和正常主人同坐乡村桌、手脚接触按比例布景时使用；不要自由环绕两人。"
+        },
+        {
+          "index": 1,
+          "text": "新角度会破坏对齐。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Diorama 拍替代大世界的实体模型；Forced Perspective 常让真人位于不同距离。"
+        },
+        {
+          "index": 1,
+          "text": "Tilt-Shift 用薄焦平面让真实景观看似玩具；Deep Focus 常帮助两个尺度同时清晰。"
+        },
+        {
+          "index": 2,
+          "text": "Duplication 复制人物；Forced Perspective 构造尺寸关系。"
+        },
+        {
+          "index": 3,
+          "text": "Tilt-Shift\n让城市像模型，或以焦点切过人群。"
+        },
+        {
+          "index": 4,
+          "text": "Deep Focus\n让观众在整个房间寻找故事。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tilt-Shift"
+        },
+        {
+          "index": 2,
+          "alt": "Deep Focus"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《指环王：护戒使者》通过距离与按比例道具让人类和霍比特人同框；《暖暖内含光》让乔尔在放大的童年房间中显得像孩子。"
+        },
+        {
+          "index": 1,
+          "text": "这些是视点构造，而非需复制的画面。"
+        },
+        {
+          "index": 2,
+          "text": "《指环王：护戒使者》（2001）\n同一构图中人类与霍比特人的尺度关系。"
+        },
+        {
+          "index": 3,
+          "text": "《暖暖内含光》（2004）\n乔尔在放大的童年环境中呈儿童尺度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Tilt-Shift 微缩外观或数字缩放但接触阴影错误；脚悬空、视线不对、模糊暴露真实距离或摄影机自由环绕是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持轴线、按比例接触、匹配光线，并以足够景深支持两种尺度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Forced Perspective 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "利用距离、调度和布景尺度改变表观大小的视点技巧，通常只从拍摄机位成立。"
+        },
+        {
+          "index": 2,
+          "text": "Forced Perspective 与 Tilt-Shift 的区别"
+        },
+        {
+          "index": 3,
+          "text": "前者以几何摆位改变表观尺寸；后者倾斜焦平面使真实场景像玩具。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Forced Perspective？"
+        },
+        {
+          "index": 5,
+          "text": "两种尺度须在同一照片中共存且不使用数字缩小时；摄影机须离开设计轴线时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Forced Perspective 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定固定摄影机、两种尺度、共享家具或地面、匹配视线和接触阴影，避免自由运动及简单缩放。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Forced Perspective 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tilt-Shift"
+    },
+    {
+      "index": 5,
+      "alt": "Deep Focus"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Forced Perspective"
+    }
+  ]
+}

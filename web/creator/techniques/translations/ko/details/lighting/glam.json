@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/glam",
+  "sourceHtmlSha256": "886e90ae8511a4d7ea7e517bc8d4e571af34c593bf2a108337fa0636b9bb09ec",
+  "description": "글램 조명은 얼굴을 돋보이게 하는 큰 뷰티 주광, 눈의 캐치라이트와 피부의 약한 확산을 결합한다. 특정 코 그림자 하나가 아닌 광원 크기, 정면에 가까운 배치와 피부 표현의 조합이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "패션, 스타 또는 거울 앞의 가수처럼 모공은 부드러워지고 눈은 살아 있으며 얼굴이 화면의 중심이 된다. 주광은 크고 흔히 약간 높으며 양쪽 뺨이 사라지지 않을 만큼 필을 준다."
+        },
+        {
+          "index": 1,
+          "text": "거친 질감, 질병 또는 어두운 바의 거짓말쟁이에는 적합하지 않다. Glam은 기본적으로 Butterfly가 아니다. Butterfly는 코 아래 특정 그림자이며 Glam은 Loop나 거의 정면일 수도 있다."
+        },
+        {
+          "index": 2,
+          "text": "세트 전체가 밝지 않으면 High-Key가 아니다. 큰 측면 주광도 Soft일 수 있지만 글램이 아닐 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라 가까이 렌즈보다 약간 위에 큰 광원을 두고 눈구멍이 어두워지지 않도록 아래에 선택적인 반사광을 둔다. 빛은 부드럽다."
+        },
+        {
+          "index": 1,
+          "text": "색은 중립적이거나 약간 따뜻한 텅스텐·자연광을 쓰고 병든 녹색은 피한다. 세트가 어두우면 약한 헤어 라이트를 더한다."
+        },
+        {
+          "index": 2,
+          "text": "렌즈나 광원의 확산으로 반사를 부드럽게 만든다. 캐치라이트는 얼굴에 투사된 격자가 아닌 홍채 속 조명 반사여야 한다."
+        },
+        {
+          "index": 3,
+          "text": "[Subject]에 큰 소프트 뷰티 키, 눈 안의 캐치라이트와 피부의 약한 확산을 지정한다. 얼굴에 사각형이나 격자를 투사하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "스타 클로즈업, 뷰티 이미지 또는 관객이 매력을 느껴야 하는 로맨틱 주인공처럼 얼굴 자체가 중심일 때 사용한다. 시신, 복싱 상처나 자연스럽게 발견된 듯해야 하는 다큐 인터뷰에는 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Butterfly는 Glam에 자주 쓰이는 높은 정면의 특정 코 그림자다. Soft Light는 빛의 성질만 뜻한다."
+        },
+        {
+          "index": 1,
+          "text": "High-Key는 화면 대비이고 Eye Light는 캐치라이트에 한정된다."
+        },
+        {
+          "index": 2,
+          "text": "Three-Point Lighting도 큰 정면 주광이면 글래머가 될 수 있지만 Glam에 필요하지 않을 수 있는 역광을 포함한다. Naturalistic Ambient는 이런 설계를 숨긴다."
+        },
+        {
+          "index": 3,
+          "text": "Butterfly Lighting\n구조가 있는 뷰티 조명."
+        },
+        {
+          "index": 4,
+          "text": "Soft Light\n아름다움, 기억 또는 친절함."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Butterfly Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "A Star Is Born은 콘서트 클로즈업과 변신 장면에서 스타성이 중심일 때 큰 뷰티 주광을 쓴다. Carol이나 Phantom Thread 계열의 패션 영화도 큰 광원, 눈 반사와 제어된 피부를 쓰고 이야기가 거칠어지면 이를 거둔다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "작고 강한 Butterfly나 피부에 인쇄된 캐치라이트 격자가 될 수 있다. 날카로운 코 그림자, 어두운 눈구멍 또는 뺨의 사각형 투사인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "주광을 키워 렌즈 가까이 옮기고 캐치라이트는 홍채 안에만 둔다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Glam이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "얼굴을 돋보이게 하는 큰 뷰티 주광과 캐치라이트, 약한 확산의 조합입니다. 광원의 크기와 배치에 관한 방식이지 단순한 분위기 단어가 아닙니다."
+        },
+        {
+          "index": 2,
+          "text": "Glam과 Butterfly Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Butterfly는 높은 정면 주광으로 코 아래 작은 그림자를 만드는 특정 무늬입니다. Glam은 그 무늬를 사용할 수도 있지만 가까운 정면 광원, 눈 반사와 피부 확산까지 포함하는 더 넓은 방식입니다."
+        },
+        {
+          "index": 4,
+          "text": "Glam은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "패션, 스타성 또는 매력적인 로맨스처럼 얼굴 자체가 중심일 때 사용합니다. 거친 질감, 공포 또는 자연스러운 다큐에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Glam을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "카메라 가까이 큰 소프트 뷰티 키, 홍채 안의 캐치라이트와 피부의 약한 확산을 지정하세요. 얼굴에 투사된 격자는 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Glam example"
+    },
+    {
+      "index": 1,
+      "alt": "Butterfly Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Glam"
+    }
+  ]
+}

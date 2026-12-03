@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/volumetric-light",
+  "sourceHtmlSha256": "3dc33ebed4de5b5803ab69dde38e1c1b20e8b4702c3130704c85f78e291c90f9",
+  "description": "볼류메트릭 라이트는 연무, 안개, 먼지, 연기 등 입자를 통과하는 빛줄기를 보여 주어 피사체뿐 아니라 공기도 촬영한다. 뚜렷한 줄기는 갓 레이라고도 한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "공기 자체가 보여야 한다. 성당, 숲 또는 연기 낀 기록실에서는 빛줄기가 공간 구조가 된다."
+        },
+        {
+          "index": 1,
+          "text": "광원은 화면 밖 세계를 암시한다. 입자가 없으면 빛이 닿는 곳만 보이고 지나온 경로는 보이지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "깨끗한 공기에서 빛줄기를 원하거나 연무가 너무 짙어 모든 깊이가 평평해진다면 적합하지 않다. 광원 없는 빛나는 선은 볼류메트릭 라이트가 아니다."
+        },
+        {
+          "index": 3,
+          "text": "단순히 붙인 장식이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "방향성 광원과 연무, 먼지, 비 또는 연기 같은 산란 매질이 필요하다. 광원은 흔히 강하고 뒤쪽이나 위쪽에 있으며 카메라가 빛줄기의 각도를 볼 수 있어야 하므로 역광이 도움이 된다."
+        },
+        {
+          "index": 1,
+          "text": "색은 따뜻한 태양, 차가운 창문 또는 흰 탐조등처럼 광원에 맞춘다. 전경과 배경이 분리되도록 연무를 제한한다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject] 주변 연무 속 보이는 빛줄기와 먼지를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "연기 낀 실내, 숲의 아침 또는 탐조등처럼 공기가 화면의 구조가 되어야 할 때 사용한다. 광원과 매질 없는 떠다니는 선을 추가하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Backlight는 빛의 방향이고 Atmospheric Haze는 산란 매질이다."
+        },
+        {
+          "index": 1,
+          "text": "Dappled Light는 표면의 무늬이고 Volumetric은 공기의 빛줄기다. Epiphany는 갑자기 빛줄기를 사용할 수 있지만 깨달음에 맞춘 변화다."
+        },
+        {
+          "index": 2,
+          "text": "인물이 어두우면 밝은 빛줄기 안에 Silhouette를 둘 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "Atmospheric Haze\n가까운 거리뿐 아니라 먼 거리까지 보여 준다."
+        },
+        {
+          "index": 4,
+          "text": "Backlight\n어두운 세계에서 어두운 인물을 분리한다."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 1,
+          "alt": "Backlight"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blade Runner 2049는 먼지와 연무로 실내의 빛줄기를 실제 공간처럼 만든다. The Tree of Life는 숲과 실내의 햇빛이 보이는 구조가 되게 한다."
+        },
+        {
+          "index": 1,
+          "text": "Blade Runner 1982의 연기 속 탐조등도 같은 물리다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "공기 없이 윤곽만 있는 역광이나 그려 넣은 빛줄기가 될 수 있다. 광원이나 몸을 무시하는 선인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "산란 매질과 실제 뒤쪽 또는 위쪽 광원을 추가하고 몸이 빛줄기를 가리게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Volumetric Light란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "연무, 안개, 먼지, 연기나 입자로 빛의 경로가 보이는 조명입니다. 빛이 닿은 표면뿐 아니라 이동 경로를 촬영합니다."
+        },
+        {
+          "index": 2,
+          "text": "Volumetric Light와 Backlight의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Backlight는 뒤에서 오는 방향입니다. Volumetric Light는 매질 안에서 보이는 빛줄기이며 역광이 이를 보여 주는 데 도움이 됩니다."
+        },
+        {
+          "index": 4,
+          "text": "Volumetric Light는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "공기, 먼지나 연기가 공간 구조처럼 보여야 할 때 사용합니다. 깨끗한 공기나 모든 깊이를 평평하게 만들 정도의 짙은 연무에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Volumetric Light를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "실제 광원과 산란 매질, 보이는 빛줄기와 그 안의 먼지를 지정하세요. 몸이 빛을 가릴 수 있으며 광원 없는 빛줄기는 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Volumetric Light example"
+    },
+    {
+      "index": 1,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 2,
+      "alt": "Backlight"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Volumetric Light"
+    }
+  ]
+}

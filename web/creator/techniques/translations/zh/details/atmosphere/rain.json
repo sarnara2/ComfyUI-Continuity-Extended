@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/rain",
+  "sourceHtmlSha256": "599fdb861b3827393e84e3325fd0e1fd863d907202011f0f54bb1479498a8988",
+  "description": "Rain 是下落的水，让空气中的雨丝可见并使地面反光。雨滴需要逆光才能显现，地面也应打湿，否则暴雨下的街道仍会显得干燥。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "灯与镜头之间出现银色雨丝，肩膀变深。"
+        },
+        {
+          "index": 1,
+          "text": "水坑映出霓虹；天气成为可见的打击节奏。"
+        },
+        {
+          "index": 2,
+          "text": "让空气可见、地面反光；湿润应具有纵深，而不只是窗上的水痕。"
+        },
+        {
+          "index": 3,
+          "text": "如果只需要没有雨滴的夜间反光街道，应选 Wet-Down；需要遮蔽空间的静态薄幕，应选 Fog。"
+        },
+        {
+          "index": 4,
+          "text": "雨在明亮阴天天空前可能不可见；应从雨滴后方向镜头照光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用人工降雨装置或自然降雨让水进入空气，从后方或侧方照明，使雨滴向镜头散射；较暗背景有助于突出雨丝。"
+        },
+        {
+          "index": 1,
+          "text": "即使雨小也要打湿地面；快门角度控制雨丝长度与水珠形态。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：heavy rain around [Subject], backlit drops, wet-down pavement, umbrellas, silver streaks, weather as percussion."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合夜街、屋顶、监狱院子或任何需要下落水层的场景；不要仅作为调色或窗上水痕。"
+        },
+        {
+          "index": 1,
+          "text": "空气为空、沥青只是发亮，更接近 Wet-Down。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Wet-Down 打湿表面以反射灯光，不一定下雨；Atmospheric Haze 是远处散射，不是下落雨滴。"
+        },
+        {
+          "index": 1,
+          "text": "Snow 是会落地积累的冰晶；Fog 是遮住人物的局部薄雾。"
+        },
+        {
+          "index": 2,
+          "text": "雨会下落、逆光形成条纹并打湿地面。"
+        },
+        {
+          "index": 3,
+          "text": "Wet-Down\n让夜间外景闪亮。"
+        },
+        {
+          "index": 4,
+          "text": "Atmospheric Haze\n展示公里级距离。"
+        },
+        {
+          "index": 5,
+          "text": "Fog\n隐藏空间，延迟揭示。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Wet-Down"
+        },
+        {
+          "index": 1,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 2,
+          "alt": "Fog"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手》用逆光雨和反光街道构建夜景；《七宗罪》将雨作为调查上方的持续层。"
+        },
+        {
+          "index": 1,
+          "text": "《肖申克的救赎》让院中暴雨成为全身性的释放；借鉴雨滴、逆光与湿地，不复制服装。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Wet-Down 的亮街空空气，或把蓝色 LUT 当雨；灯前没有雨丝、肩膀干燥、没有水坑。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：在空气中加入雨滴、逆光并打湿地面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Rain 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "作为可见物质的下落水：空气中有逆光雨丝，地面反光；光路与路面都应湿润。"
+        },
+        {
+          "index": 2,
+          "text": "Rain 与 Wet-Down 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Wet-Down 洒湿表面产生夜灯反光，空气中不一定有雨；Rain 加入下落雨滴。下雨通常也要打湿地面，但 Wet-Down 可无雨。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Rain？"
+        },
+        {
+          "index": 5,
+          "text": "空气需要雨丝、地面需要倒影时使用；如果只需亮街则不必下雨。亮天空背景下没有逆光，雨可能不可见。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Rain 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定逆光雨滴和湿地。例如：heavy rain around [Subject], backlit drops, wet-down pavement, silver streaks. 指定雨后的灯光，禁止干燥沥青。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Rain 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Wet-Down"
+    },
+    {
+      "index": 2,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 3,
+      "alt": "Fog"
+    },
+    {
+      "index": 4,
+      "alt": "Rain"
+    }
+  ]
+}

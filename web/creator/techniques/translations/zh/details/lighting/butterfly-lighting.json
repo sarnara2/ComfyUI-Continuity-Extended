@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/butterfly-lighting",
+  "sourceHtmlSha256": "6ba9c4a31ced8b2e34ef1f3313066ea6bd4bef7f1075cec5b02fa5ca63f2f8e1",
+  "description": "Butterfly Lighting 又称 Paramount Lighting，将主光放在镜头轴线上方，使鼻下人中形成小蝴蝶形阴影，双颊和双眼保持受光。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "这是有结构的美颜布光：颧骨提升、鼻下阴影整齐、面孔对镜头保持对称。经典明星肖像使用它，让直视镜头的面孔仍有立体感而非平闪。"
+        },
+        {
+          "index": 1,
+          "text": "半明半暗的说谎者、受伤反英雄或需要不对称的人物不适合；主光偏轴会让蝴蝶影变成 Loop。"
+        },
+        {
+          "index": 2,
+          "text": "主光升到天花板并失去正面分量，则会形成 Top Light 的深眼窝。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在镜头上方居中放大型或中型光源，向下照脸，高到形成鼻下影，但不能高到眼窝塌陷；下巴下方反光板可作为可选补光。"
+        },
+        {
+          "index": 1,
+          "text": "通常使用柔至中等硬度以包裹皮肤，颜色常为钨丝灯或中性日光美颜，而非绿色顶光。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Key light high and centered on [Subject]'s face, a small shadow under the nose on the philtrum, both eyes open, glamour portrait."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合美颜特写、面向镜头的歌手或影棚美容静帧；需要 Short Lighting 的犯罪侧面不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Loop 将主光略偏轴，使鼻影滑向嘴角；Rembrandt 更偏更高，形成脸颊三角。"
+        },
+        {
+          "index": 1,
+          "text": "Glam 是更广泛的美颜组合，可包含柔化和眼神光，常用但不必须用 Butterfly；High-Key 描述画面反差，不是鼻影图案。"
+        },
+        {
+          "index": 2,
+          "text": "Top Light 足够高，会埋没眼睛。"
+        },
+        {
+          "index": 3,
+          "text": "Loop Lighting\n自然但仍有立体感的肖像。"
+        },
+        {
+          "index": 4,
+          "text": "High-Key Lighting\n喜剧、天堂、医院或糖果。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Loop Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "High-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典好莱坞美颜，包括 Paramount 风格肖像及《吉尔达》《上海快车》，把主光放在高位正面，使蝴蝶影位于鼻下；面孔保持可展示的美感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Loop 或 Top Light：鼻影偏向一侧，或眼窝空洞。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：主光居中并降低，直到眼窝打开、蝴蝶影位于人中。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Butterfly Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "高位轴线上主光在鼻下形成小蝴蝶形阴影，双颊双眼受光；又称 Paramount Lighting。"
+        },
+        {
+          "index": 2,
+          "text": "Butterfly Lighting 与 Loop Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Butterfly 主光居中，鼻影在鼻中隔下方；Loop 略偏主光，使阴影朝嘴角形成小环，但仍不连接脸颊阴影。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Butterfly Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "适合具有少许结构的正面美颜和明星肖像；面孔应神秘或半张脸暗时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Butterfly Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "主光放高并居中，要求鼻下人中出现小阴影，双眼开放、双颊受光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Butterfly Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Loop Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "High-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Butterfly Lighting"
+    }
+  ]
+}

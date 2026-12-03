@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/shoulder-level",
+  "sourceHtmlSha256": "6c739974f2f71926497257812a70a9fa5eb08dfa244aae703b46376cdc189781",
+  "description": "Shoulder Level 将摄影机放在略低于眼睛的同行者肩部高度，比真正 Eye Level 少些正式，比 Low Angle 少些威严；面孔仍是主体。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "与移动者同行而不引入混乱 Handheld 风格。镜头像另一人的身体，位于街道旁、略低，可承受轻微碰撞。"
+        },
+        {
+          "index": 1,
+          "text": "《拆弹部队》的士兵行走和《好家伙》的夜总会进入常处于此高度，因为摄影机能像人一样移动；它不是 Over-the-Shoulder Coverage。"
+        },
+        {
+          "index": 2,
+          "text": "OTS 需要另一人肩膀作为前景；Shoulder Level 可以是干净 Single 或没有近侧肩膀的 Follow Shot。"
+        },
+        {
+          "index": 3,
+          "text": "名称描述机位高度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机放在锁骨或肩部高度，通常比主体眼睛低 5 至 20 厘米。地平线接近水平，略微仰看自然，但不要变成权力式仰角。"
+        },
+        {
+          "index": 1,
+          "text": "35 毫米常用于同行视角；Steadicam 或 Gimbal Shot 可保持高度而不把抖动作为风格。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：shoulder-level camera, slightly below the eyes, walking companion’s view."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合在房间与街道中作为同行者跟随移动者，例如离士兵或主人几英尺，镜头在肩高、面孔可辨、地面不占主导。"
+        },
+        {
+          "index": 1,
+          "text": "不要把它当混乱手持的替代品；除非只指高度，否则不要把 OTS 称作 Shoulder Level。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Eye Level 与瞳孔同高，像平等肖像；Hip Level 降到腰带。"
+        },
+        {
+          "index": 1,
+          "text": "Low Angle 有意向上倾斜；OTS 包含近处另一人的肩膀，Shoulder Level 不一定。"
+        },
+        {
+          "index": 2,
+          "text": "Point of View 去掉同行者成为移动者的眼睛；Follow Shot 是路径，Shoulder Level 是路径高度。"
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n坦率中立的基本视角。没有意图时，不要俯拍或仰拍。"
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n表现脆弱、监视感或房间布局。"
+        },
+        {
+          "index": 5,
+          "text": "Low Angle\n表现力量、纪念碑感或威胁。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 1,
+          "alt": "High Angle"
+        },
+        {
+          "index": 3,
+          "alt": "Low Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《拆弹部队》在街道和房间常保持士兵高度，让观众同行而非从阳台观察；《好家伙》进入 Copacabana 时以同行者高度穿过厨房，我们随 Henry 到达，而非成为他的眼睛或起重机。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴高度，不复制整条跟拍路线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是太高且正式的 Eye Level，或倾斜过大的 Low Angle：瞳孔同高或抓到大量天花板。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：肩高、最多略微仰看、同行距离。如果另一演员的模糊肩膀占据画面，就是 OTS。"
+        },
+        {
+          "index": 2,
+          "text": "如果主体的手像观众自己的手一样入镜，则是 First-Person。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Shoulder Level 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机略低于主体眼睛，处于步行同行者高度；这是机位高度选择，通常地平线近乎水平。"
+        },
+        {
+          "index": 2,
+          "text": "Shoulder Level 与 Eye Level 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Eye Level 与瞳孔同高，显得平等且正式；Shoulder Level 低几英寸，像身旁同行者，较少肖像式固定感。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Shoulder Level？"
+        },
+        {
+          "index": 5,
+          "text": "需要陪伴移动者，又不想使用权力仰角或正式平视肖像时；需要同辈静止或枪套平面对峙时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Shoulder Level 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Shoulder-level camera on [Subject], slightly below the eyes, walking companion’s view, horizon nearly level. 说明不是 Eye Level 或 Low Angle；运动时保持该高度跟随。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Shoulder Level 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 2,
+      "alt": "High Angle"
+    },
+    {
+      "index": 4,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 6,
+      "alt": "Shoulder Level"
+    }
+  ]
+}

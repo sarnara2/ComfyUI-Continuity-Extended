@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/motivated-lighting",
+  "sourceHtmlSha256": "43aa6cc66058202dcc0d3952c1b27c363ef97568f36bf09e42335ac1bc620478",
+  "description": "Motivated Lightingは窓、ランプ、看板、空など、物語世界に存在するか自然に存在し得る光源から来るように設計した照明です。隠れた照明を使っても方向、硬さ、色をその光源に合わせます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "部屋をスタジオではなく一つの世界として感じさせます。ホテルの壁灯、台所の窓、ナトリウム灯の街、曇り空など、窓の外のディフューザーが実際に照らしていても、そこから光が来たように見せます。"
+        },
+        {
+          "index": 1,
+          "text": "制御を保ちながら演劇性を隠します。フォロースポットや室内のランプでは説明できない美顔照明など、明らかに演劇的な効果が目的なら向きません。"
+        },
+        {
+          "index": 2,
+          "text": "現場に元からある光だけを使うAvailable Lightとは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "電球を画面に見せるPractical Lightingとも同義ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "まず物語上の光源を選び、カメラから見た光の方向を窓や器具に合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "遠い太陽は硬く、薄いカーテンは大きく柔らかく、裸電球は小さくします。色もタングステン約2800〜3200K、昼光約5600K、ナトリウム灯やネオンなど光源に合わせます。"
+        },
+        {
+          "index": 2,
+          "text": "追加照明を同じ軸に隠し、同じ範囲を照らすよう遮光します。プロンプト例：[Subject]にMotivated Lighting、すべての光を室内に存在し得る窓、ランプ、看板に結び付ける。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ホテルの廊下、午後四時の台所、街灯に照らされた夜の車など、現実感と制御を両立したいときに使います。空間内の光源で説明できない正面の美顔照明を残す口実にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Practical Lightingは画面内の見える器具です。Motivated Lightingは隠れた照明でそれを補強・代用できます。Available Lightは追加なしで既存の光を使います。"
+        },
+        {
+          "index": 1,
+          "text": "Naturalistic Ambientは技術を隠す全体的な包む光です。Bounce Lightは物語上の壁や天井を模すために使える方法です。"
+        },
+        {
+          "index": 2,
+          "text": "RembrandtやWindow Lightはこの考え方で選べるパターンや光源であり、同義語ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\nセット内の照明で顔を照らします。"
+        },
+        {
+          "index": 4,
+          "text": "Available Light\nその時間に実際にある光を使います。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Available Light"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『シャイニング』はランプやホテルの器具で室内光の方向に理由を与えます。『トゥモロー・ワールド』は窓、器具、空の光を画面の根拠にします。"
+        },
+        {
+          "index": 1,
+          "text": "『ブレードランナー 2049』や『花様年華』は追加照明を使っていても、看板、ブラインド、ランプが主光の理由になる部屋を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "Blazing Saddles 1974\n通常の伴奏と思われた音が砂漠のバンドによるものだと明かされます。"
+        },
+        {
+          "index": 3,
+          "text": "Birdman 2014\n画面内の打楽器演奏がドラム音楽の位置付けを揺さぶります。"
+        },
+        {
+          "index": 4,
+          "text": "Yi Yi 2000\n先に聞こえたピアノの音源を後で映像が示します。"
+        },
+        {
+          "index": 5,
+          "text": "The Shining 1980\nランプやホテルの器具が室内の光の理由になります。"
+        },
+        {
+          "index": 6,
+          "text": "Children of Men 2006\n窓、器具、現場の光が現実感を保ちます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 1,
+          "alt": "Children of Men 2006"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは理由のないスタジオのThree-Point Lightingや、映画用照明を説明しながらAvailable Lightと呼ぶことです。窓も器具もない壁から主光が来ることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "物語上の光源を明記し、隠れた照明の方向をそれに合わせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるMotivated Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "物語世界に存在し得る光源から来るように設計した照明です。方向、硬さ、色を合わせれば追加照明も使えます。"
+        },
+        {
+          "index": 2,
+          "text": "Motivated LightingとPractical Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Practicalはセット内の見える照明器具です。Motivatedはその器具や見えない窓を隠れた照明で模すことも含む考え方です。"
+        },
+        {
+          "index": 4,
+          "text": "Motivated Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "現実の部屋のように見せつつ照明を制御したいときです。部屋では説明できない演劇的なスポットや美顔照明が目的なら向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でMotivated Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "すべての光に理由を与える窓、ランプ、看板を明記し、その方向、硬さ、色を合わせます。理由のない映画用照明は置きません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Motivated Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Available Light"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 6,
+      "alt": "Children of Men 2006"
+    },
+    {
+      "index": 7,
+      "alt": "Motivated Lighting"
+    }
+  ]
+}

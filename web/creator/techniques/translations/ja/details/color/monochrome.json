@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/monochrome",
+  "sourceHtmlSha256": "4f1e2b547946dcff3a928932acbc4fc4c5e4e49c8d34a34ca61c831bd7c34ffa",
+  "description": "白黒撮影を含むモノクロームは色彩情報を取り除く、または最初から記録せず、明度、質感、形で像を作る。色相はなく、コントラスト、粒状感、輪郭が語る。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "線と明暗の描写へそぎ落とす。灯台、ボクシングのリング、名前の一覧など、色相がないため衣装と光が地位や序列を担う。"
+        },
+        {
+          "index": 1,
+          "text": "肌は灰色の階調になり、血は濃度になる。"
+        },
+        {
+          "index": 2,
+          "text": "観客はプリントを見るように輪郭と階調を読む。残った色に意味がある場合には向かない。"
+        },
+        {
+          "index": 3,
+          "text": "Desaturationなら赤いコートや黄色いランプがまだ語れる。Bleach Bypassも銀の濃度の下に少し色を残す。"
+        },
+        {
+          "index": 4,
+          "text": "Sepiaは白黒でなく茶金色の世界だ。灰色の映画の中で一つの物だけが有彩色になるなら、Color Shiftや選択的な色残しであり、純粋なこの技法ではない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カラー、またはパンクロマチック／オルソクロマチックの白黒工程で撮り、彩度を捨てるか最初から記録しない。色が区別してくれない帽子、空、顔を分離できるよう、十分な灰色の階調を露出で確保する。"
+        },
+        {
+          "index": 1,
+          "text": "オルソクロマチックとパンクロマチックでは唇や空の暗さが違う。フィルムの時代を指定するなら、その感度特性も守る。例：Monochrome treatment of [Subject], silver highlights, deep blacks, no chroma, shape and light only."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "塔の告白、格闘、歴史的な記録など、場面を明暗で描く絵にしたい場合に使う。残った差し色が感情を担う場面には使わず、茶色い記憶の色調とも混同しない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Desaturationは弱くした色相を残す。Bleach Bypassは色を抜き濃密にするが、完全な灰色ではない。"
+        },
+        {
+          "index": 1,
+          "text": "Sepiaは階調全体を茶金色に染める。Tonal Contrastは黒と白の配置で、モノクロームは彩色情報がないことだ。"
+        },
+        {
+          "index": 2,
+          "text": "Bleach Bypass\n戦争、犯罪、容赦のない世界。"
+        },
+        {
+          "index": 3,
+          "text": "Tonal Contrast\n一つのフレームをポスターのようにする。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bleach Bypass"
+        },
+        {
+          "index": 2,
+          "alt": "Tonal Contrast"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Lighthouseは質感と序列を硬い白黒の世界で描く。Raging Bullはモノクロームにより、ボクシングを階調と衝撃にする。"
+        },
+        {
+          "index": 1,
+          "text": "Schindler's Listは大部分が白黒だが、制御された例外は別の技法に当たる。ポスターでなく、明度の表現原理を参考にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "DesaturationやSepiaに化けやすい。影に青が残る、または茶色のかぶりを白黒と呼んでいる状態が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "彩度をゼロにし、本当の灰色の階調と、像を支える質感を作る。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMonochromeとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "色相を持たない像です。白黒などの一つの階調体系で、明度、質感、形が色を置き換えます。色彩情報は取り除くか、最初から記録しません。"
+        },
+        {
+          "index": 2,
+          "text": "MonochromeとBleach Bypassの違い"
+        },
+        {
+          "index": 3,
+          "text": "ブリーチバイパスは色をつぶして銀の濃度を加えますが、通常は色相が少し残ります。モノクロームには彩度がありません。残った緑や茶を世界の色として認識できるなら、完全なモノクロではありません。"
+        },
+        {
+          "index": 4,
+          "text": "Monochromeはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "光と形で描いた絵にしたいときに使います。残る色、茶色い記憶、補色の分離が表現の中心なら別の技法を選びます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でMonochromeをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Monochrome treatment of [Subject], silver highlights, deep blacks, no chroma, shape and light onlyと書きます。別の技法が目的でなければ、セピア、ティール、残る差し色を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Monochromeの時間に沿ったフレーム変化"
+    },
+    {
+      "index": 3,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 5,
+      "alt": "Tonal Contrast"
+    },
+    {
+      "index": 6,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 7,
+      "alt": "Monochrome"
+    }
+  ]
+}

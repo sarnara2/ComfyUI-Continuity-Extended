@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/super-dolly-out",
+  "sourceHtmlSha256": "857f7d4f342e888b74d0bcb64df30391c31ad1ba6ca7616f603b21c1b564851c",
+  "description": "Super Dolly Out 是长距离快速实体后退，让房间迅速展开，人物被留在更大的环境系统中。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把人物留在系统中：人造世界被揭露、街道原来是房间、脸成为空间中的一个点。"
+        },
+        {
+          "index": 1,
+          "text": "后退足够长，让空间地图占主导；Aerial Pullback 则继续到土地占据一切。"
+        },
+        {
+          "index": 2,
+          "text": "Super Dolly Out 保持人物高度附近的地面轴线，但路径长且快速；短后拉只是增加头顶空间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "沿镜头轴线长距离高速倒退，常从近景开始，以远景结束。"
+        },
+        {
+          "index": 1,
+          "text": "视差让房间展开。提示词：Super dolly out from [Subject], a long retreat that dumps the person into geography, the room exploding open."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合一次后退就让人物落入更大系统；仅为增加头顶空间的短后拉不应称为 Super。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Out 是克制后退；Aerial Pullback 离开地面，从高空让地图占主导。"
+        },
+        {
+          "index": 1,
+          "text": "Super Dolly Out 留在地面轴线，但后退远且快。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Out\n留下人物或展示其渺小。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback\n结束章节，让地理占主导。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Out"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《楚门的世界》后退直到人造世界包围人物；与进入 Copacabana 反向的离开俱乐部运动也体现人物被放回系统的语法。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴长距离后退，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是变焦拉远或短后拉：脸缩小但没有视差，或路径只有一步。"
+        },
+        {
+          "index": 1,
+          "text": "长距离实体后退，让房间展开并由环境占据画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Super Dolly Out 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "长距离快速实体后退，让环境逐渐占据画面、人物被留在空间中。"
+        },
+        {
+          "index": 2,
+          "text": "Super Dolly Out 与 Aerial Pullback 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback 从空中离开直到土地成为主体；Super Dolly Out 沿地面轴线远而快地后退。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Super Dolly Out？"
+        },
+        {
+          "index": 5,
+          "text": "需要把人物留在突然显得巨大的系统中时；仅加头顶空间不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Super Dolly Out 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定长距离后退直到环境占据画面。例如：Super dolly out from [Subject], a long retreat that dumps the person into geography."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Super Dolly Out 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Out"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Super Dolly Out"
+    }
+  ]
+}

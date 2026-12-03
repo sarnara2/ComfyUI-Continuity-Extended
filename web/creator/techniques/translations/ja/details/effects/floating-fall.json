@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/floating-fall",
+  "sourceHtmlSha256": "4045e094d88b0fe4129883cb766009a99996101b7aa5c00f687d9255909c3533",
+  "description": "身体がゆっくり下へ落ち続けながら、髪やコートに働く重力が遅れて見える落下です。浮遊していても進行方向は地面です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物が屋根を離れ、コートが遅れて開きます。"
+        },
+        {
+          "index": 1,
+          "text": "髪が漂い、地面はまだ遠くにあります。"
+        },
+        {
+          "index": 2,
+          "text": "突き落とされた直後の落下を、賛歌と災害の両方として見せたい場合に。静止した浮遊や実時間のカメラ落下には不向きです。"
+        },
+        {
+          "index": 3,
+          "text": "下降しなければLevitation、画面全体を同じ速度で遅くしただけなら通常のSlow Motionです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "下方向の移動を保ち、胴体より髪、コート、破片への重力を遅らせます。"
+        },
+        {
+          "index": 1,
+          "text": "固定カメラなら安定した画面を身体が下へ移動します。カメラも落ちるなら建物や崖の視差を保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "横光で身体を背景から分け、高さと下にあるものを指定します。"
+        },
+        {
+          "index": 3,
+          "text": "ゆっくりした下降と重力の遅れを指定します。動画でも経路は下向きです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "崖から離れた直後、落下の夢、空中に留まるように見せたいスタントに。時間が柔らかくなることが冗談でない限り、階段での転倒喜劇には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Levitationは下降せず浮き、Fallingは実時間の重さと迫る地面を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Slow Motionは画面全体を均一に遅くします。Floating Fallは下降を保ちながら身体や衣服の重力を遅らせます。"
+        },
+        {
+          "index": 2,
+          "text": "Falling\n重力が物語になる。"
+        },
+        {
+          "index": 3,
+          "text": "Levitation\n重さを超えて浮く。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Falling"
+        },
+        {
+          "index": 2,
+          "alt": "Levitation"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Inceptionは廊下の落下を建築の中の漂いにします。The Matrixは屋上や街の落下を遅れた時間の中に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず、重力の遅れを参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "下降しないLevitationや、通常の落下を単に遅くしたSlow Motionとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "下向きの移動、遅れる衣服、読める地面を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFloating Fallとは？"
+        },
+        {
+          "index": 1,
+          "text": "身体がゆっくり下降しながら髪やコートへの重力が遅れて見える落下です。静止した浮遊ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Levitationとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Levitationは留まり、Floating Fallは地面へ下降し続けます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "押された直後の落下を長く感じさせる場合に。静止した浮遊や実時間の落下には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Floating fall of [Subject], a body hanging in slow drop, hair and coat in delayed gravity. 高さと地面を指定し、経路を下向きに保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "浮遊する落下の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Falling"
+    },
+    {
+      "index": 5,
+      "alt": "Levitation"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Floating Fall"
+    }
+  ]
+}

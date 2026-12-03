@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/deep-focus",
+  "sourceHtmlSha256": "08c239397d3eb4cb049bcb1a1802f204aabb934c3ab4f36a482380f2f3a768c2",
+  "description": "Deep Focus 在同一画面中让近处与远处多个平面保持可辨清晰，是连续景深，而非仅将动作分层但镜头仍只对焦一处。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "近镜头的手在表格上盖章，远处门口有访客等待。"
+        },
+        {
+          "index": 1,
+          "text": "两者都可辨，观众可以自行选择观看，不需拉焦或剪辑指定。"
+        },
+        {
+          "index": 2,
+          "text": "因果共处一室：大人签文件时窗外的孩子、街道与面孔、门口两侧房间。"
+        },
+        {
+          "index": 3,
+          "text": "由调度引导观众，镜头不替他们选择。"
+        },
+        {
+          "index": 4,
+          "text": "不适合需要排除世界的亲密感，或光线不足以支持小光圈的情况。两处清晰但中间有模糊带是 Split Diopter 或合成，不是 Deep Focus。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "平衡较短焦距、较小光圈、足够照明与主体距离，让景深覆盖各层。某些著名的深焦外观也使用相机内合成。"
+        },
+        {
+          "index": 1,
+          "text": "屏幕结果不能证明一定是单次拍摄。提示指定近物到远平面全部清晰、无拉焦、无接缝、空间连续。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如近景职员的手和远处门口焦虑的访客同时清晰，固定广角；如果模糊边界把画面分成两半，就不能称为深焦。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Shallow Focus 隔离一个平面，Deep Focus 拒绝这种隔离。"
+        },
+        {
+          "index": 1,
+          "text": "Split Diopter 用可见或隐藏接缝与模糊带取得两处清晰；Layered Depth 是构图中的层叠。"
+        },
+        {
+          "index": 2,
+          "text": "它可用浅焦或深焦拍摄；Rack Focus 会替观众选择。"
+        },
+        {
+          "index": 3,
+          "text": "Deep Focus 保留选择；Forced Perspective 可能需要深焦，避免模糊揭穿尺度错觉。"
+        },
+        {
+          "index": 4,
+          "text": "Layered Depth\n镜头空间应像可以走入。"
+        },
+        {
+          "index": 5,
+          "text": "Split Diopter\n两个距离必须同时清晰。"
+        },
+        {
+          "index": 6,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Layered Depth"
+        },
+        {
+          "index": 2,
+          "alt": "Split Diopter"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《公民凯恩》让窗外年轻凯恩在大人身后仍清晰可辨；《历劫佳人》让近处和远处人物同样清晰。"
+        },
+        {
+          "index": 1,
+          "text": "《黄金时代》以深空间让整个房间同时表演。"
+        },
+        {
+          "index": 2,
+          "text": "Citizen Kane 1941\n窗外年轻凯恩在大人身后仍可辨。"
+        },
+        {
+          "index": 3,
+          "text": "Touch of Evil 1958\n近处与远处人物共享清晰构图。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Citizen Kane 1941"
+        },
+        {
+          "index": 1,
+          "alt": "Touch of Evil 1958"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Split Diopter 或两层清晰、中间模糊的合成：垂直模糊条、层间颗粒不匹配或隐藏的拉焦。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：连续空间、匹配透视、近远都清晰且没有接缝。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Deep Focus 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "同一画面中大范围距离均足够清晰，使近远动作不经拉焦也能一起阅读。"
+        },
+        {
+          "index": 2,
+          "text": "Deep Focus 与 Split Diopter 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Deep Focus 是连续空间中的清晰度；Split Diopter 通过半片镜使两个平面清晰，中间留下模糊接缝。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Deep Focus？"
+        },
+        {
+          "index": 5,
+          "text": "希望观众在整个房间寻找故事时使用；重点是隔离或所需光圈会导致曝光不足时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Deep Focus 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定近物和远平面，要求两者清晰、禁止拉焦和分割接缝，并保持透视连续。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Deep Focus 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Layered Depth"
+    },
+    {
+      "index": 5,
+      "alt": "Split Diopter"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Citizen Kane 1941"
+    },
+    {
+      "index": 10,
+      "alt": "Touch of Evil 1958"
+    },
+    {
+      "index": 11,
+      "alt": "Deep Focus"
+    }
+  ]
+}

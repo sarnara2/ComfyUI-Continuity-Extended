@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/under-light",
+  "sourceHtmlSha256": "aac959ab98f10c0da0268ab403dbcbec6835cc5a05170d1872720d06df9a15c5",
+  "description": "언더라이팅 또는 업라이팅은 얼굴 아래에서 비춰 광대와 눈구멍 위쪽으로 그림자가 올라가게 한다. 일반 자연광과 반대의 얼굴 형태로 낯선 느낌을 만든다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "턱 아래의 불, 바닥 화면, 손전등이나 위협적인 광원이 원인이 된다. 이마뼈는 어둡고 콧구멍과 턱은 밝아져 얼굴이 뒤집힌다."
+        },
+        {
+          "index": 1,
+          "text": "공포와 캠프파이어 대화는 같은 물리를 사용하며 광원만 다르다. 천장 아래의 일반 대화에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "탁자의 촛불은 턱 아래면 언더라이트지만 얼굴 옆에 있을 수도 있다. 촛불은 광원의 종류이고 언더라이팅은 방향이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "램프, 불꽃이나 패널을 턱 아래에 두고 위로 향한다. 가까이 두어 거리 감쇠로 얼굴은 비추고 천장에서는 약해지게 한다."
+        },
+        {
+          "index": 1,
+          "text": "보통 강하거나 작은 소프트 광원이다. 불꽃은 따뜻하고 화면은 차갑거나 연극적인 녹색일 수 있으며 그림자가 위로 오르는 것이 특징이다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]의 턱 아래 테이블에서 램프가 위를 향하고 광대와 눈구멍으로 그림자가 올라간다고 지정한다."
+        },
+        {
+          "index": 3,
+          "text": "광원은 얼굴 옆이 아닌 아래에 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "얼굴 아래 불빛, 바닥 화면이나 턱 아래의 위협에 사용한다. 불안을 원하지 않는다면 흰 반사판의 기본 뷰티 필로 사용하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Top Light는 반대 방향이다. Candlelight는 불꽃이 낮으면 언더라이트가 되지만 얼굴 높이의 촛대는 정면이나 측면 주광에 가깝다."
+        },
+        {
+          "index": 1,
+          "text": "Practical Lighting은 화면 속 물체이고 언더라이팅은 그 위치다. Glam의 약한 아래 필은 얼굴을 뒤집지 않도록 주광보다 훨씬 약해야 한다."
+        },
+        {
+          "index": 2,
+          "text": "Top Light\n의자에 앉은 권력이나 죄책감."
+        },
+        {
+          "index": 3,
+          "text": "Candlelight\n시대극의 밤이나 의식."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Top Light"
+        },
+        {
+          "index": 1,
+          "alt": "Candlelight"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frankenstein 1931은 괴물을 아래에서 비춰 이마와 눈구멍을 뒤집는다. Hereditary도 낮은 광원과 의식의 빛으로 낯선 효과를 만든다."
+        },
+        {
+          "index": 1,
+          "text": "그림자는 옆으로 흐르는 것이 아니라 위로 올라가야 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Side Lighting이나 옆에 놓인 촛불이 될 수 있다. 그림자가 위로 오르지 않고 좌우로 나뉘는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "광원을 턱 아래로 내리고 위를 향하게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Underlighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "얼굴 아래에서 비춰 뺨과 눈구멍 위로 그림자가 오르게 하는 조명입니다. 자연광의 일반적인 형태를 뒤집어 낯설게 느껴집니다."
+        },
+        {
+          "index": 2,
+          "text": "Underlighting과 Top Light의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Top Light는 위에서 비춰 눈구멍을 어둡게 합니다. Underlighting은 아래에서 턱과 콧구멍을 비추고 이마를 어둡게 합니다."
+        },
+        {
+          "index": 4,
+          "text": "Underlighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "얼굴 아래의 불, 바닥 화면 또는 공포스러운 반전에 사용합니다. 일반적인 낮 대화에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Underlighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "램프나 불꽃을 턱 아래에 두고 위를 향하게 하세요. 광대와 눈구멍으로 그림자가 올라가며 광원은 옆이 아니라 아래라고 지정합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Underlighting example"
+    },
+    {
+      "index": 1,
+      "alt": "Top Light"
+    },
+    {
+      "index": 2,
+      "alt": "Candlelight"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Underlighting"
+    }
+  ]
+}

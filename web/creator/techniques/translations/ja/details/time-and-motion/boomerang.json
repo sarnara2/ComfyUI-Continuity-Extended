@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/boomerang",
+  "sourceHtmlSha256": "2fedf5ef6a2ff5ada090a2c0b24d5a3dcfbfbc74df04ae59d9c03276e407794e",
+  "description": "短い動作を同じフレームで順再生してから逆再生し、往復を繰り返す効果です。一方向だけの逆再生とは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "髪を振る、水が跳ねる、ジャンプの頂点、閉まりきらない扉など小さな動作を往復させます。両方向が読める必要があります。"
+        },
+        {
+          "index": 1,
+          "text": "最初の動きが不自然なら逆再生でも改善しません。逆再生の終わりと順再生の始まりを滑らかにつなぎます。"
+        },
+        {
+          "index": 2,
+          "text": "悲しみの逆行や、順方向だけの継ぎ目のない循環とは異なります。一方向のReverse Motionは儀式のように使えます。"
+        },
+        {
+          "index": 3,
+          "text": "Infinite Loopは逆再生しない場合もあります。言葉が逆に流れる会話には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "自然な接触を持つ短い動作を撮り、同じフレームを順再生してから逆再生します。静かな頂点や一致する姿勢でつなぎます。"
+        },
+        {
+          "index": 1,
+          "text": "通常カメラを固定します。プロンプト: Boomerang of [Subject], action running forward then snapping backward on the same path, a loop of coming and going."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "水しぶき、ジャンプ、髪を振る動作を玩具のようなループにする場合に。一方向の事故の取り消しには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一方向のReverse Motionや、順方向のまま終点と始点をつなぐInfinite Loopとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "Moonwalkは実時間の身体の錯覚、Cinemagraphは大部分を止め一部分だけをループします。"
+        },
+        {
+          "index": 2,
+          "text": "Infinite Loop\n進行しない持続。"
+        },
+        {
+          "index": 3,
+          "text": "Reverse Motion\n逆向きの物理や取り消し。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Infinite Loop"
+        },
+        {
+          "index": 2,
+          "alt": "Reverse Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "InstagramやVineは往復する動作を一般的にし、音楽映像は一つの仕草を印象付けるために使います。"
+        },
+        {
+          "index": 1,
+          "text": "長編映画では携帯画面やタイトルの冗談として使われることがあります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一方向のReverse Motionや順方向のInfinite Loopとは異なります。雨が上がるだけ、巻き戻しのないループは違います。"
+        },
+        {
+          "index": 1,
+          "text": "同じフレームを順方向から逆方向へ往復し、継ぎ目を合わせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のBoomerangとは？"
+        },
+        {
+          "index": 1,
+          "text": "短い動作を同じ経路で順再生してから逆再生し、往復を繰り返す効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Reverse Motionとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Reverse Motionは一方向に逆再生し、Boomerangは順再生と逆再生を往復します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "水しぶき、ジャンプ、髪を振るなど小さな動きを玩具のように見せたい場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "被写体が同じ動きで前進してから逆行し、滑らかにループするよう指定します。一方向の逆再生や順方向だけの循環を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ブーメラン再生の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Infinite Loop"
+    },
+    {
+      "index": 5,
+      "alt": "Reverse Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Boomerang"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "editing/transitions",
+  "sourceHtmlSha256": "67b85009ee3baab2044efc4111fc1e4827e621c37dc93f8dfa04e714067fa86a",
+  "description": "Transitionsは場面の継ぎ目を、連続性のために隠すのではなく、観客に見せる動きとして設計した切り替えです。前後を一組として計画し、AからBへどう移るかを表現にします。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Wipeはページをめくり、Matchは考えを示します。"
+        },
+        {
+          "index": 1,
+          "text": "Dissolveは記憶を呼び、Whipは観客を投げ出します。"
+        },
+        {
+          "index": 2,
+          "text": "カット自体を見せる表現の総称であり、個別の手法を選ぶ代わりにはなりません。"
+        },
+        {
+          "index": 3,
+          "text": "継ぎ目がジョーク、主題、章の区切りになるときに使います。場面が偶然見つけた未編集の映像のように感じられるべき場合には向きません。"
+        },
+        {
+          "index": 4,
+          "text": "その場合はカットを隠すか、カットしません。具体的な種類を選びます。"
+        },
+        {
+          "index": 5,
+          "text": "「かっこいい切り替え」はショットの指示ではありません。Wipe、Match、Mix、光、Whipなどを明記します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "継ぎ目の役割を決めます。対応ならMatch Cut、混合ならDissolve、空白ならFade、境界の移動ならWipe、指差しならIris、ブレならWhip Pan、空間の変化ならSet Transitionです。前後の映像を一緒に設計します。"
+        },
+        {
+          "index": 1,
+          "text": "プロンプト例：[Subject]の周囲に設計されたTransition、継ぎ目をWipe、Morph、Match、光などの動きとして見せる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "幕の区切り、世界の飛躍、映画自体についてのジョーク、場面をどう離れるかが重要なときに使います。会話の切り返しすべてには使いません。"
+        },
+        {
+          "index": 1,
+          "text": "継ぎ目でカメラ以外に何も変わらないなら、通常のカットが適した設計です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Match Cutは明確なカットを越える対応です。Dissolveは映像の混合です。"
+        },
+        {
+          "index": 1,
+          "text": "Whip Panはブレで継ぎ目を隠すことも見せることもできます。Wipeは移動する境界を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "Transitionsは継ぎ目を表現にするという選択の総称です。Invisible Cutは継ぎ目を隠す反対の考え方です。"
+        },
+        {
+          "index": 3,
+          "text": "Match Cut\n二つの映像を同じ発想でつなぎます。"
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan\n場面転換、オチ、急な注意の移動に使います。"
+        },
+        {
+          "index": 5,
+          "text": "Dissolve\n記憶、時間の経過、場面の穏やかな終わりを表します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Match Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Dissolve"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『スター・ウォーズ』は方向のあるWipeで場面転換を連続活劇の文法にします。『2001年宇宙の旅』は明確なMatch Cutで映画最大の時間の飛躍を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "すべてのカットへ貼る素材としてではなく、見える継ぎ目が物語を運べる例として参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは意図せず見えてしまったInvisible Cutや、手法を選ばず使うMorphです。前後に設計された関係がなく、フィルターで混ざることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "種類を選び、両側に役割を与え、その手法に合う動きだけを実行します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるTransitionsとは？"
+        },
+        {
+          "index": 1,
+          "text": "観客に継ぎ目を見せるために設計した場面転換です。前後を一組として計画し、Wipe、Match、混合、光などの動きを表現にします。"
+        },
+        {
+          "index": 2,
+          "text": "TransitionsとMatch Cutの違い"
+        },
+        {
+          "index": 3,
+          "text": "Match Cutは明確なカットで対応を作る一種類です。TransitionsはMatch、Wipe、Dissolve、Whipなど、見える継ぎ目を選ぶこと全般を指します。"
+        },
+        {
+          "index": 4,
+          "text": "Transitionsはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "Aからどう離れるか自体が物語になるときです。会話の切り返しすべてに装飾せず、隠すべき継ぎ目を見える動きにしないようにします。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でTransitionsを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "A、B、継ぎ目の種類を指定します。例：[Subject]の周囲に設計されたTransition、継ぎ目をWipe、Morph、Match、光などの動きとして見せる。「シームレス」「かっこいい」だけの曖昧な指定は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Transitionsの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Dissolve"
+    },
+    {
+      "index": 9,
+      "alt": "Transitions"
+    }
+  ]
+}

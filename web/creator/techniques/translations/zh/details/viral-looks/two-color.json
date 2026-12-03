@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/two-color",
+  "sourceHtmlSha256": "dffe299bb98375915965e7eb9f64ec969ca4ea3b12e84bc712854b62098fd13d",
+  "description": "Two Color 以两种色相或单色加一个重点色构成画面，采用印刷般严格的配色规则。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合海报、寓言或政治静帧：将两色分配给阴影与光，或主体与背景，去除其他颜色；重点色可属于外套、人物或世界状态。"
+        },
+        {
+          "index": 1,
+          "text": "自然肤色可能违反规则，除非其中一种颜色就是肤色；轻微调色或运动时随机漏色不适合。"
+        },
+        {
+          "index": 2,
+          "text": "选择必须稳定，额外墨色是泄漏而非丰富。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定 35 至 50mm 机位，规划服装和墙面，仅保留两色，或单色加一个重点色。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Two-color law on [Subject], a pair of hues doing all the drawing, print as cinematography，并指定两种色相。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合海报、寓言、政治静帧或唯一有色的外套；不要变成残留多色的青橙大片。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Palette 可限制颜色但允许多于两种；Monochrome 是一种墨色。"
+        },
+        {
+          "index": 1,
+          "text": "Two Color 使用一对颜色或单色加重点色；额外颜色残留意味着使用 Palette 或未遵守规则。"
+        },
+        {
+          "index": 2,
+          "text": "Palette\n过多颜色会成为噪声。"
+        },
+        {
+          "index": 3,
+          "text": "Monochrome\n简化为线条。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Palette"
+        },
+        {
+          "index": 1,
+          "alt": "Monochrome"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《辛德勒的名单》在黑白中保留红外套；《欢乐谷》让色彩随状态变化出现。"
+        },
+        {
+          "index": 1,
+          "text": "《罪恶之城》用精选色彩点缀高对比黑白；规则比 LUT 更重要。"
+        },
+        {
+          "index": 2,
+          "text": "保持选择稳定。"
+        },
+        {
+          "index": 3,
+          "text": "《辛德勒的名单》（1993）\n女孩红外套在黑白画面中突出。"
+        },
+        {
+          "index": 4,
+          "text": "《欢乐谷》（1998）\n色彩随城镇和人物变化选择性出现。"
+        },
+        {
+          "index": 5,
+          "text": "《罪恶之城》（2005）\n精选色彩点缀高对比黑白。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Schindler’s List 1993"
+        },
+        {
+          "index": 1,
+          "alt": "Pleasantville 1998"
+        },
+        {
+          "index": 2,
+          "alt": "Sin City 2005"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "青橙大片或随机漏色会留下大量额外色彩。"
+        },
+        {
+          "index": 1,
+          "text": "仅分配两种色相，遮挡和运动中保持稳定。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Two Color 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "两种色相构成画面，或在单色世界保留一个重点色的双色／局部色规则，而非轻微调色。"
+        },
+        {
+          "index": 2,
+          "text": "Two Color 与 Monochrome 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Monochrome 使用一种墨色；Two Color 使用两色，或单色加选定信号。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Two Color？"
+        },
+        {
+          "index": 5,
+          "text": "海报、寓言、政治静帧或反复出现的色彩信号；青橙残留和漏色遮罩不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Two Color 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定两种色相并规划服装，再写 Two-color law on [Subject], a pair of hues doing all the drawing, print as cinematography；去除其他颜色并在运动中保持规则。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Two Color 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Palette"
+    },
+    {
+      "index": 2,
+      "alt": "Monochrome"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "Schindler’s List 1993"
+    },
+    {
+      "index": 6,
+      "alt": "Pleasantville 1998"
+    },
+    {
+      "index": 7,
+      "alt": "Sin City 2005"
+    },
+    {
+      "index": 8,
+      "alt": "Two Color"
+    }
+  ]
+}

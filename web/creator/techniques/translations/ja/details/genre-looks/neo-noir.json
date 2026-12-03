@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/neo-noir",
+  "sourceHtmlSha256": "18d0f22441a0bf6bdb31ba78b0891f4dbb43bfe36d9d4e5a9695941feb06ecaf",
+  "description": "ノワールの硬い光と孤立した人物配置を保ちつつ、銀色の夜をナトリウム灯、ネオン、タングステンなどの色で置き換える現代的な犯罪映画の表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街は罠のままですが、罠に色があります。雨がマゼンタやシアンを運びます。"
+        },
+        {
+          "index": 1,
+          "text": "街灯がコートを黄土色にし、半分の顔、濡れた街、光に孤立する人物という構図は残ります。"
+        },
+        {
+          "index": 2,
+          "text": "画像がカラーになるだけで、時代物の銀色、未来の画面だけの光、原色の脅威とは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "古典的なFilm Noirにはネオンの色がなく、Tech Noirはデジタル都市で犯罪を扱います。"
+        },
+        {
+          "index": 4,
+          "text": "Vaporwaveはピンクとシアンを使っても罪や捜査を必要としません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "斜めの硬い主光と高いコントラストを保ち、ネオン、ナトリウム灯、濡れた路面へ漏れる室内光で色を加えます。"
+        },
+        {
+          "index": 1,
+          "text": "肌を青緑の影と橙の光にするか、意図的に混ぜます。35mmや40mmのアナモルフィック、または35mmの球面レンズを使えます。"
+        },
+        {
+          "index": 2,
+          "text": "固定した広い画面、遅い追跡、顔への接近を使います。古典的な銀色の代わりの色、実際のネオン、雨を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "現代やカラーの時代物の犯罪場面に、雨と憂鬱が必要な場合に。硬い光や孤立した配置がない単なる青緑と橙の色処理にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Neo-Noirはカラーのノワール、Film Noirは銀色の古典です。"
+        },
+        {
+          "index": 1,
+          "text": "Tech NoirはSFのセットと画面の光を加えます。Teal and Orangeは色調整であり、それだけではノワールの配置になりません。"
+        },
+        {
+          "index": 2,
+          "text": "Neon Practicalsは光源、Neo-Noirは光源に犯罪の構図を加えます。"
+        },
+        {
+          "index": 3,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n街自体が照明になる。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n現代的な色の対比。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Film Noir"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Chinatownはカラーの時代物に硬い太陽とブラインドの室内を使います。Blade Runnerは雨、煙、ネオンを探偵の物語に使います。"
+        },
+        {
+          "index": 1,
+          "text": "Driveは夜のピンクとシアンの灯り、固定された憂鬱を見せます。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "白黒のFilm Noirや、硬い光のないTeal and Orangeとは異なります。均一に照らされた夜や、理由のない色は違います。"
+        },
+        {
+          "index": 1,
+          "text": "ネオンやナトリウム灯を指定し、硬い明暗比と濡れた地面を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のNeo-Noirとは？"
+        },
+        {
+          "index": 1,
+          "text": "犯罪、孤立、硬い光、雨というノワールを、ネオンやナトリウム灯などカラーの光で再構成した表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noirとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Film Noirは白黒の明暗、Neo-Noirは色のある実際の灯りで情報を隠します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "カラーの犯罪場面に雨、ネオン、半分が影の顔が必要な場合に。銀色の古典、未来技術だけの光、パステルの懐古には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Neo-noir look on [Subject], color where classic noir was silver, neon practicals, rain, hard key, unfilled cheek, contemporary crime blocking. ネオンの色を明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "ネオノワールの例"
+    },
+    {
+      "index": 1,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 4,
+      "alt": "Neo-Noir"
+    }
+  ]
+}

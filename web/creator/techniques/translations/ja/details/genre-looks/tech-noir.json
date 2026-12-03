@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/tech-noir",
+  "sourceHtmlSha256": "83d3a282e0b1123ff55687b71ea9846d43d5c4bba78ce59ff6f9df34417983e6",
+  "description": "硬い光、雨、孤立した犯罪映画の構図に、画面、LED、企業の高層ビルなどSFの光源と都市を組み合わせる表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "未来は濡れていて罪深く、探偵や逃亡者、機械が広告やモニターに照らされる雨の中を歩きます。"
+        },
+        {
+          "index": 1,
+          "text": "顔の半分は影ですが、主光は街灯だけではありません。"
+        },
+        {
+          "index": 2,
+          "text": "広告板、端末、警察のスキャナーが光源です。単なるディストピアやNeo-Noirとは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "Dystopianは犯罪なしの昼の官僚制度も含み、Neo-Noirは未来技術のない現代の駐車場でも成立します。"
+        },
+        {
+          "index": 4,
+          "text": "Tech Noirには捜査の構図と機械都市の両方が必要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "硬い主光、暗い頬、濡れた地面を保ち、タングステンの代わりに画面やLEDを主光とし、街灯やネオンも残します。"
+        },
+        {
+          "index": 1,
+          "text": "煙や雨で空気を見せ、35mmや40mmのアナモルフィック、時に望遠で高層ビルを圧縮します。"
+        },
+        {
+          "index": 2,
+          "text": "看板の下に人物を小さく置き、画面に照らされた顔へ寄ります。未来の犯罪、画面の光、雨、企業の夜を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "未来都市が犯罪現場でもあり、画面が顔を照らす場合に。清潔なユートピアのUIや未来技術のない現代のノワールには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tech NoirはノワールとSF、Neo-Noirは未来技術を必要としないカラーのノワールです。"
+        },
+        {
+          "index": 1,
+          "text": "Dystopianは昼の社会制度も扱い、Neon Practicalsは光源です。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noirは銀色の先祖です。画面、ビル、機械が光源でなければNeo-Noirのままです。"
+        },
+        {
+          "index": 3,
+          "text": "Neo-Noir\nカラー以降のノワール。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n街自体が照明になる。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Neo-Noir"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blade Runnerは雨とネオン、機械都市の探偵を組み合わせます。The Terminatorは夜の街と未来の機械を対置します。"
+        },
+        {
+          "index": 1,
+          "text": "Ghost in the Shell (1995)は画面、雨、捜査を同一性の物語にします。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "現代のネオン犯罪だけのNeo-Noirや、捜査の構図がない灰色のDystopianとは異なります。画面の光源がない、雨の夜がない場合は不足です。"
+        },
+        {
+          "index": 1,
+          "text": "画面の光、雨、高層ビル、孤立した犯罪の構図を加えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTech Noirとは？"
+        },
+        {
+          "index": 1,
+          "text": "ノワールの犯罪と照明をSFのデザインに組み合わせ、画面や企業都市を光源とする表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Neo-Noirとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Neo-Noirはカラーのノワールで、Tech Noirには未来技術が光源や脅威として必要です。Blade Runnerは両方に当てはまります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "未来が濡れた犯罪現場であり、画面が顔を照らす場合に。古典的な銀色、昼の社会制度、捜査のないパステルには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Tech-noir on [Subject], future crime, screens as practicals, rain, corporate night, hard unfilled key. 具体的な画面を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "テックノワールの例"
+    },
+    {
+      "index": 1,
+      "alt": "Neo-Noir"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Tech Noir"
+    }
+  ]
+}

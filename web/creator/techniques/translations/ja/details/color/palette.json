@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/palette",
+  "sourceHtmlSha256": "6b1df8b4626f90d94142f0533b9c7e11faa23358929f16500df5d6bc690509fe",
+  "description": "カラーパレットは、セット、衣装、光、グレーディングを通して限られた色相を規則にする。多すぎる色を雑音と考え、選んだ少数の色に役割を担わせ、場所、時代、物語の状態を区別できる。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "デザインを規則にする。黄色い砂漠の章、赤い布のうそ、ミント色のホテルなど、観客は規則を学び、その破れを感じる。"
+        },
+        {
+          "index": 1,
+          "text": "Trafficは物語の筋ごとに色を変え、どの筋にいるかを分からせる。ホテルをピンクや紫で統一し、新しい部屋でその色の組を破ることもできる。"
+        },
+        {
+          "index": 2,
+          "text": "場所本来の、設計されていない色を保つNatural Gradeには向かない。制限が彩度ゼロだけならMonochromeだ。"
+        },
+        {
+          "index": 3,
+          "text": "Split Toningは階調曲線を塗り分ける。パレットは壁や服を含め、世界を塗り分ける。変化は意味のある状態を区別し、無作為な変化を増やすためには使わない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "物語の筋ごとに、美術、衣装、照明、色調整を通した色の規則を決める。観客が学べる程度に安定させてから、意図的に破る。"
+        },
+        {
+          "index": 1,
+          "text": "余計なネオンや青いビニール袋などの色を画面から外す。例：Restricted palette on [Subject], a few chosen hues doing all the work, design as law."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "多すぎる色が雑音になる場合や、物語の筋を色で区別させたい場合に使う。無作為な見た目の変化にはせず、色の多いセットにグレーディングだけで分離を加えることとも区別する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Monochromeは色相のない一つの階調。Split Toningは色調整で明部と暗部を分ける。"
+        },
+        {
+          "index": 1,
+          "text": "Color Shiftは観客に見せる変化。Heroのようにパレット内でHyper-Saturationを使えるが、彩度は色の種類の制限ではない。"
+        },
+        {
+          "index": 2,
+          "text": "パレットは使用を認める色相の、設計された組だ。"
+        },
+        {
+          "index": 3,
+          "text": "Split Toning\n暗部と明部を別々の色の支配下に置く。"
+        },
+        {
+          "index": 4,
+          "text": "Monochrome\n線と明暗の描写へそぎ落とす。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Split Toning"
+        },
+        {
+          "index": 1,
+          "alt": "Monochrome"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Heroは出来事の異なる版を、変わる支配色で整理する。The Grand Budapest Hotelは、パステルや紫を観客が学べる組としてホテル空間に使う。"
+        },
+        {
+          "index": 1,
+          "text": "Trafficは物語の筋ごとに異なる色の処理を使う。砂漠の軍勢の静止画でなく、規則の表現原理を参考にする。"
+        },
+        {
+          "index": 2,
+          "text": "Traffic 2000\n物語の筋ごとに異なる色の処理を使う。"
+        },
+        {
+          "index": 3,
+          "text": "Hero 2002\n出来事の異なる版を、変わる支配色で整理する。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Traffic 2000"
+        },
+        {
+          "index": 1,
+          "alt": "Hero 2002"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "管理していないセットにSplit Toningを掛けるだけ、またはNatural GradeにLUTを掛けるだけになりやすい。衣装や背景の人物から余計な色が漏れる、家具と色調整が争う状態が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "先に壁、服、照明を制御し、その規則の範囲でグレーディングする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPaletteとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "場所、時代、物語の筋の規則として使う、限られた色相の組です。セット、衣装、光、色調整が同じ少数の色に従います。"
+        },
+        {
+          "index": 2,
+          "text": "PaletteとSplit Toningの違い"
+        },
+        {
+          "index": 3,
+          "text": "Split Toningはグレーディングで明部と暗部に色を付けます。パレットは壁、服、小道具、照明として世界の中に設計します。全色が混在する乱雑なセットにも分離調色はできますが、パレットならその乱雑さ自体を許しません。"
+        },
+        {
+          "index": 4,
+          "text": "Paletteはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "少数の色にすべてを担わせたい場合や、筋を色で識別させたい場合に使います。実在の場所を設計されていないまま残す必要があれば避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でPaletteをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Restricted palette on [Subject], a few chosen hues doing all the work, design as lawと書き、色相を列挙します。衣装とセットの余分な色を避けるよう指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Paletteの例"
+    },
+    {
+      "index": 1,
+      "alt": "Split Toning"
+    },
+    {
+      "index": 2,
+      "alt": "Monochrome"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Traffic 2000"
+    },
+    {
+      "index": 6,
+      "alt": "Hero 2002"
+    },
+    {
+      "index": 7,
+      "alt": "Palette"
+    }
+  ]
+}

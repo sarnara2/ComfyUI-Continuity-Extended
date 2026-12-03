@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/negative-space",
+  "sourceHtmlSha256": "1dcc662509e1ebffd883a588bbbb082acaef9528f886612c26f0449b730c862d",
+  "description": "네거티브 스페이스는 피사체 주변이나 옆에 비교적 비어 있는 넓은 영역을 남겨 부재에 무게를 준다. 빈 공간도 하늘, 벽, 눈이나 바다 같은 세계의 일부이며 피사체는 작거나 예상 밖의 위치를 차지한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "외로움, 불안과 기다림에는 공간이 필요하다."
+        },
+        {
+          "index": 1,
+          "text": "거대한 건축물 아래 낮은 얼굴, 사막 속 작은 사람, 텅 빈 벽을 마주한 여성처럼 빈 영역이 다른 등장인물이 된다. 이야기가 가득한 혼잡한 장면에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "빈 벽이 단지 조명하지 않은 세트라면 의미 있는 빈 공간이 아니라 노출 실패다. 비어 있다고 자동으로 의미가 생기지 않는다."
+        },
+        {
+          "index": 3,
+          "text": "불균형 구도와 Short Siding은 관련 있지만 같은 뜻이 아니다. 머리 위의 날씨 같은 여백, 시선 옆의 미래 또는 작은 인물을 둘러싼 무관심한 세계일 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "화면을 넓히기 전에 빈 영역의 의미를 정하고 시선, 헤드룸과 배경 세부를 조절한다."
+        },
+        {
+          "index": 1,
+          "text": "긴 렌즈는 단순한 영역 앞의 작은 인물을 분리하고 광각은 공간을 실제로 넓게 만들 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "자동으로 균형을 맞추지 않는다. 빈 날씨의 질감을 유지하려면 조리개를 조이고 색조로 녹이려면 연다."
+        },
+        {
+          "index": 3,
+          "text": "[Subject] 주변의 광대한 빈 공간, 작은 인물과 부재의 무게를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "하늘 아래 인물, 천장 아래 얼굴 또는 창백한 벽 가장자리의 몸처럼 고립, 기다림이나 땅이 인물보다 중요할 때 사용한다. 조명하지 않은 벽을 설계된 빈 공간과 혼동하지 않고 불균형이 의도라면 자동으로 균형을 맞추지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Extreme Long Shot은 이런 공간을 자주 만드는 화면 크기다. Negative Space는 클로즈업 얼굴 위의 천장에도 쓸 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Short Siding은 시선 앞 공간을 빼앗는다. Negative Space는 어느 방향에도 놓일 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "Void는 세트를 완전히 없앤다. Negative Space는 여전히 세계 안에 있다."
+        },
+        {
+          "index": 3,
+          "text": "Clean Frame은 작은 인물 없이 가장자리를 정리한다. Headroom은 이 개념의 수직 부분이다."
+        },
+        {
+          "index": 4,
+          "text": "Extreme Long Shot\n규모 자체가 감정이다."
+        },
+        {
+          "index": 5,
+          "text": "Short Siding\n인물이 숨 쉴 공간을 빼앗는다."
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Short Siding"
+        },
+        {
+          "index": 2,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Ida는 건축물과 하늘의 넓은 영역 아래에 얼굴을 낮게 둔다. L'Avventura는 섬과 빈 해안이 사람보다 중요하게 보이게 한다."
+        },
+        {
+          "index": 1,
+          "text": "Her는 창백한 실내와 도시의 공기를 작은 몸의 상대로 사용한다."
+        },
+        {
+          "index": 2,
+          "text": "Mr. Turner는 인물을 날씨 아래에 두고 No Country for Old Men은 위로하지 않는 풍경을 보여 준다."
+        },
+        {
+          "index": 3,
+          "text": "사막 세트가 아닌 부재의 표현을 참고한다."
+        },
+        {
+          "index": 4,
+          "text": "Ida 2013\n건축물과 하늘의 넓은 영역 아래에 얼굴을 낮게 둔다."
+        },
+        {
+          "index": 5,
+          "text": "Mr. Turner 2014\n인물이 큰 공간과 대기 아래에 놓인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Ida 2013"
+        },
+        {
+          "index": 1,
+          "alt": "Mr. Turner 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "지평선이 복잡한 Extreme Long Shot이 될 수 있다. 작은 인물 뒤의 세부가 서로 경쟁하는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "영역을 단순화하거나 복잡함이 의도라면 빈 공간이 아닌 Architexture로 다룬다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Negative Space란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "피사체 주변이나 옆의 넓은 빈 영역으로, 하늘·벽·눈·바다처럼 여전히 세계로 읽힙니다. 비어 있는 영역에도 무게가 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Negative Space와 Void의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space는 장소 안의 빈 공간입니다. Void는 검정, 흰색 또는 아무것도 없는 공간처럼 장소 자체를 지웁니다. 둘 다 고립시키지만 전자만 공간 관계가 남습니다."
+        },
+        {
+          "index": 4,
+          "text": "Negative Space는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "고립, 기다림 또는 무관심한 땅처럼 부재가 역할을 해야 할 때 사용합니다. 꾸미지 않은 벽을 잊어버린 것과 혼동하지 않고 불균형을 장면의 압박과 연결합니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Negative Space를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "인물의 위치와 빈 영역을 지정하세요. [Subject] 주변의 광대한 빈 공간, 작은 인물과 부재의 무게를 적고 화면 아래나 한쪽 끝에 두며 빈 공간의 추가 소품은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Negative Space 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Short Siding"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Ida 2013"
+    },
+    {
+      "index": 7,
+      "alt": "Mr. Turner 2014"
+    },
+    {
+      "index": 8,
+      "alt": "Negative Space"
+    }
+  ]
+}

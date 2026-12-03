@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/lava",
+  "sourceHtmlSha256": "0777af9b77e32bf631cb91218be5114932450d844c23b8dc9c380adebe57226f",
+  "description": "Lava 风格以熔岩发光：黑色硬壳、橙色裂口、自下而上的热光和空气中的热浪。普通街道加橙色调色并不具备地质质感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合世界末日、愤怒或烧灼场景的爱情：夜景、小人物、灼热裂缝。只有底部照明而没有硬壳，更像篝火。"
+        },
+        {
+          "index": 1,
+          "text": "厨房争吵不适合熔岩，除非是刻意的玩笑；暖色 LUT 或没有空气热变形也不够。"
+        },
+        {
+          "index": 2,
+          "text": "展现硬壳与流动，不要火山公园标牌。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "略高或视平机位，小人物，24 至 35 毫米镜头，固定拍摄。由下方照明：灼热裂缝、黑色岩石与热浪。"
+        },
+        {
+          "index": 1,
+          "text": "夜景。提示词：Lava light on [Subject], black crust, orange wounds, heat as the key from below."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合世界末日、愤怒或仍在熔化的场景；不要只给普通街道加橙色调色，也不适合厨房争吵，除非有意制造地质玩笑。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hard Light 指光线硬度；Underlighting 指下方光源方向，不要求岩浆。"
+        },
+        {
+          "index": 1,
+          "text": "Lava 把地质现象作为光源：硬壳、流动、热浪和下方主光。沥青加橙色 LUT 并不够。"
+        },
+        {
+          "index": 2,
+          "text": "Hard Light\n表现粗粝、正午阳光或审讯。"
+        },
+        {
+          "index": 3,
+          "text": "Underlighting\n光源可以是火、地面屏幕或怪物。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 1,
+          "alt": "Underlighting"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手 2049》的熔炉从下方向人物投射橙光；火山电影和《指环王：王者无敌》将熔岩流同时作为环境与光源。"
+        },
+        {
+          "index": 1,
+          "text": "重点是下方光线，借鉴手法，不复制火山口。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是普通街道加橙色调色，或只有底部照明没有地质结构；迹象是缺少硬壳和热浪。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：黑岩、灼热裂缝和自下而上的热光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Lava 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "熔岩同时作为布景和主光：黑色硬壳、橙色裂口、下方热光和空气热浪，而非橙色 LUT。"
+        },
+        {
+          "index": 2,
+          "text": "Lava 与 Underlighting 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Underlighting 是任何来自下方的主光；Lava 还需要岩浆、硬壳、流动和热变形。篝火只是底部照明。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Lava？"
+        },
+        {
+          "index": 5,
+          "text": "适合世界末日、愤怒和熔化场景；避免普通橙色街道或厨房争吵，除非有意制造熔岩玩笑。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Lava 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "夜景、小型 [Subject]，然后写：Lava light on [Subject], black crust, orange wounds, heat as the key from below. 要求热浪与硬壳。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Lava 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 4,
+      "alt": "Underlighting"
+    },
+    {
+      "index": 5,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 6,
+      "alt": "Lava"
+    }
+  ]
+}

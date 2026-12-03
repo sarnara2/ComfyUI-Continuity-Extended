@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/flash-comic",
+  "sourceHtmlSha256": "045a1d88b865985d2e94cd3b927e15b28fc58958b6c31adb4e9f2789aac89d18",
+  "description": "Flash Comicは漫画のインク線と網点に強い白いストロボを組み合わせ、印刷画面とパパラッチの閃光を一度に表現します。閃光のない静かな漫画表現とは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "パンチ、登場、公開され盗まれたような瞬間の冗談に。動作途中の被写体、一色のアクセント、吹き出しなし。Comicはページを作ります。"
+        },
+        {
+          "index": 1,
+          "text": "ここでは光のコマ枠として白い閃光を加えます。静かな肖像やインクのないフラッシュ写真には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "印刷の規則がなければパパラッチ、ストロボがなければComicです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の高さ、35〜50mm、動作途中で固定。インクの縁、網点、カメラ上の強いフラッシュ、一色のアクセントを使います。"
+        },
+        {
+          "index": 1,
+          "text": "吹き出しは入れません。例: Flash-comic of [Subject], inked edges plus a strobe bang, print and paparazzi in one hit."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "パンチ、登場、公開された瞬間の奪取に。静かな肖像や吹き出しには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Comicは閃光のないページ。2000s Paparazziはインクのないストロボです。"
+        },
+        {
+          "index": 1,
+          "text": "Flash Comicは両方を一度に使います。閃光を消しても成立するならComicです。"
+        },
+        {
+          "index": 2,
+          "text": "Comic\n印刷が世界になります。"
+        },
+        {
+          "index": 3,
+          "text": "2000s Paparazzi\n名声をストロボで表します。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Comic"
+        },
+        {
+          "index": 2,
+          "alt": "2000s Paparazzi"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ディック・トレイシー』の印刷的な顔にストロボを重ねる発想。『スパイダーマン：スパイダーバース』は印刷表現の参考であり、画面をコピーするものではありません。"
+        },
+        {
+          "index": 1,
+          "text": "爆発したコマのような静止画にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ストロボのないComic、またはインクのないパパラッチ。要素が片方だけなのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "動作途中のインク線と白い閃光を組み合わせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFlash Comicとは？"
+        },
+        {
+          "index": 1,
+          "text": "インクの縁、網点、強い白いフラッシュを組み合わせた爆発するコマ。静かなComicや普通のパパラッチではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Flash ComicとComicの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Comicは実写に印刷表現を着せ、Flash Comicはパパラッチの閃光を足します。静かなインク画面ならComicです。"
+        },
+        {
+          "index": 4,
+          "text": "Flash Comicを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "パンチ、登場、公開された瞬間の奪取に。静かな肖像や吹き出しは避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "動作途中を指定し Flash-comic of [Subject], inked edges plus a strobe bang, print and paparazzi in one hit. と書きます。一色のアクセントを保ち、吹き出しを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Flash Comicの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Comic"
+    },
+    {
+      "index": 5,
+      "alt": "2000s Paparazzi"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "フラッシュコミック"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/vignette",
+  "sourceHtmlSha256": "d16aa22c18ae95a60de67388c9bfba533f9e6d1b639e18e07631c8b17104b041",
+  "description": "Vignette 因镜头光学衰减、镜筒遮挡、滤镜或后期使画面边缘变暗、去饱和或降低反差；自然光学渐晕随镜头变化。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "角落损失曝光，注意力集中中央，无需给演员打聚光灯。"
+        },
+        {
+          "index": 1,
+          "text": "复古广角和部分变形镜头可能自然产生；Cameo Lighting 类似但来自布景照明而非光学衰减。"
+        },
+        {
+          "index": 2,
+          "text": "可用于引导视线、模仿旧镜头或表现离轴更暗；应温和到两侧仍存在。"
+        },
+        {
+          "index": 3,
+          "text": "每个广景都压一个重黑椭圆不适合；完全几何的黑边且与镜头无关更像滤镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "开大光圈的旧镜头、覆盖圈较小的广角或边缘滤镜可产生衰减；自然光学可遵循余弦四次方规律。"
+        },
+        {
+          "index": 1,
+          "text": "机械渐晕是镜筒遮住光束；后期应柔和模拟镜头滚降，而非硬椭圆。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：natural optical vignette, edges falling off, vintage falloff, not a post oval."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "蓝调时刻屋顶人物，角落暗约一档，中心保留外套与城市时可用；不要压黑群像边缘人物。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cameo Lighting 是暗布景中照亮人物，黑暗在场景中而非镜头里。"
+        },
+        {
+          "index": 1,
+          "text": "Vintage Cine Glass 常含自然渐晕及像差；Central Framing 是渐晕可支持的构图选择。"
+        },
+        {
+          "index": 2,
+          "text": "Halation 让高光发散；Vignette 暗化边缘。"
+        },
+        {
+          "index": 3,
+          "text": "Vintage Cine Glass\n记忆、年代或美感优先于分辨率。"
+        },
+        {
+          "index": 4,
+          "text": "Cameo Lighting\n抹去世界，保留人物。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Vintage Cine Glass"
+        },
+        {
+          "index": 1,
+          "alt": "Cameo Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《巴里·林登》烛光房间可见快速复古镜头自然角落衰减；《女巫》让边缘安静变暗以集中视线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是圆形裁切、Cameo 聚光或过重社交媒体椭圆；完美黑椭圆、边缘人物被压死且与镜头无关是信号。"
+        },
+        {
+          "index": 1,
+          "text": "使用柔和按曝光档位滚降，保留边缘信息并匹配镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Vignette 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "画面边缘因光学、镜筒、滤镜或调色而变暗或降低反差；自然光学渐晕不同于后加椭圆。"
+        },
+        {
+          "index": 2,
+          "text": "Vignette 与 Cameo Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Cameo 是暗布景中的受光人物；Vignette 是即使布景均匀，画面自身向角落失光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Vignette？"
+        },
+        {
+          "index": 5,
+          "text": "引导视线或匹配复古镜头时；尤其群像和广景需要边缘时，不要默认压黑。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Vignette 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求自然光学衰减、角落约暗一档、无硬后期椭圆；若由复古镜头造成则指定镜头。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Vignette 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Vintage Cine Glass"
+    },
+    {
+      "index": 2,
+      "alt": "Cameo Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 5,
+      "alt": "Vignette"
+    }
+  ]
+}

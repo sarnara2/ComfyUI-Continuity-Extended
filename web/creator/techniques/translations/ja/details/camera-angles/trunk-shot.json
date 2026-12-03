@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/trunk-shot",
+  "sourceHtmlSha256": "2bd3865683dacd95db345bf5134027742df4c870120b3e73e041d8409301785a",
+  "description": "Trunk Shotは車のトランクや狭い穴の内部から、ふたを開けた人々を見上げます。ふたと縁が下を覗く顔を囲む、具体的な場所からの低い視点であり、駐車場での一般的な見上げではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "観客は物か隠された身体になります。明るいふたの上に二人の顔が現れ、こちらを見下ろし、暗い縁が画面の端を覆います。"
+        },
+        {
+          "index": 1,
+          "text": "立つ人は高さを、カメラは秘密を持ち、力と好奇心が入れ替わります。タランティーノの犯罪映画で車のトランクが有名になりましたが、木箱や楽器ケースなども同じ物理を持てます。"
+        },
+        {
+          "index": 2,
+          "text": "街路のLow Angleにはふたがなく、塔を見るWorm's-Eye Viewにはレンズを覗く人がいません。"
+        },
+        {
+          "index": 3,
+          "text": "開口部が見えなければこのショットではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "トランク、箱、底が開いたセットの内部に低いカメラを置き、容器の縁を画面の複数の側に残します。"
+        },
+        {
+          "index": 1,
+          "text": "ふたの動きを演出し、俳優の視線を同じ内部の点へ向けます。昼光や駐車場の照明が開いたふたから入る根拠のある光になり、内部は影のままです。"
+        },
+        {
+          "index": 2,
+          "text": "例: trunk shot looking up from inside a car trunk or confined pit, rim framing the faces."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "誰かがトランクにいる、または容器内部から発見を見せる場面に。例えば二人がふたを開けて身を乗り出し、明るい空と暗い縁の間でレンズを見下ろします。"
+        },
+        {
+          "index": 1,
+          "text": "車のない立つギャングへの装飾的なLow Angleには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low Angleは容器なしの見上げ。Worm's-Eye Viewは地面から建築を見上げます。"
+        },
+        {
+          "index": 1,
+          "text": "Object POVも物の中に置けますが、通常は人が開けるのではなく物が世界を移動します。すでに登場した拘束された人のPOVはTrunk Shotと重なることがあります。"
+        },
+        {
+          "index": 2,
+          "text": "Low Angle\n力、記念碑性、威圧。"
+        },
+        {
+          "index": 3,
+          "text": "Worm's-Eye View\n被写体は塔、観客はほこりです。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Worm's-Eye View"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『パルプ・フィクション』はトランク内部から見下ろすジュールスとヴィンセントを捉え、『レザボア・ドッグス』も開いたトランクへの同じ視線を使います。"
+        },
+        {
+          "index": 1,
+          "text": "『キル・ビル』や『フロム・ダスク・ティル・ドーン』も穴とふたの文法を使います。縁、ふた、箱内への視線を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "Reservoir Dogs 1992\n登場人物が開いたトランクを見下ろします。"
+        },
+        {
+          "index": 3,
+          "text": "Pulp Fiction 1994\nトランク内部からジュールスとヴィンセントを見ます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "車道の一般的なLow Angleとの混同。立つ人の全身、ふたも縁もなく駐車場の地平が見えるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "トランク内部、画面内の縁、開口部に身を乗り出す顔、下向きの視線を指定。カメラが上昇して観察者を見せれば容器を離れています。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTrunk Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "車のトランクなどの内部から見上げるショット。ふたと縁が見下ろす人物を囲み、カメラは物や拘束された人の位置にあります。"
+        },
+        {
+          "index": 2,
+          "text": "Trunk ShotとLow Angleの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Low Angleは任意の場所から目線より下で見上げます。Trunk Shotは容器の内部で、開口部と縁がなければ単なるLow Angleです。"
+        },
+        {
+          "index": 4,
+          "text": "Trunk Shotを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "トランク、木箱、ケースの内部に視点があり、立つ人が覗き込む場面に。犯罪場面への単なるスタイルとしては使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Trunk shot looking up at [Subject] from inside a car trunk, dark rim framing the faces, lid open, actors looking down into the lens. と指定。カメラは内部に留めます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "トランク内部の視点の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 5,
+      "alt": "Worm's-Eye View"
+    },
+    {
+      "index": 6,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 7,
+      "alt": "トランク内部の視点"
+    }
+  ]
+}

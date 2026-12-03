@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/kaleidoscope",
+  "sourceHtmlSha256": "9b7b5e5ea1a537a3ffbfdc91034427c5cda6102ddc10ad5ef75f31eaaa6874ae",
+  "description": "鏡や放射状の配置で一つの被写体を繰り返し、対称的な模様にする技法です。レンズ前の鏡、または上から見た人物の配置で作れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "断片が繰り返され、顔、手足、灯りが装飾になります。"
+        },
+        {
+          "index": 1,
+          "text": "Busby Berkeleyはダンサーと俯瞰カメラで作り、レンズ用の万華鏡は鏡で作ります。"
+        },
+        {
+          "index": 2,
+          "text": "ミュージカル、宝石のような室内、顔の装飾的な分裂など模様が主題の場合に使います。にじみではなく増殖です。"
+        },
+        {
+          "index": 3,
+          "text": "光の筋のトンネル、反復のない俯瞰、破れたコラージュとは異なります。鏡や放射状の反復がなければ単に雑然とした画面です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズ前のプリズムや三面鏡、鏡のセット、または俯瞰した放射状の振付を使います。"
+        },
+        {
+          "index": 1,
+          "text": "明確な対称軸と繰り返す断片を保ちます。プロンプト: kaleidoscopic fragmentation, mirrored shards, radial repeat of [Subject], not slit-scan streaks."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "赤い服の人物を鏡の断片として増やし、宝石のような対称性を作ります。消失点へ伸びるトンネルとは区別します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slit-Scanは時間を筋に伸ばし、Kaleidoscopeは鏡で空間を繰り返します。"
+        },
+        {
+          "index": 1,
+          "text": "Repetition and Patternは通常の写真内の反復です。Kaleidoscopeは光学または配置による放射状の増殖です。"
+        },
+        {
+          "index": 2,
+          "text": "Bird's-Eye Viewは俯瞰角度で、鏡や放射状配置がなければ単なる上からの視点です。"
+        },
+        {
+          "index": 3,
+          "text": "Repetition and Pattern\n制度、軍隊、ホテル、工場。"
+        },
+        {
+          "index": 4,
+          "text": "Bird's-Eye View\n人生を盤面や儀式のように見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Repetition and Pattern"
+        },
+        {
+          "index": 1,
+          "alt": "Bird's-Eye View"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Busby Berkeleyの42nd StreetやGold Diggers of 1933はダンサーを俯瞰の幾何学にします。2001: A Space OdysseyのStar Gateにも宝石のような放射状の断片があります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slit-Scan、反復のない俯瞰、コラージュとは異なります。消失点への筋、普通の俯瞰、破れた紙の層は違います。"
+        },
+        {
+          "index": 1,
+          "text": "明確な鏡の軸、同じ被写体の反復、宝石のような対称性を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のKaleidoscopeとは？"
+        },
+        {
+          "index": 1,
+          "text": "鏡や放射状の配置で一つの被写体を対称的な模様へ増やす技法です。時間の残像ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Slit-Scanとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Kaleidoscopeは鏡で断片を放射状に繰り返し、Slit-Scanは細い隙間を通した時間の蓄積を筋にします。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "装飾、ミュージカルの幾何学、鏡を使った主観的な場面に。光のトンネルや記録的な俯瞰には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "鏡の断片、放射状の対称性、繰り返す被写体を指定し、Slit-Scanのトンネルや破れたコラージュを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "万華鏡の例"
+    },
+    {
+      "index": 1,
+      "alt": "Repetition and Pattern"
+    },
+    {
+      "index": 2,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Kaleidoscope"
+    }
+  ]
+}

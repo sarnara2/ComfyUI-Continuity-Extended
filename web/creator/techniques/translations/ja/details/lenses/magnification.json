@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lenses/magnification",
+  "sourceHtmlSha256": "383f4ad67b70dd007203267ea5f6ffe0dd10b9c8b53d35b8c7ab9d060123acdb",
+  "description": "撮像面上の被写体の像と実物の大きさの比率です。高倍率は小さな世界を画面に満たし、単なる画面サイズやマクロレンズの名称とは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "尺度が失われ、ダニ、火花、布の繊維が地形になります。"
+        },
+        {
+          "index": 1,
+          "text": "Powers of Tenは倍率を段階的に変え、何が場所になるかを変えます。切り取りでなく光学的に近づくことが主題です。"
+        },
+        {
+          "index": 2,
+          "text": "一メートル先の人物のClose-Upは顔が画面を埋めても倍率は低い場合があります。"
+        },
+        {
+          "index": 3,
+          "text": "小さな空間の内部を移動するならProbe Lens、1:1に近づく光学系はMacroです。倍率は測定値です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "1:2、1:1、2:1などの比率を決め、マクロ、ベローズ、プローブ、顕微鏡を選びます。動きや揺れも拡大されるため尺度に合わせて照らします。"
+        },
+        {
+          "index": 1,
+          "text": "被写界深度は非常に浅くなります。デジタル拡大は光学的な倍率を増やしません。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: Extreme magnification of [Subject], a world inside a centimeter, scale lost on purpose."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一センチ以下の世界まで本当に近づく必要がある場合に。人物の狭い切り取りの同義語にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Macroは近接に使う光学系、Probe Lensは小さな世界に入る細い筒です。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Upは画面の切り取りで倍率が低いこともあります。Insert Shotは編集上の名称です。"
+        },
+        {
+          "index": 2,
+          "text": "Macro\n小さな物が物語になる。"
+        },
+        {
+          "index": 3,
+          "text": "Probe Lens\nカメラ本体が入れない場所へ行く。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n広すぎる空間や近さの中に置く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Macro"
+        },
+        {
+          "index": 2,
+          "alt": "Probe Lens"
+        },
+        {
+          "index": 3,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Microcosmosは虫の高倍率の世界をドラマにし、Powers of Tenは倍率の変化自体を構造にします。"
+        },
+        {
+          "index": 1,
+          "text": "画像の複製ではなく尺度の文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Extreme Close-Upや通常の接写の切り取りとは異なります。肖像の距離の目と中程度の焦点範囲は違います。"
+        },
+        {
+          "index": 1,
+          "text": "撮像面で実物大に近いかそれ以上の大きさ、浅い焦点、一センチの地形を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMagnificationとは？"
+        },
+        {
+          "index": 1,
+          "text": "撮像面の像の大きさと実物の大きさの比率です。Close-Upという名称だけでは倍率は決まりません。"
+        },
+        {
+          "index": 2,
+          "text": "Macroとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Macroは近接できる光学系、Magnificationは得られる倍率です。プローブや顕微鏡でも拡大できます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "一センチ以下の真の尺度まで近づきたい場合に。人物の狭い切り取りだけなら使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Extreme magnification of [Subject], a world inside a centimeter, scale lost on purpose. 物と可能なら1:1の倍率を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "高倍率の例"
+    },
+    {
+      "index": 1,
+      "alt": "Macro"
+    },
+    {
+      "index": 3,
+      "alt": "Probe Lens"
+    },
+    {
+      "index": 4,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 5,
+      "alt": "Magnification"
+    }
+  ]
+}

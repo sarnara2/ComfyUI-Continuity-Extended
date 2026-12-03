@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/diorama",
+  "sourceHtmlSha256": "e469c936aad75a49ed630ff289845ae99087e71153c1a83163cd52bd1e1a8d37",
+  "description": "Diorama 拍摄实体比例模型，使其代替更大的物体或环境，让真实光线照在微缩表面。尺度由纹理、速度、景深和运动建立，而非玩具般的倾斜焦带。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "城市、船只或酒店一翼按比例建在桌面或摄影棚；摄影机将其视为实景：足够景深、缓慢经过、精细窗户和远处硬主光。"
+        },
+        {
+          "index": 1,
+          "text": "水、火和烟难以处理，因为流体不会按比例缩放。适合需要真实可触摸的飞船、工业天际线或童话酒店。"
+        },
+        {
+          "index": 2,
+          "text": "乐趣是真光照在小表面；用移轴镜头把真实城市拍成模型，或通过不同距离的真人欺骗尺度，都不是此手法。"
+        },
+        {
+          "index": 3,
+          "text": "这些是相近手法；景深若只有一条薄带，微缩物就会显得微缩。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "构建符合尺度的板线、污垢与小灯；用远处硬主光模拟远方太阳。"
+        },
+        {
+          "index": 1,
+          "text": "缩小光圈，缓慢移动摄影机。"
+        },
+        {
+          "index": 2,
+          "text": "水与火可用高速拍摄帮助匹配尺度。提示词：miniature world photographed as full size, deep enough focus, tactile model surfaces, not tilt-shift toy blur."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如详细模型轨道货船、缓慢摄影机经过、小窗、黑背景与深焦；不要加一条暴露桌面尺度的水平浅焦带。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt-Shift 倾斜焦平面，让真实地景像玩具；Diorama 是真实模型，通常用深焦隐藏尺度。"
+        },
+        {
+          "index": 1,
+          "text": "Forced Perspective 从一个视点利用真人与不同比例布景；Macro 把小物体当小物体近拍。"
+        },
+        {
+          "index": 2,
+          "text": "Diorama 希望小东西看起来大。"
+        },
+        {
+          "index": 3,
+          "text": "Tilt-Shift\n让城市变模型，或用焦平面切过人群。"
+        },
+        {
+          "index": 4,
+          "text": "Forced Perspective\n不用视觉特效改变尺度。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tilt-Shift"
+        },
+        {
+          "index": 2,
+          "alt": "Forced Perspective"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手》用工业微缩模型表现城市与建筑；《2001太空漫游》拍摄飞船和空间站模型。"
+        },
+        {
+          "index": 1,
+          "text": "《布达佩斯大饭店》使用童话微缩布景；这些是模型摄影棚，不是移轴街道。"
+        },
+        {
+          "index": 2,
+          "text": "Blade Runner 1982\n工业城市景观与大型建筑外景。"
+        },
+        {
+          "index": 3,
+          "text": "2001: A Space Odyssey 1968\n飞船与空间站画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Tilt-Shift，或浅焦如桌面的数字城市：薄焦带、玩具般快速运动、粗糙纹理及像桌上倾倒的流体。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：更精细细节、更深景深、更慢移动及符合尺度的效果。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Diorama 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "拍摄代替大型物体或地点的实体比例模型；真实光线照在微缩表面，以焦点、速度和纹理让它显得真实大小。"
+        },
+        {
+          "index": 2,
+          "text": "Diorama 与 Tilt-Shift 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Diorama 是真实模型，通常用足够景深显得巨大；Tilt-Shift 是让真实大场景看似微小的焦点技巧。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Diorama？"
+        },
+        {
+          "index": 5,
+          "text": "世界应是搭建的可触摸微缩模型时使用；只想把真实城市拍成玩具，或让真人间产生尺度错觉时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Diorama 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定实体微缩模型、精细表面尺度、深焦和缓慢摄影机；禁止移轴浅焦带和玩具般快速加速。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Diorama 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tilt-Shift"
+    },
+    {
+      "index": 5,
+      "alt": "Forced Perspective"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Diorama"
+    }
+  ]
+}

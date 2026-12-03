@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/time-lapse",
+  "sourceHtmlSha256": "be4a8d9214b8b426a5497d79ad00cad72ad6ab834ab70bba0b6be9f11239a029",
+  "description": "Time-Lapse 以较长间隔拍摄画格，再连续播放，使数小时变成数秒、阴影移动、人群化为流动；它是间隔摄影而非普通镜头加速。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "揭示人无法停留足够久才能看到的规律：天气、建造、交通、植物或城市空与满。"
+        },
+        {
+          "index": 1,
+          "text": "人物常不再是主角而成为系统；摄影机通常固定，让时间成为唯一运动。"
+        },
+        {
+          "index": 2,
+          "text": "喜剧式加速表演或静止主人公对快速人群是不同配方；摄影机边走边压缩数小时则是 Hyperlapse。"
+        },
+        {
+          "index": 3,
+          "text": "太阳静止而人群加速不能称为完整昼夜延时。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "规划间隔、总时长、曝光和稳定性，默认固定摄影机。"
+        },
+        {
+          "index": 1,
+          "text": "昼转夜需逐渐调整曝光，让天空变暗时窗户亮起；宣称完整一天时太阳和影子必须移动。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Time-lapse of [Subject] or the world around them, hours in seconds, shadows sweeping, crowds as smoke."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定视点展示天气、建造或夜变晨时使用；不要仅用来让演员表演更快。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Time-Lapse 间隔拍摄；Fast Motion 加速连续镜头。Hyperlapse 在间隔拍摄上增加显著空间移动。"
+        },
+        {
+          "index": 1,
+          "text": "Timelapse Landscape 专注天气和影子；Timelapse Human 让一人静止在人群中。"
+        },
+        {
+          "index": 2,
+          "text": "Timelapse Glam 在固定面孔上间隔记录造型。"
+        },
+        {
+          "index": 3,
+          "text": "Hyperlapse\n将时长展示为速度。"
+        },
+        {
+          "index": 4,
+          "text": "Fast Motion\n真实时间容不下如此多生活。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hyperlapse"
+        },
+        {
+          "index": 2,
+          "alt": "Fast Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《失衡生活》将交通、人群和城市周期变成大规模图案；《天地玄黄》以改变的时间尺度组织城市和仪式。"
+        },
+        {
+          "index": 1,
+          "text": "借用间隔采样语法，不复制画面。"
+        },
+        {
+          "index": 2,
+          "text": "《失衡生活》（1982）\n交通、人群及城市周期成为大规模图案。"
+        },
+        {
+          "index": 3,
+          "text": "《天地玄黄》（1992）\n城市和人类活动以不同时间尺度组织。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Koyaanisqatsi 1982"
+        },
+        {
+          "index": 1,
+          "alt": "Baraka 1992"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Fast Motion：行人拖影但太阳不动，或建筑变形。"
+        },
+        {
+          "index": 1,
+          "text": "指定数小时变数秒、稳定摄影机和连续影子移动；只有人群加速未展示一天。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Time-Lapse 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以较大时间间隔拍摄画格并连续播放，使缓慢过程占据短时间。"
+        },
+        {
+          "index": 2,
+          "text": "Time-Lapse 与 Fast Motion 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Fast Motion 加速连续记录；Time-Lapse 在画格间跳过较长时间，使一天、建造或天空在数秒内播放。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Time-Lapse？"
+        },
+        {
+          "index": 5,
+          "text": "天气、建造、人群流动或夜变晨等比实时慢得多的过程。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Time-Lapse 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明数小时变数秒、影子移动及固定视点；若声称完整一天，要求太阳移动，不要只加速人群。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Time-Lapse 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Hyperlapse"
+    },
+    {
+      "index": 5,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Koyaanisqatsi 1982"
+    },
+    {
+      "index": 10,
+      "alt": "Baraka 1992"
+    },
+    {
+      "index": 11,
+      "alt": "Time-Lapse"
+    }
+  ]
+}

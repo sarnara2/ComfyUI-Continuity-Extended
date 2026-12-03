@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/head-tracking",
+  "sourceHtmlSha256": "29241b36092d8cadbaa42b20519be934b88aba494572b2a1c26c35ca49ed4947",
+  "description": "Head Tracking 将摄影机相对头骨锁定，使脸部固定在画面中，人物转头时背景环绕滑动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "脸是唯一稳定点；背景绕固定肖像滑动，可表达迷失、亲密或人物无法察觉房间变化。"
+        },
+        {
+          "index": 1,
+          "text": "远处长焦跟随转头并不等于刚性锁定；SnorriCam 通常固定胸部并显示身体，Head Tracking 特指锁定脸。"
+        },
+        {
+          "index": 2,
+          "text": "转头必须使背景掠过。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用头盔、面部支架或数字头骨锁定；脸清晰，不额外变焦。"
+        },
+        {
+          "index": 1,
+          "text": "人物转头时房间环绕。提示词：Head-tracking camera on [Subject], the lens glued to the skull, background sliding as the face stays pinned."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合脸成为唯一稳定点的迷失或亲密感；不要用长焦摇摄伪装锁定。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "SnorriCam 通常固定胸部，看到身体及世界；Locked-On 是绑定身体、汽车或物体的广义概念。"
+        },
+        {
+          "index": 1,
+          "text": "Head Tracking 特指头骨。"
+        },
+        {
+          "index": 2,
+          "text": "Locked-On\n移动世界中一个稳定点。"
+        },
+        {
+          "index": 3,
+          "text": "SnorriCam\n困在身体视角中。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Locked-On"
+        },
+        {
+          "index": 2,
+          "alt": "SnorriCam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《地心引力》固定面孔，让碎片和空间站结构相对错动；《遁入虚无》使用头部锁定的主观感，使世界围绕意识运动。"
+        },
+        {
+          "index": 1,
+          "text": "头骨就是三脚架。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是远处摇摄特写：脸在画面中漂移，或转头时背景没有错动。"
+        },
+        {
+          "index": 1,
+          "text": "锁定头骨、固定脸部，让房间环绕。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Head Tracking 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机相对头骨锁定，使脸固定，人物转头时背景环绕。"
+        },
+        {
+          "index": 2,
+          "text": "Head Tracking 与 SnorriCam 的区别"
+        },
+        {
+          "index": 3,
+          "text": "SnorriCam 通常固定胸部并显示身体；Head Tracking 固定脸，头骨如三脚架。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Head Tracking？"
+        },
+        {
+          "index": 5,
+          "text": "需要脸成为唯一稳定点以表现迷失或亲密时；不要用长焦摇摄伪装。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Head Tracking 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定头部锁定、脸清晰、世界滑动。例如：Head-tracking camera on [Subject], the lens glued to the skull, background sliding as the face stays pinned."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Head Tracking 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Locked-On"
+    },
+    {
+      "index": 5,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Head Tracking"
+    }
+  ]
+}

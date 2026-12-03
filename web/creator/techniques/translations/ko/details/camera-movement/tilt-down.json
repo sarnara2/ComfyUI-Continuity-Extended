@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/tilt-down",
+  "sourceHtmlSha256": "10c45a12721dbc58b8df0802c94f7b7540e7cbf4edbb612f9fa3a820a6b08380",
+  "description": "틸트 다운은 카메라를 고정한 위치에서 아래로 회전해 높은 구도에서 낮은 구도로 향한다. 삼각대를 이동하지 않고 하늘이나 건물에서 인물 또는 물체로 시선을 내릴 수 있다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "새로운 정보가 아래에 있다. 시신, 열쇠, 무덤이나 아이가 될 수 있다. 위쪽의 규모를 먼저 보여 준 뒤 내려다보면 크레인으로 내려가기보다 시선의 각도로 위계를 표현한다."
+        },
+        {
+          "index": 1,
+          "text": "지도에서 거리로 실제 높이를 바꾸며 도착해야 할 때는 적합하지 않다. 틸트는 군중 속으로 렌즈를 낮추지 못하고 내려다볼 뿐이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "높은 시작 구도와 낮은 끝 구도를 정한다. 하늘에서 벗어날 때 노출을 조절한다."
+        },
+        {
+          "index": 1,
+          "text": "지지대를 고정해 붐 이동이 아닌 회전이 되게 한다. 하늘이나 천장에서 시작해 인물을 향해 천천히 내려다보는 수직 훑기를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "위의 규모를 먼저 보여 준 뒤 인물이나 물체에 시선을 둘 때 사용한다. 예를 들어 천장 선풍기 다음 잠자는 사람을 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "카메라 자체가 눈높이까지 내려와야 할 때는 사용하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt Up은 반대 방향 회전이다. Crane Down은 높이를 실제로 바꾸고 내려온 뒤에도 이동할 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Pedestal Down은 기울기 변경 없이 카메라 전체를 낮춘다. Tilt Down은 내려다볼 뿐 위치는 낮아지지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "Tilt Up\n높이, 경외감 또는 마지막에 얼굴을 드러낸다."
+        },
+        {
+          "index": 3,
+          "text": "Crane Down\n높은 시점에서 인물에게 도착한다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tilt Up"
+        },
+        {
+          "index": 2,
+          "alt": "Crane Down"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Citizen Kane은 위아래 시선을 사용해 천장과 권력을 함께 표현한다. The Godfather는 방에서 얼굴과 물체로 시선을 내려 위계를 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "이는 카메라 위치가 변하는 크레인 하강과 구분되는 회전 방식이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Down으로 잘못 표현될 수 있다. 시선 높이가 내려가고 물체가 시차와 함께 화면에서 올라가는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "삼각대를 고정하고 아래로 회전하며 아래쪽 정보에서 멈춘다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Tilt Down이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라를 한 위치에 유지하고 아래로 회전해 높은 구도에서 낮은 구도를 훑는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Tilt Down과 Crane Down의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Crane Down은 카메라를 실제로 낮추고 종종 앞으로 이동합니다. Tilt Down은 회전만 하므로 렌즈 높이는 그대로입니다."
+        },
+        {
+          "index": 4,
+          "text": "Tilt Down은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "새 위치로 이동할 필요 없이 현재 시선 아래의 정보를 보여 줄 때 사용합니다. 하늘에서 거리로 들어가는 효과에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Tilt Down을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "카메라 고정, 하늘이나 천장에서 [Subject]로 틸트 다운, 크레인과 페데스털 없음을 적고 마지막 대상을 명시하세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Tilt Down 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Tilt Up"
+    },
+    {
+      "index": 5,
+      "alt": "Crane Down"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Tilt Down"
+    }
+  ]
+}

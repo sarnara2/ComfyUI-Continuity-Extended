@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/split-lighting",
+  "sourceHtmlSha256": "98788f4310a4d35284c2a34b629a9ce623930ff702fd2b045658022407d52ef6",
+  "description": "Split Lightingは主光を鼻に対して約90度に置き、顔の中央を縦に分けて片側を明るく、反対側を影にする照明です。暗い頬のRembrandtの三角形やLoopは作りません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "英雄と嘘つき、警官と犯罪者など、一人の二面性を幾何学的に表します。片目は光の中、もう片方はほとんど暗闇になります。"
+        },
+        {
+          "index": 1,
+          "text": "音楽、犯罪、道徳的な葛藤では分割そのものを明確に見せます。魅力、恋愛、両頬を見せる場面には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "補助光が中央を越えると柔らかいSide Lightingになり、主光を高く前へ移すとRembrandtになることがあります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "比較的硬い主光を顔に対し約90度、ほぼ目の高さに置き、額、鼻、顎の中央に影の境界を作ります。補助光はほぼゼロです。"
+        },
+        {
+          "index": 1,
+          "text": "硬い白や舞台用の色を使えます。美しさより分割が目的で、必要ならフラッグで鼻を越える光を遮ります。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]にSplit Lighting、顔の半分は光、半分は影、縦の分割で二面性を表す。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物の二面性、横から照らされるドラマー、考え込む人物などに使います。脅威を出したい意図がなければ初デートの接写には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Side Lightingは身体や部屋にも使える横方向の光で、回り込みも許します。Splitは顔の中央を分けるパターンです。"
+        },
+        {
+          "index": 1,
+          "text": "Rembrandtは暗い頬に光の三角形を残し、Splitは残しません。Loopはより正面寄りです。"
+        },
+        {
+          "index": 2,
+          "text": "暗い頬がカメラ側ならShort Lightingを兼ねる場合もありますが、Shortはカメラから見える頬についての分類です。Butterflyは両頬を明るくします。"
+        },
+        {
+          "index": 3,
+          "text": "Side Lighting\n顔を彫刻のように照らします。"
+        },
+        {
+          "index": 4,
+          "text": "Short Lighting\n顔を彫刻的にし、カメラ側に謎を残します。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Side Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Short Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ゴッドファーザー』はオフィスで顔の半分を照らし、思考を分割として見せます。『セッション』は舞台の演奏者を硬い横光で照らし、顔を分けることがあります。"
+        },
+        {
+          "index": 1,
+          "text": "雰囲気の言葉ではなく中央の境界が重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはRembrandtや回り込みのあるSide Lightingです。暗い頬の光の三角形や、鼻を越える柔らかい光が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "主光を90度へ移し、補助光を抑えて中央の境界を明確にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるSplit Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "約90度の主光で顔の半分を照らし、残りを影にする照明です。顔の中央に縦の境界を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "Split LightingとRembrandt Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Splitは暗い頬に三角形を残しません。Rembrandtは影側の目の下に小さな光の三角形を残します。"
+        },
+        {
+          "index": 4,
+          "text": "Split Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "二面性、尋問、演劇的な横からのスポットに使います。両目と両頬を明るく見せる必要がある場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でSplit Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "主光を90度に置き、顔の半分は光、半分は影、補助光なし、Rembrandtの三角形なし、と指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Split Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Side Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Short Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Split Lighting"
+    }
+  ]
+}

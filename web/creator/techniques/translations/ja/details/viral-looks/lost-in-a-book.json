@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/lost-in-a-book",
+  "sourceHtmlSha256": "35a7c16c948ba8285af1aa58a1debd22ceba1f77010ea997223bd913f0f73d4a",
+  "description": "Lost in a Bookは開いた本を扉にします。手前の紙、境界となる綴じ目、ページから出てくる挿絵や天候、覗き込むか落ち込む読者。ソファで読書するだけではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "子供時代、悲嘆、語り手を飲み込む物語に。手と紙をレンズの近くに置き、綴じ目の向こうに世界を作ります。文字化けを避けるため文字は読めない質感にします。"
+        },
+        {
+          "index": 1,
+          "text": "一つの世界があふれ出ます。入口のない図書館の広角は単なる図書館です。"
+        },
+        {
+          "index": 2,
+          "text": "ページから何も出ない場合や、本のない城を求める場合には不適切。Fairytale Castleは目的地です。"
+        },
+        {
+          "index": 3,
+          "text": "こちらは境界そのものです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "本が手前の三分の一を占める距離、24〜50mm、固定か綴じ目へのわずかな寄り。紙から出る光や天候をキーとし、室内に薄暗いランプを置きます。"
+        },
+        {
+          "index": 1,
+          "text": "文字は質感として扱います。例: Lost-in-a-book of [Subject], a reader falling into illustration, pages becoming rooms."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "物語の境界にいる子供や大人、ページを開く悲嘆、語り手を飲み込む物語に。閉じた本を持つソファの読書写真には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Object Portalは任意の物を通る一般的な扉。Lost in a Bookは本を扉として指定します。"
+        },
+        {
+          "index": 1,
+          "text": "Fairytale Castleは向こう側の世界。綴じ目の境界を見せなければ単なる図書館です。"
+        },
+        {
+          "index": 2,
+          "text": "Object Portal\n小道具がワームホールになります。"
+        },
+        {
+          "index": 3,
+          "text": "Fairytale Castle\n場所が物語になります。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Object Portal"
+        },
+        {
+          "index": 2,
+          "alt": "Fairytale Castle"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ネバーエンディング・ストーリー』は落ち込める境界として本を使い、『インクハート／魔法の声』は読書を結果を伴う扉として扱います。"
+        },
+        {
+          "index": 1,
+          "text": "手前の紙と綴じ目から出る世界を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ソファで読む人物やページのない城。境界がないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "手前の開いた本、綴じ目から出る何か、覗き込むか落ち込む読者を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のLost in a Bookとは？"
+        },
+        {
+          "index": 1,
+          "text": "手前の開いた本、部屋になるページ、境界にいる読者による入口の表現。本は小道具ではなく扉です。"
+        },
+        {
+          "index": 2,
+          "text": "Lost in a BookとObject Portalの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Object Portalは任意の物を扉にし、Lost in a Bookは紙、綴じ目、あふれる挿絵を指定します。扉が衣装棚や画面なら前者です。"
+        },
+        {
+          "index": 4,
+          "text": "Lost in a Bookを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "子供時代、悲嘆、語り手を飲み込む物語に。入口のない図書館の広角には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "手前の開いた本と Lost-in-a-book of [Subject], a reader falling into illustration, pages becoming rooms. を指定。文字は読めなくし、綴じ目の境界を見せます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "本の中の世界の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Object Portal"
+    },
+    {
+      "index": 5,
+      "alt": "Fairytale Castle"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "本の中の世界"
+    }
+  ]
+}

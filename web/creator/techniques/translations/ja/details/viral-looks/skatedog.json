@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/skatedog",
+  "sourceHtmlSha256": "f3dc45f7437bba5ea5eb09884bfdc2108d953c27761ac2bfeda06f9b3af5cd99",
+  "description": "Skatedogはデッキや足元近くのカメラ、広角レンズ、手前のアスファルトで、動物や乗り手のストリートスポーツをギャグとして描きます。大人の立ち高さではなく低く撮ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街のコメディ、人間のスポーツをする動物、若さに。硬い太陽かナトリウム灯の夜、暗示された動き、汚れた車輪や足。うますぎるはずのない乗り手がギャグです。"
+        },
+        {
+          "index": 1,
+          "text": "英雄的な輪郭光を使うとMighty Fighterになりギャグが消えます。法廷劇、美容写真、大人の立ち高さからのショットには向きません。"
+        },
+        {
+          "index": 2,
+          "text": "舗道の質感を感じられなければ高すぎます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "地面から15〜40cm、14〜24mmでアスファルトに沿って撮ります。地面の高さで固定か低いまま短く追います。"
+        },
+        {
+          "index": 1,
+          "text": "硬い正午の日光か街灯。乗り手や動物とボードまたは走る動作を画面に入れます。"
+        },
+        {
+          "index": 2,
+          "text": "例: Skatedog energy around [Subject], low wide, pavement, a creature or rider in street grammar, joke as sport."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街のギャグ、人間のスポーツをする動物、汚れた地面の若さに。立ち高さや英雄的な輪郭光は使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Ground Levelは高さ。FPV Droneは急速に近づく軸です。"
+        },
+        {
+          "index": 1,
+          "text": "Skatedogはその光学に乗り手のギャグを加えます。Mighty Fighterは同じ低さでも記念碑的という逆の構えです。"
+        },
+        {
+          "index": 2,
+          "text": "舗道に留まります。"
+        },
+        {
+          "index": 3,
+          "text": "Ground Level\n土の高さから始めます。"
+        },
+        {
+          "index": 4,
+          "text": "FPV Drone\n不可能な接近と速度。クレーンではなくレンズ付きのミサイル。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Ground Level"
+        },
+        {
+          "index": 1,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『KIDS／キッズ』（1995）やスケート動画は汚れた地面にレンズを置き、演出されていないような体を撮ります。低い広角とアスファルトを参考にし、技はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "立ち高さから撮るボード上のかわいい動物やMighty Fighterへの逸脱。空が多くアスファルトの粒がないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "地面のカメラ、広角、舗道、スポーツとしてのギャグを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSkatedogとは？"
+        },
+        {
+          "index": 1,
+          "text": "舗道近くの低い広角で乗り手や動物をストリートスポーツとして真剣に描くギャグ。高さが表現です。"
+        },
+        {
+          "index": 2,
+          "text": "SkatedogとGround Levelの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Ground Levelは高さ。Skatedogはその高さにストリートスポーツのギャグを加えます。舗道のギャグがなければ高さだけです。"
+        },
+        {
+          "index": 4,
+          "text": "Skatedogを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "街のコメディ、若さ、人間のスポーツをする動物に。法廷や英雄的な輪郭光には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "舗道からのカメラの高さをcmで指定し Skatedog energy around [Subject], low wide, pavement, a creature or rider in street grammar, joke as sport. と書きます。車輪か足を見せます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "スケートの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Ground Level"
+    },
+    {
+      "index": 4,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "スケート犬"
+    }
+  ]
+}

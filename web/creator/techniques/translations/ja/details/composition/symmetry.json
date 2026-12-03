@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/symmetry",
+  "sourceHtmlSha256": "b944ec0bdf0252246747c494c79f53adff4547e13847534e76cfa9f9d4213a73",
+  "description": "対称構図は、通常は画面中央の垂直軸を基準に視覚的な重さをそろえ、左右を対応させる。中央に人物がいるかにかかわらず、世界が設計された、あるいはそう装っているように見える。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "左右が鏡のように対応すると、片側だけに秘密の余地がなくなる。空間は儀式的になる。"
+        },
+        {
+          "index": 1,
+          "text": "曲がったネクタイ、欠けた照明、軸から一歩外れた人物といった小さな乱れが、出来事のすべてになる。生活が整えられていないと感じさせたい場面には向かない。"
+        },
+        {
+          "index": 2,
+          "text": "台所での口論、追跡、記録的な街角に無理に鏡像を作れば不自然になる。展示室、体制、夢など、その作為自体が目的なら別だ。対称は顔を中央に置くことと同じではない。"
+        },
+        {
+          "index": 3,
+          "text": "左右対称の廊下は、立ち位置への到着が少し遅れた人物をのみ込むようにも見える。構図の秩序は依然として建築が支配している。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラをセットの中心線に置く。実景照明、家具、垂直線を左右で合わせる。"
+        },
+        {
+          "index": 1,
+          "text": "水平器を使う。一点透視の建築は役立つが必須ではない。建物の正面を平面的に撮っても、奥へ消える通路なしに左右対称を作れる。"
+        },
+        {
+          "index": 2,
+          "text": "両側とも鮮明に保つ必要があれば絞り込む。Perfect symmetry around [Subject], mirrored architecture, a central axis, obsessive orderと指定する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ホテル、礼拝堂、宇宙船、法廷、ドールハウスのように、場所自体が秩序の装置である場合に使う。軸のない場所に壁紙のように貼り付けない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Centered Compositionは被写体を軸上に置く。対称はその被写体の有無にかかわらず、画面の両側を対応させる。"
+        },
+        {
+          "index": 1,
+          "text": "One-Point Perspectiveは遠近法の構造で、対称を生みやすい。ただし奥行きの通路がない浅く平らな画でも両側を合わせられる。Repetition and Patternは単位の反復であり、鏡像は必要ない。"
+        },
+        {
+          "index": 2,
+          "text": "Asymmetryはこの対応を拒む構図だ。"
+        },
+        {
+          "index": 3,
+          "text": "Centered Composition\n統制、儀式、コメディー、運命を示す。"
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n運命に消失点を与える。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動的な均衡の基本。後から意図的に崩せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 2,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Grand Budapest Hotelはホテルをサービスの左右対称な図式として扱う。2001: A Space Odysseyは軸に沿う左右の秩序で、未来が設計されているという印象を作る。"
+        },
+        {
+          "index": 1,
+          "text": "その秩序に残る指紋のような小さな乱れは、誤りや予兆として読める。単なるフィルターではなく、構図の文法だ。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よくある誤りは、左右の合わない部屋で俳優だけを中央に置くこと。顔は的の中心にあるのに、窓は左側だけにある、といった画が目印になる。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを建築の中心軸へ移す。あるいは対称という目標を捨て、実際の釣り合いを持つAsymmetryで撮る。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSymmetryとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "通常は垂直の中心軸を基準に、視覚的な重さが釣り合う画面です。左右が対応し、世界が設計されたように見えます。人物が軸上にいても、建築そのものが対称の被写体でも構いません。"
+        },
+        {
+          "index": 2,
+          "text": "SymmetryとCentered Compositionの違い"
+        },
+        {
+          "index": 3,
+          "text": "中央構図は被写体の軸上の位置、対称は左右の視覚的な重さの対応に関するものです。非対称の部屋に人物を中央配置することも、対称の廊下で俳優を中心から外すこともできます。併用されやすいですが同じ図式ではありません。"
+        },
+        {
+          "index": 4,
+          "text": "Symmetryはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "儀式、統制のコメディー、SFの設計、体制の建築など、秩序自体に意味がある場面に使います。軸のない街角に無理に適用しません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でSymmetryをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "鏡像と軸を指定します。例：Perfect symmetry around [Subject], mirrored architecture, a central axis, obsessive order。照明の対応と中心線上のカメラも指定し、一つの不一致が物語ならその乱れを明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Symmetryの例"
+    },
+    {
+      "index": 1,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 3,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Symmetry"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/spotlight",
+  "sourceHtmlSha256": "914895ea4326d58d3f254fb866ca793605c301192a34202ecf829c3f5f7a25c6",
+  "description": "Spotlight 是戏剧灯具或类似设备投射的聚焦硬边光池，圆圈周围保持黑暗；人物被当作光池中的表演。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "舞台是一个光圈：鼓手、演讲者或舞者身处其中，光束边缘可见，走出光圈就像离开场景。"
+        },
+        {
+          "index": 1,
+          "text": "戏剧与演唱会覆盖使用它，因为世界确实由那盏灯构成；有合理室内光源的公寓，或没有圆圈的柔和 Cameo 不适合。"
+        },
+        {
+          "index": 2,
+          "text": "光池无边缘只是暗房中的普通主光；人物孤立但光源是大型柔光布，则是 Cameo 而非聚光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用聚焦灯具，如成像灯、追光灯或窄角 PAR，配遮片或光圈，使光池边缘硬；常用高位正面或略偏前侧的舞台位置。"
+        },
+        {
+          "index": 1,
+          "text": "光硬，圆圈边缘突然衰减；常用白光或戏剧色片。"
+        },
+        {
+          "index": 2,
+          "text": "周围不照亮。提示词：Spotlight on [Subject], a hard pool, theater darkness around, the person as an act."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合舞台光圈、独奏、演讲或俱乐部表演；没有这种灯具的普通厨房不适合用它作主光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cameo Lighting 是孤立效果；Spotlight 是可用可见硬圆圈实现该效果的一种灯具。Hard Light 是光质。"
+        },
+        {
+          "index": 1,
+          "text": "Top Light 可从上方照射而不形成光圈；Cross Lighting 是两个演唱会主光，不一定是聚光。"
+        },
+        {
+          "index": 2,
+          "text": "Epiphany 是与故事时机相关的变化，可由聚光突然打开实现。"
+        },
+        {
+          "index": 3,
+          "text": "Cameo Lighting\n抹去世界，保留人物。"
+        },
+        {
+          "index": 4,
+          "text": "Hard Light\n表现粗粝、正午阳光或审讯。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cameo Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《爆裂鼓手》将演奏者放在硬舞台光池中；《鸟人》的戏剧场景将追光与舞台灯作为表演世界。"
+        },
+        {
+          "index": 1,
+          "text": "圆圈边缘就是布景线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是柔和 Cameo 或普通硬主光：没有圆圈，或包裹光均匀照亮地面。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：收紧聚焦灯的光圈，让光池边缘可见。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Spotlight 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "戏剧或类似灯具形成的聚焦硬边光池，周围黑暗，主体站在光圈内。"
+        },
+        {
+          "index": 2,
+          "text": "Spotlight 与 Cameo Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Spotlight 是灯具及其硬光池；Cameo 是在黑背景上孤立立体人物的结果，也可用柔主光且没有可见圆圈。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Spotlight？"
+        },
+        {
+          "index": 5,
+          "text": "适合舞台、演唱会及走出光圈就离开场景的时刻；普通房间没有此类灯时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Spotlight 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定硬光池、周围剧场黑暗、可见圆形或遮片边缘；人物是表演，地面不要柔和包裹光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Spotlight 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Cameo Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Spotlight"
+    }
+  ]
+}

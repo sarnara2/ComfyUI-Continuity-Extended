@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/dolly-right",
+  "sourceHtmlSha256": "f68fdbed28a0455b7d3393e1f9121aaae87abb4d7964247acad2bfec634249d5",
+  "description": "Dolly Right 或 Truck Right 使摄影机整体不摇摄地向右平移；新空间从画面一侧进入，另一侧退出，层次视差证明机位移动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "方向决定揭示顺序：向右横移可揭示之前位于画外的倾听者、门或威胁。"
+        },
+        {
+          "index": 1,
+          "text": "水平线保持稳定，世界滑过；若只需转头一瞥或几厘米滑轨移动就够，则不适合。"
+        },
+        {
+          "index": 2,
+          "text": "选择能产生新信息的方向，而不是装饰性滑行。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "沿平行轨道移动，保持高度、俯仰和水平线；除非有意组合运动，否则不要额外摇摄。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：lateral dolly right, smooth sideways travel, layered parallax, locked horizon."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "与 Dolly Left 相反，根据所需新信息选择方向，例如沿汽车侧面向右滑行直到第二位乘客出现。"
+        },
+        {
+          "index": 1,
+          "text": "不要无理由在同一片段来回横移。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Left 是反向相同运动；Pan Right 则只旋转。"
+        },
+        {
+          "index": 1,
+          "text": "Tracking Shot 可沿此轴跟随移动主体；Dolly Right 也能扫描静止队列。Slider Shot 是类似的短距离直线移动。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Left\n巡视空间或陪伴行走者。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n陪伴行走者，重点是旅程。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Left"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《人类之子》常在真实街道中移动机位，而非固定转头；《大玩家》的片场长镜头也将横向移动纳入更长的调度。"
+        },
+        {
+          "index": 1,
+          "text": "借用横向滑行语法，不必复制整个长镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Pan Right 或逐渐弯曲的 360-Degree Orbit；迹象包括镜头转向、水平线倾斜或摄影机与主体距离改变。"
+        },
+        {
+          "index": 1,
+          "text": "沿直轨向右平移；保持主体在画面中时尽量维持距离。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dolly Right 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机沿轮子或轨道向右横移，保持朝向，背景各层发生视差。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Right 与 Pan Right 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Pan Right 在固定支架上旋转；Dolly Right 移动支架，近物比远物更快掠过。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dolly Right？"
+        },
+        {
+          "index": 5,
+          "text": "所需信息在摄影机右侧并应通过实体移动抵达时；不应当作固定镜头的默认装饰。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dolly Right 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 dolly right on track, no pan, locked horizon, layered parallax, subject kept in frame，并说明右侧进入什么。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dolly Right 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Left"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Dolly Right"
+    }
+  ]
+}

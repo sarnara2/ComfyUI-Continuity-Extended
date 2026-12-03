@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/pigeons",
+  "sourceHtmlSha256": "3671fd5f08cbddd599c2210a2ca764ec9cee60bf086314b3af0fb17d2c23dfdc",
+  "description": "Pigeons 是城市广场中的群鸽起飞：人物稳定，翅膀像彩纸充满空气，随后鸟群落定。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "可为城市会面、时尚构图或惊慌广场增加动作；静帧取起飞高峰，脸透过翅膀仍可见。"
+        },
+        {
+          "index": 1,
+          "text": "屋檐上三只鸟不够，空气应大部分由鸽群占据。"
+        },
+        {
+          "index": 2,
+          "text": "室内或完全冻结鸟群不适合，除非明确需要 Frozen in Motion；摄影机四处巡视广场会失去效果。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "广场中胸部至略低高度、24 至 35mm，让翅膀占据空间；固定或手持但不追逐每只鸟。"
+        },
+        {
+          "index": 1,
+          "text": "使用硬太阳或石面反光，稳定人物周围鸟群爆发，羽毛像颗粒。"
+        },
+        {
+          "index": 2,
+          "text": "静帧提示词：Pigeons bursting around [Subject], a city takeoff, wings as confetti, the square exploding into birds. 动态：A flock explodes around [Subject], wings filling the air, then settling."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合广场惊散、抵达惊动鸟群或城市时尚静帧；室内和只有三只鸟的画面不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Particles 是尘埃、火星或花粉等泛用颗粒；Pigeons 是具有起飞物理的动物群。"
+        },
+        {
+          "index": 1,
+          "text": "Handheld 描述操作者而非鸟群；保持脸部可辨。"
+        },
+        {
+          "index": 2,
+          "text": "鸟群像天气。"
+        },
+        {
+          "index": 3,
+          "text": "Particles\n空气应可数。"
+        },
+        {
+          "index": 4,
+          "text": "Handheld\n紧迫感与身体现场感。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Particles"
+        },
+        {
+          "index": 2,
+          "alt": "Handheld"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《欢乐满人间》以广场鸟群作为人物周围的城市天气；犯罪电影中的广场起飞可表现突发公众惊慌。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴空气中的群鸟语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "只有三只鸟、脸被鸟群遮住或改成闪光粒子；鸽子只是坐在屋檐上是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "表现爆发、翅膀体积、稳定人物和起飞高峰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Pigeons 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "稳定人物周围的广场鸽群突然起飞，翅膀像彩纸；鸟群是运动，摄影机大致保持。"
+        },
+        {
+          "index": 2,
+          "text": "Pigeons 与 Particles 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Particles 是尘埃、火星或花粉等颗粒；Pigeons 是有翅膀、起飞和惊散行为的动物群。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Pigeons？"
+        },
+        {
+          "index": 5,
+          "text": "城市节奏和广场惊散时；室内或三只鸟静坐不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Pigeons 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定广场和稳定 [Subject]，再写 Pigeons bursting around [Subject], a city takeoff, wings as confetti, the square exploding into birds；视频中鸟群爆发后落定，保持脸部可辨。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Pigeons 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Particles"
+    },
+    {
+      "index": 5,
+      "alt": "Handheld"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "Pigeons"
+    }
+  ]
+}

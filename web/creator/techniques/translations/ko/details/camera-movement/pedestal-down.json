@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/pedestal-down",
+  "sourceHtmlSha256": "c2bffcd7b3be0eb90485cc1cdd7d213be04961bdfeaf693a2bff58f8540ea7cb",
+  "description": "페데스털 다운은 카메라 전체를 기울기 변화 없이 수직으로 낮춘다. 고개를 숙이거나 크레인처럼 휘어지지 않고 같은 방향을 바라보며 한 축으로 차분히 내려간다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "높고 정형적인 시점에서 사람 높이로 돌아오거나 카메라를 아이, 테이블 또는 상처 높이로 낮춘다. 틸트가 일정하므로 세계가 숙여지지 않고 보는 위치만 낮아진다."
+        },
+        {
+          "index": 1,
+          "text": "내려가면서 아래를 바라보거나 팔이 난간 위로 휘어져야 한다면 적합하지 않다. 틸트가 변하면 페데스털이 아니다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Y축으로만 이동하고 틸트와 보통 수평 회전도 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "수직 시차는 상승과 반대로 나타나 건축물이 화면에서 올라간다. 카메라가 틸트 없이 수직으로 차분히 내려간다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "높고 정형적인 시점에서 사람 높이로 돌아올 때 사용한다. 예를 들어 샹들리에 높이에서 무도회장 방향을 계속 보며 커플의 높이까지 내려간다."
+        },
+        {
+          "index": 1,
+          "text": "화면 유지를 위해 틸트하지 말고 높이를 바꾼다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Down은 원호를 그리거나 전진하고 지상 이동으로 이어질 수 있다. Tilt Down은 고정된 높이에서 회전한다."
+        },
+        {
+          "index": 1,
+          "text": "Pedestal Up은 같은 기둥에서 반대 방향으로 이동한다. Pedestal Down은 같은 방향을 보며 카메라를 낮춘다."
+        },
+        {
+          "index": 2,
+          "text": "Crane Down\n높은 시점에서 인물에게 도착한다."
+        },
+        {
+          "index": 3,
+          "text": "Pedestal Up\n크레인의 극적인 원호 없이 높이를 바꾼다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Down"
+        },
+        {
+          "index": 2,
+          "alt": "Pedestal Up"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Barry Lyndon은 휘어지는 팔보다 정형적이고 절제된 높이와 고정된 기하 관계를 선호한다. 2001: A Space Odyssey는 수직 위치를 세트의 물리적인 요소로 다룬다."
+        },
+        {
+          "index": 1,
+          "text": "틸트가 고정된 하강의 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt Down이나 Crane Down으로 잘못 표현될 수 있다. 수평선이 숙여지거나 가구 위로 경로가 휘어지는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "곧장 내리고 틸트를 고정하며 새 눈높이에서 멈춘다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Pedestal Down이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라를 기울기 변경 없이 수직으로 낮춰 렌즈가 고개를 숙이지 않고 낮은 위치에 도달하는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Pedestal Down과 Crane Down의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Crane Down은 팔을 따라 이동하고 도착하면서 각도가 변할 수 있습니다. Pedestal Down은 각도를 유지한 채 기둥을 따라 낮아집니다."
+        },
+        {
+          "index": 4,
+          "text": "Pedestal Down은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "아래를 바라보는 대신 카메라를 낮춰 위계나 규모를 바꾸고 싶을 때 사용합니다. 옥상에서 얼굴로 급강하하는 장면에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Pedestal Down을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "페데스털에서 카메라가 곧장 내려가고 틸트는 일정하며 원호는 없다고 적으세요. 시작 높이와 도착 높이도 지정합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Pedestal Down 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Down"
+    },
+    {
+      "index": 5,
+      "alt": "Pedestal Up"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Pedestal Down"
+    }
+  ]
+}

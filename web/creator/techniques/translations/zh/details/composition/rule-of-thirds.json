@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/rule-of-thirds",
+  "sourceHtmlSha256": "f8bc5166e8ee6cd7c295e1946ca637cc905d505d17a76e1cf146c86225998982",
+  "description": "Rule of Thirds 将画面分成九等格，让重要主体位于三分线或四个交点；地平线通常位于上或下三分线，人物常偏离中心并在视线方向保留较大空间。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把画面当作谁拥有空间的图表；三分法是默认基准，不是法律。"
+        },
+        {
+          "index": 1,
+          "text": "面孔落在重要交点时，较大的剩余区域属于视线、天气或威胁；脑后窄条只是剩余，不是装饰。"
+        },
+        {
+          "index": 2,
+          "text": "需要正式祭坛、陷阱或秩序笑点时不适合；居中仪式、短边恐慌和海报对称都会有意打破网格。"
+        },
+        {
+          "index": 3,
+          "text": "每个特写都使用三分法会失去意义；模型只听到“平衡构图”可能把脸居中并平分天空。"
+        },
+        {
+          "index": 4,
+          "text": "指定眼睛所在交点与地平线所在三分线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在监视器上打开 3×3 网格，将眼睛、头部或地标放在交点，而非格子正中。"
+        },
+        {
+          "index": 1,
+          "text": "除非倾斜是重点，否则保持摄影机水平；35 至 50 毫米可保持网格自然。"
+        },
+        {
+          "index": 2,
+          "text": "超广角会将外侧三分区拉成卡通角落；长焦则压成层叠带。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Rule-of-thirds placement of [Subject] on a power intersection, horizon on a third, breathing room in the look direction."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合地景中的行走、望向画外的单人镜头或需要有人但不应像祭坛的交代广景；不要把它当每个特写、标题或仪式画面的宗教。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Golden Ratio 以约 0.618 而非三分之一分割；Lead Room 是三分法通常为视线或行走创造的水平空间。"
+        },
+        {
+          "index": 1,
+          "text": "Centered Composition 拒绝偏置并把主体放在轴线上；Short Siding 是相反图表，把视线压向所望边缘。"
+        },
+        {
+          "index": 2,
+          "text": "Golden Ratio\n比三分法更隐秘的秩序。"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room\n即使站着，人物也像要前往某处。"
+        },
+        {
+          "index": 4,
+          "text": "Central Framing\n把人物放在十字中心。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Golden Ratio"
+        },
+        {
+          "index": 1,
+          "alt": "Lead Room"
+        },
+        {
+          "index": 2,
+          "alt": "Central Framing"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典覆盖把三分法作为单人和风景基准；《阿拉伯的劳伦斯》将地平线放在三分线，让沙漠拥有其余画面。"
+        },
+        {
+          "index": 1,
+          "text": "《天堂之日》对草原与天空也如此；《血色将至》常将人物偏置，使土地压过人物。"
+        },
+        {
+          "index": 2,
+          "text": "借鉴构图语言，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是把正中肖像称为三分法：面孔在光轴，天空被平分，两耳旁剩余空间相等。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：把眼睛移到交点，将较大空间留给视线；如果确实需要居中，则改用 Central Framing。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Rule of Thirds 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在画面上叠加 3×3 网格，使重要主体位于线或四个交点，默认形成偏置；剩余较大区域通常属于视线、地景或威胁。"
+        },
+        {
+          "index": 2,
+          "text": "Rule of Thirds 与 Golden Ratio 的区别"
+        },
+        {
+          "index": 3,
+          "text": "三分法在约 33% 处分割；黄金比例或 phi 网格更接近 38% 与 62%，偏置稍紧，有时用螺旋描述。两者都拒绝正中，三分法在现场更快。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Rule of Thirds？"
+        },
+        {
+          "index": 5,
+          "text": "人物或地平线应与其不占据的较大区域共享画面时，如行走、望向画外或风景单人镜头；仪式、陷阱或需要轴线的海报不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Rule of Thirds 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定交点与地平线。例如：Rule-of-thirds placement of [Subject] on a power intersection, horizon on a third, breathing room in the look direction. 指明左或右，仅写平衡可能使模型居中。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Rule of Thirds 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Golden Ratio"
+    },
+    {
+      "index": 2,
+      "alt": "Lead Room"
+    },
+    {
+      "index": 3,
+      "alt": "Central Framing"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/medium-shot",
+  "sourceHtmlSha256": "0f42734106b7ca511718445455abcccc6b68d64114cfd4fe1d42f5f79d70b3b4",
+  "description": "Medium Shot 通常从腰部以上构图，让面孔和手势共享画面，是场景覆盖的常用景别，也称腰部镜头。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物用手说话，因此许多场景使用中景：杯子、电话、香烟或拍下的笔记本都发生在腰与脸之间。"
+        },
+        {
+          "index": 1,
+          "text": "卡座、窗户或门口等环境仍略有存在，但不是主体；行走、完整服装或面孔必须成为唯一地景时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "如果从不离开此景别，调度会像只有头和腰带的广播剧；信息超出腰线范围时应改变景别。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面底部在腰或腰带处，静止双手应入镜。"
+        },
+        {
+          "index": 1,
+          "text": "在对话距离使用 40 至 50 毫米可保持普通透视；50 毫米是基准而非定律。摄影机常在胸至视平高度。"
+        },
+        {
+          "index": 2,
+          "text": "仍能看到少量布景，但不是完整房间地图。提示词：Medium shot of [Subject] from the waist up, gesture and face in balance."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合重叠对话、卡座交谈或等待时让手提箱把手入镜；信息是腰以下枪套、脚或需要更近裁切的微表情时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Medium Close-Up 从胸部开始，舍弃腰部；Cowboy Shot 将底边降至大腿中部，保留枪套高度的手。"
+        },
+        {
+          "index": 1,
+          "text": "Medium 是腰部景别；Close-Up 则让面孔胜过手势。"
+        },
+        {
+          "index": 2,
+          "text": "Cowboy Shot\n展示双手、武器或站姿，不必拍全身。"
+        },
+        {
+          "index": 3,
+          "text": "Medium Close-Up\n交谈时保留身体语言。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n让眼睛、嘴或扳机等细节成为场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cowboy Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Medium Close-Up"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《女友礼拜五》用此范围保留香烟、电话和桌面，使重叠对话仍有手势；《迷失东京》的酒店与酒吧腰部景别让两人共存而不变成肖像或空间地图。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：带双手的对话。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是包含膝盖或大腿的 Cowboy Shot，或腰带消失的 Medium Close-Up；迹象是枪带或悬浮胸部。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：在腰部裁切。不要把所有对话画面都叫中景，胸部裁切是 MCU。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Medium Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通常从腰部以上构图，让面孔和手势共享画面；也称腰部镜头，是许多场景覆盖的常用景别。"
+        },
+        {
+          "index": 2,
+          "text": "Medium Shot 与 Cowboy Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Cowboy Shot 从大腿中部或膝盖以上构图，保留垂下的手和枪套；Medium Shot 在腰部裁切。如果看见大腿，就不是中景。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Medium Shot？"
+        },
+        {
+          "index": 5,
+          "text": "对话和手部动作是重点时，如桌子、电话、杯子或笔记；需要脚、枪套、完整服装或只有面孔时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Medium Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Medium shot of [Subject] from the waist up, conversational distance, 50mm. 保留双手，不要写 Cowboy、Full Body 或胸部以上。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Medium Shot 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Cowboy Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Medium Close-Up"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Medium Shot (MS)"
+    }
+  ]
+}

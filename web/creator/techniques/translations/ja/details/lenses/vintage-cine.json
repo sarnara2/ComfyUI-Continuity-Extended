@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lenses/vintage-cine",
+  "sourceHtmlSha256": "1521fd266db369468870647058536866261c137f53c04b516e0140c9e5a07720",
+  "description": "古い映画用レンズのコーティングや収差による低いコントラスト、柔らかなハイライト、周辺の独特な描写です。色調整だけではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "CookeやK35などの古いレンズでは顔の光が柔らかく、ハイライトが少しにじみます。"
+        },
+        {
+          "index": 1,
+          "text": "コントラストが落ち、背景の端が渦を描くか呼吸するように見える場合があります。"
+        },
+        {
+          "index": 2,
+          "text": "記憶、時代、美しさを解像度より重視する場合に。硬い縁が必要なVFX素材や正確な記録には不向きです。"
+        },
+        {
+          "index": 3,
+          "text": "現代のレンズへの色あせた処理だけならFilmic Fadedです。Halationはフィルムやフィルターでも生じますが、渦やコントラストはレンズに由来します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "古いまたは古い性質を模した映画用単焦点を選び、収差が見える程度に絞りを開きます。"
+        },
+        {
+          "index": 1,
+          "text": "肌のハイライトを適度に明るくし、アナモルフィックの圧縮と区別します。古い映画用レンズの多くはSphericalです。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: Vintage cine glass on [Subject], lower contrast, gentle halation, swirling edges, Cooke or K35 character, not clinical sharpness."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "記憶、時代物、カタログのように硬く見せたくない顔に。現代のズームへの色あせたLUTの同義語にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Anamorphicは圧縮方式、Halationはハイライトのにじみという一つの性質です。"
+        },
+        {
+          "index": 1,
+          "text": "Filmic Fadedはプリント風の色調整、Vintageは時代全体の処理です。"
+        },
+        {
+          "index": 2,
+          "text": "Vintage Cine Glassは撮影レンズ自体です。"
+        },
+        {
+          "index": 3,
+          "text": "Halation\nハイライトをフィルムのようににじませる。"
+        },
+        {
+          "index": 4,
+          "text": "Anamorphic\n映画的な横長の光学表現。"
+        },
+        {
+          "index": 5,
+          "text": "14mm Ultra-Wide\n広すぎる空間や近さの中に置く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Halation"
+        },
+        {
+          "index": 2,
+          "alt": "Anamorphic"
+        },
+        {
+          "index": 4,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The MasterやPhantom Threadは顔に硬すぎないレンズの質感と柔らかな光を使う参考例です。一枚の画面を画素単位で複製しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "現代の硬いレンズへのFilmic Fadedや茶色のLUTとは異なります。硬い縁だけ、または光学的な渦やにじみのない粒子は違います。"
+        },
+        {
+          "index": 1,
+          "text": "撮影画像の低いコントラスト、柔らかなハイライト、レンズによる周辺の性質を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のVintage Cine Glassとは？"
+        },
+        {
+          "index": 1,
+          "text": "古い映画用レンズのコーティングや収差による低いコントラスト、にじみ、周辺の独特な描写です。"
+        },
+        {
+          "index": 2,
+          "text": "Filmic Fadedとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Filmic Fadedは黒やハイライトのプリント風の色調整、Vintage Cine Glassはレンズの光学的な性質です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "記憶、時代物、硬すぎない顔に。硬いVFX素材には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Vintage cine glass on [Subject], lower contrast, gentle halation, swirling edges, Cooke or K35 character, not clinical sharpness. LUTだけの色あせと区別します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "古い映画用レンズの例"
+    },
+    {
+      "index": 1,
+      "alt": "Halation"
+    },
+    {
+      "index": 3,
+      "alt": "Anamorphic"
+    },
+    {
+      "index": 5,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 6,
+      "alt": "Vintage Cine Glass"
+    }
+  ]
+}

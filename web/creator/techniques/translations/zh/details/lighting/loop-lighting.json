@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/loop-lighting",
+  "sourceHtmlSha256": "8f39b4444252247f8d3747a86f85e547d8a5c08fd114e3ca98f6d6bcca51d2a1",
+  "description": "Loop Lighting 让鼻影向嘴角形成小环形逗号，但不连接脸颊阴影；主光略偏轴、略高，是 Butterfly 与 Rembrandt 之间的中间方式。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "面孔有立体感但仍友善，适合采访、真诚特写和应被信任的人物；既有脸颊阴影与明确鼻子，又没有绘画般三角或美颜蝴蝶影。"
+        },
+        {
+          "index": 1,
+          "text": "需要明暗面具或时尚对称面孔时不适合；鼻影延长并连接脸颊时进入 Rembrandt。"
+        },
+        {
+          "index": 2,
+          "text": "主光居中则回到 Butterfly。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光相对鼻子偏约 30 至 45 度，略高于眼线；中等柔度让环影像清晰逗号而非涂抹。对侧可用 2:1 至 4:1 的温和补光。"
+        },
+        {
+          "index": 1,
+          "text": "颜色通常来自房间，如窗光或柔和钨丝灯；阴影侧脸颊仍接收一些光，与 Rembrandt 不同。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Loop lighting on [Subject], key slightly off-axis, a small loop shadow from the nose toward the corner of the mouth."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合自然但有立体感的肖像、采访或不应显得布光明显的双人镜头；需要脸颊三角或半脸切线时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rembrandt 将鼻影连接脸颊阴影形成三角；Butterfly 的主光在轴线上，鼻下形成蝴蝶影。"
+        },
+        {
+          "index": 1,
+          "text": "Split 到达 90 度并让远侧脸颊变暗；反射面过大时 Bounce 会抹去环影。"
+        },
+        {
+          "index": 2,
+          "text": "稍偏的窗户可合理产生 Loop，但图案是几何而非光源依据。"
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt Lighting\n经典戏剧肖像。"
+        },
+        {
+          "index": 4,
+          "text": "Butterfly Lighting\n有结构的美颜布光。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rembrandt Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Butterfly Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "采访摄影与《对话尼克松》等新闻题材常用 Loop，使双眼开放且面孔仍有一侧方向；《社交网络》的谈话镜头也常用略偏主光，而非绘画三角。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Rembrandt 或 Butterfly：脸颊三角已相连，或鼻下蝴蝶影完全居中。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：稍微偏移主光，在阴影合并前停止。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Loop Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "略偏轴主光让鼻影向嘴角形成小环形阴影，且不与脸颊阴影相连。"
+        },
+        {
+          "index": 2,
+          "text": "Loop Lighting 与 Rembrandt Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Loop 在鼻影与脸颊阴影之间保留间隙；Rembrandt 将二者连接，在远脸颊形成三角亮区。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Loop Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "适合自然但仍有立体感的肖像或采访；需要美颜对称或戏剧脸颊三角时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Loop Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "主光略偏轴，指定从鼻子向嘴角的小环影，且不连接脸颊阴影。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Loop Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Rembrandt Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Butterfly Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Loop Lighting"
+    }
+  ]
+}

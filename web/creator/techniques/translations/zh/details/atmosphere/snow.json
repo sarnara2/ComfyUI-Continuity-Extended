@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/snow",
+  "sourceHtmlSha256": "7814e60c7fd795eefbe8ea3ac32faa25aea684b4f61259349026d4d119d6d0d1",
+  "description": "Snow 是冰晶飘落并积累：逆光中的大雪花、被雪吸收声响的世界，以及记录行人经过的脚印。雪覆盖地面并柔化反差。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雪花掠过钠灯，如不会燃烧的缓慢火花；肩膀积起白雪。"
+        },
+        {
+          "index": 1,
+          "text": "脚印写下路径，让世界安静下来。"
+        },
+        {
+          "index": 2,
+          "text": "降低反差并呈现飘落的物质，使寂静可见；冬天应同时占据空气与地面。"
+        },
+        {
+          "index": 3,
+          "text": "只需要不积累的浅色空气应选 Mist；下落的是液体则选 Rain。"
+        },
+        {
+          "index": 4,
+          "text": "雨会打湿并形成倒影；雪会覆盖并记录脚印。白天天空中细小快速的点容易像视频噪点。"
+        },
+        {
+          "index": 5,
+          "text": "让雪花大小可辨并用逆光照亮。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在空气中加入足够大的实际或数字雪花，从后方或侧方照明；让雪落在毛织物、头发、栏杆和地面。"
+        },
+        {
+          "index": 1,
+          "text": "可使用深色背景突出雪花，也可接受白对出白的寂静；风决定飘移或垂落。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：falling snow around [Subject], large flakes in backlight, muffled world, tracks, winter silence you can see."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合站台等待、追猎、小镇犯罪或需要安静下来的夜街；不要做成永不落地的白雨。"
+        },
+        {
+          "index": 1,
+          "text": "如果肩膀保持干燥、路面只是湿润，那更像雨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rain 形成条纹与倒影；Mist 悬浮而不形成覆盖层。"
+        },
+        {
+          "index": 1,
+          "text": "Blue Hour 是常与雪搭配的天空条件，不是天气；Dust Motes 是室内光束中的小颗粒。"
+        },
+        {
+          "index": 2,
+          "text": "雪会飘落、落地并留下积雪。"
+        },
+        {
+          "index": 3,
+          "text": "Mist\n比雾更柔和的神秘感，偏抒情。"
+        },
+        {
+          "index": 4,
+          "text": "Blue Hour\n白天已逝，但天空仍有光。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mist"
+        },
+        {
+          "index": 1,
+          "alt": "Blue Hour"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《冰血暴》让雪成为地面、空气和孤独；《生人勿进》使用飘雪与寂静郊区。"
+        },
+        {
+          "index": 1,
+          "text": "《荒野猎人》将人物置于落雪与积雪中；使用积累和逆光，不要只叠加噪点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是把雨染白或把颗粒当雪：地面只有湿亮倒影、没有积雪，雪点小到无法辨认。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：大颗逆光雪花、表面积雪、脚印和柔和反差。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Snow 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "空气和地面上的冰晶：逆光雪花、积雪、脚印和安静的反差；它占据空间并记录经过的路径。"
+        },
+        {
+          "index": 2,
+          "text": "Snow 与 Rain 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "雨是液体，形成条纹、飞溅和倒影；雪是冰晶，会飘移、落下并覆盖地面。街道湿亮且衣服仍黑，更像雨。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Snow？"
+        },
+        {
+          "index": 5,
+          "text": "当冬天应让世界安静并留下脚印时使用；不要做成白雨，也不要遗漏积雪。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Snow 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定大颗逆光雪花和地面积雪。例如：falling snow around [Subject], large flakes in backlight, muffled world, tracks. 要求毛织物和地面有积雪。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Snow 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Mist"
+    },
+    {
+      "index": 2,
+      "alt": "Blue Hour"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Snow"
+    }
+  ]
+}

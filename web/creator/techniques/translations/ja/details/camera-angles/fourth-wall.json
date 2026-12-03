@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/fourth-wall",
+  "sourceHtmlSha256": "b3665fb015d9a6f202070b6a72944d8537a5c11d8b8b01bd3a7eb9a15a0b55b8",
+  "description": "Fourth Wallは人物の視線を撮影レンズに向け、場面が観客の存在を認めます。カメラは透明な観察者ではなく、部屋の相手や人物が会話に加えた観客になります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "演劇の第四の壁を映画が破るのは、フェリスが観客に一日を説明するとき、『ファニーゲーム』の殺人者が観客の共犯を確かめるとき、『アニー・ホール』のアルビーが議論のため場面から出るときです。仕組みは視線にあります。"
+        },
+        {
+          "index": 1,
+          "text": "ショットの他の部分は自然なままで構いません。レンズへの視線が転換です。"
+        },
+        {
+          "index": 2,
+          "text": "人物が見るものを見せるPoint of Viewではなく、レンズを見つけない顔に日記風の声を重ねるナレーションでもありません。『タクシードライバー』の声は壁を破らずに続けられます。"
+        },
+        {
+          "index": 3,
+          "text": "Interviewに近いですが、通常インタビューはレンズの少し外の聞き手を見て、Fourth Wallは観客を相手にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを目の高さに置き、視線を撮影レンズの中心かマットボックスの印へ向けます。他の動きは自然に保ち、視線だけが断絶になるようにします。"
+        },
+        {
+          "index": 1,
+          "text": "目線の高さの斜め構図からレンズへ向き直れば、壁を破る行為を決断として描けます。例: fourth-wall look, eyes into the lens, the scene admitting an audience."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物が観客の存在を知っている場面に。計画の説明、挑発、観客を含む告白。例えば室内で人物が止まりレンズを見つけ、観客に台詞を続けます。"
+        },
+        {
+          "index": 1,
+          "text": "意味のないウインクを散らさず、場面の関係を変える必要があります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Point of Viewは人物の世界を見る視線に入り、First-Personは身体として見ます。相手がその身体に向かってカメラを見るのは物語内の呼びかけで、壁の破壊ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "Interviewは画面外の質問者に向けてレンズの少し外を見ます。Profileは横を向きます。"
+        },
+        {
+          "index": 2,
+          "text": "Reverse Angleは観客ではなく別の登場人物に応えます。"
+        },
+        {
+          "index": 3,
+          "text": "Point of View\n観客を人物に同一化させます。"
+        },
+        {
+          "index": 4,
+          "text": "Interview\n聞こえなかった質問に誰かが答えます。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Point of View"
+        },
+        {
+          "index": 2,
+          "alt": "Interview"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『フェリスはある朝突然に』は本人が行動を直接観客に説明し、『ファニーゲーム』は視線などで観客を共犯にします。"
+        },
+        {
+          "index": 1,
+          "text": "『アニー・ホール』のアルビーは観客に話しかけ日常的な場面の外に出ます。『ザ・オフィス』のカメラへの視線は記録映像的な気まずさを示す穏やかな近縁です。"
+        },
+        {
+          "index": 2,
+          "text": "Taxi Driver 1976\nトラヴィスの日記風ナレーションが街の見方を形作ります。"
+        },
+        {
+          "index": 3,
+          "text": "Badlands 1973\nホリーのナレーションが映される出来事から距離を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Ferris Bueller’s Day Off 1986\nフェリスが自分の行動を直接観客に説明します。"
+        },
+        {
+          "index": 5,
+          "text": "Annie Hall 1977\nアルビーが観客に話しかけ通常の場面の現実性から外れます。"
+        },
+        {
+          "index": 6,
+          "text": "Funny Games 1997\n直接の視線と露骨な操作が観客を巻き込みます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズ外を見るInterviewや別の人物のPoint of Viewとの混同。カメラを通り過ぎて見る、または目ではなく人物が見ている景色が映るのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "瞳をレンズに向け観客に話しかけます。視線のない声はナレーションです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の第四の壁とは？"
+        },
+        {
+          "index": 1,
+          "text": "登場人物が撮影レンズを見て観客の存在を認めること。カメラへの視線が壁を破ります。"
+        },
+        {
+          "index": 2,
+          "text": "Fourth WallとPOVの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Fourth Wallは観客を見ます。POVは登場人物が世界の中で見るもの。一方は観客を認め、他方は見る人の視点に入ります。"
+        },
+        {
+          "index": 4,
+          "text": "Fourth Wallを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "説明、挑発、共犯関係など場面の関係に観客を含めるとき。呼びかけが変わらない無意味なウインクには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Fourth-wall look from [Subject], eyes into the lens, eye-level, the scene admitting an audience. と指定。レンズ外を見るインタビューや景色のPOVではないことを伝えます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "第四の壁の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Point of View"
+    },
+    {
+      "index": 5,
+      "alt": "Interview"
+    },
+    {
+      "index": 6,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 7,
+      "alt": "第四の壁"
+    }
+  ]
+}

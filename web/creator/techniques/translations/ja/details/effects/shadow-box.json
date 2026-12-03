@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/shadow-box",
+  "sourceHtmlSha256": "4327615696f7c7b47d3cb8f1aaa933f157aa8d155acdba786a98ff4f03b26314",
+  "description": "人物や建築を塗りつぶした切り絵として複数の層に置き、逆光で影絵の奥行きを作る技法です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "騎手、木、宮殿など黒い形を別々の距離に重ねます。立体的に照らした部屋でなく紙の劇場として見せたい場合に使います。"
+        },
+        {
+          "index": 1,
+          "text": "実際の場所の一人の逆光人物や、顔を塗った模型とは異なります。一つの黒い層だけならSilhouetteです。"
+        },
+        {
+          "index": 2,
+          "text": "立体的に作り込んだ模型ならDioramaです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物と建築を別々の層として切り、硬い光源の前に距離を空けて配置します。"
+        },
+        {
+          "index": 1,
+          "text": "顔に補助光を当てず、輪郭を図形として保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "カメラがゆっくり動く場合は層間の視差を作ります。光源は背後です。"
+        },
+        {
+          "index": 3,
+          "text": "カメラは前方に置き、色は逆光や一部の層に使い、肌を立体的に照らしません。"
+        },
+        {
+          "index": 4,
+          "text": "被写体を複数の切り絵と重なるシルエットで作るよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "紙で作った夜の劇のように見せたい場面に。肌や目の光が必要な顔には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Silhouetteは通常一人の逆光人物、Shadow Boxは複数の切り絵の層です。"
+        },
+        {
+          "index": 1,
+          "text": "Dioramaは立体的な模型世界で、Shadow Boxは照明された小さなセットではなく黒い層です。"
+        },
+        {
+          "index": 2,
+          "text": "Silhouette\n顔より形を重視する。"
+        },
+        {
+          "index": 3,
+          "text": "Diorama\n大きな世界を模型にする。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 2,
+          "alt": "Diorama"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Adventures of Prince Achmedは切り絵アニメーションを重なった劇場として見せます。Kara Walkerの切り絵の行列も関連例です。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず黒い層の文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一つのSilhouetteや照明されたDioramaとは異なります。肌の質感や一つだけの黒い層は違います。"
+        },
+        {
+          "index": 1,
+          "text": "複数の切り絵、背後の硬い光、補助光のない人物を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のShadow Boxとは？"
+        },
+        {
+          "index": 1,
+          "text": "複数の切り絵とシルエットを奥行きに重ね、影の劇場として物語を見せる技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Silhouetteとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Silhouetteは通常一つの逆光の人物、Shadow Boxは複数の切り絵の層です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "行列、寓話、紙で作った夜など黒い層として場面を読ませる場合に。顔の肌や照明が必要なら避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Shadow-box of [Subject], layered cut-outs, depth as stacked silhouettes. 複数の層、硬い逆光、補助光のない人物を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "影絵の箱の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 5,
+      "alt": "Diorama"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Shadow Box"
+    }
+  ]
+}

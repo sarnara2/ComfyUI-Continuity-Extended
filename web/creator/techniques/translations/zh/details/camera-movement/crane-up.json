@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/crane-up",
+  "sourceHtmlSha256": "14ddade32f8e905142b8c77541db52bb60f091dc565a3ed7f1af310a63e34d5c",
+  "description": "Crane Up 使用摇臂或伸缩摄影臂升高摄影机，常同时略向后，让人类尺度的画面逐渐展现更大环境。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从人物高度上升并离开，人物仍在画面中，随后出现屋顶和城市。"
+        },
+        {
+          "index": 1,
+          "text": "最终人物只是广阔夜色中的一件深色外套；适合结束场景或让私人时刻面对更大的世界。"
+        },
+        {
+          "index": 2,
+          "text": "Tilt Up 只改变角度；Crane 改变空间地图。"
+        },
+        {
+          "index": 3,
+          "text": "不要让每个远景都装饰性上升；上升没有揭示新内容便缺少意义。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "操作者乘坐摇臂或使用遥控云台；摇臂可短至几英尺，也可伸展数十英尺。"
+        },
+        {
+          "index": 1,
+          "text": "上升时保留前景参照以感知新尺度。提示词写明 crane up and slightly back、起始高度及将揭示的屋顶、峡谷或高架桥。"
+        },
+        {
+          "index": 2,
+          "text": "只写摄影机上升常得到俯仰或廉价变焦。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合结束场景、揭示城市或让人物融入风景，例如湿屋顶上的女性逐渐被下方广场包围。"
+        },
+        {
+          "index": 1,
+          "text": "终点没有揭示起点未暗示的信息时不必使用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt Up 在固定支架上旋转；Jib Shot 是短臂版本。"
+        },
+        {
+          "index": 1,
+          "text": "Aerial Pullback 继续上升到直升机或高空无人机高度；Pull Out 保持眼平只后退。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Down 是抵达人物，而非离开人物。"
+        },
+        {
+          "index": 3,
+          "text": "Crane Down\n从俯瞰视角进入人物。"
+        },
+        {
+          "index": 4,
+          "text": "Aerial Pullback\n结束章节，让地理空间占主导。"
+        },
+        {
+          "index": 5,
+          "text": "Pull Out\n展现情绪周围的环境。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Down"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 4,
+          "alt": "Pull Out"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《历劫佳人》开场用摇臂串联边境城镇；《乱世佳人》伤员场景的上升后拉使人物成为战争数字之一。"
+        },
+        {
+          "index": 1,
+          "text": "《爱乐之城》用山坡和码头摇臂将浪漫放入城市；《大玩家》开场呈现片场摇臂调度。"
+        },
+        {
+          "index": 2,
+          "text": "借鉴语法，不必复制画面。"
+        },
+        {
+          "index": 3,
+          "text": "《乱世佳人》（1939）\n斯嘉丽穿过亚特兰大车站，镜头升至伤员上方。"
+        },
+        {
+          "index": 4,
+          "text": "《大玩家》（1992）\n开场片场摄影机调度。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gone with the Wind 1939"
+        },
+        {
+          "index": 1,
+          "alt": "The Player 1992"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Tilt Up，或从特写直接切到航拍；迹象是没有视差或尺度跳变而无连续上升。"
+        },
+        {
+          "index": 1,
+          "text": "实际升高并略向后，保留前景参照和人物的连续性。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Crane Up 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机通过摇臂实体上升，常略向后，使人物尺度画面展开为更广的场景。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Up 与 Tilt Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Tilt 在固定三脚架上旋转；Crane 真实移动摄影机，使前中后景产生视差。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Crane Up？"
+        },
+        {
+          "index": 5,
+          "text": "场景需要结束，或私人时刻需要显露周围城市、人群、土地时；上升不揭示新内容时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Crane Up 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定起始高度、crane up and slightly back 和揭示内容。例如：camera cranes up and slightly back from shoulder height, revealing rooftops and the city beyond."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Crane Up 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Down"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 7,
+      "alt": "Pull Out"
+    },
+    {
+      "index": 9,
+      "alt": "Gone with the Wind 1939"
+    },
+    {
+      "index": 10,
+      "alt": "The Player 1992"
+    },
+    {
+      "index": 11,
+      "alt": "Crane Up"
+    }
+  ]
+}

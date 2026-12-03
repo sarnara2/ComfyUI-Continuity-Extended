@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/floating-ui",
+  "sourceHtmlSha256": "e2eefc5c118a057247c77de762fa3dcbd9ca52265f3a33f8e0d7541d31472da6",
+  "description": "HUD、注釈、データのパネルを物理的な画面だけでなく場面の三次元空間に浮かべる表現です。情報が空間内に存在します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手が図に伸び、顔の横に注釈が浮かびます。"
+        },
+        {
+          "index": 1,
+          "text": "カメラが動けばパネルは壁に対して視差を持ちます。人物がデータを家具のように扱う場合に使います。"
+        },
+        {
+          "index": 2,
+          "text": "放送の字幕のように画面に固定された文字とは異なります。三次元空間に存在しなければ空中のHUDではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物を室内の実際の光で撮り、顔から数センチ〜数メートルの位置に独自の消失点を持つパネルを合成します。"
+        },
+        {
+          "index": 1,
+          "text": "カメラが動けば視差を付け、文字は読める鮮明さに保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "パネルの弱い自発光は可能ですが、肌を照らす主光の代わりにはしません。"
+        },
+        {
+          "index": 3,
+          "text": "被写体の周囲の三次元空間にHUD、注釈、パネルを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "操縦士、外科医、探偵が空中のデータを読む場面に。読む情報のない肖像の金属風の飾りには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Projectionsは壁や身体の表面に映像を投げ、Floating UIは空間にパネルを浮かべます。"
+        },
+        {
+          "index": 1,
+          "text": "Video Gameは操作可能なカメラやゲームUIを使います。Floating UIは実写空間でも成立します。"
+        },
+        {
+          "index": 2,
+          "text": "Video Game\n操作可能な世界。"
+        },
+        {
+          "index": 3,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        },
+        {
+          "index": 4,
+          "text": "Anamorphic Flare\n夜の灯りがレンズに筋を描く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Video Game"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Minority Reportは身体が動かせるデータの面を見せます。Iron Manはヘルメット内の空間に注釈を置きます。"
+        },
+        {
+          "index": 1,
+          "text": "画面の複製ではなく三次元で読めるUIの文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "二次元の重ね合わせや壁の投影とは異なります。画面端に固定された文字や、壁の光だけで浮いた面がない場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "室内の照明を保ち、奥行きと視差のあるUIを作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFloating UIとは？"
+        },
+        {
+          "index": 1,
+          "text": "HUD、注釈、データのパネルを被写体の周囲の三次元空間に置く表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Projectionsとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Projectionsは表面に光を投げ、Floating UIは空中に奥行きのある読めるパネルを置きます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "人物が空中のデータを読み操作する必要がある場合に。字幕や壁の看板だけなら使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Floating UI over [Subject], HUD, callouts, and interface planes in 3D space. 読める文字と移動時の視差を指定し、画面に固定しません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "浮遊するUIの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Video Game"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Floating UI"
+    }
+  ]
+}

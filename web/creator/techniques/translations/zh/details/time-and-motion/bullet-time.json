@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/bullet-time",
+  "sourceHtmlSha256": "f052ec04bb57a3f84c950a4d858fc3b609e5d10347c62e1f6c928d5bc76dfadd",
+  "description": "Bullet Time 冻结或极度放慢动作，同时让视点围绕它移动，使摄影机速度与主体时间脱钩；瞬间变成可检查的空间。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "瞬间决定需变成建筑般可环视时使用，观众似乎获得事件内观察者无法拥有的视点。"
+        },
+        {
+          "index": 1,
+          "text": "碎片、雨和衣摆悬停，摄影机沿一条通常为弧线的路径绕行。"
+        },
+        {
+          "index": 2,
+          "text": "晚餐、抒情行走或固定摄影机的简单冲击研究不适合；摄影机不动可选 Frozen in Motion 或 Freeze Frame。"
+        },
+        {
+          "index": 3,
+          "text": "战斗者缓慢持续运动而摄影机固定是 Slow Motion；除非需要另一种镜头，否则不要在环绕上再加变焦。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用同步或错时多机位阵列配合插值，或完全可控的 3D 场景；视点变化时保持主体冻结或近乎冻结的几何。"
+        },
+        {
+          "index": 1,
+          "text": "粒子应可数且足够稳定以支撑环绕。提示词：Bullet time around [Subject], the moment frozen while the camera orbits, a slice of time as a sculpture."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要环视已经发生的冲击、跳跃或躲避时使用，如屋顶枪火下后仰；不要当作手持慢动作。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Motion 拉长动作但不要求环绕冻结事件；普通 360-Degree Orbit 围绕正常时间运动。"
+        },
+        {
+          "index": 1,
+          "text": "Freeze Frame 也停止摄影机；Frozen in Motion 可让指定人物穿过停止的世界。"
+        },
+        {
+          "index": 2,
+          "text": "Bullet Time 压缩或停止事件，同时摄影机绕行。"
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n围绕人物压缩时间：亲吻、威胁或商品。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        },
+        {
+          "index": 5,
+          "text": "Fast Motion\n真实时间容不下如此多生活。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 2,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Fast Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《黑客帝国》屋顶尼奥躲避枪火是经典阵列镜头；《刺客联盟》让子弹路径可在空间中观察。"
+        },
+        {
+          "index": 1,
+          "text": "借用身体时间与摄影机时间分离的物理逻辑。"
+        },
+        {
+          "index": 2,
+          "text": "《黑客帝国》（1999）\n尼奥在屋顶枪火下向后弯身。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Matrix 1999"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是手持 Slow Motion：战斗者仍动而摄影机不环绕，或冻结无视差。"
+        },
+        {
+          "index": 1,
+          "text": "主体冻结或近乎冻结，摄影机沿指定弧线环绕，碎片悬停、阴影一致。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Bullet Time 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "视点围绕冻结或极慢事件移动，使摄影机与主体不再共享同一时间速度。"
+        },
+        {
+          "index": 2,
+          "text": "Bullet Time 与 Slow Motion 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motion 拉长动作；Bullet Time 近乎停止动作并让摄影机围绕，常用阵列或 3D。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Bullet Time？"
+        },
+        {
+          "index": 5,
+          "text": "躲避、跳跃或冲击等瞬间须作为空间被环视时。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Bullet Time 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 [Subject] 周围时间冻结、摄影机环绕，要求悬浮碎片和稳定几何，避免普通慢动作及固定静帧。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Bullet Time 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 5,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 9,
+      "alt": "The Matrix 1999"
+    },
+    {
+      "index": 10,
+      "alt": "Bullet Time"
+    }
+  ]
+}

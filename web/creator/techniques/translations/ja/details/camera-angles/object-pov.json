@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/object-pov",
+  "sourceHtmlSha256": "2eea5d8691ee3374dacfc953edf5fc107e8af115346d581b734baeb462cfbe00",
+  "description": "Object POVは道具、ボール、弾丸、電話、車両など小道具が目を持つ視点です。カメラは物に固定され、物は画面内で安定し、その周りの世界が動きます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主体が透明な観察者から機械や物へ移ります。自転車のフォークが隅に固定され石畳が流れます。"
+        },
+        {
+          "index": 1,
+          "text": "車体が固定され砂漠が走り去り、電話がテーブルを滑って顔へ向かいます。"
+        },
+        {
+          "index": 2,
+          "text": "スポーツ中継ではパック、切り株、ヘルメットなどで長年使われています。固定具は独立して漂えないため触覚的な動きになります。"
+        },
+        {
+          "index": 3,
+          "text": "手と呼吸のある人間の身体であるFirst-Personではなく、たまたま小道具の近くから始まる自由なドローンでもありません。"
+        },
+        {
+          "index": 4,
+          "text": "基準となる物が画面内で動き回れば固定関係が壊れています。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "安全に取り付けられた固定具か、指定した物への剛体の仮想親変換を使います。銃身、ゴム、クローム、ガラスの縁など基準物の一部を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "物に属する振動を残し、別の撮影者の経路を加えません。固定位置が近いため広角を使うことが多いです。"
+        },
+        {
+          "index": 2,
+          "text": "例: object POV as if [Subject] were seen from a tool, a ball, a bullet, a phone: the thing looking."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "武器、車両、投げられた物、物語内のカメラなど小道具が見る場面に。例えば電話が顔へ滑り、電話の縁が画面端に固定されます。"
+        },
+        {
+          "index": 1,
+          "text": "物を無視した美しい周回飛行には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "First-Personは人間の身体がレンズを所有し、Point of Viewは通常機器の縁を含まない人物の視覚的な挿入です。"
+        },
+        {
+          "index": 1,
+          "text": "Locked-Onは被写体を画面内に固定して世界が流れます。Object POVは物から見て、その物が手前に入ることが多いです。Trunk Shotは人が開けて覗く容器で、飛行中の道具ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "FPV Droneはそれ自体が飛ぶ身体です。"
+        },
+        {
+          "index": 3,
+          "text": "First-Person\n観客が人物になります。"
+        },
+        {
+          "index": 4,
+          "text": "Point of View\n観客を人物に同一化させます。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "First-Person"
+        },
+        {
+          "index": 2,
+          "alt": "Point of View"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『マッドマックス 怒りのデス・ロード』は追跡車両の一部を固定して砂漠を流し、『リヴァイアサン』（2012）は漁具や身体にカメラを付け、観察者ではなく作業自体に見せます。"
+        },
+        {
+          "index": 1,
+          "text": "スポーツ中継のパックや車両の固定カメラも同じ文法。『ハードコア』は人間の一人称映画の中に機器視点を挿入します。"
+        },
+        {
+          "index": 2,
+          "text": "Mad Max: Fury Road 2015\n車両の一部を固定し砂漠を流します。"
+        },
+        {
+          "index": 3,
+          "text": "Leviathan 2012\nカメラが海上の漁具や身体とともに動きます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mad Max: Fury Road 2015"
+        },
+        {
+          "index": 1,
+          "alt": "Leviathan 2012"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人間の手が出るFirst-Personや自由飛行カメラとの混同。呼吸と指、または画面内で漂う電話が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "指定した物にカメラを固定し、物の縁を画面内で動かさず見せます。人がふたを開けて覗くならTrunk Shotです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のObject POVとは？"
+        },
+        {
+          "index": 1,
+          "text": "小道具や車両の視点。カメラが物に取り付けられ、物は画面内で固定されて世界が動きます。"
+        },
+        {
+          "index": 2,
+          "text": "Object POVとFirst-Personの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "First-Personは手、呼吸、人間の目の高さを持つ身体。Object POVは道具、ボール、弾丸、電話、機械を固定先として見ます。"
+        },
+        {
+          "index": 4,
+          "text": "Object POVを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "車両側からの追跡、投げられたカメラ、物語内の機器など、小道具が見る場面に。人物の視線にはPOVかFirst-Personを使います。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Object POV from [named prop], a piece of the object locked in the foreground, [Subject] seen from that mount, world moving around a rigid camera. と指定。動画では物が移動し、カメラは離れません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "物体視点の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "First-Person"
+    },
+    {
+      "index": 5,
+      "alt": "Point of View"
+    },
+    {
+      "index": 7,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 8,
+      "alt": "Mad Max: Fury Road 2015"
+    },
+    {
+      "index": 9,
+      "alt": "Leviathan 2012"
+    },
+    {
+      "index": 10,
+      "alt": "物体視点"
+    }
+  ]
+}

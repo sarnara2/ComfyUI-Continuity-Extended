@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/arc-left",
+  "sourceHtmlSha256": "f1e46d87619f9e5dd99bc7487729c545b4d46f10df3a04bb6fd7dae8570ebfd8",
+  "description": "Arc Leftは被写体を向いたまま周囲を左へ弧状に移動する部分的なドリーです。カットせず会話や部屋の軸を変え、通常は約四分の一周します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "背景の支配者を変えます。三分の四の顔が横顔になり、壁の代わりに窓が現れ、部屋のもう半分が見えます。"
+        },
+        {
+          "index": 1,
+          "text": "被写体は中心に留まり、世界が横に流れます。完全な回転、直線の横移動、固定位置からのパンが必要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "半径が縮むと意図せず接近になります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "曲線のレールか一定の半径の歩行で、常に人物へカメラを向け、距離をおおむね一定にします。"
+        },
+        {
+          "index": 1,
+          "text": "通常は90度で十分。人物の周囲を左へ90度弧状にドリーし、常に向き、背景が流れるよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カットせず会話の軸を変える、部屋の反対側を見せる場面に。例えば正面の二人から横顔へ移り、ドアの聞き手を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "見せ場自体が目的でない限り360度回りません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360-Degree Orbitは一周します。Arc Rightは逆方向で、新しい壁が見える側を選びます。"
+        },
+        {
+          "index": 1,
+          "text": "Dolly Leftは曲線でなく直線なので、人物も動かなければ距離が変わります。Arc Leftは一定半径の部分的な方位変化です。"
+        },
+        {
+          "index": 2,
+          "text": "Arc Right\nArc Leftの逆方向。"
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n一人の周囲で時間を凝縮します。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Arc Right"
+        },
+        {
+          "index": 2,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『グッドフェローズ』は直線的なコパカバーナの移動とは別に社会的な空気として曲線の接近を使います。『つぐない』の海岸や家の長回しも群衆と部屋の軸を弧状に変えます。"
+        },
+        {
+          "index": 1,
+          "text": "四分の一回転を参考にし、場面全体はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Leftや完全な360度の周回との混同。人物を見失う直線、または止まらない回転が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "曲線経路、一定半径、約90度、人物を向き続けるレンズを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のArc Leftとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラが人物を向いたまま左へ弧を描く部分的な周回。背景と顔の角度が変わります。"
+        },
+        {
+          "index": 2,
+          "text": "Arc Leftと360-Degree Orbitの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "360度は一周し動き自体が出来事になることが多く、Arc Leftは通常約90度の描写用の曲線で軸を変えます。"
+        },
+        {
+          "index": 4,
+          "text": "Arc Leftを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "カットせず会話や部屋の軸を変える場面に。そのために一周する必要はありません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "90-degree arc left, curved dolly, always facing [Subject], constant distance, background sliding. と指定。技法を変えない限り360度の一周は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "左への弧の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Arc Right"
+    },
+    {
+      "index": 5,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "左への弧"
+    }
+  ]
+}

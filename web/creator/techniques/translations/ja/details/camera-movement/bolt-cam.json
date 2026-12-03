@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/bolt-cam",
+  "sourceHtmlSha256": "ff299eb132ff0522d7d2ec8514c416499c07852f8e600ddaa3e39622420cab9d",
+  "description": "Bolt Camは超高速カメラを衝突用リグで衝撃点へ投げ出し、接触で止めます。焦点距離の変更ではなく、レールや空圧による物理的な移動が打撃を生みます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラ自体が打撃になります。スポーツ映像や激しいミュージックビデオで、単に画角を狭めるのではなく質量の到来として接触を感じさせます。"
+        },
+        {
+          "index": 1,
+          "text": "手前の物が流れ、最後のフレームは衝撃で止まることがあります。思考には使いません。"
+        },
+        {
+          "index": 2,
+          "text": "気づきにはPushかCrash Zoom。何にも当たらないBolt Camは文法のない高速ドリーです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラ本体を衝突レール、ワイヤー、ロボットによる投射に乗せ、パッド、身体、ボールへ向けます。高速シャッターで毎秒数十メートルに達し、急停止か制御された収束を行います。"
+        },
+        {
+          "index": 1,
+          "text": "節点が実際に動くため視差は激しくなります。例: bolt-cam strike toward [Subject], ultra-high-speed camera on a crash rig, the lens hurled at an impact then freezing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "パンチ、キック、衝突試験、サビの打撃など、衝撃が主題の場面に。面に接触しない広角の装飾には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom Inはカメラを固定して焦点距離を急変させる光学的な動き。Bolt Camは本体が移動します。"
+        },
+        {
+          "index": 1,
+          "text": "FPV Droneは飛行して外すこともできますが、こちらはリグで狙う投射です。Robo Armは衝突の勢いなしで経路を反復できます。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom In\n打撃、気づき、コミカルなアクセントを強調します。"
+        },
+        {
+          "index": 3,
+          "text": "FPV Drone\n不可能な接近と速度。レンズ付きのミサイル。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "スポーツの衝撃映像やミュージックビデオの衝突ユニットが文法です。会話ではなくスタント用のカメラです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoomとの混同。視差がなく背景が拡大するだけなのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "衝突用リグでの本体移動、手前の流れ、接触後の収束を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のBolt Camとは？"
+        },
+        {
+          "index": 1,
+          "text": "超高速カメラを衝突用リグで衝撃点へ投げ、そこで止める動き。レンズは物理的に移動し、打撃が動きの終点です。"
+        },
+        {
+          "index": 2,
+          "text": "Bolt CamとCrash Zoom Inの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoomは固定カメラの焦点距離を変えます。Bolt Camは空間を高速で移動し、停止前に手前の物に視差が出ます。"
+        },
+        {
+          "index": 4,
+          "text": "Bolt Camを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "カメラがパンチになる接触、スタント、サビの衝撃に。静かなクローズアップには向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "衝突用リグの打撃と停止を指定。例: Bolt-cam strike toward [Subject], ultra-high-speed camera on a crash rig, the lens hurled at an impact then freezing."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ボルトカメラの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "ボルトカメラ"
+    }
+  ]
+}

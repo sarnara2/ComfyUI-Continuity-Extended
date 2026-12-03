@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/tableau",
+  "sourceHtmlSha256": "f81b88900ca4a37cb90c840ef4cca0bb96508966a87301ddad51d9d93cdeb34c",
+  "description": "Tableau 是在相对固定画面内发展的布置构图：人物和物件形成活的画，时长代替分镜覆盖，摄影机固定或几乎固定。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保持排列，让观众自行读出站位、未动者或偷来的手势；静止让小动作更响亮。"
+        },
+        {
+          "index": 1,
+          "text": "喜剧、仪式和恐惧都可利用延迟；追逐地理或揭示谎言的特写需要其他方式。"
+        },
+        {
+          "index": 2,
+          "text": "若立即切碎，只是拍了 Master 又丢掉；排列没有可读关系则只是装饰。"
+        },
+        {
+          "index": 3,
+          "text": "Tableau 不一定居中，但偏好设计好的场域；透过门看到活画时仍可有脏边缘。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "加入运动前先安排轮廓、间距和视线，在共享画面中排练各自时序。"
+        },
+        {
+          "index": 1,
+          "text": "保持足够景深使目标点可读，默认固定三脚架。"
+        },
+        {
+          "index": 2,
+          "text": "缓慢推进是另一表达。提示词：Tableau of [Subject], arranged bodies, a living painting, duration instead of coverage."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "仪式、群像喜剧、游行或应由观众自行发现而非通过剪辑规定的场景适用；不要只停留在漂亮却空洞的排列。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Static Locked-Off 是摄影机固定；Tableau 是利用固定构成的布置画面。"
+        },
+        {
+          "index": 1,
+          "text": "Centered Composition 常作祭坛但非必须；Group Shot 是景别。"
+        },
+        {
+          "index": 2,
+          "text": "Tableau 是时长加排列，Triangular Composition 可是其中几何。"
+        },
+        {
+          "index": 3,
+          "text": "Long Take 可以移动；Tableau 通常停留，让时间完成运动。"
+        },
+        {
+          "index": 4,
+          "text": "Centered Composition\n控制、仪式、喜剧或命运。"
+        },
+        {
+          "index": 5,
+          "text": "Static Locked-Off\n相信调度与时长，运动会成为噪声。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 2,
+          "alt": "Static Locked-Off"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《巴里·林登》停留于绘画式宫廷直到一瞥成为事件；罗伊·安德森电影将群像放进静室，使小失误既好笑又可怕。"
+        },
+        {
+          "index": 1,
+          "text": "《玩乐时间》在宽阔固定构图中分配笑点；《石榴的颜色》将人和物安排为仪式浮雕。"
+        },
+        {
+          "index": 2,
+          "text": "强调时长而非冻结。"
+        },
+        {
+          "index": 3,
+          "text": "《玩乐时间》（1967）\n办公室与餐厅在宽阔构图中分配喜剧。"
+        },
+        {
+          "index": 4,
+          "text": "《石榴的颜色》（1969）\n人物和物件形成正面仪式排列。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "PlayTime 1967"
+        },
+        {
+          "index": 1,
+          "alt": "The Color of Pomegranates 1969"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是打算切碎的 Master，或没有关系的漂亮静帧；摆拍群体随后由特写完成所有叙事是信号。"
+        },
+        {
+          "index": 1,
+          "text": "给每个身体安排任务，让停留本身成为覆盖。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Tableau 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "意义在相对固定画面内发展的布置构图；人物和物件形成活画，时长承担原本由剪辑完成的工作。"
+        },
+        {
+          "index": 2,
+          "text": "Tableau 与 Static Locked-Off 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Static 是摄影机不动；Tableau 是利用静止的布置场域。固定纪录角落可不是 Tableau；Tableau 通常停留，偶尔也可缓慢移动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Tableau？"
+        },
+        {
+          "index": 5,
+          "text": "仪式、群像喜剧、游行或观众应整体阅读的场景；追逐中的漂亮暂停或立刻切碎不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Tableau 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Tableau of [Subject], arranged bodies, a living painting, duration instead of coverage. 列出位置；视频中指定固定摄影机、长停留及一个计划手势。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Tableau 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 3,
+      "alt": "Static Locked-Off"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "PlayTime 1967"
+    },
+    {
+      "index": 7,
+      "alt": "The Color of Pomegranates 1969"
+    },
+    {
+      "index": 8,
+      "alt": "Tableau"
+    }
+  ]
+}

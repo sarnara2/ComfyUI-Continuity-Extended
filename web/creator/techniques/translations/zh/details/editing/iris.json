@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/iris",
+  "sourceHtmlSha256": "ab1b8a73512f4f205edb62b19184c67fd524ad1213b0d953017071dfc88527bc",
+  "description": "Iris 用移动的圆形或其他形状遮罩显露或隐藏画面；遮罩中心像指针，开合可聚焦面孔、细节或黑场。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "大厅仍在，圆圈收紧至满意的脸，再稍微展开纳入钢琴上打哈欠的猫，最后关闭。"
+        },
+        {
+          "index": 1,
+          "text": "默片喜剧用遮罩指向；Iris 同时像眨眼与章节结束。"
+        },
+        {
+          "index": 2,
+          "text": "适合孤立喜剧细节、模拟观看装置或戏剧式收尾；只想整个画面均匀消失应使用 Fade。"
+        },
+        {
+          "index": 3,
+          "text": "它不是变焦进入暗隧道；摄影机可不动而遮罩移动。"
+        },
+        {
+          "index": 4,
+          "text": "Iris 是画面上的遮罩，不是活画面角落的光学暗化 Vignette。"
+        },
+        {
+          "index": 5,
+          "text": "其边界移动直到画面消失或出现。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "后期或机内建立遮罩，控制中心、形状和时机。"
+        },
+        {
+          "index": 1,
+          "text": "决定圆圈跟随主体或固定而动作在下方继续；Iris-In 从黑场打开，Iris-Out 向黑场或极小图像关闭。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：iris in or out on [Subject], a circular mask closing on a face or detail, silent-era pointing, or a wink."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "指向戒指、目光、笑点或戏剧式结束时使用；不要代替摄影机推进。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机必须靠近就移动；整个世界均匀消失则用 Fade。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fade 均匀清空整幅画面；Wipe 以直线或钟针边界移动，而非从中心形成孔洞。"
+        },
+        {
+          "index": 1,
+          "text": "Vignette 暗化角落但非转场；Zoom 改变焦距，Iris 不改变。"
+        },
+        {
+          "index": 2,
+          "text": "Match Cut 连接完整画面；Iris 有意遮住画面。"
+        },
+        {
+          "index": 3,
+          "text": "Vignette\n引导目光，不要以滤镜压死边缘。"
+        },
+        {
+          "index": 4,
+          "text": "Fade In / Fade Out\n场景像书的一章。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Vignette"
+        },
+        {
+          "index": 1,
+          "alt": "Fade In / Fade Out"
+        },
+        {
+          "index": 3,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《邻居》用圆形揭示改变婚礼的表观规模与情境；《艺术家》借用包括 Iris 式构图在内的默片标点。"
+        },
+        {
+          "index": 1,
+          "text": "默片喜剧把 Iris 当作指针；借用遮罩逻辑，不要每个特写都加模仿叠层。"
+        },
+        {
+          "index": 2,
+          "text": "《邻居》（1920）\n圆形揭示改变婚礼的表观规模和情境。"
+        },
+        {
+          "index": 3,
+          "text": "《艺术家》（2011）\n默片式视觉标点包含类似 Iris 的构图。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Zoom、Fade 或过重 Vignette；摄影机推进、全画面均匀变暗或只有角落发暗是信号。"
+        },
+        {
+          "index": 1,
+          "text": "固定摄影机，以选定中心动画化圆形遮罩，未遮部分保持正常曝光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Iris 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "移动圆形或其他形状遮罩，用于显露或隐藏画面的一部分，常向黑场关闭。"
+        },
+        {
+          "index": 2,
+          "text": "Iris 与 Fade 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Fade 让整幅画面均匀进入色场；Iris 保留所选中心并开合遮罩。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Iris？"
+        },
+        {
+          "index": 5,
+          "text": "指向细节、结束笑点或引用默片标点时；需要变焦或均匀淡黑时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Iris 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Iris in or out on [Subject], a circular mask closing on a face or detail. 指定中心和开合方向，说明是遮罩而非变焦。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Iris 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Vignette"
+    },
+    {
+      "index": 4,
+      "alt": "Fade In / Fade Out"
+    },
+    {
+      "index": 6,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 8,
+      "alt": "Iris"
+    }
+  ]
+}

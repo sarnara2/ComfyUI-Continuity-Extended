@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/tilt",
+  "sourceHtmlSha256": "771276b5f1d8832f4b79b5a987c5574b72fa9373c60d8041f98d3fb5b0a42e7f",
+  "description": "Tilt 在固定位置绕水平轴上下旋转摄影机；支撑不移动，通过角度而非升降揭示或隐藏高度。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不移动机位地揭示高度：从鞋到脸、从门到屋顶或从恐龙脚踝到头颅，信息沿垂直方向排列。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机位置不变；只有需要上升支撑产生的视差时，才应改用摇臂或吊臂。"
+        },
+        {
+          "index": 2,
+          "text": "若前景必须随上升滑动，应升降机身；只需向上看则使用 Tilt。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用三脚架、液压云台和水平轴；构图起点和终点，除非有意制造笑点，否则不要越过目标拍到天花板。"
+        },
+        {
+          "index": 1,
+          "text": "广角会夸张垂直拉伸，长焦较平静。提示词：Tilt on [Subject], camera rotating on its horizontal axis, climbing or descending the world from a fixed point."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合从同一位置揭示雕像、塔或人物从地面到脸部的高度；不要伪装成摇臂升起。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt Up 和 Tilt Down 指方向；Crane Up 实际升高摄影机，使屋顶和街道产生视差。"
+        },
+        {
+          "index": 1,
+          "text": "Pedestal Up 升高支撑而不俯仰；Pan 是水平旋转的近亲。"
+        },
+        {
+          "index": 2,
+          "text": "Tilt Up\n最后揭示高度、敬畏感或脸部。"
+        },
+        {
+          "index": 3,
+          "text": "Tilt Down\n先建立上方尺度再落到人物或物件。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tilt Up"
+        },
+        {
+          "index": 2,
+          "alt": "Tilt Down"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《侏罗纪公园》从固定位置向上扫过身体和大门，逐渐建立尺度；《公民凯恩》以垂直摆动和层叠构图让高度表现权力。"
+        },
+        {
+          "index": 1,
+          "text": "语法是旋转，不是行走。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Crane Up：前景滑动、支撑升高、人物在地图式视角中变小。"
+        },
+        {
+          "index": 1,
+          "text": "固定位置，只作俯仰，让高度通过角度揭示。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Tilt 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机从固定位置上下旋转，三脚架不动，画面随角度升降以揭示高度。"
+        },
+        {
+          "index": 2,
+          "text": "Tilt 与 Crane Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Tilt 只改变角度；Crane 使摄影机实际穿过空间，产生视差并改变地理关系。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Tilt？"
+        },
+        {
+          "index": 5,
+          "text": "需要不移动机位地揭示高度时；摄影机需升高并向后越过城市时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Tilt 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明固定三脚架和垂直旋转。例如：Tilt on [Subject], camera rotating on its horizontal axis, climbing or descending the world from a fixed point."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Tilt 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tilt Up"
+    },
+    {
+      "index": 5,
+      "alt": "Tilt Down"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Tilt"
+    }
+  ]
+}

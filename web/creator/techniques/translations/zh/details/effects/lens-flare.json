@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/lens-flare",
+  "sourceHtmlSha256": "5b30d2e68f23b133acd31315b63fb8f75e8ddeb06b19aa9e868f1a072e84d7a0",
+  "description": "Lens Flare 是杂散光在镜片、镀膜与镜筒中散射，形成鬼影、条纹或眩光。它发生在拍摄光学系统中，应随光源角度移动，被人物挡住时减弱。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "强光位于画面内或附近时，摄影机仿佛无法容纳光线，反差下降。"
+        },
+        {
+          "index": 1,
+          "text": "光圈鬼影跨画面重复；太阳、机库入口或裸灯成为镜头难以成像的力量。"
+        },
+        {
+          "index": 2,
+          "text": "适合观察者被光压倒：遭遇光、车灯或通向日光的门。观众应感到摄影机难以看清，而不是调色上的贴纸。"
+        },
+        {
+          "index": 3,
+          "text": "没有可解释的光源时不适合；挡住灯而眩光不变，就是叠层而非光学现象。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将太阳、HMI 或裸灯等小型硬光源放在画面内或略偏轴；无镀膜或复古镜头散射更多。"
+        },
+        {
+          "index": 1,
+          "text": "脏污或滤镜覆盖的前镜片会让全画面蒙光；球面镜头产生圆形鬼影，缩光圈时呈光圈形状。"
+        },
+        {
+          "index": 2,
+          "text": "合成时将眩光位置和强度绑定光源，并在物体穿过光束时遮挡；提示光源、入射角和光幕或鬼影类型。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "救援人员打开通向日光的机库：画面发白蒙光，身体挡住太阳后恢复。"
+        },
+        {
+          "index": 1,
+          "text": "夜间室内没有灯照进镜头时，不要凭空加彩虹条纹。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Anamorphic Flare 是柱面变形镜片产生的水平条纹，不等于一般散射；Halation 是胶片高光周围暖晕，而非镜头内部反射。"
+        },
+        {
+          "index": 1,
+          "text": "Light Leak 是未过滤光从机身缝隙进入胶片或传感器，通常来自边缘，而非画面中的光源。"
+        },
+        {
+          "index": 2,
+          "text": "Anamorphic Flare\n让夜灯与车灯在镜头上留下条纹。"
+        },
+        {
+          "index": 3,
+          "text": "Halation\n让高光像胶片般溢散，而非像视频般削波。"
+        },
+        {
+          "index": 4,
+          "text": "Film Grain\n让画面像冲洗所得而非渲染。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Anamorphic Flare"
+        },
+        {
+          "index": 1,
+          "alt": "Halation"
+        },
+        {
+          "index": 3,
+          "alt": "Film Grain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《第三类接触》让遭遇光压倒观看系统；《星际迷航》（2009）让明亮实景灯产生条纹和光幕。"
+        },
+        {
+          "index": 1,
+          "text": "《异形》用工业光源弄脏镜头；《荒野猎人》让太阳像天气一样照射镜头，而非作为标志。"
+        },
+        {
+          "index": 2,
+          "text": "Close Encounters of the Third Kind 1977\n强烈遭遇光压倒观看系统。"
+        },
+        {
+          "index": 3,
+          "text": "Star Trek 2009\n明亮实景光源产生显著条纹和光幕。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close Encounters of the Third Kind 1977"
+        },
+        {
+          "index": 1,
+          "alt": "Star Trek 2009"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是没有光源的调色叠层或 Anamorphic 条纹包：光源被挡住时眩光不移动、不减弱，也不响应遮挡。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：在画面内或附近放真实光源，并将眩光绑定它。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Lens Flare 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "镜头内杂散光形成的鬼影、条纹或眩光；它是未形成干净图像的光，而非额外画在画面上。"
+        },
+        {
+          "index": 2,
+          "text": "Lens Flare 与 Anamorphic Flare 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Lens Flare 泛指光学系统内散射；Anamorphic Flare 是柱面变形镜片产生的特定水平条纹，常伴椭圆散景。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Lens Flare？"
+        },
+        {
+          "index": 5,
+          "text": "镜头内或附近有硬光源且摄影机应难以看清时使用；没有灯而条纹凭空漂浮时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Lens Flare 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定光源、入射角及效果类型，如光幕、鬼影或条纹；要求眩光跟随光源并响应遮挡。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Lens Flare 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 4,
+      "alt": "Halation"
+    },
+    {
+      "index": 6,
+      "alt": "Film Grain"
+    },
+    {
+      "index": 8,
+      "alt": "Close Encounters of the Third Kind 1977"
+    },
+    {
+      "index": 9,
+      "alt": "Star Trek 2009"
+    },
+    {
+      "index": 10,
+      "alt": "Lens Flare"
+    }
+  ]
+}

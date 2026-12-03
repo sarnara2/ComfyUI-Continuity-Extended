@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/repetition-pattern",
+  "sourceHtmlSha256": "b8f8d92c73068ad6dff333e99b7f5f933e7733fd9eb1e80055e4469416b20e58",
+  "description": "形、色、線、位置、動作を繰り返し、柱、窓、兵士、ホテルの扉などの体系を見せます。反復の中の違いが物語になります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "制度、軍隊、ホテル、工場に合う構図です。格子が空間を支配します。"
+        },
+        {
+          "index": 1,
+          "text": "人物は周囲と異なるまで一単位です。空席、赤いコート、遅れた兵士が、寄らなくても主題になります。"
+        },
+        {
+          "index": 2,
+          "text": "不規則な場所には不向きです。人物が秩序を強制していない限り、雑然とした部屋に無理に模様を作ると不自然です。"
+        },
+        {
+          "index": 3,
+          "text": "同じ配置を別の日に繰り返す時間的な反復もあります。"
+        },
+        {
+          "index": 4,
+          "text": "観客が変化を測れるよう、空間的にも分かる共通点が必要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "反復する単位を探し、建物の正面、望遠で圧縮した列、机の俯瞰など、繰り返しを数えられる位置にカメラを置きます。"
+        },
+        {
+          "index": 1,
+          "text": "欠けた単位、異なる色、行進の中の静止した人物など、変化を目立つ位置に置きます。プロンプト: Repeating pattern around [Subject], columns, windows, soldiers, a break in the pattern as the story."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ホテル、オフィス、軍隊、工場、合唱など制度や複製を表す場面に。何も変化しない単なる背景模様にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Symmetryは軸を挟む鏡像で、反復の一種です。Patternは鏡像でなくても列や面に繰り返せます。"
+        },
+        {
+          "index": 1,
+          "text": "Bird's-Eye Viewは地平線を除き模様を見せます。Architextureは建物を質感として扱い、人物を小さな要素にします。"
+        },
+        {
+          "index": 2,
+          "text": "Patternはその質感の中の数えられる単位です。One-Point Perspectiveは反復をトンネル状に導きます。"
+        },
+        {
+          "index": 3,
+          "text": "Symmetry\n設計された、あるいはそう見せる世界。"
+        },
+        {
+          "index": 4,
+          "text": "Bird's-Eye View\n人生を盤面や儀式のように見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 1,
+          "alt": "Bird's-Eye View"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Grand Budapest Hotelは制服、扉、菓子箱を並べ、乱れを際立たせます。The Matrixは複製を哲学的な反復に使います。"
+        },
+        {
+          "index": 1,
+          "text": "Shaun of the Deadは変化した世界で同じ買い物を繰り返します。JawsとThe Empire Strikes Backの音楽も、繰り返しで意味を作る例です。"
+        },
+        {
+          "index": 2,
+          "text": "Shaun of the Dead 2004\n同じ買い物の意味が世界の変化とともに変わる。"
+        },
+        {
+          "index": 3,
+          "text": "Jaws 1975\n繰り返す音楽がサメの脅威を示す。"
+        },
+        {
+          "index": 4,
+          "text": "The Empire Strikes Back 1980\n帝国の行進曲が繰り返される音楽的な象徴になる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "物が多いだけで数えられる単位がないのは、雑然とした美術であり反復ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "一つのモチーフを選び、カメラを揃えて繰り返しを見せ、一つの違いを際立たせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の反復とパターンとは？"
+        },
+        {
+          "index": 1,
+          "text": "形や色、線、位置、動作を繰り返して体系を作る構図です。その中の違いが主題になります。"
+        },
+        {
+          "index": 2,
+          "text": "Symmetryとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Symmetryは軸を挟む鏡像、Patternは列や格子、時間における反復です。ホテルの扉の列は左右対称でなくても反復です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "軍隊、ホテル、工場、オフィスなどの体系に。単位に収まらない人物を違いとして示せます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "反復する単位と例外を指定します。例: Repeating pattern around [Subject], columns, windows, soldiers, a break in the pattern as the story. 可能なら数も明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "反復とパターンの例"
+    },
+    {
+      "index": 1,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 2,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Repetition and Pattern"
+    }
+  ]
+}

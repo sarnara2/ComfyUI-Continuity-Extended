@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/tracking",
+  "sourceHtmlSha256": "7169e07faa7bbe0a84e51484c2f76db7bb9bc3a355a3822a76ed434a8bdca087",
+  "description": "트래킹 샷은 움직이는 피사체의 옆, 앞 또는 뒤를 비슷한 속도로 이동한다. 거리와 높이를 유지하는 동안 전경과 배경이 서로 다른 속도로 지나간다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "걷는 인물과 동행한다. 인물의 정지 사진이 아니라 그 경로에서 함께 보내는 시간이다."
+        },
+        {
+          "index": 1,
+          "text": "측면 트래킹은 원인, 거리, 피로가 보여 복도 격투나 긴 걸음에 적합하다. 앉아서 고백하는 장면이나 고정 삼각대의 망원 팬에는 맞지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "전경이 옆으로 지나가지 않는다면 실제 트래킹이 아니다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "돌리, 스테디캠, 짐벌이나 차량으로 동작과 평행한 경로를 따라 같은 속도로 이동한다."
+        },
+        {
+          "index": 1,
+          "text": "이야기상 변화가 없다면 일정한 거리와 어깨 높이, 한 방향을 유지한다."
+        },
+        {
+          "index": 2,
+          "text": "평행 경로의 측면 트래킹, 보조 맞추기, 어깨 높이, 전경·중경·배경의 시차를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "공간이 읽히는 상태로 걷는 인물과 동행할 때 사용한다. 예를 들어 복도 격투에서 타격만큼 피로도 보이게 한다."
+        },
+        {
+          "index": 1,
+          "text": "정지된 심문 장면을 따라 이동하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "팔로 샷은 대개 뒤를 따라가며 머리 뒤쪽을 전경으로 쓴다. 워크 앤 토크는 대화 촬영에 트래킹을 적용한다."
+        },
+        {
+          "index": 1,
+          "text": "스테디캠은 트래킹을 수행하는 장비다. 좌측 돌리는 고정된 선을 따라갈 수 있고, 트래킹은 대상과 함께 이동하는 목적이다."
+        },
+        {
+          "index": 2,
+          "text": "고정된 망원 팬과 혼동하지 않는다."
+        },
+        {
+          "index": 3,
+          "text": "팔로 샷: 뒤쫓거나 인물을 방으로 따라 들어간다."
+        },
+        {
+          "index": 4,
+          "text": "스테디캠: 건축 공간을 부드럽게 연결한다."
+        },
+        {
+          "index": 5,
+          "text": "워크 앤 토크: 대화와 공간 이동을 함께 전달한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Follow Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Walk and Talk"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Touch of Evil은 긴 이동으로 시작한다. Children of Men과 1917은 인물의 이동 중 공간을 연속적으로 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "Oldboy의 망치 싸움은 좁은 복도에서 주로 측면 트래킹한다. The 400 Blows는 앙투안이 바다로 달리는 장면으로 끝난다."
+        },
+        {
+          "index": 2,
+          "text": "묘기를 복제하기보다 속도를 맞춘 이동에 주목한다."
+        },
+        {
+          "index": 3,
+          "text": "Oldboy (2003): 좁은 복도의 망치 싸움."
+        },
+        {
+          "index": 4,
+          "text": "Oldboy (2003): 주로 측면에서 본 복도 싸움."
+        },
+        {
+          "index": 5,
+          "text": "The 400 Blows (1959): 마지막에 바다로 달리는 앙투안."
+        },
+        {
+          "index": 6,
+          "text": "Elephant (2003): 학교 복도를 학생들 뒤에서 길게 따라간다."
+        },
+        {
+          "index": 7,
+          "text": "The Wrestler (2008): 랜디가 무대 뒤와 서비스 복도를 걷는다."
+        },
+        {
+          "index": 8,
+          "text": "Contact (1997): 어린 엘리가 계단을 뛰어 올라갈 때 카메라가 앞에서 물러나며 거울을 드러낸다."
+        },
+        {
+          "index": 9,
+          "text": "The Shining (1980): 이동하며 대화하고 호텔을 탐색한다."
+        },
+        {
+          "index": 10,
+          "text": "Goodfellas (1990): 헨리가 캐런과 서비스 입구와 주방을 지나 나이트클럽 테이블에 도착한다."
+        },
+        {
+          "index": 11,
+          "text": "Boogie Nights (1997): 도입부가 나이트클럽에 들어가 인물 관계를 소개한다."
+        },
+        {
+          "index": 12,
+          "text": "The Shining (1980): 대니가 호텔 복도에서 세발자전거를 탄다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Oldboy 2003"
+        },
+        {
+          "index": 1,
+          "alt": "Oldboy 2003"
+        },
+        {
+          "index": 2,
+          "alt": "The 400 Blows 1959"
+        },
+        {
+          "index": 3,
+          "alt": "Elephant 2003"
+        },
+        {
+          "index": 4,
+          "alt": "The Wrestler 2008"
+        },
+        {
+          "index": 5,
+          "alt": "Contact 1997"
+        },
+        {
+          "index": 6,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 7,
+          "alt": "Goodfellas 1990"
+        },
+        {
+          "index": 8,
+          "alt": "Boogie Nights 1997"
+        },
+        {
+          "index": 9,
+          "alt": "The Shining 1980"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "고정 삼각대의 팬이나 크기만 바꾸는 느린 줌인과 혼동하기 쉽다. 전경이 지나가지 않으면 구분할 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "이동 장비로 속도를 맞추고 가까운 물체가 지나가게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "트래킹 샷이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라가 피사체와 함께 이동하며 보통 속도와 거리를 맞춰 배경에 시차가 생기는 샷입니다."
+        },
+        {
+          "index": 2,
+          "text": "트래킹 샷과 팔로 샷의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "팔로 샷은 흔히 인물 뒤에서 머리 뒤쪽을 전경으로 삼습니다. 트래킹은 더 넓은 개념으로 옆에서 이동할 수도 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "트래킹 샷은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "걷기, 달리기, 싸움을 공간 안에서 연속적으로 보여줄 때 사용합니다. 앉은 장면에 느린 전진만 필요하다면 쓰지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 트래킹 샷을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "피사체 옆에서 같은 속도와 일정한 거리, 어깨 높이로 이동하며 전경에 시차가 생긴다고 쓰고 고정 삼각대 팬은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Tracking Shot 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Follow Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Walk and Talk"
+    },
+    {
+      "index": 9,
+      "alt": "Oldboy 2003"
+    },
+    {
+      "index": 10,
+      "alt": "Oldboy 2003"
+    },
+    {
+      "index": 11,
+      "alt": "The 400 Blows 1959"
+    },
+    {
+      "index": 12,
+      "alt": "Elephant 2003"
+    },
+    {
+      "index": 13,
+      "alt": "The Wrestler 2008"
+    },
+    {
+      "index": 14,
+      "alt": "Contact 1997"
+    },
+    {
+      "index": 15,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 16,
+      "alt": "Goodfellas 1990"
+    },
+    {
+      "index": 17,
+      "alt": "Boogie Nights 1997"
+    },
+    {
+      "index": 18,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 19,
+      "alt": "Tracking Shot"
+    }
+  ]
+}

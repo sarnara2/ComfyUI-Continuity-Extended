@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/35mm-moderate",
+  "sourceHtmlSha256": "5c5985f99586a45643cb7b0381e75fbd70b5274c2277330ec64bf7b638d80f51",
+  "description": "35mm Moderate Wide 是常见的叙事广标准焦距：透视自然，比 50mm 纳入稍多环境，适合同时需要面孔和房间的覆盖。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "多数谈话场景适合这个视野：听者肩膀、灯、墙的一角和不膨胀的脸。"
+        },
+        {
+          "index": 1,
+          "text": "它比 50mm 多表达一点地点，却不像 24mm 或 14mm 那样让房间成为角色；地点须主导或人物须成为唯一景观时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "街道 Master 和厨房双人镜头常用 24mm；孤立特写可用 85mm。"
+        },
+        {
+          "index": 3,
+          "text": "每个景别都用 35mm 可保持匹配，但空间感不会改变。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在隔桌或小房间的交谈距离站位；Super 35 上 35mm 接近该画幅标准，全画幅上为轻广角。"
+        },
+        {
+          "index": 1,
+          "text": "不要贴近鼻子，透视保持柔和；除非有意倾斜，否则垂直线保持真实。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：35mm on [Subject], storyteller focal length, natural perspective with a little more world than 50."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需人性化而非长焦感的叙事覆盖，如餐桌双人或穿门行走；影片需要空间改变含义时不要只用一个焦距。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24mm 展示更多建筑和拉伸；50mm 同站位裁得更近、空间表达更克制。"
+        },
+        {
+          "index": 1,
+          "text": "85mm 从更远处孤立脸并压叠背景；35mm 是中间的叙事选择。"
+        },
+        {
+          "index": 2,
+          "text": "50mm Normal\n不希望镜头强烈评论空间。"
+        },
+        {
+          "index": 3,
+          "text": "24mm Wide\n人物和地点同样重要。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "50mm Normal"
+        },
+        {
+          "index": 1,
+          "alt": "24mm Wide"
+        },
+        {
+          "index": 3,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《月光男孩》以适度广标准视野拍房间中的人，让迈阿密存在却不成明信片；《海边的曼彻斯特》也保留人物与新英格兰室内。"
+        },
+        {
+          "index": 1,
+          "text": "借用默认覆盖语法，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 50mm 环境太少，或 24mm 拉伸太多；融化墙面的紧对白或家具压迫的纪实广景是信号。"
+        },
+        {
+          "index": 1,
+          "text": "在交谈距离站位，保留脸及真实的一片环境，透视温和。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 35mm Moderate Wide 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "比 50mm 多一些环境、比 24mm 少拉伸的常见叙事广标准焦距，脸自然且房间可辨。"
+        },
+        {
+          "index": 2,
+          "text": "35mm Moderate Wide 与 50mm Normal 的区别"
+        },
+        {
+          "index": 3,
+          "text": "同站位 35mm 纳入更多房间；50mm 更紧、更少展示地点。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 35mm Moderate Wide？"
+        },
+        {
+          "index": 5,
+          "text": "多数需要面孔与房间共同存在的对白和覆盖；地点主导或脸需完全孤立时可另选。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 35mm 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：35mm on [Subject], storyteller focal length, natural perspective with a little more world than 50. 指定一片房间，避免 14mm 畸变和 85mm 孤立。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "35mm Moderate Wide 示例"
+    },
+    {
+      "index": 1,
+      "alt": "50mm Normal"
+    },
+    {
+      "index": 2,
+      "alt": "24mm Wide"
+    },
+    {
+      "index": 4,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 5,
+      "alt": "35mm Moderate Wide"
+    }
+  ]
+}

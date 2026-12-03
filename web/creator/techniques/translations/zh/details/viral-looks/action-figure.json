@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/action-figure",
+  "sourceHtmlSha256": "a537e5aaf83ac9876477e515553aaace4427f69946a22a497d7c9e48bdb1a145",
+  "description": "Action Figure 将人物变成商品玩具：塑料关节、涂装服装、吸塑包装式棚拍光和明确玩具尺度。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合讽刺、儿童神话或英雄被缩减为商品：单个人偶、微缩底座、铆钉和聚合物皮肤。"
+        },
+        {
+          "index": 1,
+          "text": "Mighty Fighter 是活着的角色；此处是盒中的玩具。严肃战争故事不应变成玩偶，除非这是主题。"
+        },
+        {
+          "index": 2,
+          "text": "仍有真实毛孔和布料织纹时材质不对，需要塑料。"
+        },
+        {
+          "index": 3,
+          "text": "关节和灯光中的玩具尺度是关键。"
+        },
+        {
+          "index": 4,
+          "text": "不要生成可读包装文字。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "略高的 50mm 固定棚拍机位，仿佛玩具放在包装卡上；硬产品光、吸塑反光、可见关节与涂装服装。"
+        },
+        {
+          "index": 1,
+          "text": "可使用微缩底座，不加文字。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Action-figure of [Subject], plastic joints, blister-card lighting, a toy of a person."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合讽刺、儿童神话或英雄商品化；严肃战争叙事不适合，除非玩偶化就是主题。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mighty Fighter 是活着的胜利姿势；Diorama 是人物下方的微缩世界。"
+        },
+        {
+          "index": 1,
+          "text": "Action Figure 强调聚合物身体和吸塑灯光；3D Render 是着色器皮肤而非玩具塑料。"
+        },
+        {
+          "index": 2,
+          "text": "Mighty Fighter\n像获胜的游戏角色。"
+        },
+        {
+          "index": 3,
+          "text": "Diorama\n将宏大场景缩至架上。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mighty Fighter"
+        },
+        {
+          "index": 2,
+          "alt": "Diorama"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《玩具总动员》将塑料作为物质并用产品灯光呈现；《乐高大电影》强调积木关节。"
+        },
+        {
+          "index": 1,
+          "text": "材质是聚合物，不必复制包装，也不要可读标志。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "真人穿服装或滑向 Mighty Fighter：能看到布料织纹且没有关节。"
+        },
+        {
+          "index": 1,
+          "text": "使用塑料、铆钉、吸塑高光和玩具尺度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Action Figure 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "塑料关节、吸塑包装灯光和人物玩具组成的商品化外观，重点是材质与尺度。"
+        },
+        {
+          "index": 2,
+          "text": "Action Figure 与 Mighty Fighter 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Mighty Fighter 是活着的冠军姿势；Action Figure 是冠军的玩偶，具有可见关节和塑料。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Action Figure？"
+        },
+        {
+          "index": 5,
+          "text": "讽刺、儿童神话或英雄商品化时；严肃战争叙事不适合，除非玩偶化是主题。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Action Figure 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "使用棚拍玩具光，再写 Action-figure of [Subject], plastic joints, blister-card lighting, a toy of a person；要求聚合物和关节，禁止可读包装文字。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Action Figure 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Mighty Fighter"
+    },
+    {
+      "index": 3,
+      "alt": "Diorama"
+    },
+    {
+      "index": 5,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 6,
+      "alt": "Action Figure"
+    }
+  ]
+}

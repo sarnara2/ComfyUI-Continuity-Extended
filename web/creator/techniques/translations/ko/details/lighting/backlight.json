@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/backlight",
+  "sourceHtmlSha256": "07ee3c563d967f2a444c5dbaf27a6663bee8c393b11f472fd24777039e093667",
+  "description": "역광은 피사체 뒤에서 카메라 방향으로 오는 빛으로 윤곽을 그리고 배경에서 인물을 분리한다. 얇은 테두리로 남거나 안개 속에서 보이는 빛줄기가 될 수 있다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "어두운 방의 어두운 코트는 경계가 없으면 사라진다. 역광은 머리카락, 어깨와 모자 가장자리에 빛을 그려 실루엣을 분리한다."
+        },
+        {
+          "index": 1,
+          "text": "비, 먼지 또는 연기 속에서는 같은 후방 광원이 부피감 있는 빛줄기가 되어 탐조등, 높은 창문이나 태양처럼 화면 밖 세계를 암시할 수 있다. 윤곽이 아닌 얼굴이 필요하다면 역광만으로는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "역광에 노출을 맞추면 실루엣이 된다. 빛이 뺨까지 돌아오면 순수한 후방광이 아니라 키커에 가까워진다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "광원을 피사체 뒤쪽의 대개 높은 곳에 두고 카메라를 향하게 한다. 안개처럼 번지는 플레어가 목적이 아니라면 플래그로 가린다. 태양, PAR 조명이나 탐조등 같은 강한 빛은 선명한 테두리를, 부드러운 빛은 머리카락의 광채를 만든다."
+        },
+        {
+          "index": 1,
+          "text": "테두리가 태양이나 텅스텐처럼 읽히도록 주광보다 따뜻한 색을 쓰는 경우가 많다. 공중 입자가 있어야 빛줄기 자체가 촬영되며 입자가 없으면 몸의 테두리만 보인다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject] 뒤의 역광, 윤곽을 그리는 빛과 약한 번짐, 배경과의 분리를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "뒤쪽 높은 창문 하나가 있는 연기 낀 실내처럼 어두운 인물이 어두운 배경과 합쳐지는 것을 막을 때 사용한다. 얼굴이 여전히 보여야 하는 장면에 유일한 조명으로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rim Light는 역광을 좁게 가려 만들 수 있는 얇은 윤곽광이다. Kicker는 뒤쪽 옆에서 전체 윤곽보다 턱이나 어깨를 살짝 비춘다."
+        },
+        {
+          "index": 1,
+          "text": "Silhouette는 밝은 배경에 노출을 맞춰 인물을 검게 만든다. Volumetric Light는 윤곽뿐 아니라 빛줄기가 보이도록 안개가 필요하다."
+        },
+        {
+          "index": 2,
+          "text": "Hair Light는 머리카락만을 향한 역광이다."
+        },
+        {
+          "index": 3,
+          "text": "Rim Light\n인물의 일부를 남기는 그래픽적인 윤곽."
+        },
+        {
+          "index": 4,
+          "text": "Silhouette\n정체성보다 형태가 중요하다."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rim Light"
+        },
+        {
+          "index": 1,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blade Runner는 연기 낀 실내에 탐조등을 비춰 역광이 공간 구조처럼 보이게 한다. The Exorcist는 Merrin이 도착할 때 집의 강한 빛을 인물 뒤에 둔다."
+        },
+        {
+          "index": 1,
+          "text": "Days of Heaven과 Blade Runner 2049는 태양이나 강한 후방광으로 밝거나 먼지 낀 배경에서 인물의 윤곽을 유지한다."
+        },
+        {
+          "index": 2,
+          "text": "Blade Runner 1982\n탐조등과 강한 빛줄기가 연기 낀 실내를 가른다."
+        },
+        {
+          "index": 3,
+          "text": "The Exorcist 1973\nMerrin이 집에서 나오는 강한 빛 아래 도착한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blade Runner 1982"
+        },
+        {
+          "index": 1,
+          "alt": "The Exorcist 1973"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "실루엣이나 네온 선이 될 수 있다. 얼굴 노출이 전혀 없거나 실제 조명과 관계없는 만화 같은 빛 고리인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "주광 쪽 얼굴을 조금 노출하고 윤곽광을 실제 뒤쪽 광원과 연결한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Backlight란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "피사체 뒤에서 카메라 방향으로 오는 빛입니다. 윤곽으로 인물을 분리하고 공기 중 입자가 있으면 빛줄기도 보입니다."
+        },
+        {
+          "index": 2,
+          "text": "Backlight와 Rim Light의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Backlight는 빛의 방향입니다. Rim Light는 그 방향의 빛을 좁게 가려 윤곽에 만드는 얇은 하이라이트입니다."
+        },
+        {
+          "index": 4,
+          "text": "Backlight는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "어두운 피사체가 어두운 배경과 합쳐질 때나 뒤의 태양·창문으로 윤곽을 빛나게 할 때 사용합니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Backlight를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "조명이나 태양이 피사체 뒤에 있다고 지정하고 빛나는 윤곽과 얼굴을 어둡게 둘지 밝히세요. 빛줄기가 필요할 때만 안개를 더합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Backlight 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Rim Light"
+    },
+    {
+      "index": 4,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 6,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 7,
+      "alt": "Blade Runner 1982"
+    },
+    {
+      "index": 8,
+      "alt": "The Exorcist 1973"
+    },
+    {
+      "index": 9,
+      "alt": "Backlight"
+    }
+  ]
+}

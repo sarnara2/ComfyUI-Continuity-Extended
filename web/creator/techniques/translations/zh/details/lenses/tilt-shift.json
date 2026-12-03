@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/tilt-shift",
+  "sourceHtmlSha256": "5ac2bf48a6cbe9e683c14b54d615a33c95a0308afa1f7879f1d474524cf2ecb7",
+  "description": "Tilt-Shift 使镜头相对传感器倾斜以旋转焦平面，也可平移镜头控制透视；高角度和窄清晰带可让真实场景像微缩模型。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "倾斜不是模糊贴纸：Scheimpflug 关系让焦平面不再平行传感器，划过街道、划船者或人群，使人像玩具。"
+        },
+        {
+          "index": 1,
+          "text": "Shift 是独立任务，可平移影像保持建筑垂直线平行，或不转机身而改变取景；只需脸部从墙面中孤立时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "普通平面的浅景深应使用 Shallow Focus；没有高视点和一致焦带的微缩效果也不合适。"
+        },
+        {
+          "index": 3,
+          "text": "忽略透视的水平模糊条只是后期伪装。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "倾斜镜头，让焦平面以窄带或楔形穿过主体；高角度有助于像看模型般阅读场景。"
+        },
+        {
+          "index": 1,
+          "text": "模糊须随深度和焦平面变化，而非二维条纹；需要校正建筑汇聚时可独立平移。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：A real-scale city or citadel with [Subject] human-sized. A thin band of focus across the subject, foreground and far ground softly blurred, no hard seam across the frame."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要以倾斜平面切过人群或让真实城市像模型时使用；不要把它当普通肖像浅景深，也不要在平面上加模糊条。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Shallow Focus 保持焦平面与传感器平行，按距离虚化；Tilt 会旋转平面。"
+        },
+        {
+          "index": 1,
+          "text": "Macro 是近摄尺度，不是城市微缩；Bird’s-Eye 可提供高视点，但没有倾斜焦平面只是地图。"
+        },
+        {
+          "index": 2,
+          "text": "Shallow Focus\n不邀请其他内容。"
+        },
+        {
+          "index": 3,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        },
+        {
+          "index": 4,
+          "text": "24mm Wide\n人物和地点同样重要。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Shallow Focus"
+        },
+        {
+          "index": 2,
+          "alt": "14mm Ultra-Wide"
+        },
+        {
+          "index": 3,
+          "alt": "24mm Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《社交网络》的亨利赛艇段落以高角度窄焦带让真实动作像微缩模型；其他微缩城市也依靠高视点、浅焦带和玩具般运动。"
+        },
+        {
+          "index": 1,
+          "text": "借用焦平面，不复制赛艇静帧。"
+        },
+        {
+          "index": 2,
+          "text": "《社交网络》（2010）\n亨利赛艇段落使真实动作具有微缩外观。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Social Network 2010"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是脸部普通浅景深，或忽略建筑深度的二维模糊条；奶油背景或硬接缝是信号。"
+        },
+        {
+          "index": 1,
+          "text": "使用高视点、真实尺寸人物、穿过场景的焦平面及随深度变化的模糊。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Tilt-Shift 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "Tilt 相对传感器旋转焦平面；Shift 平移镜头以改变取景透视，可形成窄清晰区或模型感。"
+        },
+        {
+          "index": 2,
+          "text": "Tilt-Shift 与 Shallow Focus 的区别"
+        },
+        {
+          "index": 3,
+          "text": "普通浅景深的焦平面平行传感器；Tilt 可让焦平面以楔形或窄带穿过场景。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Tilt-Shift？"
+        },
+        {
+          "index": 5,
+          "text": "焦点需切过人群或让真实场景像模型时；仅需快速 85mm 肖像虚化不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Tilt-Shift 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定真实城市和真实尺寸人物、薄焦带及无硬接缝；加入高视点，避免平面模糊条和普通肖像散景。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Tilt-Shift 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Shallow Focus"
+    },
+    {
+      "index": 5,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 6,
+      "alt": "24mm Wide"
+    },
+    {
+      "index": 8,
+      "alt": "The Social Network 2010"
+    },
+    {
+      "index": 9,
+      "alt": "Tilt-Shift"
+    }
+  ]
+}

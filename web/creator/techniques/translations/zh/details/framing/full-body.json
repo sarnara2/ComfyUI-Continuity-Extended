@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/full-body",
+  "sourceHtmlSha256": "c7bdcc7ff2c06bf1ff274aa7d90abce3683e8c833ffc2d8f8f4bb74528d9b0cb",
+  "description": "Full Body 从头到脚完整展示人物，轮廓周围留可辨环境；人物仍是主体，世界只是边界。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "全身用于服装、调度与步态，需要看见鞋、衣摆、重心和通向门的路径。"
+        },
+        {
+          "index": 1,
+          "text": "人物占据大部分画面高度，是空间中的身体肖像而非山谷地图；土地必须淹没人物或重点是脸时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "不要把所有完整人物都称为 Long Shot 或 Wide Shot；人物仍大且脚入画时属于此处。"
+        },
+        {
+          "index": 3,
+          "text": "人物变成天气中的小点则更远。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "头和脚都入画，留少量地面及上方空间，人物占据大部分垂直高度。"
+        },
+        {
+          "index": 1,
+          "text": "保持距离并使用 35mm 至 50mm 避免拉长腿；过近 24mm 会夸张脚部，不要与 24mm 房间广景混淆。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Full-body shot of [Subject], head to toe, figure complete in frame, environment readable around the silhouette."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "服装、调度和步态重要时使用，如穿新外套行走、站在门口、身体需要完整展示；风景主导或只需大腿中段看手时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cowboy Shot 截至大腿中部，脚不入画；Long Shot 同时展示大量空间，人物相对世界较小。"
+        },
+        {
+          "index": 1,
+          "text": "Wide Shot 让地点表达，身体可能更小；Full Body 则以完整人物为主体。"
+        },
+        {
+          "index": 2,
+          "text": "Extreme Long Shot 让人物变成小点。"
+        },
+        {
+          "index": 3,
+          "text": "Cowboy Shot\n不拍全身也能展示手、武器或姿态。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Long Shot\n尺度就是情绪。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cowboy Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《搜索者》在门口和沙漠边缘展示完整人物，使服装姿态先于土地被读出；《亡命驾驶》以全身夜行表现步态和蝎子夹克。"
+        },
+        {
+          "index": 1,
+          "text": "人物完整，地点作为边缘。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是人物在景观中太小的 Long Shot，或看不到脚的 Cowboy Shot；天气中的小人或膝部裁切是信号。"
+        },
+        {
+          "index": 1,
+          "text": "头脚入画，人物仍足够大；不要因身体完整就称为 WS 或 LS。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Full Body 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从头到脚完整展示人物，轮廓周围保留部分环境，人物仍为主体，不等同 Long Shot 或 Wide Shot。"
+        },
+        {
+          "index": 2,
+          "text": "Full Body 与 Long Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Full Body 人物占大部分高度，地点是边界；Long Shot 中完整人物置于大量地理空间，相对较小。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Full Body？"
+        },
+        {
+          "index": 5,
+          "text": "服装、调度和步态重要时；尺度风景主导或只需看枪套旁的手时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Full Body 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Full-body shot of [Subject], head to toe, figure complete in frame, environment readable around the silhouette. 避免人物成为景观小点并保持脚可见。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Full Body 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Cowboy Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Full Body (WS)"
+    }
+  ]
+}

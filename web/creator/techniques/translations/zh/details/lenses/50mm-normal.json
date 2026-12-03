@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/50mm-normal",
+  "sourceHtmlSha256": "7abfdb3d46cac91a8f8ef030c8c587aea7bf38b62847552cfd83d443c8770536",
+  "description": "50mm Normal 是传统标准定焦：典型站位下既不夸大近处，也不明显压叠远处；透视仍由摄影机位置决定。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "当画面应像观看而非强调镜头时选择 50mm，面孔保持比例。"
+        },
+        {
+          "index": 1,
+          "text": "房间既不冲向观众也不挤压；对白、过肩和普通单人镜头让表演与调度承担场景。"
+        },
+        {
+          "index": 2,
+          "text": "空间本身必须表达时不适合，24mm 会让房间成为伙伴。"
+        },
+        {
+          "index": 3,
+          "text": "85mm 可让人物成为风景；固定三脚架换 50mm 只改变裁切，要改变透视压缩需后退并用长焦。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先在自然交谈距离站位；约 35mm 宽传感器上 50mm 略偏长，在全画幅上是经典标准镜头。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机放在人会站的位置，让视野自然形成；除非开大光圈或靠近，景深通常适中。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：50mm normal lens on [Subject], human-scale perspective, neither compressed nor stretched, conversational truth."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不希望镜头强调效果时使用，如隔桌交谈或应像观察而非造型的单人镜头；不要从固定站位伪造长焦孤立或广角拉伸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "35mm 同站位展示稍多环境；85mm 需更远站位并开始压叠背景。"
+        },
+        {
+          "index": 1,
+          "text": "Spherical 是镜头构造而非焦距；近处 24mm 对空间表达完全不同。"
+        },
+        {
+          "index": 2,
+          "text": "35mm Moderate Wide\n大多数叙事覆盖，人性化但非长焦。"
+        },
+        {
+          "index": 3,
+          "text": "85mm Portrait\n人物就是风景。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "35mm Moderate Wide"
+        },
+        {
+          "index": 1,
+          "alt": "85mm Portrait"
+        },
+        {
+          "index": 2,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典覆盖常在单人和过肩镜头使用 50mm，使镜头存在感消失，让表演及调度承担场景；保持交谈距离和真实比例。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是把 35mm 当标准而得到过多房间，或因生成器默认肖像而得到 85mm 虚化压叠背景。"
+        },
+        {
+          "index": 1,
+          "text": "使用交谈距离、自然面孔比例，背景存在但不挤压。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 50mm Normal 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "传统标准焦距：典型站位下既不夸大近物也不明显压叠远景；透视仍取决于摄影机位置。"
+        },
+        {
+          "index": 2,
+          "text": "50mm Normal 与 85mm Portrait 的区别"
+        },
+        {
+          "index": 3,
+          "text": "交谈距离 50mm 保留自然房间和面孔；较远站位的 85mm 可放大背景、缩浅景深并孤立人物。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 50mm Normal？"
+        },
+        {
+          "index": 5,
+          "text": "希望镜头存在感消失的对白、观察和普通覆盖；需要拉伸、压叠或孤立空间时另选。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 50mm Normal 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：50mm normal lens on [Subject], human-scale perspective, neither compressed nor stretched, conversational truth. 指定交谈距离，避免超广拉伸和长焦压叠。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "50mm Normal 示例"
+    },
+    {
+      "index": 1,
+      "alt": "35mm Moderate Wide"
+    },
+    {
+      "index": 2,
+      "alt": "85mm Portrait"
+    },
+    {
+      "index": 3,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 4,
+      "alt": "50mm Normal"
+    }
+  ]
+}

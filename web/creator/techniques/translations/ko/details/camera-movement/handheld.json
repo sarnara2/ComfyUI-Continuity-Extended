@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/handheld",
+  "sourceHtmlSha256": "beaa9d9e89ed23fbc347c3e2ad7a73bd8c0ba47edf43937adee6ae0526894d17",
+  "description": "핸드헬드는 안정화 조끼나 짐벌 없이 촬영자가 몸으로 카메라를 들고 조작해 호흡, 미세한 흔들림과 무게감이 화면에 남는 방식이다. 레일이나 모터가 아닌 사람의 움직임을 담는다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "긴박감, 다큐멘터리 같은 현장감 또는 가만히 있지 못하는 심리를 표현한다. 촬영자가 현장에 있는 몸이 되어 탈출 경로와 취약함을 실감하게 한다."
+        },
+        {
+          "index": 1,
+          "text": "좋은 흔들림은 임의의 효과가 아니라 시선과 움직임의 결과다. 정형적인 고정 화면이나 삼각대 영상에 무작위 흔들림을 추가하는 상황에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "설계된 자동차 내부 동선을 평범한 차 안의 Steadicam 촬영으로 단순화하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라를 어깨, 가슴 또는 아래쪽에 들고 걸음과 호흡이 남도록 한다. 안정화로 모두 없애지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "몸이 카메라 헤드 역할을 하므로 노출과 초점 조정이 더 어렵다. 핸드헬드, 호흡에 따른 미세 흔들림, 다큐멘터리 현장감, 자연스러운 떨림과 안정화 없음을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "긴박감, 다큐멘터리의 사실감 또는 가만히 있지 못하는 심리를 표현할 때 사용한다. 예를 들어 군중 속 급습에서 촬영자가 깨끗한 시야를 확보하지 못한다."
+        },
+        {
+          "index": 1,
+          "text": "탁자 위 정지된 제품을 촬영하는 데는 사용하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Steadicam은 발걸음을 기계적으로 분리한다. Gimbal Shot은 모터로 회전과 고주파 흔들림을 억제한다."
+        },
+        {
+          "index": 1,
+          "text": "Handheld는 촬영자의 몸을 화면의 긴장감에 남긴다. Follow Shot은 핸드헬드일 수 있지만 동행 위치를 뜻하며 지지 장비의 종류는 아니다."
+        },
+        {
+          "index": 2,
+          "text": "Gimbal Shot\nSteadicam 조끼 없이도 빠르고 부드럽게 촬영한다."
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n건축 공간을 길게 연결해 이동한다. 핸드헬드나 돌리와 다르다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gimbal Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Battle of Algiers는 거리 급습을 뉴스 영상처럼 즉각적으로 보여 준다. Rosetta와 The Hurt Locker는 몸과 호흡을 카메라 조작에 남긴다."
+        },
+        {
+          "index": 1,
+          "text": "The Bourne Ultimatum은 거친 핸드헬드를 격투의 표현 방식으로 사용한다. Children of Men의 자동차 습격은 단순한 흔들림 효과가 아닌 탑승자 사이의 설계된 내부 동선이다."
+        },
+        {
+          "index": 2,
+          "text": "Children of Men 2006\n도로 습격을 차 안 탑승자 사이의 이동 시점으로 보여 준다."
+        },
+        {
+          "index": 3,
+          "text": "Children of Men 2006\n카메라가 봉기 속 Theo와 함께 이동한다."
+        },
+        {
+          "index": 4,
+          "text": "The Battle of Algiers 1966\n거리 급습과 군중을 뉴스 영상처럼 즉각적으로 보여 준다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Children of Men 2006"
+        },
+        {
+          "index": 1,
+          "alt": "Children of Men 2006"
+        },
+        {
+          "index": 2,
+          "alt": "The Battle of Algiers 1966"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "짐벌이나 고정 화면에 흔들림 프리셋을 넣은 결과가 될 수 있다. 무게감 없는 흔들림이나 완벽한 수평선에 가짜 떨림만 있는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "촬영자가 든 카메라의 무게, 호흡과 시선을 담고 전자식 고정은 제외한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Handheld란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "안정화 장치 없이 카메라를 몸으로 들어 촬영자의 무게, 호흡과 미세 떨림이 화면에 남는 방식입니다."
+        },
+        {
+          "index": 2,
+          "text": "Handheld와 Steadicam의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam은 걸음의 충격을 분리해 부드럽게 이동합니다. Handheld는 발걸음과 호흡을 화면 표현의 일부로 남깁니다."
+        },
+        {
+          "index": 4,
+          "text": "Handheld는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "촬영 자체에서 현장감, 다큐멘터리적 시선 또는 공포가 보여야 할 때 사용합니다. 고정 화면이 필요한 장면에 억지 흔들림을 더하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Handheld를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "핸드헬드, 촬영자의 자연스러운 흔들림, 호흡에 따른 미세 떨림, 안정화와 짐벌 없음을 적고 화면에 담을 대상과 공간을 지정하세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Handheld 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Gimbal Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Children of Men 2006"
+    },
+    {
+      "index": 10,
+      "alt": "Children of Men 2006"
+    },
+    {
+      "index": 11,
+      "alt": "The Battle of Algiers 1966"
+    },
+    {
+      "index": 12,
+      "alt": "Handheld"
+    }
+  ]
+}

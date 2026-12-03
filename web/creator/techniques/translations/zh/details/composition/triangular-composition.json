@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/triangular-composition",
+  "sourceHtmlSha256": "6fe6b95eff08768968202450dd0392b37832b761912d2dfe8cd1445ea54219c2",
+  "description": "Triangular Composition 将人物或视觉块面排列成三角形，以三个顶点锁定画面；顶点常代表权力、见证或欲望，底部可支持或威胁。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "两人和桌子、家人与门口、三人和枪都可形成等级；文艺复兴调度早于电影使用这一结构。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机继承了祭坛式结构；关系应保持平轴的真正双人戏或无等级人群不适合。"
+        },
+        {
+          "index": 2,
+          "text": "用两人加无关植物强行造三角是虚假布局；低处的孩子、尸体或公文包也可为顶点并主导画面。"
+        },
+        {
+          "index": 3,
+          "text": "高度不自动等于等级，三角中的位置才重要。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "安排三个清晰顶点的块面，用足够广的镜头检查轮廓，常为 27mm 至 40mm，或退远使用较长焦距。"
+        },
+        {
+          "index": 1,
+          "text": "保持所需顶点有足够景深；Three-Shot 是景别。"
+        },
+        {
+          "index": 2,
+          "text": "三角是其中的几何。提示词：Triangular arrangement with [Subject] at an apex, three masses locking the frame, Renaissance blocking."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "家族、谈判桌或首领与两名助手有等级或秘密第三项时使用；不要用无作用家具伪造第三点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Three-Shot 是三人覆盖，可排成一行；三角构图是金字塔，顶点可以是门或灯。"
+        },
+        {
+          "index": 1,
+          "text": "Visual Weight 决定哪个顶点吸引目光；Centered Composition 可将顶点放在轴上。"
+        },
+        {
+          "index": 2,
+          "text": "Tableau 可持续固定三角；Symmetry 可将其分成正式两翼。"
+        },
+        {
+          "index": 3,
+          "text": "Three-Shot\n三人之间有政治。"
+        },
+        {
+          "index": 4,
+          "text": "Visual Weight\n视线应落在故事所在处。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Three-Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Visual Weight"
+        },
+        {
+          "index": 2,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《教父》以坐者、站者和门口等待者组成办公室权力金字塔；《最后的晚餐》式中央顶点及两翼是其绘画祖先。"
+        },
+        {
+          "index": 1,
+          "text": "借用等级语法，而非复制绘画。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是三张脸同高排成直线的 Three-Shot，没有金字塔。"
+        },
+        {
+          "index": 1,
+          "text": "安排一人坐、一人站，第三人占据门口或椅子，让三角真正成立。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Triangular Composition 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "人物或块面形成三个顶点的三角形，顶点常承担权力、欲望或被审视之物，底部支持或威胁。"
+        },
+        {
+          "index": 2,
+          "text": "Triangular Composition 与 Three-Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Three-Shot 是三人景别，可能排成一行；三角是几何，顶点甚至可以是物件或门口。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Triangular Composition？"
+        },
+        {
+          "index": 5,
+          "text": "家族、法庭、交易或审讯具有等级或秘密第三项时；不要以无作用家具伪造第三点。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Triangular Composition 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Triangular arrangement with [Subject] at an apex, three masses locking the frame, Renaissance blocking. 指定顶点和另外两块面，若高度代表等级则说明站坐。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Triangular Composition 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Three-Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Visual Weight"
+    },
+    {
+      "index": 3,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 4,
+      "alt": "Triangular Composition"
+    }
+  ]
+}

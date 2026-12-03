@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/video-portraits",
+  "sourceHtmlSha256": "5fa25f5488b44d388368334e1570f6be51efe9f6fcc1f368f28b038baaab8894",
+  "description": "Video Portraitは一人の人物を安定した大きさで、時間をかけてシンプルに観察する映像です。顔そのものを出来事とし、長く見つめる時間が親密さになります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "台詞の後すぐに切り替えるClose-Upではありません。人物を見つめ続けます。"
+        },
+        {
+          "index": 1,
+          "text": "瞬き、呼吸、嚥下、顔の小さな生命感が内容になります。会話のカバレッジより、動くことを許された絵画に近いです。"
+        },
+        {
+          "index": 2,
+          "text": "切り返し、物語上の挿入画、部屋を巡るカメラ移動が必要な場合には向きません。一部分だけをループさせ他を静止するCinemagraphとも異なります。"
+        },
+        {
+          "index": 3,
+          "text": "人物は小さく生きており、時間そのものが目的です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを固定し、Close-UpかMedium Close-Upの大きさにします。"
+        },
+        {
+          "index": 1,
+          "text": "シンプルで安定した主光を使い、時間を感じられるよう数秒以上、必要ならさらに長く保持します。"
+        },
+        {
+          "index": 2,
+          "text": "ごく小さな前進が指定されない限りカメラを動かしません。静止画用の例：[Subject]のVideo Portrait、顔を見つめ続け、時間を親密さにする。"
+        },
+        {
+          "index": 3,
+          "text": "動作指示：[Subject]を長く保持する肖像、顔に小さな生命感、ほぼ静止。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人の人物だけで十分なScreen Testや人物研究、呼吸するほぼ静止画に使います。部屋を巡らず、考えが現れた瞬間に切り替えず、保持そのものを作品にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Close-Upは場面内で使う大きさで、通常は後で離れます。Cinemagraphは画像の大部分を静止し、一つの動きだけをループします。"
+        },
+        {
+          "index": 1,
+          "text": "Singleは場面内に一人を収めることです。Video Portraitは一人を出来事の全体として見つめる時間と静けさです。"
+        },
+        {
+          "index": 2,
+          "text": "Interviewには質問者がいますが、Video Portraitにはいない場合もあります。"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up\n微表情を読み、重要な台詞を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Cinemagraph\n一部だけが動き続ける写真のような表現です。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Cinemagraph"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ウォーホルのScreen Testsは、一人、保持、時間そのものという基本形です。『アイリッシュマン』の忍耐強い顔の接写も、美術史上の設定は異なりますが時間の長さに関連します。"
+        },
+        {
+          "index": 1,
+          "text": "人物を見つめ続ける表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは相手への切り返しを待つ会話のClose-Upや、身体を固定して湯気だけをループするCinemagraphです。カメラ移動、台詞でのカット、完全な静止が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを固定し、人物に小さな生命感を残して保持します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるVideo Portraitとは？"
+        },
+        {
+          "index": 1,
+          "text": "一人を安定した大きさで長く観察し、時間自体を親密さにする映像です。顔や人物が出来事の全体となり、ほぼ静止しながら小さな生命感を残します。"
+        },
+        {
+          "index": 2,
+          "text": "Video PortraitとClose-Upの違い"
+        },
+        {
+          "index": 3,
+          "text": "Close-Upは台詞や反応を伝えて次へ移る画の大きさです。Video Portraitは似た大きさで見つめ続けること自体が目的です。"
+        },
+        {
+          "index": 4,
+          "text": "Video Portraitはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "一人の人物だけで十分で、保持そのものが作品になるときです。通常の切り返しには使わず、指定がなければCinemagraphにしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でVideo Portraitを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]のVideo Portrait、顔を見つめ続け、時間を親密さにする、と指定します。動画では長く保持し、顔に小さな生命感、ほぼ静止と書き、カメラを固定して瞬き、呼吸、嚥下程度を許します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Video Portraitの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 4,
+      "alt": "Cinemagraph"
+    },
+    {
+      "index": 6,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 8,
+      "alt": "Video Portraits"
+    }
+  ]
+}

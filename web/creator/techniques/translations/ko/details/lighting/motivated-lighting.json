@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/motivated-lighting",
+  "sourceHtmlSha256": "43aa6cc66058202dcc0d3952c1b27c363ef97568f36bf09e42335ac1bc620478",
+  "description": "모티베이티드 라이팅은 창문, 조명, 간판이나 하늘처럼 이야기 속에 존재할 법한 광원과 일치하게 설계한 조명이다. 숨은 조명을 추가할 수 있지만 그 광원의 방향, 빛의 성질과 색에 맞춘다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "호텔 벽등, 부엌 창문, 나트륨 가로등이나 흐린 하늘에서 주광이 나오는 듯해 방이 스튜디오보다 실제 세계처럼 느껴진다. 창밖 확산천이 실제로 빛을 만들 수도 있다."
+        },
+        {
+          "index": 1,
+          "text": "제어는 유지하면서 연출의 흔적을 감춘다. 실제 방의 광원으로 설명할 수 없는 스포트라이트나 뷰티 조명이 목적이라면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "이미 있는 빛만 사용하는 Available Light와 다르다."
+        },
+        {
+          "index": 3,
+          "text": "전구를 화면에 보여 주는 Practical과도 다르다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "이야기 속 광원을 먼저 정하고 카메라에서 본 빛의 방향을 창문이나 설비에 맞춘다."
+        },
+        {
+          "index": 1,
+          "text": "먼 태양은 강하게, 얇은 커튼은 부드러운 큰 광원으로, 맨 전구는 작게 유지한다. 텅스텐은 약 2800~3200K, 자연광 창문은 약 5600K 등 광원의 색에 맞춘다."
+        },
+        {
+          "index": 2,
+          "text": "숨은 조명은 같은 축에 두고 같은 방향으로 비추도록 제어한다. [Subject]의 모든 빛이 방에 있을 법한 창문, 조명이나 간판에서 온다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "호텔 복도, 오후 4시의 부엌 또는 가로등으로 비친 듯해야 하는 밤의 자동차처럼 사실감과 제어가 함께 필요할 때 사용한다. 공간의 어떤 광원도 설명할 수 없는 정면 뷰티 키를 유지하는 핑계로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Practical Lighting은 화면에 보이는 설비이고 Motivated는 숨은 조명으로 그 빛을 강화하거나 대체할 수 있다. Available Light는 기존 빛만 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "Naturalistic Ambient는 설계를 숨기는 전체적인 감싸는 빛이다. Bounce Light는 이야기 속 벽이나 천장을 모방하는 방법이다."
+        },
+        {
+          "index": 2,
+          "text": "Rembrandt와 Window Light는 이 방식이 선택할 수 있는 무늬나 광원이지 동의어가 아니다."
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\n세트의 광원이 얼굴을 비추게 한다."
+        },
+        {
+          "index": 4,
+          "text": "Available Light\n현재 시간대의 빛을 받아들인다."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Available Light"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Shining은 호텔 조명 설비로 실내 빛의 방향을 설명한다. Children of Men은 창문, 설비와 하늘을 광원의 논리로 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "Blade Runner 2049와 In the Mood for Love는 영화 조명이 보조하더라도 간판, 블라인드와 조명에서 주광이 나오는 듯한 방을 만든다."
+        },
+        {
+          "index": 2,
+          "text": "Blazing Saddles 1974\n일반적인 음악 반주처럼 들리던 소리의 근원이 사막의 밴드로 드러난다."
+        },
+        {
+          "index": 3,
+          "text": "Birdman 2014\n화면에 보이는 타악기 연주로 드럼 음악의 출처를 다룬다."
+        },
+        {
+          "index": 4,
+          "text": "Yi Yi 2000\n앞서 들리던 피아노 음악의 출처가 화면에 드러난다."
+        },
+        {
+          "index": 5,
+          "text": "The Shining 1980\n조명과 호텔 설비가 실내 빛의 근거가 된다."
+        },
+        {
+          "index": 6,
+          "text": "Children of Men 2006\n창문, 설비와 가용광으로 현실적인 세계를 유지한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 1,
+          "alt": "Children of Men 2006"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "근거 없는 스튜디오 삼점 조명이나 영화 조명을 사용하면서 가용광이라고 주장하는 결과가 될 수 있다. 창문이나 설비 없는 벽에서 주광이 오는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "이야기 속 광원을 정하고 숨은 조명을 그 방향에 맞춘다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Motivated Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "이야기 속에 존재할 법한 광원에서 빛이 오는 듯 설계한 조명입니다. 추가 광원도 방향, 성질과 색이 맞으면 사용할 수 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Motivated Lighting과 Practical Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Practical은 세트에서 보이는 실제 광원입니다. Motivated는 그 조명이나 보이지 않는 창문을 숨은 조명으로 모방할 수도 있는 전체 논리입니다."
+        },
+        {
+          "index": 4,
+          "text": "Motivated Lighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "실제 방처럼 보이면서도 빛을 조절해야 할 때 사용합니다. 방에서 설명할 수 없는 연극적 조명이나 뷰티 조명이 목적이면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Motivated Lighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "각 광원을 설명할 창문, 조명이나 간판을 지정하고 방향, 빛의 성질과 색을 맞추세요. 근거 없는 영화 조명은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Motivated Lighting example"
+    },
+    {
+      "index": 1,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Available Light"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 6,
+      "alt": "Children of Men 2006"
+    },
+    {
+      "index": 7,
+      "alt": "Motivated Lighting"
+    }
+  ]
+}

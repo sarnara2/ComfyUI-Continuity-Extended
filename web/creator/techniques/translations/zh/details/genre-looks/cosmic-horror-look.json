@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/cosmic-horror-look",
+  "sourceHtmlSha256": "034af46d79e0c70ea47306cc067144c48795f21dc656f720c765dbb99188e638",
+  "description": "Cosmic Horror 以人类渺小制造恐惧：极远景、略微不合理的几何、面部下照光和暴露过多的亮度，使威胁超越个人。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面让人显得像错误，地平线互不匹配。"
+        },
+        {
+          "index": 1,
+          "text": "建筑有过多消失点；光过硬、过艳或过于暴露，使观看本身造成伤害。"
+        },
+        {
+          "index": 2,
+          "text": "下照光使熟悉的脸像标本；木屋杀人魔或门廊家庭腐败不适合。"
+        },
+        {
+          "index": 3,
+          "text": "Giallo 是戴手套的人类；Southern Gothic 是亲族和酷热。"
+        },
+        {
+          "index": 4,
+          "text": "宇宙恐怖需要宇宙、实验室、冰层、异光或几何出错的飞船。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从过宽的土地、冰面或尺寸错误的建筑极远景开始，轻微偏移透视或消失点，避免卡通表现主义。"
+        },
+        {
+          "index": 1,
+          "text": "从下方或不合太阳逻辑的光源照脸，让揭示过曝。"
+        },
+        {
+          "index": 2,
+          "text": "色板可用南极反光、异星闪光或非色片噱头的红色；提示错误尺度、轻微非法几何、过度揭示的亮度及人类无关紧要。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "威胁不可能是人，知识本身危险时使用；走廊面具杀手或仍是家庭故事的雾沼泽不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cosmic Horror 结合尺度、不合理几何和暴露光；Extreme Long Shot 只提供大小。"
+        },
+        {
+          "index": 1,
+          "text": "Underlighting 只是光角度；German Expressionism 将布景扭曲为心理，而宇宙恐怖将其扭曲为异星事实。"
+        },
+        {
+          "index": 2,
+          "text": "Southern Gothic 让人类过近；Dreamcore 是柔和阈限房间而非宇宙。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Long Shot\n尺度就是情绪。"
+        },
+        {
+          "index": 4,
+          "text": "Underlighting\n光来自火、地面屏幕或怪物。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Underlighting"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《怪形》（1982）使用南极反光、孤立广景和不再稳定的身体；《湮灭》以闪光、日光中的错误颜色及变异景观表现威胁。"
+        },
+        {
+          "index": 1,
+          "text": "《黑洞表面》让飞船内部光与几何拒绝舒适；学习语言而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是杀人魔、Southern Gothic 或普通雾：人类对手占满画面，或只剩门廊。"
+        },
+        {
+          "index": 1,
+          "text": "拉宽到人物渺小，破坏一个消失点，让光源过亮或来自下方。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cosmic Horror 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "用错误尺度、略微不合理的几何、下照光或暴露过多的亮度，使人类在非人威胁前显得无关紧要。"
+        },
+        {
+          "index": 2,
+          "text": "Cosmic Horror 与 Southern Gothic 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Southern Gothic 将人困在亲族、酷热和房屋中；Cosmic Horror 将人困在无法理解的宇宙中。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Cosmic Horror？"
+        },
+        {
+          "index": 5,
+          "text": "对手不能是人且观看本身危险时；杀人魔、家庭腐败、Giallo 手套或有人类的雾沼泽不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cosmic Horror 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Cosmic horror framing of [Subject], scale wrong, geometry slightly illegal, a brightness that reveals too much, human irrelevance. 指定地平线错误，不要面具杀手。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cosmic Horror 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Underlighting"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Cosmic Horror"
+    }
+  ]
+}

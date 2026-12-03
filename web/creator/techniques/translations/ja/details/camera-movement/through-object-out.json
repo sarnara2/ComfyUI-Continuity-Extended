@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/through-object-out",
+  "sourceHtmlSha256": "a19472c488d686772bd81b1ce18f2abfdfd3471b8ed197d84b511464df02da8e",
+  "description": "Through Object Outは被写体から物を通り抜けて広い世界へ退出し、内部を外部に変えます。視点が人物を離れ、決定的な出来事を直接見ないこともできます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "物を通って出ます。結末、都市へ開く心、窓、瞳、格子を通って部屋が街路になる場面。人物の不在が劇的な中心になります。"
+        },
+        {
+          "index": 1,
+          "text": "単に障害物を通過するのではなく、視点が人物を離れる効果です。物質へ入らないズームアウトはこのショットではありません。"
+        },
+        {
+          "index": 2,
+          "text": "物がトンネルとして画面を占める必要があります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "部屋、物、外部を一つの空間問題として設計し、取り外せる障壁、支持の引き継ぎ、合成を使います。"
+        },
+        {
+          "index": 1,
+          "text": "カメラが視線を外した場合、外の動きや画面外の音が出来事を伝えるよう振り付けます。例: Through-object-out from [Subject], the camera exiting via an object into a wider world, the interior becoming exterior."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "物を通って人物を離れ、より大きな空間へ出る場面に。普通の後退を入口と呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Through Object Inは到着します。Aerial Pullbackは小道具のトンネルなしで高度を上げ地形を主役にします。"
+        },
+        {
+          "index": 1,
+          "text": "Through Object Outには出口としての物が必要です。"
+        },
+        {
+          "index": 2,
+          "text": "Through Object In\n物を通って入ります。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback\n章を閉じ地形を主役にします。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Through Object In"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『さすらいの二人』の終盤はホテルの部屋から格子窓へ進んで外に出て振り返ります。『コンタクト』や『ツリー・オブ・ライフ』は縮尺と物質を通る退出を発見に使います。"
+        },
+        {
+          "index": 1,
+          "text": "物を通って内部から外部へ出る文法です。"
+        },
+        {
+          "index": 2,
+          "text": "The Passenger 1975\n終盤のホテルの部屋から格子窓を越えて出て部屋を振り返ります。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Passenger 1975"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ズームアウトやCrane Upとの混同。世界が広がっても通路として物が画面を埋めないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "物でレンズを占め、通り抜け、その後に広い世界を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のThrough Object Outとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体から物を通って大きな空間へ出て、内部を外部に変える移動視点です。"
+        },
+        {
+          "index": 2,
+          "text": "Through Object OutとThrough Object Inの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Inは小道具から入り人物へ到着し、Outは小道具を通って退出し人物を広い世界に残せます。"
+        },
+        {
+          "index": 4,
+          "text": "Through Object Outを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "物を通って出る結末や縮尺の発見に。入口のない普通の後退には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "被写体から始め、指定した物を通って出て広い空間へ到着するよう指定。例: Through-object-out from [Subject], the camera exiting via an object into a wider world."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "物を通る退出の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Through Object In"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "The Passenger 1975"
+    },
+    {
+      "index": 10,
+      "alt": "物を通る退出"
+    }
+  ]
+}

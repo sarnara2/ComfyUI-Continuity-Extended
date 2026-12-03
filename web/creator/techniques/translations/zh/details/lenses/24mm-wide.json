@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/24mm-wide",
+  "sourceHtmlSha256": "e538203619a3d5b28e61541aa464c0ffd345fa8674fc5c7a0a9d885de9c17934",
+  "description": "24mm Wide 是适度广角定焦，让人物与相当多环境共同入画而不极端拉伸；身体和建筑共享画面。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "这是环境肖像焦距：手、地板和门可见，脸仍像人而非壁画。"
+        },
+        {
+          "index": 1,
+          "text": "纪实室内、街道覆盖和行走 Master 常用此焦距，房间是伙伴而非特效；空间应攻击面孔或面孔应抹去空间时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "更近的 14mm 会夸大前景，85mm Portrait 会让房间变成压叠色彩。"
+        },
+        {
+          "index": 3,
+          "text": "普通对白只需稍多环境时，35mm Moderate Wide 是更安静的默认。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先确定站位，通常退几英尺而非贴鼻；在全画幅或 Super 35 上 24mm 可纳入较大视野和适度透视拉伸。"
+        },
+        {
+          "index": 1,
+          "text": "除非强调地位，保持接近眼高；低位 24mm 因视野可使人物显得英雄。手和前景家具会较大，应有意安排。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：24mm wide on [Subject], environmental portrait, body in space, moderate stretch, reportage coverage."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物与地点应共同主导时使用，如厨房士兵或街上行人；不要伪造 14mm 的侵入或 85mm 的孤立。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "近距离 14mm Ultra-Wide 强化远近差，使房间像攻击主体；35mm 视野较窄、拉伸较少。"
+        },
+        {
+          "index": 1,
+          "text": "相同站位的 50mm 裁掉更多环境；Anamorphic 是压缩系统，不是更广的 24mm。"
+        },
+        {
+          "index": 2,
+          "text": "35mm Moderate Wide\n大多数叙事覆盖，人性化但非长焦。"
+        },
+        {
+          "index": 3,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        },
+        {
+          "index": 4,
+          "text": "50mm Normal\n不希望镜头强烈评论空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "35mm Moderate Wide"
+        },
+        {
+          "index": 1,
+          "alt": "14mm Ultra-Wide"
+        },
+        {
+          "index": 2,
+          "alt": "50mm Normal"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《人类之子》以广角至标准视野覆盖受威胁房间中的人，使地理可读；《拆弹部队》也让街道和人物共享画面。"
+        },
+        {
+          "index": 1,
+          "text": "借用共享空间的语言，不要复制静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 14mm 的压迫前景与卡通边缘，或 35mm 的环境退居次要。"
+        },
+        {
+          "index": 1,
+          "text": "退几英尺，保持全身或四分之三人物及可辨建筑，透视拉伸适度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 24mm Wide 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "适度广角焦距，让人物及可用的环境共同入画，而不过度夸张远近。"
+        },
+        {
+          "index": 2,
+          "text": "24mm Wide 与 35mm Moderate Wide 的区别"
+        },
+        {
+          "index": 3,
+          "text": "24mm 纳入更多建筑并稍多拉伸；35mm 更紧、更少环境，常用于默认叙事覆盖。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 24mm Wide？"
+        },
+        {
+          "index": 5,
+          "text": "人物与地点同样重要时；近肖像或极广角侵入不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 24mm Wide 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：24mm wide on [Subject], environmental portrait, body in space, moderate stretch, reportage coverage. 指定房间，避免鱼眼弯曲和长焦背景虚化。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "24mm Wide 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "35mm Moderate Wide"
+    },
+    {
+      "index": 4,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 5,
+      "alt": "50mm Normal"
+    },
+    {
+      "index": 6,
+      "alt": "24mm Wide"
+    }
+  ]
+}

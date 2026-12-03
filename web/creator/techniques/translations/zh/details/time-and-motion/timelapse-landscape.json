@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/timelapse-landscape",
+  "sourceHtmlSha256": "7996b51855bb34f58ec154d4173ea1dfdca43ca75f48fa707df6e491c126e9bd",
+  "description": "Timelapse Landscape 以间隔采样记录一处地点的光线与天气，使几小时的云和阴影在几秒内扫过。地景是主角，人物若出现则用于表现尺度。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合天空、沙漠、城市气候或经历多个太阳周期的山脊；摄影机固定或均匀缓慢移动，不与太阳轨迹冲突。"
+        },
+        {
+          "index": 1,
+          "text": "建筑和岩石保持稳定，云层是运动。"
+        },
+        {
+          "index": 2,
+          "text": "不适合服装变化过程、烟雾人群中的静止英雄或加速表演；如果摄影机分步穿过街道，应选 Hyperlapse。"
+        },
+        {
+          "index": 3,
+          "text": "如果太阳不动、只有车灯拖影，就没有表现地景的一天。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "根据过程选择间隔：云比一天的阴影变化更快，星星更慢。固定机位或使用运动控制摇摄。"
+        },
+        {
+          "index": 1,
+          "text": "日转夜时平滑调整曝光，保持太阳轨迹连续。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Timelapse landscape around [Subject] or their place, clouds and shadows sweeping, hours in seconds."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于展示山脊、广场或城堡上的昼夜变化；不要让天空静止而只加速人群。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "这是针对天气与地形的 Time-Lapse；高机位可搭配 Aerial，但高度本身不是间隔采样。"
+        },
+        {
+          "index": 1,
+          "text": "Hyperlapse 让摄影机分步穿越空间；Timelapse Human 加速人物。"
+        },
+        {
+          "index": 2,
+          "text": "Fast Motion 加速连续拍摄。"
+        },
+        {
+          "index": 3,
+          "text": "Time-Lapse\n展示天气、施工或夜晚变成早晨。"
+        },
+        {
+          "index": 4,
+          "text": "Aerial\n展开世界，让地点大于人物。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《天地玄黄》和《失衡生活》体现地景与城市间隔拍摄：云、阴影和人类系统以非人类速度变化；后来的自然影片也延续太阳与云的关系。"
+        },
+        {
+          "index": 1,
+          "text": "静帧应暗示一天的阶段，而不是融化的山。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Fast Motion 或 Timelapse Human：人物飞速移动但太阳不动，或山体融化变形。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：几小时变几秒、阴影移动、地面稳定，摄影机固定或有设计地缓慢移动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Timelapse Landscape 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "对地点进行间隔拍摄，使天气、阴影和太阳变化压缩到短时间内。"
+        },
+        {
+          "index": 2,
+          "text": "Timelapse Landscape 与 Time-Lapse 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Time-Lapse 是方法；Timelapse Landscape 限定主体为地形与气候，而非服装变化或静止行人。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Timelapse Landscape？"
+        },
+        {
+          "index": 5,
+          "text": "当天空变化、云、阴影或夜晚变成早晨是重点，且地点保持稳定时使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Timelapse Landscape 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明几小时压缩到几秒、云与阴影扫过、地景稳定；要求太阳移动，不要只加速人群。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Timelapse Landscape 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Timelapse Landscape"
+    }
+  ]
+}

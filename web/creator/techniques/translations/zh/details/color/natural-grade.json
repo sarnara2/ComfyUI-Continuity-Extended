@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/natural-grade",
+  "sourceHtmlSha256": "be0989232f240da9575064e7ed7cbfeebb9359c3f06c60e89bfe6387728a80f9",
+  "description": "Natural Grade 保持真实肤色和克制饱和度，使地点本来的色彩科学主导；不使用风格化分离、银盐压制或发烧色彩。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "风格化会成为谎言：实为悲伤的假日视频、真实阳光下的村庄、应保持丑陋的荧光商店，观众被要求相信地点而非造型册。"
+        },
+        {
+          "index": 1,
+          "text": "忠实是重点，也比套 LUT 更难，因为每个错误都显得虚假；色彩必须承担故事版本或无情银盐效果时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "Filmic Faded 抬暗部时仍可保持真实色相；Natural Grade 首先关注色相诚实。Available Light 是拍摄方式，也可能被风格化调色破坏。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "按地点与时间平衡到合理白色；皮肤保持真实血色和黑色素范围，不要青脸或塑料橙。"
+        },
+        {
+          "index": 1,
+          "text": "控制饱和度，不凭空创造互补色墙；反差应匹配拍摄光线，而非预告片。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Natural grade on [Subject], faithful skin, restrained saturation, no stylized split, the location's real color science."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "风格化会成为谎言时使用，如接近纪录的剧情或必须保持普通的阳光记忆；设计色板、发烧或互补海报是重点时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Available Light 是拍摄光源；Filmic Faded 是可保持真实色相的印片曲线。"
+        },
+        {
+          "index": 1,
+          "text": "Teal and Orange 与 Split Toning 有意改变色轮；Warm Amber 与 Cool Blue 是整体偏色。"
+        },
+        {
+          "index": 2,
+          "text": "Natural Grade 除地点原有偏色外拒绝这些偏置。"
+        },
+        {
+          "index": 3,
+          "text": "Available Light\n接受现有时刻。"
+        },
+        {
+          "index": 4,
+          "text": "Filmic Faded\n不是 HDR，而是印片。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Available Light"
+        },
+        {
+          "index": 1,
+          "alt": "Filmic Faded"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《晒后假日》让假日光保持可信，不用风格装扮悲伤；《廷巴克图》让沙漠与村庄颜色保持原样。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴克制，不匹配静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是轻微 Teal and Orange 或仍分离色相的 Filmic Faded LUT：所谓自然画面出现青阴影或塑料皮肤。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：真实肤色、符合地点的墙与天空、不设互补规律、克制色度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Natural Grade 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "保持真实肤色和克制饱和度的色彩处理，让地点本来色相主导，不用风格化分离或发烧色彩。"
+        },
+        {
+          "index": 2,
+          "text": "Natural Grade 与 Filmic Faded 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Filmic Faded 关注抬黑与柔和高光的印片曲线；Natural Grade 关注色相真实。两者可结合，但褪色印片仍可青橙化，那就不再自然。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Natural Grade？"
+        },
+        {
+          "index": 5,
+          "text": "风格化会成为谎言时使用；色板、发烧、银盐或互补分离是重点时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Natural Grade 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Natural grade on [Subject], faithful skin, restrained saturation, no stylized split, the location's real color science. 指定地点与时间，禁止青橙及过饱和。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Natural Grade 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Available Light"
+    },
+    {
+      "index": 2,
+      "alt": "Filmic Faded"
+    },
+    {
+      "index": 3,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 4,
+      "alt": "Natural Grade"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/match-split",
+  "sourceHtmlSha256": "5cce019b870ccacf7b454a1d2f59c6d26038331bd3a82827ccbfb58d56221b41",
+  "description": "Match Split 让图形线条或动作跨越分界延续，使一个轮廓同时属于两个世界；两侧的共同边缘、地平线或动作形成匹配。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "桌沿从 1960 年代厨房延续到现代餐馆；面孔分为两半，左侧是想象的派对，右侧是实际派对。"
+        },
+        {
+          "index": 1,
+          "text": "一条线、两个世界。适合分屏应像同一有机体，而不是两台电视。"
+        },
+        {
+          "index": 2,
+          "text": "没有共同轮廓、只是同时显示的画面属于普通 Split Screen；从一张完整画面切到另一张呼应画面则是 Match Cut 或 Graphic Match。"
+        },
+        {
+          "index": 3,
+          "text": "分界不是刮痕，而是眼睛可以追随的设计接缝。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "构图时让线条、视线、地平线或动作方向跨边界延续；同一人物的两个版本坐在沙发上时匹配头部比例。"
+        },
+        {
+          "index": 1,
+          "text": "除非笑点要求光线也匹配，否则每个世界保持合理光源。提示词：match split of [Subject], a graphic divide that continues a line or motion into another space."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合双胞胎、双重生活、期待与现实，或同一道路的两个时段；两个空间不应在图形上相接时不适合。"
+        },
+        {
+          "index": 1,
+          "text": "若只需要电话中两个明确分开的房间，普通分屏即可。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Split Screen 同时展示；Match Split 让分屏形状呼应或延续。Match Cut 用另一张完整画面替换前一张。"
+        },
+        {
+          "index": 1,
+          "text": "Frame within Frame 是布景中的窗框；Graphic Match 跨时间硬切，而不是同时存在的接缝。"
+        },
+        {
+          "index": 2,
+          "text": "Match Cut\n两张图表达同一思想。"
+        },
+        {
+          "index": 3,
+          "text": "Split Screen\n两个房间，同一时刻。"
+        },
+        {
+          "index": 4,
+          "text": "Graphic Match\n形状带观众穿越时间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Match Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 4,
+          "alt": "Graphic Match"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《天生一对》把同一女孩的两个版本安排在共同图形中，使分屏成为关系；《和莎莫的 500 天》沿清晰接缝将派对分为期待和现实。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴延续的线条，不复制情节。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是视线不匹配的普通 Split Screen，或顺序发生的 Match Cut：两段画面没有共同线条，或变成切换而非同屏。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：设计分界、延续一个轮廓，同时保留两个世界。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Match Split 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "分割画面中一条线、动作或轮廓从一个世界延续到另一个世界；两侧同时可见且图形相关。"
+        },
+        {
+          "index": 2,
+          "text": "Match Split 与 Split Screen 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Split Screen 同时显示两个区域；Match Split 还要求跨接缝的线条呼应或延续。所有 Match Split 都是分屏，但不是所有分屏都匹配。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Match Split？"
+        },
+        {
+          "index": 5,
+          "text": "一个轮廓应同时属于两个世界时使用；没有共同几何关系的普通电话分屏不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Match Split 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定延续线条和两侧内容。例如：Match split of [Subject], a graphic divide that continues a line or motion into another space. 两侧同时出现，不变形。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Match Split 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 7,
+      "alt": "Graphic Match"
+    },
+    {
+      "index": 9,
+      "alt": "Match Split"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/master-shot",
+  "sourceHtmlSha256": "522b4efa8bab108730608f57940f4eed7273f2dff44402ff24f3a3e3d23a2667",
+  "description": "Master Shotは場面の劇的な動作全体と空間の位置関係を一つの撮影設定で捉えるショットです。場面を通して再生できる骨格となり、後から近い画へ切り替えられます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Master Shotは場面を支えます。接写が使えなくても、誰がどこに座り、誰が扉に届き、議論が部屋の中でどう動いたかを保てます。"
+        },
+        {
+          "index": 1,
+          "text": "通常は人物の配置が分かる程度に広く、顔や小道具が無意味になるほど遠くはしません。建物の外観だけを示す場合はEstablishing Shotです。"
+        },
+        {
+          "index": 2,
+          "text": "使う意図のない無気力な引きの画を安全のため置き、演技を不一致な単独画だけに頼るのも適切ではありません。人物の配置とカメラ経路を一緒に設計すれば、動くMaster Shotで全体を演じられます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "座席、扉、テーブル、出口など、必要な動きをすべて見える位置にカメラを置きます。Wide Shotや余裕のあるTwo-Shotが多いですが、目的は特定のサイズではなく動作全体のカバーです。"
+        },
+        {
+          "index": 1,
+          "text": "顔と重要な小道具を切り替え可能な程度に読み取り、180度の軸を決めます。"
+        },
+        {
+          "index": 2,
+          "text": "後で接写や単独画へ切り替えられます。プロンプト例：[Subject]のWide Master、すべての配置を見せ、一つの連続した画で場面の骨格を作る。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一続きで演じられる陪審室の議論や、人々の交差を把握すべきパーティーなど、場面を支えるために使います。単独画だけで場所を後から作ることに頼らず、外観の絵葉書とも混同しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Establishing Shotは場所と時間を示し、Master Shotはその空間で何が起きるかを示します。Wide Shotはサイズです。"
+        },
+        {
+          "index": 1,
+          "text": "二人とその動作が場面全体ならTwo-ShotがMasterにもなれます。Group Shotは集団を単位として見せ、動作全体を含む場合だけMasterです。"
+        },
+        {
+          "index": 2,
+          "text": "後から寄ることはできますが、骨格に存在しなかった扉を後から作ることは困難です。"
+        },
+        {
+          "index": 3,
+          "text": "Establishing Shot\n場面を開き、場所と時間を示します。"
+        },
+        {
+          "index": 4,
+          "text": "Two-Shot\n二人の関係自体を見せます。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Establishing Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Two-Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『十二人の怒れる男』は陪審員の配置が変わる様子を広い画で繰り返し示し、単独画に空間の基準を与えます。『ナッシュビル』は交差する人物と音楽を一つの場所として広く捉えます。"
+        },
+        {
+          "index": 1,
+          "text": "場面全体をその画で演じられることが重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは場所だけで動作のないEstablishing Shotや、必要な扉が切れたWide Shotです。美しい外観だけ、または広いのに行動が成立しない画が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "重要な経路と人物をすべて入れ、そのテイクで場面を通して演じられるようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるMaster Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "場面の劇的な動作全体と空間の位置関係をカバーする撮影設定です。多くは広い画で、後から近い画へ切り替えられます。"
+        },
+        {
+          "index": 2,
+          "text": "Master ShotとEstablishing Shotの違い"
+        },
+        {
+          "index": 3,
+          "text": "Establishing Shotは場所と時間を示します。Master Shotは場面内の動作と位置関係を示します。台所の議論に対して街の外観だけではMasterになりません。"
+        },
+        {
+          "index": 4,
+          "text": "Master Shotはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "場所と人物配置の連続性を保ち、場面全体を支えるときです。外観の導入画や、使う意図のない無気力な引きの画とは区別します。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でMaster Shotを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]のWide Master、すべての配置を見せ、一つの連続した画で場面の骨格を作る、と指定します。家具、扉、位置を明記し、動画ではその画の中で場面全体を演じます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Master Shotの例"
+    },
+    {
+      "index": 1,
+      "alt": "Establishing Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Two-Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Master Shot"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/jib-down",
+  "sourceHtmlSha256": "dae0bc08b88fd043899427a16285f0445326d459e158297b24c0f9cdae0b0989",
+  "description": "Jib Down 用短摇臂下降几英尺，近前景随之滑动，以人物尺度亲密地抵达场景。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "大型摇臂会揭示太多城市；此处像坐下加入餐桌、面孔或小团体。"
+        },
+        {
+          "index": 1,
+          "text": "从站立眼平或略高位置降入场景，像客人坐下；堡垒航拍则需要更大摇臂。"
+        },
+        {
+          "index": 2,
+          "text": "固定三脚架 Tilt Down 没有前景滑动；除非另行指定，速度应克制。"
+        },
+        {
+          "index": 3,
+          "text": "不要移动一个街区。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用短摇臂和遥控或随臂操作者，从略高位置降至主体；杯子、灯或栏杆等近前景应产生视差。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Jib down onto [Subject], a short descending arm, intimate arrival, nearby foreground sliding as the camera sits down."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合抵达餐桌、秘密或歌曲开始的时刻；需要城市尺度展开时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Down 是数十英尺的大型近亲，从地图到人物；Jib Up 是小幅反向升起。"
+        },
+        {
+          "index": 1,
+          "text": "Tilt Down 只在固定支架上俯仰；Jib Down 用短臂实体下降。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Down\n从俯瞰视角进入人物。"
+        },
+        {
+          "index": 3,
+          "text": "Jib Up\n离开面孔但保持建筑尺度小。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Down"
+        },
+        {
+          "index": 2,
+          "alt": "Jib Up"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "音乐视频和小布景戏剧中的亲密落座、客人抵达餐桌是典型语法；终点是人物而非城市天际线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Tilt Down：支撑未移动，前景没有相对错动。"
+        },
+        {
+          "index": 1,
+          "text": "使用短下降臂、附近物体滑动和人物尺度终点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Jib Down 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "短摇臂下降几英尺，近前景滑动，亲密地抵达人物，而非城市尺度下降。"
+        },
+        {
+          "index": 2,
+          "text": "Jib Down 与 Crane Down 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crane Down 可从屋顶或山丘下降；Jib Down 是坐入餐桌、面孔或小团体的短臂。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Jib Down？"
+        },
+        {
+          "index": 5,
+          "text": "需要坐入对话或歌曲时；堡垒或城市天际线需要大幅变化时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Jib Down 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定短下降臂和滑动前景。例如：Jib down onto [Subject], a short descending arm, intimate arrival, nearby foreground sliding as the camera sits down."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Jib Down 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Down"
+    },
+    {
+      "index": 5,
+      "alt": "Jib Up"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Jib Down"
+    }
+  ]
+}

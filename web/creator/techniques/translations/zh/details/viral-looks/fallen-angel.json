@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/fallen-angel",
+  "sourceHtmlSha256": "508f2885568d39a9c9011d9c45de3f5edfcd76a9cef06613ab7a4095da10c18d",
+  "description": "Fallen Angel 表现坠落后的神圣低调肖像：污浊教堂光束、暗调皮肤和以布料或阴影暗示的破损翅膀。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "坠落已经发生：中殿、悬崖或屋顶，人物穿破损浅色布料，略微低头。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机足够稳定，让光束仿佛审判人物；翅膀可以是外套、石墙阴影或完全不出现。"
+        },
+        {
+          "index": 2,
+          "text": "直白羽毛常削弱宗教意味；万圣节、超级英雄光泽或仍相信获救的爱情不适合。"
+        },
+        {
+          "index": 3,
+          "text": "漂亮灯光加普通白翅膀会像嘉年华花车。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "中殿或悬崖中眼平至略低的 35 至 50mm 机位。"
+        },
+        {
+          "index": 1,
+          "text": "使用高处污浊窗口或画面左侧硬光束，长椅或岩石沉入黑暗，保持 Low-Key 对比。"
+        },
+        {
+          "index": 2,
+          "text": "皮肤像涂色木头而非美容油光；破损布料可暗示翅膀。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Fallen-angel image of [Subject], wrecked wings implied, church light, a holy fall, beauty after the drop."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合悲伤、亵渎或被审判感的肖像：人物低头站在通道，尘埃出现在光束中；不要使用白翅膀和干净主光的服装照。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Epiphany 是知识到来的启示之光；Fallen Angel 是失败后的神圣空气。"
+        },
+        {
+          "index": 1,
+          "text": "Low-Key Lighting 只提供对比而没有宗教含义；Silhouette 会删除面孔。"
+        },
+        {
+          "index": 2,
+          "text": "此处脸保持半明，人物已经坠落。"
+        },
+        {
+          "index": 3,
+          "text": "Epiphany\n让理解可见。"
+        },
+        {
+          "index": 4,
+          "text": "Low-Key Lighting\n神秘、犯罪或道德黑夜。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Epiphany"
+        },
+        {
+          "index": 2,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《柏林苍穹下》将天使表现为真实空气和外套中的观察者；《魔翼杀手》让神圣显得暴烈而疲惫。"
+        },
+        {
+          "index": 1,
+          "text": "光是宗教意味，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通白翅膀天使或低调美容照：嘉年华羽毛和干净主光是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "减少羽毛、保留光束、破损布料并保持脸部可辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Fallen Angel 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "坠落后的神圣低调肖像，以教堂或悬崖光线、暗示的破损翅膀和面孔构成。"
+        },
+        {
+          "index": 2,
+          "text": "Fallen Angel 与 Epiphany 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Epiphany 是知识到来的光；Fallen Angel 是恩典已破损后的神圣空气。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Fallen Angel？"
+        },
+        {
+          "index": 5,
+          "text": "悲伤、亵渎或被审判的肖像；万圣节翅膀、超级英雄海报和期待救援的照明不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Fallen Angel 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定中殿或悬崖、污浊高窗、低调皮肤，再写 Fallen-angel image of [Subject], wrecked wings implied, church light, a holy fall, beauty after the drop；不要以服装羽毛为重点。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Fallen Angel 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Epiphany"
+    },
+    {
+      "index": 3,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "Fallen Angel"
+    }
+  ]
+}

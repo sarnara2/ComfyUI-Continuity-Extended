@@ -14,6 +14,7 @@
 import { el, floatAbove, icon, keepScroll, mountOverlay } from "./dom.js";
 import { t } from "./i18n.js";
 import { localizeDiagnostic } from "./server-messages.js";
+import { techniqueNodes } from "./technique-view.js";
 import { castFactsLine, listPresets, loadBody } from "./presets.js";
 import { listAssets, viewUrl } from "./api.js";
 import { LANGUAGES, settings as refineSettings } from "./refine.js";
@@ -828,6 +829,12 @@ export class PromptBox {
   /** Syntax identifies a tag; attachment state only decides its presentation.
    *  An unconnected tag is still a tag, never an attachment to recreate. */
   build(text) {
+    return padded(techniqueNodes(text, value => this.buildDialogue(value), {
+      editable: Boolean(this.hooks.onTechniqueEdit),
+    }));
+  }
+
+  buildDialogue(text) {
     const out = [];
     let at = 0;
     for (const span of parseDialogue(text)) {
@@ -842,7 +849,7 @@ export class PromptBox {
       at = span.end;
     }
     if (at < text.length) out.push(...this.buildRefs(text.slice(at)));
-    return padded(out);
+    return out;
   }
 
   /** The half of `build` that was all of it: text -> [text nodes, ref chips]. */
@@ -2716,6 +2723,11 @@ export class PromptBox {
     const text = this.getValue();
     const index = [...this.root.childNodes].indexOf(chip);
     const start = this.offsetOf(this.root, index);
+    if (chip.dataset.technique) {
+      this.closeMenu();
+      this.hooks.onTechniqueEdit?.(start);
+      return;
+    }
     const span = parseDialogue(text).find((item) => item.start === start && item.complete);
     if (!span) return;
     const speech = parseSpeech(text, span);

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/leading-lines",
+  "sourceHtmlSha256": "7fde79794575a19c28a088592c5c2f44ed17731d8029b8d736ddb89b20652162",
+  "description": "Leading Linesは画面内の端、線路、道路、廊下、影、身振りなどを使い、視線を被写体や画面の奥へ導く構図です。中央の顔の飾りではなく、方向を持つ線として使います。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "廊下、線路、絨毯の模様が人物を指せば、人物が到達点で建物が経路になります。線が人物の先へ続けば、人物は通過点となり奥の空間が主役になります。"
+        },
+        {
+          "index": 1,
+          "text": "場所に自然な方向の線がない場合には向きません。何もない部屋に暗示的な矢印を描くのは不自然です。"
+        },
+        {
+          "index": 2,
+          "text": "顔だけを見せる接写に線路は必要ありません。線は一点、二点、曲線でも構いません。"
+        },
+        {
+          "index": 3,
+          "text": "顔、扉、空の遠方など、視線をどこに着地させるかを決めます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "幅木、手すり、道路、硬い光の影など、セットに実際にある線を見つけ、目的の対象へ向かうようカメラを置きます。"
+        },
+        {
+          "index": 1,
+          "text": "24〜35mm程度の広角は収束を強めます。望遠は線を重ねて圧縮し、指し示す効果を弱めます。"
+        },
+        {
+          "index": 2,
+          "text": "カメラ自体を傾ける意図がなければ地平線を水平に保ちます。プロンプト例：手すり、廊下、道路、影が[Subject]へ収束し、Leading Linesで視線を導く。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "駅、ホテルの廊下、高速道路、塹壕、教会の身廊など、場所が自然に方向を示せるときに使います。雑然とした箱のような部屋に無理な収束線を作りません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vanishing Pointは平行線が見かけ上集まる点です。Leading Linesは画面内で必ずしも交わる必要がありません。"
+        },
+        {
+          "index": 1,
+          "text": "One-Point Perspectiveは一つの主要な消失点を持つ正面構図です。Leading Linesは雑然とした部屋を横切る一本の手すりでも成立します。"
+        },
+        {
+          "index": 2,
+          "text": "Diagonal Compositionは収束がなくても斜線で勢いを作ります。Architextureは材質が画面を満たし、視線誘導が二次的になります。"
+        },
+        {
+          "index": 3,
+          "text": "Vanishing Point\n先へ続く距離を示します。"
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n一つの消失点で方向を決めます。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Vanishing Point"
+        },
+        {
+          "index": 1,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『シャイニング』は絨毯、廊下、三輪車の道を奥で待つものへ向けます。『ディア・ハンター』は鉄骨、道路、工業施設の端で労働空間の中を視線が進むようにします。"
+        },
+        {
+          "index": 1,
+          "text": "線はステッカーではなく場所そのものです。迷路をコピーせず原理を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは中央の肖像に無関係な建築を置いた画です。顔は中央にあるのに壁がそこを指していないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "実際の線が被写体へ向かうまでカメラを動かすか、この手法を使わず普通の肖像にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるLeading Linesとは？"
+        },
+        {
+          "index": 1,
+          "text": "線路、道路、廊下、影、身振りなど、画面内の実際の線で視線を対象や奥へ導く構図です。顔、扉、空の遠方など到達点を選びます。"
+        },
+        {
+          "index": 2,
+          "text": "Leading LinesとOne-Point Perspectiveの違い"
+        },
+        {
+          "index": 3,
+          "text": "One-Point Perspectiveは正面の一つの消失点を持つ構図です。Leading Linesは方向を示す任意の線で、雑然とした街の斜めの手すりでも成立します。"
+        },
+        {
+          "index": 4,
+          "text": "Leading Linesはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "廊下、線路、道路、教会など、セットに自然な方向の線があるときです。顔だけの接写や被写体へ向かう線のない部屋には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でLeading Linesを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "線と目標を明記します。例：手すり、廊下、道路、影が[Subject]へ収束し、Leading Linesで視線を導く。材質を指定し、人物の先へ続けたい場合はそれも明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Leading Linesの例"
+    },
+    {
+      "index": 1,
+      "alt": "Vanishing Point"
+    },
+    {
+      "index": 2,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Leading Lines"
+    }
+  ]
+}

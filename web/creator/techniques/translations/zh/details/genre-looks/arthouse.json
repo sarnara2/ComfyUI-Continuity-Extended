@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/arthouse",
+  "sourceHtmlSha256": "2b54e52d7fba1e25f23c1f1c762d4e3801d7ff5d8da7d78e9e331dd7ef9874b8",
+  "description": "Arthouse 为思考留空间：固定摄影机、略显异常的头顶空间、自然或窗光，以及允许空旷的画面；即使静帧也暗示持续时间，不把画面包装成海报。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "有人坐着，房间仍只是房间。"
+        },
+        {
+          "index": 1,
+          "text": "头顶空间略有偏差，光来自窗户而非轮廓灯。"
+        },
+        {
+          "index": 2,
+          "text": "允许观众感到无聊，思考才有空间；负空间不是错误。"
+        },
+        {
+          "index": 3,
+          "text": "画面需要广告牌效果或摄影机应搜寻时不适合；Blockbuster Gloss 会塑造每个边缘。"
+        },
+        {
+          "index": 4,
+          "text": "French New Wave 急躁且跳切；Photography 也可能静止，但追求摆拍、决定性和居中照片。"
+        },
+        {
+          "index": 5,
+          "text": "Arthouse 可以偏心、略丑且漫长。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定三脚架，使用 35mm 或 50mm 球面镜头、适中光圈、现场光或窗光，少量或不补光。"
+        },
+        {
+          "index": 1,
+          "text": "允许异常头顶空间与负空间；除非房间本有逆光，否则不要增加轮廓光。"
+        },
+        {
+          "index": 2,
+          "text": "色彩混合或安静自然；提示耐心、异常头顶空间、自然光、允许空旷及暗示时长。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "场景需要时间和空气而非强调时使用；动作空间展示或追求居中摄影式 Tableau 时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arthouse 空旷、耐心且常略微偏离常规构图；Blockbuster Gloss 则相反。"
+        },
+        {
+          "index": 1,
+          "text": "Negative Space 是构图工具；Static Locked-Off 是固定摄影机。"
+        },
+        {
+          "index": 2,
+          "text": "Photography 追求摆拍光和决定性照片；Arthouse 可以拒绝决定性时刻并继续。"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space\n孤独需要空间。"
+        },
+        {
+          "index": 4,
+          "text": "Static Locked-Off\n相信调度与时长，运动会成为噪声。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 2,
+          "alt": "Static Locked-Off"
+        },
+        {
+          "index": 4,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《托尼·厄德曼》使用朴素光线和不刻意美化的社会时长；《罗马》以 65mm 黑白影像保持耐心。"
+        },
+        {
+          "index": 1,
+          "text": "《驾驶我的车》停留在车、房间和悲伤上；学习语言而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是轮廓光海报式 Blockbuster Gloss，或完美摆拍的 Photography；发光发丝、居中美感及没有空旷时长是信号。"
+        },
+        {
+          "index": 1,
+          "text": "固定镜头，增加头顶空间，去掉轮廓光，让房间保持其本来面貌。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Arthouse 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一种耐心的风格：固定镜头、异常头顶空间、自然光及允许空旷，为思考留时间而非推销海报。"
+        },
+        {
+          "index": 2,
+          "text": "Arthouse 与 Blockbuster Gloss 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Arthouse 保留空气并减少修饰；Blockbuster Gloss 以轮廓光、反差和设计天空突出海报效果。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Arthouse？"
+        },
+        {
+          "index": 5,
+          "text": "场景需要空间和时长时；动作海报、Vérité 寻焦或摆拍摄影式 Tableau 不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Arthouse 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Arthouse still of [Subject], patience, odd headroom, natural light, the frame willing to be empty, static camera. 指定未使用空间，不加英雄轮廓光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Arthouse 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 3,
+      "alt": "Static Locked-Off"
+    },
+    {
+      "index": 5,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 6,
+      "alt": "Arthouse"
+    }
+  ]
+}

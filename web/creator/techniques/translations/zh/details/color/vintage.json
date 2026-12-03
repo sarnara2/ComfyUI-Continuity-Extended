@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/vintage",
+  "sourceHtmlSha256": "978bc5a0845babddf4c7de73b2128904aa5e9704e8c3f03f09f2e8057b41b7d1",
+  "description": "Vintage 将画面表现为旧时代化学影像：褪色染料、可选光晕、柔和反差和随年代偏移的色彩；不是只用老镜头或只抬高印片曲线。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "事情已经发生，染料已经偏移。"
+        },
+        {
+          "index": 1,
+          "text": "白色不是视频纯白；过去来自化学变化，不是刮痕贴纸。"
+        },
+        {
+          "index": 2,
+          "text": "适合 1970 年代静帧、怀旧情景剧或需要胶片显露年代的时代片。如果现代故事只需要 Cooke 旋转散景，应选 Vintage Cine Glass。"
+        },
+        {
+          "index": 3,
+          "text": "如果只需要印片暗部与高光曲线而保留现代染料，应选 Filmic Faded。Sepia 是棕金色的一种路线；Vintage 也可保持褪色彩色。"
+        },
+        {
+          "index": 4,
+          "text": "不要随机添加斑点就称为时间感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让染料褪色，例如某些胶片中的青色先褪或红色变砖红；在实景灯上加柔和 Halation、保持适中反差，可选符合年代的 Film Grain。污渍和画面抖动是额外效果，应分开决定。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Vintage treatment of [Subject], faded dyes, halation, the past as chemistry, not a sticker."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "当画面应像已经发生过的时间遗物时使用；不要替代现代场景中的复古镜头，也不要简化为刮痕叠层。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vintage Cine Glass 指拍摄镜头；Filmic Faded 指印片曲线。"
+        },
+        {
+          "index": 1,
+          "text": "Sepia 是棕金色调；Halation 是高光溢散，只是一个组成部分。"
+        },
+        {
+          "index": 2,
+          "text": "Vintage 强调整体年代化学效果。"
+        },
+        {
+          "index": 3,
+          "text": "Filmic Faded\n不是 HDR，而是印片。"
+        },
+        {
+          "index": 4,
+          "text": "Halation\n让高光像胶片般溢散，而非像视频般削波。"
+        },
+        {
+          "index": 5,
+          "text": "Sepia\n已经发生过的故事。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Filmic Faded"
+        },
+        {
+          "index": 1,
+          "alt": "Halation"
+        },
+        {
+          "index": 3,
+          "alt": "Sepia"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《大师》可以兼具年代化学色彩和有个性的镜头；Vintage 强调整个文件呈现年代。怀旧电视如 The Wonder Years 等将过去处理为更柔和、色彩偏移的世界。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴褪色染料的手法，不复制静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是只有 Vintage Cine Glass 或在现代调色上叠加污渍：现代锐利反差加斑点，或旋转散景配现代染料。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：偏移染料、适中反差、灯光光晕，让时间体现在化学色彩中。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Vintage 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "年代化学效果：褪色染料、可选光晕和像老化印片或胶片的反差；过去体现在整个画面，而非只有服装。"
+        },
+        {
+          "index": 2,
+          "text": "Vintage 与 Vintage Cine Glass 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Vintage Cine Glass 是镜头的镀膜与像差；Vintage 调色是染料褪色和年代色彩。老镜头可配现代调色，现代镜头也可配复古处理。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Vintage？"
+        },
+        {
+          "index": 5,
+          "text": "当画面应像已经过去、体现化学年代感时使用；只需老镜头、印片曲线或棕色调时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Vintage 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Vintage treatment of [Subject], faded dyes, halation, the past as chemistry, not a sticker. 禁止仅有刮痕叠层和冷硬现代反差。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Vintage 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Filmic Faded"
+    },
+    {
+      "index": 2,
+      "alt": "Halation"
+    },
+    {
+      "index": 4,
+      "alt": "Sepia"
+    },
+    {
+      "index": 5,
+      "alt": "Vintage"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lenses/anamorphic",
+  "sourceHtmlSha256": "59c61907617f34eea3fc8539db31567e9da2349488ab8fcf30f6266eda1720a2",
+  "description": "撮影時に画像の一方向を圧縮し、上映時に戻すレンズ方式です。レンズによって楕円のボケ、方向性のあるフレア、独特の周辺描写が生じます。横長の画面だけではアナモルフィックとは限りません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "戻した後の広い画角で顔と風景を同時に収められ、明るい光は横に伸びることがあります。"
+        },
+        {
+          "index": 1,
+          "text": "焦点外の灯りは楕円になります。球面レンズに黒帯を付けただけではこの光学系になりません。"
+        },
+        {
+          "index": 2,
+          "text": "球面50mmを横長に切り取るのは画面比率の変更です。"
+        },
+        {
+          "index": 3,
+          "text": "端の正確さや円いボケが必要な場合には不向きです。すべてのアナモルフィックレンズが同じフレアを出すわけではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "撮影時の圧縮を上映時に正しく戻し、実際の円が最終画像で潰れたままにならないようにします。"
+        },
+        {
+          "index": 1,
+          "text": "焦点移動による画角変化が生じることがあります。楕円のボケは円筒形の要素によるもので、貼り付けたフィルターではありません。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: Anamorphic 2x on [Subject], oval bokeh, horizontal flares, widescreen squeeze character."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "楕円の灯りのある夜の室内や広い都市の顔など、横長レンズの特性自体が必要な場合に。黒帯の同義語として使わず、球面レンズのすべての画面に青い筋を加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Sphericalは圧縮せず通常円いボケを作ります。Anamorphic Flareは一部のレンズに生じる一つの効果です。"
+        },
+        {
+          "index": 1,
+          "text": "Vintage Cine Glassは球面でもアナモルフィックでもあり、古さは圧縮方式ではありません。黒帯だけでも成立しません。"
+        },
+        {
+          "index": 2,
+          "text": "Anamorphic Flare\n夜の灯りがレンズに筋を描く。"
+        },
+        {
+          "index": 3,
+          "text": "Spherical\n圧縮せず明瞭に撮る。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n広すぎる空間や近さの中に置く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Anamorphic Flare"
+        },
+        {
+          "index": 1,
+          "alt": "Spherical"
+        },
+        {
+          "index": 2,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blade Runnerは横長の夜の室内と街を使います。Inceptionの実写の多くもアナモルフィックです。"
+        },
+        {
+          "index": 1,
+          "text": "La La LandやThe Batmanは楕円の光や方向性のあるフレアを使います。画像の複製ではなく光学的な性質を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "Blade Runner 1982\n横長の夜の室内と街。"
+        },
+        {
+          "index": 3,
+          "text": "Inception 2010\n実写の多くにアナモルフィックの横長撮影を使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blade Runner 1982"
+        },
+        {
+          "index": 1,
+          "alt": "Inception 2010"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "球面映像への黒帯や、楕円の光のないフレアの重ね合わせとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "楕円のボケ、必要に応じた水平の光、圧縮を戻した正しい形を使います。横長の比率だけでは不十分です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のAnamorphicとは？"
+        },
+        {
+          "index": 1,
+          "text": "撮影時に一方向を圧縮し上映時に戻すレンズ方式です。楕円のボケや方向性のあるフレアを伴う場合があります。"
+        },
+        {
+          "index": 2,
+          "text": "Sphericalとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Sphericalは圧縮せず通常円いボケを作り、Anamorphicは圧縮して戻します。球面映像の切り取りでは変換できません。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "楕円の灯りや水平のフレアなど圧縮レンズ固有の性質が必要な場合に。黒帯だけが目的なら不要です。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Anamorphic 2x on [Subject], oval bokeh, horizontal flares, widescreen squeeze character. 圧縮を戻した正しい形を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "アナモルフィックの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 4,
+      "alt": "Spherical"
+    },
+    {
+      "index": 5,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 6,
+      "alt": "Blade Runner 1982"
+    },
+    {
+      "index": 7,
+      "alt": "Inception 2010"
+    },
+    {
+      "index": 8,
+      "alt": "Anamorphic"
+    }
+  ]
+}

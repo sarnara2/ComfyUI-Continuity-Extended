@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/ground-level",
+  "sourceHtmlSha256": "148ee2bad5a2a735eb6760fe0c35b13340cb3245e30a1daee12b19917e8c5bdf",
+  "description": "그라운드 레벨은 렌즈를 바닥에 거의 닿게 두어 신발, 옷자락, 바퀴와 흙이 주요 대상이 되게 한다. 거리를 따라 보든 가파르게 올려다보든 바닥면에서 시작하는 높이가 핵심이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "흙바닥에서 보면 걸음은 발바닥의 연속이다. 끌리는 코트, 바퀴, 떨어진 총이나 뱀의 거리 시점처럼 바닥이 전경이 되고 건축물은 위로 커진다."
+        },
+        {
+          "index": 1,
+          "text": "서부극과 자동차 영화는 결정이 바닥에 닿기 때문에 이 높이를 자주 사용한다. Worm's-Eye View는 거리가 사라지고 머리 위 소실점만 남을 때까지 수직으로 올려다보는 관련 구도다."
+        },
+        {
+          "index": 2,
+          "text": "Low Angle은 허리 높이에서도 촬영할 수 있고 바닥에 닿을 필요가 없다. Hip Level은 손과 권총집의 높이다."
+        },
+        {
+          "index": 3,
+          "text": "Ground Level은 카메라가 바닥판 위에 있는 높이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "낮은 판, 모래주머니 또는 구덩이에 카메라를 두어 센서가 바닥에서 몇 센티미터만 떨어지게 한다. 광각은 가까운 신발과 먼 수평선을 강조한다."
+        },
+        {
+          "index": 1,
+          "text": "바닥을 따라 바퀴나 옷자락을 볼 수도 있고 위로 기울여 코트가 하늘을 채우게 할 수도 있다. 근경의 흙, 물기나 먼지로 높이를 표현한다."
+        },
+        {
+          "index": 2,
+          "text": "바닥에 거의 닿은 렌즈, 신발과 끌리는 코트, 매우 낮은 수평선을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "도보 도착, 자동차 또는 길 위의 몸처럼 이야기가 바닥에서 시작할 때 사용한다. 예를 들어 먼지 나는 거리에 신발이 놓이고 가까운 코트 자락 뒤로 마을이 솟아오른다."
+        },
+        {
+          "index": 1,
+          "text": "평범하게 걸으며 대화하는 장면의 기본 구도로 쓰지 않는다. Shoulder Level이나 Eye Level이 적합하다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Worm's-Eye View는 같은 높이에서 극단적으로 올려다보아 수직선이 모이고 수평선이 사라진다. Low Angle은 눈 아래에서 올려다보는 각도이며 렌즈가 바닥에 닿을 필요는 없다."
+        },
+        {
+          "index": 1,
+          "text": "Hip Level은 허리 높이로 손이 초점면에 들어온다. Overhead Top-Down은 바닥을 전경이 아닌 평면도로 보여 주는 반대 시점이다."
+        },
+        {
+          "index": 2,
+          "text": "Worm's-Eye View\n피사체는 탑이고 관객은 먼지처럼 작다."
+        },
+        {
+          "index": 3,
+          "text": "Low Angle\n권력, 기념비적 느낌 또는 위압감을 표현한다."
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n기본적인 수평 시선이다. 의도가 없으면 위나 아래로 기울이지 않는다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Worm's-Eye View"
+        },
+        {
+          "index": 1,
+          "alt": "Low Angle"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Once Upon a Time in the West는 도입부에서 역 바닥판, 철로와 신발을 중심으로 지속 시간을 보여 준다. Drive는 자동차, 아스팔트와 신발을 가까이 두어 거리를 세계의 중심으로 만든다."
+        },
+        {
+          "index": 1,
+          "text": "낮은 카메라 높이와 바닥 가까이의 질감을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "무릎 높이에서 촬영한 Low Angle로 잘못 표현될 수 있다. 바닥 질감과 신발이 없고 얼굴 전체가 보이는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "렌즈를 바닥에 거의 붙이고 전경의 흙이나 포장을 선명하게 한다. 콧구멍과 하늘만 보인다면 Worm's-Eye View에 가까워진 것이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Ground Level이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "렌즈를 바닥에 거의 붙인 구도입니다. 신발, 옷자락, 바퀴와 포장이 가까운 대상이 되고 주변 세계가 바닥에서 솟아납니다."
+        },
+        {
+          "index": 2,
+          "text": "Ground Level과 Worm's-Eye View의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Ground Level은 바닥에 놓인 카메라의 높이로, 신발을 따라 보거나 위로 볼 수 있습니다. Worm's-Eye는 그 높이에서 극단적으로 위를 향하는 각도입니다."
+        },
+        {
+          "index": 4,
+          "text": "Ground Level은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "걸음, 자동차, 떨어진 물건이나 서부극의 도착처럼 바닥 자체가 중요한 장면에 사용합니다. 평범한 앉은 대화에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Ground Level을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "바닥에 거의 닿은 렌즈, 가까운 신발과 끌리는 코트, 낮은 수평선을 지정하세요. 흙을 따라 보는지 가파르게 올려다보는지도 적습니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Ground Level example"
+    },
+    {
+      "index": 1,
+      "alt": "Worm's-Eye View"
+    },
+    {
+      "index": 2,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 4,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 5,
+      "alt": "Ground Level"
+    }
+  ]
+}

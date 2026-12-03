@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/bts",
+  "sourceHtmlSha256": "2754a7056c4f30b8e73ab161d150a4f6bab6f49cd5e0101ca2915228e3596605",
+  "description": "撮影班、スタンド、遮光板、未完成のセットを物語の人物と同じ画面に見せ、作品が作られる過程を示す舞台裏の撮影です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "撮影装置を認め、俳優が立ち位置を保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "マイクが入り、部屋には第四の壁がありません。"
+        },
+        {
+          "index": 2,
+          "text": "場面の背後にある制作の現場が見え、その漏れは喜劇、親しみ、残酷さにもなります。"
+        },
+        {
+          "index": 3,
+          "text": "実生活のCinéma Véritéではなく、セット内のInterviewが含まれることはあっても舞台裏そのものとは異なります。映画のセットに向けたDocumentaryです。"
+        },
+        {
+          "index": 4,
+          "text": "映画以外のDocumentaryには通常撮影用のスタンドや遮光板は現れません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "俳優を照らす場面の光と、撮影班やスタジオを照らす作業灯の二つを残します。スタンド、遮光板、カチンコ、未完成の壁を入れます。"
+        },
+        {
+          "index": 1,
+          "text": "観察的な手持ちか広い固定画面で撮影班を読めるようにし、映画用の美しい縁取りを班員に加えません。"
+        },
+        {
+          "index": 2,
+          "text": "撮影班、スタンド、セットの端、作業灯を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "作り物だけでなく作る過程を見せたい場合に。セットのない街のVéritéや、装置をすべて隠した場面にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "BTSはセットと撮影班、Cinéma Véritéは実生活と撮影者です。"
+        },
+        {
+          "index": 1,
+          "text": "Documentaryは広い証拠の形式です。InterviewはBTS内に含められますが、セットの漏れ自体ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "装置が画面に見えなければ舞台裏ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Cinéma Vérité\n飾らず出来事に参加する。"
+        },
+        {
+          "index": 4,
+          "text": "Interview\n画面外の質問に答える。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cinéma Vérité"
+        },
+        {
+          "index": 1,
+          "alt": "Interview"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Day for Nightは制作そのものを主題にし、Living in Oblivionは独立映画の現場の混乱を喜劇にします。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街のCinéma Véritéや撮影班のない完成したスチールとは異なります。第四の壁が完成しスタンドが見えなければ違います。"
+        },
+        {
+          "index": 1,
+          "text": "欠けた壁、遮光板、マイクを持つ人、混合した作業灯を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のBTSとは？"
+        },
+        {
+          "index": 1,
+          "text": "撮影班、スタンド、未完成のセットを物語と同じ画面に見せ、制作過程を示す舞台裏の撮影です。"
+        },
+        {
+          "index": 2,
+          "text": "Cinéma Véritéとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Véritéは演出されていない生活、BTSは撮影現場を見せます。BTSには撮影装置や未完成の壁が必要です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "作る過程自体を見せる場合に。セットのない街や装置を隠した完成場面には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Behind-the-scenes look at [Subject], crew, C-stands, and the set edge visible, worklight mixed with the scene key. 遮光板やマイクを指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "撮影の舞台裏の例"
+    },
+    {
+      "index": 1,
+      "alt": "Cinéma Vérité"
+    },
+    {
+      "index": 2,
+      "alt": "Interview"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "BTS"
+    }
+  ]
+}

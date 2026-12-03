@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/paper",
+  "sourceHtmlSha256": "ae43088631090f14fd7a5f34cec2fdea5935fd79f2833d298d9e50be4b666e76",
+  "description": "裂けた紙、見える繊維、紙から切り抜いた人物で世界全体を紙の素材として見せる表現です。折り目のある彫刻はOrigamiです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "タイトルや紙のストップモーションに、紙の縁と裂けた繊維を見せる光を使います。Collageは断片を重ねます。"
+        },
+        {
+          "index": 1,
+          "text": "Paperは世界全体を紙にします。きれいな折り目の面や、図書館に立つ人物だけとは異なります。"
+        },
+        {
+          "index": 2,
+          "text": "切り口と繊維を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の35〜50mmを固定し、紙の表面を斜めから照らします。"
+        },
+        {
+          "index": 1,
+          "text": "裂けた縁、見える繊維、切り抜いた人物を使います。プロンプト: Paper world of [Subject], torn stock, visible fibers, a person as a cut-out on pulp."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "タイトル、切り絵の人物、紙でできた世界に。Origamiや手に紙を持つだけの小道具にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Origamiは規則的な折り目と面、Collageは組み合わせた断片です。"
+        },
+        {
+          "index": 1,
+          "text": "Paperは裂けた繊維の世界です。折り目ならOrigamiです。"
+        },
+        {
+          "index": 2,
+          "text": "貼った断片ならCollageです。"
+        },
+        {
+          "index": 3,
+          "text": "Origami\n世界が折られる。"
+        },
+        {
+          "index": 4,
+          "text": "Collage\n複数の画像を重ねる。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古代と運命を示す。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Origami"
+        },
+        {
+          "index": 1,
+          "alt": "Collage"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Tale of the Princess Kaguyaは紙と鉛筆を生きた素材として扱います。紙のストップモーションや切り絵の短編も関連します。"
+        },
+        {
+          "index": 1,
+          "text": "画像を複製せず繊維と裂け目を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "紙を小道具として持つ人物やOrigamiの折り目とは異なります。繊維や裂け目のない画面は違います。"
+        },
+        {
+          "index": 1,
+          "text": "切り抜き、紙の表面、裂けた素材で世界を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPaperとは？"
+        },
+        {
+          "index": 1,
+          "text": "裂けた紙、見える繊維、切り抜いた人物で世界を紙として見せる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Origamiとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Paperは裂け目と繊維、Origamiは折り目と面を重視します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "タイトル、切り絵の世界、紙をセットにする場合に。きれいな折り目や本を持つ肖像には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Paper world of [Subject], torn stock, visible fibers, a person as a cut-out on pulp. 斜めの光、繊維、裂け目を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "紙の世界の例"
+    },
+    {
+      "index": 1,
+      "alt": "Origami"
+    },
+    {
+      "index": 2,
+      "alt": "Collage"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Paper"
+    }
+  ]
+}

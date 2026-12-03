@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/hip-level",
+  "sourceHtmlSha256": "df99343df7e04bd716a6cc23d03aee064bc788038d8b3fc8b13800e930c6a188",
+  "description": "힙 레벨은 카메라를 허리띠나 권총집 높이에 두어 손, 걸음과 무기가 같은 초점면에 놓이게 한다. 보통 수평선을 유지하는 높이 선택이며 손이 결정적인 역할을 한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "서부극에서는 총을 허리에서 뽑기 때문에 이 구도가 발달했다. 얼굴은 화면 위쪽에 남지만 손가락, 버클과 손목 옆 옷자락이 이야기를 이끈다."
+        },
+        {
+          "index": 1,
+          "text": "누군가 올려다보기 전부터 긴장이 읽힌다. 범죄 영화도 대화 중 나올 수 있는 총을 위해 이 높이를 사용한다."
+        },
+        {
+          "index": 2,
+          "text": "허벅지 중간부터 위를 보여 주며 눈높이에서도 촬영할 수 있는 Cowboy Shot과 다르다. 위로 기울이지 않으면 Low Angle도 아니다."
+        },
+        {
+          "index": 3,
+          "text": "카메라가 수평이어도 권총집을 화면의 중심 높이에 둘 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "선 성인의 허리띠 높이인 약 90~110cm에 카메라를 두고 수평을 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "약간 올려다볼 수도 있지만 보통 손을 지나 맞은편 인물을 향한다. 권총집과 마주 선 몸이 초점 안에 들도록 한다."
+        },
+        {
+          "index": 2,
+          "text": "이 높이에서 광각은 다리를 늘리고 긴 렌즈는 대치 공간을 압축한다. 허리띠 높이의 카메라와 같은 초점면의 손과 권총집을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "대치, 숨긴 무기 또는 허리 높이에서 전달하는 열쇠처럼 손이 결정적일 때 사용한다. 예를 들어 두 사람의 허리띠가 한 줄에 놓이고 손가락은 가죽 권총집 근처에 있다."
+        },
+        {
+          "index": 1,
+          "text": "얼굴만 중요한 장면에는 Shoulder Level이나 Eye Level로 올라간다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cowboy Shot은 허벅지 중간부터 자르는 화면 크기이고 Hip Level은 렌즈 높이다. Ground Level은 흙바닥에 가까워 신발을 강조한다."
+        },
+        {
+          "index": 1,
+          "text": "Low Angle은 위엄을 위해 위로 기울인다. Shoulder Level은 얼굴에 가까운 동행자 시점이다."
+        },
+        {
+          "index": 2,
+          "text": "Eye Level은 허리띠를 중심에 두지 않는다."
+        },
+        {
+          "index": 3,
+          "text": "Cowboy Shot\n전신 없이 손, 무기 또는 자세를 보여 준다."
+        },
+        {
+          "index": 4,
+          "text": "Ground Level\n흙바닥에서 시작한다."
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n기본적인 수평 시선이다. 의도가 없으면 위나 아래로 기울이지 않는다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cowboy Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Ground Level"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Good, the Bad and the Ugly는 대치 중 권총집과 손을 렌즈 높이에서 살린다. No Country for Old Men은 허리와 주머니 높이로 볼트 피스톨을 얼굴만큼 존재감 있게 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "사막을 복사하기보다 손의 높이를 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "위압적인 Low Angle이나 선 눈높이에서 찍은 Cowboy Shot으로 잘못 표현될 수 있다. 콧구멍과 천장이 보이거나 가슴 위에서 허벅지 중간을 잘랐는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "카메라를 허리띠에 두고 손을 지나 수평으로 본다. 신발만 선명하다면 Ground Level로 내려간 것이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Hip Level이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라를 허리띠나 권총집 높이에 두는 구도입니다. 손, 걸음과 무기가 초점면에 있고 얼굴은 화면 위쪽에 남습니다."
+        },
+        {
+          "index": 2,
+          "text": "Hip Level과 Cowboy Shot의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Hip Level은 허리띠 높이라는 카메라 위치입니다. Cowboy Shot은 허벅지 중간부터의 화면 크기입니다. 함께 쓸 수 있지만 Cowboy Shot은 눈높이에서도 촬영할 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Hip Level은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "손과 총을 뽑을 가능성이 중요한 대치에 사용합니다. 앉은 대화나 얼굴을 화면에 가득 담아야 하는 장면에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Hip Level을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 허리띠 높이에 카메라를 두고 손과 권총집을 같은 초점면에 두며 수평선은 손을 지나게 지정하세요. 위로 기울인 Low Angle은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Hip Level 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Cowboy Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Ground Level"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "Hip Level"
+    }
+  ]
+}

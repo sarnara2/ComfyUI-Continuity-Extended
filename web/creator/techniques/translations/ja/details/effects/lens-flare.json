@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/lens-flare",
+  "sourceHtmlSha256": "5b30d2e68f23b133acd31315b63fb8f75e8ddeb06b19aa9e868f1a072e84d7a0",
+  "description": "レンズのガラスや内部で散乱した光がゴースト、筋、画面を覆う霞を生む効果です。光源の角度に追従し、遮られると弱まります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "強い光源が画面内や近くにあると、レンズが光を収めきれずコントラストが落ちます。"
+        },
+        {
+          "index": 1,
+          "text": "絞りのゴーストが画面に繰り返され、太陽や裸電球がレンズに影響を与えます。"
+        },
+        {
+          "index": 2,
+          "text": "強い遭遇光、ヘッドライト、明るい戸口など、カメラが見ようと苦しむ感覚に使います。色処理の上に貼った飾りにはしません。"
+        },
+        {
+          "index": 3,
+          "text": "説明できる光源がない場合には不向きです。光を遮っても変化しなければ光学効果ではなく重ね合わせです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "太陽や裸電球など小さく強い光源を画面内か軸の近くに置きます。古いレンズは散乱しやすくなります。"
+        },
+        {
+          "index": 1,
+          "text": "汚れた前玉やフィルターは画面を霞ませます。球面レンズのゴーストは絞ると絞りの形になります。"
+        },
+        {
+          "index": 2,
+          "text": "合成では位置と強さを光源に結び付け、何かが遮ると弱めます。光源、角度、霞やゴーストなどの種類を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "救助員が格納庫を開けると画面が白く霞み、身体が太陽を遮ると晴れます。"
+        },
+        {
+          "index": 1,
+          "text": "光源のない夜の室内に虹の筋を加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Anamorphic Flareは円筒形レンズによる水平の筋です。Halationはフィルム層のハイライト周辺の暖かいにじみです。"
+        },
+        {
+          "index": 1,
+          "text": "Light Leakはカメラの隙間からフィルムやセンサーに光が入り、通常は画面端に生じます。"
+        },
+        {
+          "index": 2,
+          "text": "Anamorphic Flare\n夜の灯りがレンズに筋を描く。"
+        },
+        {
+          "index": 3,
+          "text": "Halation\nハイライトをフィルムのようににじませる。"
+        },
+        {
+          "index": 4,
+          "text": "Film Grain\n現像された画像の粒子を表す。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Anamorphic Flare"
+        },
+        {
+          "index": 1,
+          "alt": "Halation"
+        },
+        {
+          "index": 3,
+          "alt": "Film Grain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Close Encounters of the Third Kindは強い光で視覚を圧倒します。Star Trek (2009)は灯りによる筋と霞を強調します。"
+        },
+        {
+          "index": 1,
+          "text": "Alienは工業的な光源でレンズを汚し、The Revenantは太陽を天候としてレンズに当てます。"
+        },
+        {
+          "index": 2,
+          "text": "Close Encounters of the Third Kind 1977\n強い遭遇光が視覚を圧倒する。"
+        },
+        {
+          "index": 3,
+          "text": "Star Trek 2009\n灯りが目立つ筋と霞を生む。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close Encounters of the Third Kind 1977"
+        },
+        {
+          "index": 1,
+          "alt": "Star Trek 2009"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "光源のない重ね合わせやアナモルフィックの筋とは異なります。遮蔽しても動かず弱まらないフレアは不自然です。"
+        },
+        {
+          "index": 1,
+          "text": "画面内か近くに実際の光源を置き、効果をその位置と遮蔽に結び付けます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のLens Flareとは？"
+        },
+        {
+          "index": 1,
+          "text": "レンズ内部で散乱した光がゴースト、筋、霞として現れる光学効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Anamorphic Flareとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Lens Flareは散乱全般、Anamorphic Flareは円筒形レンズによる特定の水平の筋です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "強い光源が画面内か近くにあり、カメラが見ようと苦しむ場面に。光源のない浮いた筋は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "光源、レンズへの角度、霞、ゴースト、筋などの種類を指定し、光源の動きと遮蔽に追従させます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "レンズフレアの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 4,
+      "alt": "Halation"
+    },
+    {
+      "index": 6,
+      "alt": "Film Grain"
+    },
+    {
+      "index": 8,
+      "alt": "Close Encounters of the Third Kind 1977"
+    },
+    {
+      "index": 9,
+      "alt": "Star Trek 2009"
+    },
+    {
+      "index": 10,
+      "alt": "Lens Flare"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/extreme-close-up",
+  "sourceHtmlSha256": "97fed359537b78451f4dc3f8ef83475256cb400c436d5b032c6e0d2062b27caf",
+  "description": "Extreme Close-Up 用眼睛、嘴、指尖或扳机等一个小细节填满画面，周围空间消失；裁切比完整面孔更紧。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "景别是一句话：此时整个场景就是瞳孔收缩、嘴唇裂开或保险关闭等片段。"
+        },
+        {
+          "index": 1,
+          "text": "在片段间切换可让凝视成为身体对抗，如由眼睛而非身体构成的对峙；演员需要完整面孔演台词时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "如果发际线和下巴同时可见，说明还未达到此景别；细节是事件时使用，但不要停留到纹理变成海报。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "指定碰到画面边线的身体部位。摄影机距离和焦距独立于裁切：数英尺外用 75 或 100 毫米保持面部比例；广角贴近皮肤会夸大鼻子。"
+        },
+        {
+          "index": 1,
+          "text": "只有虹膜或手表齿轮等真正小物体才需要 Macro。紧裁、微距光学和浅景深是三种不同选择。"
+        },
+        {
+          "index": 2,
+          "text": "要突出毛孔与伤痕可用小光源；要让片段柔和可辨则用包裹光。明确具体部位和裁切，而不是笼统的紧特写。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "当细节就是场景时使用，如决定开枪的眼睛或不愿说话的嘴；不适合默认肖像或普通对话，人物其余部分的信息会被舍弃。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Choker Shot 仍容纳从发际线到下巴的完整面孔；Close-Up 包含头部和上肩。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Up 是片段而非肖像。Insert Shot 可以同样紧，但它是叙事物件或手部信息，而非景别。"
+        },
+        {
+          "index": 2,
+          "text": "如果双眼和嘴仍构成完整面孔，就还不是此景别。"
+        },
+        {
+          "index": 3,
+          "text": "Choker Shot\n情绪无处可藏。"
+        },
+        {
+          "index": 4,
+          "text": "Close-Up\n阅读微表情，适合重要对话。"
+        },
+        {
+          "index": 5,
+          "text": "Insert Shot\n指向之后会重要的物件。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Choker Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 2,
+          "alt": "Insert Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《黄金三镖客》的最终对峙蒙太奇以眼睛和面孔为主，使凝视成为枪战；《圣女贞德蒙难记》以面部片段承载审讯压力。"
+        },
+        {
+          "index": 1,
+          "text": "《假面》让面孔近到身份开始融合；借鉴片段与整体的关系，不复制虹膜海报。"
+        },
+        {
+          "index": 2,
+          "text": "The Good, the Bad and the Ugly 1966\n眼睛和面孔主导最终对峙蒙太奇。"
+        },
+        {
+          "index": 3,
+          "text": "The Passion of Joan of Arc 1928\n面孔承载审讯与审判压力。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Choker Shot 或 Close-Up：仍能读出整张脸，发际线与下巴同时出现，或肩膀入镜。"
+        },
+        {
+          "index": 1,
+          "text": "另一问题是短焦贴鼻造成广角畸变。修正方法：指定部位、裁进脸部，选较长焦距；物体真正很小时才用微距。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Extreme Close-Up 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "用眼睛、嘴或指尖等一个小细节填满画面，比完整面孔裁切更紧，周围空间次要或消失。"
+        },
+        {
+          "index": 2,
+          "text": "Extreme Close-Up 与 Choker Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Choker 仍显示发际线到下巴的完整面孔；Extreme Close-Up 是一个局部。如果双眼和嘴共同构成脸，更接近 Choker 或 Close-Up。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Extreme Close-Up？"
+        },
+        {
+          "index": 5,
+          "text": "细节就是事件时，如扳机、眼睛或裂开的嘴唇；普通对话、美颜肖像或仍需头肩信息时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Extreme Close-Up 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写 Extreme close-up of [Subject]，指定唯一部位，并说明裁切比额头到下巴更紧；需要皮肤细节可加毛孔与纹理，视频中固定机位且只允许该部位微动。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Extreme Close-Up 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Choker Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Insert Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Extreme Close-Up (ECU)"
+    }
+  ]
+}

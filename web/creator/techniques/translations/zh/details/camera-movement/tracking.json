@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/tracking",
+  "sourceHtmlSha256": "7169e07faa7bbe0a84e51484c2f76db7bb9bc3a355a3822a76ed434a8bdca087",
+  "description": "Tracking Shot 与移动主体并行、伴随、领先或跟随，通常沿平行路径匹配速度；摄影机保持距离、高度和景别，前中后景以视差滑过。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "陪伴行走者；画面不是人物明信片，而是沿其路径共同度过的时间。"
+        },
+        {
+          "index": 1,
+          "text": "侧向跟拍让因果、距离和疲劳可见，适合走廊打斗与长距离行走；坐着的坦白或固定长焦摇摄并不适合。"
+        },
+        {
+          "index": 2,
+          "text": "如果前景不滑动，就没有体现跟踪移动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "以轨道车、稳定器、云台或车辆沿动作平行路径移动，匹配主体速度。"
+        },
+        {
+          "index": 1,
+          "text": "除非叙事要求改变地位关系，否则保持距离和肩部高度，沿一个方向运动。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：lateral tracking shot, camera matching pace on a parallel path, shoulder height, parallax of three planes."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合陪伴行走者穿过需要保持清晰的空间，例如从侧面拍摄狭长走廊打斗，让疲惫和击打同样可见。"
+        },
+        {
+          "index": 1,
+          "text": "静坐审讯不适合跟拍。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Follow Shot 通常从后追随，以后脑为前景；Walk and Talk 是服务于对话的跟拍。"
+        },
+        {
+          "index": 1,
+          "text": "Steadicam 是常用于跟拍的支撑方式；Dolly Left 也可扫描静物，而 Tracking 强调跟随主体。"
+        },
+        {
+          "index": 2,
+          "text": "不要与固定长焦摇摄混淆。"
+        },
+        {
+          "index": 3,
+          "text": "Follow Shot\n追逐、跟随或陪人进入房间。"
+        },
+        {
+          "index": 4,
+          "text": "Steadicam\n穿过建筑的长连接运动。"
+        },
+        {
+          "index": 5,
+          "text": "Walk and Talk\n信息和空间一起移动。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Follow Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Walk and Talk"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《历劫佳人》以长时间移动开场；《人类之子》和《1917》在人运动时保持空间连续。"
+        },
+        {
+          "index": 1,
+          "text": "《老男孩》走廊锤斗主要从侧面跟拍；《四百击》结尾跟随安托万奔向大海。"
+        },
+        {
+          "index": 2,
+          "text": "借鉴速度匹配的语法，不必复制特技。"
+        },
+        {
+          "index": 3,
+          "text": "《老男孩》（2003）\n狭窄走廊中的锤斗。"
+        },
+        {
+          "index": 4,
+          "text": "《老男孩》（2003）\n以侧面为主的走廊锤斗。"
+        },
+        {
+          "index": 5,
+          "text": "《四百击》（1959）\n结尾安托万奔向大海。"
+        },
+        {
+          "index": 6,
+          "text": "《大象》（2003）\n在学校走廊中长时间跟随学生。"
+        },
+        {
+          "index": 7,
+          "text": "《摔角王》（2008）\n兰迪在后台和服务走廊行走。"
+        },
+        {
+          "index": 8,
+          "text": "《超时空接触》（1997）\n摄影机在跑上楼的小艾莉前方后退，随后揭示镜子。"
+        },
+        {
+          "index": 9,
+          "text": "《闪灵》（1980）\n移动中的对话与酒店探索。"
+        },
+        {
+          "index": 10,
+          "text": "《好家伙》（1990）\n亨利带凯伦经服务入口和厨房进入夜总会落座。"
+        },
+        {
+          "index": 11,
+          "text": "《不羁夜》（1997）\n开场进入夜总会并介绍其社交世界。"
+        },
+        {
+          "index": 12,
+          "text": "《闪灵》（1980）\n丹尼骑三轮车穿过酒店走廊。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Oldboy 2003"
+        },
+        {
+          "index": 1,
+          "alt": "Oldboy 2003"
+        },
+        {
+          "index": 2,
+          "alt": "The 400 Blows 1959"
+        },
+        {
+          "index": 3,
+          "alt": "Elephant 2003"
+        },
+        {
+          "index": 4,
+          "alt": "The Wrestler 2008"
+        },
+        {
+          "index": 5,
+          "alt": "Contact 1997"
+        },
+        {
+          "index": 6,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 7,
+          "alt": "Goodfellas 1990"
+        },
+        {
+          "index": 8,
+          "alt": "Boogie Nights 1997"
+        },
+        {
+          "index": 9,
+          "alt": "The Shining 1980"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是固定机位 Pan Left 或只改变大小的 Slow Zoom In；缺少前景滑动是明显迹象。"
+        },
+        {
+          "index": 1,
+          "text": "使用移动支撑、匹配速度并让近物掠过。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Tracking Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机随主体移动，通常匹配速度并保持距离，让周围世界以视差滑过。"
+        },
+        {
+          "index": 2,
+          "text": "Tracking Shot 与 Follow Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Follow 通常从后方追随，以后脑为前景；Tracking 范围更广，常在侧面伴随以观察动作。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Tracking Shot？"
+        },
+        {
+          "index": 5,
+          "text": "行走、奔跑或打斗必须在连续空间中呈现时；只需缓慢推进的静坐场景不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Tracking Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：camera tracks alongside [Subject] at matching pace, consistent distance, shoulder height, foreground parallax. 一个方向，禁止 tripod pan。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Tracking Shot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Follow Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Walk and Talk"
+    },
+    {
+      "index": 9,
+      "alt": "Oldboy 2003"
+    },
+    {
+      "index": 10,
+      "alt": "Oldboy 2003"
+    },
+    {
+      "index": 11,
+      "alt": "The 400 Blows 1959"
+    },
+    {
+      "index": 12,
+      "alt": "Elephant 2003"
+    },
+    {
+      "index": 13,
+      "alt": "The Wrestler 2008"
+    },
+    {
+      "index": 14,
+      "alt": "Contact 1997"
+    },
+    {
+      "index": 15,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 16,
+      "alt": "Goodfellas 1990"
+    },
+    {
+      "index": 17,
+      "alt": "Boogie Nights 1997"
+    },
+    {
+      "index": 18,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 19,
+      "alt": "Tracking Shot"
+    }
+  ]
+}

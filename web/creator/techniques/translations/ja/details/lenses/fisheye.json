@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lenses/fisheye",
+  "sourceHtmlSha256": "4807779b1711bcd17a03aadda40e45bfedb32e99f67249556e0afab72326f86f",
+  "description": "非常に広い曲線的な投影で、特に中心から離れた直線を曲げる魚眼レンズです。空間が箱ではなくレンズの周囲に包み込まれます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "中央の顔の周りを部屋が囲み、端に顔を置くと頭が曲線に沿って伸びます。"
+        },
+        {
+          "index": 1,
+          "text": "黒い枠の中の円形、または画面全体を埋める方式があり、空間をドームのように歪めます。"
+        },
+        {
+          "index": 2,
+          "text": "直線を保つ超広角が必要な場合には不向きで、それは14mm Ultra-Wideです。"
+        },
+        {
+          "index": 3,
+          "text": "無作為に揺れる建築は魚眼ではなく生成の失敗です。穏やかな広角なら24mmで十分です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "円形か画面全体の魚眼を選び、端の伸びを意図しない限り顔を中心近くに置きます。線は安定した中心の周りに曲がり、波打ちません。"
+        },
+        {
+          "index": 1,
+          "text": "天井方向では部屋が球状に見えます。プロンプト: Fisheye on [Subject], circular or extreme barrel distortion, a world wrapping around a face, subjective unreality."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不自然な宮殿、主観的な渦、ヘルメットカメラの冗談など、歪んだ意識やドーム状の空間に。14mmの同義語や無作為な変形にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "14mm Ultra-Wideは広くても直線を比較的保ち、近い位置で大きさを誇張します。Fisheyeは設計上直線を曲げます。"
+        },
+        {
+          "index": 1,
+          "text": "24mmは穏やかな広角、Kaleidoscopeは断片を増やします。魚眼は連続した一つの曲面です。"
+        },
+        {
+          "index": 2,
+          "text": "14mm Ultra-Wide\n広すぎる空間や近さの中に置く。"
+        },
+        {
+          "index": 3,
+          "text": "24mm Wide\n人物と場所を同じ重さで見せる。"
+        },
+        {
+          "index": 4,
+          "text": "35mm Moderate Wide\n会話と場所を自然に見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "14mm Ultra-Wide"
+        },
+        {
+          "index": 1,
+          "alt": "24mm Wide"
+        },
+        {
+          "index": 3,
+          "alt": "35mm Moderate Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Favouriteは宮殿の室内を広く曲線的に見せます。Poor Thingsは強く歪んだ広角で世界を不慣れに見せます。"
+        },
+        {
+          "index": 1,
+          "text": "A Clockwork OrangeやBeing John Malkovichも超広角の包み込みを主観的な圧力に使います。光学的な曲がりを参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "The Favourite 2018\n宮殿の室内を広く曲線的に見せる。"
+        },
+        {
+          "index": 3,
+          "text": "Poor Things 2023\n歪んだ広角で不慣れな世界を作る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Favourite 2018"
+        },
+        {
+          "index": 1,
+          "alt": "Poor Things 2023"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "直線型14mmに無作為な変形を足すことや、不安定な波打ちとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "明確な中心の周りに一貫した樽型の曲がりを作り、意図しない限り顔を保護します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFisheyeとは？"
+        },
+        {
+          "index": 1,
+          "text": "中心から離れた直線を曲げ、世界をレンズの周りに包む曲線的な超広角の投影です。"
+        },
+        {
+          "index": 2,
+          "text": "14mm Ultra-Wideとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "直線型14mmは線をほぼ保ち近い位置で大きさを誇張します。魚眼は線自体を曲げます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "非現実、喜劇、ドーム状の空間が目的の場合に。通常の広角や直線型14mmとは区別します。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Fisheye on [Subject], circular or extreme barrel distortion, a world wrapping around a face, subjective unreality. 円形か全画面かを指定し、無作為な揺れを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "魚眼の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 4,
+      "alt": "24mm Wide"
+    },
+    {
+      "index": 6,
+      "alt": "35mm Moderate Wide"
+    },
+    {
+      "index": 7,
+      "alt": "The Favourite 2018"
+    },
+    {
+      "index": 8,
+      "alt": "Poor Things 2023"
+    },
+    {
+      "index": 9,
+      "alt": "Fisheye"
+    }
+  ]
+}

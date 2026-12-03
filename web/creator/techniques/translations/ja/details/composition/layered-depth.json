@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/layered-depth",
+  "sourceHtmlSha256": "3f1e63d5abb4964a40d0bde03198ebdd92e387ae640e48d4fa28939f2f7bcd6b",
+  "description": "前景、中景、背景など、少なくとも二つの距離に重要な動作を配置する構図です。奥行きの配置と、どの範囲にピントを合わせるかは別の選択です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "社会的な関係を一度に見せられます。手前の部屋で大人が少年の将来を決め、遠くの窓の外で少年が遊びます。"
+        },
+        {
+          "index": 1,
+          "text": "バーでは電話ボックスとピアノが空間を分けます。どの層で動作が続くかが空間の支配を示します。"
+        },
+        {
+          "index": 2,
+          "text": "物語を担う層が一つしかない場合には不向きです。きれいな背景を三層にしただけでは成立しません。"
+        },
+        {
+          "index": 3,
+          "text": "手前の物から奥の扉まで歩ける空間を想像できなければ、コラージュのようになります。すべての層を鮮明にする必要はありません。"
+        },
+        {
+          "index": 4,
+          "text": "二つの動作を配置したまま焦点を移すこともできます。配置が構図です。"
+        },
+        {
+          "index": 5,
+          "text": "絞りは光学的な選択です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "意味のある人物や物を別々の距離に置き、間隔、視線、出入口を明瞭にします。"
+        },
+        {
+          "index": 1,
+          "text": "自然な奥行きには広めのレンズと距離を使います。複数の層を鮮明にするなら絞り、照明を足します。"
+        },
+        {
+          "index": 2,
+          "text": "スプリットディオプターは別の光学的手法です。プロンプト: Three-plane composition around [Subject], foreground, mid, and deep background all carrying information, deep staging."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "交渉と子ども、踊りと電話、看守と囚人など、二つの関係を一つのショットで見せたい場合に。小物を三層に並べただけでは成立しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Deep Focusは絞りと光などによる鮮明な範囲のことです。Layered Depthは選択的な焦点でも成立します。"
+        },
+        {
+          "index": 1,
+          "text": "Foreground Interestは手前の層のみを保証します。Layered Depthは奥の層も働く必要があります。"
+        },
+        {
+          "index": 2,
+          "text": "Tableauは奥行きの有無にかかわらず固定された配置を重視します。One-Point Perspectiveは奥行きをトンネル状に整理できます。"
+        },
+        {
+          "index": 3,
+          "text": "Deep Focus\n部屋全体から観客が物語を見つける。"
+        },
+        {
+          "index": 4,
+          "text": "Foreground Interest\n被写体との間に空間と障害物を置く。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Deep Focus"
+        },
+        {
+          "index": 2,
+          "alt": "Foreground Interest"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Citizen Kaneは室内で大人が少年の未来を決める一方、窓の外で少年を遊ばせます。The Best Years of Our Livesはバーのピアノと電話ボックスに視線を分けます。"
+        },
+        {
+          "index": 1,
+          "text": "The Conformistは建築を歩ける奥行きとして使います。焦点のプリセットではなく配置の文法です。"
+        },
+        {
+          "index": 2,
+          "text": "Citizen Kane 1941\n大人が将来を決める間、少年は窓の外で遊ぶ。"
+        },
+        {
+          "index": 3,
+          "text": "The Best Years of Our Lives 1946\nバーのピアノと電話ボックスに視線を分ける。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Citizen Kane 1941"
+        },
+        {
+          "index": 1,
+          "alt": "The Best Years of Our Lives 1946"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "すべて鮮明でも動作が一つしかない画面は、奥行きのある配置ではなく背景にすぎません。"
+        },
+        {
+          "index": 1,
+          "text": "別の層に第二の物語を置くか、単一層の肖像として簡潔にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のLayered Depthとは？"
+        },
+        {
+          "index": 1,
+          "text": "一つの画面の異なる距離に重要な動作や情報を置く構図です。すべての層が鮮明である必要はありません。"
+        },
+        {
+          "index": 2,
+          "text": "Deep Focusとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Layered Depthは空間内の配置、Deep Focusは鮮明な範囲です。複数層の間で焦点を移すことも、すべてを鮮明にすることもできます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "二つ以上の関係をカットせず同時に見せたいときに。意味のある層が一つだけなら不要です。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "各層とその動作を指定します。例: Three-plane composition around [Subject], foreground, mid, and deep background all carrying information, deep staging. 焦点の扱いも明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "層のある奥行きの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Deep Focus"
+    },
+    {
+      "index": 5,
+      "alt": "Foreground Interest"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "Citizen Kane 1941"
+    },
+    {
+      "index": 8,
+      "alt": "The Best Years of Our Lives 1946"
+    },
+    {
+      "index": 9,
+      "alt": "Layered Depth"
+    }
+  ]
+}

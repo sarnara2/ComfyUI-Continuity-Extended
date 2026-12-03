@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lenses/35mm-moderate",
+  "sourceHtmlSha256": "5c5985f99586a45643cb7b0381e75fbd70b5274c2277330ec64bf7b638d80f51",
+  "description": "50mmより少し広い世界を見せながら自然な遠近を保ち、顔と部屋をともに収める物語撮影の標準的な広角です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "会話では聞き手の肩、灯り、壁の一部と、膨らまない顔が見えます。"
+        },
+        {
+          "index": 1,
+          "text": "50mmより場所を見せますが、24mmや14mmのように部屋を主役にしません。場所が支配する場合や顔だけを見せる場合には不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "街や台所の二人には24mm、孤立した顔には85mmが適します。"
+        },
+        {
+          "index": 3,
+          "text": "すべてを35mmで撮ると画面は揃いますが、空間の意味は変化しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "テーブル越しの会話や小さな部屋程度の距離に立ちます。Super 35では標準に近く、フルサイズでは軽い広角です。"
+        },
+        {
+          "index": 1,
+          "text": "鼻に近づきすぎなければ遠近は穏やかです。意図的な傾き以外は垂直線を保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: 35mm on [Subject], storyteller focal length, natural perspective with a little more world than 50."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "テーブルの二人や戸口を通る歩行など、顔と部屋をともに見せる会話や物語の撮影に。空間の意味を変える必要がある作品で唯一の焦点距離にしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24mmは建築と伸びを多く見せ、50mmは会話を狭く切り取ります。"
+        },
+        {
+          "index": 1,
+          "text": "遠くからの85mmは顔を分離して背景を重ねます。35mmは中間の物語用です。"
+        },
+        {
+          "index": 2,
+          "text": "50mm Normal\nレンズの主張を抑える。"
+        },
+        {
+          "index": 3,
+          "text": "24mm Wide\n人物と場所を同じ重さで見せる。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n広すぎる空間や近さの中に置く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "50mm Normal"
+        },
+        {
+          "index": 1,
+          "alt": "24mm Wide"
+        },
+        {
+          "index": 3,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Moonlightは人物とマイアミの部屋をともに見せ、Manchester by the Seaも室内の人物と場所を自然に保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "画像の複製ではなく標準的な撮影の文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "部屋が少なすぎる50mmや前景が大きい24mmとは区別します。"
+        },
+        {
+          "index": 1,
+          "text": "会話の距離、顔と部屋の一部、穏やかな遠近を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の35mm Moderate Wideとは？"
+        },
+        {
+          "index": 1,
+          "text": "50mmより少し広く、24mmほど伸ばさずに顔と部屋をともに見せる物語撮影の焦点距離です。"
+        },
+        {
+          "index": 2,
+          "text": "50mmとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "同じ位置なら35mmは部屋を多く見せ、50mmはより狭く会話に寄ります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "顔と部屋をともに必要とする会話や物語の標準撮影に。場所や顔のどちらかを支配的にしたい場合は別の距離を選びます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "35mm on [Subject], storyteller focal length, natural perspective with a little more world than 50. 部屋の一部を指定し超広角の歪みや望遠の孤立を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "35mmの適度な広角の例"
+    },
+    {
+      "index": 1,
+      "alt": "50mm Normal"
+    },
+    {
+      "index": 2,
+      "alt": "24mm Wide"
+    },
+    {
+      "index": 4,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 5,
+      "alt": "35mm Moderate Wide"
+    }
+  ]
+}

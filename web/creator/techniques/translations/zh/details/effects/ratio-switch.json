@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/ratio-switch",
+  "sourceHtmlSha256": "69e442bf8cda051bfde972a3f29af1e3d9e437859f6698cf3ff54316e937efd6",
+  "description": "Aspect Ratio Switch 改变画面外边界，使画幅展开或收紧；图像通过裁切或揭示新区域变化，不拉伸主体。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "方形世界发现自己可以变宽，宽银幕画面突然进入更高的画框。"
+        },
+        {
+          "index": 1,
+          "text": "画幅成为角色，适合用边界表现时代、自由或约束。"
+        },
+        {
+          "index": 2,
+          "text": "变焦只改变镜头景别，不改变容器；画面内部的钥匙孔则是遮罩。"
+        },
+        {
+          "index": 3,
+          "text": "固定 16:9 内的钥匙孔属于 Masking。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "为两种比例预留安全构图区，动画调整裁切或侧边遮幅。"
+        },
+        {
+          "index": 1,
+          "text": "保持主体几何形状，不要为填满画幅而挤压身体。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机可以固定；事件是边界本身。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：aspect-ratio switch on the subject: the frame itself widening or closing. For video, a visible crop or reveal during the sequence."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合人物打开世界，或新时间段需要不同画幅；只改变景别的变焦拉远不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Masking 在稳定画幅内切出形状；Ratio Switch 改变外部容器。"
+        },
+        {
+          "index": 1,
+          "text": "Wide Shot 是现有画幅内的景别；改变比例不是用更广镜头。"
+        },
+        {
+          "index": 2,
+          "text": "Masking\n让观看动作成为物件。"
+        },
+        {
+          "index": 3,
+          "text": "Wide Shot\n暂时不要孤立主体。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Masking"
+        },
+        {
+          "index": 2,
+          "alt": "Wide Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《妈咪》中史蒂夫仿佛将受限画框向外推开；《布达佩斯大饭店》为不同叙事年代使用不同画幅。"
+        },
+        {
+          "index": 1,
+          "text": "《黑钱胜地》和泽维尔·多兰的其他作品也使用画幅作为事件；借鉴语法。"
+        },
+        {
+          "index": 2,
+          "text": "《妈咪》（2014）\n史蒂夫仿佛向外打开受限画框。"
+        },
+        {
+          "index": 3,
+          "text": "《布达佩斯大饭店》（2014）\n不同叙事时代使用不同画幅。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是变焦或拉伸：身体被挤宽以填满新画幅，或镜头推进但遮幅不变。"
+        },
+        {
+          "index": 1,
+          "text": "裁切或揭示额外图像，保持几何形状。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Ratio Switch 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "改变画面的外边界以展开或收紧容器，标记时间、视点或可能性的变化，不拉伸图像。"
+        },
+        {
+          "index": 2,
+          "text": "Ratio Switch 与 Masking 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Masking 在画面内放置形状；Ratio Switch 改变影片外边界。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Ratio Switch？"
+        },
+        {
+          "index": 5,
+          "text": "画幅需要表现时代变化、突然自由或限制被打开时；仅需更广镜头或更近特写不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Ratio Switch 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Aspect-ratio switch on [Subject], the frame widening or closing，指定两种比例，要求裁切或揭示而非变焦，禁止拉伸身体。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Ratio Switch 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Masking"
+    },
+    {
+      "index": 5,
+      "alt": "Wide Shot"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Ratio Switch"
+    }
+  ]
+}

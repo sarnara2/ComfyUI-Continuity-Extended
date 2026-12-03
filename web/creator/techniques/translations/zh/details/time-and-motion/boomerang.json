@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/boomerang",
+  "sourceHtmlSha256": "2fedf5ef6a2ff5ada090a2c0b24d5a3dcfbfbc74df04ae59d9c03276e407794e",
+  "description": "Boomerang 将短动作正放后沿相同帧倒放，常循环播放；动作沿同一路径往返，而非只单向倒退。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "可强化甩头发、水花、跳跃顶点或始终关不上的门等小动作；两个方向都必须清晰可辨。"
+        },
+        {
+          "index": 1,
+          "text": "正放难看的动作不会因为倒放而变好。倒放结尾应平顺接回正放开头，避免跳动。"
+        },
+        {
+          "index": 2,
+          "text": "不适合悲伤、作为剧情的反向物理或只向前衔接的无缝循环；单向倒放是另一种效果。"
+        },
+        {
+          "index": 3,
+          "text": "无限循环未必倒放；不要对无法倒读的对白使用 Boomerang。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "录制短而清晰、接触自然的动作，正放后倒放同一组帧；将接点裁在相对静止的顶点或匹配姿势。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机通常固定。提示词：Boomerang of [Subject], action running forward then snapping backward on the same path, a loop of coming and going."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合把水花、跳跃或甩头发变成玩具般的循环；不适合单向倒退还原车祸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Boomerang 不是单向 Reverse Motion，也不是始终向前、将首尾缝合的 Infinite Loop。"
+        },
+        {
+          "index": 1,
+          "text": "Moonwalk 是身体在实时中的错觉；Cinemagraph 冻结画面大部分，只循环一个元素。"
+        },
+        {
+          "index": 2,
+          "text": "Infinite Loop\n持续但没有进展。"
+        },
+        {
+          "index": 3,
+          "text": "Reverse Motion\n魔法、悲伤或物理反转的世界。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Infinite Loop"
+        },
+        {
+          "index": 2,
+          "alt": "Reverse Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Instagram 和 Vine 普及了往返循环；音乐视频用它突出单个动作。"
+        },
+        {
+          "index": 1,
+          "text": "长片较少需要，除非引用手机画面或作为片头笑点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是单向 Reverse Motion 或向前的 Infinite Loop：雨只向上升，或循环从不倒退。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：明确同一组帧先正放再倒放，并让接点匹配。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Boomerang 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "短动作沿相同路径先正放再倒放，通常循环，使动作往返。"
+        },
+        {
+          "index": 2,
+          "text": "Boomerang 与 Reverse Motion 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Reverse Motion 单向倒放一次；Boomerang 先正放再倒放，通常反复。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Boomerang？"
+        },
+        {
+          "index": 5,
+          "text": "适合让水花、跳跃或甩动等小动作变成玩具般的循环；两个方向都应清晰。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Boomerang 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 [Subject] 沿同一动作先正放再倒放，形成无缝循环；禁止单向倒放和只向前的首尾缝合。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Boomerang 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Infinite Loop"
+    },
+    {
+      "index": 5,
+      "alt": "Reverse Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Boomerang"
+    }
+  ]
+}

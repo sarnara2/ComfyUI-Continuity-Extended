@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/split-tone",
+  "sourceHtmlSha256": "f822a597e0d96ab0da863e18f8dc5670c2a568f8492a6fff69846728a53c5d27",
+  "description": "Split Toning 在调色中给高光和阴影分配不同色相，形成双色色调曲线；青橙只是其中一种。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "阴影和高光属于不同的神：金对青绿、品红对绿、钢色对琥珀；这是整幅图的色调规律，而非房间两盏色灯。"
+        },
+        {
+          "index": 1,
+          "text": "《亡命驾驶》的夜景可呈糖果高光对冷暗，未来城市可让暖阳与青色烟雾占曲线不同部分。"
+        },
+        {
+          "index": 2,
+          "text": "若颜色分离应来自真实 3200K 房间与冷窗，应使用 Tungsten Balance 或混合 Practical Lighting。"
+        },
+        {
+          "index": 3,
+          "text": "只需整体钢冷或蜜暖时不适合，也不同于强调密度而非双色色调曲线的 Bleach Bypass。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "调色时将暗部映射为色相 A、高光映射为 B，在中间调交叉处保护肤色；限制色对，更多颜色不代表更强。"
+        },
+        {
+          "index": 1,
+          "text": "检查交叉处面孔。提示词：Split-toned grade on [Subject], highlights one hue, shadows another, for example gold over teal, a two-color world."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "高光与阴影须遵循不同色相规律时使用，如夜驾或未来城市；不要代替混合实用灯，也不必默认青橙。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Teal and Orange 是通常保护肤色的特定互补色分离；Split Toning 是通用方法，也可金青或品红绿。"
+        },
+        {
+          "index": 1,
+          "text": "Neon Practicals 是房间中的彩光；Cross Process 以化学方式偏移原色，不是干净分离曲线。"
+        },
+        {
+          "index": 2,
+          "text": "Palette 限制美术色相；Split Toning 为色调曲线上色。"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orange\n适度使用现代影棚色彩反差。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n城市就是照明组。"
+        },
+        {
+          "index": 5,
+          "text": "Bleach Bypass\n战争、犯罪或没有怜悯的世界。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Teal and Orange"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Bleach Bypass"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《亡命驾驶》常让夜景高光与阴影处于不同色相家族；《银翼杀手 2049》让太阳、烟雾和室内色占据曲线不同部分。"
+        },
+        {
+          "index": 1,
+          "text": "借用双色曲线，而非复制汽车静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是只想得到青橙，或把布景内混合灯称作 Split Tone；中性调色下的彩色霓虹是信号。"
+        },
+        {
+          "index": 1,
+          "text": "明确高光色和阴影色，在曲线上应用并保持一致。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Split Toning 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "为高光和阴影分配不同色相的调色，色对可任意，不限于青橙。"
+        },
+        {
+          "index": 2,
+          "text": "Split Toning 与 Teal and Orange 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Teal-Orange 是通常保护肤色的一种互补分离；Split Toning 还可使用金青、品红绿或钢色琥珀。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Split Toning？"
+        },
+        {
+          "index": 5,
+          "text": "高光与阴影应遵循不同色相时；实用灯已讲述色彩故事或只需整体单色覆盖时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Split Toning 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Split-toned grade on [Subject], highlights one hue, shadows another, a two-color world. 指定两色，不默认青橙，也不要将布景霓虹当调色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Split Toning 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 5,
+      "alt": "Split Toning"
+    }
+  ]
+}

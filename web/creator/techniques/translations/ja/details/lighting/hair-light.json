@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/hair-light",
+  "sourceHtmlSha256": "11b440944b622808b4f988517247168049823c7de7662e4d70c74948bd1fcd22",
+  "description": "Hair Lightは被写体の上後方に置く小さな光源で、髪の上部だけを縁のように照らし、質感を背景から分離します。顔は主光か冷たい影のまま保ちます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "黒い髪、黒い服、黒いセットでは、髪の光がなければ頭が背景に溶けます。これは分離のための光であり、顔全体の美顔照明ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "スタジオの肖像や古典的な接写では、お団子、ウェーブ、濡れた頭髪に反射する縁を作ります。帽子のつばが主役の場合、光らせたくない頭皮、肩まで包む完全な後方光が必要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "ランプが頬の高さに下がればKickerになります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小さなランプを上後方、主光と少し反対側に置き、スヌートや遮光で髪と必要なら肩の上部だけに当てます。髪の一本一本を光らせるため主光より硬いことが多いです。"
+        },
+        {
+          "index": 1,
+          "text": "顔より少し暖かい色、または主光と同じ色を使い、目には当てません。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]の上後方の小さなランプで髪の上部だけに縁光を作り、顔は冷たい影に保つ。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗い室内の黒髪など、髪が背景へ溶けるときに使います。額や鼻を照らす天井光としては使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Backlightは髪だけでなく肩やベール状の光も含みます。Rim Lightは輪郭全体をなぞります。"
+        },
+        {
+          "index": 1,
+          "text": "Kickerは頭頂ではなく顎に当てます。Three-Point Lightingでは後方光としてHair Lightを使うことがあります。"
+        },
+        {
+          "index": 2,
+          "text": "Glamに髪の縁光を含めることはありますが、Glamは正面の美顔照明全体です。"
+        },
+        {
+          "index": 3,
+          "text": "Backlight\n暗い世界から暗い人物を分離します。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        },
+        {
+          "index": 5,
+          "text": "Key Light\n世界の主な光の方向を決めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Backlight"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Key Light"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『紳士は金髪がお好き』の人物撮影や『めまい』の設計された髪の輪郭など、古典的な接写では小さな上後方光を髪に当てます。顔は主光に任せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは全体を照らすBacklightや光の輪です。頭全体を囲む発光、または上から照らされた額が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "スヌートで髪だけを照らし、顔は主光に任せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるHair Lightとは？"
+        },
+        {
+          "index": 1,
+          "text": "上後方の小さなランプで髪の質感に縁光を作り、顔を照らし直さず暗い背景から髪を分離する方法です。"
+        },
+        {
+          "index": 2,
+          "text": "Hair LightとBacklightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Hair Lightは頭頂に限定した後方光です。Backlightは肩や空気を含む後方の輪郭全体を照らすこともあります。"
+        },
+        {
+          "index": 4,
+          "text": "Hair Lightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "黒髪や暗い髪がセットに溶けるときです。帽子、光らせたくない頭皮、全身の後方の縁が必要な場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でHair Lightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "上後方に小さなランプを置き、髪の上部だけを照らし、顔は主光か冷たい影のままと指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Hair Lightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Backlight"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Key Light"
+    },
+    {
+      "index": 5,
+      "alt": "Hair Light"
+    }
+  ]
+}

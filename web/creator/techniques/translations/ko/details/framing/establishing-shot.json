@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/establishing-shot",
+  "sourceHtmlSha256": "bc1a715ef966a03d11a7fd53cb9ea203387ea1463bf9ce085c199fb380e5efe3",
+  "description": "에스태블리싱 샷은 장소, 공간 배치, 시간대 또는 사회적 맥락을 처음 소개하거나 다시 알려 준다. 화면 크기인 와이드나 익스트림 롱과 같은 뜻이 아니라 편집 순서에서 수행하는 역할이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "본격적인 촬영 화면이 시작되기 전이나 장면의 위치가 흐려졌을 때 관객에게 언제 어디인지 알려 준다. 건물, 거리, 시간, 날씨 또는 장소의 사회적 계층을 드러낸다."
+        },
+        {
+          "index": 1,
+          "text": "이후 다시 소개하는 화면은 장면이 이동한 뒤 같은 공간을 상기시킨다. 행동 전체의 뼈대가 필요하다면 Master Shot이다."
+        },
+        {
+          "index": 2,
+          "text": "빈 엽서 같은 장식으로 쓰지 않는다. 모든 빈 방이 필로 샷은 아니며 위치와 지속 시간이 역할을 만든다."
+        },
+        {
+          "index": 3,
+          "text": "시계, 표지판이나 문도 장소와 시간을 소개할 수 있다. 다음 컷과 연결되지 않는 거대한 풍경은 그렇지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "누가 어느 문에 닿을 수 있는지, 도시가 어느 방향인지, 빛이 어떠한지 공간 관계를 알려 주는 시점을 고른다. 흔히 Wide Shot이나 Extreme Long Shot이지만 건물 정면, 항공 화면 또는 사람이 없는 짧은 구간일 수도 있다."
+        },
+        {
+          "index": 1,
+          "text": "시간대를 읽을 수 있을 만큼 유지한다. 정지 이미지를 위한 프롬프트라도 편집할 때의 주변 소리를 고려한다."
+        },
+        {
+          "index": 2,
+          "text": "본격적인 화면이 시작되기 전에 [Subject]와 장소를 함께 보여 주고 시간대와 공간 관계를 밝히는 와이드 에스태블리싱을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "블루아워의 호텔, 아침 스모그 속 법원 또는 시간 점프 뒤 재소개처럼 장면을 열고 언제 어디인지 알려 줄 때 사용한다. 공간이 바뀌지 않았는데 매번 삽입하거나 전체 행동을 담는 마스터와 혼동하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Master Shot은 장면의 극적 행동과 동선을 담는다. Establishing Shot은 장소와 시간을 밝히며 논쟁을 포함할 필요는 없다."
+        },
+        {
+          "index": 1,
+          "text": "Extreme Long Shot은 이 역할에 자주 쓰이는 화면 크기다. Wide Shot은 장면 내부의 장소 중심 구도로 자동으로 에스태블리싱이 되지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "Long Shot은 인물을 풍경 속에 놓으며 장소를 처음 소개하는 화면일 수도 아닐 수도 있다."
+        },
+        {
+          "index": 3,
+          "text": "Extreme Long Shot\n규모 자체가 감정이다."
+        },
+        {
+          "index": 4,
+          "text": "Master Shot\n장면 전체를 확보한다. 나중에 더 가까이 갈 수 있다."
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Master Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blade Runner는 시대와 사회 질서를 이미 드러내는 도시로 시작한다. The Shining은 실내로 들어가기 전 Overlook에 접근하며 공간을 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "Tokyo Story와 Late Spring은 빈 방과 거리로 인물 사이에도 세계가 이어짐을 보여 준다. Peking Opera Blues는 파티를 넓은 화면으로 다시 소개한다."
+        },
+        {
+          "index": 2,
+          "text": "구체적인 화면보다 언제와 어디를 알려 주는 방식을 참고한다."
+        },
+        {
+          "index": 3,
+          "text": "Tokyo Story 1953\n빈 방, 거리와 산업 풍경이 가족 이야기를 구분한다."
+        },
+        {
+          "index": 4,
+          "text": "Late Spring 1949\n정물과 방의 이미지가 인간의 대화를 끊거나 그 뒤에도 남는다."
+        },
+        {
+          "index": 5,
+          "text": "Peking Opera Blues 1986\n도입부 파티를 넓은 화면으로 소개하고 다시 보여 준다."
+        },
+        {
+          "index": 6,
+          "text": "12 Angry Men 1957\n넓은 방 화면으로 바뀌는 배심원 배치를 보여 준다."
+        },
+        {
+          "index": 7,
+          "text": "Black Narcissus 1947\n히말라야 수도원과 아찔한 절벽 환경."
+        },
+        {
+          "index": 8,
+          "text": "Star Wars 1977\n실제 세트 너머로 넓어지는 격납고와 우주정거장 환경."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "행동의 뼈대인 Master Shot이나 다음 컷과 관계없는 예쁜 Extreme Long Shot으로 잘못 표현될 수 있다. 풍경 엽서이거나 전체 장면이 이미 진행되는 와이드를 장소 소개라고 부르는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "언제 어디인지 답하도록 한 뒤 본격적인 화면으로 들어간다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Establishing Shot이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "장소, 공간, 시간 또는 사회적 맥락을 처음 소개하거나 다시 알려 주는 편집상의 역할입니다. 흔히 넓지만 표지판, 시계나 건물도 같은 역할을 할 수 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Establishing Shot과 Master Shot의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Establishing은 언제 어디인지 알려 줍니다. Master는 누가 어디로 움직이고 누구에게 닿을 수 있는지 장면 전체의 행동을 담습니다."
+        },
+        {
+          "index": 4,
+          "text": "Establishing Shot은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "장면을 열거나 시간·장소가 바뀐 뒤 다시 위치를 알려 줄 때 사용합니다. 매번 장식으로 삽입하거나 행동 전체를 담아야 할 마스터와 혼동하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Establishing Shot을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]와 장소를 함께 보여 주는 와이드 에스태블리싱, 시간대와 공간 관계를 지정하세요. 인물뿐 아니라 장소를 명시하고 다음 화면과 공간이 맞도록 합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Establishing Shot 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Master Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Establishing Shot"
+    }
+  ]
+}

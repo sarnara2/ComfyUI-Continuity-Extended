@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/slow-motion",
+  "sourceHtmlSha256": "d19d3766fb98323b0e4c4c07173a12a2cbb02522ec981bfb0ced5109531dc8d7",
+  "description": "通常より高いフレームレートで撮影するなどして、実際の出来事より長い時間をかけて再生する技法です。布、粒子、衝撃の細部が見えるようになります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "落下、決断の視線、衝撃の動きなど、一秒の中に場面がある場合に時間を伸ばします。不安、悲しみ、観察を強められます。"
+        },
+        {
+          "index": 1,
+          "text": "音も重要です。引き伸ばした現場音は世界を重くします。"
+        },
+        {
+          "index": 2,
+          "text": "遅い映像に実時間の音を重ねると記憶や嘘のように感じられます。速度や喜劇のタイミング、凍った姿勢の周回が必要な場合には不向きです。"
+        },
+        {
+          "index": 3,
+          "text": "ほぼ停止した身体をカメラが回るならBullet Time、フレームを反復してにじませるならStep Printingです。"
+        },
+        {
+          "index": 4,
+          "text": "すべての打撃を遅くすると速度の意味が失われます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "再生より高いフレームレートで撮り、シャッターを計画します。短い露光には多くの光が必要です。"
+        },
+        {
+          "index": 1,
+          "text": "重力、接触、身体の連続性を保ちます。生成映像では補間の崩れでなく実際の中間動作を求めます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: Slow motion of [Subject] at 120 to 240 fps playback, dust hanging, fabric delayed, continuous gravity."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手からグラスが離れる瞬間など通常速度では見えない決定的な動作に。戦い全体の既定の表現にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一定のSlow Motionはショット内で速度が変わり戻るSpeed Rampや、フレームを反復するStep Printingとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "Bullet Timeはほぼ停止した動作の周囲を視点が移動し、Freeze Frameは画像を止めます。"
+        },
+        {
+          "index": 2,
+          "text": "Fast MotionとTime-Lapseは時間を短縮します。"
+        },
+        {
+          "index": 3,
+          "text": "Speed Ramp\n一瞬を強調し速度を戻す。"
+        },
+        {
+          "index": 4,
+          "text": "Step Printing\n通常の速度で動けない感覚。"
+        },
+        {
+          "index": 5,
+          "text": "Fast Motion\n実時間では収まらない動き。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Speed Ramp"
+        },
+        {
+          "index": 2,
+          "alt": "Step Printing"
+        },
+        {
+          "index": 4,
+          "alt": "Fast Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Seven Samuraiは落下を引き伸ばし、The Wild Bunchは銃撃を複数の遅い視点で長く見せます。"
+        },
+        {
+          "index": 1,
+          "text": "The Matrixの周回はBullet Time、In the Mood for LoveはStep Printingに近い例です。"
+        },
+        {
+          "index": 2,
+          "text": "Seven Samurai 1954\n誘拐犯の落下を遅く見せる。"
+        },
+        {
+          "index": 3,
+          "text": "The Wild Bunch 1969\n暴力を異なる遅い視点で引き伸ばす。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Seven Samurai 1954"
+        },
+        {
+          "index": 1,
+          "alt": "The Wild Bunch 1969"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bullet Timeや静止とは異なります。身体が止まりカメラだけが回る、動きの新しいフレームがない場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "人物の動作、身体、重力の連続性を保ち、高フレームレートによる遅い再生を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSlow Motionとは？"
+        },
+        {
+          "index": 1,
+          "text": "高フレームレート撮影や速度変更によって出来事を実際より長く再生し、細かい動きを見せる技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Bullet Timeとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motionは人物の動きを引き伸ばし、Bullet Timeは動作をほぼ止めて視点を移動します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "落下、視線、衝撃など細部や感情に時間が必要な瞬間に使います。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "高フレームレートによる遅い再生、遅れる布、漂う粒子、身体と重力の連続性を指定し、静止した人物の周回を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "スローモーションの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Speed Ramp"
+    },
+    {
+      "index": 5,
+      "alt": "Step Printing"
+    },
+    {
+      "index": 7,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Seven Samurai 1954"
+    },
+    {
+      "index": 10,
+      "alt": "The Wild Bunch 1969"
+    },
+    {
+      "index": 11,
+      "alt": "Slow Motion"
+    }
+  ]
+}

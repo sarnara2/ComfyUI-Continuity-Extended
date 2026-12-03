@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/buckle-up",
+  "sourceHtmlSha256": "190d2dc585eabe2a7c7df583d446d00e717153b24724501def5599debdc6c097",
+  "description": "Buckle Up 将摄影机固定在载有主体的车厢内，让车辆成为三脚架；车内清晰，窗外因速度掠过。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "汽车就是三脚架，观众是乘客。"
+        },
+        {
+          "index": 1,
+          "text": "适合高速对话、逃亡约会或车内追逐：车厢是布景，道路像天气；不在座位中便更像产品片。"
+        },
+        {
+          "index": 2,
+          "text": "高速行驶时窗外仍完全清晰会像停车；Car Grip 在车外金属上，此处与人物同处车厢。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定在仪表台、乘客支架或车内横杆，使用足以容纳脸和窗户的广角。"
+        },
+        {
+          "index": 1,
+          "text": "车内清晰，外部因速度拖影；引擎震动可选。"
+        },
+        {
+          "index": 2,
+          "text": "不做环绕。提示词：Buckle-up camera with [Subject] in a vehicle, the lens strapped to the cabin, acceleration as the grammar, road rushing past."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合高速车内追逐、夜间驾驶或行驶中的对话；停车对话不适合，除非静止是笑点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Car Grip 固定在引擎盖或车门，车身在近景；Road Rush 以低位沥青道路为主体。"
+        },
+        {
+          "index": 1,
+          "text": "Locked-On 是绑定移动物体的广义概念；Buckle Up 特指车厢。"
+        },
+        {
+          "index": 2,
+          "text": "Car Grip\n把摄影机固定在机器上。"
+        },
+        {
+          "index": 3,
+          "text": "Road Rush\n道路是主体。"
+        },
+        {
+          "index": 4,
+          "text": "Locked-On\n移动世界中的一个稳定点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Car Grip"
+        },
+        {
+          "index": 2,
+          "alt": "Road Rush"
+        },
+        {
+          "index": 4,
+          "alt": "Locked-On"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《极盗车神》将车内固定镜头编排成音乐语法；《亡命驾驶》保持脸清晰，让夜间窗外拖影。"
+        },
+        {
+          "index": 1,
+          "text": "静帧应有窗外速度感或无可读文字的仪表盘。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是漂亮车外产品照：观众不在座位上，或高速窗外完全清晰。"
+        },
+        {
+          "index": 1,
+          "text": "固定镜头在车内，脸部清晰，窗外掠过。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Buckle Up 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机与人物一起固定在车厢，车是三脚架，世界在窗外掠过。"
+        },
+        {
+          "index": 2,
+          "text": "Buckle Up 与 Car Grip 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Car Grip 固定车外车身；Buckle Up 在车内与乘员共处，内部清晰而窗外有速度感。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Buckle Up？"
+        },
+        {
+          "index": 5,
+          "text": "高速车厢场景时；停车汽车产品照不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Buckle Up 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定车厢锁定及窗外拖影。例如：Buckle-up camera with [Subject] in a vehicle, the lens strapped to the cabin, acceleration as the grammar, road rushing past."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Buckle Up 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Car Grip"
+    },
+    {
+      "index": 5,
+      "alt": "Road Rush"
+    },
+    {
+      "index": 7,
+      "alt": "Locked-On"
+    },
+    {
+      "index": 9,
+      "alt": "Buckle Up"
+    }
+  ]
+}

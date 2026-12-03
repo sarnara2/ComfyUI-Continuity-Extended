@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/mouth-in",
+  "sourceHtmlSha256": "73f0181d5dce5730cb45eda233369e144217711ce124df111d0ff57e4f30779e",
+  "description": "Mouth In 让摄影机进入说话或食欲的空间，直到嘴唇和牙齿成为布景，超越人物肖像，将口腔作为地景。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "说话或饥饿本身成为场景：说出的威胁、仿佛地点般的吻，或像建筑般的入口动作；嘴不再只是肖像细节。"
+        },
+        {
+          "index": 1,
+          "text": "Eating Zoom 是同样冲击力中偏喜剧、以食物为先的版本。除非影片已把口腔建立成空间，否则随机的血腥插镜并不属于此手法。"
+        },
+        {
+          "index": 2,
+          "text": "身体其余部分不要入镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "要求摄影机推入口腔，以嘴唇作为前景，内部作为终点，一次完成。"
+        },
+        {
+          "index": 1,
+          "text": "将牙齿像建筑一样布光；不要同时进行变焦点或甩镜。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Mouth-in move on [Subject], the camera entering speech or appetite, lips as landscape."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合表现食欲、说出的威胁或作为空间的吻；除非影片本身需要，否则避免无缘由的身体恐怖。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Eyes In 推向虹膜；Eating Zoom 是光学急速变焦，最终前景是食物与嘴的接触。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Up 可以是固定的嘴部特写；Mouth In 则移动到嘴唇和牙齿成为布景。"
+        },
+        {
+          "index": 2,
+          "text": "Eyes In\n思想藏在眼中，进入那里。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Close-Up\n让细节成为场景：眼睛、嘴或扳机。"
+        },
+        {
+          "index": 4,
+          "text": "Eating Zoom\n入口瞬间就是重点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Eyes In"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 4,
+          "alt": "Eating Zoom"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《厨师、大盗、他的太太和她的情人》将身体入口与食欲视作空间；《梦之安魂曲》将口部近景作为需求所在之处。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：嘴部作为地景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是张嘴的人物肖像：牙齿可见，但摄影机从未进入内部。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：结束于嘴唇之后，让牙齿成为建筑，不保留人物中近景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Mouth In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机进入嘴部，直到嘴唇和牙齿成为布景，把说话或食欲视作一个地点。"
+        },
+        {
+          "index": 2,
+          "text": "Mouth In 与 Eating Zoom 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Mouth In 把口腔作为地景进入；Eating Zoom 急速对准入口瞬间，以食物或餐具作为最近前景。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Mouth In？"
+        },
+        {
+          "index": 5,
+          "text": "当说话、饥饿或吻需要呈现为空间时使用，不要作为随机惊吓插镜。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Mouth In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明推近并结束于嘴唇之后。例如：Mouth-in move on [Subject], the camera entering speech or appetite, lips as landscape."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Mouth In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Eyes In"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Eating Zoom"
+    },
+    {
+      "index": 9,
+      "alt": "Mouth In"
+    }
+  ]
+}

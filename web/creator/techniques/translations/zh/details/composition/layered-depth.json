@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/layered-depth",
+  "sourceHtmlSha256": "3f1e63d5abb4964a40d0bde03198ebdd92e387ae640e48d4fa28939f2f7bcd6b",
+  "description": "Layered Depth 在一幅画面的至少两个距离安排重要动作，常用前景、中景和背景；空间调度与多少区域清晰的 Deep Focus 是独立选择。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "社会关系同时可见：近室内成人决定男孩未来，远处窗外男孩玩耍。"
+        },
+        {
+          "index": 1,
+          "text": "电话亭和钢琴分开酒吧，哪一层仍能行动决定空间归属。"
+        },
+        {
+          "index": 2,
+          "text": "只有一层有故事时不适合；三层漂亮壁纸不是纵深调度。"
+        },
+        {
+          "index": 3,
+          "text": "无法想象从近物走到远门时，图示更像拼贴；并非每个深景都须均匀清晰。"
+        },
+        {
+          "index": 4,
+          "text": "可同时安排两种动作并在其间拉焦，排列本身是构图。"
+        },
+        {
+          "index": 5,
+          "text": "光圈则是光学选择。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将有意义的人或物放在不同平面，留可辨间隔并保持视线和入口通畅。"
+        },
+        {
+          "index": 1,
+          "text": "需要自然深空间可用较广镜头及更多距离；多个平面须清晰时收光圈并加光。"
+        },
+        {
+          "index": 2,
+          "text": "Split Diopter 是不同技巧。提示词：Three-plane composition around [Subject], foreground, mid, and deep background all carrying information, deep staging."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "交易与孩子、舞蹈与电话、守卫与囚徒等关系须同镜存在时使用；不要把三层杂物当调度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Deep Focus 是小光圈、足够光线或数字模拟产生的光学结果；Layered Depth 可使用选择性焦点。"
+        },
+        {
+          "index": 1,
+          "text": "Foreground Interest 只保证近层；Layered Depth 还要求远层有作用。"
+        },
+        {
+          "index": 2,
+          "text": "Tableau 可深可平，强调固定排列；One-Point Perspective 可把可行走空间组织成隧道。"
+        },
+        {
+          "index": 3,
+          "text": "Deep Focus\n让观众在整个房间寻找故事。"
+        },
+        {
+          "index": 4,
+          "text": "Foreground Interest\n在观众和主体之间放入空气与障碍。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Deep Focus"
+        },
+        {
+          "index": 2,
+          "alt": "Foreground Interest"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《公民凯恩》让成人在室内安排未来，男孩在窗外玩耍；《黄金时代》以钢琴区和电话亭分配酒吧中的注意力。"
+        },
+        {
+          "index": 1,
+          "text": "《同流者》将法西斯建筑变成可行走的深层政治；借用调度而非焦点预设。"
+        },
+        {
+          "index": 2,
+          "text": "《公民凯恩》（1941）\n成人安排凯恩未来，男孩在窗外玩耍。"
+        },
+        {
+          "index": 3,
+          "text": "《黄金时代》（1946）\n酒吧场景将注意力分配给钢琴区与电话亭。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Citizen Kane 1941"
+        },
+        {
+          "index": 1,
+          "alt": "The Best Years of Our Lives 1946"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是深焦壁纸：所有东西清晰但只有一个动作。"
+        },
+        {
+          "index": 1,
+          "text": "在另一平面安排第二故事，或承认只需单层肖像并简化。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Layered Depth 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "重要动作在同一构图的不同距离发生，前、中、背景可共同携带信息；不要求每层都清晰。"
+        },
+        {
+          "index": 2,
+          "text": "Layered Depth 与 Deep Focus 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Layered Depth 是人物和物件的空间组织；Deep Focus 是清晰范围的光学选择，可在三层间拉焦或收光圈保持全部。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Layered Depth？"
+        },
+        {
+          "index": 5,
+          "text": "两个以上关系需无剪辑同时可见时；只有一个平面有任务，漂亮退后墙面不够。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Layered Depth 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Three-plane composition around [Subject], foreground, mid, and deep background all carrying information, deep staging. 指定各层动作及焦点处理。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Layered Depth 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Deep Focus"
+    },
+    {
+      "index": 5,
+      "alt": "Foreground Interest"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "Citizen Kane 1941"
+    },
+    {
+      "index": 8,
+      "alt": "The Best Years of Our Lives 1946"
+    },
+    {
+      "index": 9,
+      "alt": "Layered Depth"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/duplication",
+  "sourceHtmlSha256": "af981927227f97171c2ac542d39c5f8198c93a6c8ed6f13f310e5768f0d306ff",
+  "description": "同じ俳優を一つの画面に複数の実体として登場させる効果です。通常はマットやモーションコントロール、固定カメラの合成を使い、半透明の二重露光とは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人の人物の二つの演技が台所を共有します。"
+        },
+        {
+          "index": 1,
+          "text": "言い争い、視線を交わし、同じ椅子を共有できません。接触影、視線、受け渡す物の整合が難しい部分です。"
+        },
+        {
+          "index": 2,
+          "text": "似た二人だけではこの効果とは限りません。双子、作家と兄弟、自分自身との出会いなど同一性を空間で分ける場合に使います。"
+        },
+        {
+          "index": 3,
+          "text": "遭遇は物理的に自然に見せます。幽霊ならDouble Exposure、境界を見せる二画面ならSplit Screen、身体が変形するならMorphです。"
+        },
+        {
+          "index": 4,
+          "text": "奥行きで互いを遮れなければ別の効果です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを固定するかモーションコントロールで動きを再現し、人物のいない背景も撮ります。"
+        },
+        {
+          "index": 1,
+          "text": "光を合わせて各演技を撮り、離れている場合は分割マット、重なる場合は追跡マスクを使います。"
+        },
+        {
+          "index": 2,
+          "text": "接触や物の受け渡しは別撮りなどで計画します。プロンプト: the same figure twice in one frame, solid bodies, matched lighting, not a ghost overlay, not a visible split line unless you want split-screen."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人の女性の二つの姿を台所のテーブルの両側に置き、姿勢と服を変えて影を共有します。半透明に重ねたり中央に継ぎ目を残したりしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Exposureは画像の加算的な重なりで、二つの実体ではなく幽霊状です。"
+        },
+        {
+          "index": 1,
+          "text": "Split Screenは境界の見える二画面です。継ぎ目を隠せば自然なDuplicationになります。"
+        },
+        {
+          "index": 2,
+          "text": "Morphは一つの形を別の形へ変え、Duplicationは両方を保ちます。"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposure\n二つの時間や自己を一画面に重ねる。"
+        },
+        {
+          "index": 4,
+          "text": "Split Screen\n二つの部屋、一つの瞬間。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 1,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Parent Trapは一人の俳優を双子として同じ構図に置きます。AdaptationはCharlieとDonaldを同じ場面に登場させます。"
+        },
+        {
+          "index": 1,
+          "text": "Enemyは同じ人物との出会いを描き、The Social NetworkはWinklevoss兄弟に同様の撮影技術を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "半透明の二重露光、目立つ分割線、別人のそっくりさんとは異なります。継ぎ目、粒や照明の不一致、浮く手が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "固定または制御した映像、同じ顔、共有する影、計画した遮蔽を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDuplicationとは？"
+        },
+        {
+          "index": 1,
+          "text": "同じ俳優を一つのショットに複数の実体として登場させる効果です。通常はマットやモーションコントロールを使います。"
+        },
+        {
+          "index": 2,
+          "text": "Double Exposureとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposureは画像を透けて重ね、Duplicationはそれぞれが互いを遮り、座り、影を作る実体として合成します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "一人の人物が身体を持つ別の自分と出会う場合に。記憶の幽霊や顔の変形には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "同じ顔を二つ、異なる姿勢、一致する照明と接触影、固定カメラを指定し、半透明や継ぎ目を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "人物の複製の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 4,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Duplication"
+    }
+  ]
+}

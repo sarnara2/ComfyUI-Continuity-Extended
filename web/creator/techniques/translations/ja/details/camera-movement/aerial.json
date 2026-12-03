@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/aerial",
+  "sourceHtmlSha256": "fc2250c56472be3e0113b515663f1e2d578a9a9c04ac7cad97ab1f9a30c720d4",
+  "description": "Aerialは高く飛ぶカメラから広い地域を見て、人物を大地や街の中の小さな存在にし、地形を地図のように見せます。ヘリ、ドローン、仮想経路を使い、高度と安定した地平が重要です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界を開きます。高く動く視点で小さな旅行者や車両と広い環境を結びます。"
+        },
+        {
+          "index": 1,
+          "text": "人物を追い越し、追い、または離れることで風景を背景画ではなく力にできます。顔を見せる場面には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "視線やささやきが主題なら地上へ降ります。目印が見つからない空撮は天候映像です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "安全なヘリ、ドローン、仮想経路を計画し、地平を安定させます。木、尾根、塔など前景を通過させ高度を示します。"
+        },
+        {
+          "index": 1,
+          "text": "見える被写体の目印を保ち、不自然な高度の飛躍を避けます。古いヘリ撮影をドローン撮影と呼びません。"
+        },
+        {
+          "index": 2,
+          "text": "例: Aerial of [Subject] from a high flying camera, geography readable as a map, scale first, the figure small in land or city."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "山道の車、尾根の騎手、都市の格子など、場所を人物より大きく見せる場面に。地上の広角で地図が伝わる場合に標準の導入として使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aerial Pullbackは地形が主役になるまで後退し、Aerial Push Inは空から対象へ下降または接近します。"
+        },
+        {
+          "index": 1,
+          "text": "FPV Droneは隙間を通る主観的なミサイル。Aerialはトンネルではなく地図です。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback\n章を閉じ地形を主役にします。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Push In\nシステムから一人を選び出します。"
+        },
+        {
+          "index": 4,
+          "text": "FPV Drone\n不可能な接近と速度。クレーンではなくレンズ付きのミサイル。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Push In"
+        },
+        {
+          "index": 4,
+          "alt": "FPV Drone"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『シャイニング』の冒頭は山道の車を空から追い、『007 スカイフォール』は広大な風景と移動を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "『アラビアのロレンス』や『ボーダーライン』は砂漠や国境を背景ではなく作用する地形として扱います。"
+        },
+        {
+          "index": 2,
+          "text": "The Shining 1980\n山道の車を空から追う冒頭。"
+        },
+        {
+          "index": 3,
+          "text": "Skyfall 2012\n風景と移動の大規模な眺め。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 1,
+          "alt": "Skyfall 2012"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "窓を通り抜けるFPVとの混同。建物内に入り地平が回転するのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "高い位置を保ち、人物や車両を小さな目印として残し、地形を地図として見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のAerialとは？"
+        },
+        {
+          "index": 1,
+          "text": "高く飛ぶカメラで広い地域を見て、地形を地図として読みやすくし、人物や車両を小さく置くショットです。"
+        },
+        {
+          "index": 2,
+          "text": "AerialとFPV Droneの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Aerialは大地や街の高い地図。FPVは空間を低く通り抜ける操縦飛行で、測量よりレンズ付きのミサイルに近い動きです。"
+        },
+        {
+          "index": 4,
+          "text": "Aerialを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "世界を開く、人物を地形と比較する場面に。顔や室内には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "高く飛ぶカメラ、安定した地平、読める風景の中の小さな人物を指定。例: Aerial of [Subject] from a high flying camera, geography readable as a map, scale first."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "空撮の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Push In"
+    },
+    {
+      "index": 7,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 9,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 10,
+      "alt": "Skyfall 2012"
+    },
+    {
+      "index": 11,
+      "alt": "空撮"
+    }
+  ]
+}

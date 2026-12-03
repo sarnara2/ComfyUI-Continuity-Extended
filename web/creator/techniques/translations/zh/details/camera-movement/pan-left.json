@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/pan-left",
+  "sourceHtmlSha256": "54f4c8cddbfe2e48fe81c6518fabca41b20dcb4904ce865d47546a61bfb89350",
+  "description": "Pan Left 将摄影机固定在三脚架或云台上，绕垂直轴向左水平旋转；支撑不移动，只有镜头方向变化。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用一次目光连接同一空间的两个事实，例如骑手和门口，或说话者与不愿面对的人。"
+        },
+        {
+          "index": 1,
+          "text": "三脚架不动，观众始终处于同一机位，只需转头；若必须带真实视差经过柱子，或需要甩动模糊，则不适合。"
+        },
+        {
+          "index": 2,
+          "text": "前景不需滑动时摇摄足够；需要滑动则横移。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用液压云台，调平水平线，只作水平旋转。"
+        },
+        {
+          "index": 1,
+          "text": "起点与终点都应有完整构图，缓慢启停；镜头节点保持在三脚架上方，机身不移动。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：slow pan left from a locked tripod, rotation on the vertical axis, level horizon, new architecture to the left."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合不移动支撑地连接同一空间中的两件事，例如人物望向左方后镜头找到其所见。"
+        },
+        {
+          "index": 1,
+          "text": "若切镜或跟拍更清楚，不必绕完整个房间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Left 平移机身并产生层次错动；Pan Right 是反方向的相同旋转。"
+        },
+        {
+          "index": 1,
+          "text": "Whip Pan 在该轴上超过模糊阈值，常用于转场；Tilt Up 绕水平轴旋转。"
+        },
+        {
+          "index": 2,
+          "text": "Pan Right\n反方向，停在叙事节拍上。"
+        },
+        {
+          "index": 3,
+          "text": "Whip Pan\n转场、笑点或注意力突变。"
+        },
+        {
+          "index": 4,
+          "text": "Tilt Up\n最后揭示高度、敬畏感或一张脸。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pan Right"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Tilt Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《搜索者》从固定位置转动视线连接骑手、土地与门口；《游戏规则》也是通过转头观看纵深空间的例子。"
+        },
+        {
+          "index": 1,
+          "text": "《周末》常与长连接镜头相提并论；借鉴前应确认具体段落是摇摄还是横移。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Dolly Left：摇摄没有近物视差，或意外加入了横向滑动。"
+        },
+        {
+          "index": 1,
+          "text": "固定三脚架、向左旋转、保持水平，并构图好起终点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Pan Left 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机在固定支撑上绕垂直轴向左旋转，改变镜头方向而不移动三脚架。"
+        },
+        {
+          "index": 2,
+          "text": "Pan Left 与 Dolly Left 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Left 在空间中横向移动；Pan Left 只旋转，固定机位的透视保持不变。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Pan Left？"
+        },
+        {
+          "index": 5,
+          "text": "两个信息处于同一空间、转移视线足以连接时；需要实际穿过纵深物体时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Pan Left 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 locked tripod, pan left, vertical-axis rotation only, level horizon, no body travel，并指定起始主体和左侧揭示内容。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Pan Left 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Pan Right"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Tilt Up"
+    },
+    {
+      "index": 9,
+      "alt": "Pan Left"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/profile",
+  "sourceHtmlSha256": "ecc6fd781e59f96f190ebefe41806b92300220ca0fa9c9a274ce4756ce585f32",
+  "description": "Profile 将摄影机置于头部侧面约 90 度，耳朵、下颌和鼻子形成清晰轮廓，视线指向画外；是真侧面而非四分之三角度，也应保留活人的体积感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "转动头部直到远侧眼睛消失，留下轮廓、神秘感以及不朝向观众的视线。"
+        },
+        {
+          "index": 1,
+          "text": "雕像、浮雕或不愿让镜头看到另一只眼的权力人物：侧面有所保留，鼻子成为背景上的线条，嘴也可能被隐藏。"
+        },
+        {
+          "index": 2,
+          "text": "不适合大多数对话；两只眼睛往往帮助观众读出谎言。"
+        },
+        {
+          "index": 3,
+          "text": "需要魅力、痛苦或清晰倾听时用 Three-Quarter Angle；人物看向镜头则是 Fourth Wall。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "绕主体移动，直到摄影机与头部中轴面垂直；除非有意表现等级，否则保持 Eye Level。"
+        },
+        {
+          "index": 1,
+          "text": "掠射光可让鼻子和眉骨与背景分离，也可让面孔沉入剪影；在鼻子指向的方向留视线空间。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：true profile, camera at 90 degrees to the head, one ear, nose as architecture, looking offscreen."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合雕像感、秘密或强调鼻部轮廓，例如坐着的权力人物侧面朝向画外请求者，可见一只耳朵和雪茄。"
+        },
+        {
+          "index": 1,
+          "text": "不要作为双人争吵的默认覆盖，否则会失去眼神。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Three-Quarter Angle 将脸转约 45 度，两只眼睛仍可见，远侧脸颊后退。Eye Level 是高度而非朝向；侧面常同时为视平和 90 度转向。"
+        },
+        {
+          "index": 1,
+          "text": "Point of View 是人物看到的画面，而不是头部侧面；Fourth Wall 让眼睛看向观众，与侧面看向画外相反。"
+        },
+        {
+          "index": 2,
+          "text": "Three-Quarter Angle\n最容易修饰人物的叙事肖像。"
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n坦率中立的基本视角。没有意图时，不要俯拍或仰拍。"
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n表现脆弱、监视感或房间布局。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Three-Quarter Angle"
+        },
+        {
+          "index": 1,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 2,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《巴里·林登》使用绘画般侧面，让宫廷面孔像盘中肖像而不变成卡通；《教父》常让维托侧坐桌前望向请求者，而非观众。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴 90 度头部、画外视线和活人的面孔，不要拍成剪纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Three-Quarter Angle，远侧眼睛重新露出，脸颊仍朝向观众。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：旋转直到远侧眼睛消失，鼻子超出脸颊轮廓；也避免头部没有体积、像纸剪影。"
+        },
+        {
+          "index": 2,
+          "text": "要求活人的头部、皮肤和一只耳朵。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Profile 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机与头部成 90 度，看到一只耳朵、鼻子的侧面和画外视线，远侧眼睛被隐藏。"
+        },
+        {
+          "index": 2,
+          "text": "Profile 与 Three-Quarter Angle 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Profile 是真侧面：一只耳朵、远侧眼睛消失；Three-Quarter Angle 约转 45 度，仍可看见双眼，远侧脸颊后退。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Profile？"
+        },
+        {
+          "index": 5,
+          "text": "适合隐藏、正式感或属于画外的视线；台词需要两眼表达时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Profile 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：True profile of [Subject], camera at 90 degrees to the head, one ear, nose as architecture, looking offscreen, far eye hidden. 要求活人面孔而非压印肖像。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Profile 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Three-Quarter Angle"
+    },
+    {
+      "index": 2,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 3,
+      "alt": "High Angle"
+    },
+    {
+      "index": 5,
+      "alt": "Profile"
+    }
+  ]
+}

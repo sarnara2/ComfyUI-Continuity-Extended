@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/cameo-lighting",
+  "sourceHtmlSha256": "936f2cfbcd0abe1ed47e9c8fa4e1b91686298a74c430b1cb78f831c8faae9519",
+  "description": "Cameo Lightingは明るく立体的な被写体を暗い環境や黒背景から分離し、人物を光だまりの中に残す照明です。人物は見せ、周囲のセットは隠します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界を消し人物を残します。舞台から映画への表現、尋問、コミック風の夜などで、建築を説明しない光だまりを使います。"
+        },
+        {
+          "index": 1,
+          "text": "観客には虚空から切り出された胸像や全身が見えます。場所の位置関係が物語上重要な場合や、雨、家具、街を画面に残したい場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "人物も立体感がなく背景が明るいなら逆のSilhouetteです。硬く見える円の境界が重要ならSpotlightが適しています。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "任意の人物照明パターンで被写体を照らし、黒い素材、距離、フラッグで環境光と反射を抑えます。背景はうっすら読める部屋ではなく黒にします。"
+        },
+        {
+          "index": 1,
+          "text": "光の硬さと色は自由で、分離が目的です。プロンプト例：[Subject]にCameo Lighting、黒い虚空の光だまりに人物を分離、演劇的な孤立、周囲の環境なし。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "告白、舞台の独白など、世界を消して人物を残したいときに使います。廊下の位置関係が必要な追跡には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Spotlightは集光器具による境界の硬い舞台の光だまりです。Cameoは分離という結果で、より柔らかい主光でも作れます。"
+        },
+        {
+          "index": 1,
+          "text": "Low-Keyは暗い部屋を残すこともできます。High-Keyは開放的な明るい画面です。"
+        },
+        {
+          "index": 2,
+          "text": "Epiphanyは思考に合わせて光が変化する手法です。Silhouetteは明るい背景に暗い人物を置きます。"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n謎、犯罪、道徳的な暗さを表します。"
+        },
+        {
+          "index": 4,
+          "text": "High-Key Lighting\n喜劇、天国、病院、甘い印象を表します。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "High-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『THE BATMAN－ザ・バットマン－』は環境を隠し人物を光だまりに分離します。『バードマン』の暗い舞台場面も人物を黒の中の形として扱います。"
+        },
+        {
+          "index": 1,
+          "text": "『エレファント・マン』も人物を孤立した光だまりに置きます。セットが見えないのは意図的です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは部屋がまだ見えるLow-KeyやSilhouetteです。暗闇に家具が見える、または明るい背景に照らされていない人物があることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "人物に露出を合わせ、背景を完全な黒へ落とします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるCameo Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "照らされ立体感のある被写体を、主に暗いまたは黒い環境から分離する照明です。世界を隠し人物を残します。"
+        },
+        {
+          "index": 2,
+          "text": "Cameo LightingとSpotlightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Cameoは虚空に人物を分離する結果です。Spotlightは境界の硬い円を作る器具で、Cameoを作る一つの方法です。"
+        },
+        {
+          "index": 4,
+          "text": "Cameo Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "人物だけが重要な空間であるときに使います。部屋、街路、天候を残す必要がある場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCameo Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "人物を黒い虚空の光だまりに分離、環境なし、顔の立体感を維持、と指定します。Silhouetteやうっすら読める部屋にはしません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cameo Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "High-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Cameo Lighting"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/magazine",
+  "sourceHtmlSha256": "de0a9fc2d661b9e8e0da6e38ef35d40830096a16bc97e5ccab22a9790d68238b",
+  "description": "Magazine 是设计感肖像：时尚布光、缩略图中仍清晰的服装，以及为不实际生成的刊头预留空间。重点是版面布局，虚构标题通常会生成乱码。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合登场、商品化身份和时尚：美颜主光、干净边缘，以及顶部或侧面的留白。Superstar 强调名望。"
+        },
+        {
+          "index": 1,
+          "text": "Magazine 强调封面的构图；战争画面不适合，除非有意模仿封面。"
+        },
+        {
+          "index": 2,
+          "text": "脏乱、偷拍闪光或填满边缘的画面不适合。如果留不出刊头空间，就只是漂亮肖像。"
+        },
+        {
+          "index": 3,
+          "text": "不要绘制文字。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视平机位，85 毫米镜头，固定拍摄。美颜主光、干净背景和设计好的留白。"
+        },
+        {
+          "index": 1,
+          "text": "服装在缩略图大小仍应清晰可辨，保留空间。"
+        },
+        {
+          "index": 2,
+          "text": "除非刻意降低时尚感，否则不要狗仔式闪光。提示词：Magazine cover of [Subject], masthead space, fashion lighting, a page that knows it will be sold."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合封面、商品化身份和时尚登场；不适合战争场景，也不要生成虚假标题。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Glam 强调布光；Superstar 强调被注视的名望。"
+        },
+        {
+          "index": 1,
+          "text": "Magazine 强调刊头空间和缩略图构图；2000s Paparazzi 则是相反的粗粝偷拍。"
+        },
+        {
+          "index": 2,
+          "text": "Glam\n突出面部美感。"
+        },
+        {
+          "index": 3,
+          "text": "Superstar\n人物在画面中已经出名。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Glam"
+        },
+        {
+          "index": 1,
+          "alt": "Superstar"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《穿普拉达的女王》展现封面制作与版面构图；时尚电影也常保留干净光线和留白。"
+        },
+        {
+          "index": 1,
+          "text": "静帧应像没有文字的封面；借鉴构图，不复制刊头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见问题是漂亮肖像没有留白、出现虚假标题，或只有 Superstar 名望感而没有布局；画面显得拥挤。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：预留刊头空间、干净主光、不生成文字。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Magazine 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "封面视觉配方：时尚布光、设计留白、缩小时仍清晰的服装；不实际生成刊头，画面本身就是版面。"
+        },
+        {
+          "index": 2,
+          "text": "Magazine 与 Superstar 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Superstar 表现灯光中的名望；Magazine 将名望转化为版面。如果无法预留标题空间，更接近 Superstar 或封面构图失败。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Magazine？"
+        },
+        {
+          "index": 5,
+          "text": "适合时尚、商品化身份和登场；不适合战争画面或无法预留刊头的构图。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Magazine 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "85 毫米镜头、美颜主光、留白，然后写：Magazine cover of [Subject], masthead space, fashion lighting, a page that knows it will be sold. 禁止文字。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Magazine 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Glam"
+    },
+    {
+      "index": 2,
+      "alt": "Superstar"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "Magazine"
+    }
+  ]
+}

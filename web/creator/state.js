@@ -1956,6 +1956,7 @@ function serializeRefined(refined) {
       // nothing" is the fact Revert needs most, and dropping it as falsy would
       // leave the rewrite's own prose behind on exactly that case.
       ...(refined.replaced ? { replaced: { ...refined.replaced } } : {}),
+      ...(refined.technique_source_prompt === true ? { technique_source_prompt: true } : {}),
       // Absent means on, so the common case adds nothing.
       ...(refined.enabled === false ? { enabled: false } : {}),
     },
@@ -5222,7 +5223,7 @@ export function normalizeCheckpoint(state, family = DEFAULT_VIDEO_FAMILY) {
  *  `compile.refined_body` — same field, same meaning for `enabled`. */
 export function refinedBody(state) {
   const refined = state?.refined;
-  if (!refined || refined.enabled === false) return "";
+  if (!refined || refined.enabled === false || refined.technique_source_prompt === true) return "";
   if (Array.isArray(refined.fields) && !refined.fields.includes("prompt")) return "";
   return (refined.body || "").trim();
 }

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/race-track",
+  "sourceHtmlSha256": "07ff32feb2649d1091717b71cb3f0eec8a6fbd4ba2751138488c2ad6f5e74bcd",
+  "description": "Race Trackは楕円、縁石の塗装、防護フェンス、観客席で人物や車両をサーキットの幾何学に固定します。速度は閉じた周回であり、普通の高速道路とは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "スポーツ、追跡、周回でだけ生きていると感じる人物に。周回が分かる広さや高さ、またはバックストレートの望遠圧縮でも塗装でサーキットと分かるようにします。Road Rushは舗装路の主観です。"
+        },
+        {
+          "index": 1,
+          "text": "こちらは速度の競技場。障壁のない一般道や読めるスポンサー文字には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "文字は崩れやすいため、サーキット特有の塗装を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "楕円が分かる高さか広さ。インフィールドから24mm、または直線を135mmで圧縮。塗装された縁石、防護フェンス、観客席。"
+        },
+        {
+          "index": 1,
+          "text": "陽炎か車の動き。読めるスポンサー文字は避けます。"
+        },
+        {
+          "index": 2,
+          "text": "例: Race-track world of [Subject], oval geometry, painted curbs, grandstands, speed as a closed loop."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "周回、スポーツでもある追跡、インフィールドに取り残された人物に。普通の高速道路には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Road Rushは舗装路を駆ける主観。Car Chasingは追跡の描写です。"
+        },
+        {
+          "index": 1,
+          "text": "Race Trackは楕円、塗装、観客席による閉じた周回という美術設計。サーキットが見えなければ一般道です。"
+        },
+        {
+          "index": 2,
+          "text": "Road Rush\n道路が主題です。"
+        },
+        {
+          "index": 3,
+          "text": "Car Chasing\n二台の機械による対立。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Road Rush"
+        },
+        {
+          "index": 2,
+          "alt": "Car Chasing"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『グラン・プリ』（1966）はサーキットを建築として扱い、『フォードvsフェラーリ』は人物と車を塗装と観客席の中に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "閉じた速度の周回という文法であり、コーナーをコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通の高速道路の車や読めるロゴ。楕円と塗装がないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "縁石、フェンス、観客席、閉じた周回を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のRace Trackとは？"
+        },
+        {
+          "index": 1,
+          "text": "サーキットの幾何学、塗装された縁石、観客席、閉じた周回による場所の表現。高速道路ではなく楕円がセットです。"
+        },
+        {
+          "index": 2,
+          "text": "Race TrackとRoad Rushの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Road Rushは舗装路の主観速度。Race Trackは楕円、塗装、観客席を持つ速度の競技場。周回が分からなければ道路や追跡です。"
+        },
+        {
+          "index": 4,
+          "text": "Race Trackを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "スポーツ、追跡、周回が世界になる場面に。普通の高速道路には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "楕円、縁石、観客席と Race-track world of [Subject], oval geometry, painted curbs, grandstands, speed as a closed loop. を指定。スポンサー文字は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "サーキットの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Road Rush"
+    },
+    {
+      "index": 5,
+      "alt": "Car Chasing"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "サーキット"
+    }
+  ]
+}

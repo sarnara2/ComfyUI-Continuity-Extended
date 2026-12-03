@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/neon-practical",
+  "sourceHtmlSha256": "df6fae26aabfec17a13fcd0456cf5a7ef0f621830ccb9b9e64349ed42a95ee25",
+  "description": "네온 프랙티컬은 보이는 네온이나 유사한 간판을 실제 주광 또는 강한 강조광으로 사용한다. 숨은 흰 조명 대신 자홍색, 청록색 등 간판의 색이 피사체를 비춘다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "밤거리, 호텔과 비 속에서 간판은 장식이 아니다. 젖은 바닥도 같은 색을 위로 반사한다."
+        },
+        {
+          "index": 1,
+          "text": "서로 다른 간판이 다른 색을 내므로 색이 섞이는 것은 자연스럽다. 가까운 관이 얼굴의 주광이 되고 다음 관은 키커가 된다."
+        },
+        {
+          "index": 2,
+          "text": "낮의 사무실이나 화면에 관이 없는 청록·주황 색보정에는 적합하지 않다. 네온이 배경에만 있고 흰 주광이 얼굴을 비추면 세트 장식일 뿐이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "노출에 기여할 만큼 가까이에 작동하는 관을 화면에 둔다. 길고 얇은 광원이므로 관을 따라서는 비교적 부드럽고 가로 방향은 강하며 눈과 젖은 옷에 선 모양 반사가 생긴다."
+        },
+        {
+          "index": 1,
+          "text": "자홍, 청록, 빨강과 초록처럼 가스나 색 필터의 색을 섞는다. 젖은 표면이 반사를 돕는다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]를 비추는 자홍·청록 간판의 실제 주광, 젖은 반사와 섞인 색을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "젖은 거리, 모텔 간판 또는 야시장처럼 도시가 조명 역할을 할 때 사용한다. 흰 주광과 네온 벽지만 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Practical Lighting은 상위 범주다. Motivated Lighting은 간판 색에 맞는 조명을 숨겨 둘 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Blue Hour는 따뜻하고 차가운 색과 네온이 함께할 수 있다. 차가운 파랑과 따뜻한 호박색은 보정일 수 있지만 네온은 실제 관이다."
+        },
+        {
+          "index": 2,
+          "text": "간판 둘이 서로 반대에서 비추면 Cross Lighting이 된다."
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\n세트의 광원이 얼굴을 비추게 한다."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        },
+        {
+          "index": 5,
+          "text": "Key Light\n빛이 어느 방향에서 오는지 결정한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Key Light"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blade Runner는 간판과 관을 실내와 거리의 주광으로 사용한다. Chungking Express는 홍콩 네온의 여러 색을 얼굴에 비춘다."
+        },
+        {
+          "index": 1,
+          "text": "Drive는 젖은 밤거리의 자홍·청록 간판을 실제 조명으로 사용한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "흰 주광과 네온 보케만 남을 수 있다. 색색의 원 앞에서 피부가 중립적인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "가장 가까운 관을 주광으로 사용해 얼굴에 섞인 색이 닿게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Neon Practicals란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "보이는 네온이나 유사한 간판을 피사체를 비추는 실제 광원으로 쓰는 방식입니다. 관의 색이 주광이나 강한 강조광이 되며 젖은 표면에 반사될 수 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Neon Practicals와 Practical Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Practical은 모든 보이는 설비를 포함합니다. Neon Practicals는 관이나 간판이 색과 노출을 제공하는 하위 범주입니다."
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "밤 도시의 얼굴을 간판 색으로 비춰야 할 때 사용합니다. 네온이 배경 장식뿐이라면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Neon Practicals를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "자홍·청록 간판을 실제 주광으로, 젖은 표면의 반사와 섞인 색을 지정하세요. 얼굴이 간판 색을 받고 숨은 흰 주광은 없게 합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Neon Practicals example"
+    },
+    {
+      "index": 1,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Key Light"
+    },
+    {
+      "index": 5,
+      "alt": "Neon Practicals"
+    }
+  ]
+}

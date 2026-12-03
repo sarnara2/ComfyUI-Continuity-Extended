@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/wide-shot",
+  "sourceHtmlSha256": "556efee82951383b6dfb7e0631711ecb41af80287111e988872c7b2f72cdfb55",
+  "description": "Wide Shotは被写体を周囲の環境と共に広く捉え、人物を小さめにして場所自体が意味を持つようにするショットです。人物をまだ孤立させず、空間を優先します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画の大きさには意味があります。誰が扉に届くか、道路がどこへ続くか、天候がどうかを示します。"
+        },
+        {
+          "index": 1,
+          "text": "人物は場所の規模を伝えますが、場所自体も物語ります。早く人物だけに寄りすぎると、場面の地図が失われます。"
+        },
+        {
+          "index": 2,
+          "text": "顔、ホルスター、頭から足までの衣装の肖像には向きません。人物が識別できない点になるExtreme Long Shotや、建物だけを先に示すEstablishing Shotとも異なります。"
+        },
+        {
+          "index": 3,
+          "text": "空間の位置関係を保ち、別の情報に近い画が必要になったらサイズを変えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "建築、道路、天候を十分に入れ、扉や経路が読めるようにします。人物がFull Bodyの肖像のように画面の高さを満たさないようにします。"
+        },
+        {
+          "index": 1,
+          "text": "部屋の24mmでも広場越しの長いレンズでも成立します。場所が意味を持つかどうかが重要です。プロンプト例：[Subject]のWide Shot、全環境を入れ、場所が語れる程度に人物を小さくする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "誰が扉に届くか、ホームがどこまで続くか、二つの集団がお互いを見られるかなど、まだ人物を孤立させたくないときに使います。全身のファッション写真や、場面の経路と無関係な空の絵葉書にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Full Bodyは頭から足まで人物を主役にし、場所を周囲に残します。Long Shotは全身と地形を示し、人物を識別可能に保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Long Shotは人物が点になる大きさです。Establishing Shotは場所と時間を示す役割で、広い画を使うことが多いです。"
+        },
+        {
+          "index": 2,
+          "text": "Master Shotは行動全体の骨格であり、必要なら広く撮ります。Wide Shotは場所を優先する撮影で、これらすべての同義語ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Long Shot\n大きな世界の中に人物を置きます。"
+        },
+        {
+          "index": 4,
+          "text": "Establishing Shot\n場面を開き、場所と時間を示します。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Long Shot\n規模そのものを感情として見せます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Establishing Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Long Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ウエスタン』は駅や砂漠を語らせつつ、人物を場所が読める大きさに保ちます。『アラビアのロレンス』も、人物がまだ点にならず地形が場面の位置関係を示す範囲ではこのサイズに入ります。"
+        },
+        {
+          "index": 1,
+          "text": "肖像ではなく空間の地図を保つ表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは人物が高さを満たすFull Bodyや、場所の関係を示さないLong Shotです。衣装の肖像、または場面の経路がない点のような人物が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "場所が意味を持ち、人物が地図を隠さない大きさを保ち、次のカットに使える位置関係を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるWide Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体を広い環境と共に見せ、人物を小さめにして場所自体が意味を持つようにするショットです。Full Body、Long Shot、Establishing Shotの単なる同義語ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Wide ShotとFull Bodyの違い"
+        },
+        {
+          "index": 3,
+          "text": "Full Bodyは頭から足までの人物が主役で、環境は周囲に残ります。Wide Shotは扉、街路、天候など場所を優先し、人物が画面の高さを満たしません。"
+        },
+        {
+          "index": 4,
+          "text": "Wide Shotはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "場所の位置関係を保ち、まだ人物を孤立させるべきでないときです。全身の肖像や人物が点になる規模には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でWide Shotを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]のWide Shot、全環境を入れ、場所が語れる程度に人物を小さくする、と指定します。建築と天候を明記し、人物が画面の高さを満たさないようにします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Wide Shotの例"
+    },
+    {
+      "index": 1,
+      "alt": "Long Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Establishing Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Wide Shot（WS）"
+    }
+  ]
+}

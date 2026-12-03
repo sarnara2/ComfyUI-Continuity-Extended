@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/arc-left",
+  "sourceHtmlSha256": "f1e46d87619f9e5dd99bc7487729c545b4d46f10df3a04bb6fd7dae8570ebfd8",
+  "description": "아크 레프트는 피사체를 향한 채 카메라가 곡선을 따라 왼쪽으로 일부 회전하는 돌리 이동이다. 보통 약 4분의 1 바퀴로 컷 없이 대화나 방의 축을 바꾼다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "배경을 차지하는 대상이 바뀐다. 비스듬한 얼굴이 측면으로 바뀌고 벽 대신 창문이나 방의 다른 쪽이 나타날 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "피사체는 중심에 머무르고 주변이 지나간다. 한 바퀴 회전, 직선 트럭 이동 또는 고정된 삼각대의 팬이 필요하다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "반지름이 줄면 의도하지 않은 접근이 된다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "곡선 레일을 설치하거나 일정한 반지름으로 걸으며 항상 인물을 바라본다. 거리는 대체로 일정하게 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "대부분의 구도 변화에는 90도면 충분하다. 인물을 계속 바라보고 배경이 지나가는 90도 왼쪽 아크와 곡선 돌리를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "대화의 축을 바꾸거나 방의 다른 쪽을 드러낼 때 사용한다. 예를 들어 정면의 두 사람에서 측면으로 옮겨 문간의 청자를 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "화려한 전체 회전이 목적이 아니라면 360도를 완성하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360-Degree Orbit은 원을 완성한다. Arc Right는 반대 방향이므로 새로운 벽이 드러나는 쪽을 고른다."
+        },
+        {
+          "index": 1,
+          "text": "Dolly Left는 곡선이 아닌 직선이므로 피사체도 함께 움직이지 않는다면 거리가 바뀐다. Arc Left는 일정한 반지름으로 일부 회전한다."
+        },
+        {
+          "index": 2,
+          "text": "Arc Right\nArc Left와 같은 방식으로 반대쪽을 돈다."
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n키스, 위협 또는 제품을 중심으로 시간이 모이는 느낌을 만든다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Arc Right"
+        },
+        {
+          "index": 2,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Goodfellas는 직선 Copa 트래킹과 달리 곡선 접근으로 사회적 분위기를 표현한다. Atonement의 해변과 집의 긴 장면은 곡선 이동으로 군중과 방의 축을 바꾼다."
+        },
+        {
+          "index": 1,
+          "text": "장면 전체보다 4분의 1 회전의 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Left나 완전한 360-Degree Orbit으로 잘못 표현될 수 있다. 직선으로 이동해 인물을 놓치거나 회전이 멈추지 않는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "일정한 반지름의 곡선으로 약 90도 이동하고 렌즈는 인물을 향하게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Arc Left란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라가 피사체를 향한 채 왼쪽 곡선을 따라 일부 회전해 배경과 얼굴 각도를 바꾸는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Arc Left와 360-Degree Orbit의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "360도 오비트는 원을 완성하고 회전 자체가 사건이 되는 경우가 많습니다. Arc Left는 보통 90도 정도 이동해 촬영 축을 바꿉니다."
+        },
+        {
+          "index": 4,
+          "text": "Arc Left는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "대화나 방을 컷 없이 새로운 축에서 보여 줄 때 사용합니다. 이를 위해 한 바퀴 회전할 필요는 없습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Arc Left를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "90도 왼쪽 아크, 곡선 돌리, 항상 [Subject]를 향함, 일정한 거리와 지나가는 배경을 지정하세요. 기법을 바꾸지 않는 한 360도 회전은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Arc Left 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Arc Right"
+    },
+    {
+      "index": 5,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Arc Left"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/pigeons",
+  "sourceHtmlSha256": "3671fd5f08cbddd599c2210a2ca764ec9cee60bf086314b3af0fb17d2c23dfdc",
+  "description": "Pigeonsは静止した人物の周りで鳩の群れが紙吹雪のように飛び立ち、翼で空気を埋めてから落ち着く都市の動きです。群れが動き、人物は画面の基準となります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "都市のアクセントに。散らばる待ち合わせ、天候が必要なファッション、喜びのようにも見える広場のパニック。静止画は飛び立ちの頂点で、翼の間から顔を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "縁にいる三羽だけでは足りません。空気の大半を鳩で満たします。"
+        },
+        {
+          "index": 2,
+          "text": "屋内や、群れのFrozen in Motionを狙わない限り鳥を静止させる場合には向きません。カメラが広場を巡るとギャグが失われます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "広場の胸の高さからやや低く、24〜35mmで翼の奥行きを収めます。固定か、各鳥を追わない手持ち。"
+        },
+        {
+          "index": 1,
+          "text": "硬い太陽か石からの反射をキーとし、静止した人物の周囲で翼が飛び立ち羽が粒子になるよう指定します。"
+        },
+        {
+          "index": 2,
+          "text": "静止画: Pigeons bursting around [Subject], a city takeoff, wings as confetti, the square exploding into birds. 動き: A flock explodes around [Subject], wings filling the air, then settling."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "広場で群れが散る場面、人が来て鳥が驚く場面、都市のファッション写真に。屋内や三羽だけでは使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Particlesはほこり、火花、花粉など一般的な小片。Pigeonsは飛び立ちの物理を持つ動物の雲です。"
+        },
+        {
+          "index": 1,
+          "text": "Handheldは撮影者の動きで群れではありません。顔を保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "鳥が天候になります。"
+        },
+        {
+          "index": 3,
+          "text": "Particles\n数えられるような空気中の粒子。"
+        },
+        {
+          "index": 4,
+          "text": "Handheld\n緊迫感、記録の真実、落ち着かない心。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Particles"
+        },
+        {
+          "index": 2,
+          "alt": "Handheld"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『メリー・ポピンズ』は広場の鳥を人物の周囲の都市の天候として使い、『ゴッドファーザー』など犯罪映画の公共空間でも群れは突然のパニックを表します。"
+        },
+        {
+          "index": 1,
+          "text": "空気の文法であり、画面をコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "三羽だけ、群れに埋もれた顔、Particlesのきらめきへの逸脱。縁に座る鳩が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "飛び立ち、翼の量、静止した人物、頂点の瞬間を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPigeonsとは？"
+        },
+        {
+          "index": 1,
+          "text": "静止した人物の周りで広場が鳥へ爆発し、翼が紙吹雪になる群れの表現。群れが動き、カメラはほぼ固定です。"
+        },
+        {
+          "index": 2,
+          "text": "PigeonsとParticlesの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Particlesはほこりや火花などの小片。Pigeonsは翼と驚きを伴う動物の飛び立ち。体の構造がなければParticlesです。"
+        },
+        {
+          "index": 4,
+          "text": "Pigeonsを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "都市のアクセントや広場の散乱に。屋内や三羽が座る静止画には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "広場、静止した人物と Pigeons bursting around [Subject], a city takeoff, wings as confetti, the square exploding into birds. を指定。動画では群れが飛び立ち落ち着き、顔を保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "鳩の飛び立ちの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Particles"
+    },
+    {
+      "index": 5,
+      "alt": "Handheld"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "鳩の群れ"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "time-and-motion/frozen-in-motion",
+  "sourceHtmlSha256": "41b5f51387c17b57fa2c723465aaab55e917be0d3d3d7445d754b129a5c579c3",
+  "description": "프로즌 인 모션은 주변 환경과 대부분의 사람이 멈춘 동안 선택한 인물이나 카메라는 계속 움직이는 기법이다. 누가 움직일 수 있는지 명확한 규칙이 핵심이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "초인적인 지각이나 멈춘 도시를 걷는 상상처럼 한 인물의 경험을 세계의 시간에서 분리한다."
+        },
+        {
+          "index": 1,
+          "text": "예를 들어 한 인물이 정지된 주방을 움직인다. 머리카락, 날씨, 그림자와 물체도 같은 정지 규칙을 따라야 한다."
+        },
+        {
+          "index": 2,
+          "text": "화면 전체가 멈추는 프리즈 프레임, 멈춘 사건 주변을 도는 불릿 타임, 빠른 군중 속 정지된 인물과는 다르다. 정지 사진을 원하지 않는다면 인물과 거리 전체를 함께 멈추지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "엑스트라, 액체, 파편은 정지하고 피사체나 카메라만 움직이는 등 규칙을 정한다. 단순한 장면은 정지한 배우와 지지대로, 복잡한 공중 정지는 VFX나 3D로 만든다."
+        },
+        {
+          "index": 1,
+          "text": "동작 중 멈춘 세계와 공중의 입자, 움직일 수 있는 인물이나 카메라를 명시한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "정지된 거리나 주방을 한 사람만 움직이고 주변 인물과 새가 멈춰 있어야 할 때 사용한다. 화면 전체를 정지시키거나 군중을 빠르게 움직이는 방식과 다르다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "프리즈 프레임은 카메라와 세계가 모두 멈춘다. 불릿 타임은 거의 멈춘 사건 주변을 카메라가 돈다."
+        },
+        {
+          "index": 1,
+          "text": "인물 타임랩스는 군중이 빠르게 움직이고 주인공이 멈춘다. 슬로모션은 모두가 느리게 움직인다."
+        },
+        {
+          "index": 2,
+          "text": "누가 움직일 수 있는지 명확히 지정한다."
+        },
+        {
+          "index": 3,
+          "text": "불릿 타임: 멈춘 사건 주변을 살펴본다."
+        },
+        {
+          "index": 4,
+          "text": "프리즈 프레임: 하나의 이미지를 유지한다."
+        },
+        {
+          "index": 5,
+          "text": "슬로모션: 동작 전체를 느리게 늘린다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bullet Time"
+        },
+        {
+          "index": 2,
+          "alt": "Freeze Frame"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "X-Men: Days of Future Past는 펜타곤 주방의 순간을 퀵실버의 주관적 시간으로 늘린다. The Worst Person in the World는 줄리가 멈춘 오슬로를 달리게 한다."
+        },
+        {
+          "index": 1,
+          "text": "The Matrix의 옥상 장면은 누가 움직일 수 있는지 나누는 이 기법보다 오빗하는 불릿 타임이다."
+        },
+        {
+          "index": 2,
+          "text": "X-Men: Days of Future Past (2014): 펜타곤 주방의 주관적 순간."
+        },
+        {
+          "index": 3,
+          "text": "The Worst Person in the World (2021): 줄리가 멈춘 오슬로를 달린다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "X-Men: Days of Future Past 2014"
+        },
+        {
+          "index": 1,
+          "alt": "The Worst Person in the World 2021"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "프리즈 프레임, 불릿 타임, 인물 타임랩스와 혼동하기 쉽다. 화면이 완전히 멈추거나 정지된 몸 주변을 돌거나 군중이 빠르게 흐르면 다르다."
+        },
+        {
+          "index": 1,
+          "text": "정지 규칙을 쓰고 주변 인물을 멈추며 선택한 인물이나 카메라만 계속 움직이게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "프로즌 인 모션이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "세계 대부분이 멈춘 동안 선택한 인물이나 카메라가 계속 움직이는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "프로즌 인 모션과 불릿 타임의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "불릿 타임은 거의 멈춘 사건 주변을 카메라가 돕니다. 프로즌 인 모션은 인물이 정지된 세계 안에서 움직일 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "프로즌 인 모션은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "한 인물의 경험이 세계의 시간에서 벗어나 멈춘 도시를 달리거나 정지된 주방을 움직일 때 사용합니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 프로즌 인 모션을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "멈춘 환경과 공중의 입자, 움직일 수 있는 인물이나 카메라를 명확히 지정하고 전체 정지나 빠른 군중은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Frozen in Motion 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Bullet Time"
+    },
+    {
+      "index": 5,
+      "alt": "Freeze Frame"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "X-Men: Days of Future Past 2014"
+    },
+    {
+      "index": 10,
+      "alt": "The Worst Person in the World 2021"
+    },
+    {
+      "index": 11,
+      "alt": "Frozen in Motion"
+    }
+  ]
+}

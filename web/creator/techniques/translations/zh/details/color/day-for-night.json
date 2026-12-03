@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/day-for-night",
+  "sourceHtmlSha256": "82f5b2ea6b8911a02c8ba97152cef8494d83bd8f170063ba6b6620b2d24615f3",
+  "description": "Day for Night 将日光拍摄处理成夜晚，同时保留真实夜景可能隐藏的大范围地形；关键是曝光、天空和高光控制，而非只加蓝色。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "无法等待夜晚，或夜晚仍须展示沙漠、牧场和山脊；太阳被避开、遮挡或当作硬月光。"
+        },
+        {
+          "index": 1,
+          "text": "欠曝和冷色倾向营造黑暗，车灯、窗户及眼睛仍应可辨；能在真实夜景中塑造月光且不需大范围地形时可用 Moonlight Gel。"
+        },
+        {
+          "index": 2,
+          "text": "只将日间室内调钢蓝而保留蓝天、高位短影等白天线索只是 Cool Blue；普通日拍夜与特殊高感或红外捕获不是同一工艺。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "控制日光方向，常在太阳较低或逆光时拍摄并欠曝；避免明显白天线索，如浅蓝天顶、可见太阳及像白天般明亮的云。"
+        },
+        {
+          "index": 1,
+          "text": "将颜色调整向月光；更高级方式可组合不同感光捕获。"
+        },
+        {
+          "index": 2,
+          "text": "不要把技法等同单纯变蓝。提示词：Day-for-night treatment of [Subject], underexposed daylight, blue wash, skipped-over sun, moonlight as a lie that reads."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "真实夜晚不便或无法照亮大地形时使用，如沙漠追逐、假月光下牧场；不要在太阳入画的晴街上只加蓝 LUT。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cool Blue 是可用于真实夜景或室内的调色；Moonlight Gel 是实际设置的冷主光。"
+        },
+        {
+          "index": 1,
+          "text": "Blue Hour 是真实暮色；Tungsten Balance 可使日光窗呈蓝色，但不等于让整片地形看似夜晚。"
+        },
+        {
+          "index": 2,
+          "text": "Cool Blue\n寒冷机构、夜晚或疏离。"
+        },
+        {
+          "index": 3,
+          "text": "Moonlight Gel\n仍具有塑形的夜晚。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n适度使用现代影棚色彩反差。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cool Blue"
+        },
+        {
+          "index": 1,
+          "alt": "Moonlight Gel"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典西部片常以日拍夜保留马和台地可读；《疯狂的麦克斯：狂暴之路》使用风格化蓝色沙漠夜段。"
+        },
+        {
+          "index": 1,
+          "text": "《不》牧场夜景采用特定捕获方法，不应简单等同普通日拍夜；借用夜间地形语法。"
+        },
+        {
+          "index": 2,
+          "text": "《不》（2022）\n牧场及周围地形呈现为夜晚。"
+        },
+        {
+          "index": 3,
+          "text": "《疯狂的麦克斯：狂暴之路》（2015）\n风格化蓝色沙漠夜段。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Nope 2022"
+        },
+        {
+          "index": 1,
+          "alt": "Mad Max: Fury Road 2015"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是明显白天加 Cool Blue，或欠曝后仍有白天天空和正午短影；蓝色阳光及可见太阳是信号。"
+        },
+        {
+          "index": 1,
+          "text": "避开太阳、欠曝、冷化主光、保留地形并去除白天天空线索。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Day for Night 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "让日光摄影读作夜晚，同时保留大空间信息的方法；曝光、天空和高光控制不只是蓝色色调。"
+        },
+        {
+          "index": 2,
+          "text": "Day for Night 与 Cool Blue 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Cool Blue 可加在任何影像；Day for Night 须让日光可信地表现夜晚，明显太阳和浅天顶只表示染蓝白天。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Day for Night？"
+        },
+        {
+          "index": 5,
+          "text": "夜景需展示无法照亮的地形或真实夜晚不便时；能塑造真实月光或白天线索无法隐藏时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Day for Night 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Day-for-night treatment of [Subject], underexposed daylight, blue wash, skipped-over sun, moonlight as a lie that reads. 排除可见太阳及浅色白天天空。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Day for Night 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Cool Blue"
+    },
+    {
+      "index": 4,
+      "alt": "Moonlight Gel"
+    },
+    {
+      "index": 5,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 6,
+      "alt": "Nope 2022"
+    },
+    {
+      "index": 7,
+      "alt": "Mad Max: Fury Road 2015"
+    },
+    {
+      "index": 8,
+      "alt": "Day for Night"
+    }
+  ]
+}

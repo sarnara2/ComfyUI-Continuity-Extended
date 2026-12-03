@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/infinite-loop",
+  "sourceHtmlSha256": "21380e06c2e49d97edf5f44ae37a5ac8886ab16cd5a147d68a126514bdb15a1b",
+  "description": "最後のフレームを最初につなぎ動きが終わらないようにする、または同じ出来事を選択や知識を変えながら繰り返す表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "視覚的なループでは位置、光、姿勢の終点と始点を一致させ、カットを消します。"
+        },
+        {
+          "index": 1,
+          "text": "物語のループでは出来事を繰り返し、知識や一つの決定を変えます。両者は関連しますが別の仕組みです。"
+        },
+        {
+          "index": 2,
+          "text": "二つを混同せず、往復するBoomerangや一部分だけが動くCinemagraphと区別します。"
+        },
+        {
+          "index": 3,
+          "text": "すべてが同時に変わるループには比較基準がなく、点滅する継ぎ目は単なるカットです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "視覚的なループでは最初と最後を合わせ順方向を保ちます。物語ではリセットの合図と基準を決め、毎回少数の行動を変えます。"
+        },
+        {
+          "index": 1,
+          "text": "プロンプト: Infinite loop of [Subject], the last frame sewing to the first, a motion that never arrives."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "歩行の循環や朝が繰り返されるなど、動きや一日が終わらない場合に。逆向きに戻るBoomerangにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Boomerangは同じフレームを逆再生し、Cinemagraphは静止画の一部分をループします。"
+        },
+        {
+          "index": 1,
+          "text": "Reverse Motionは方向であり、終端と始点の接続ではありません。物語のループは繰り返す出来事の中で行動を変えます。"
+        },
+        {
+          "index": 2,
+          "text": "視覚的なループでは両端を合わせます。"
+        },
+        {
+          "index": 3,
+          "text": "Boomerang\n仕草を玩具のように往復する。"
+        },
+        {
+          "index": 4,
+          "text": "Cinemagraph\n静止画の一部分を生かす。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Boomerang"
+        },
+        {
+          "index": 2,
+          "alt": "Cinemagraph"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "GIFや展示映像は永遠に続く視覚的なループを使います。Groundhog Dayは同じ朝にPhilの行動を変えます。"
+        },
+        {
+          "index": 1,
+          "text": "Run Lola Runは異なる試みと結果を繰り返し、Edge of Tomorrowは反復を学習に使います。"
+        },
+        {
+          "index": 2,
+          "text": "Groundhog Day 1993\n同じ朝が戻りPhilの行動が変わる。"
+        },
+        {
+          "index": 3,
+          "text": "Run Lola Run 1998\n繰り返す試みで行動と結果が変わる。"
+        },
+        {
+          "index": 4,
+          "text": "Edge of Tomorrow 2014\n反復した経験から適応する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Boomerangとは異なります。見える巻き戻しや一致しないリセットは違います。"
+        },
+        {
+          "index": 1,
+          "text": "終点と始点を合わせ、方向を保ち、意図した変数だけを変えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のInfinite Loopとは？"
+        },
+        {
+          "index": 1,
+          "text": "動きの最後を最初につなぐ、または出来事を知識や選択を変えながら繰り返す表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Boomerangとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Boomerangは同じ経路を往復し、視覚的なInfinite Loopは通常順方向を保ち両端を合わせます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "継ぎ目のない循環や、同じ一日で変化する決定を見せたい場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "終点と始点が一致しカットの見えないループを指定します。繰り返す一日の物語ならリセットの合図と変化を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "無限ループの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Boomerang"
+    },
+    {
+      "index": 5,
+      "alt": "Cinemagraph"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Infinite Loop"
+    }
+  ]
+}

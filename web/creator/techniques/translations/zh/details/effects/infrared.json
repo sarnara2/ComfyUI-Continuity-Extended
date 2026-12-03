@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/infrared",
+  "sourceHtmlSha256": "f6063d132f6521df8c3fe927538f5e719c3518552dc9599bcfecdfd1c282d4bb",
+  "description": "Infrared 摄影记录约 700 至 900nm 的近红外反射而非热量；树叶常变浅、天空变暗、皮肤可能呈蜡感，地点仍是真实反射光摄影。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "树林变白，天空近乎黑。"
+        },
+        {
+          "index": 1,
+          "text": "面孔以安静方式变得异常：血管、粉底和织物染料改变；地点仍在地球。"
+        },
+        {
+          "index": 2,
+          "text": "光谱不再是眼睛拥有的光谱，适合禁忌森林、演唱会红外风格或非绿色夜视的监视静帧。"
+        },
+        {
+          "index": 3,
+          "text": "全黑中狩猎需图像增强；看身体热量需 Thermal。绿颗粒与泛亮灯光是 Night Vision。"
+        },
+        {
+          "index": 4,
+          "text": "铁红色热脸则是 Thermal。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用红外通滤镜及对近红外敏感的传感器或胶片，或移除相机红外截止滤镜；光仍是反射的太阳或富红外钨丝光，不是热辐射。"
+        },
+        {
+          "index": 1,
+          "text": "为树叶的 Wood Effect 曝光。提示词：pale foliage, dark sky, waxy skin, near-infrared photograph, not green phosphor, not a thermal palette."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "日光山脊上骑手、粉白树木、黑天和略显异样的皮肤仍清楚属于风景时使用；不要变成捕食者热色或绿色护目镜画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Night Vision 将残余光放大到荧光屏，通常绿色有颗粒；Thermal 将发出长波辐射映射为假彩色。"
+        },
+        {
+          "index": 1,
+          "text": "Monochrome 是可见光黑白；Infrared 可单色输出，但白叶黑天来自红外反射。"
+        },
+        {
+          "index": 2,
+          "text": "Night Vision\n有人在黑暗中狩猎。"
+        },
+        {
+          "index": 3,
+          "text": "Monochrome\n简化为绘画。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Night Vision"
+        },
+        {
+          "index": 1,
+          "alt": "Monochrome"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《神秘村》在树林使用红外胶片，让森林仍像被拍摄的地点却呈现异世界感；演唱会红外摄影也可呈浅肤色及变化的深色染料。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是绿色颗粒夜视、铁红热脸或普通黑白中仍为深色的树。"
+        },
+        {
+          "index": 1,
+          "text": "改变树叶与天空的明度关系，保持反射光摄影，不加护目镜 HUD。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Infrared 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "使用近红外光的摄影，树叶常变浅、天空变暗、皮肤和染料变化；它是反射而非热成像。"
+        },
+        {
+          "index": 2,
+          "text": "Infrared 与 Night Vision 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Infrared 摄影记录世界的特定光谱；Night Vision 放大残余光到通常绿色且有颗粒的荧光屏。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Infrared？"
+        },
+        {
+          "index": 5,
+          "text": "真实风景须呈现光谱异世界感，如白树林、黑天时；护目镜视角或热检测不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Infrared 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求 pale foliage、dark skies、waxy skin、near-infrared still，明确避免绿色荧光屏与热成像色板。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Infrared 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Night Vision"
+    },
+    {
+      "index": 2,
+      "alt": "Monochrome"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Infrared"
+    }
+  ]
+}

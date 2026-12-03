@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/rembrandt",
+  "sourceHtmlSha256": "5fd265d0667c1ba3001154e5a41c26a4310bddd8107582188c88923342a64ddc",
+  "description": "Rembrandt Lighting 是肖像布光图案：主光位于高处、偏轴约 45 度，使鼻影与阴影侧脸颊相连，在远侧眼下留下小三角亮区，其余脸颊保持暗。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "面孔像绘画，一面受光，另一眼下的小光区证明远侧眼睛仍存在；它赋予头部体积，又不像 Split 那样图形化地一分为二。"
+        },
+        {
+          "index": 1,
+          "text": "适合年代室内和严肃特写，主光可来自高窗或灯；需要两侧均匀美颜或人物完全公开时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "鼻影没有连接脸颊阴影就是 Loop Lighting，不是 Rembrandt。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把中等硬度的主光放高并偏一侧约 45 度，高到鼻影向下横过并连接脸颊阴影；三角位于远侧眼睛下方，不应扩散到整个远脸颊。"
+        },
+        {
+          "index": 1,
+          "text": "补光少或无；颜色随光源，室内偏暖、窗光偏冷。"
+        },
+        {
+          "index": 2,
+          "text": "通常与远侧脸颊受主光的 Short Lighting 搭配。提示词：Key light high and 45 degrees on [Subject], the near cheek in light, a small triangle of light on the shadow-side cheek, the rest of that cheek dark."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合经典戏剧肖像、年代特写或桌子对面的谈判者；均匀美颜包裹光或真正半明半暗面具不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Loop Lighting 的小鼻影不连接脸颊阴影；Split Lighting 主光位于 90 度，将脸分半且没有三角。"
+        },
+        {
+          "index": 1,
+          "text": "Butterfly Lighting 的高主光在轴线上，鼻下有影，两侧脸颊开放；Chiaroscuro 是这种图案常属于的更大反差语言。"
+        },
+        {
+          "index": 2,
+          "text": "Bounce Light 过度包裹会抹去三角；高位 45 度窗户可合理形成 Rembrandt，但 Motivated Lighting 是光源依据而非图案。"
+        },
+        {
+          "index": 3,
+          "text": "Loop Lighting\n自然但仍有立体感的肖像。"
+        },
+        {
+          "index": 4,
+          "text": "Chiaroscuro\n光具有道德感，黑暗隐藏或评判。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Loop Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Chiaroscuro"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《芬妮与亚历山大》的绘画般窗光常形成此三角；Conrad Hall 在《毁灭之路》的肖像中常使用类似伦勃朗式暗室面孔。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴脸颊几何，不复制静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Loop 或 Split：鼻影像浮动逗号而不连接脸颊，或脸从中央分半且没有三角。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：抬高并转动主光直到阴影相连，远侧眼下保留小三角亮区。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Rembrandt Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "主光高位且偏轴约 45 度，使阴影侧眼睛下方的脸颊出现小三角光区。"
+        },
+        {
+          "index": 2,
+          "text": "Rembrandt Lighting 与 Loop Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Loop 的小鼻影不触及脸颊阴影；Rembrandt 中二者相连，在远脸颊隔出三角亮区。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Rembrandt Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "需要戏剧肖像但仍显示双眼，其中一眼位于小光区时使用；均匀美颜或真正半脸分割不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Rembrandt Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "主光放高并偏轴 45 度，指定阴影侧脸颊小三角亮区、其余脸颊暗、鼻影相连。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Rembrandt Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Loop Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Chiaroscuro"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Rembrandt Lighting"
+    }
+  ]
+}

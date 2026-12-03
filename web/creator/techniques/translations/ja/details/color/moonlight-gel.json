@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/moonlight-gel",
+  "sourceHtmlSha256": "cd52cf77ccb3c6649e3ed8ac7f027cf13ca7cf4fd472118344f8c688902eac29",
+  "description": "月光用ジェルは、月の代わりにシアンや鋼色がかった緑などの寒色の主光源を置く照明。通常は上方や木々越しの大きな光源を使う。方向、縁の光、深い暗部で夜の立体感を保ち、単なる青い色調整にはしない。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一つの寒色の主光源を月に見立て、輪郭を銀色にし、地面はかろうじて見せる。火、小屋の窓、ランタンは対立する暖かい居場所になる。"
+        },
+        {
+          "index": 1,
+          "text": "月そのものが画面外でも、観客が空の光源を感じられるようにする。露出不足の正午を夜に偽装するDay for Nightとは違う。"
+        },
+        {
+          "index": 2,
+          "text": "方向性のある主光源なしに編集画面で素材全体を冷やすCool Blueとも違う。Suspiriaの赤や緑、Mandyの悪夢の色は表現的なジェル照明の近縁だが、心理的な色が目的ならそう指定し、色付きの悪夢すべてを月光と呼ばない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "高い位置に大きな寒色光源を置き、ジェルでシアン、鋼色の青、淡い緑へ寄せる。補助光は暗くし、夜らしさを保つ。主光源で人物の縁を描き、顔はぎりぎり読める明るさにする。"
+        },
+        {
+          "index": 1,
+          "text": "対立する暖色の実景照明を画面に置いてもよい。光漏れを制御し、月光の方向を一つに保つ。"
+        },
+        {
+          "index": 2,
+          "text": "例：Moonlight gel on [Subject], cyan-green night, a single cool key as the moon, deep underexposure, silver edges."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "森への接近、雪原、偽の月の下の小屋など、暗くても立体的な夜に使う。昼に青いLUTを掛けることとは区別し、均一な寒色の補助光で夜を平坦にしない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cool Blueは色調整。Day for Nightは昼光を夜に見せる手法だ。"
+        },
+        {
+          "index": 1,
+          "text": "Blue Hourは本物の薄暮。Tungsten Balanceでカメラを3200Kにすると、寒色のジェルはさらに冷たく見える。"
+        },
+        {
+          "index": 2,
+          "text": "Hyper-Saturationとジェルを組み合わせると、SuspiriaやMandyのような表現的な色になる。関連する照明表現だが、月光の主光源ではない。"
+        },
+        {
+          "index": 3,
+          "text": "Blue Hour\n日は落ちたが、空の光はまだ使える。"
+        },
+        {
+          "index": 4,
+          "text": "Cool Blue\n冷たい組織、夜、疎外感。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blue Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Cool Blue"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Revenantは寒色の夜と火を対立させ、月光と暖炉を競わせる。The Witchは暗い森の夜を方向性のある寒色で立体的に作る。"
+        },
+        {
+          "index": 1,
+          "text": "SuspiriaとMandyはジェルの色が自然な月光からどこまで離れられるかを示す。標準の月光でなく表現的なジェルの参考にし、方向と暗い露出を借りる。"
+        },
+        {
+          "index": 2,
+          "text": "Suspiria 1977\n舞踊学校の室内を高彩度の赤、青、緑で描く。"
+        },
+        {
+          "index": 3,
+          "text": "Mandy 2018\n極端な色付き照明が主観的な悪夢の空気を支える。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Suspiria 1977"
+        },
+        {
+          "index": 1,
+          "alt": "Mandy 2018"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cool Blueの均一な補助光や、Day for Nightの太陽光に化けやすい。主光源の方向がない、正午の硬い影を青くしただけの状態が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "高い寒色光源を一つ使い、銀色の縁と深い夜を作る。必要なら対立する暖色の実景照明を一つ残す。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMoonlight Gelとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "月光として使う寒色ジェルの主光源です。上方からシアン、鋼色、淡い緑を当て、暗い露出と立体感を保ちます。色調整だけでなく照明の手法です。"
+        },
+        {
+          "index": 2,
+          "text": "Moonlight GelとCool Blueの違い"
+        },
+        {
+          "index": 3,
+          "text": "Cool Blueは明確な光源のない全体の色調整でも成立します。Moonlight Gelは月に見立てた方向性のある主光源です。銀色の輪郭と暗い補助光がなければ、素材を冷やしただけの可能性があります。"
+        },
+        {
+          "index": 4,
+          "text": "Moonlight Gelはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "月のような主光源で夜に立体感を付けたいときに使います。昼を夜に見せる地形の工夫や、方向のない均一な寒色光には別の手法を選びます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でMoonlight Gelをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Moonlight gel on [Subject], cyan-green night, a single cool key as the moon, deep underexposure, silver edgesと書きます。晴天の昼を夜にする手掛かりや、均一な青い補助光を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Moonlight Gelの例"
+    },
+    {
+      "index": 1,
+      "alt": "Blue Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Cool Blue"
+    },
+    {
+      "index": 3,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 4,
+      "alt": "Suspiria 1977"
+    },
+    {
+      "index": 5,
+      "alt": "Mandy 2018"
+    },
+    {
+      "index": 6,
+      "alt": "Moonlight Gel"
+    }
+  ]
+}

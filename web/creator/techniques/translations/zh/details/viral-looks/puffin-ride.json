@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/puffin-ride",
+  "sourceHtmlSha256": "8ab143c966736f0ee50caa8ed5e42b7aa0d7d4a7c7ed94cd663abcadb64ce761",
+  "description": "Puffin Ride 认真表现人物骑海鹦穿越悬崖与浪花：橙色喙清晰可见，能飞的海鸟是交通工具，而非背景中的同伴。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于荒诞通勤与梦境旅行：纪实镜头、悬崖、海浪和飞行或停栖的海鸟坐骑；Dolphin Ride 留在水中。"
+        },
+        {
+          "index": 1,
+          "text": "Penguin Ride 留在冰雪或城市泥雪；海鹦会飞，仍认真表现通勤时形成额外笑点。"
+        },
+        {
+          "index": 2,
+          "text": "不适合尊重海鹦栖息地的自然片，也不是背景有一只鸟。人物必须骑上去。"
+        },
+        {
+          "index": 3,
+          "text": "鸟应移动，空气中有浪花。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "实现方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24–35mm 宽镜，悬崖入画，机位在骑者高度或略低；用阴天北大西洋光或海岸烈日。"
+        },
+        {
+          "index": 1,
+          "text": "动物与橙色喙清晰可辨，人物骑在上面；静帧指定悬崖、浪花与荒诞海鸟坐骑。"
+        },
+        {
+          "index": 2,
+          "text": "视频表现人物骑海鹦掠过悬崖或海浪，表情认真。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于荒诞通勤和不可能的悬崖旅行；不要拍成徒步者与海鹦的普通野生动物照片。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "相似技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Penguin Ride 是冰雪和不会飞的鸟；Dolphin Ride 是明亮海水与鲸类。"
+        },
+        {
+          "index": 1,
+          "text": "Puffin Ride 是悬崖、浪花和会飞的海鸟；缺少悬崖与喙就可能选错动物。"
+        },
+        {
+          "index": 2,
+          "text": "Penguin Ride：交通工具本身就是笑点。"
+        },
+        {
+          "index": 3,
+          "text": "Dolphin Ride：交通工具本身就是笑点。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon：古代与宿命。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Penguin Ride"
+        },
+        {
+          "index": 2,
+          "alt": "Dolphin Ride"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的运用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "没有公认的海鹦骑乘长片；借鉴北大西洋野生动物影像的悬崖与浪花，再认真表现不可能的旅行。"
+        },
+        {
+          "index": 1,
+          "text": "保持明信片般的真实感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见错误与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是海鹦只在徒步者旁边，或把冰上企鹅误当海鹦；缺少骑乘或鸟的种类错误便不成立。"
+        },
+        {
+          "index": 1,
+          "text": "人物骑海鹦，悬崖与浪花可见，通勤认真演出。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Puffin Ride 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "人物骑海鹦穿越悬崖与浪花的认真荒诞表达；鸟必须是交通工具。"
+        },
+        {
+          "index": 2,
+          "text": "与 Penguin Ride 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "企鹅是冰雪或城市中不会飞的鸟；海鹦是悬崖边会飞的海鸟。"
+        },
+        {
+          "index": 4,
+          "text": "何时使用？"
+        },
+        {
+          "index": 5,
+          "text": "用于笑点与梦境悬崖旅行；不用于尊重海鹦的自然纪录片。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频描述？"
+        },
+        {
+          "index": 7,
+          "text": "指定悬崖、骑海鹦的人物、橙色喙和浪花；视频中掠过悬崖或海浪，表情认真。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Puffin Ride 随时间变化的画面"
+    },
+    {
+      "index": 3,
+      "alt": "Penguin Ride"
+    },
+    {
+      "index": 5,
+      "alt": "Dolphin Ride"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "Puffin Ride"
+    }
+  ]
+}

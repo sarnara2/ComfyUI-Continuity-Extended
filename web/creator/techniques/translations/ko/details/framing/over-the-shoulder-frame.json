@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/over-the-shoulder-frame",
+  "sourceHtmlSha256": "0184d71eff33ef80d681d4d03c163d8e2bbb4f6dcc11263896ed6ec79876905f",
+  "description": "오버숄더 촬영은 가까운 사람의 어깨나 머리를 전경에 두고 먼 사람의 얼굴을 선명하게 담는다. 짝이 되는 반대 화면은 두 사람의 공간 관계를 유지한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "오버숄더는 가까운 화면에서도 상대가 물리적으로 남아 있는 기본 대화 구도다."
+        },
+        {
+          "index": 1,
+          "text": "어깨의 크기와 가림 정도에 따라 관찰자가 지배적이거나 친밀하거나 갇힌 것처럼 느껴질 수 있다. 상대가 방을 떠난 듯 고립하려면 클린 싱글을 사용한다."
+        },
+        {
+          "index": 2,
+          "text": "두 얼굴이 똑같이 선명하고 완전하면 Two-Shot이다. 오버숄더는 화면 구성 방식이다."
+        },
+        {
+          "index": 3,
+          "text": "샷·리버스는 편집 패턴이므로 같은 뜻이 아니다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "한 사람 옆에 카메라를 두고 흐린 가까운 어깨 너머의 먼 얼굴을 본다. 먼 사람은 렌즈가 아닌 가까운 사람과 어깨를 향한다."
+        },
+        {
+          "index": 1,
+          "text": "반대 화면에서 전경 몸의 위치, 머리 크기와 시선을 맞춘다. 180도 선은 두 사람 사이의 축이다."
+        },
+        {
+          "index": 2,
+          "text": "카메라는 그 선의 한쪽에 머문다. 가까운 어깨가 화면 오른쪽이면 먼 얼굴도 화면 오른쪽의 어깨를 본다."
+        },
+        {
+          "index": 3,
+          "text": "반대 오버숄더는 가까운 사람을 바꾸되 같은 축의 한쪽에 남아 화면 방향을 유지한다. 선을 넘으면 두 사람이 대화하는 대신 한 벤치의 같은 쪽에 앉은 듯 보인다."
+        },
+        {
+          "index": 4,
+          "text": "초점과 조명으로 먼 얼굴은 선명하게, 가까운 옷은 부드럽게 만든다. [Subject]의 오버숄더, 흐린 전경 어깨, 그 어깨를 보는 선명한 먼 얼굴과 180도 선 유지를 지정한다."
+        },
+        {
+          "index": 5,
+          "text": "두 사람을 잇는 180도 선을 넘지 않는다. 먼 얼굴은 렌즈가 아닌 가까운 어깨를 보고 반대 화면도 같은 쪽에서 촬영한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "식당, 증언 또는 유리 너머 면담처럼 관계를 화면에 물리적으로 남기는 대화에 사용한다. 고립이 목적이거나 반대 화면의 어깨 크기를 맞출 수 없을 때는 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Two-Shot은 두 얼굴이 함께 화면을 이끈다. Single은 전경의 상대를 제외하며 더티 싱글은 진정한 어깨 기준점 없이 가장자리에 일부가 들어올 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Reaction Shot은 OTS나 싱글로 촬영할 수 있다. OTS는 가까운 몸 일부와 먼 얼굴이 핵심이다."
+        },
+        {
+          "index": 2,
+          "text": "짝이 되는 반대 화면을 맞춘다."
+        },
+        {
+          "index": 3,
+          "text": "Two-Shot\n관계 자체가 장면이다."
+        },
+        {
+          "index": 4,
+          "text": "Single\n상대가 방에 있어도 화면에서는 인물을 고립한다."
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Two-Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Single"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Social Network는 대치와 증언을 이 공간 관계로 구성한다. Heat의 식당 장면도 투 샷과 가까운 화면 사이에서 같은 공간의 반대 구도를 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "The Silence of the Lambs의 면담은 누구의 어깨, 유리와 얼굴인지가 중요하다. The Stendhal Syndrome도 인물과 그림을 번갈아 보여 주며 한 대상을 지나 다른 대상을 보는 관계를 만든다."
+        },
+        {
+          "index": 2,
+          "text": "관계가 전경에 남는 방식을 참고한다."
+        },
+        {
+          "index": 3,
+          "text": "The Social Network 2010\n대립하는 대화와 증언 화면."
+        },
+        {
+          "index": 4,
+          "text": "Heat 1995\n식당 대화에서 공유된 공간과 반대 구도를 사용한다."
+        },
+        {
+          "index": 5,
+          "text": "Heat 1995\nHanna와 McCauley의 식당 대화."
+        },
+        {
+          "index": 6,
+          "text": "The Silence of the Lambs 1991\nClarice와 Lecter의 면담."
+        },
+        {
+          "index": 7,
+          "text": "The Stendhal Syndrome 1996\nAnna와 그림을 교차 화면으로 연결한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Heat 1995"
+        },
+        {
+          "index": 1,
+          "alt": "The Silence of the Lambs 1991"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "두 얼굴이 모두 완전한 Two-Shot이나 어깨가 없는 Single이 될 수 있다. 두 사람이 똑같이 선명하거나 깨끗한 인물상인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "더 심각한 오류는 180도 선 위반이다. 먼 사람이 렌즈나 가까운 어깨의 반대쪽을 보면 리버스에서 두 사람이 같은 쪽에 앉은 듯 보인다. 흐린 어깨 하나와 그 어깨를 보는 선명한 얼굴, 짝이 맞는 리버스를 사용한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Over-the-Shoulder Coverage란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "가까운 사람의 어깨나 머리를 전경 기준점으로 두고 먼 사람을 중심으로 담는 구도입니다. 짝이 되는 화면으로 한 얼굴에 가까워져도 두 사람의 공간 관계를 유지합니다."
+        },
+        {
+          "index": 2,
+          "text": "Over-the-Shoulder와 Single의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Single은 상대가 전경을 차지하지 않는 한 주요 인물의 구도입니다. OTS는 가까운 어깨나 머리로 공간 관계를 남깁니다."
+        },
+        {
+          "index": 4,
+          "text": "Over-the-Shoulder는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "관계를 물리적으로 보여 주어야 하는 대화에 사용합니다. 고립이 목적이라면 적합하지 않고 반대 화면도 맞춰야 합니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Over-the-Shoulder를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 오버숄더, 흐린 전경 어깨, 그 어깨를 바라보는 선명한 먼 얼굴과 가까운 사람이 누구인지 지정하세요. 180도 선을 지키고 영상의 리버스도 같은 쪽에서 별도 화면으로 만듭니다."
+        },
+        {
+          "index": 8,
+          "text": "오버숄더는 180도 규칙을 위반하나요?"
+        },
+        {
+          "index": 9,
+          "text": "아니요. 올바른 OTS는 두 사람 사이 선의 한쪽에 카메라를 두어 규칙을 유지합니다. 먼 얼굴은 렌즈가 아닌 가까운 어깨를 봅니다. 선을 넘으면 화면 방향이 뒤집히는 오류입니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Over-the-Shoulder Coverage 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Two-Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Single"
+    },
+    {
+      "index": 6,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 8,
+      "alt": "Heat 1995"
+    },
+    {
+      "index": 9,
+      "alt": "The Silence of the Lambs 1991"
+    },
+    {
+      "index": 10,
+      "alt": "Over-the-Shoulder Coverage (OTS)"
+    }
+  ]
+}

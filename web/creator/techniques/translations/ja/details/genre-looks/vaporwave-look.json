@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/vaporwave-look",
+  "sourceHtmlSha256": "81bc03352df9c6b224dfc0913496f0dfea228f61ce2264938afca9a650bdf451",
+  "description": "ピンクとシアンのグラデーション、大理石、ヤシ、商業施設の蛍光灯、VHSの色にじみを使う低コントラストのパステル表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "閉店したカタログへの懐かしさ。胸像、格子の床、日本の看板、グラデーションの夕日。"
+        },
+        {
+          "index": 1,
+          "text": "明るい部分は家庭用テープのようににじみ、雰囲気は捜査ではなく閉店間際の商業施設です。"
+        },
+        {
+          "index": 2,
+          "text": "シアンとマゼンタを使うNeo-Noirと混同しがちですが、Noirには硬い光、雨、影の顔が必要です。"
+        },
+        {
+          "index": 3,
+          "text": "Vaporwaveは均一なパステルの光、彫像、テープの乱れを使います。Cross Processは色のずれを補えます。"
+        },
+        {
+          "index": 4,
+          "text": "それだけで表現全体にはなりません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "商業施設の蛍光灯とピンクやシアンの柔らかく均一な光を使い、被写体を中央に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "35mm球面レンズと中程度の焦点範囲を使い、VHSの色にじみ、軽いトラッキングの乱れ、柔らかい解像度を加えます。"
+        },
+        {
+          "index": 2,
+          "text": "大理石、ヤシ、胸像、格子、夕日のグラデーションを配置し、閉店間際の空虚な懐かしさを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実現しなかった未来を古い家庭用テープで懐かしむ場合に。犯罪の夜や硬いネオンの路地には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vaporwaveはパステル、中央配置、柔らかいテープ、Neo-Noirは硬い光、雨、罪悪感です。"
+        },
+        {
+          "index": 1,
+          "text": "Neon Practicalsは灯り、Cross Processは化学的な色のずれです。"
+        },
+        {
+          "index": 2,
+          "text": "Tech Noirは捜査を続けます。暗い頬と濡れた街は商業施設の表現から離れます。"
+        },
+        {
+          "index": 3,
+          "text": "Cross Process\n意図的に異なる現像を使う。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n街自体が照明になる。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cross Process"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Driveはピンクとシアンの夜の関連例ですが、配置はNeo-Noirです。この表現は映画の一分野より音楽映像やインターネットの画像に近いものです。"
+        },
+        {
+          "index": 1,
+          "text": "Driveは犯罪の構図ではなく色の関連例として使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雨、硬い光、コートを使うNeo-Noirとは異なります。暗い頬と濡れた路面は違います。"
+        },
+        {
+          "index": 1,
+          "text": "コントラストを平坦にし中央に置き、大理石やヤシ、VHSの色にじみを加えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のVaporwaveとは？"
+        },
+        {
+          "index": 1,
+          "text": "ピンクとシアン、大理石、ヤシ、商業施設の光、VHSの色にじみによる、実現しなかった小売の未来を懐かしむ表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Neo-Noirとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "両方がシアンとマゼンタを使えますが、Neo-Noirは硬い光と雨、Vaporwaveは均一な光と彫像、テープの柔らかさを使います。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "家庭用テープの未実現の未来を懐かしむ場合に。捜査、硬い雨、初期ウェブホラーには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Vaporwave treatment of [Subject], pink-cyan gradient, marble and palms, VHS bleed, centered 35mm, mall fluorescent fill. ノワールの硬い影を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "ヴェイパーウェイヴの例"
+    },
+    {
+      "index": 1,
+      "alt": "Cross Process"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Vaporwave"
+    }
+  ]
+}

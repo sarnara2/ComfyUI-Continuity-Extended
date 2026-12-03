@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/blue-depth",
+  "sourceHtmlSha256": "ecdd79bfa65398e22015215b6f851db86c3292a3cc183884ffe9e5d0700867fe",
+  "description": "Blue Depth 让远近层次呈不同青蓝程度，距离越远蓝色越深，适合水下、夜间玻璃或浓厚空气。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合孤立、敬畏、游泳或城市天际线；人物、码头或塔楼提供尺度参照，前景可更暖或更淡。"
+        },
+        {
+          "index": 1,
+          "text": "向后退的平面青色更深；喜剧通常不适合这种水域氛围。"
+        },
+        {
+          "index": 2,
+          "text": "近远处是同样青色时只是整体覆盖或青橙大片调色。"
+        },
+        {
+          "index": 3,
+          "text": "若纵深轴没有色相变化，就没有实现此规则。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "可用 85 至 135mm 长焦突出层次，或使用带雾感的水下广角；固定机位。"
+        },
+        {
+          "index": 1,
+          "text": "描述层叠的雾、玻璃或水，并保留证明尺度的主体。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Blue-depth world of [Subject], stacked cyan planes, underwater or night glass, distance as a blue gradient."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合游入深水、夜间城市逐渐远去或人物被厚重空气孤立；不要把日光街道青橙调色当作此效果。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cool Blue 是整体色温；Blue Depth 是沿纵深变化的渐变。"
+        },
+        {
+          "index": 1,
+          "text": "Underwater 是常见介质但不是唯一场景；近景与远景一样蓝只是覆盖色。"
+        },
+        {
+          "index": 2,
+          "text": "Cool Blue\n寒冷机构、夜晚或疏离。"
+        },
+        {
+          "index": 3,
+          "text": "Underwater\n离开空气进入水中。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cool Blue"
+        },
+        {
+          "index": 1,
+          "alt": "Underwater"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《深渊》用水形成层叠蓝色距离；《银翼杀手2049》用逐渐远去的青色层次对比较暖近物。"
+        },
+        {
+          "index": 1,
+          "text": "色彩是纵深轴，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "青橙调色或平面蓝色覆盖：脸与地平线同一色相。"
+        },
+        {
+          "index": 1,
+          "text": "使用层叠平面、远处更深青色及证明尺度的人物或塔楼。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Blue Depth 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "远处平面逐渐变深青色、以蓝色渐变表现距离的空间调色，而非整体冷色 LUT。"
+        },
+        {
+          "index": 2,
+          "text": "Blue Depth 与 Cool Blue 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Cool Blue 将整个画面偏冷；Blue Depth 随距离变化，前景比背景更淡或更暖。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Blue Depth？"
+        },
+        {
+          "index": 5,
+          "text": "孤立、敬畏、游泳或天际线；喜剧和普通青橙街景不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Blue Depth 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定尺度主体及层叠雾，再写 Blue-depth world of [Subject], stacked cyan planes, underwater or night glass, distance as a blue gradient，保持近景比远景少蓝。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Blue Depth 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Cool Blue"
+    },
+    {
+      "index": 4,
+      "alt": "Underwater"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Blue Depth"
+    }
+  ]
+}

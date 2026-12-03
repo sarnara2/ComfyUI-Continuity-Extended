@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/candlelight",
+  "sourceHtmlSha256": "1efecdc08a54e65fda42320ca0f71f0d2e2680d523244953cfd3e94ba1495b39",
+  "description": "Candlelightは小さく暖かい実際の炎またはその模擬光で、約1800Kの色、速い減衰、揺らぎを持つ照明です。炎の近くの顔を照らし、部屋の残りを暗くできます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "時代物の夜や儀式では、光が遠くまで届かないため人々が炎に近づきます。カード卓、徹夜の祈り、山小屋などで、顔が個別に照らされるのではなく部屋の暗闇から現れます。"
+        },
+        {
+          "index": 1,
+          "text": "暗闇も生活空間として残ります。広い宮廷を均等に見せる場合や現代の台所には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "時代劇がすべてろうそくだけで撮影されたわけではありません。『バリー・リンドン』の方法は記録されており、明るいレンズや炎に合わせた補助を使った場合もあります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "本物またはLEDのろうそくを顔の近くに集めます。見かけの光源は小さく影は比較的硬いですが、複数の炎は少し包む光を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "小さな光源からの距離によって光は急速に減衰します。色はタングステンよりずっと暖かいです。"
+        },
+        {
+          "index": 2,
+          "text": "炎が顎より下ならUnderlightingも生じ、目の高さなら小さな正面または斜めの主光になります。プロンプト例：[Subject]にCandlelight、暖かい1800Kの揺らぎ、炎で顔を形作り、急速に暗くなる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "時代物の夜、儀式、カード卓、祈りに使います。明るく均等な現代的補助光がある広いホールを、ろうそくだけとは呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Practical Lightingは広い分類で、ろうそくは小さな炎の一種です。Underlightingは方向であり、低いろうそくが作ることもあります。"
+        },
+        {
+          "index": 1,
+          "text": "Motivated Lightingは同じ方向に1800Kに合わせた隠れた照明を使えます。Chiaroscuroは急速な減衰がしばしば生む明暗の表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Glamはこの減衰とは相性がよくありません。"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\nセット内の照明で顔を照らします。"
+        },
+        {
+          "index": 4,
+          "text": "Underlighting\n火、床の画面、怪物などを下から照らします。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Underlighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『バリー・リンドン』は明るいレンズと自然な減衰を使った、記録のあるろうそくのカード卓や夜の室内です。『ウィッチ』はニューイングランドの夜に炎を光の理由として保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "炎から離れるほど顔が暗くなります。"
+        },
+        {
+          "index": 2,
+          "text": "Barry Lyndon 1975\nろうそくで照らされたカード卓と夜の室内。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Barry Lyndon 1975"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは均等なタングステン光や大きな映画用ランプによる下からの光です。ろうそくから遠く離れても均等に明るい、または巨大なオレンジ色の光があることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "光を急速に減衰させ、炎の色温度を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるCandlelightとは？"
+        },
+        {
+          "index": 1,
+          "text": "小さく暖かい炎による、急速な減衰と揺らぎを持つ光です。炎の近くの顔が形作られ、部屋の残りは暗くなります。"
+        },
+        {
+          "index": 2,
+          "text": "CandlelightとUnderlightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Candlelightは光源の種類、Underlightingは下からの方向です。顎の下の炎は下から照らし、目の高さなら正面や横の主光になります。"
+        },
+        {
+          "index": 4,
+          "text": "Candlelightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "時代物の夜、祈り、炎へ身を寄せる食卓に使います。均等に明るい現代の室内には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCandlelightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "暖かい1800Kの揺らぎ、炎による顔の陰影、深い減衰を指定します。ろうそくを顔の近くに集め、明るい現代的な補助光は使いません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Candlelightの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Underlighting"
+    },
+    {
+      "index": 6,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 7,
+      "alt": "Barry Lyndon 1975"
+    },
+    {
+      "index": 8,
+      "alt": "Candlelight"
+    }
+  ]
+}

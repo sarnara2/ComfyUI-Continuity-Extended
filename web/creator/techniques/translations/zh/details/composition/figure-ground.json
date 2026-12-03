@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/figure-ground",
+  "sourceHtmlSha256": "5a25e47d5f30643cc8fd9cd63306d1fb978d965af0352bc702e860606e41974d",
+  "description": "Figure-Ground 通过明暗、颜色或焦点将人物或物件与背景分开，使主体能被迅速辨认；若数值相同，可能失去清晰分离。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "第一眼辨认关乎生存：脸贴近同色墙会消失。"
+        },
+        {
+          "index": 1,
+          "text": "深色衣服对深街也会消失；除非躲藏、狙击手或幽灵本来需要寻找，否则不应让观众费力。"
+        },
+        {
+          "index": 2,
+          "text": "不是每镜都要假光环；有时故事就是文员被办公室、舞者被人群吞没。"
+        },
+        {
+          "index": 3,
+          "text": "那是有意融合。干净边缘有助分离。"
+        },
+        {
+          "index": 4,
+          "text": "脏边缘和繁复壁纸会竞争，除非主体有更强轮廓光、颜色或焦点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把主体放在较简单或相反的背景前；轮廓光或逆光勾边。"
+        },
+        {
+          "index": 1,
+          "text": "浅景深可柔化背景；深衣对浅背景、浅衣对深背景或单一饱和服装往往比换布景更容易。"
+        },
+        {
+          "index": 2,
+          "text": "眯眼检查：若轮廓消失则分离较弱。提示词：Clear figure-ground separation of [Subject] from background, contrast of tone, color, or focus so the person reads instantly."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观众需要立即找到人物的覆盖或海报中通常使用；人物本应被房间吞没时不要强行分离。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Silhouette 是更硬的轮廓版本，牺牲内部细节；Shallow Focus 以光学实现分离。"
+        },
+        {
+          "index": 1,
+          "text": "Figure-Ground 也可在清晰深景中用明暗实现；Tonal Contrast 是最亮和最暗块面的强烈对比。"
+        },
+        {
+          "index": 2,
+          "text": "Cameo Lighting 用暗背景光池孤立；Architexture 可有意让人物融入建筑。"
+        },
+        {
+          "index": 3,
+          "text": "Silhouette\n形状比身份更重要。"
+        },
+        {
+          "index": 4,
+          "text": "Shallow Focus\n不邀请其他内容。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 2,
+          "alt": "Shallow Focus"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典摄影常用轮廓光、逆光和服装反差使人物在影院中立即可辨；西部片将人物置于天空前。"
+        },
+        {
+          "index": 1,
+          "text": "Noir 可将人放在湿亮光前；刻意不分离通常为了隐藏。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是衣服和墙面同明度，使观众需要寻找头部。"
+        },
+        {
+          "index": 1,
+          "text": "增加轮廓光、改变背景明度或服装，或使用浅景深；若人物应消失，则有意保留融合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Figure-Ground 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "让主体与背景分离、立即可辨的构图关系，可用明暗、颜色或焦点实现。"
+        },
+        {
+          "index": 2,
+          "text": "Figure-Ground 与 Silhouette 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Silhouette 将分离推向暗主体对亮背景的轮廓，牺牲内部细节；Figure-Ground 也可保留完整照亮的脸。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Figure-Ground？"
+        },
+        {
+          "index": 5,
+          "text": "观众需要一眼找到人物时通常适用；伪装、人群或建筑应吞没人物时可有意不分离。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Figure-Ground 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Clear figure-ground separation of [Subject] from background, contrast of tone, color, or focus so the person reads instantly. 指定深衣对雪、浅景深或轮廓光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Figure-Ground 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 3,
+      "alt": "Shallow Focus"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Figure-Ground"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/thermal",
+  "sourceHtmlSha256": "c14117cd56306e36240b3c8f620ff6e0070d9a50663f2361f56f7fd15af0e2db",
+  "description": "Thermal 映射物体发出的长波红外热辐射，而非反射光；设备将温度分配到白热、黑热或铁红等色板，使脸、引擎和血液按热量呈现。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "这里不是照亮场景，而是读取温度。"
+        },
+        {
+          "index": 1,
+          "text": "身体像面具，刚用过的枪是亮形。"
+        },
+        {
+          "index": 2,
+          "text": "墙可较暗，可见灯不一定主导。"
+        },
+        {
+          "index": 3,
+          "text": "摄影机是取证或捕食视点，适合猎手、搜救、边境行动或外星瞄准系统。"
+        },
+        {
+          "index": 4,
+          "text": "色板是图例而非调色；绿色护目镜或白叶近红外摄影不适合。"
+        },
+        {
+          "index": 5,
+          "text": "绿颗粒与灯光泛亮是 Night Vision；白树黑天是近红外反射摄影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "通常意义上无需主光；反差来自温差。"
+        },
+        {
+          "index": 1,
+          "text": "选择一致色板，暖中心、较冷边缘，最热点可泛亮。"
+        },
+        {
+          "index": 2,
+          "text": "玻璃可能阻挡长波红外，窗后的脸可能不可见。提示词：thermal palette, heat as color, faces as warm masks, not green phosphor, not near-IR foliage."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "冷山脊上骑手与马呈暖形、石头暗、呼吸成雾，并使用铁红或白热色板时适用；不要渲染为绿色夜视或日间红外树林。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Night Vision 将残余光放大到荧光屏；Infrared 摄影记录近红外反射，常见白叶黑天。"
+        },
+        {
+          "index": 1,
+          "text": "Thermal 记录长波热辐射；Monochrome 是可见光灰度。"
+        },
+        {
+          "index": 2,
+          "text": "白热热成像可看似单色，但明度依据热量而非反射率。"
+        },
+        {
+          "index": 3,
+          "text": "Night Vision\n有人在黑暗中狩猎。"
+        },
+        {
+          "index": 4,
+          "text": "Infrared\n世界像另一颗行星，却仍是地球。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Night Vision"
+        },
+        {
+          "index": 1,
+          "alt": "Infrared"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《铁血战士》将热量作为外星视野，身体在冷丛林中呈暖形；《边境杀手》以热成像及相关设备观察突袭和边境。"
+        },
+        {
+          "index": 1,
+          "text": "这些是设备色板，不是应复制的普通调色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是夜视或近红外摄影：绿色颗粒与泛亮街灯、白树黑天，或普通主光塑形。"
+        },
+        {
+          "index": 1,
+          "text": "按温度组织明度或颜色，暖身体、冷环境，并指定色板。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Thermal 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将发出热量映射到假彩色或白热色板，记录温度而非普通摄影机可见光。"
+        },
+        {
+          "index": 2,
+          "text": "Thermal 与 Night Vision 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Night Vision 放大光，常绿色且有颗粒；Thermal 绘制热量，即使冷暗房间也可显示暖身体。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Thermal？"
+        },
+        {
+          "index": 5,
+          "text": "狩猎、搜救或瞄准中的温度是重点时；普通照明场景的科幻调色不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Thermal 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定 ironbow 或 white-hot 色板，写明 heat as color、暖脸和冷环境，避免绿色荧光屏及近红外白叶。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Thermal 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Night Vision"
+    },
+    {
+      "index": 2,
+      "alt": "Infrared"
+    },
+    {
+      "index": 3,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 5,
+      "alt": "Thermal"
+    }
+  ]
+}

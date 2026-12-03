@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/aerial-push",
+  "sourceHtmlSha256": "fd03cc93f1fa1d14c76dd85ebf7d26ff723b6195b85c8c51e0f102ceb48e6da9",
+  "description": "Aerial Push In 从真正的高空开始下降或前进，从城市、人群或地形的地图尺度中找到一个人物。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先展示系统，再找到其中的人；观众先看到容纳人物的网格、车队或沙漠。"
+        },
+        {
+          "index": 1,
+          "text": "已经处于眼平高度，或屋顶摇臂下降足以抵达面孔时不适合；起点高度是关键。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从真正航拍开始，下降和／或前进时保持方向可辨；不要从静态地图快速变焦，应实体移动。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：aerial push in from high altitude, descending and tightening from map to person."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合从系统中挑出一个人，例如从边境沙漠找到一辆无标志警车，再找到窗内的人脸。"
+        },
+        {
+          "index": 1,
+          "text": "不要从特写开始运动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aerial Pullback 是反方向，从人物到地图；Crane Down 通常从建筑高度的摇臂开始。"
+        },
+        {
+          "index": 1,
+          "text": "Establishing Shot 可以是静止起始画面；Aerial Push 是从地图到人物的旅程。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback\n结束章节，让地理占主导。"
+        },
+        {
+          "index": 3,
+          "text": "Crane Down\n从俯瞰视角进入人物。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 2,
+          "alt": "Crane Down"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《边境杀手》从空中在沙漠和边境设施中找到人物；《人类之子》通过从高到低的压力将人物置于崩溃的公共空间。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴寻找人物的机制，不必将政治背景作为装饰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Crane Down 或静态远景慢变焦：起点只是短臂高度，或只有光学放大没有下降。"
+        },
+        {
+          "index": 1,
+          "text": "从高空开始，向下并向内实体移动，最终人物清晰可辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Aerial Push In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "高空摄影机下降和／或前进，直到风景或城市中的一个人或车辆可辨。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial Push In 与 Crane Down 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crane Down 从当地高度沿摇臂下降；Aerial Push 从直升机或高空无人机高度开始，找到人物。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Aerial Push In？"
+        },
+        {
+          "index": 5,
+          "text": "需要先展示系统再选出人物时；已经在街面全景时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Aerial Push In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 high aerial start, camera descends and pushes in toward [Subject], from map to person, continuous, no snap zoom。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Aerial Push In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 5,
+      "alt": "Crane Down"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Aerial Push In"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/lsd",
+  "sourceHtmlSha256": "50450888c903ac155bc85ef4e1073f611e38b61c6bd9ca7224f0d41c44e298fc",
+  "description": "LSD 风格以光线拖影、轻微重影、过饱和光源和缓慢起伏的墙壁表现感知失稳，而非描绘药物使用或简单的彩虹滤镜。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合失常的夜晚、音乐和崩溃时刻：街道或房间不再稳定，但人物仍应清晰可辨，建筑仿佛呼吸。"
+        },
+        {
+          "index": 1,
+          "text": "灯光留下拖影；Acid 则是烧坏的胶片效果。"
+        },
+        {
+          "index": 2,
+          "text": "这里的感知仍在流动。不适合法庭、程序性叙事或需要笔直墙壁的场景。"
+        },
+        {
+          "index": 3,
+          "text": "如果灯光没有拖影、房间静止，那更接近霓虹黑色电影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "实现方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定机位或缓慢漂移，视平高度，35mm，保持一个清晰的空间。"
+        },
+        {
+          "index": 1,
+          "text": "指定光线拖影、轻微重曝、过饱和实景光和呼吸般的墙壁；不要添加药物用具。"
+        },
+        {
+          "index": 2,
+          "text": "不要叠加万花筒效果；让人物周围的拖影、强烈色彩与不稳定房间共同表现感知。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合失常的夜晚、音乐画面或崩溃时刻；不要用于法庭，也不要加入药物道具。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "相似技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Acid 是染料熔化、边缘被阳光烧坏的胶片；LSD 是仍有身体存在的房间中的流动感知。"
+        },
+        {
+          "index": 1,
+          "text": "Altered State 是更宽泛的光学类别；Color Shift 改变色相而不让建筑呼吸。"
+        },
+        {
+          "index": 2,
+          "text": "Acid：让染料失常。"
+        },
+        {
+          "index": 3,
+          "text": "Altered State：心智就是场景。"
+        },
+        {
+          "index": 4,
+          "text": "Color Shift：色彩本身成为事件。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Acid"
+        },
+        {
+          "index": 2,
+          "alt": "Altered State"
+        },
+        {
+          "index": 4,
+          "alt": "Color Shift"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的运用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Enter the Void 以拖影和过饱和表现街道；The Trip（1967）将房间作为不稳定的光学空间。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴光学规律，不复制海报。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见错误与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是彩虹滤镜，或同时堆叠 Acid 熔化与万花筒；建筑笔直、灯光没有拖影便偏离了效果。"
+        },
+        {
+          "index": 1,
+          "text": "保留一个房间、光线拖影、呼吸的墙壁和清晰的脸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 LSD 风格是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一种由拖影、呼吸的墙壁、过强色彩和不稳定空间构成的感知效果，并非药物使用场景。"
+        },
+        {
+          "index": 2,
+          "text": "LSD 与 Acid 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "LSD 强调流动拖影与建筑起伏；Acid 强调胶片染料烧坏和边缘熔化。"
+        },
+        {
+          "index": 4,
+          "text": "何时使用 LSD 风格？"
+        },
+        {
+          "index": 5,
+          "text": "用于失常的夜晚、音乐或崩溃；不适合需要稳定墙壁的法庭场景。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频描述？"
+        },
+        {
+          "index": 7,
+          "text": "指定一个街道或房间、清晰人物、拖影、呼吸的墙壁与强烈色彩；不要添加药物道具或多余效果。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "LSD 随时间变化的画面"
+    },
+    {
+      "index": 3,
+      "alt": "Acid"
+    },
+    {
+      "index": 5,
+      "alt": "Altered State"
+    },
+    {
+      "index": 7,
+      "alt": "Color Shift"
+    },
+    {
+      "index": 9,
+      "alt": "LSD"
+    }
+  ]
+}

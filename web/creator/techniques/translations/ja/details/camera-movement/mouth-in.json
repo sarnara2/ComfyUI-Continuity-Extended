@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/mouth-in",
+  "sourceHtmlSha256": "73f0181d5dce5730cb45eda233369e144217711ce124df111d0ff57e4f30779e",
+  "description": "Mouth Inは口元へ進み、唇や歯が画面の舞台になるまで近づくカメラ移動です。人物の肖像を越え、口の中を風景のように扱います。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "発話や食欲を場面の中心にします。口にした脅し、場所のように感じさせるキス、建築物のように見せる一口では、口は顔の一部以上の意味を持ちます。"
+        },
+        {
+          "index": 1,
+          "text": "Eating Zoomは同様の強い表現を食べ物中心にしたコミカルな手法です。作品が口を一つの空間として扱っていなければ、無関係な残酷描写の挿入とは異なります。"
+        },
+        {
+          "index": 2,
+          "text": "体の他の部分は画面から外します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "唇を前景に置き、口の内側へ到達する一続きの前進を指定します。"
+        },
+        {
+          "index": 1,
+          "text": "歯を建築物のように照らします。同時にラックフォーカスやホイップパンを加えません。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]へMouth In、発話や食欲の中へカメラが入り、唇を風景として見せる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "食欲、口にした脅し、場所のように感じさせるキスに使います。意図しない唐突な身体ホラーにはしないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Eyes Inは虹彩へ向かいます。Eating Zoomは食べ物が口に届く瞬間を前景に置く光学的な急速ズームです。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Upは口を固定して撮れます。Mouth Inは唇や歯が舞台になるまで移動します。"
+        },
+        {
+          "index": 2,
+          "text": "Eyes In\n思考を目の中に見せます。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        },
+        {
+          "index": 4,
+          "text": "Eating Zoom\n一口を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Eyes In"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 4,
+          "alt": "Eating Zoom"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『コックと泥棒、その妻と愛人』は口や食欲を空間のように扱います。『レクイエム・フォー・ドリーム』は口元の接写を欲求の場として使います。"
+        },
+        {
+          "index": 1,
+          "text": "口を風景として見せる表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは口を開けた顔の肖像です。歯は見えてもカメラが口の中に到達しないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "唇を越えた位置で終え、歯を建築物のように見せ、顔のミディアムクローズアップを残さないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるMouth Inとは？"
+        },
+        {
+          "index": 1,
+          "text": "口の中へカメラが入り、唇や歯が舞台になるまで近づく移動です。発話や食欲を場所のように扱います。"
+        },
+        {
+          "index": 2,
+          "text": "Mouth InとEating Zoomの違い"
+        },
+        {
+          "index": 3,
+          "text": "Mouth Inは口の中へ移動します。Eating Zoomは食べ物や食器を前景に、一口へ急にズームします。"
+        },
+        {
+          "index": 4,
+          "text": "Mouth Inはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "発話、空腹、キスを一つの場所のように感じさせたいときです。無関係な驚きの挿入には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でMouth Inを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "唇を越えて終わる前進を指定します。例：[Subject]へMouth In、発話や食欲の中へカメラが入り、唇を風景として見せる。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Mouth Inの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Eyes In"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Eating Zoom"
+    },
+    {
+      "index": 9,
+      "alt": "Mouth In"
+    }
+  ]
+}

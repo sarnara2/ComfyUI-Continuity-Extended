@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/cinema-verite",
+  "sourceHtmlSha256": "19ea7c328ac52e69d028a936e3c242bef2af9df81d0d66a170e07744d85503c2",
+  "description": "Cinéma Vérité 使用现场光、变焦寻找画面和摄影者的在场作为催化作用；不刻意美化的 16mm 或数码影像、混合色温及寻焦不是遗失业余录像。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "生活不为主光摆拍：有人说话，变焦找到他，窗户或实用灯照明，摄影者的提问或靠近改变现场。"
+        },
+        {
+          "index": 1,
+          "text": "画面可以迟到、构图偏离或窗户过曝，这是这种方法的约定。"
+        },
+        {
+          "index": 2,
+          "text": "若重点是精致画面或虚构摄像机的故事则不适合；Blockbuster Gloss 在此会像宣传。"
+        },
+        {
+          "index": 3,
+          "text": "Found Footage 需要故事中处于危险的操作者；Documentary 范围更广，也包括静态访谈和档案。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "只用现场光，或少量仍像室内光的机顶反射；使用 16mm 或 12–120 级 ENG 长变焦寻找焦点和景别。"
+        },
+        {
+          "index": 1,
+          "text": "手持或独脚架，平视并即时反应；保留钨丝灯与日光混合。"
+        },
+        {
+          "index": 2,
+          "text": "不加轮廓或漂亮逆光；提示现场光、不精致构图、变焦寻找及未经摆拍的生活。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合美化会显得虚假且创作者在场本身影响事件时；不要在仍采用三点布光的剧本场景上仅加抖动滤镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cinéma Vérité 是纪录现实中的介入和现场光；Documentary 也包含坐访及档案。"
+        },
+        {
+          "index": 1,
+          "text": "French New Wave 将工具借给虚构叙事，加入跳切及影迷式调度；Handheld 只是持机方式。"
+        },
+        {
+          "index": 2,
+          "text": "Available Light 只指光源；Found Footage 在故事中创造录像。"
+        },
+        {
+          "index": 3,
+          "text": "Handheld\n紧迫、纪实或无法静止的心理。"
+        },
+        {
+          "index": 4,
+          "text": "Available Light\n忠于现有时刻的光。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Handheld"
+        },
+        {
+          "index": 2,
+          "alt": "Available Light"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《别回头》以变焦寻找化妆间中的公众人物；《初选》让摄影机在竞选室内使用现场光。"
+        },
+        {
+          "index": 1,
+          "text": "《阿尔及尔之战》是经过表演的新闻纪录片式近亲；学习语言而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是带时间戳及恐慌的 Found Footage，或有干净逆光的精致访谈；三点布光、轮廓光或录像设备故事是信号。"
+        },
+        {
+          "index": 1,
+          "text": "撤去电影灯，让变焦寻找，并让创作者作为在场者而非恐怖片操作者存在。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cinéma Vérité 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一种纪录方法，以现场光、变焦寻找和创作者在场见证或触发未经摆拍的生活；摄影机是催化者。"
+        },
+        {
+          "index": 2,
+          "text": "Cinéma Vérité 与 Documentary 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Documentary 包括访谈、档案、观察及伪纪录片；Vérité 是现场光、变焦和在场的具体方法。窗边坐访可属于 Documentary 而非 Vérité。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Cinéma Vérité？"
+        },
+        {
+          "index": 5,
+          "text": "美化房间会像宣传、创作者在场很重要时；遗失录像恐怖、广告大片或要求轮廓光的剧本不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cinéma Vérité 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Cinéma vérité treatment of [Subject], available light, unpretty frames, zooming to find, mixed color, life unstaged. 指定真实光源，不加时间戳、轮廓光或摇臂。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cinéma Vérité 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Handheld"
+    },
+    {
+      "index": 3,
+      "alt": "Available Light"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Cinéma Vérité"
+    }
+  ]
+}

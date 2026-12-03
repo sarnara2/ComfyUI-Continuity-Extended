@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/two-shot",
+  "sourceHtmlSha256": "fd20485dfb2dd1f1ea261d9e22d1751e66de55ee28c6df0fa82e47116a627ea1",
+  "description": "Two-Shot 将两位主要人物共同放入构图，让观众比较距离和姿态；两人之间的空间也是表达的一部分。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "当关系就是镜头时，过早切单人镜头会剥夺同时观察两人的机会。双人镜头让观众选择看哪张脸，不用剪辑即可看见倾身、退缩或距离扩大。"
+        },
+        {
+          "index": 1,
+          "text": "当一人必须主导画面、第三人是关系中的主要角色，或过于保守的广景会隐藏两人表演时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "保持头部大小可读。侧面、均分、行走或前后分层都是同一任务的变体：两人、一张画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "平衡或有意打破两人头部大小，建立可读轴线。"
+        },
+        {
+          "index": 1,
+          "text": "餐桌或步行距离常用 40 至 50 毫米；决定是否用焦点或光线优待一张脸。"
+        },
+        {
+          "index": 2,
+          "text": "距离微小变化就是表演。提示词：Two-shot of [Subject] with a second figure, the space between them doing narrative work, 50mm, shared frame as relationship."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合关系本身是重点：餐桌上的两人、同行或共同沉默。不要用过空广景隐藏两张脸；场景变成三人关系时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder Coverage 以一张脸为焦点，伙伴只作为前景肩膀，不是共享双人肖像；Single 去掉伙伴。"
+        },
+        {
+          "index": 1,
+          "text": "Three-Shot 加入第三主要人物和新的权力关系；Two-Shot 让两人共同主导画面。"
+        },
+        {
+          "index": 2,
+          "text": "正反打是剪辑模式，不是此景别。"
+        },
+        {
+          "index": 3,
+          "text": "Three-Shot\n三人之间有权力关系。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n让眼睛、嘴或扳机等细节成为场景。"
+        },
+        {
+          "index": 5,
+          "text": "Choker Shot\n情绪无处可藏。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Three-Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 3,
+          "alt": "Choker Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《盗火线》先在餐桌两侧共同构图两位对手，再穿插单人镜头，使距离可见；《假面》在严厉的共同构图中并置面孔。"
+        },
+        {
+          "index": 1,
+          "text": "《爱在黎明破晓前》和《桃色公寓》让两人同框，使行走与室内空气成为关系。"
+        },
+        {
+          "index": 2,
+          "text": "Persona 1966\n面孔在共同构图中并置并建立关系。"
+        },
+        {
+          "index": 3,
+          "text": "Heat 1995\n餐厅会面先建立桌子两侧的对手，再穿插单人镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Persona 1966"
+        },
+        {
+          "index": 1,
+          "alt": "Heat 1995"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是只有一张脸和模糊肩膀的过肩镜头、剪在一起的单人镜头，或两人小到关系消失的广景。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：两位主要人物、可比较的大小、两人间距离可见。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Two-Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "同一构图包含两位主要人物，让关系、距离和姿态可见；两人间的空间与面孔同样重要。"
+        },
+        {
+          "index": 2,
+          "text": "Two-Shot 与 Over-the-Shoulder Coverage 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Two-Shot 让两人共同主导画面；过肩镜头以近侧肩膀作前景片段，远侧面孔为主体。如果只有一张脸清晰，就是过肩而非双人镜头。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Two-Shot？"
+        },
+        {
+          "index": 5,
+          "text": "关系是事件、观众应同时观察两人时使用；不要用过空广景隐藏表演，也不适合三人权力关系。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Two-Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Two-shot of [Subject] with a second figure, the space between them doing narrative work. 指明侧面、面对或前后分层，保持两张脸可辨。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Two-Shot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 6,
+      "alt": "Choker Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Persona 1966"
+    },
+    {
+      "index": 8,
+      "alt": "Heat 1995"
+    },
+    {
+      "index": 9,
+      "alt": "Two-Shot"
+    }
+  ]
+}

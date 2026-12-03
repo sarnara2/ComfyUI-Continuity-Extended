@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/naturalistic-ambient",
+  "sourceHtmlSha256": "6c8d2e67270163d553352cc8a34be3aa285b31368b8bf72913823697a343eede",
+  "description": "자연스러운 주변 조명은 광원을 추가하더라도 방이나 하늘에 있을 법한 부드러운 방향성 빛으로 피사체를 감싸 조명의 설계가 드러나지 않게 한다. 그림자는 그럴듯하게 유지한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "보이지 않는 설계다. 부엌, 자동차 또는 휴가 아파트에서 빛이 공간 자체처럼 느껴져 관객이 조명을 의식하지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "독립 드라마는 강한 주광으로 감정을 강조하지 않으려고 사용한다. 연극적인 분할, 버터플라이나 콘서트 윤곽광이 목적이라면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "빛이 너무 완전히 감싸 방향이 사라지면 방이 평평해진다. 자연스러운 빛에도 창문 쪽 방향은 남는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "실제 창문이나 상부 조명에서 시작하고 같은 축에 큰 소프트 광원이나 바운스를 더한다. 대비는 보통 4:1 미만으로 부드럽게 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "빛의 성질은 부드럽고 색은 유리로 들어오는 자연광이나 황혼의 따뜻한 텅스텐처럼 공간에 맞춘다. 천장으로 설명할 수 없는 헤어 라이트와 램프로 설명할 수 없는 키커를 피한다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]를 감싸는 부드러운 방의 빛, 자연스러운 그림자와 창문을 근거로 한 방향을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "조명한 티가 나지 않아야 하는 조용한 현대극이나 기억에 사용한다. 누아르의 그래픽 그림자나 글래머가 목적이라면 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Available Light는 추가 광원을 금지하지만 이 표현은 추가할 수 있다. Soft Light는 빛의 성질이다."
+        },
+        {
+          "index": 1,
+          "text": "Motivated Lighting은 광원의 근거이고 Naturalistic Ambient는 전체적으로 연출되지 않은 듯한 빛이다. Bounce는 흔한 방법이다."
+        },
+        {
+          "index": 2,
+          "text": "High-Key는 대부분의 생활 공간보다 밝고 균일하다."
+        },
+        {
+          "index": 3,
+          "text": "Soft Light\n아름다움, 기억 또는 친절함."
+        },
+        {
+          "index": 4,
+          "text": "Available Light\n현재 시간대의 빛을 받아들인다."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Available Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aftersun은 휴가 공간과 하늘의 빛이 자연스럽게 발견된 듯 보이게 한다. Manchester by the Sea는 뉴잉글랜드의 실내와 겨울 자연광을 그럴듯하게 감싼다."
+        },
+        {
+          "index": 1,
+          "text": "추가 조명이 있어도 주광 위치를 과시하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "삼점 조명이나 가공하지 않은 한낮 햇빛이 될 수 있다. 천장으로 설명할 수 없는 윤곽광이나 차분한 장면에 강한 햇빛이 있는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "모든 광원을 창문 방향에 맞추고 방향이 부드러운 한쪽으로만 남을 때까지 부드럽게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Naturalistic Ambient란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "일반적인 방이나 하늘의 빛처럼 보이게 설계한 부드러운 조명입니다. 광원을 추가할 수 있지만 방향, 성질과 색은 공간에 맞아야 합니다."
+        },
+        {
+          "index": 2,
+          "text": "Naturalistic Ambient와 Available Light의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Available Light는 이미 있는 빛만 사용합니다. Naturalistic Ambient는 이를 모방하며 얼굴을 읽을 수 있도록 숨은 조명을 추가할 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Naturalistic Ambient는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "조명한 티가 나지 않아야 하는 조용한 드라마에 사용합니다. 그래픽 그림자나 글래머가 핵심이면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Naturalistic Ambient를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "부드럽게 감싸는 방의 빛, 자연스러운 그림자와 창문 방향을 지정하세요. 연극적인 헤어 라이트와 강한 키커는 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Naturalistic Ambient example"
+    },
+    {
+      "index": 1,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 2,
+      "alt": "Available Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Naturalistic Ambient"
+    }
+  ]
+}

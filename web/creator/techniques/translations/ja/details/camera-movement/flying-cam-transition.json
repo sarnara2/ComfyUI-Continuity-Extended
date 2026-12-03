@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/flying-cam-transition",
+  "sourceHtmlSha256": "a5e2cacd64865505ccecbc9c92c10933e0b3e858c1ba21b0d7c9b13144250e13",
+  "description": "Flying Cam Transitionは一続きの飛行で壁や窓を抜け、別の部屋に着地します。建築がトンネルになり、隠しカットではなく移動で空間をつなぎます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カットせず部屋を変えます。技巧的な導入、夢、心としての家に。カメラは明示された境界を通る分かりやすい経路を飛び到着します。"
+        },
+        {
+          "index": 1,
+          "text": "通過するトラックで隠したカットは違います。Through-Objectは小道具を使い、こちらは建物を使います。"
+        },
+        {
+          "index": 2,
+          "text": "位置関係が分からなければ技巧はノイズになります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "計画された3Dか実撮影の経路でFPVの勢いを使い、窓、穴、ドアを抜け、二つ目の空間で落ち着きます。被写体は向こうで待つか一緒に移動します。"
+        },
+        {
+          "index": 1,
+          "text": "一つの動き。例: Flying-cam transition through [Subject]'s world, one continuous flight that punches a wall or window and lands in a new room."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一回の飛行で部屋を変える場面に。すべての場面の間で使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pass Throughは直線的に物質を無視することもできます。FPV Droneは飛行の手段で、Transitionは新しい空間へつなぐ設計です。"
+        },
+        {
+          "index": 1,
+          "text": "Set Transitionは設計された接続の広い概念。Through-Objectは壁のトンネルではなくカップや鍵穴を使います。"
+        },
+        {
+          "index": 2,
+          "text": "Pass Through\n映像ではなく建物を切ります。"
+        },
+        {
+          "index": 3,
+          "text": "FPV Drone\n不可能な接近と速度。レンズ付きのミサイル。"
+        },
+        {
+          "index": 4,
+          "text": "Set Transition\n位置関係そのものが編集します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pass Through"
+        },
+        {
+          "index": 2,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 4,
+          "alt": "Set Transition"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『エンター・ザ・ボイド』は壁や窓を一続きに飛び、『バードマン』はカットせず境界を抜けて空間の連続を技巧にします。"
+        },
+        {
+          "index": 1,
+          "text": "飛行、穴、着地の文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗い画面の隠しカットとの混同。穴を通る移動なしに新しい部屋へ飛ぶのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "明示した境界を飛び抜けて着地し、位置関係を分かるように保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFlying Cam Transitionとは？"
+        },
+        {
+          "index": 1,
+          "text": "壁や窓を抜けて新しい部屋に着地し、カットせず空間を変える一続きの飛行です。"
+        },
+        {
+          "index": 2,
+          "text": "Flying Cam TransitionとPass Throughの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Pass Throughは物質を無視することもできる経路。Flying Cam Transitionは特に建築をトンネルにして飛び、設計された接続として着地します。"
+        },
+        {
+          "index": 4,
+          "text": "Flying Cam Transitionを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "導入や夢の地理で一回の飛行によって部屋を変える場面に。標準的な場面転換には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "明示した境界を抜け新しい空間へ入る一回の飛行を指定。例: Flying-cam transition through [Subject]'s world, one continuous flight that punches a wall or window and lands in a new room."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "飛行による場面転換の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Pass Through"
+    },
+    {
+      "index": 5,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 7,
+      "alt": "Set Transition"
+    },
+    {
+      "index": 9,
+      "alt": "飛行による場面転換"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/noir",
+  "sourceHtmlSha256": "a071e544562f5b15e93294419191308310710d5bd9e37db4a9542bc7460204eb",
+  "description": "Noir 预设用湿街道、百叶窗遮光和有动机的硬光塑造犯罪感：深黑阴影中脸部一半消失。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "犯罪、良心和审判人的城市：深处一盏实景灯，可选烟雾，以强烈明暗对比为规则。"
+        },
+        {
+          "index": 1,
+          "text": "可保持银黑，也可指定湿润霓虹；情景喜剧厨房不需要百叶窗，除非黑色电影本身是笑点。"
+        },
+        {
+          "index": 2,
+          "text": "柔光和模糊的黑色只是忧郁，不是 Noir。"
+        },
+        {
+          "index": 3,
+          "text": "需要彩色时代的忧郁可指定 Neo-Noir。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "眼平或略低、35mm、固定机位；有动机的硬主光、遮光片条纹、湿沥青，脸部一半陷入黑暗。"
+        },
+        {
+          "index": 1,
+          "text": "深处保留一盏实景灯。提示词：Noir look on [Subject], wet streets, venetian gobos, a crime already in the lighting."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合犯罪、良心或审判人物的城市；不要仅使用柔暗调色，也不要无理由放进情景喜剧厨房。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Film Noir 是 20 世纪 40 年代犯罪电影语言；Neo-Noir 加入彩色时代的霓虹和后期科技。"
+        },
+        {
+          "index": 1,
+          "text": "此预设强调湿街、遮光片和硬主光；黑色浑浊只是忧郁。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noir\n犯罪、罪疚和街灯。"
+        },
+        {
+          "index": 3,
+          "text": "Neo-Noir\n彩色时代后的黑色电影。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Film Noir"
+        },
+        {
+          "index": 1,
+          "alt": "Neo-Noir"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《第三人》使用硬朗夜景、湿石和道德阴影；指定霓虹时可借鉴彩色近亲《亡命驾驶》。"
+        },
+        {
+          "index": 1,
+          "text": "阴影本身承担叙事。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "深青色暗照片或柔主光会使黑色浑浊。"
+        },
+        {
+          "index": 1,
+          "text": "使用有动机的硬主光、遮光条纹、湿街道及半边隐没的脸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Noir 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "湿街道、百叶窗遮光、有动机硬主光及强烈明暗对比构成的夜景配方，而非普通暗色 LUT。"
+        },
+        {
+          "index": 2,
+          "text": "Noir 与 Neo-Noir 的区别"
+        },
+        {
+          "index": 3,
+          "text": "经典 Noir 可保持银黑；Neo-Noir 用彩色与后期科技重塑罪疚，霓虹忧郁可明确指定 Neo-Noir。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Noir？"
+        },
+        {
+          "index": 5,
+          "text": "犯罪、良心或审判人物的城市；情景喜剧厨房和柔暗调色不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Noir 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定硬主光与湿街，再写 Noir look on [Subject], wet streets, venetian gobos, a crime already in the lighting，保持对比，避免浑浊青色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Noir 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 2,
+      "alt": "Neo-Noir"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Noir"
+    }
+  ]
+}

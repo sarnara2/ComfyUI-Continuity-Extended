@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/random-glow",
+  "sourceHtmlSha256": "25c1dad8f7b4d1c3d2f94cc63a0ed06ec43cc4522c60f09bf86cd3c3d9d2f20d",
+  "description": "Random Glow 使用没有明确光源的光球与模拟漏光，让画面仿佛被游移的灯光萦绕；均匀的柔光并非这种效果。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合梦境、夜生活或劣化胶片般的记忆：保留部分光球和清晰皮肤，面部仍可辨认。具有明确光源的布光则相反。"
+        },
+        {
+          "index": 1,
+          "text": "不适合手术剧；每个光源都能解释，或光晕淹没全画面而看不清主体，都不符合这种风格。"
+        },
+        {
+          "index": 2,
+          "text": "随机意味着不均匀。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定机位，35 至 50 毫米镜头，保持面部清晰。"
+        },
+        {
+          "index": 1,
+          "text": "使用不规则光晕、彩色光球和模拟漏光，不要覆盖整个画面。提示词：Random glow on [Subject], unmotivated orbs and analog leaks, a frame haunted by lamps."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合梦境、夜生活与模拟恐怖记忆，不适合手术场景；不要让光晕均匀。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Light Leak 是胶片边缘特定的漏光；Halation 是胶片高光周围的红色光晕。"
+        },
+        {
+          "index": 1,
+          "text": "Random Glow 组合无明确光源的光球与漏光；有明确实际光源的布光则是相反目的。"
+        },
+        {
+          "index": 2,
+          "text": "Light Leak\n表现记忆、受损时间或模拟意外。"
+        },
+        {
+          "index": 3,
+          "text": "Halation\n让高光像胶片般溢散，而非像视频般削波。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Light Leak"
+        },
+        {
+          "index": 1,
+          "alt": "Halation"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "音乐视频会有意保留光学意外；模拟恐怖循环影像用不应存在的灯光萦绕画面。"
+        },
+        {
+          "index": 1,
+          "text": "保留意外效果，不复制具体片段。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见问题是均匀柔光，或过强光晕遮住脸；迹象是全画面亮度一致。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：不均匀光球、漏光、部分清晰皮肤，保持主体可辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Random Glow 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将无明确光源的光球与模拟漏光作为风格保留；均匀漂亮的柔光不属于此效果。"
+        },
+        {
+          "index": 2,
+          "text": "Random Glow 与 Light Leak 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Light Leak 是胶片边缘特定的漏光或眩光；Random Glow 还可包含没有实际光源的光球。如果每个光晕都有灯，更接近有明确光源的布光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Random Glow？"
+        },
+        {
+          "index": 5,
+          "text": "适合梦境、夜生活和模拟恐怖记忆，不适合手术场景与均匀柔光。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Random Glow 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "保持面部清晰，然后写：Random glow on [Subject], unmotivated orbs and analog leaks, a frame haunted by lamps. 要求不均匀光晕并保留部分清晰皮肤。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Random Glow 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Light Leak"
+    },
+    {
+      "index": 4,
+      "alt": "Halation"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Random Glow"
+    }
+  ]
+}

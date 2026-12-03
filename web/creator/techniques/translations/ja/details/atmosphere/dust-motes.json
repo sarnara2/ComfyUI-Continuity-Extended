@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/dust-motes",
+  "sourceHtmlSha256": "498aff2404d65a726697a5b46a6eba8eb875a11ef182f3bd3eb98c0599a630d2",
+  "description": "光の筋の中に浮かぶ個々の塵です。静かな空気の中をゆっくり漂い、部屋全体を覆う霧ではなく光の中で時間を感じさせます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "閉ざされた部屋に窓から光が差し、小さな粒が漂い、上がり、落ちます。"
+        },
+        {
+          "index": 1,
+          "text": "動かない空間にも生命があります。空気中の粒によって時間が見えます。"
+        },
+        {
+          "index": 2,
+          "text": "教会、寝室、夕日の納屋など、静けさを空虚にしたくない場面に。煙草からの帯はSmoke、奥の壁を隠す濃い空気はFogです。"
+        },
+        {
+          "index": 3,
+          "text": "燃える粒はSparks and Embersです。部屋全体が乳白色なら充満しすぎです。"
+        },
+        {
+          "index": 4,
+          "text": "塵には暗い周囲と強い光の筋が必要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "窓やブラインド、照明で光の筋を作り、その外側を暗く保ちます。細かな粒子を少量入れます。"
+        },
+        {
+          "index": 1,
+          "text": "逆光か横光で粒の散乱光を捉えます。風ではなく対流によるゆっくりした動きにします。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: dust motes hanging in a shaft of light around [Subject], slow particles, a room that has been closed, time made visible."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "静かな間、祈り、記憶のある家に使います。強風やクラブの広い光には使いません。"
+        },
+        {
+          "index": 1,
+          "text": "カメラが速く動くと粒は筋やノイズになります。粒を一つずつ見せたい場合のみSlow Motionと組み合わせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Volumetric Lightは光の筋、Dust Motesはその中の数えられる粒です。Smokeは連続した煙の量です。"
+        },
+        {
+          "index": 1,
+          "text": "Sparks and Embersは発光し短命です。Atmospheric Hazeは遠景を薄くします。"
+        },
+        {
+          "index": 2,
+          "text": "Dust Motesはゆっくりした個別の粒で光の筋に局在します。"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light\n被写体だけでなく空気を写す。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 1,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 3,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Assassination of Jesse James by the Coward Robert Fordは窓の光と空気中の粒で時間を感じさせます。The Tree of Lifeは家庭や宇宙の光の筋に粒を浮かべます。"
+        },
+        {
+          "index": 1,
+          "text": "均一に照らした部屋を古びた色にするのでなく、光の筋と粒を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "煙を部屋に満たすことや、粒のない光の筋とは異なります。乳白色の部屋、光の筋の欠如、火花が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "強い光の筋、暗い周囲、数えられるゆっくりした粒、逆光を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDust Motesとは？"
+        },
+        {
+          "index": 1,
+          "text": "光の筋の中に見える個々の塵です。部屋全体を霧にせず、静かな空気と時間を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "Volumetric Lightとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Lightは見える光の筋、Dust Motesはその中の粒です。均一な薄霧の筋と異なり、個別の粒が必要です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "閉じた部屋、夕日、教会など、静けさに生命感を加えたい場合に。空間全体を満たさず火花と混同しません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "部屋全体ではなく光の筋の中に粒を指定します。例: dust motes hanging in a shaft of light around [Subject], slow particles, a room that has been closed. 暗い周囲と逆光も指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "光に浮かぶ塵の例"
+    },
+    {
+      "index": 1,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 2,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 4,
+      "alt": "Rain"
+    },
+    {
+      "index": 5,
+      "alt": "Dust Motes"
+    }
+  ]
+}

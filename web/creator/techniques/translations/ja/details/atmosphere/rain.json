@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/rain",
+  "sourceHtmlSha256": "599fdb861b3827393e84e3325fd0e1fd863d907202011f0f54bb1479498a8988",
+  "description": "降る水を逆光の筋として見せ、濡れた地面を鏡のように反射させます。逆光がなければ雨粒は消え、地面を濡らさなければ不自然になります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "灯りとレンズの間を銀色の針が通り、肩が濡れて暗くなります。"
+        },
+        {
+          "index": 1,
+          "text": "水たまりがネオンを映します。天候が目に見える打楽器になります。"
+        },
+        {
+          "index": 2,
+          "text": "空気を見せ、地面を反射させます。窓だけでなく奥行き全体を濡らしたい場面に使います。"
+        },
+        {
+          "index": 3,
+          "text": "降る雨なしで夜の路面を反射させるならWet-Down、静かな幕で景色を隠すならFogです。"
+        },
+        {
+          "index": 4,
+          "text": "明るい曇り空を背景にすると雨は見えません。雨粒の後ろからレンズへ向けて照らします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雨装置や実際の雨を逆光か横光で照らし、暗めの背景で筋を分離します。"
+        },
+        {
+          "index": 1,
+          "text": "雨が弱くても地面を濡らします。シャッター角度で筋の長さと粒の見え方を調整します。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: heavy rain around [Subject], backlit drops, wet-down pavement, umbrellas, silver streaks, weather as percussion."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜の街、屋上、刑務所の中庭など、降る水の層が必要な場面に。色処理や窓の水滴だけで済ませません。"
+        },
+        {
+          "index": 1,
+          "text": "空気が空で路面だけ光るならWet-Downです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Wet-Downは降雨なしでも濡れた地面に光を映せます。Atmospheric Hazeは遠距離の散乱です。"
+        },
+        {
+          "index": 1,
+          "text": "Snowは積もる氷、Fogは人物を隠す局所的な幕です。"
+        },
+        {
+          "index": 2,
+          "text": "Rainは落ち、逆光で筋になり、地面を濡らします。"
+        },
+        {
+          "index": 3,
+          "text": "Wet-Down\n夜の屋外を輝かせる。"
+        },
+        {
+          "index": 4,
+          "text": "Atmospheric Haze\n数キロの距離を見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Fog\n地形を隠し、登場を遅らせる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Wet-Down"
+        },
+        {
+          "index": 1,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 2,
+          "alt": "Fog"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blade Runnerは逆光の雨と反射する街で夜を作ります。Sevenは捜査の上に雨を絶えず重ねます。"
+        },
+        {
+          "index": 1,
+          "text": "The Shawshank Redemptionは中庭の嵐を身体全体の解放として使います。衣装の模倣でなく雨粒、逆光、濡れた地面を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "濡れた地面だけのWet-Downや青いLUTは雨ではありません。灯りの前に筋がなく、肩が乾き、水たまりもないのが兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "雨粒を空中に置き、逆光で照らし、地面を濡らします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のRainとは？"
+        },
+        {
+          "index": 1,
+          "text": "逆光で見える落下する水と、反射する濡れた地面を使う効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Wet-Downとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Wet-Downは雨が降らなくても地面を濡らして反射を作ります。Rainは空中に落ちる水滴を加えます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "空気に筋、地面に反射が必要なときに。路面だけを光らせるなら不要で、明るい空では逆光が必要です。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "逆光の雨粒と濡れた地面を指定します。例: heavy rain around [Subject], backlit drops, wet-down pavement, silver streaks. 雨の後ろの灯りも指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "雨の例"
+    },
+    {
+      "index": 1,
+      "alt": "Wet-Down"
+    },
+    {
+      "index": 2,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 3,
+      "alt": "Fog"
+    },
+    {
+      "index": 4,
+      "alt": "Rain"
+    }
+  ]
+}

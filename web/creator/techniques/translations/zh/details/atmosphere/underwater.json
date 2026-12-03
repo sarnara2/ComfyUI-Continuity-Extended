@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/underwater",
+  "sourceHtmlSha256": "2b1a41985347693ad1636aba5d1f02fc29996e2256815c76db32d926b1ffe128",
+  "description": "Underwater 将摄影机置于水中，以焦散、浮力、颗粒和消失的地平线改变轮廓；头发与布料在水中缓慢运动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "头发和布料延迟漂动，水面如天花板投下移动光网。"
+        },
+        {
+          "index": 1,
+          "text": "没有站立地平线，只有向上银光和向下黑暗。"
+        },
+        {
+          "index": 2,
+          "text": "适用于真正浸没的泳池、海洋、水箱或洪水；干燥慢动作加蓝调无法模拟空气中的头发运动。"
+        },
+        {
+          "index": 3,
+          "text": "有天空和涌浪的水面故事应使用 Ocean；颜色随深度消失，红色最先衰减。"
+        },
+        {
+          "index": 4,
+          "text": "十米深处仍鲜红的裙子意味着视觉仍像在空气中。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将镜头装入防水壳并浸入水或可信水箱，以太阳或硬光透过水面形成焦散。"
+        },
+        {
+          "index": 1,
+          "text": "逆光照亮气泡和泥沙，服装与头发必须漂浮。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机受水阻运动较慢。提示词：underwater of [Subject], caustics, muffled space, hair and cloth in slow water, a world without horizon."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合潜水、溺水、生物或被淹走廊，不适合干燥卧室。"
+        },
+        {
+          "index": 1,
+          "text": "需要水面和天空时先用 Ocean，情节潜水后再转入水下。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Ocean 是涌浪、地平线与盐光的水面世界；Atmospheric Haze 是空气散射。"
+        },
+        {
+          "index": 1,
+          "text": "Slow Motion 是可搭配水下的帧率选择，但水下介质自身具有折射、焦散、浮力且没有空气地平线。"
+        },
+        {
+          "index": 2,
+          "text": "Atmospheric Haze\n展示公里而非仅仅米。"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        },
+        {
+          "index": 4,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 1,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 3,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《碧海蓝天》生活在水的介质中；《水形物语》让水箱与运河成为另一种重力。"
+        },
+        {
+          "index": 1,
+          "text": "《霹雳弹》展示真正浸没空间中的动作；应使用焦散和漂浮，而非给干燥演员套青色 LUT。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是在空气中套蓝色调或用船上海面画面替代：布料下垂、头发落下、有天际线且无焦散。"
+        },
+        {
+          "index": 1,
+          "text": "将摄影机浸入水中，让布料漂浮，增加焦散和逆光泥沙，去除空气地平线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Underwater 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机和主体置于水中，以焦散、浮力、颗粒和没有空气地平线的空间重写画面。"
+        },
+        {
+          "index": 2,
+          "text": "Underwater 与 Ocean 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Ocean 是有天空和浪涌的水面；Underwater 将水面变成天花板，是不同介质。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Underwater？"
+        },
+        {
+          "index": 5,
+          "text": "场景真正浸没时；空气中的蓝调或慢动作、船上的地平线都不能替代。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Underwater 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定焦散、漂浮布料、逆光泥沙或气泡及无空气地平线，例如：underwater of [Subject], caustics, hair and cloth in slow water."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Underwater 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 4,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 6,
+      "alt": "Rain"
+    },
+    {
+      "index": 7,
+      "alt": "Underwater"
+    }
+  ]
+}

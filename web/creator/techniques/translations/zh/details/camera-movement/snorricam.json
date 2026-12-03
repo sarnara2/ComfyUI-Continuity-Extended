@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/snorricam",
+  "sourceHtmlSha256": "8e75ae638380fb267805bc9ca172f0f40bb51414627515ca274ca5128221dcd9",
+  "description": "SnorriCam 将摄影机固定在表演者身体上并朝向佩戴者，使脸部相对画面稳定，而环境在身后摇晃。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把观众困在无法逃离的身体中；人物固定而街道晃动，使恐慌、醉态或解离成为空间体验。"
+        },
+        {
+          "index": 1,
+          "text": "它面向佩戴者，不是人物所见的第一人称视角。"
+        },
+        {
+          "index": 2,
+          "text": "也不是展示世界的身体摄像机或从后方跟随。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用安全合身的轻型身体支架，或在虚拟场景重现相对运动；保留细微身体动作，但不要让脸独立于躯干漂浮。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：SnorriCam body-mounted on the subject, camera locked to the torso, face pinned, world sloshing behind."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让观众陷入人物身体，例如恐慌地走在人行道上，瞳孔稳定而店面错动。"
+        },
+        {
+          "index": 1,
+          "text": "不要用于观看街道的 POV。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Point of View 展示人物看到的事物；Handheld 是附近操作者持机，不固定在胸前。"
+        },
+        {
+          "index": 1,
+          "text": "Locked-On 可绑定车辆或下落物体；SnorriCam 则固定在身体上并面向演员。"
+        },
+        {
+          "index": 2,
+          "text": "Point of View\n迫使观众认同人物视角。"
+        },
+        {
+          "index": 3,
+          "text": "Handheld\n紧迫感、纪录片现场感或焦躁心理。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Point of View"
+        },
+        {
+          "index": 2,
+          "alt": "Handheld"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《梦之安魂曲》在恐慌与迷失段落使用身体支架；《死亡密码》固定马克斯的脸，让城市运动失稳。"
+        },
+        {
+          "index": 1,
+          "text": "《穷街陋巷》也属于这一身体支架家族；脸稳定而世界不稳定是关键。"
+        },
+        {
+          "index": 2,
+          "text": "《梦之安魂曲》（2000）\n恐慌和迷失中的身体固定镜头。"
+        },
+        {
+          "index": 3,
+          "text": "《死亡密码》（1998）\n马克斯在城市中失稳移动。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Requiem for a Dream 2000"
+        },
+        {
+          "index": 1,
+          "alt": "Pi 1998"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 POV 或背后 Follow Shot：观众看到人物所见的街道，或只看到背影。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机固定身体、对准脸部，让背景错动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 SnorriCam 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机固定在表演者身上并朝向其脸，使脸相对稳定而环境移动。"
+        },
+        {
+          "index": 2,
+          "text": "SnorriCam 与 POV 的区别"
+        },
+        {
+          "index": 3,
+          "text": "POV 展示人物看到的世界；SnorriCam 展示与躯干绑定的人物及身后失稳环境。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 SnorriCam？"
+        },
+        {
+          "index": 5,
+          "text": "需要用身体视角表现恐慌、药物影响或解离时；不要用作观看街道的头盔相机。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 SnorriCam 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 body-mounted camera locked to the torso, face centered and pinned, background sliding wildly，并禁止环境 POV。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "SnorriCam 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Point of View"
+    },
+    {
+      "index": 5,
+      "alt": "Handheld"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Requiem for a Dream 2000"
+    },
+    {
+      "index": 10,
+      "alt": "Pi 1998"
+    },
+    {
+      "index": 11,
+      "alt": "SnorriCam"
+    }
+  ]
+}

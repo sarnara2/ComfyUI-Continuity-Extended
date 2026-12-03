@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/bleach-bypass",
+  "sourceHtmlSha256": "e46a0cd79ec961f2fc0c11526c55ba5fabf588815b507c46988246eb9f9f07d6",
+  "description": "Bleach Bypass 在冲洗中保留银盐或模拟该效果，使染料图像叠加金属密度；反差和颗粒增强、饱和度降低、高光变得刺烈。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界显得粗粝、受污染或疲惫；战斗、犯罪和无情城市适合此效果，因为色彩被压制，而非优雅地分离。"
+        },
+        {
+          "index": 1,
+          "text": "皮肤可偏黄铜或灰色，黑位压实。"
+        },
+        {
+          "index": 2,
+          "text": "这是协调的色调系统，不只是移除色相；需要互补色影棚冲击感时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orange 保留暖肤色与青天空；Bleach Bypass 不制造欢快色轮。真正 Monochrome 也不适合，因为这里仍残留少量色度。"
+        },
+        {
+          "index": 4,
+          "text": "没有银盐反差的普通 Desaturation 是更浅、更柔的近亲。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "数字模拟时分别调整反差、饱和度和高光过渡，并检查皮肤；应压实的黑位不要抬高。"
+        },
+        {
+          "index": 1,
+          "text": "保留少量色相，除非有意变成黑白。原影片可能采用不同底片、中间片或印片处理，不要假设只有一种实验室配方。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Bleach-bypass look on [Subject], retained silver, crushed color, harsh contrast, metallic midtones."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合战争、犯罪或无情世界：登陆、雨中追捕、荧光审讯；不要将它当作青橙动作光泽的同义词，也不要把所有去饱和图像都叫 Bleach Bypass。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Desaturation 只降低色度，反差与银盐效果可以保持柔和；Monochrome 完全移除色相。"
+        },
+        {
+          "index": 1,
+          "text": "Teal and Orange 是保留暖肤色的互补色调；Tonal Contrast 是画面中明暗的排列，不是实验室处理。"
+        },
+        {
+          "index": 2,
+          "text": "Desaturation\n降低世界色彩但不完全变黑白。"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        },
+        {
+          "index": 4,
+          "text": "Monochrome\n将画面简化为明暗绘画。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Desaturation"
+        },
+        {
+          "index": 1,
+          "alt": "Teal and Orange"
+        },
+        {
+          "index": 2,
+          "alt": "Monochrome"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《拯救大兵瑞恩》的战斗画面具有与银盐保留相关的刺烈、低饱和高反差；《七宗罪》的室内和城市使用浓密阴影及克制色彩。"
+        },
+        {
+          "index": 1,
+          "text": "《少数派报告》常被举为相关的冷、密、褪色处理；借鉴密度，不克隆静帧。"
+        },
+        {
+          "index": 2,
+          "text": "Saving Private Ryan 1998\n战斗画面具有刺烈、低饱和高反差特征。"
+        },
+        {
+          "index": 3,
+          "text": "Se7en 1995\n暗室内与城市使用浓密阴影和克制色彩。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Saving Private Ryan 1998"
+        },
+        {
+          "index": 1,
+          "alt": "Se7en 1995"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Teal and Orange 或轻微 Desaturation：青夜色下的暖桃色皮肤，或没有额外密度的平灰色层。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：压实黑位、刺烈高光、降低但不完全移除色彩、金属中间调；风格名称不能证明具体版本的实际光化学阶段。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Bleach Bypass 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "银盐保留工艺或其数字模拟，使图像保留金属密度：反差和颗粒上升、饱和度下降、高光刺烈。"
+        },
+        {
+          "index": 2,
+          "text": "Bleach Bypass 与 Desaturation 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Desaturation 只降低色度；Bleach Bypass 还增加密度、深黑、刺烈高光和金属残留。没有密度的褪色不是 Bleach Bypass。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Bleach Bypass？"
+        },
+        {
+          "index": 5,
+          "text": "适合战争、犯罪或应显得无情粗粝的世界；互补色影棚光泽和真正黑白不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Bleach Bypass 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Bleach-bypass look on [Subject], retained silver, crushed color, harsh contrast, metallic midtones. 禁止青橙肤色分离和糖果饱和度。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Bleach Bypass 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Desaturation"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Monochrome"
+    },
+    {
+      "index": 7,
+      "alt": "Saving Private Ryan 1998"
+    },
+    {
+      "index": 8,
+      "alt": "Se7en 1995"
+    },
+    {
+      "index": 9,
+      "alt": "Bleach Bypass"
+    }
+  ]
+}

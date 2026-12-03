@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/static",
+  "sourceHtmlSha256": "ce25358337ab15aeeb5a45d2a6414acad73e0f4774c1e08f8888d4d1201ca9e2",
+  "description": "Static Locked-Off 将摄影机固定在稳固三脚架上，完全不移动；构图、调度和时长承担表达，画面可以有生命但不巡视。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "相信调度与时长；摄影机运动反而会成为噪声。"
+        },
+        {
+          "index": 1,
+          "text": "喜剧、仪式和恐惧都可存在于此：人物进入或未进入画框时，观众无法依靠摇摄脱离；必须在运动中探索空间，或用滑轨破坏静止约定时则不适合。"
+        },
+        {
+          "index": 2,
+          "text": "云台的静止是对动作的选择，不意味着音轨必须静音。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用稳固三脚架、锁定云台并调平；开拍后不再触碰。演员和空气可以移动，摄影机不能移动。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：perfectly static locked-off shot, heavy tripod, zero camera movement, composition doing all the work."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合以调度和时长承载情绪、移动反而是噪声的场景，例如固定构图中家务动作逐渐改变意义。"
+        },
+        {
+          "index": 1,
+          "text": "不要漂移。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tableau 是相关的静态布置，通常更具展示感；Long Take 可以静止或移动，时长不等于锁定。"
+        },
+        {
+          "index": 1,
+          "text": "任何轨道、摇摄或变焦都脱离这一类别；Static 的摄影机路径为零。"
+        },
+        {
+          "index": 2,
+          "text": "Tableau\n保持布置。"
+        },
+        {
+          "index": 3,
+          "text": "Long Take\n不让观众离开房间。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tableau"
+        },
+        {
+          "index": 1,
+          "alt": "Long Take"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《让娜·迪尔曼》以固定构图呈现家务；《东京物语》让房间和坐姿完成运动。"
+        },
+        {
+          "index": 1,
+          "text": "《布达佩斯大饭店》将固定镜头用作图示；《2001太空漫游》的部分太空画面呈静止几何。"
+        },
+        {
+          "index": 2,
+          "text": "借鉴画框语法，不必复制厨房。"
+        },
+        {
+          "index": 3,
+          "text": "《2001太空漫游》（1968）\n太空段落区分外部空旷与设备、人物视角中的声音。"
+        },
+        {
+          "index": 4,
+          "text": "《寂静之地》（2018）\n寂静、细微声响与主观听觉构成紧张感。"
+        },
+        {
+          "index": 5,
+          "text": "《让娜·迪尔曼》（1975）\n家务在固定构图中展开。"
+        },
+        {
+          "index": 6,
+          "text": "《隐藏摄影机》（2005）\n开场以监控般的视角观看房屋。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles 1975"
+        },
+        {
+          "index": 1,
+          "alt": "Caché 2005"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是细微的 Slider Shot 或呼吸般的手持；任何视差或微小摇摄都是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "锁定云台，禁止虚拟漂移，让动作发生在静止画框内。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Static Locked-Off 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机完全不移动、支撑锁定，只有世界或演员可以在构图中移动。"
+        },
+        {
+          "index": 2,
+          "text": "Static Locked-Off 与 Long Take 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Long Take 强调时长，可以移动；Static 强调摄影机不动，无论镜头是三秒还是三分钟。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Static Locked-Off？"
+        },
+        {
+          "index": 5,
+          "text": "需要让调度、喜剧或恐惧发生在确定画框内时；若约定为静止，不要为了增加生命感而横移。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Static Locked-Off 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 completely locked-off camera, heavy tripod, zero camera movement；主体可以呼吸，禁止 pan、dolly、zoom 和 drift。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Static Locked-Off 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tableau"
+    },
+    {
+      "index": 4,
+      "alt": "Long Take"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 8,
+      "alt": "Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles 1975"
+    },
+    {
+      "index": 9,
+      "alt": "Caché 2005"
+    },
+    {
+      "index": 10,
+      "alt": "Static Locked-Off"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/profile",
+  "sourceHtmlSha256": "ecc6fd781e59f96f190ebefe41806b92300220ca0fa9c9a274ce4756ce585f32",
+  "description": "프로필 샷은 머리에 90도 옆에서 카메라를 두어 한쪽 귀, 턱과 코의 선을 보여 주고 시선은 화면 밖을 향한다. 3분의 2 측면이 아닌 실제 옆모습이며 살아 있는 머리의 입체감도 유지한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "반대쪽 눈이 사라질 때까지 머리를 돌린다. 실루엣, 비밀스러움과 관객을 향하지 않는 시선이 남는다."
+        },
+        {
+          "index": 1,
+          "text": "조각상, 초상 부조 또는 렌즈에 다른 눈을 보여 주지 않는 보스처럼 프로필은 정보를 감춘다. 코가 배경 위의 선이 되고 입은 가려질 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "대부분의 대화에는 적합하지 않다. 두 눈으로 거짓말을 읽기 때문이다."
+        },
+        {
+          "index": 3,
+          "text": "매력, 고통 또는 듣는 반응을 명확히 보여 줘야 한다면 Three-Quarter Angle을 쓴다. 렌즈를 바라본다면 측면이 아니라 Fourth Wall이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라가 피사체 머리의 중앙면과 수직인 선에 놓일 때까지 이동한다. 의도적인 위계 표현이 아니라면 Eye Level 높이를 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "얼굴을 스치는 빛으로 코와 눈썹을 배경에서 분리하거나 얼굴 전체를 실루엣으로 만들 수 있다. 코가 향하는 방향에 시선 공간을 남긴다."
+        },
+        {
+          "index": 2,
+          "text": "머리에 90도인 진정한 프로필, 한쪽 귀, 선명한 코의 선과 화면 밖을 향한 시선을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "조각상 같은 형식성, 비밀 또는 코의 선을 강조할 때 사용한다. 예를 들어 앉은 권력자가 시가를 들고 한쪽 귀를 보이며 화면 밖의 청원자를 바라본다."
+        },
+        {
+          "index": 1,
+          "text": "두 사람의 논쟁을 기본적으로 이 구도로 촬영하면 눈을 놓친다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Three-Quarter Angle은 얼굴을 약 45도로 돌려 두 눈을 남기고 먼 쪽 뺨을 뒤로 보낸다. Eye Level은 높이이지 얼굴 방향이 아니며 프로필도 눈높이일 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Point of View는 머리 옆모습이 아닌 그 인물이 보는 화면이다. Fourth Wall은 화면 밖 시선의 반대로 관객을 바라본다."
+        },
+        {
+          "index": 2,
+          "text": "Three-Quarter Angle\n자연스러운 이야기 인물상에 적합하다."
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n기본적인 수평 시선이다. 의도가 없으면 위나 아래로 기울이지 않는다."
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n취약함, 감시 또는 방의 배치를 보여 준다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Three-Quarter Angle"
+        },
+        {
+          "index": 1,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 2,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Barry Lyndon은 궁정 인물의 측면을 그림처럼 표현하되 만화처럼 만들지 않는다. The Godfather는 Vito가 책상에서 관객 대신 청원자를 향한 옆모습을 자주 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "평면 오려내기가 아닌 사람의 얼굴과 90도 머리, 화면 밖 시선을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Three-Quarter Angle로 잘못 표현돼 반대쪽 눈이 다시 보일 수 있다. 먼 쪽 홍채가 보이고 뺨이 여전히 관객을 향하는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "반대쪽 눈이 사라지고 코가 뺨의 윤곽 밖으로 나올 때까지 돌린다. 두개골의 부피가 없는 종이 오려내기처럼 보이지 않게 한다."
+        },
+        {
+          "index": 2,
+          "text": "살아 있는 머리와 피부, 한쪽 귀를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Profile Shot이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라를 머리에 90도 옆으로 두는 구도입니다. 한쪽 귀와 옆에서 본 코가 보이고 시선은 화면 밖을 향하며 반대쪽 눈은 가려집니다."
+        },
+        {
+          "index": 2,
+          "text": "Profile과 Three-Quarter Angle의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Profile은 반대쪽 눈이 사라지는 완전한 옆모습입니다. Three-Quarter는 약 45도로 돌려 두 눈은 보이고 먼 쪽 뺨은 뒤로 물러납니다."
+        },
+        {
+          "index": 4,
+          "text": "Profile은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "감춤, 형식성 또는 화면 밖을 향하는 시선이 필요할 때 사용합니다. 대사를 두 눈으로 전달해야 한다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Profile을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 실제 프로필, 머리에 90도인 카메라, 한쪽 귀와 코의 선, 화면 밖 시선과 가려진 반대쪽 눈을 지정하세요. 찍어낸 초상이 아닌 사람 얼굴임을 명시합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Profile example"
+    },
+    {
+      "index": 1,
+      "alt": "Three-Quarter Angle"
+    },
+    {
+      "index": 2,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 3,
+      "alt": "High Angle"
+    },
+    {
+      "index": 5,
+      "alt": "Profile"
+    }
+  ]
+}

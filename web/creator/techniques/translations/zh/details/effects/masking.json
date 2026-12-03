@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/masking",
+  "sourceHtmlSha256": "90ea5bfc8c5fb7d394456b2a92861180e34b63cd6ed5278fa4f784a897fbe91b",
+  "description": "Masking 用遮罩、取景物件或图形窗口切割画面，让观看动作本身具有形状，例如双筒望远镜或钥匙孔。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观众被迫像角色一样观看：夜色中的圆孔、门缝或摄影机的取景线。"
+        },
+        {
+          "index": 1,
+          "text": "外围为黑色或图形，照片只存在于洞口内部。"
+        },
+        {
+          "index": 2,
+          "text": "只需更紧的景别或希望整个画幅变宽时不适合；影片外边界改变属于 Ratio Switch。"
+        },
+        {
+          "index": 3,
+          "text": "房间里普通的门框则属于 Frame within Frame。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在镜头前放置双筒望远镜、剪影或圆形遮板，或在光学印片时加入硬边遮罩；洞口内部是曝光区域。"
+        },
+        {
+          "index": 1,
+          "text": "外围保持不透明，按洞口形状构图主体，而非按完整传感器构图。"
+        },
+        {
+          "index": 2,
+          "text": "洞口内部像真实场景一样照明；遮罩本身不必打主光。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：masked frame around the subject: a shape cutting the picture, binoculars, a keyhole, a graphic window."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合偷窥、监视或通过物件观看的标题；场景并不关乎观看时不要仅作装饰性裁切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frame 利用房间里的窗、门或镜子；Masking 用一个代表观看行为的形状切割画面。"
+        },
+        {
+          "index": 1,
+          "text": "Iris 通常通过圆形开合完成转场；双筒望远镜遮罩可持续整镜。"
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frame\n人物被观看、困住或构图。"
+        },
+        {
+          "index": 3,
+          "text": "Iris\n以遮罩本身指向目标。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Iris"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《杀死比尔》通过棺材缝隙和紧窄图形孔观看；《布达佩斯大饭店》将观看设计成窗口。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴将观看变成物件的语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是带暗角的 Wide Shot 或 Ratio Switch：边缘柔软发暗，或整个画幅变宽。"
+        },
+        {
+          "index": 1,
+          "text": "使用硬边形状与洞口，并为该洞口构图。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Masking 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "用形状切割画面，使双筒望远镜、钥匙孔或图形窗口等观看方式可见，照片存在于洞口内。"
+        },
+        {
+          "index": 2,
+          "text": "Masking 与 Iris 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Iris 通常是圆形开合转场；Masking 可作为持续的取景形状。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Masking？"
+        },
+        {
+          "index": 5,
+          "text": "观看动作本身应成为镜头物件时；只需更近构图或改变画幅比例时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Masking 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Masked frame around [Subject], a shape cutting the picture，指定双筒望远镜、钥匙孔或图形窗口，外围不透明且内部是真实场景。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Masking 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 5,
+      "alt": "Iris"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Masking"
+    }
+  ]
+}

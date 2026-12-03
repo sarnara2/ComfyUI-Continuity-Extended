@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/backlight",
+  "sourceHtmlSha256": "07ee3c563d967f2a444c5dbaf27a6663bee8c393b11f472fd24777039e093667",
+  "description": "Backlight 从主体后方向摄影机照射，勾勒边缘并使人物与背景分离；可形成细轮廓光，也可在薄霾中形成可见光束。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗房中的深色外套没有边缘会消失；背光在头发、肩膀和帽檐画出轮廓。"
+        },
+        {
+          "index": 1,
+          "text": "雨、尘或烟可使背光成为体积，暗示画外的探照灯、高窗或太阳；需要看清面孔而非轮廓时不适合作唯一光源。"
+        },
+        {
+          "index": 2,
+          "text": "以背光曝光会得到剪影；光绕到脸颊时更接近 Kicker，而非真正背光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把光源放在后上方朝向摄影机，并遮光以避免眩光，除非需要光幕。太阳、PAR 或探照灯等硬光产生锐利轮廓；柔光可让头发泛光。"
+        },
+        {
+          "index": 1,
+          "text": "颜色常比主光暖，使边缘像阳光或钨丝灯。悬浮颗粒能让光束本身可见；没有颗粒时只看到身体轮廓光。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Backlight on [Subject] from behind, rim of light tracing edges, slight veil, separation from background."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让暗人物与暗背景分离，如烟雾室内后方有高窗；场景仍需看清面孔时不要只用背光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rim Light 是严格遮挡的背光可产生的细亮边；Kicker 位于后侧，轻触下颌或肩膀而非整个轮廓。"
+        },
+        {
+          "index": 1,
+          "text": "Silhouette 以明亮背景曝光，让人物变黑；Volumetric Light 需要薄霾使光束而非只有轮廓可见。"
+        },
+        {
+          "index": 2,
+          "text": "Hair Light 是只照头发的背光。"
+        },
+        {
+          "index": 3,
+          "text": "Rim Light\n图形化轮廓，保留少量身体细节。"
+        },
+        {
+          "index": 4,
+          "text": "Silhouette\n形状比身份更重要。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rim Light"
+        },
+        {
+          "index": 1,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手》让探照灯穿过烟雾室内，使背光成为建筑；《驱魔人》中梅林到达时背后有强烈屋内光。"
+        },
+        {
+          "index": 1,
+          "text": "《天堂之日》和《银翼杀手 2049》以太阳或硬后光勾勒人物，使其从明亮或尘土背景中分离。"
+        },
+        {
+          "index": 2,
+          "text": "Blade Runner 1982\n探照灯与硬光束穿过烟雾室内。"
+        },
+        {
+          "index": 3,
+          "text": "The Exorcist 1973\n梅林在屋内强光下到达。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blade Runner 1982"
+        },
+        {
+          "index": 1,
+          "alt": "The Exorcist 1973"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是剪影或霓虹描边：面部完全没有曝光，或卡通轮廓线与任何光源无关。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：适当曝光主光侧，把轮廓绑定真实后方光源。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Backlight 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从主体后方向摄影机照射的光，以边缘分离人物；空气有颗粒时也可显示光束。"
+        },
+        {
+          "index": 2,
+          "text": "Backlight 与 Rim Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Backlight 是光的方向；Rim Light 是严格遮挡背光时可在轮廓上画出的细亮边。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Backlight？"
+        },
+        {
+          "index": 5,
+          "text": "暗主体可能融入暗背景，或后方太阳与窗户应给人物形成光边时使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Backlight 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "说明灯或太阳位于主体后方，指定哪些边缘受光及面孔是否保持暗；仅需要可见光束时添加薄霾。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Backlight 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Rim Light"
+    },
+    {
+      "index": 4,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 6,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 7,
+      "alt": "Blade Runner 1982"
+    },
+    {
+      "index": 8,
+      "alt": "The Exorcist 1973"
+    },
+    {
+      "index": 9,
+      "alt": "Backlight"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/casual-monster-slayer",
+  "sourceHtmlSha256": "905f61563129da2738ca493cb9c5f6c34bf7dcda0de315af2ff339dbbd4e14ca",
+  "description": "Casual Monster Slayerは普段着の人物が不可能な怪物退治を淡々と行い、人物と怪物を同じ自然な光で撮る表現です。日常と非日常の衝突がギャグであり、カメラはポスターより通勤の記録に近くします。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "買い物袋は残し、ドラゴンは本格的に作ります。"
+        },
+        {
+          "index": 1,
+          "text": "パーカーや肌着の人物が雑用のように怪物と戦い、終わったら帰りたがる。手持ちか簡単な固定カメラ。"
+        },
+        {
+          "index": 2,
+          "text": "カメラが大げさになるとギャグが消え、パーカーを着た暗黒ファンタジーのポスターになります。最初から戦士として設計された英雄や勝利ポーズには向きません。"
+        },
+        {
+          "index": 3,
+          "text": "Mighty Fighterはポーズを取る近縁の表現。こちらは汚れたスニーカーのままです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の高さ、35mm、手持ちか固定。退屈なほど具体的な普段着を指定し、怪物や武器を街の自然光、台所の実光源、曇天など同じ光の中に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "両方に同じ色調を使い、ゲームキャラクターになる輪郭光は避けます。"
+        },
+        {
+          "index": 2,
+          "text": "例: Casual monster-slayer of [Subject], everyday clothes, impossible creature work, deadpan heroism, a commute that includes a dragon."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "コメディホラー、予告編の静止画、早く終えて帰りたい英雄に。暗黒ファンタジーのチャンピオンのポスターには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mighty Fighterは玩具箱の構えや筐体アートの勝利ポーズ。Action Figureはプラスチックの商品です。"
+        },
+        {
+          "index": 1,
+          "text": "Casual Monster Slayerは日常の服装と普通の光で非日常の仕事をします。"
+        },
+        {
+          "index": 2,
+          "text": "Mighty Fighter\n勝利したゲームキャラクターのように。"
+        },
+        {
+          "index": 3,
+          "text": "Action Figure\n箱に入れて売ります。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mighty Fighter"
+        },
+        {
+          "index": 2,
+          "alt": "Action Figure"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ショーン・オブ・ザ・デッド』は昼の街でクリケットのバットを使う労働を見せ、『ゴーストハンターズ』はトラック運転手を不可能な怪物退治に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "普通の光で非日常の仕事を描きます。画面をコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "パーカーを着てもデザインされた戦士やMighty Fighterへの逸脱。おしゃれな汚れとローアングルの輪郭光が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "平凡な服、本格的な怪物、通勤を撮るようなカメラを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCasual Monster Slayerとは？"
+        },
+        {
+          "index": 1,
+          "text": "普段着、不可能な怪物退治、淡々とした撮影による日常と非日常の衝突。カメラは通勤のようですが脅威はそうではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Casual Monster SlayerとMighty Fighterの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Mighty Fighterは斜め下から硬い輪郭光で撮るチャンピオン。こちらは買い物袋と普通の光。ゲームキャラクターに見えれば逸脱しています。"
+        },
+        {
+          "index": 4,
+          "text": "Casual Monster Slayerを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "コメディホラーと淡々とした英雄行為に。暗黒ファンタジーのポスターやゲーム選択画面の構えには向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "平凡な服、怪物、目線の手持ちか固定と Casual monster-slayer of [Subject], everyday clothes, impossible creature work, deadpan heroism, a commute that includes a dragon. を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "日常の怪物退治の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Mighty Fighter"
+    },
+    {
+      "index": 5,
+      "alt": "Action Figure"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "日常の怪物退治"
+    }
+  ]
+}

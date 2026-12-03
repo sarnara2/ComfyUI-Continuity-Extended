@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/profile",
+  "sourceHtmlSha256": "ecc6fd781e59f96f190ebefe41806b92300220ca0fa9c9a274ce4756ce585f32",
+  "description": "Profileは頭に対して90度の位置にカメラを置き、片耳、顎、鼻を建築のように見せ、画面外へ視線を向けます。三分の四の顔ではなく、生きた頭の立体感を保つ真横です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "奥側の目が消えるまで頭を回します。残るのはシルエット、秘密、観客を拒む視線です。"
+        },
+        {
+          "index": 1,
+          "text": "彫像、カメオ、もう片方の目をレンズに許さない権力者。Profileは情報を隠します。鼻は背景に対する線となり、口は隠れることもあります。"
+        },
+        {
+          "index": 2,
+          "text": "大半の会話には向きません。嘘を読むには両目が役立ちます。"
+        },
+        {
+          "index": 3,
+          "text": "魅力、痛み、聞く表情が必要ならThree-Quarter Angle。レンズを見るなら横顔ではなくFourth Wallです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを人物の正中面と直角の線まで回します。地位を意図的に加えない限り高さはEye Levelにします。"
+        },
+        {
+          "index": 1,
+          "text": "鼻と眉が背景から分かれるよう光をかすめるか、顔をシルエットに沈めます。鼻の向きに視線の余白を残します。"
+        },
+        {
+          "index": 2,
+          "text": "例: true profile, camera at 90 degrees to the head, one ear, nose as architecture, looking offscreen."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "彫像、秘密、建築のような鼻に。例えば座る権力者を真横から撮り、画面外の陳情者を見て片耳と葉巻を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "二人の口論の標準的な描写には使いません。目を失います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Three-Quarter Angleは顔を約45度回して両目を残し、奥の頬を後退させます。Eye Levelは高さであり向きではなく、Profileは目の高さで90度横を向くことが多いです。"
+        },
+        {
+          "index": 1,
+          "text": "Point of Viewは本人が見る景色で、頭の横ではありません。Fourth Wallは目を観客へ向け、画面外を見る横顔と逆です。"
+        },
+        {
+          "index": 2,
+          "text": "Three-Quarter Angle\n物語の人物を美しく見せる標準的な肖像。"
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n弱さ、監視、部屋の地図。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Three-Quarter Angle"
+        },
+        {
+          "index": 1,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 2,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『バリー・リンドン』は宮廷の顔を漫画にせず絵画のような横顔で見せ、『ゴッドファーザー』はヴィトーを机の横顔に置き、観客ではなく陳情者を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "90度の頭、画面外の視線、生きた顔を参考にし、切り絵にしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "両目が再び見えるThree-Quarter Angleとの混同。奥の虹彩が見え、頬がこちらを向くのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "奥の目が消え鼻が頬の線から外れるまで回します。頭蓋の立体感がない紙の切り絵も失敗です。"
+        },
+        {
+          "index": 2,
+          "text": "生きた頭、肌、片耳を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のProfileとは？"
+        },
+        {
+          "index": 1,
+          "text": "頭に対し90度の位置から撮る横顔。片耳、横からの鼻、画面外への視線が見え、奥の目は隠れます。"
+        },
+        {
+          "index": 2,
+          "text": "ProfileとThree-Quarter Angleの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Profileは片耳だけで奥の目が見えない真横。Three-Quarterは約45度で両目を残し奥の頬を後退させます。"
+        },
+        {
+          "index": 4,
+          "text": "Profileを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "隠蔽、形式、画面外に属する視線に。台詞を伝えるため両目が必要な場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "True profile of [Subject], camera at 90 degrees to the head, one ear, nose as architecture, looking offscreen, far eye hidden. と指定。刻印の肖像ではなく人間の顔を求めます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "横顔の例"
+    },
+    {
+      "index": 1,
+      "alt": "Three-Quarter Angle"
+    },
+    {
+      "index": 2,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 3,
+      "alt": "High Angle"
+    },
+    {
+      "index": 5,
+      "alt": "横顔"
+    }
+  ]
+}

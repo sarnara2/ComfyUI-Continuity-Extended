@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/super-dolly-out",
+  "sourceHtmlSha256": "857f7d4f342e888b74d0bcb64df30391c31ad1ba6ca7616f603b21c1b564851c",
+  "description": "Super Dolly Outは長い後退で人物を位置関係の中へ放り出し、部屋を一気に開きます。環境が画面を占め、人物は自分では埋められないシステムに残されます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物をシステムに残します。作られた世界の露出、部屋だった街路、空間の統計になる顔。"
+        },
+        {
+          "index": 1,
+          "text": "地図が主役になるまで十分長く後退します。Aerial Pullbackは大地がすべてになるまで続きます。"
+        },
+        {
+          "index": 2,
+          "text": "Super Dolly Outは車輪やベストで人間の軸に留まり、長い経路を速く後退します。短いPull Outは頭上の余白を作るだけです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズ軸に沿う長い後退レールを使い、通常は接写から始め高速で広角へ終えます。"
+        },
+        {
+          "index": 1,
+          "text": "視差は部屋を食うのではなく開きます。例: Super dolly out from [Subject], a long retreat that dumps the person into geography, the room exploding open."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一度の後退で人物を大きなシステムへ放り出す場面に。頭上の余白のための短い後退をSuperと呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Outは穏やかな後退。Aerial Pullbackは人間の軸を離れ空から地図を主役にします。"
+        },
+        {
+          "index": 1,
+          "text": "Super Dolly Outは地上に留まりながら遠く速く進みます。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Out\n人物を残すかシステムの中の小ささを見せます。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback\n章を閉じ地形を主役にします。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Out"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『トゥルーマン・ショー』は作られた世界が人物を支配するまで後退します。コパカバーナへの入口を逆にしてクラブから出るような動きも、人物をシステムへ戻す文法です。"
+        },
+        {
+          "index": 1,
+          "text": "長い後退を参考にし、画面はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Zoom Outや短い後退との混同。視差なしで顔が小さくなる、または一歩だけの移動が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "長い物理的後退、開く部屋、画面を支配する環境を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSuper Dolly Outとは？"
+        },
+        {
+          "index": 1,
+          "text": "長く速い物理的後退で、環境が画面を支配するまで人物を位置関係の中へ放り出す動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Super Dolly OutとAerial Pullbackの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullbackは空から離れ大地を主題にし、Super Dolly Outは地上の軸に留まり長く速く後退します。"
+        },
+        {
+          "index": 4,
+          "text": "Super Dolly Outを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "突然巨大に見えるシステムの中へ人物を残す場合に。頭上の余白のための短い後退には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "環境が画面を占めるまで長く後退すると指定。例: Super dolly out from [Subject], a long retreat that dumps the person into geography."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "長いドリー後退の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Out"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "長いドリー後退"
+    }
+  ]
+}

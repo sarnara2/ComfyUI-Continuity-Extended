@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/spaghetti-western",
+  "sourceHtmlSha256": "3842477b63bba7da28e66d5f2e176bc12189b1ae722572967d3854609a9500f2",
+  "description": "乾いた黄土色の風景、補助光の少ない硬い太陽、広い町の画面から望遠の目の極端な接写への切り替えを使う西部劇の表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "神話は土、汗、日陰のない地平線であり、太陽が武器になります。"
+        },
+        {
+          "index": 1,
+          "text": "Cowboy Shotは銃を見せ、Extreme Close-Upの目は決断を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "大地は広く、心はわずかな瞳にあります。"
+        },
+        {
+          "index": 3,
+          "text": "きれいなスタジオ西部劇や霧の武術風景とは異なります。アメリカの西部劇は顔に補助光を入れ空を整える場合が多くあります。"
+        },
+        {
+          "index": 4,
+          "text": "Wuxiaは黄土色の真昼ではなく絹、霧、ワイヤーを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "町や尾根には24〜28mm、目には75〜135mm以上を組み合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "硬い太陽を主光にし補助光を少なくし、砂埃で拡散します。焦げた茶色、白い空、乾いたハイライトを使います。"
+        },
+        {
+          "index": 2,
+          "text": "銃には腰の高さのCowboy Shot、顔には長い保持を使います。Techniscopeの荒さ、黄土色、目の接写を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "対決に土、硬い太陽、風景から瞳への切り替えが必要な場合に。磨かれた夕日の騎行や霧の武術には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Spaghetti Westernは硬い太陽、黄土色、Techniscope、目の接写を組み合わせます。Cowboy Shotはサイズだけです。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Upも目のサイズ、Hard Lightも光源の質だけです。"
+        },
+        {
+          "index": 2,
+          "text": "これらを乾いた西部劇に組み合わせます。Wuxiaは風景の神話を異なる天候で表す関連例です。"
+        },
+        {
+          "index": 3,
+          "text": "Cowboy Shot\n手、武器、姿勢を見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n目や口などの細部を主題にする。"
+        },
+        {
+          "index": 5,
+          "text": "Hard Light\n荒さ、真昼、尋問。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cowboy Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 3,
+          "alt": "Hard Light"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Good, the Bad and the Uglyは広場と目の接写を対比します。Once Upon a Time in the Westは顔を風景のように長く保持します。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "磨かれた冒険西部劇やWuxiaとは異なります。補助光の入った顔、青緑と橙の色処理、目の接写の欠如は違います。"
+        },
+        {
+          "index": 1,
+          "text": "補助光を抑え、空を白くし、砂埃を加え、広場から目へ切り替えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSpaghetti Westernとは？"
+        },
+        {
+          "index": 1,
+          "text": "イタリアやスペインで作られた西部劇に見られる、広い画面、硬い太陽、黄土色の砂、銃と目の接写を使う表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Wuxiaとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "両方とも風景を神話にしますが、Spaghetti Westernは乾いた硬い黄土色、Wuxiaは霧、絹、ワイヤーを使います。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "対決や尾根への到着に土と硬い太陽が必要な場合に。霧の武術や磨かれた冒険には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Spaghetti-western frame of [Subject], Techniscope grit, dusty ochre, hard sun, no fill, extreme close-up of eyes, cowboy-shot holster. きれいな夕日のポスターを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "マカロニ・ウェスタンの例"
+    },
+    {
+      "index": 1,
+      "alt": "Cowboy Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 4,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 5,
+      "alt": "Spaghetti Western"
+    }
+  ]
+}

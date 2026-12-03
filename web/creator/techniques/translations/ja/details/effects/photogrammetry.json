@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/photogrammetry",
+  "sourceHtmlSha256": "d5f468681332ce4f80730eaca01c7b2f1dfeb2a86f465e9299d2b0ccd5759b25",
+  "description": "重なり合う複数の写真から三次元の形状と質感を再構成し、実際の場所をスキャンしたメッシュのように見せる表現です。伸びた質感、欠けた面、わずかな誤差が特徴です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "写真で記録した中庭をカメラが周回できます。石の面は実際の写真を形状に貼っているため写真らしく見えます。"
+        },
+        {
+          "index": 1,
+          "text": "実際の場所を調査してモデル化した感覚に使います。手作りの模型とは異なり、物理シミュレーションの証拠でもありません。"
+        },
+        {
+          "index": 2,
+          "text": "ブラックホールの可視化は計算による関連画像であり、スキャンではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "多方向から重なる写真を撮り、形状を計算し、写真を質感として投影します。斜めの面の伸び、底面の欠落、撮影不足の継ぎ目が現れます。"
+        },
+        {
+          "index": 1,
+          "text": "撮影時の光を残すか、メッシュに新しいCG照明を与えます。空間が形状なのでカメラを自由に動かせます。"
+        },
+        {
+          "index": 2,
+          "text": "実際の場所をスキャンした、わずかに不完全なメッシュとして指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実際の場所を調査可能な少し仮想的なモデルとして見せる場合に。科学的な計算画像をスキャンと呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dioramaは照明された手作りの模型、Photogrammetryは写真をメッシュに貼った現実の場所です。"
+        },
+        {
+          "index": 1,
+          "text": "Video Gameはエンジンの照明や作られた素材を使い、スキャン表現は写真の質感と誤差を残します。"
+        },
+        {
+          "index": 2,
+          "text": "Diorama\n大きな世界を模型にする。"
+        },
+        {
+          "index": 3,
+          "text": "Video Game\n操作可能な世界。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Diorama"
+        },
+        {
+          "index": 2,
+          "alt": "Video Game"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実験的な記録映画やゲームのカットシーンはスキャンした空間を周回します。InterstellarのGargantuaは計算による画像で、スキャンしたメッシュではありません。"
+        },
+        {
+          "index": 1,
+          "text": "場所にはスキャン、計算した現象にはシミュレーションを使います。"
+        },
+        {
+          "index": 2,
+          "text": "Interstellar 2014\nGargantuaと重力で曲がる降着円盤の画像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dioramaやきれいなゲームエンジンの画像とは異なります。塗られた模型の質感や写真のないプラスチック状の表面は違います。"
+        },
+        {
+          "index": 1,
+          "text": "不完全な形状に写真の質感を貼り、継ぎ目を残します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPhotogrammetryとは？"
+        },
+        {
+          "index": 1,
+          "text": "重なり合う写真から三次元の形状と質感を再構成し、実際の場所をスキャンしたメッシュにする方法です。"
+        },
+        {
+          "index": 2,
+          "text": "Dioramaとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dioramaは手作りの縮尺模型、Photogrammetryは実際の場所の写真から計算された形状です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "実際の場所を撮影後にモデルとして調査できる、少し不完全な空間として見せる場合に。手作り模型や撮影していない計算現象には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Photogrammetry look of [Subject], scanned space, slightly wrong mesh. 写真の質感、伸びや欠落、モデルを周回するカメラを指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "写真測量の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Diorama"
+    },
+    {
+      "index": 5,
+      "alt": "Video Game"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Photogrammetry"
+    }
+  ]
+}

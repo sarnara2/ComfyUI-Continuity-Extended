@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/arc-right",
+  "sourceHtmlSha256": "578f85455dd9a8015989bb4ad9129ef2a3908d4eec0e932a8445741969b68680",
+  "description": "Arc Right 向右部分环绕主体，通常约四分之一圈；镜头保持对准主体，距离大致不变，背景滑动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "与 Arc Left 原理相同但方向相反；向右的弧线可隐藏或揭示枪、窗户、第三人。"
+        },
+        {
+          "index": 1,
+          "text": "选择产生新信息的方向后停下；若直线横移更适合跟随行人，或需展示产品所有侧面，则不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "沿曲线以恒定半径移动，始终对准人物，不要变成直线 Dolly Right。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：90-degree arc right around the subject, curved travel, continuous eyeline on the figure."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "与 Arc Left 类似但方向相反，例如从讲话者向右绕行，直到倾听者的脸得到新窗户的主光。"
+        },
+        {
+          "index": 1,
+          "text": "不要继续无限绕圈。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc Left 是镜像曲线；360-Degree Orbit 是完整环绕。"
+        },
+        {
+          "index": 1,
+          "text": "Dolly Right 沿横轴直线移动；Arc Right 沿短弧改变方位并以人物为中心。"
+        },
+        {
+          "index": 2,
+          "text": "Arc Left\n改变对话轴线或揭示房间另一半。"
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n让时间围绕人物或产品汇聚。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Arc Left"
+        },
+        {
+          "index": 2,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《人类之子》绕人物与车辆移动，让危险不切镜地从新方向进入；结合《好家伙》和《赎罪》的弧线语法：选方向、改变背景、停下。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴机制，不必复制汽车场景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Dolly Right 或完整 Orbit：直线滑动改变距离，或绕过新信息仍不停下。"
+        },
+        {
+          "index": 1,
+          "text": "沿恒定半径曲线移动，在新轴线停下。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Arc Right 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机朝向主体向右作部分环绕，无切镜改变背景和面部角度。"
+        },
+        {
+          "index": 2,
+          "text": "Arc Right 与 Dolly Right 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Right 为直线侧移；Arc Right 沿曲线改变围绕人物的方位，同时保持距离。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Arc Right？"
+        },
+        {
+          "index": 5,
+          "text": "需要从主体右侧出现新的墙面、窗户或倾听者时；不追求完整环绕就不要转满一圈。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Arc Right 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 90-degree arc right around [Subject], always facing them, constant radius，并指定需要出现的新背景。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Arc Right 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Arc Left"
+    },
+    {
+      "index": 5,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Arc Right"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/whip-tilt",
+  "sourceHtmlSha256": "45ca783cb475c0deb24a7c417fd701fb3203127c874549c2cd1c762259b0d7ff",
+  "description": "Whip Tilt 是极快速的垂直俯仰旋转，运动中产生模糊后突然停住；它是 Whip Pan 的上下方向近亲。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用垂直而非水平冲击：身体撞地、树上出现脸、标志从天空猛然落入画面。"
+        },
+        {
+          "index": 1,
+          "text": "运动中段应有意不可辨；缓慢揭示塔楼或摄影机随身体下落时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "模糊俯仰不是摇臂坠落。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "绕水平轴快速俯仰，产生模糊后在构图好的画面急停；若在模糊中切镜，应匹配模糊。"
+        },
+        {
+          "index": 1,
+          "text": "保持三脚架固定，避免加入下降。提示词：violent vertical whip tilt, the frame ripping up or down with motion blur, then a hard stop."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合上方或下方的突发冲击，例如从尖叫的嘴猛转至造成惊叫的武器。"
+        },
+        {
+          "index": 1,
+          "text": "不要用于缓慢衡量建筑高度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Whip Pan 在水平旋转轴上产生模糊；Tilt Up 或 Tilt Down 在同一垂直轴上保持画面可辨。"
+        },
+        {
+          "index": 1,
+          "text": "Crash Zoom In 是光学变焦，不是云台旋转；Whip Tilt 是快速俯仰后停住。"
+        },
+        {
+          "index": 2,
+          "text": "Whip Pan\n转场、笑点或注意力突变。"
+        },
+        {
+          "index": 3,
+          "text": "Tilt Up\n最后揭示高度或脸部。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 2,
+          "alt": "Tilt Up"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《鬼玩人》以猛烈垂直重新定位形成冲击；《怒火攻心》用类似速度表现身体恐慌。"
+        },
+        {
+          "index": 1,
+          "text": "参考模糊与停顿的语法，不必复制具体笑点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Whip Pan 或仍清晰可见的快速 Tilt Down：出现水平拖影，或运动中建筑仍清楚。"
+        },
+        {
+          "index": 1,
+          "text": "垂直模糊、固定支撑、清晰停在终点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Whip Tilt 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机极快上下俯仰，使画面出现垂直拖影，然后在新的高或低构图急停。"
+        },
+        {
+          "index": 2,
+          "text": "Whip Tilt 与 Whip Pan 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Whip Pan 水平旋转产生水平模糊；Whip Tilt 垂直俯仰产生垂直模糊，两者支撑固定。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Whip Tilt？"
+        },
+        {
+          "index": 5,
+          "text": "冲击来自上方或下方时；柔和揭示高度不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Whip Tilt 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 extremely fast vertical tilt, heavy motion blur, hard stop on a named end frame，指定向上或向下，禁止 crane travel。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Whip Tilt 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 5,
+      "alt": "Tilt Up"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Whip Tilt"
+    }
+  ]
+}

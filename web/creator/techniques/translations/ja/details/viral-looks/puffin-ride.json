@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/puffin-ride",
+  "sourceHtmlSha256": "8ab143c966736f0ee50caa8ed5e42b7aa0d7d4a7c7ed94cd663abcadb64ce761",
+  "description": "Puffin Rideは人物がパフィンに乗り、崖と水しぶきを背景に真顔で移動する不条理です。オレンジ色のくちばしを見せ、登山者の横に鳥がいるだけの構図とは区別します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ギャグや夢の旅に。ドキュメンタリー風カメラ、崖、波、飛ぶか止まった海鳥を乗り物にします。Dolphin Rideは水中にとどまります。"
+        },
+        {
+          "index": 1,
+          "text": "Penguin Rideは氷か街の雪解け。パフィンは飛べるため、通勤のように真剣に演じると水を離れることも追加のギャグになります。"
+        },
+        {
+          "index": 2,
+          "text": "パフィンの群れを尊重する自然映画や、鳥が背景にいるだけの場合には不向き。人物は乗ります。"
+        },
+        {
+          "index": 3,
+          "text": "動き、水しぶきが空中にあります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "崖を含む広角、24〜35mm、乗り手の高さか岩の少し下。曇った北大西洋の光か硬い海岸の日光。"
+        },
+        {
+          "index": 1,
+          "text": "動物とオレンジのくちばし、騎乗した人物を見せます。静止画: Puffin-ride of [Subject], an absurd seabird mount, cliffs and spray, a commute on the wrong bird."
+        },
+        {
+          "index": 2,
+          "text": "動画: [Subject] rides a puffin against cliffs or surf, a straight-faced gag."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ギャグの通勤、ありえない崖の観光に。登山者とパフィンが並ぶ自然写真には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Penguin Rideは氷と飛べない鳥、Dolphin Rideは明るい水とクジラ類です。"
+        },
+        {
+          "index": 1,
+          "text": "Puffin Rideは崖、水しぶき、飛べる海鳥という同じ絵葉書の規則。崖もくちばしもなければ別の動物です。"
+        },
+        {
+          "index": 2,
+          "text": "Penguin Ride\n乗り物自体がギャグです。"
+        },
+        {
+          "index": 3,
+          "text": "Dolphin Ride\n乗り物自体がギャグです。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Penguin Ride"
+        },
+        {
+          "index": 2,
+          "alt": "Dolphin Ride"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "パフィン騎乗を代表する長編映画はありません。北大西洋の自然記録から崖と水しぶきの文法を借り、不可能な観光として演じます。"
+        },
+        {
+          "index": 1,
+          "text": "絵葉書の規則です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "登山者の横のパフィンや、この名前を付けた氷上のペンギン。騎乗していないか鳥が違うのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "人物をパフィンに乗せ、崖と水しぶきを見せ、通勤として真剣に演じます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPuffin Rideとは？"
+        },
+        {
+          "index": 1,
+          "text": "崖と水しぶきを背景にパフィンに乗るギャグを真顔で描く表現。鳥が乗り物であり、一緒にいる自然写真ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Puffin RideとPenguin Rideの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Penguinは氷か街にいる飛べない鳥。Puffinは崖と飛べる海鳥。同じ絵葉書の規則でも場所と動物が違います。"
+        },
+        {
+          "index": 4,
+          "text": "Puffin Rideを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "ギャグや崖を通る夢の通勤に。パフィンを尊重する自然記録には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "崖、騎乗した人物と Puffin-ride of [Subject], an absurd seabird mount, cliffs and spray, a commute on the wrong bird. を指定。動画なら [Subject] rides a puffin against cliffs or surf. とし、表情は真剣にします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "パフィン騎乗の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Penguin Ride"
+    },
+    {
+      "index": 5,
+      "alt": "Dolphin Ride"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "パフィンに乗る"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/hyper-saturation",
+  "sourceHtmlSha256": "b04eda63437d06cfbf494f9423cf80e80d83a4733eb6432b591d067d1badfd5f",
+  "description": "Hyper-Saturation 将颜色强度推过普通记录，使色相像亮漆、发烧或梦境；情绪比事实更响，色板不声称纪录真实。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "红色像湿漆，绿色显得有毒或歌剧化。"
+        },
+        {
+          "index": 1,
+          "text": "舞蹈学院、武侠沙漠或香港走廊：世界被涂上颜色，颜料就是情绪；强调色不隐藏，而是呐喊。"
+        },
+        {
+          "index": 2,
+          "text": "需要观众相信地点真实色彩科学时不适合，应选 Natural Grade。"
+        },
+        {
+          "index": 3,
+          "text": "需要仍保留可信肤色的互补影棚分离应选 Teal and Orange；Cross Process 是原色偏移的化学错误。Giallo 常用此强度，但它是类型系统而非饱和度旋钮。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "提高色度，尤其选定的原色，同时观察皮肤；可隔离保护皮肤，也可让它随狂热一起变化。"
+        },
+        {
+          "index": 1,
+          "text": "反差可高或糖果般平，饱和度独立控制；美术设计应已提供要放大的颜色，否则调色会凭空造出塑料色。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Hyper-saturated color on [Subject], Velvia intensity, reds like lacquer, a dream or a fever, not documentary."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "情绪应超过事实时使用，如噩梦走廊、反复讲述的战斗或充满染料的爱情；纪录真实场景不适合，也不要混同青橙冲击。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Teal and Orange 是受控的互补分离，色度可中高但有控制；Cross Process 让色相偏到错误位置，如青阴影、品红皮肤。"
+        },
+        {
+          "index": 1,
+          "text": "Giallo 是常包含此强度的类型组合；Desaturation 是相反调节。"
+        },
+        {
+          "index": 2,
+          "text": "Giallo\n既是恐怖也是时尚。"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        },
+        {
+          "index": 4,
+          "text": "Bleach Bypass\n战争、犯罪或无情的世界。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Giallo"
+        },
+        {
+          "index": 1,
+          "alt": "Teal and Orange"
+        },
+        {
+          "index": 2,
+          "alt": "Bleach Bypass"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《阴风阵阵》（1977）把色彩当作实体力量，让红蓝大声尖叫；《英雄》将故事不同版本组织成布料与沙漠的饱和色块。"
+        },
+        {
+          "index": 1,
+          "text": "《花样年华》让走廊和旗袍染色比生活更热；借鉴强度，不复制灯的静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是受控互补色 Teal and Orange 或原色错位 Cross Process：青阴影配桃色皮肤，或色相滑到错误邻色。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：保持真实色相但比生活更响亮，让美术设计本身包含这些颜色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Hyper-Saturation 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将色彩强度推过普通记录，使色相像亮漆或发烧；画面不声称纪录真实。"
+        },
+        {
+          "index": 2,
+          "text": "Hyper-Saturation 与 Teal and Orange 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orange 是保护暖肤色的互补配对；Hyper-Saturation 是适用于任何色相的色度音量旋钮，可以是安静青橙，也可以是响亮红绿歌剧。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Hyper-Saturation？"
+        },
+        {
+          "index": 5,
+          "text": "情绪应超过现实，如梦、发烧或歌剧化类型时使用；地点必须以真实样貌被相信时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Hyper-Saturation 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Hyper-saturated color on [Subject], Velvia intensity, reds like lacquer, a dream or a fever, not documentary. 指定响亮色相，禁止自然纪录色及用青橙代替。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Hyper-Saturation 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Giallo"
+    },
+    {
+      "index": 2,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 3,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 5,
+      "alt": "Hyper-Saturation"
+    }
+  ]
+}

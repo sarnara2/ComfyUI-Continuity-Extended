@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/pan-right",
+  "sourceHtmlSha256": "4d1035191f94da46ff7f31a03c2779fa645a3638ff69f3601548604f7e6c3fa3",
+  "description": "Pan Right 使固定机位的摄影机向右水平旋转，以一次连续转动连接同一空间的两部分。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "停在叙事重点上，而不是墙壁；向右旋转可跟随目光、汽车或指向画外的台词。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机不走动，像能够转头却不能追随的见证者；需要匹配速度的追逐或依靠模糊切镜的惊吓不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用液压云台，只作水平旋转，保持水平线，并柔和停在构图好的终点；转向窗口时注意曝光。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：slow pan right from a locked tripod, fluid head rotation, level horizon, a continuous horizontal reveal."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "与 Pan Left 功能相同但方向相反；结束于叙事重点。"
+        },
+        {
+          "index": 1,
+          "text": "例如说话者结束发言，镜头转向即将决定的听者；不要越过终点再回找。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pan Left 是反方向旋转；Dolly Right 则向右平移机身。"
+        },
+        {
+          "index": 1,
+          "text": "Whip Pan 有意使同轴运动模糊；支撑一旦滑动就不再是纯摇摄。"
+        },
+        {
+          "index": 2,
+          "text": "Pan Left\n不移动支撑，连接同一空间的两件事。"
+        },
+        {
+          "index": 3,
+          "text": "Whip Pan\n转场、笑点或注意力突变。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pan Left"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《血色将至》从固定机位转过室内与风景，连接石油、祈祷和土地；《游戏规则》以流畅摇摄连接城堡中的阶级和狩猎。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴转动语法，不必复制布景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Dolly Right 或没有明确停点的 Whip Pan；迹象是意外视差或模糊始终没有停下。"
+        },
+        {
+          "index": 1,
+          "text": "固定三脚架，向右旋转，保持水平并清楚停稳。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Pan Right 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机在固定三脚架上向右水平旋转，支撑不移动。"
+        },
+        {
+          "index": 2,
+          "text": "Pan Right 与 Dolly Right 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Right 沿横向移动摄影机；Pan Right 只旋转，从同一位置看向新区域。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Pan Right？"
+        },
+        {
+          "index": 5,
+          "text": "下一条信息在右侧且转头足以连接时；不要用它伪造沿街跟拍。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Pan Right 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 fixed tripod, pan right, horizontal rotation only, level horizon, no body travel，并指定终点画面。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Pan Right 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Pan Left"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Pan Right"
+    }
+  ]
+}

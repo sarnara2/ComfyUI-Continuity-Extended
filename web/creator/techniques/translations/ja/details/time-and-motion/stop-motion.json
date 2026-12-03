@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/stop-motion",
+  "sourceHtmlSha256": "052af1434c3aef55cb7e1deaf60f6c836b7c9e43bbc862b88901c6c4edade693",
+  "description": "実物の人形や物を撮影のたびに少しずつ動かし、連続する姿勢で動きを作る技法です。手触りのある素材と段階的な動きが特徴です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人形、交換する顔、彫刻の恐竜、布の毛を持つ狐など、手作りの動きに使います。重さ、質感、小さな不規則さが演技になります。"
+        },
+        {
+          "index": 1,
+          "text": "実写の滑らかさは異なる世界です。実写へのカクつきフィルターやStep Printingの街とは異なります。"
+        },
+        {
+          "index": 2,
+          "text": "毛が実際の動物のように連続して流れると手作りの感覚が失われます。生成した外観は美的表現です。"
+        },
+        {
+          "index": 3,
+          "text": "一コマずつ実物を動かす制作方法とは区別します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラと照明を固定します。"
+        },
+        {
+          "index": 1,
+          "text": "姿勢の間隔を計画し、模型がずれないよう固定します。"
+        },
+        {
+          "index": 2,
+          "text": "交換アニメーションでは口やまぶたを各フレームで交換します。生成で近づける場合も素材、関節、段階を一貫させます。"
+        },
+        {
+          "index": 3,
+          "text": "プロンプト: Stop-motion of [Subject], stepped poses, tactile increment, time built by hand."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "狐が模型の机で紙を折るなど、撮影された彫刻として人形や物を演じさせる場合に。実写の揺れのプリセットにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Step Printingは実写フレームの反復です。Stop MotionはAnimationの一種で、物を一コマずつ動かします。"
+        },
+        {
+          "index": 1,
+          "text": "Stutterは実時間のフレームを飛ばし、Low Shutterは実写を鮮明な断片にします。"
+        },
+        {
+          "index": 2,
+          "text": "Step Printing\n通常の速度で動けない感覚。"
+        },
+        {
+          "index": 3,
+          "text": "Animation\n世界を撮影せず構築する。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Step Printing"
+        },
+        {
+          "index": 2,
+          "alt": "Animation"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "King Kong (1933)は実物の模型を動かし、Jason and the Argonautsは骨格の人形と実写を組み合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "The Nightmare Before ChristmasやCoralineは人形と模型を使います。Fantastic Mr."
+        },
+        {
+          "index": 2,
+          "text": "Foxは手触りのある毛と手作りの段階を保ちます。"
+        },
+        {
+          "index": 3,
+          "text": "King Kong 1933\nKongと先史時代の生物を実物の模型として動かす。"
+        },
+        {
+          "index": 4,
+          "text": "Jason and the Argonauts 1963\n骸骨の人形と実写を組み合わせる。"
+        },
+        {
+          "index": 5,
+          "text": "Coraline 2009\n人形の演技と模型の環境。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実写の揺れやStep Printingとは異なります。素材が変形し紙が溶け、髪が連続的に流れる場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "一貫した模型、計画した姿勢の変化、固定カメラ、再現可能な光を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のStop Motionとは？"
+        },
+        {
+          "index": 1,
+          "text": "物や人形を各フレームの間に動かし、連続する姿勢で動きを作る一コマずつの撮影です。"
+        },
+        {
+          "index": 2,
+          "text": "Step Printingとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Step Printingは実写フレームを反復し、Stop Motionは物理または一貫した模型を動かして各フレームを作ります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "人形、模型、動く物など手作りの世界に。実写を単にカクつかせる目的には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "段階的な姿勢、手触りのある素材、一コマごとの動き、固定カメラを指定し、滑らかな実写や単なるカクつきフィルターを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ストップモーションの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Step Printing"
+    },
+    {
+      "index": 5,
+      "alt": "Animation"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 8,
+      "alt": "Stop Motion"
+    }
+  ]
+}

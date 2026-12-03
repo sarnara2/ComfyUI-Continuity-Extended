@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/aerial",
+  "sourceHtmlSha256": "fc2250c56472be3e0113b515663f1e2d578a9a9c04ac7cad97ab1f9a30c720d4",
+  "description": "Aerial 从高空飞行摄影机俯瞰大范围区域，让地理空间如地图般清晰，人物或车辆在土地、城市中显得渺小。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "打开一个世界：高空移动视角将小小的旅行者或车辆与广阔环境联系。"
+        },
+        {
+          "index": 1,
+          "text": "可跟随、超越或离开主体，让风景成为力量而非背景；脸部细节不适合。"
+        },
+        {
+          "index": 2,
+          "text": "若叙事重点是眼神或低语，应降低机位；没有可辨主体的航拍容易沦为天气素材。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "规划安全的直升机、无人机或虚拟路径，保持水平线稳定，让树木、山脊或塔楼经过以体现高度。"
+        },
+        {
+          "index": 1,
+          "text": "保留可见主体并避免不合理高度跳变；不要将旧直升机素材称为无人机摄影。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Aerial of [Subject] from a high flying camera, geography readable as a map, scale first, the figure small in land or city."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让地点大于人物，例如山路上的汽车、山脊上的骑手或城市网格；街面远景已足以交代空间时不必默认航拍。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aerial Pullback 特指后退直到地理占主导；Aerial Push In 从空中靠近目标。"
+        },
+        {
+          "index": 1,
+          "text": "FPV Drone 像主观飞行器穿过缝隙；Aerial 强调地图尺度。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback\n结束章节，让地理占主导。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Push In\n从系统中选出一个人。"
+        },
+        {
+          "index": 4,
+          "text": "FPV Drone\n极近距离和速度。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Push In"
+        },
+        {
+          "index": 4,
+          "alt": "FPV Drone"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《闪灵》开场从空中追随山路上的汽车；《007：大破天幕杀机》使用大型风景与旅行画面。"
+        },
+        {
+          "index": 1,
+          "text": "《阿拉伯的劳伦斯》和《边境杀手》把沙漠与边境作为主动空间。"
+        },
+        {
+          "index": 2,
+          "text": "《闪灵》（1980）\n开场航拍追随山路汽车。"
+        },
+        {
+          "index": 3,
+          "text": "《007：大破天幕杀机》（2012）\n大尺度风景和旅行画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 1,
+          "alt": "Skyfall 2012"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 FPV 穿窗：摄影机进入建筑、地平线翻滚。"
+        },
+        {
+          "index": 1,
+          "text": "保持高空，让主体作为小点或车辆可辨，同时让土地保持地图感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Aerial 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从高空飞行视角观看广阔区域，地理如地图可读，人物或车辆显得渺小。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial 与 FPV Drone 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Aerial 是高空土地或城市地图视角；FPV 常低飞穿越空间，强调飞行路径。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Aerial？"
+        },
+        {
+          "index": 5,
+          "text": "需要打开世界或用土地衡量人物时；脸部或室内场景不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Aerial 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 high flying camera、stable horizon 和可读风景中的小主体。例如：Aerial of [Subject] from a high flying camera, geography readable as a map, scale first."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Aerial 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Push In"
+    },
+    {
+      "index": 7,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 9,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 10,
+      "alt": "Skyfall 2012"
+    },
+    {
+      "index": 11,
+      "alt": "Aerial"
+    }
+  ]
+}

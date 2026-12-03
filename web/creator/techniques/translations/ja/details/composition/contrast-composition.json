@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/contrast-composition",
+  "sourceHtmlSha256": "fbe84bb35d0b5ecc020a6b78b988743e791321d3c41f479e2d82b4838e15d436",
+  "description": "最も明るい塊と最も暗い塊を対比させ、被写体をその一方に置く構図です。中間の灰色よりも明暗のグラフィックな強さを重視します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗い部屋の白い顔、白い道の黒いコート、暗闇を切る灯台の光など、明暗が家具以上に空間を支配します。"
+        },
+        {
+          "index": 1,
+          "text": "肌、料理、混合光の会話など中間調の情報が重要な場面では、明暗を潰すと細部を失います。"
+        },
+        {
+          "index": 2,
+          "text": "すべての画面を版画のようにする必要はありません。明暗対比は構図であり、Low-Key Lightingと同義ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "正午でも強い日差しと深い影で高い対比を作れます。Low-Keyは照明比率です。"
+        },
+        {
+          "index": 4,
+          "text": "明暗対比の構図は塊の配置です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主役となる塊に露出を合わせ、もう一方を意図して暗くするか白く飛ばします。"
+        },
+        {
+          "index": 1,
+          "text": "硬い光と遮光板が役立ちます。暗い背景の暗い人物にはリムライトで輪郭を示せます。"
+        },
+        {
+          "index": 2,
+          "text": "明るい被写体ならハイライトに露出を合わせ、明るい背景の暗い被写体なら補助光を減らします。"
+        },
+        {
+          "index": 3,
+          "text": "プロンプト: High tonal contrast composition with [Subject] as the lightest or darkest mass, graphic punch, no mid-gray mush."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜の追跡、道徳的な対立、タイトルなど、遠くからでも読める画面に。中間調の細部が必要な場面では潰しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low-Key Lightingは影が優勢な照明です。明暗対比は白い壁と黒い人物のような明るい画面でも成立します。"
+        },
+        {
+          "index": 1,
+          "text": "Silhouetteは内部の細部を失いますが、明暗対比では目を残すこともできます。"
+        },
+        {
+          "index": 2,
+          "text": "Figure-Groundは色や焦点も含む広い分離方法です。Chiaroscuroは光と影による絵画的な立体表現です。"
+        },
+        {
+          "index": 3,
+          "text": "Voidは背景を消しますが、明暗対比には二つの塊があります。"
+        },
+        {
+          "index": 4,
+          "text": "Low-Key Lighting\n謎、犯罪、道徳的な暗さ。"
+        },
+        {
+          "index": 5,
+          "text": "Silhouette\n顔より形を重視する。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Sin Cityは顔や街をインクと紙のように表現します。The Lighthouseは塩、光、身体を版画に近い明暗で描きます。"
+        },
+        {
+          "index": 1,
+          "text": "どちらもまず明暗で構図を作ります。作品の表面ではなく文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔、壁、コートがすべて同じ中間の灰色にあると、構図が濁ります。"
+        },
+        {
+          "index": 1,
+          "text": "最も明るいか暗い塊を決め、遮光、露出、衣装で周囲との違いを作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の明暗対比とは？"
+        },
+        {
+          "index": 1,
+          "text": "強い明暗の塊で構図を作り、被写体をその一方に置く方法です。中間調よりグラフィックな読みやすさを重視します。"
+        },
+        {
+          "index": 2,
+          "text": "Low-Key Lightingとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Low-Keyは影が優勢な照明比率、明暗対比は明暗の形の配置です。正午の強い日差しでも高い対比は作れます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "夜、道徳的対立、タイトル、切り絵のような人物など、ポスター風に読ませたい場面に。肌や料理の中間調が重要なら抑えます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "明暗のどちらに被写体を置くか指定します。例: High tonal contrast composition with [Subject] as the lightest or darkest mass, graphic punch, no mid-gray mush. 均一照明を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "明暗対比の構図の例"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Tonal Contrast"
+    }
+  ]
+}

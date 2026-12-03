@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/action-figure",
+  "sourceHtmlSha256": "a537e5aaf83ac9876477e515553aaace4427f69946a22a497d7c9e48bdb1a145",
+  "description": "Action Figureは人物をプラスチックの関節、塗装された衣装、ブリスターパック風の照明を持つ商品にします。素材と縮尺が重要で、衣装を着た実在の俳優だけでは足りません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "風刺、子供の神話、商品に還元された英雄に。一体のフィギュア、ジオラマの台、リベット、樹脂の肌。Mighty Fighterは生きたキャラクターです。"
+        },
+        {
+          "index": 1,
+          "text": "こちらは箱入りの商品。人形化が主題でない限り真剣な戦争物語には使いません。"
+        },
+        {
+          "index": 2,
+          "text": "肌の毛穴や本物の布目が見える場合には不適切。プラスチックが必要です。"
+        },
+        {
+          "index": 3,
+          "text": "関節と照明による玩具の縮尺を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "読める包装の文字は描きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "少し高い位置の50mm固定スタジオカメラで、台紙上の玩具のように撮ります。硬い商品照明、ブリスターの光沢、見える関節、塗装した衣装を使います。"
+        },
+        {
+          "index": 1,
+          "text": "ジオラマの台は使用可能。文字は入れません。"
+        },
+        {
+          "index": 2,
+          "text": "例: Action-figure of [Subject], plastic joints, blister-card lighting, a toy of a person."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "風刺、子供の神話、商品としての英雄に。人形への還元が主題でない真剣な戦争描写には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mighty Fighterは生きた勝者のポーズ。Dioramaはその下の小さな世界です。"
+        },
+        {
+          "index": 1,
+          "text": "Action Figureは樹脂の体と包装風の光。3D Renderは玩具のプラスチックではなくシェーダーの肌です。"
+        },
+        {
+          "index": 2,
+          "text": "Mighty Fighter\n勝利したゲームキャラクターのように。"
+        },
+        {
+          "index": 3,
+          "text": "Diorama\n壮大なものを棚に収まるまで縮めます。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mighty Fighter"
+        },
+        {
+          "index": 2,
+          "alt": "Diorama"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『トイ・ストーリー』は商品照明の下でプラスチックを物質として扱い、『LEGO ムービー』はブロックの関節で同じことをします。"
+        },
+        {
+          "index": 1,
+          "text": "素材は樹脂。包装はコピーせず、読めるロゴも入れません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "衣装を着た実在の俳優やMighty Fighterへの逸脱。布目があり関節がないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "プラスチック、リベット、ブリスターの光沢、玩具の縮尺を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のAction Figureとは？"
+        },
+        {
+          "index": 1,
+          "text": "プラスチックの関節と包装風照明で人物を玩具にする商品表現。衣装写真ではなく素材と縮尺が重要です。"
+        },
+        {
+          "index": 2,
+          "text": "Action FigureとMighty Fighterの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Mighty Fighterは生きた勝者のポーズ。Action Figureはその人形です。肌が本物なら前者、関節が見えれば後者です。"
+        },
+        {
+          "index": 4,
+          "text": "Action Figureを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "風刺、子供の神話、商品としての英雄に。人形化が主題でない真剣な戦争描写には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "玩具のスタジオ照明と Action-figure of [Subject], plastic joints, blister-card lighting, a toy of a person. を指定。樹脂と関節を求め、読める包装文字を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "アクションフィギュアの例"
+    },
+    {
+      "index": 1,
+      "alt": "Mighty Fighter"
+    },
+    {
+      "index": 3,
+      "alt": "Diorama"
+    },
+    {
+      "index": 5,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 6,
+      "alt": "アクションフィギュア"
+    }
+  ]
+}

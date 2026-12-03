@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/reverse-angle",
+  "sourceHtmlSha256": "d95ba7e722cbc117f1c00a985ba7caa7441f327860b57b4720deb28a187b3231",
+  "description": "리버스 앵글은 같은 공간 관계를 반대쪽에서 보여 주어 시선, 대화 또는 대치의 축을 완성한다. 화면 방향이 자연스럽게 맞도록 180도 선을 지킨다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "누군가 바라보면 리버스는 반대편에 있는 사람이나 물체를 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "식당에서는 반대편 부스, 총격전에서는 반대편 권총집이 될 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "화면 크기와 높이를 맞추면 갑자기 다른 장면처럼 느껴지지 않는다. 리버스는 깨끗한 인물 단독 화면이나 Over-the-Shoulder Coverage일 수 있으며 핵심은 전경 어깨가 아닌 축이다."
+        },
+        {
+          "index": 3,
+          "text": "반대 화면을 보여 주지 않고 시선과 반응만 남기는 것은 다른 편집 선택이다. The Blair Witch Project와 Rosemary's Baby가 이런 숨김을 사용한다."
+        },
+        {
+          "index": 4,
+          "text": "Reverse Angle 자체는 보여 주지 않는 선택이 아니라 그에 응답하는 카메라다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "180도 선을 지킨다. 그 선의 같은 쪽에 머물면서 대화 축의 반대 인물을 향하고 앉은 사람과 선 사람, 어른과 아이에 맞춰 렌즈 높이를 조정한다."
+        },
+        {
+          "index": 1,
+          "text": "강조를 위한 컷이 아니라면 앞 화면과 크기를 맞춘다. 시선이 같은 빈 공간을 사이에 두고 서로 마주쳐야 한다."
+        },
+        {
+          "index": 2,
+          "text": "대화나 대치의 반대 시점, 180도 선 유지와 반전된 공간 배치를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "시선의 반대편에 누가 있는지 보여 주어 축을 완성할 때 사용한다. 예를 들어 탁자 너머를 바라본 다음 비슷한 크기의 다른 사람을 반대 시선으로 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "시선의 대상을 숨기는 것이 장면의 힘이라면 리버스를 보여 주지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder Coverage는 전경 어깨가 있는 구도로 리버스로 자주 사용되지만 리버스는 깨끗한 단독 화면일 수도 있다. Point of View는 인물이 보는 것으로 반드시 얼굴은 아니다."
+        },
+        {
+          "index": 1,
+          "text": "Eye Level은 양쪽 높이에 적용할 수 있지만 리버스는 높이가 아닌 반대편 카메라다. 측면 두 사람 구도도 반대 측면으로 전환할 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "Over-the-Shoulder Coverage\n공간 연결을 유지하는 기본 대화 구도."
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n기본적인 수평 시선이다. 의도가 없으면 위나 아래로 기울이지 않는다."
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n취약함, 감시 또는 방의 배치를 보여 준다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Over-the-Shoulder Coverage"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 3,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Heat의 식당 장면은 스리쿼터 단독 화면 두 개의 반대 화면 방향을 명확히 유지한다. The Good, the Bad and the Ugly는 묘지 대치를 한 축에 대응하는 화면들로 구성한다."
+        },
+        {
+          "index": 1,
+          "text": "The Shining의 빨간 화장실 대화는 인상적인 반대 공간 시점을 사용한다. Neighbors 1920은 리버스 간 방향을 유지하는 초기 사례다."
+        },
+        {
+          "index": 2,
+          "text": "The Blair Witch Project 1999\n인물의 반응과 제한된 기록 화면이 위협의 상당 부분을 숨긴다."
+        },
+        {
+          "index": 3,
+          "text": "Rosemary's Baby 1968\n부분적인 화면과 늦게 드러나는 정보로 관객에게 전체를 알려 주지 않는다."
+        },
+        {
+          "index": 4,
+          "text": "Heat 1995\n식당 대화에서 반대 화면 방향을 명확히 유지한다."
+        },
+        {
+          "index": 5,
+          "text": "Neighbors 1920\n편집이 행동의 공간 방향을 유지한다."
+        },
+        {
+          "index": 6,
+          "text": "The Shining 1980\nGrady와의 빨간 화장실 대화가 인상적인 반대 시점을 사용한다."
+        },
+        {
+          "index": 7,
+          "text": "Tokyo Story 1953\n일반적인 할리우드 축 연속성과 다른 공간 체계로 대화를 촬영한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "새 구도가 선을 넘거나 이유 없이 화면 크기가 바뀔 수 있다. 두 얼굴이 모두 화면 오른쪽을 보거나 클로즈업에 와이드로 답하는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "반대 방향 시선, 맞춘 높이와 크기, 180도 선을 유지한다. 인물이 보던 빈 문을 보여 주는 것은 다른 인물의 리버스가 아니라 POV다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Reverse Angle이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "같은 공간 관계를 반대 방향에서 보여 주는 구도입니다. 180도 선을 유지하며 시선이나 대화의 축을 완성합니다."
+        },
+        {
+          "index": 2,
+          "text": "Reverse Angle과 오버숄더의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "리버스는 축의 반대 카메라입니다. 오버숄더는 전경 어깨가 있는 구도로 리버스에 자주 쓰이지만 리버스는 단독 화면일 수도 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Reverse Angle은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "시선, 대화 또는 대치의 반대편을 보여 줘야 할 때 사용합니다. 바라보는 대상을 숨기는 것이 목적이라면 사용하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Reverse Angle을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 반대 구도, 대화나 대치의 반대 시점, 180도 선 유지, 같은 화면 크기와 첫 화면의 반대 시선을 지정하세요. 반전될 공간도 명시합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Reverse Angle 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Over-the-Shoulder Coverage"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "High Angle"
+    },
+    {
+      "index": 8,
+      "alt": "Reverse Angle"
+    }
+  ]
+}

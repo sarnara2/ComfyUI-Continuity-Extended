@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/typography",
+  "sourceHtmlSha256": "dd9f33ec7ba544d5123f6f1a80d118928f2504213134d99de94db3008a1d81ae",
+  "description": "言葉やタイトルを字幕として固定するのでなく、大きさ、視差、表面を持つ物として場面内に置く動くタイポグラフィです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "名前が街を歩き、クレジットがノートに刻まれます。"
+        },
+        {
+          "index": 1,
+          "text": "文字が人物を追います。行動の前や途中に作品の規則を示し、文字自体が配置の一部になる場合に使います。"
+        },
+        {
+          "index": 2,
+          "text": "画面下の字幕とは異なり、一枚の美しいカードだけではタイトルシーケンスになりません。実写、絵、素材が同等に衝突するならMixed Mediaです。"
+        },
+        {
+          "index": 3,
+          "text": "読める言葉が物として存在せず紙だけが裂けるならCollageです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "インクが地図になる、文字がセットに立つ、身体に追従するなど一つの視覚規則を選びます。場面内の文字は実際の表面として照らします。"
+        },
+        {
+          "index": 1,
+          "text": "正確な綴りの空間を確保し、クレジットを加える前に動きの展開を設計します。"
+        },
+        {
+          "index": 2,
+          "text": "カメラ移動で文字と壁の視差を作れます。被写体の世界に空間を占める動く文字を置くよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "言葉が人物と同じ空間に存在する場面や、文字で短い物語を語るオープニングに。肖像の上に読めない落書きを重ねません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mixed Mediaは複数の撮影方法を衝突させます。Typographyは一つの実写世界にも置けます。"
+        },
+        {
+          "index": 1,
+          "text": "Collageは画像を重ねます。文字が含まれることもありますが、文字を物として配置する必要はありません。"
+        },
+        {
+          "index": 2,
+          "text": "Mixed Media\n一つの媒体だけが真実を持たない。"
+        },
+        {
+          "index": 3,
+          "text": "Collage\n複数の画像を重ねる。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mixed Media"
+        },
+        {
+          "index": 2,
+          "alt": "Collage"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vertigoの螺旋のオープニングは文字と形で執着を示します。Se7enは手、ノート、物質的な文字でクレジットを作ります。"
+        },
+        {
+          "index": 1,
+          "text": "Catch Me If You Canは追跡を動く文字で凝縮します。Annie HallとScott Pilgrim vs."
+        },
+        {
+          "index": 2,
+          "text": "the Worldは言葉を場面に入れます。画面を複製せず文法を参考にします。"
+        },
+        {
+          "index": 3,
+          "text": "Vertigo 1958\n螺旋のオープニングが執着と不安定さを示す。"
+        },
+        {
+          "index": 4,
+          "text": "Se7en 1995\n手、ノート、断片で不穏な準備を作る。"
+        },
+        {
+          "index": 5,
+          "text": "Catch Me If You Can 2002\n動く追跡の画像で作品の同一性を表す。"
+        },
+        {
+          "index": 6,
+          "text": "Annie Hall 1977\n字幕が会話と異なる心の声を見せる。"
+        },
+        {
+          "index": 7,
+          "text": "Scott Pilgrim vs. the World 2010\n言葉と図形が行動の一部になる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "タイトルカードや字幕とは異なります。読めないAI文字や、空間に存在せず画面に貼られた文字が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "正確な言葉、表面、展開する規則を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTypographyとは？"
+        },
+        {
+          "index": 1,
+          "text": "ショットの世界に空間を持つ物として言葉や動く文字を置く表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Mixed Mediaとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Mixed Mediaは実写、絵、文字、素材などの衝突です。Typographyは一つの撮影空間の文字自体を主役にできます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "言葉を場面に存在させる、文字で短いオープニングの物語を語る場合に。単純な名札や読めない装飾には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Typography in the world of [Subject], words as objects, kinetic type. 正確な言葉、表面、光を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "タイポグラフィの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Mixed Media"
+    },
+    {
+      "index": 5,
+      "alt": "Collage"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Typography"
+    }
+  ]
+}

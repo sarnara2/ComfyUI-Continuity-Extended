@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/voyeur",
+  "sourceHtmlSha256": "66a49f80773e0284d24253b1bf4bc15f477609dba2bca758241251e0ed19a0cc",
+  "description": "Voyeur 将摄影机藏在树叶、玻璃、格栅或远窗后，使观众像未经允许地窥视；脏边缘常见，但核心是隐藏的观看位置。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观众正在侵入，这就是重点。"
+        },
+        {
+          "index": 1,
+          "text": "百叶窗后的情侣、广场对面的谈话、夜间帐篷：我们占据藏身处，主体并未主动展示。"
+        },
+        {
+          "index": 2,
+          "text": "人物被偷看，或转头就会发现；被允许的亲密不适合。"
+        },
+        {
+          "index": 3,
+          "text": "人物知道摄影机的特写不是 Voyeur；对白中过肩镜头即使脏边也仍是覆盖。"
+        },
+        {
+          "index": 4,
+          "text": "画外声音常伴随受限视野，但技法本身是隐藏摄影机，不是声音。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在镜头与主体之间放真实遮挡物，并站在观察者可藏身的位置；以光圈柔化树叶、织物或缝隙，同时保持远脸清晰。"
+        },
+        {
+          "index": 1,
+          "text": "常用长焦获取距离；除非藏身处本身是设计好的圆形开口，否则不要把窥视孔构成漂亮花环。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Voyeur frame of [Subject], watching from concealment, dirty edges, a view we should not have."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观看本身是越界行为时使用，如秘密关系、监视、邻居或猎人；不要在人物主动表演的场景上随意贴树叶。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frame 是 Voyeur 常用的边缘语法；Voyeur 是隐藏的观看立场。"
+        },
+        {
+          "index": 1,
+          "text": "派对中的人群可形成脏框而不隐藏；OTS 是已知听者参与的对白覆盖。"
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frame 可是受邀观看的窗口；Windows 叠放多个人生。"
+        },
+        {
+          "index": 3,
+          "text": "Voyeur 选择一个藏身处；POV 声称观众是角色。"
+        },
+        {
+          "index": 4,
+          "text": "Voyeur 常暗示观众不应作为任何人在此。"
+        },
+        {
+          "index": 5,
+          "text": "Dirty Frame\n我们不该获得这个视角。"
+        },
+        {
+          "index": 6,
+          "text": "Over-the-Shoulder Coverage\n为对白提供空间连续感。"
+        },
+        {
+          "index": 7,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dirty Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Over-the-Shoulder Coverage"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《后窗》以隔庭院观看为情节；《窃听大阴谋》让录音和观看侵犯隐私。"
+        },
+        {
+          "index": 1,
+          "text": "《隐藏摄影机》以远距离未授权视图让摄影机成为攻击者；《M》和《女巫布莱尔》也以画外声音暗示受限视野外的存在。"
+        },
+        {
+          "index": 2,
+          "text": "借用越界观看，而非只加树叶。"
+        },
+        {
+          "index": 3,
+          "text": "《M》（1931）\n凶手口哨标识可见范围外的存在。"
+        },
+        {
+          "index": 4,
+          "text": "《女巫布莱尔》（1999）\n夜间声音暗示帐篷和镜头外有活动。"
+        },
+        {
+          "index": 5,
+          "text": "《非常嫌疑犯》（1995）\n最终细节动摇此前叙述。"
+        },
+        {
+          "index": 6,
+          "text": "《搏击俱乐部》（1999）\n后来信息改变先前互动的含义。"
+        },
+        {
+          "index": 7,
+          "text": "《第六感》（1999）\n结尾重组观众对早期场景的理解。"
+        },
+        {
+          "index": 8,
+          "text": "《后窗》（1954）\n杰夫的位置限制对庭院的了解。"
+        },
+        {
+          "index": 9,
+          "text": "《异形》（1979）\n生物和飞船空间被选择性揭示。"
+        },
+        {
+          "index": 10,
+          "text": "《大白鲨》（1975）\n鲨鱼常通过效果和反应暗示而非完整展示。"
+        },
+        {
+          "index": 11,
+          "text": "《历劫佳人》（1958）\n观众先于普通街道活动看到炸弹。"
+        },
+        {
+          "index": 12,
+          "text": "《夺魂索》（1948）\n宾客不知情时观众知道隐藏尸体的位置。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是主体能看到的漂亮 Dirty Frame，或伙伴视点的 OTS；人物直视镜头或藏身处只是暗角是信号。"
+        },
+        {
+          "index": 1,
+          "text": "使用真实遮挡物、合理藏身位置及不主动呈现的主体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Voyeur 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机从隐藏处观看，让观众像在侵入；常出现脏边缘、距离和窥视孔，主体没有主动提供视角。"
+        },
+        {
+          "index": 2,
+          "text": "Voyeur 与 Dirty Frame 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frame 占据边缘；Voyeur 指隐藏观看的原因。拥挤街道可脏而非窥视，远处干净固定监视也可为 Voyeur。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Voyeur？"
+        },
+        {
+          "index": 5,
+          "text": "邻居、间谍、猎人或秘密关系中观看是越界时；不要作为主动对镜表演的默认装饰。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Voyeur 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Voyeur frame of [Subject], watching from concealment, dirty edges, a view we should not have. 指定百叶、树叶、格栅或长焦，避免主体直视镜头。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Voyeur 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dirty Frame"
+    },
+    {
+      "index": 5,
+      "alt": "Over-the-Shoulder Coverage"
+    },
+    {
+      "index": 7,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 8,
+      "alt": "Voyeur"
+    }
+  ]
+}

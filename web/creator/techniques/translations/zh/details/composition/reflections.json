@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/reflections",
+  "sourceHtmlSha256": "7fd12a3872201e5079c4fd72a297fe69b311a27ff3b1fd9654427312acc1bcdd",
+  "description": "Reflections 利用玻璃、水、镀铬或镜子，让观察者与被观察者在同一平面出现；镜面对白及单向玻璃将两个空间叠入一幅画面。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "同时展示看与被看可以省去一次剪辑，例如男女隔玻璃交谈。"
+        },
+        {
+          "index": 1,
+          "text": "脸与街道叠在商店橱窗上，身份无需叠化即可分裂。"
+        },
+        {
+          "index": 2,
+          "text": "反射无法辨认或违背物理（头转动而镜像不响应）时不适合；无法映射视线会让观众感觉不真实。"
+        },
+        {
+          "index": 3,
+          "text": "反射可成为 Dirty Frame 或框住第二世界，先决定哪侧更亮。"
+        },
+        {
+          "index": 4,
+          "text": "较亮一侧更容易映在较暗的玻璃上。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "照明前规划光学关系，控制两侧亮度；反射源需足够亮才能在玻璃上可辨。"
+        },
+        {
+          "index": 1,
+          "text": "隐藏摄影机，或有意让它出现；保持视线和镜像几何正确。"
+        },
+        {
+          "index": 2,
+          "text": "偏振镜可控制反射；水面需要合适角度及静止或活动表面。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Reflections of [Subject] in glass, water, or chrome, observer and observed in one plane."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "身份分裂、无法面对面交谈、城市叠在窗上或孩子在柜镜中看父母时使用；不要仅因布景有镜子就随机加入。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frame 是清晰内边界；反射可以是模糊、叠层或清楚复制。"
+        },
+        {
+          "index": 1,
+          "text": "Silhouette 可在玻璃中呈轮廓；Screen in Screen 是电子或投影画面而非反射。"
+        },
+        {
+          "index": 2,
+          "text": "Dirty Frame 常以玻璃占据边缘；此处玻璃本身是重点。"
+        },
+        {
+          "index": 3,
+          "text": "Windows 可含反射，但其技法重点是多个人生的窗格。"
+        },
+        {
+          "index": 4,
+          "text": "Frame within Frame\n有人被观看、困住或呈现。"
+        },
+        {
+          "index": 5,
+          "text": "Silhouette\n形状比身份更重要。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《上海小姐》以镜迷宫增加可能位置；《巴黎，德州》让两人在单向玻璃两侧交谈。"
+        },
+        {
+          "index": 1,
+          "text": "《花样年华》在玻璃和雨中捕捉身体；《超时空接触》以药柜镜子表现孩子跑过走廊的空间。"
+        },
+        {
+          "index": 2,
+          "text": "《巴黎，德州》（1984）\n特拉维斯与简隔单向玻璃交谈。"
+        },
+        {
+          "index": 3,
+          "text": "《上海小姐》（1947）\n镜迷宫高潮增加可能位置。"
+        },
+        {
+          "index": 4,
+          "text": "《超时空接触》（1997）\n小艾莉发现父亲倒下后跑向浴室药柜。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Paris, Texas 1984"
+        },
+        {
+          "index": 1,
+          "alt": "The Lady from Shanghai 1947"
+        },
+        {
+          "index": 2,
+          "alt": "Contact 1997"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是贴上的双影或不随头部运动的镜子；角度、亮度或运动不匹配是信号。"
+        },
+        {
+          "index": 1,
+          "text": "建立真实光学关系：被反射侧更亮、视线正确、表面能实际看到双方。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Reflections 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "玻璃、水、镀铬或镜子将两个空间放入同一画面，观察者与被观察者共享平面；角度、亮度和运动须服从光学。"
+        },
+        {
+          "index": 2,
+          "text": "Reflections 与 Frame within Frame 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frame 是门窗等第二边界；反射是表面上的光学复制或叠加。窗可同时作为开口和镜子。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Reflections？"
+        },
+        {
+          "index": 5,
+          "text": "同时展示看与被看、分裂自我或无法面对面的对话时；没有光学作用的镜子不应随机加入。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Reflections 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Reflections of [Subject] in glass, water, or chrome, observer and observed in one plane. 指定表面和双方；视频中要求镜像与头部动作一致。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Reflections 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Paris, Texas 1984"
+    },
+    {
+      "index": 7,
+      "alt": "The Lady from Shanghai 1947"
+    },
+    {
+      "index": 8,
+      "alt": "Contact 1997"
+    },
+    {
+      "index": 9,
+      "alt": "Reflections"
+    }
+  ]
+}

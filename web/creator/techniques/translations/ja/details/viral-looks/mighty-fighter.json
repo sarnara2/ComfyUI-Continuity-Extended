@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/mighty-fighter",
+  "sourceHtmlSha256": "4552f81bea2f5fde8828330b67616d37d2e21d98b830fbb52641216c59c36c97",
+  "description": "Mighty Fighterは大きな構え、硬い輪郭光、玩具箱の色、背後に小さく見える街で、生きたチャンピオンをゲーム筐体の絵のように配置します。固定した勝利ポーズであり、カメラ移動やモーションブラーではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "タイトル、登場、コミック風アクションに。一人の人物を斜め下から捉え、大きく構えさせ、背景を舞台にします。服装は様式化しても街着でも、体は格闘ゲームの選択画面です。"
+        },
+        {
+          "index": 1,
+          "text": "ささやくドラマにゲームキャラクターは不要。疲れた現実の人物やプラスチックの商品を求める場合には不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "ドキュメンタリー風なら玩具箱の色が不足し、人形に見えればAction Figureです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "斜め三分の四のローアングル、24〜35mm、固定。鮮やかで明瞭なキーライトと反対側に硬い輪郭光を置きます。"
+        },
+        {
+          "index": 1,
+          "text": "人物は一人。背景はドキュメンタリーの街ではなく図形的な舞台。"
+        },
+        {
+          "index": 2,
+          "text": "モーションブラーは使いません。例: Mighty-fighter frame of [Subject], toy-box combat, oversized stance, a champion posed for a cabinet art."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "タイトル、登場、勝利したゲームキャラクターのように見せるコミック風アクションに。静かな告白には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hero Camは筐体アートの色を伴わない英雄的なローアングル。Action Figureは樹脂の関節と包装風照明です。"
+        },
+        {
+          "index": 1,
+          "text": "Casual Monster Slayerは日常の店にいる近縁の表現。Mighty Fighterは生きた勝利ポーズです。"
+        },
+        {
+          "index": 2,
+          "text": "Hero Cam\n避けられない存在に見せます。"
+        },
+        {
+          "index": 3,
+          "text": "Action Figure\n箱に入れて売ります。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hero Cam"
+        },
+        {
+          "index": 2,
+          "alt": "Action Figure"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ストリートファイター』のオープニングは筐体の絵のようにチャンピオンを配置し、『カン・フューリー』も硬い輪郭光で同じことをします。"
+        },
+        {
+          "index": 1,
+          "text": "構えと輪郭光を参考にし、スプライト画像はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "玩具箱の色がない普通のローアングルやAction Figureのプラスチックへの逸脱。疲れた現実の肌や人形の関節が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "構え、輪郭光、筐体アートの明瞭さ、生きた体を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMighty Fighterとは？"
+        },
+        {
+          "index": 1,
+          "text": "斜め下からの大きな構え、硬い輪郭光、玩具箱の色で、生きた体を筐体アートのように見せる表現。カメラ移動やプラスチックの玩具ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Mighty FighterとAction Figureの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Action Figureは関節、樹脂、包装風照明を持つ商品。Mighty Fighterは勝利ポーズの生きたキャラクター。リベットが見えれば前者です。"
+        },
+        {
+          "index": 4,
+          "text": "Mighty Fighterを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "タイトル、登場、コミック風アクションに。ささやくドラマやドキュメンタリー的な疲労感には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "斜め下からの固定、硬い輪郭光、一人の人物と Mighty-fighter frame of [Subject], toy-box combat, oversized stance, a champion posed for a cabinet art. を指定。モーションブラーは避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "格闘王者の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Hero Cam"
+    },
+    {
+      "index": 5,
+      "alt": "Action Figure"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "格闘王者"
+    }
+  ]
+}

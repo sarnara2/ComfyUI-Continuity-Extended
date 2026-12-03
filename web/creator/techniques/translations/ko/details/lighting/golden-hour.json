@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/golden-hour",
+  "sourceHtmlSha256": "c0c86693bc1ad1cd826b71e00689d382a04f1355bafe816b1bce261a28d8a73d",
+  "description": "골든아워는 일출 직후 또는 일몰 직전 태양이 지평선 가까이에 있을 때의 낮고 따뜻한 햇빛이다. 그림자는 길고 방향성과 따뜻한 색이 있으며 시간은 짧다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "태양이 떠오르거나 지기 때문에 평범한 행동도 지나가는 순간처럼 보이는 짧은 시간이다. 얼굴에 사선광이 닿고 먼지가 보이며 하늘도 여전히 밝다."
+        },
+        {
+          "index": 1,
+          "text": "농장, 도로와 어린 시절의 야외는 오래 유지되지 않는 이 시간을 기다린다. 세 시간 동안 같은 조명을 유지하거나 해가 진 뒤의 차가운 시간을 원한다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "한낮 태양에 주황색 보정을 한 것은 골든아워가 아니다. 늦은 직사광은 여전히 비교적 강하며 해가 진 뒤의 부드러운 빛은 블루아워나 황혼이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "장면을 낮은 태양에 맞춘다. 따뜻한 윤곽과 카메라 쪽으로 길게 뻗는 그림자의 역광이 흔하지만 정면이나 측면 사선광도 가능하다."
+        },
+        {
+          "index": 1,
+          "text": "대기 때문에 한낮보다 부드럽지만 그림자는 분명하다. 색은 5600K의 한낮보다 낮은 따뜻한 호박색이다."
+        },
+        {
+          "index": 2,
+          "text": "짧은 시간 전에 미리 연습한다. [Subject]의 골든아워 역광, 따뜻한 사선 태양, 긴 그림자와 수평 플레어를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "태양이 아직 떠 있는 일출이나 일몰 무렵의 마지막 걸음, 들판 또는 능선에 사용한다. 한낮 화면에 주황색 LUT만 적용하고 골든아워라고 부르지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blue Hour는 일몰 후나 일출 전의 차가운 주변광으로 피사체를 비추는 강한 태양이 없다. Available Light는 방법이고 Golden Hour는 특정 조건이다."
+        },
+        {
+          "index": 1,
+          "text": "Backlight는 이 태양의 흔한 배치다. 따뜻한 호박색 보정은 긴 그림자 없이 색만 흉내 낼 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "Blue Hour\n해는 졌지만 하늘은 아직 빛난다."
+        },
+        {
+          "index": 3,
+          "text": "Available Light\n현재 시간대의 빛을 받아들인다."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blue Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Available Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Days of Heaven은 농장과 초원에서 하루의 낮은 빛을 기다렸다. The Tree of Life는 낮은 태양의 어린 시절 장면을 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "The Revenant와 Call Me by Your Name도 이른 또는 늦은 태양을 프리셋이 아닌 일정에 맞춘 광원으로 다룬다."
+        },
+        {
+          "index": 2,
+          "text": "Days of Heaven 1978\n낮은 빛이 비추는 농장과 초원."
+        },
+        {
+          "index": 3,
+          "text": "The Tree of Life 2011\n낮은 태양을 포함한 자연광의 어린 시절 장면."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Days of Heaven 1978"
+        },
+        {
+          "index": 1,
+          "alt": "The Tree of Life 2011"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "블루아워나 한낮의 주황색 보정이 될 수 있다. 태양이 높거나 차가운 하늘에 긴 그림자가 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "태양을 낮추고 주광을 따뜻하게 하며 긴 그림자를 만든다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Golden Hour란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "일출 직후나 일몰 직전의 낮고 따뜻한 햇빛입니다. 그림자가 길고 색이 따뜻하며 지속 시간이 짧습니다."
+        },
+        {
+          "index": 2,
+          "text": "Golden Hour와 Blue Hour의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Golden Hour는 태양이 지평선 위에 있어 따뜻한 방향성 빛을 줍니다. Blue Hour는 태양이 내려간 차가운 황혼으로 강한 직사광이 없습니다."
+        },
+        {
+          "index": 4,
+          "text": "Golden Hour는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "긴 그림자와 변화하는 빛을 받아들일 수 있는 이른 또는 늦은 야외에 사용합니다. 그 시간에 일정을 맞출 수 없다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Golden Hour를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "지평선 바로 위의 따뜻한 호박색 사선 태양과 긴 그림자, 필요하면 역광을 지정하세요. 높은 한낮 태양의 주황색 보정과 구분합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Golden Hour example"
+    },
+    {
+      "index": 1,
+      "alt": "Blue Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Available Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Days of Heaven 1978"
+    },
+    {
+      "index": 5,
+      "alt": "The Tree of Life 2011"
+    },
+    {
+      "index": 6,
+      "alt": "Golden Hour"
+    }
+  ]
+}

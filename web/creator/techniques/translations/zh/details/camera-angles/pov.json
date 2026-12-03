@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/pov",
+  "sourceHtmlSha256": "280ebf54d00b259c5dc8252c75cfe73669a85bed06fd360c5cbe04696bbfd20d",
+  "description": "POV 让摄影机成为角色眼睛：从其眼高展示所见，不显示观察者的头或肩，让观众短暂进入其视线。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典覆盖将 POV 构成句子：人物看，切到所见，常再切回反应；《后窗》依靠这一语法。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机位于角色眼睛并沿视线看，不显示其后脑；观众短暂成为角色。"
+        },
+        {
+          "index": 2,
+          "text": "它不同于保留前景肩膀的 Over-the-Shoulder，也不同于长期让身体拥有镜头、带手和呼吸的 First-Person。"
+        },
+        {
+          "index": 3,
+          "text": "POV 可以只是一个插镜；First-Person 是持续观看的身体。"
+        },
+        {
+          "index": 4,
+          "text": "主观声音可配 POV 或客观画面，听觉滤镜并不是此光学设置的定义。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机位于指定角色的眼高并沿视线指向；望远观察可用长焦，惊慌扫视可用较广视野。"
+        },
+        {
+          "index": 1,
+          "text": "除非面罩是故事内光学设备，否则画面不显示角色身体；出现肩膀就变成 OTS。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：what [Subject] sees, world at their eye height, no back of a head, no shoulder of the looker."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要强制认同时使用，例如先看画外，再以角色眼高展示空轨道、蒸汽和灯光。"
+        },
+        {
+          "index": 1,
+          "text": "需要同镜显示观察者面孔时不适合；可先拍看，再拍 POV，或用 OTS。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder 保留近肩和远处面孔，让观众与观察者同在；First-Person 持续加入手、呼吸和身体。"
+        },
+        {
+          "index": 1,
+          "text": "Object POV 是工具或车辆在看；Fourth Wall 则是角色看向观众。"
+        },
+        {
+          "index": 2,
+          "text": "SnorriCam 固定在身体并看角色的脸。"
+        },
+        {
+          "index": 3,
+          "text": "SnorriCam\n将观众困在无法脱离的身体里。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        },
+        {
+          "index": 5,
+          "text": "High Angle\n脆弱、监视或房间地图。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "SnorriCam"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 3,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《后窗》从杰夫切到与望远镜对齐的庭院视图；《月光光心慌慌》开场通过面罩采用观察者视点。"
+        },
+        {
+          "index": 1,
+          "text": "《地心引力》进入头盔高度；《拯救大兵瑞恩》将视觉震撼与米勒听觉减弱结合，声音不是 POV 定义。"
+        },
+        {
+          "index": 2,
+          "text": "《拯救大兵瑞恩》（1998）\n奥马哈海滩进攻中米勒的感知变得低沉。"
+        },
+        {
+          "index": 3,
+          "text": "《金属之声》（2019）\n声音反复进入鲁本不断变化的听觉体验。"
+        },
+        {
+          "index": 4,
+          "text": "《地心引力》（2013）\n连续感镜头在宇航员、太空及头盔高度的主观视角间移动。"
+        },
+        {
+          "index": 5,
+          "text": "《月光光心慌慌》（1978）\n开场在揭示观察者前采用凶手的光学视点。"
+        },
+        {
+          "index": 6,
+          "text": "《湖上艳尸》（1947）\n长段第一人称侦探叙事。"
+        },
+        {
+          "index": 7,
+          "text": "《后窗》（1954）\n望远镜和长焦视图与杰夫的观察对齐。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gravity 2013"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 OTS 或面向摄影机的观察者：模糊肩膀、后脑或观察者盯着观众。"
+        },
+        {
+          "index": 1,
+          "text": "去掉角色身体，使视线进入场景并匹配眼高；手和枪持续入画则趋向 First-Person。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 POV 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从角色眼高展示所见，摄影机代替眼睛，画面不含观察者头部或肩膀。"
+        },
+        {
+          "index": 2,
+          "text": "POV 与 Over-the-Shoulder 的区别"
+        },
+        {
+          "index": 3,
+          "text": "POV 是作为角色看世界，不显示其身体；OTS 保留近肩和远处面孔，让观众站在角色身旁。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 POV？"
+        },
+        {
+          "index": 5,
+          "text": "角色看向画外后，需要认同其所见时；不要将其当成对话唯一覆盖。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 POV 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：What [Subject] sees at their eye height, no back of head, no looker shoulder, [object of the look] filling the frame. 指定是谁的视点。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Point of View 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "High Angle"
+    },
+    {
+      "index": 8,
+      "alt": "Gravity 2013"
+    },
+    {
+      "index": 9,
+      "alt": "Point of View"
+    }
+  ]
+}

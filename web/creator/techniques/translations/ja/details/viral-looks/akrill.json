@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/akrill",
+  "sourceHtmlSha256": "65d7b22e57b1aae2fc2b7670e4bbc0439ff42965e73d0481f49d14e1b64013a1",
+  "description": "Akrillは厚い盛り上がり、ポスターの輪郭、鮮やかな色、濡れた光沢で、アクリル絵の具を世界の上に乗るプラスチックの皮膜として描きます。染み込んだ色はウォッシュです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ポップ、子供の神話、動き出したポスターに。図形的な形、立体感のある顔、絵の具自体の濡れたハイライトを使います。Canvasは美術館の油絵です。"
+        },
+        {
+          "index": 1,
+          "text": "Ink Riotは空中の液体。Akrillは玩具やポスターの物質です。"
+        },
+        {
+          "index": 2,
+          "text": "時代物の油絵肖像や水彩のように薄い色には向きません。アクリルはプラスチック状の絵の具に見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の高さ、35〜50mm、固定。盛り上がりに濡れたハイライトが出る硬い、またはやや柔らかいスタジオキーライトを使います。"
+        },
+        {
+          "index": 1,
+          "text": "厚いアクリル、高彩度、図形的な形、立体感のある顔を指定します。例: Acrylic look on [Subject], thick plastic color, poster edges, paint that still looks wet."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ポップ、動き出したポスター、玩具の神話に。染み込む水彩や時代物の油絵には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Canvasは筆跡と布目を持つ美術館の油絵。Ink Riotは空中の液体です。"
+        },
+        {
+          "index": 1,
+          "text": "Akrillは被写体に乗る厚いプラスチック状の色。Comicは網点を加えます。"
+        },
+        {
+          "index": 2,
+          "text": "盛り上がりとキャンディーのような鮮やかさが目印です。"
+        },
+        {
+          "index": 3,
+          "text": "Canvas\n画面の素材が絵の具です。"
+        },
+        {
+          "index": 4,
+          "text": "Ink Riot\n画像からインクがあふれます。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Canvas"
+        },
+        {
+          "index": 1,
+          "alt": "Ink Riot"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ディック・トレイシー』のスポットカラーと化粧はポスターの顔料のように顔に乗ります。ポップアート映画は絵の具をキャンディーのように扱います。"
+        },
+        {
+          "index": 1,
+          "text": "プラスチック状の色を参考にし、画面はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "薄い水彩やCanvasの油絵との混合。色が染み込み盛り上がりがないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "厚いアクリル、ポスターの輪郭、濡れたプラスチックのハイライトを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のAkrillとは？"
+        },
+        {
+          "index": 1,
+          "text": "厚いプラスチック状の色、ポスターの輪郭、世界の上に乗る濡れた顔料。ウォッシュではなく物体としての絵の具です。"
+        },
+        {
+          "index": 2,
+          "text": "AkrillとCanvasの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Canvasは油絵と布目。Akrillはアクリルの盛り上がりとポスターの鮮やかさ。キャンディー状のプラスチックならAkrill、布目ならCanvasです。"
+        },
+        {
+          "index": 4,
+          "text": "Akrillを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "ポップ、玩具、動き出したポスターに。時代物の油絵や薄い水彩には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "硬いキーライトと Acrylic look on [Subject], thick plastic color, poster edges, paint that still looks wet. を指定。盛り上がりと濡れたハイライトを求め、顔の立体感を保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "アクリル画の例"
+    },
+    {
+      "index": 1,
+      "alt": "Canvas"
+    },
+    {
+      "index": 2,
+      "alt": "Ink Riot"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "アクリル画"
+    }
+  ]
+}

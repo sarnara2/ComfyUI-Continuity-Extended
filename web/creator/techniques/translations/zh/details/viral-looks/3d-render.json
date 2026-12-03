@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/3d-render",
+  "sourceHtmlSha256": "e1150f3e02f5ba892682ba8c497707cd115537a0e071f49006d81415d27cf805",
+  "description": "3D Render 将人物呈现为计算产品可视化：干净全局光照、略显完美的着色皮肤、无缝背景与干净接触阴影。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合玩具感时尚、广告或不完全像血肉的角色；使用棚拍 HDRI 和转台感，除非有意混合，否则不加胶片颗粒。"
+        },
+        {
+          "index": 1,
+          "text": "相关技法还包括将动作捕捉应用到虚构身体，此时注意力和犹豫比奇观更重要；此处重点是计算表面。"
+        },
+        {
+          "index": 2,
+          "text": "只是给照片标 CGI 不够；仍有毛孔和颗粒时，画面仍像摄影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定 50 至 85mm 棚拍镜头，眼平或略转的四分之三角；HDRI 包裹光、略过于均匀的次表面、无缝背景及完美接触阴影。"
+        },
+        {
+          "index": 1,
+          "text": "不要颗粒或脏污变形镜头。提示词：3D-render look of [Subject], CG shader, clean GI, a person as a product visualization."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合产品化人物、广告或略非血肉的角色；时代剧写实通常不适合，除非计算感就是主题。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Photogrammetry 扫描真实表面及污垢；Product 侧重物件照明和转台规范。"
+        },
+        {
+          "index": 1,
+          "text": "3D Render 将计算光照应用于人物；Action Figure 是聚合物玩具材质，不是着色皮肤。"
+        },
+        {
+          "index": 2,
+          "text": "Marble 是地质材质，不是全局光照。"
+        },
+        {
+          "index": 3,
+          "text": "Photogrammetry\n现实被捕获为几何。"
+        },
+        {
+          "index": 4,
+          "text": "Product\n以照亮面孔的方式照亮物件。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Photogrammetry"
+        },
+        {
+          "index": 2,
+          "alt": "Product"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《创：战纪》《未来学大会》以及《双塔奇兵》《猩球崛起》《阿凡达》的虚构身体可借鉴计算光线与稳定模型。"
+        },
+        {
+          "index": 1,
+          "text": "动作捕捉仍需表演和动画判断。"
+        },
+        {
+          "index": 2,
+          "text": "《指环王：双塔奇兵》（2002）\n咕噜与弗罗多、山姆的表情互动。"
+        },
+        {
+          "index": 3,
+          "text": "《猩球崛起》（2011）\n凯撒变化的社交与情绪行为。"
+        },
+        {
+          "index": 4,
+          "text": "《阿凡达》（2009）\n真人与虚拟角色共享一致视觉世界。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "只在提示词写 CGI 的照片仍有毛孔与颗粒，或滑向扫描污垢；摄影化噪声是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "使用着色包裹光、干净 GI、无缝背景与计算皮肤。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 3D Render 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "干净 GI、着色皮肤和产品可视化照明构成的计算表面外观；动作捕捉等相关流程仍需动画判断。"
+        },
+        {
+          "index": 2,
+          "text": "3D Render 与 Photogrammetry 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Photogrammetry 捕获真实表面及污垢；3D Render 有意使用过于干净的着色器与 GI。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 3D Render？"
+        },
+        {
+          "index": 5,
+          "text": "广告、玩具时尚或非完全血肉的角色；时代写实不适合，除非计算感是主题。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 3D Render 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "使用 studio HDRI、no grain，再写 3D-render look of [Subject], CG shader, clean GI, a person as a product visualization，要求 infinite cyc 和过于完美的皮肤。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "3D Render 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Photogrammetry"
+    },
+    {
+      "index": 3,
+      "alt": "Product"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "3D Render"
+    }
+  ]
+}

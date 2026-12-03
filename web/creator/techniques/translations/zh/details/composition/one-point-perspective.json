@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/one-point-perspective",
+  "sourceHtmlSha256": "0dd2336807851184bdfb504c48de98e2d042d0d62d7e5d70bb5116fa3a0c41c1",
+  "description": "One-Point Perspective 让摄影机正对平面，使后退的平行线汇聚于一个消失点，通常在中心轴上；走廊、教堂或酒店形成隧道纵深或仪式秩序。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "建筑一致指向时，命运有一个消失点；向前走，世界变成漏斗。"
+        },
+        {
+          "index": 1,
+          "text": "站在中间，世界向观众呈现；如此精确的结构使轻微偏轴都显得突出。"
+        },
+        {
+          "index": 2,
+          "text": "没有向后延伸平行边的房间或应自然发现的场景不适合；未呈列柱式种植的森林不能强加隧道。"
+        },
+        {
+          "index": 3,
+          "text": "仅让脸居中不够；墙不汇向一点时只是盒子中的中心构图。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让镜头对准建筑中心线，以水平仪、移轴或远距离长焦保持垂直线笔直。"
+        },
+        {
+          "index": 1,
+          "text": "消失点可在脸、门或空无尽头；24mm 至 35mm 适度广角可展示漏斗。"
+        },
+        {
+          "index": 2,
+          "text": "过广会使墙弯曲。提示词：One-point perspective corridor toward [Subject] or through them, vanishing point on axis, Kubrick infinity."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "酒店、飞船、教堂、掩体或命运需显得被设计时使用；混乱街道仅有居中面孔不算一点透视。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Leading Lines 可汇聚但不一定形成完整轴线；Centered Composition 将主体放轴上，却可是无隧道的平面祭坛。"
+        },
+        {
+          "index": 1,
+          "text": "Vanishing Point 是相交位置本身，也可在两点透视中偏轴；一点透视常对称，但可有不匹配物件打破。"
+        },
+        {
+          "index": 2,
+          "text": "Architexture 可将立面压平成纹理，而非指向深处。"
+        },
+        {
+          "index": 3,
+          "text": "Leading Lines\n建筑应有所指向。"
+        },
+        {
+          "index": 4,
+          "text": "Centered Composition\n控制、仪式、喜剧或命运。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Leading Lines"
+        },
+        {
+          "index": 1,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《闪灵》让酒店走廊指向命运般的点；《2001太空漫游》以轴线室内设计未来。"
+        },
+        {
+          "index": 1,
+          "text": "《这个杀手不太冷》和《布达佩斯大饭店》也让大厅正对摄影机；借用结构，不复制地毯。"
+        },
+        {
+          "index": 2,
+          "text": "《闪灵》（1980）\n酒店走廊和建筑室内。"
+        },
+        {
+          "index": 3,
+          "text": "《布达佩斯大饭店》（2014）\n正面酒店室内和礼宾构图。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 1,
+          "alt": "The Grand Budapest Hotel 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是从走廊角落拍居中肖像；两个消失点或只有一侧墙后退是信号。"
+        },
+        {
+          "index": 1,
+          "text": "移至轴线使左右共同汇聚，或明确使用两点街角的 Vanishing Point。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 One-Point Perspective 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机正对平面，后退的平行线汇于一个常在中心轴上的消失点，使走廊和室内成为隧道或仪式。"
+        },
+        {
+          "index": 2,
+          "text": "One-Point Perspective 与 Centered Composition 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Centered 将主体置于轴线上；One-Point 建造朝一个消失点的空间。平墙上的居中脸没有隧道。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 One-Point Perspective？"
+        },
+        {
+          "index": 5,
+          "text": "酒店、船、教堂或掩体可形成漏斗且命运需显得被设计时；不规则浅空间或仅居中头部不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 One-Point Perspective 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：One-point perspective corridor toward [Subject] or through them, vanishing point on axis, Kubrick infinity. 指定走廊、正对摄影机与笔直垂直线。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "One-Point Perspective 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Leading Lines"
+    },
+    {
+      "index": 4,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 8,
+      "alt": "The Grand Budapest Hotel 2014"
+    },
+    {
+      "index": 9,
+      "alt": "One-Point Perspective"
+    }
+  ]
+}

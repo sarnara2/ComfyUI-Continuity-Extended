@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/arc-right",
+  "sourceHtmlSha256": "578f85455dd9a8015989bb4ad9129ef2a3908d4eec0e932a8445741969b68680",
+  "description": "아크 라이트는 렌즈가 피사체를 향한 채 오른쪽으로 일부 회전하는 이동으로, 보통 4분의 1 바퀴 정도다. 시선과 거리를 대체로 유지하면서 배경이 지나간다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc Left와 같은 원리의 반대 방향이다. 오른쪽 곡선 이동으로 총, 창문 또는 세 번째 인물을 감추거나 드러낼 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "새 정보가 나타나는 방향을 선택하고 그 지점에서 멈춘다. 직선 트럭 이동으로 걷는 인물을 따라가거나 제품의 모든 면을 살펴야 한다면 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "일정한 반지름의 곡선을 따라 이동하며 항상 인물을 바라본다. 경로가 직선 Dolly Right가 되지 않게 한다."
+        },
+        {
+          "index": 1,
+          "text": "피사체를 계속 바라보는 90도 오른쪽 아크와 곡선 이동을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc Left와 반대쪽으로 같은 역할을 한다. 예를 들어 말하는 사람에게서 오른쪽으로 돌아 새 창문을 배경으로 듣는 사람의 얼굴을 드러낸다."
+        },
+        {
+          "index": 1,
+          "text": "계속 돌지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc Left는 반대 방향 곡선이다. 360-Degree Orbit은 완전히 둘러본다."
+        },
+        {
+          "index": 1,
+          "text": "Dolly Right는 직선 옆 이동이다. Arc Right는 인물을 중심에 두고 짧게 방위각을 바꾼다."
+        },
+        {
+          "index": 2,
+          "text": "Arc Left\n대화의 축을 바꾸거나 방의 다른 쪽을 드러낸다."
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n키스, 위협 또는 제품을 중심으로 시간이 모이는 느낌을 만든다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Arc Left"
+        },
+        {
+          "index": 2,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Children of Men은 인물과 차량 주변으로 카메라를 옮겨 컷 없이 새로운 방향에서 위험이 나타나게 한다. Goodfellas와 Atonement의 왼쪽 아크처럼 방향을 선택하고 배경을 바꾼 뒤 멈춘다."
+        },
+        {
+          "index": 1,
+          "text": "자동차를 복사하기보다 움직임의 원리를 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Right나 360-Degree Orbit으로 잘못 표현될 수 있다. 직선 이동으로 거리가 달라지거나 새 정보를 지나쳐 계속 도는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "일정한 반지름의 곡선을 따라가고 새로운 축에서 멈춘다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Arc Right란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라가 피사체를 바라보며 오른쪽으로 일부 회전해 컷 없이 배경과 얼굴 각도를 바꾸는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Arc Right와 Dolly Right의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Right는 직선 옆 이동입니다. Arc Right는 곡선을 따라 움직여 인물과의 거리를 유지하며 바라보는 방향을 바꿉니다."
+        },
+        {
+          "index": 4,
+          "text": "Arc Right는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "새로운 벽, 창문 또는 청자가 피사체의 오른쪽에 있을 때 사용합니다. 오비트를 원하지 않는다면 한 바퀴 완성하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Arc Right를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject] 주위를 90도 오른쪽으로 회전하면서 계속 바라보고 반지름을 유지한다고 적으세요. 새로 나타날 배경도 지정합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Arc Right 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Arc Left"
+    },
+    {
+      "index": 5,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Arc Right"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/penguin-ride",
+  "sourceHtmlSha256": "ddcaf829c9b7e18cb545badd2b4771df0b670b163d3fa2f4e2909eaeca9435a8",
+  "description": "Penguin Ride 认真表现人物骑着企鹅穿越冰雪、泥泞或不合时宜的城市：坐骑本身是笑点，企鹅仅站在旁边不算。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于荒诞通勤与梦境旅行：纪实镜头、真实水平线、认真的表情，空气中有冰晶或城市泥雪。"
+        },
+        {
+          "index": 1,
+          "text": "Dolphin Ride 是明亮海水；Skatedog 是路面运动。"
+        },
+        {
+          "index": 2,
+          "text": "让不会飞的鸟成为坐骑，本身已很滑稽；不适合尊重企鹅的自然片或只把动物放在旁边。"
+        },
+        {
+          "index": 3,
+          "text": "人物必须骑在鸟上，鸟必须移动，空气中带冰雪。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "实现方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24–35mm 宽镜，骑者高度或略低；背景是冰、雪或不合时宜的街道。"
+        },
+        {
+          "index": 1,
+          "text": "阴天白光或极地烈日；完整展示动物、骑者及飞起的泥雪或冰晶。"
+        },
+        {
+          "index": 2,
+          "text": "静帧指定企鹅坐骑与冰上旅行；视频让人物骑企鹅穿过冰雪或城市，表情认真。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于荒诞通勤、冰上旅行梦境或不可能的明信片；不要用于野生动物纪实，也不要让企鹅仅站在一旁。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "相似技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolphin Ride 是海水和浪花；Skatedog 是贴近路面的运动。"
+        },
+        {
+          "index": 1,
+          "text": "Puffin Ride 是悬崖与会飞的海鸟；Penguin Ride 是冰雪或城市中的不会飞的坐骑。"
+        },
+        {
+          "index": 2,
+          "text": "Dolphin Ride：交通工具本身就是笑点。"
+        },
+        {
+          "index": 3,
+          "text": "Skatedog：低位、荒诞的街头运动。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon：古代与宿命。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolphin Ride"
+        },
+        {
+          "index": 2,
+          "alt": "Skatedog"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的运用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "没有公认的企鹅骑乘长片；借鉴极地影像的冰雪和身体，再以认真态度表现不可能的旅行。"
+        },
+        {
+          "index": 1,
+          "text": "明信片规则：看起来像真的发生过。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见错误与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是企鹅站在人旁边，或人物向镜头眨眼；没有骑乘便失去笑点。"
+        },
+        {
+          "index": 1,
+          "text": "人物骑在移动的企鹅上，冰雪或泥雪飞起，使用纪实镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Penguin Ride 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "人物骑企鹅穿越冰雪或不合时宜城市的认真荒诞表达；动物必须是坐骑。"
+        },
+        {
+          "index": 2,
+          "text": "与 Dolphin Ride 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "Dolphin Ride 是明亮海水和鲸类；Penguin Ride 是冰雪、泥雪与不会飞的鸟。"
+        },
+        {
+          "index": 4,
+          "text": "何时使用？"
+        },
+        {
+          "index": 5,
+          "text": "用于笑点与梦境出行；不用于尊重野生动物的自然片。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频描述？"
+        },
+        {
+          "index": 7,
+          "text": "指定宽阔冰雪或城市、骑企鹅的人物与荒诞旅行；视频中向前移动，表情认真。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Penguin Ride 随时间变化的画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolphin Ride"
+    },
+    {
+      "index": 5,
+      "alt": "Skatedog"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "Penguin Ride"
+    }
+  ]
+}

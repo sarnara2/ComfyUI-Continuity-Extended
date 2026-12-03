@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/lead-room",
+  "sourceHtmlSha256": "8d6ff1e6c76f7821cfa5cb3bc4b57f400e20b8e7ba1b08337fe2c614cffcfcea",
+  "description": "리드 룸은 피사체가 바라보거나 움직이는 방향에 남기는 공간이다. 머리 뒤보다 앞에 화면을 더 두어 남는 여백이 불필요한 벽지가 아니라 앞으로 향할 경로가 된다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "수평 구도는 미래를 정한다. 코 앞의 공기는 갈 길, 상대 또는 문이다."
+        },
+        {
+          "index": 1,
+          "text": "머리 뒤의 공기는 지나온 곳이나 함정이 된다. 고전적 촬영은 이 앞 공간을 기본적으로 남긴다."
+        },
+        {
+          "index": 2,
+          "text": "갈 곳 없는 포로, 질문에 몰린 거짓말쟁이 또는 벽에 부딪힐 차처럼 앞 공간을 주는 것이 장면의 의도와 맞지 않을 때는 적합하지 않다."
+        },
+        {
+          "index": 3,
+          "text": "Lead Room이 반드시 삼등분은 아니다. 걷는 사람 앞에 풍경에 가까운 큰 공간이나 클로즈업의 작은 띠를 둘 수도 있다."
+        },
+        {
+          "index": 4,
+          "text": "여백이 향하는 방향이 정의다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "시선이나 움직임이 빈 쪽을 향하게 한다. 화면 왼쪽으로 걷는다면 왼쪽에 더 많은 공간을 둔다."
+        },
+        {
+          "index": 1,
+          "text": "걷는 사람과 함께 팬해 여백을 유지하거나 도착이 목적이라면 인물이 여백을 채우게 한다. 측면은 스리쿼터보다 더 많은 앞 공간이 필요하다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]의 시선이나 걸음 앞에 머리 뒤보다 많은 공간을 두어 전진 방향을 표현한다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "걸음, 응답될 시선이나 앞으로 향하는 촬영 문법이 필요할 때 사용한다. 인물을 가두려 한다면 앞 공간을 주지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "가두는 역할은 Short Siding이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Short Siding은 얼굴을 바라보는 쪽 경계에 붙이고 빈 공간을 뒤에 둔다. Rule of Thirds는 얼굴을 한쪽으로 치우치게 하면서 앞 공간을 만들 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Look Space는 특히 화면 밖 대상을 향한 시선이 차지하는 공간이다. Lead Room은 이동도 포함한다."
+        },
+        {
+          "index": 2,
+          "text": "정지된 시선은 둘 다 가능하지만 달리기는 Lead Room이 우선이다. Headroom은 수직 방향의 관련 개념이다."
+        },
+        {
+          "index": 3,
+          "text": "Short Siding\n인물이 숨 쉴 공간을 빼앗는다."
+        },
+        {
+          "index": 4,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        },
+        {
+          "index": 5,
+          "text": "Golden Ratio\n삼등분보다 더 숨겨진 질서를 만든다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Short Siding"
+        },
+        {
+          "index": 1,
+          "alt": "Rule of Thirds"
+        },
+        {
+          "index": 2,
+          "alt": "Golden Ratio"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "고전적 촬영은 유성영화 시대부터 인물 앞에 시선 공간을 기본으로 남긴다. 서부극과 로드무비는 그 공간을 풍경으로 넓혀 기수가 들어갈 땅을 만든다."
+        },
+        {
+          "index": 1,
+          "text": "공간을 빼앗으면 막힌 미래가 즉시 느껴진다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "실수로 Short Siding이 될 수 있다. 측면 얼굴이 바라보는 화면 끝에 붙고 머리 뒤에 넓은 벽지만 남는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "가두려는 의도가 아니라면 시선 방향으로 팬해 여백을 앞에 둔다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Lead Room이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "시선이나 이동 방향의 추가 공간입니다. 코 앞에 머리 뒤보다 더 많은 화면을 두어 여백이 앞으로 향할 경로가 됩니다."
+        },
+        {
+          "index": 2,
+          "text": "Lead Room과 Short Siding의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room은 바라보거나 걸어갈 공간을 줍니다. Short Siding은 얼굴을 바라보는 경계에 붙이고 빈 공간을 뒤에 남겨 압박합니다."
+        },
+        {
+          "index": 4,
+          "text": "Lead Room은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "대상으로 이어질 시선, 걸음 또는 움직이는 차처럼 앞으로 향하는 방향이 필요할 때 사용합니다. 미래를 가로막으려는 장면에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Lead Room을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 시선이나 걸음 방향과 그 앞의 여백을 지정하세요. 예를 들어 화면 왼쪽을 바라보고 눈앞에 빈 공간을 둡니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Lead Room example"
+    },
+    {
+      "index": 1,
+      "alt": "Short Siding"
+    },
+    {
+      "index": 2,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 3,
+      "alt": "Golden Ratio"
+    },
+    {
+      "index": 4,
+      "alt": "Lead Room"
+    }
+  ]
+}

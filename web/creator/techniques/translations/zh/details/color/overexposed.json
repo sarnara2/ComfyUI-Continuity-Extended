@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/overexposed",
+  "sourceHtmlSha256": "d282f55a628abd86f7e00d5e5cdc651c1629d3ba980ff3f04eaaf47c502e376a",
+  "description": "Overexposed 有意让高光向白色截断或泛光，烧掉亮部信息；不同于明亮但仍可保留细节的 High-Key Lighting。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "有意烧白：窗户变成天堂或荧光地狱。"
+        },
+        {
+          "index": 1,
+          "text": "面孔可趋于消失，影像表达光超过媒介承受范围：揭示、失忆、夜店、死亡或无法直视的童年阳光。"
+        },
+        {
+          "index": 2,
+          "text": "只是明亮均匀且衣服仍有细节是 High-Key；正常曝光镜头中的瞬时白帧是 Light Flash。"
+        },
+        {
+          "index": 3,
+          "text": "欠曝压黑不是反过来的同义词；截断方向是丢弃顶部而非底部。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "曝光直到高光截断或泛光无法恢复，先决定眼睛或轮廓等必须保留的内容。"
+        },
+        {
+          "index": 1,
+          "text": "泛光镜头和 Halation 可柔化烧白；数字截断未经扩散通常更硬。提示词：Overexposed [Subject], values clipping toward heaven or fluorescent hell, information burned on purpose."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "炫目阳光、抹除记忆或持续闪光夜店需要烧白作为表达时使用；明亮细节美颜或意外过曝不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "High-Key Lighting 明亮低反差且通常保留细节；Light Flash 是短暂白光事件。"
+        },
+        {
+          "index": 1,
+          "text": "Filmic Faded 让高光滚降而非截断；Halation 可扩散亮点但不一定破坏整个高光区。"
+        },
+        {
+          "index": 2,
+          "text": "High-Key Lighting\n喜剧、天堂、医院或糖果。"
+        },
+        {
+          "index": 3,
+          "text": "Light Flash\n像光的伤口一样的剪切。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n适度使用现代影棚色彩反差。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "High-Key Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Light Flash"
+        },
+        {
+          "index": 4,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《生命之树》让太阳和窗户烧白，使童年光超出媒介；《遁入虚无》以过亮室内和闪光形成感官过载。"
+        },
+        {
+          "index": 1,
+          "text": "借用信息烧失的语法，而非复制静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是明亮但细节完整的 High-Key，或仅一帧白光的 Light Flash。"
+        },
+        {
+          "index": 1,
+          "text": "让高光截断或泛光，确实丢失亮部信息，并使烧白成为重点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Overexposed 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "有意让高光截断或泛光，使亮度范围顶部信息烧失的影像。"
+        },
+        {
+          "index": 2,
+          "text": "Overexposed 与 High-Key Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "High-Key 明亮低反差，但白色细节可保留；Overexposed 丢失高光信息。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Overexposed？"
+        },
+        {
+          "index": 5,
+          "text": "炫目太阳、抹除或过载需要失去亮部细节时；明亮且细节完整的 High-Key 不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Overexposed 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Overexposed [Subject], values clipping toward heaven or fluorescent hell, information burned on purpose. 指定仍保留的内容，避免细节完整的高调白色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Overexposed 示例"
+    },
+    {
+      "index": 1,
+      "alt": "High-Key Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Light Flash"
+    },
+    {
+      "index": 5,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 6,
+      "alt": "Overexposed"
+    }
+  ]
+}

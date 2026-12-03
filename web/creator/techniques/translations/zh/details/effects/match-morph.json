@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/match-morph",
+  "sourceHtmlSha256": "8d7a0bef4e62190f762f2f4330302023fa22c3a17f299a98ee772f6832c8a213",
+  "description": "Morph 通过随时间插值对应几何，让图像、面孔、形状或物件连续变成另一种；不是透明度交叉淡化或双重叠影。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "脸不是切换到另一张脸，而是顶点移动。"
+        },
+        {
+          "index": 1,
+          "text": "鼻子、下颌和轮廓经过不可能的中间状态，身份在指定秒数内不稳定，最后形成新形态。"
+        },
+        {
+          "index": 2,
+          "text": "液态金属人、解剖般面具或人变成另一个人时，观众应观看变化而非从叠化推断。"
+        },
+        {
+          "index": 3,
+          "text": "两图仅交换主导是 Dissolve，共存是 Double Exposure，相似轮廓硬切是 Match Cut；两张完整鬼影表示叠化。"
+        },
+        {
+          "index": 4,
+          "text": "硬切且只匹配外形是 Graphic Match。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "建立眼对眼、轮廓对轮廓等对应，在变形上插值，可辅以纹理交叉淡化。"
+        },
+        {
+          "index": 1,
+          "text": "时长是语法的一部分，例如六秒变化。提示词：[Subject] morphs into a named second form over N seconds, continuous transformation, not a dissolve, not a cut."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "面孔约六秒变成另一张，特征移动并以一个身份结束时使用；不要把两个完整肖像交叉淡化称为 Morph。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dissolve 改变 A 与 B 的透明度，形态不必对应。"
+        },
+        {
+          "index": 1,
+          "text": "Double Exposure 保持两个图像共存；Match Cut 在相似形状处硬切，不插值中间态。"
+        },
+        {
+          "index": 2,
+          "text": "Duplication 在空间中放两个实体版本；Morph 将一个变成另一个。"
+        },
+        {
+          "index": 3,
+          "text": "Dissolve\n记忆、流逝或场景温柔地结束。"
+        },
+        {
+          "index": 4,
+          "text": "Double Exposure\n两个时间或自我占据一帧。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dissolve"
+        },
+        {
+          "index": 2,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《终结者2》让 T-1000 在金属和人形几何间变化；《变相怪杰》将解剖结构作为变形目标。"
+        },
+        {
+          "index": 1,
+          "text": "《风云际会》（1988）和迈克尔·杰克逊《Black or White》是对应关系加时间的早期数字 Morph 语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Dissolve、Double Exposure 或 Match Cut；两个鬼影、相似形状硬切或仅纹理淡化而无几何运动是信号。"
+        },
+        {
+          "index": 1,
+          "text": "要求对应特征移动，展示不可能中间态，最终落到一个实体形态。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Morph 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一个图像或身体通过对应特征的连续几何插值变成另一个，不是淡化或叠加。"
+        },
+        {
+          "index": 2,
+          "text": "Morph 与 Dissolve 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dissolve 改变透明度，可见两幅完整图；Morph 改变形状，观众看到一个图像的结构移动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Morph？"
+        },
+        {
+          "index": 5,
+          "text": "身份或物质不稳定且变化须被观看时；无关场景之间的花哨淡化不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Morph 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定起始形态、结束形态及时长，要求特征移动的连续变化，避免 Dissolve 和 Double Exposure。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Morph 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dissolve"
+    },
+    {
+      "index": 5,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Morph"
+    }
+  ]
+}

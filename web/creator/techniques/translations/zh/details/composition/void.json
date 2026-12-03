@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/void",
+  "sourceHtmlSha256": "988a410edfbe834f73c30006c51cc63099d7edc647ac7ed0e6bc31d04808cabd",
+  "description": "Void 以黑暗、白色或空白场消除布景，使人物站在无地点的虚空中；不同于仍属于某个场所的 Negative Space。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "抹除布景也抹除社会世界：黑室中的女人、白色无处中的男人或无墙光束，只剩人物与空无。"
+        },
+        {
+          "index": 1,
+          "text": "地理信息重要时不适合，虚空无法展示门、阶层或天气。"
+        },
+        {
+          "index": 2,
+          "text": "仍需厨房时应选真实房间中的 Negative Space 或 Cameo Lighting；后者可通过不补光制造虚空。"
+        },
+        {
+          "index": 3,
+          "text": "Void 是构图结果：没有可读世界，而不只是有情绪的主光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "消除周围环境，可用黑丝绒、未照亮舞台、雾白或过曝天空。"
+        },
+        {
+          "index": 1,
+          "text": "只照人物，或使其成为无物背景前的 Silhouette；注意灯架腿和地面反光。"
+        },
+        {
+          "index": 2,
+          "text": "较长焦有助排除残余布景。提示词：Void around [Subject], darkness or blank field eating the world, a figure against nothing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "存在主义孤立、外星空间、无地点审讯或心灵空间适用；不要廉价隐藏仍需是房间的未布置地点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Negative Space 保留天空、墙或海等世界作为空块面；Void 删除世界。"
+        },
+        {
+          "index": 1,
+          "text": "Cameo Lighting 常以人物光池产生暗虚空；Clean Frame 仍允许整洁地点。"
+        },
+        {
+          "index": 2,
+          "text": "Silhouette 在明亮背景前形成轮廓，背景无特征时可为虚空；Low-Key 仍可能在阴影中显示房间。"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space\n孤独需要空间。"
+        },
+        {
+          "index": 4,
+          "text": "Cameo Lighting\n抹去世界，保留人物。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 2,
+          "alt": "Cameo Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《皮囊之下》以无特征黑空间呈现没有社会家具的身体；《灯塔》让天气和黑暗吞没世界。"
+        },
+        {
+          "index": 1,
+          "text": "强调删除世界，而非曝光压黑事故。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是曝光不足的房间，或有可见墙的 Negative Space；踢脚线、植物或暗处颗粒壁纸是信号。"
+        },
+        {
+          "index": 1,
+          "text": "用丝绒、距离和遮光真正消除周围，或明确将墙作为设计空白。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Void 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "消除布景的构图：人物站在黑暗、白色或空白场前，没有可读地点。"
+        },
+        {
+          "index": 2,
+          "text": "Void 与 Negative Space 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space 是世界内的空区域，如沙漠、天花板或海；Void 删除整个可读世界。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Void？"
+        },
+        {
+          "index": 5,
+          "text": "地点应消失时，如外星室内、心灵、无地点审讯或存在主义孤立；仍需房间时不要借此隐藏未布置场景。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Void 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Void around [Subject], darkness or blank field eating the world, a figure against nothing. 指定黑或白，并排除环境及家具。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Void 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 3,
+      "alt": "Cameo Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Void"
+    }
+  ]
+}

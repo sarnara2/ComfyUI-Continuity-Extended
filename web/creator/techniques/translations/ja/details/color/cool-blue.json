@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/cool-blue",
+  "sourceHtmlSha256": "fb624bd0d23e976068e18c8f23bfec2756c512b2ae3c04cb80fbedd0fea72880",
+  "description": "クールブルーは、暗部から多くの場合中間調まで、画面全体を鋼色、シアン、月光の青に寄せる寒色のグレーディング。暖かさを残すなら、物語上救いたい実景照明や顔に限定する。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "冷たい組織、夜、疎外感に合う色調だ。病院、CIAの事務所、夜明け前の通りから、蜜のような暖かさを取り去る。"
+        },
+        {
+          "index": 1,
+          "text": "肌は磁器や灰色がかったピンクに寄る。タングステンの卓上灯を一つ残せば、それだけが暖炉のような場所になる。"
+        },
+        {
+          "index": 2,
+          "text": "太陽光を露出不足にして夜を偽装する場合とは違う。それはDay for Nightという撮影上の工夫で、単なる青いLUTではない。"
+        },
+        {
+          "index": 3,
+          "text": "暗いセットに立体的な月光の主光源を作ることとも違う。Moonlight Gelは照明の選択だ。肌を暖かく、周囲をティールに保つTeal and Orangeの補色分離が欲しい場合にも、画面全体の鋼色とは使い分ける。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "中間調と暗部のホワイトバランスやグレーディングを、高い色温度の光を思わせる寒色へ寄せる。暖かい居場所が一つ必要なら、実景照明の暖色を維持するか分離する。"
+        },
+        {
+          "index": 1,
+          "text": "肌は最低限読めるようにする。顔全体がシアンだと、意図がない限り病的に見える。夜の窓や蛍光灯の部屋は、この色調を作りやすい。"
+        },
+        {
+          "index": 2,
+          "text": "例：Cool blue grade on [Subject], steel shadows, hospital or moonlight, warmth reserved for one practical if any."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "午前5時のガラス張りの高層ビルにいる弁護士や診療所の廊下など、冷たい組織、夜、疎外感に使う。Day for Nightの同義語にはせず、恋愛場面の室内をすべて鋼色にしない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blue Hourは実際の薄暮の光という撮影時間帯。Day for Nightは昼間を夜に見せる。"
+        },
+        {
+          "index": 1,
+          "text": "Moonlight Gelはセットに作る寒色の主光源。Warm Amberは全体の色調として反対側にある。"
+        },
+        {
+          "index": 2,
+          "text": "Teal and Orangeは肌の暖かさを意図的に守る。"
+        },
+        {
+          "index": 3,
+          "text": "Blue Hour\n日は落ちたが、空の光はまだ使える。"
+        },
+        {
+          "index": 4,
+          "text": "Day for Night\n夜を待てない、または夜でも地形を見せたい。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blue Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Day for Night"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Bourne Ultimatumは事務所、街路、駅に鋼色の緑と青を通し、組織の冷たさを保つ。Michael Claytonは企業や夜の寒色を、わずかに残る暖かい家庭の断片と対比させる。"
+        },
+        {
+          "index": 1,
+          "text": "静止画を複製するのでなく、暖かさを抑える表現原理を参考にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肌の暖かいTeal and Orangeや、高い太陽の硬い影が残るDay for Nightに化けやすい。シアンの背景に桃色の顔、または昼間と分かる空が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "全体を寒色に寄せ、必要なら暖かい実景照明を一つ残し、高い太陽による昼の手掛かりをなくす。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCool Blueとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "画面全体を寒色へ寄せるグレーディングです。暗部と中間調に鋼色、シアン、月光の青を置き、暖かさは少なく、通常は選んだ実景照明に限定します。"
+        },
+        {
+          "index": 2,
+          "text": "Cool BlueとTeal and Orangeの違い"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orangeは肌の暖かさを守り、他をシアン側に分けます。クールブルーは世界全体を冷たくし、照明を一つ残すなどしなければ顔も冷やします。前者は補色の分離、後者は全体の寒色化です。"
+        },
+        {
+          "index": 4,
+          "text": "Cool Blueはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "組織、夜、疎外感に使います。補色による強い印象、立体的な月光照明、昼を夜に見せる撮影が必要なら別の技法を選びます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCool Blueをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Cool blue grade on [Subject], steel shadows, hospital or moonlight, warmth reserved for one practical if anyと書きます。桃色とティールの補色分離や、明らかな昼の太陽光を避けるよう指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cool Blueの例"
+    },
+    {
+      "index": 1,
+      "alt": "Blue Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Day for Night"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Cool Blue"
+    }
+  ]
+}

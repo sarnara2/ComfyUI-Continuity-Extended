@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/weirdcore",
+  "sourceHtmlSha256": "af359a9cffa10acf613720f1bda93e09645e7da8cb20556ff63853edf0bd6fe6",
+  "description": "Weirdcore 将熟悉事物错误编码：早期网络压缩、低分辨率神圣图像、偏心裁切，以及同时有趣又危险的笑点。光线通常是机顶闪光或昏暗模拟房间，而非精心设计的主光。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面边缘切断面孔，字幕使用默认字体。"
+        },
+        {
+          "index": 1,
+          "text": "JPEG 方块爬满画面，黑暗中的玩具既好笑又诡异。"
+        },
+        {
+          "index": 2,
+          "text": "分辨率成为武器：卧室、商场或笑容等熟悉事物被故意糟糕编码。"
+        },
+        {
+          "index": 3,
+          "text": "它不是柔和、空间化且有模拟边缘感的 Dreamcore。"
+        },
+        {
+          "index": 4,
+          "text": "Weirdcore 偏数字劣化、字幕和剪贴画，也不是 Altered State 的拖影。"
+        },
+        {
+          "index": 5,
+          "text": "扭曲来自压缩和裁切，不是迷幻感知。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "降低分辨率，允许 JPEG 压缩痕迹、240p 和廉价色彩。"
+        },
+        {
+          "index": 1,
+          "text": "错误裁切面孔，使用机顶闪光或曝光不足的模拟暗景。"
+        },
+        {
+          "index": 2,
+          "text": "字幕可选；色板包括 Windows 时代的室内、闪光皮肤和压黑。"
+        },
+        {
+          "index": 3,
+          "text": "提示早期网络恐惧、低分辨率神圣感，以及兼具笑点和威胁的氛围。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合熟悉事物应呈现错误编码的场景；不适合柔和记忆走廊、迷幻扭曲或精致的蒸汽波大理石。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Weirdcore 是低分辨率、错误裁切和字幕式威胁；Dreamcore 是柔和的空房间。"
+        },
+        {
+          "index": 1,
+          "text": "Altered State 强调感知拖影；Vaporwave 使用粉彩、大理石和录像带怀旧，但没有笑点与威胁并存。"
+        },
+        {
+          "index": 2,
+          "text": "Stylistic Suck 用业余视频作为影片语气；Weirdcore 特指早期网络的错误感。"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcore\n拿走安全感的怀旧。"
+        },
+        {
+          "index": 4,
+          "text": "Altered State\n心智成为地点。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪恶感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dreamcore"
+        },
+        {
+          "index": 1,
+          "alt": "Altered State"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Skinamarink 的暗房、玩具和被遮挡的面孔，以及互联网恐怖静帧与早期网络图像，都提供相近视觉语言。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴手法，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Dreamcore 或 Vaporwave：柔和走廊、粉青商场以及连续高分辨率粉彩。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：降低画质、错误裁切、廉价闪光或字幕，让笑点带有威胁。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Weirdcore 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将熟悉事物错误编码：低分辨率、错误裁切、字幕、早期网络痕迹，以及既好笑又危险的笑点。文件本身就是恐惧。"
+        },
+        {
+          "index": 2,
+          "text": "Weirdcore 与 Dreamcore 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcore 是模拟柔和的过渡空间，像记忆房间；Weirdcore 是数字劣化与字幕，通过错误编码破坏安全感。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Weirdcore？"
+        },
+        {
+          "index": 5,
+          "text": "当熟悉事物应像旧文件错误打开一样时使用；不适合柔和怀旧走廊、粉彩大理石或感知拖影。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Weirdcore 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Weirdcore image of [Subject], early-web dread, low-res sacred, wrong crop, JPEG artifacts, a joke that is also a threat. 不要打磨成 Dreamcore 的柔和效果。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Weirdcore 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Dreamcore"
+    },
+    {
+      "index": 2,
+      "alt": "Altered State"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Weirdcore"
+    }
+  ]
+}

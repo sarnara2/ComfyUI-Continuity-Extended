@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/snorricam",
+  "sourceHtmlSha256": "8e75ae638380fb267805bc9ca172f0f40bb51414627515ca274ca5128221dcd9",
+  "description": "SnorriCamはカメラを俳優の身体に固定し、装着者へ向けます。顔は画面に留まり、身体とカメラの関係を保ったまま周囲の世界が揺れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "抜け出せない身体に観客を閉じ込めます。人物が画面に固定され街が安定しないことで、パニック、酩酊、解離が空間として表れます。"
+        },
+        {
+          "index": 1,
+          "text": "人物が見るものを見せる一人称には向きません。SnorriCamは装着者を向きます。"
+        },
+        {
+          "index": 2,
+          "text": "世界を見せるボディカメラでも、背後からの追従でもありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "安全に装着した軽量の身体リグか、仮想シーンで同じ相対運動を使います。顔が胴体から独立して漂わないようにし、小さな身体の動きは残します。"
+        },
+        {
+          "index": 1,
+          "text": "被写体の胴体に固定したSnorriCam、留まる顔、背後で揺れる世界を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "抜け出せない身体に観客を閉じ込める場面に。例えばパニックで歩道を歩き、瞳は画面に留まり店先が流れます。"
+        },
+        {
+          "index": 1,
+          "text": "歩道のPOVには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Point of Viewは本人が見るものを本人の位置から見せ、Handheldは近くの撮影者が持つカメラで胸に固定されません。"
+        },
+        {
+          "index": 1,
+          "text": "Locked-Onは装着者とは限らない被写体に固定し、車両の外や落下の視点にも使います。SnorriCamは身体に固定して俳優を向きます。"
+        },
+        {
+          "index": 2,
+          "text": "Point of View\n観客を人物に同一化させます。"
+        },
+        {
+          "index": 3,
+          "text": "Handheld\n緊迫感、記録の真実、落ち着かない心。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Point of View"
+        },
+        {
+          "index": 2,
+          "alt": "Handheld"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『レクイエム・フォー・ドリーム』はパニックと方向感覚の喪失で身体固定ショットを使い、『π』は顔を固定してマックスの街中の移動を不安定にします。"
+        },
+        {
+          "index": 1,
+          "text": "『ミーン・ストリート』も同じ身体リグの系統。顔は安定し世界は動くという文法です。"
+        },
+        {
+          "index": 2,
+          "text": "Requiem for a Dream 2000\nパニックや方向感覚の喪失で身体固定ショットを使います。"
+        },
+        {
+          "index": 3,
+          "text": "Pi 1998\n街の中のマックスの不安定な移動。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Requiem for a Dream 2000"
+        },
+        {
+          "index": 1,
+          "alt": "Pi 1998"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Point of Viewや後方からのFollow Shotとの混同。本人の目のように街路を見る、または背中を見るのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "身体にカメラを付け顔に向け、背景に視差を生じさせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSnorriCamとは？"
+        },
+        {
+          "index": 1,
+          "text": "俳優に取り付け本人へ向けたカメラで、顔が不自然なほど安定し周囲の環境が動くリグです。"
+        },
+        {
+          "index": 2,
+          "text": "SnorriCamとPoint of Viewの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "POVは本人が見るもの。SnorriCamは胴体に固定したカメラで本人を見せ、背後の世界を不安定にします。"
+        },
+        {
+          "index": 4,
+          "text": "SnorriCamを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "パニック、酩酊、解離で観客を身体に閉じ込める場面に。街路を見るヘルメットカメラには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "胴体に固定した身体カメラ、中央で留まる顔、激しく流れる背景を指定。環境のPOVは避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "スノリカムの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Point of View"
+    },
+    {
+      "index": 5,
+      "alt": "Handheld"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Requiem for a Dream 2000"
+    },
+    {
+      "index": 10,
+      "alt": "Pi 1998"
+    },
+    {
+      "index": 11,
+      "alt": "スノリカム"
+    }
+  ]
+}

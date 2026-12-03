@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/birds-eye",
+  "sourceHtmlSha256": "d02e49094dda4a86c5c3d6a954c9ff896c8c705d2d4edd4db52e09412e90b565",
+  "description": "Bird's-Eye Viewは高い位置から急角度または真下を見る俯瞰で、人物や家具を地図のように見せます。距離だけでなく高さが重要で、人生を盤上ゲームや儀式として捉えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "上から見ると身体は駒になり、動線、集まり、庭やテーブルの形が主役になります。"
+        },
+        {
+          "index": 1,
+          "text": "喧嘩、食事、街路を当事者には見えないパターンに変えます。床が画面になるほど高い位置ですが、近いOverhead Top-Downと違って落差を感じる高さが必要です。"
+        },
+        {
+          "index": 2,
+          "text": "顔、台詞、単に人物が部屋で小さく見える感覚には不向き。後者はバルコニーからのHigh Angleが適しています。"
+        },
+        {
+          "index": 3,
+          "text": "モデルが飛び回れば静止視点を離れドローン移動になります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを動作より十分高く置き、70〜90度に近い急角度で下へ向けます。ロビーの天井、クレーン、屋上、高い照明格子などの高さが必要です。"
+        },
+        {
+          "index": 1,
+          "text": "身体は短縮して見え、頭と肩が円盤状になります。座る集団に余分な手足が出ないようにします。"
+        },
+        {
+          "index": 2,
+          "text": "真上の光は平坦になるため、斜めのキーライトで床に影を描きます。例: bird's-eye straight down from a great height, floor as a map, no extra limbs."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "生活を盤上ゲームや儀式に変える場面に。例えば天井から座る人物とテーブルを撮り、皿と手で物語を伝えます。"
+        },
+        {
+          "index": 1,
+          "text": "人物が主役のままの場面を観光的に飛び越えるためには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "High Angleは斜め下を向き顔が顔として残ります。Overhead Top-Downは真下90度で、より近い卓上や部屋の平面図として扱うことが多く、テーブルを長方形に保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "Crane Overは俯瞰に到達できる経路。AerialとFPV Droneは飛行を加えますが、Bird's-Eyeは固定した急俯瞰でも成立します。"
+        },
+        {
+          "index": 2,
+          "text": "Overhead Top-Down\nテーブル、犯罪現場、ダンスの隊形。"
+        },
+        {
+          "index": 3,
+          "text": "High Angle\n弱さ、監視、部屋の地図。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n基本となる誠実な視点。意図なく見上げたり見下ろしたりしません。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Overhead Top-Down"
+        },
+        {
+          "index": 2,
+          "alt": "High Angle"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『グランド・ブダペスト・ホテル』は急俯瞰でホテル、机、儀式を設計図のように見せ、『レクイエム・フォー・ドリーム』は部屋と身体を習慣のパターンにします。"
+        },
+        {
+          "index": 1,
+          "text": "高さと地図の文法を参考にし、ロビーはコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "高さの足りない緩いHigh Angleや、高度が低く商品写真に寄るOverhead Top-Down。踏み台から人物が普通に見える、または落差なく机が画面を埋めるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "高い位置から急角度で見下ろし、身体を短縮し、床を地形にします。座る集団の余分な腕を避けます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のBird's-Eye Viewとは？"
+        },
+        {
+          "index": 1,
+          "text": "高い位置から急角度か真下を見る俯瞰。人物や家具が地図になり、高度が視点の要になります。"
+        },
+        {
+          "index": 2,
+          "text": "Bird's-Eye ViewとOverheadの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Bird's-Eyeは大きな高さと場所の地図を意味し、Overhead Top-Downは90度の真下で、テーブル、犯罪現場、ダンスなどをより近く平面図として捉えることが多い表現です。"
+        },
+        {
+          "index": 4,
+          "text": "Bird's-Eye Viewを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "一人の顔より集まり、儀式、動線を優先する場面に。台詞や卓上の商品には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Bird's-eye view straight down on [Subject] from a great height, floor as a map, bodies foreshortened, no extra limbs. と指定。高角度の肖像や卓上の真下写真ではないことも伝えます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "鳥瞰の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Overhead Top-Down"
+    },
+    {
+      "index": 5,
+      "alt": "High Angle"
+    },
+    {
+      "index": 7,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 8,
+      "alt": "鳥瞰"
+    }
+  ]
+}

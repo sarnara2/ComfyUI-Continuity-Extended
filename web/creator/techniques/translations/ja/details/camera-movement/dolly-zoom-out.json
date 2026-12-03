@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/dolly-zoom-out",
+  "sourceHtmlSha256": "808d1e69e2aa243b78bbc2ac7d0e4a908e8c14dc7e3a489a97bbc58bd7fd1293",
+  "description": "Dolly Zoom Outは車輪で後退しながらレンズをズームインし、人物を保つかゆっくり小さくしながら空間を伸ばします。顔を残しつつ部屋が遠ざかります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "離れながら顔を残します。長くなる廊下、トンネルになる部屋、伸びる空間に取り残された人物。"
+        },
+        {
+          "index": 1,
+          "text": "後退は物理的で、レンズが逆方向に働き人物が単なる点にならないようにします。普通のPull Outは自然に人物を小さくします。"
+        },
+        {
+          "index": 2,
+          "text": "普通のZoom Inは固定位置から画角を狭めます。組み合わせは顔を保ちながら位置関係を伸ばします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズ軸に沿ってドリーアウトしながら焦点距離を望遠側へズームし、人物の大きさを保つかゆっくり小さくするよう時間を合わせます。後退とともに背景が圧縮され伸びて見えます。"
+        },
+        {
+          "index": 1,
+          "text": "例: Dolly zoom out on [Subject], the figure shrinking or holding while space yawns, a retreat that stretches the room."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物から離れつつ顔を関係の中に残し、部屋を伸ばす場面に。単に頭上の余白を作る凝った後退には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Zoomが親技法。Pull Outは自然な遠近で後退します。"
+        },
+        {
+          "index": 1,
+          "text": "Dolly Zoom Inは反対のレンズ操作で接近します。Outは『めまい』の塔のように離れるにつれ奥行きが伸びる感覚です。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom\n足元が安定していないという気づき。"
+        },
+        {
+          "index": 3,
+          "text": "Pull Out\n感情を包む空間を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Zoom"
+        },
+        {
+          "index": 2,
+          "alt": "Pull Out"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ポルターガイスト』は人物を解放しない後退として廊下を伸ばし、『グッドフェローズ』も空間に違和感が必要な場面で組み合わせを使います。"
+        },
+        {
+          "index": 1,
+          "text": "離れ、顔を残し、部屋を伸ばす文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pull Outとの混同。人物が小さくなり部屋の遠近が自然なままなのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "ドリーアウトとズームインを組み合わせ、背景を伸ばし顔を保つかゆっくり小さくします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDolly Zoom Outとは？"
+        },
+        {
+          "index": 1,
+          "text": "ドリーで後退しながらズームインし、人物を保つかゆっくり小さくしつつ背景を伸ばす動き。部屋が広がり顔は残せます。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom OutとPull Outの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Pull Outは自然な遠近で後退し人物が小さくなります。Dolly Zoom Outはズームインで後退に逆らい空間を歪めます。"
+        },
+        {
+          "index": 4,
+          "text": "Dolly Zoom Outを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "人物から離れながら顔を保ち、空間を伸ばす場面に。普通の頭上の余白には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "ドリーアウトとズームインを指定。例: Dolly zoom out on [Subject], the figure shrinking or holding while space yawns, a retreat that stretches the room."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ドリーズーム後退の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Zoom"
+    },
+    {
+      "index": 5,
+      "alt": "Pull Out"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "ドリーズーム後退"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/orbit-360",
+  "sourceHtmlSha256": "e5ac41feff1b614e772cb15d48a4d22ccce3ced81f270d2480ab2101f8363b30",
+  "description": "360-Degree Orbit 让摄影机通常以恒定半径完整绕主体一圈并持续对准主体，背景变成连续的带状空间。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一个吻、威胁或产品仿佛占据整个时间；与摇摄不同，摄影机揭示主体不同侧面并改变其与墙面的关系。"
+        },
+        {
+          "index": 1,
+          "text": "整圈强调空间本身，部分弧线更安静；仅需改变对话轴线，或主体在转盘上旋转而摄影机不动时，不适合。"
+        },
+        {
+          "index": 2,
+          "text": "正常速度的环绕与同时操纵时间的 Bullet Time 应区分。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "规划圆形路径和中心，距离变化时协调对焦；除非同时升降，否则保持高度。"
+        },
+        {
+          "index": 1,
+          "text": "除非有意组合其他技法，否则环绕时不要变焦。提示词：full 360-degree orbit, constant radius, always facing the subject, background wrapping as a ribbon of light."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让吻、威胁或主角产品占据一个时刻，例如情侣接吻时房间化成连续背景。"
+        },
+        {
+          "index": 1,
+          "text": "不要同时变焦，也不要让主体旋转代替摄影机。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc Left 和 Arc Right 是常约 90 度的部分弧线，侧重改变轴线；Lazy Susan 旋转物体而摄影机可不动。"
+        },
+        {
+          "index": 1,
+          "text": "Pan 从不移动支撑；Orbit 360 沿圆形方位路径完成整圈。"
+        },
+        {
+          "index": 2,
+          "text": "Arc Left\n改变对话轴线或揭示另一半空间。"
+        },
+        {
+          "index": 3,
+          "text": "Arc Right\n反方向的部分环绕。"
+        },
+        {
+          "index": 4,
+          "text": "Lazy Susan\n从各面展示物件或服装。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Arc Left"
+        },
+        {
+          "index": 2,
+          "alt": "Arc Right"
+        },
+        {
+          "index": 4,
+          "alt": "Lazy Susan"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《黑客帝国》屋顶子弹时间围绕停滞动作旋转，同时操纵时间；《迷魂记》环绕斯科蒂和朱迪，记忆中的场景随之出现。"
+        },
+        {
+          "index": 1,
+          "text": "《情枭的黎明》和《美国丽人》用正常速度环绕表现陷阱或狂喜；借鉴圆形语法。"
+        },
+        {
+          "index": 2,
+          "text": "《黑客帝国》（1999）\n屋顶子弹时间中摄影机环绕停滞动作。"
+        },
+        {
+          "index": 3,
+          "text": "《迷魂记》（1958）\n摄影机环绕接吻的斯科蒂和朱迪，记忆场景出现。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Matrix 1999"
+        },
+        {
+          "index": 1,
+          "alt": "Vertigo 1958"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是主体原地旋转或固定机位 Pan Left：背景固定而身体转动，或完全没有视差。"
+        },
+        {
+          "index": 1,
+          "text": "让摄影机沿圆周运动、主体大致静止，背景环绕并保持半径。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 360-Degree Orbit 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机通常以稳定距离朝向主体完整绕一圈，使主体各侧和周围背景依次出现。"
+        },
+        {
+          "index": 2,
+          "text": "360-Degree Orbit 与 Arc Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Arc 是部分曲线，常用四分之一圈改变轴线；360 Orbit 完成整圈，使空间本身成为事件。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 360-Degree Orbit？"
+        },
+        {
+          "index": 5,
+          "text": "吻、威胁或主角物件需要占据整个时刻时；90 度弧线足够时不必整圈。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 360-Degree Orbit 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 camera orbits 360 degrees around [Subject], constant radius, always facing them, background wrapping，禁止主体像转盘旋转和额外变焦。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "360-Degree Orbit 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Arc Left"
+    },
+    {
+      "index": 5,
+      "alt": "Arc Right"
+    },
+    {
+      "index": 7,
+      "alt": "Lazy Susan"
+    },
+    {
+      "index": 9,
+      "alt": "The Matrix 1999"
+    },
+    {
+      "index": 10,
+      "alt": "Vertigo 1958"
+    },
+    {
+      "index": 11,
+      "alt": "360-Degree Orbit"
+    }
+  ]
+}

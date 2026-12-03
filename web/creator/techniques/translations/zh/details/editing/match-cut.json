@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/match-cut",
+  "sourceHtmlSha256": "32f07b76fb591411af367fd647472723377fecf27f6b9ed5ef6a1fdf07a4a65e",
+  "description": "Match Cut 通过观众可辨的视觉、空间、声音或概念对应连接两个完整镜头；共享形状、运动、物类或想法使剪接表达关系。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "剪接两侧各自完整。"
+        },
+        {
+          "index": 1,
+          "text": "重点是共享之处：骨头离手后接轨道飞行器，或吹灭火柴后接同尺寸太阳；剪接本身形成句子。"
+        },
+        {
+          "index": 2,
+          "text": "两图表达同一想法且需瞬间体现时使用；只需同一手势换机位应使用 Match on Action，强求押韵会像装饰。"
+        },
+        {
+          "index": 3,
+          "text": "第二图没有改变第一图含义时可省略；只有轮廓而无概念负荷更接近 Graphic Match。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "拍摄前成对设计画面，匹配轮廓、位置、运动向量或声音包络，再硬切。"
+        },
+        {
+          "index": 1,
+          "text": "没有光学混合：A 完全结束，B 完全出现，对应关系由观众补足。"
+        },
+        {
+          "index": 2,
+          "text": "保持共同属性可信；同时描述前后物件、共享几何或运动及硬切，而非变形。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "工具到工具、火焰到太阳或物件带新意义返回等跳跃时使用；不要只为漂亮离开房间。"
+        },
+        {
+          "index": 1,
+          "text": "下一镜只是下一个房间时直切或 Dissolve 可能更合适。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Graphic Match 可只押形状、线、颜色或位置；Match Cut 可用形式呼应，但也承载意义、空间或声音关联。"
+        },
+        {
+          "index": 1,
+          "text": "Match on Action 在同一连续动作中隐藏机位变化；Match Motion 沿向量进入另一时空。"
+        },
+        {
+          "index": 2,
+          "text": "Morph 插值像素；Match Cut 不做此事。"
+        },
+        {
+          "index": 3,
+          "text": "Graphic Match\n形状带你跨越时间。"
+        },
+        {
+          "index": 4,
+          "text": "Match on Action\n在运动中隐藏剪接。"
+        },
+        {
+          "index": 5,
+          "text": "Jump Cut\n不要抚平，展示跳跃。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Graphic Match"
+        },
+        {
+          "index": 2,
+          "alt": "Match on Action"
+        },
+        {
+          "index": 4,
+          "alt": "Jump Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《2001太空漫游》以骨头接轨道飞行器，将工具跨时代关联；《阿拉伯的劳伦斯》吹灭火柴后接沙漠太阳。"
+        },
+        {
+          "index": 1,
+          "text": "《现代启示录》联系吊扇和直升机转子；借用关联而非复制画面。"
+        },
+        {
+          "index": 2,
+          "text": "《回到未来》（1985）\n钟楼信息在高潮变得关键。"
+        },
+        {
+          "index": 3,
+          "text": "《僵尸肖恩》（2004）\n日常物件和早期台词成为生存工具及笑点。"
+        },
+        {
+          "index": 4,
+          "text": "《寄生虫》（2019）\n物件和建筑细节逐渐积累后续意义。"
+        },
+        {
+          "index": 5,
+          "text": "《阿拉伯的劳伦斯》（1962）\n火柴熄灭后接沙漠日出。"
+        },
+        {
+          "index": 6,
+          "text": "《2001太空漫游》（1968）\n骨头与飞行器关联不同时代的技术。"
+        },
+        {
+          "index": 7,
+          "text": "《低俗小说》（1994）\n相互交织的章节不按时间顺序呈现。"
+        },
+        {
+          "index": 8,
+          "text": "《美国往事》（1984）\n人生不同时期交织。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是变形，或没有表达内容的 Graphic Match；无共享几何或从 A 液态融化到 B 是信号。"
+        },
+        {
+          "index": 1,
+          "text": "锁定共同轮廓、位置或运动，保持物件不同并硬切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Match Cut 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通过视觉、空间、声音或概念对应连接两个完整镜头的剪辑，关系由接合处表达。"
+        },
+        {
+          "index": 2,
+          "text": "Match Cut 与 Graphic Match 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Graphic Match 押轮廓、圆、线或颜色；Match Cut 可用形式押韵，也承载想法、空间或声音关系。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Match Cut？"
+        },
+        {
+          "index": 5,
+          "text": "两个图像构成同一想法且剪辑应让其可见时；不要用来掩盖同一动作缺少机位。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Match Cut 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Match cut from [Subject] to a rhyming shape in another time, bone to station. 描述 A、B、共同形状或运动及硬切，排除变形和叠化。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Match Cut 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Graphic Match"
+    },
+    {
+      "index": 5,
+      "alt": "Match on Action"
+    },
+    {
+      "index": 7,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Match Cut"
+    }
+  ]
+}

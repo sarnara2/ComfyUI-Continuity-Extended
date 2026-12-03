@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/film-noir",
+  "sourceHtmlSha256": "0949bebb6cf18b73cb18ecc69baa1c4a6f108b8a0f5359e302f8c0311dc19a4c",
+  "description": "硬い主光と暗い影、ブラインドや街灯の模様、濡れた路面の反射を使う低照度・高コントラストの犯罪映画風の表現です。35mmや50mmの球面レンズと実際の灯りを使い、人物を戸口や路地の光に孤立させます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "部屋は隠され、顔の半分が仮面のようになります。"
+        },
+        {
+          "index": 1,
+          "text": "残されたわずかな光に罪悪感が宿ります。濡れた街は夜の光をレンズへ反射します。"
+        },
+        {
+          "index": 2,
+          "text": "色鮮やかで現代的、未来的な犯罪には不向きです。強い原色の脅威ならGialloです。"
+        },
+        {
+          "index": 3,
+          "text": "現代のネオンの夜ならNeo-Noir、建築自体の歪みならGerman Expressionismです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "硬い照明をブラインド越しに斜めから当て、補助光を抑えて約8対1の明暗比を作ります。街を濡らして光を反射させます。"
+        },
+        {
+          "index": 1,
+          "text": "卓上灯や街灯の方向を主光と合わせます。街には35mm、顔には50mmを使い、壁が暗く落ちるようにします。"
+        },
+        {
+          "index": 2,
+          "text": "カメラは固定か短いドリー、目線かやや低い位置にします。ブラインドの影、暗い頬、濡れた路面、1940年代の犯罪映画の配置を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街灯の下に立つ人物を影が責めるような場面に。鮮やかなファッション風の室内への一般的な暗い色処理には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Film Noirは銀色の硬い光と深い影、Neo-Noirは同じ罪の構図に色付きの灯りを使います。"
+        },
+        {
+          "index": 1,
+          "text": "Tech Noirは未来の画面を光源にし、Gialloは鮮やかな原色を使います。"
+        },
+        {
+          "index": 2,
+          "text": "German Expressionismはセット自体を歪めますが、Noirは通常現実の街を光で変えます。関連技法はLow-Key Lighting、Gobo Lighting、Wet-Down、Chiaroscuroです。"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n謎、犯罪、道徳的な暗さ。"
+        },
+        {
+          "index": 4,
+          "text": "Gobo Lighting\n部屋の形を人物に映す。"
+        },
+        {
+          "index": 5,
+          "text": "Wet-Down\n夜の屋外を輝かせる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Gobo Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Wet-Down"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Third Manは濡れたウィーンと硬い光、Double Indemnityはブラインドの影と暗い室内を使います。"
+        },
+        {
+          "index": 1,
+          "text": "The Big Comboは霧の中のスポットライトで場所を示します。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "色付きネオンのNeo-Noirや、硬い境界のない暗い室内とは異なります。明るい影、乾いた路面、ブラインドの影の欠如が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "補助光を抑え、ブラインドなどの影を加え、地面を濡らし、銀色の明暗を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFilm Noirとは？"
+        },
+        {
+          "index": 1,
+          "text": "硬い主光、深い影、ブラインドの模様、濡れた街と目線のカメラで作る1940年代の犯罪映画風の表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Neo-Noirとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Film Noirは銀色の明暗と実際の灯りを使い、Neo-Noirは同じ構図にネオンなどの色を加えます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "戸口、ブラインドのオフィス、濡れた路地など、顔の一部を隠す犯罪場面に。鮮やかなホラーや未来の画面、明るい接写には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Film-noir treatment of [Subject], hard venetian gobos, unfilled far cheek, wet-down street, 50mm spherical, 1940s crime blocking. 光源となる実際の灯りを指定し、色付きネオンを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "フィルム・ノワールの例"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Gobo Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Wet-Down"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    }
+  ]
+}

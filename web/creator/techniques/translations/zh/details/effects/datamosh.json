@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/datamosh",
+  "sourceHtmlSha256": "3d3ac2127bd8f8e0a1c5d7e2bef88364f6983372b04f4d749248446f014238b7",
+  "description": "Datamosh 有意制造视频编解码预测故障，使上一幅图像的运动向量跨切镜拖入下一 GOP，产生块状时间污染。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "新的 I 帧没有到达，P 帧继续描述已无有效图像的运动。"
+        },
+        {
+          "index": 1,
+          "text": "嘴被拖入墙；时间发生切镜，像素却没有切断。"
+        },
+        {
+          "index": 2,
+          "text": "数字损坏本身是风格，适合音乐视频、损坏记忆或故障广播。"
+        },
+        {
+          "index": 3,
+          "text": "拖影应跟随运动向量，而非随机 RGB 偏移；完整帧重复、色边或长快门拖影属于其他效果。"
+        },
+        {
+          "index": 4,
+          "text": "快门造成的拖影是摄影；编解码错误预测造成的拖影是 Datamosh。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用帧间压缩，删除或重复 I 帧并让 P／B 帧继续；效果具有时间性、块状感，常残留宏块。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：inter-frame collapse, faces smearing into the next GOP, codec wreckage, not RGB split, not film smear."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合从脸切到城市时，旧运动向量将脸部像素拖过天际线；重复完整帧或添加红青边缘不是 Datamosh。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Stutter／Stop-Stutter 按节奏重复或跳步完整帧；Datamosh 破坏帧间图像。"
+        },
+        {
+          "index": 1,
+          "text": "Altered State 是感知或摄影效果；Chromatic Aberration 是光学色边。"
+        },
+        {
+          "index": 2,
+          "text": "Datamosh 是编解码损坏，不是普通噪声覆盖。"
+        },
+        {
+          "index": 3,
+          "text": "Stutter／Stop-Stutter\n思维跳帧。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        },
+        {
+          "index": 5,
+          "text": "Anamorphic Flare\n夜灯在镜头上留下光痕。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Stutter / Stop-Stutter"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Chairlift 的《Evident Utensil》音乐视频以 GOP 崩坏构成画面；其他音乐视频也使用帧间拖影。"
+        },
+        {
+          "index": 1,
+          "text": "长片很少长时间使用，因为它会破坏画面覆盖。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Stutter、长快门拖影或 RGB 分离：分别表现为完整帧重复、摄影运动模糊或三色复制。"
+        },
+        {
+          "index": 1,
+          "text": "使用跨切镜的块状时间污染、上一图残留像素和缺失的新 I 帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Datamosh 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "有意造成视频编解码崩坏：没有新关键帧时，运动向量将上一有效图像拖入下一画面。"
+        },
+        {
+          "index": 2,
+          "text": "Datamosh 与 Stutter 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Stutter 重复完整画面；Datamosh 让预测帧在画面之间造成融化与破坏。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Datamosh？"
+        },
+        {
+          "index": 5,
+          "text": "文件故障本身是主题的音乐视频、损坏信号或数字崩溃；不要代替光学拖影或普通跳切。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Datamosh 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求 inter-frame collapse, GOP smear, codec wreckage across a cut；除非额外需要，禁止 shutter blur、RGB channel split 和 freeze-frame stutter。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Datamosh 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Stutter / Stop-Stutter"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Datamosh"
+    }
+  ]
+}

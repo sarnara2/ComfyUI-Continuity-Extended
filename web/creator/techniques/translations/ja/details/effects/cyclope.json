@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/cyclope",
+  "sourceHtmlSha256": "056ff7cb471bf7933fbe1dc007811b9ba92cec5c0d0aab67e5690a7b775d826d",
+  "description": "カメラを近すぎる巨大な一つの目として扱い、魚眼の歪みや円形の穴で怪物や機械の視線を作る表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "機械や灯台が見つめます。"
+        },
+        {
+          "index": 1,
+          "text": "神が見つめ、歪み自体が人物になります。"
+        },
+        {
+          "index": 2,
+          "text": "被写体が迫り、縁が落ち、一点の光が穴を目として見せます。美しい接写や手が映る人間のPOVには不向きです。"
+        },
+        {
+          "index": 3,
+          "text": "単に超広角の幾何学が必要ならFisheye、人間の身体がカメラを所有するならFirst-Personです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "極端な魚眼や円形の虹彩マスクを使い、顔や機械をレンズ近くに置いて穴を埋めます。"
+        },
+        {
+          "index": 1,
+          "text": "周辺を樽型に曲げ、一つの光の反射を残します。"
+        },
+        {
+          "index": 2,
+          "text": "怪物が傾いていない限りDutch Angleを加えません。カメラが目です。"
+        },
+        {
+          "index": 3,
+          "text": "高さを生物や機械の目に合わせ、一つの巨大な虹彩として指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "監視、怪物、HALのような機械など人間ではない視線に。自然に人物を美しく見せる肖像には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fisheyeは樽型に曲がる光学系そのもの、Cyclopeはその光学系を一つの器官として使います。"
+        },
+        {
+          "index": 1,
+          "text": "First-Personは手や呼吸を持つ人物の視点で、Cyclopeは見つめる一つの穴です。"
+        },
+        {
+          "index": 2,
+          "text": "Fisheye\n空間をドーム状に歪める。"
+        },
+        {
+          "index": 3,
+          "text": "First-Person\n観客が人物になる。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fisheye"
+        },
+        {
+          "index": 2,
+          "alt": "First-Person"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "2001のHALは見つめる赤い虹彩です。The Lighthouseは視線をまぶしい器官にします。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず一つの目の文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通の広角接写とは異なります。通常の鼻と四角い部屋では巨大な目になりません。"
+        },
+        {
+          "index": 1,
+          "text": "近くの特徴を大きくし、部屋を球状に曲げ、一つの虹彩を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCyclopeとは？"
+        },
+        {
+          "index": 1,
+          "text": "魚眼を怪物の巨大な一つの目として使い、近さと歪みを視線そのものにする表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Fisheyeとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Fisheyeは世界を樽型に曲げるレンズ、Cyclopeはその歪みを生物や機械の目として使います。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "監視、怪物、機械など人間ではない視線に。美しい接写や手のある人間のPOVには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Cyclope view of [Subject], a single giant iris, fisheye as a monster eye, one hole looking. 樽型の歪みと目の光を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "単眼の視点の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Fisheye"
+    },
+    {
+      "index": 5,
+      "alt": "First-Person"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Cyclope"
+    }
+  ]
+}

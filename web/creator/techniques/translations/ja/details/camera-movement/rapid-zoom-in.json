@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/rapid-zoom-in",
+  "sourceHtmlSha256": "f091a09e89cdc5f4568567ff3fe81ab93bee332cbafa4562f84448a5f178f9f9",
+  "description": "Rapid Zoom Inは焦点距離を数フレームで急激に変え、カットに近い速さで画を絞ってから保持する手法です。カメラ本体は移動しません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ドリー移動の時間がない場面で、顔、銃、看板などを強烈に強調します。"
+        },
+        {
+          "index": 1,
+          "text": "瞬間的な動きは、光学ズームの軌跡を伴う軸上カットのようにも見えます。Crash Zoomも速い動きですが、これはさらに瞬間的です。"
+        },
+        {
+          "index": 2,
+          "text": "ゆっくり拡大するように感じるならRapidではありません。カメラ本体が移動した場合はドリーです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "三脚またはしっかり固定した手持ち支持で本体を固定し、瞬時にズームを望遠側へ振り切ってから画を保ちます。広角からタイトな画へ変えます。"
+        },
+        {
+          "index": 1,
+          "text": "視差は生じません。プロンプト例：[Subject]へ急速にズームイン、通常のクラッシュズームより速く、ほぼカットのように一瞬で画が締まる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "情報を歩み寄るようにではなく、一瞬で強調したいときに使います。すべての台詞に使うのは避けましょう。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom Inはズームと認識できる速い強調です。Rapidはよりカットに近い動きです。"
+        },
+        {
+          "index": 1,
+          "text": "YoYo Zoomはその後に引き戻します。実際のカットには光学ズームの軌跡はありません。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom In\n衝撃、気付き、コミカルな決めを強調します。"
+        },
+        {
+          "index": 3,
+          "text": "YoYo Zoom\n同じ軸で二度の強調を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n空間内の位置を変えずに緊張感を高めます。世界は動かず、注意が絞られます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "YoYo Zoom"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ホット・ファズ』は急なズームを映像の句読点として使います。『キル・ビル』もコミカルさや暴力性を強調するために使います。"
+        },
+        {
+          "index": 1,
+          "text": "ほぼカットのように一瞬で寄り、その画を保つ映像表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはDolly Inや遅めのCrash Zoomです。視差が生じるか、拡大がゆっくり見えることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "本体を固定し、数フレームで一気にタイトな画へ切り替え、その画を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるRapid Zoom Inとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体へ極めて速く光学的にズームし、カットに近い動きの後で画を保つ手法です。カメラ本体は固定されています。"
+        },
+        {
+          "index": 2,
+          "text": "Rapid Zoom InとCrash Zoom Inの違い"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom Inはズームと分かる速い強調です。Rapid Zoom Inはさらに速く、光学的な軌跡を伴うカットに近い印象になります。"
+        },
+        {
+          "index": 4,
+          "text": "Rapid Zoom Inはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "ドリー移動の時間がなく、情報を一瞬で強調したいときです。すべての台詞に使うのは避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でRapid Zoom Inを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "極めて速くズームしてから画を保つ、と書きます。例：[Subject]へ急速にズームイン、通常のクラッシュズームより速く、ほぼカットのように一瞬で画が締まる。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Rapid Zoom Inの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "YoYo Zoom"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Rapid Zoom In"
+    }
+  ]
+}

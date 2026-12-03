@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/altered-state",
+  "sourceHtmlSha256": "2d1fa4a614f9ba3e303099fad3308593989a0cb04199cc6c4084791be687c916",
+  "description": "Altered State 以拖影、残像、异常色彩和时间感表现主观意识，是有叙事动机的多种技法组合。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "边缘拖尾，色调脱离房间。"
+        },
+        {
+          "index": 1,
+          "text": "脸留下残影，焦点和速度不稳定。"
+        },
+        {
+          "index": 2,
+          "text": "布景可能是公寓，画面却像一个神经系统。"
+        },
+        {
+          "index": 3,
+          "text": "适合知觉本身成为情节的药物、眩晕、濒死或顿悟；选择并重复少数物理特征，让状态有规则。"
+        },
+        {
+          "index": 4,
+          "text": "拖影加异常色彩可以构成语言，所有效果同时堆叠则会变成噪声。"
+        },
+        {
+          "index": 5,
+          "text": "人物仍能正常识别房间且只需一个鱼眼或眩光时不适合；编解码崩坏属于 Datamosh。"
+        },
+        {
+          "index": 6,
+          "text": "两段时间叠加为密度属于 Double Exposure；Altered State 可以借用，但必须有主观知觉动机。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "组合少数元素：长快门拖影、逐帧复制、异常白平衡、残像、分割屈光镜或变形镜头及偶尔叠层；保持主体足够可辨。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：perception bent, edges trailing, color unhooked from the room, as if consciousness is slipping, not a random glitch pack."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合近距离室内人物意识失稳、边缘拖尾、色调异常且时间黏滞；仍需清楚交代街道地图的远景不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dreamcore 是边缘空间与童年光线失常的类型风格；Altered State 是通常发生在普通布景中的主观知觉事件。"
+        },
+        {
+          "index": 1,
+          "text": "Datamosh 是编解码崩坏；Double Exposure 是影像叠加。"
+        },
+        {
+          "index": 2,
+          "text": "Distortions 是镜头造成的几何变形；Altered State 还可包含不稳定时间与色彩。"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcore\n失去安全感的怀旧。"
+        },
+        {
+          "index": 4,
+          "text": "Datamosh\n有意破坏文件。"
+        },
+        {
+          "index": 5,
+          "text": "Double Exposure\n两个时间或自我共处一帧。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dreamcore"
+        },
+        {
+          "index": 1,
+          "alt": "Datamosh"
+        },
+        {
+          "index": 3,
+          "alt": "Double Exposure"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《遁入虚无》将摄影机、拖影与色彩绑定于不稳定的意识；《梦之安魂曲》用速度、近距离镜头和剪辑表现醉态与崩溃。"
+        },
+        {
+          "index": 1,
+          "text": "《恐惧与厌恶在拉斯维加斯》是广角与异常色彩的相关例子。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是单个鱼眼、Datamosh 或没有知觉事件的 Dreamcore 卧室：干净房间只有一个贴纸效果，或画面完全不可辨。"
+        },
+        {
+          "index": 1,
+          "text": "让两三种特征反复出现且有动机，主体位置可辨，房间仍是逐渐失稳的房间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Altered State 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以拖影、残像、色彩和时间表现心智而非客观空间的主观摄影，是有动机的组合而非单一镜头。"
+        },
+        {
+          "index": 2,
+          "text": "Altered State 与 Distortions 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Distortions 是镜片或空气造成的几何变形；Altered State 可结合它及色彩、时间异常，表现意识变化。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Altered State？"
+        },
+        {
+          "index": 5,
+          "text": "当心智本身成为地点时；仍需清晰空间关系的覆盖镜头不宜仅作装饰。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Altered State 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定两三种特征如 trail、afterimage、wrong hue、sticky time，说明 consciousness is slipping，禁止通用 glitch 叠层并保持主体可辨。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Altered State 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dreamcore"
+    },
+    {
+      "index": 4,
+      "alt": "Datamosh"
+    },
+    {
+      "index": 6,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 7,
+      "alt": "Altered State"
+    }
+  ]
+}

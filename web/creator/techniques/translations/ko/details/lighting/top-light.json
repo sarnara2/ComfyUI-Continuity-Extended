@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/top-light",
+  "sourceHtmlSha256": "b7a609990e371e6b75253c3b8bb4381d024c1b4f061cb052106ddb057e60f8e0",
+  "description": "톱 라이트는 피사체 바로 위에서 이마, 콧등과 어깨를 비추고 눈구멍과 턱 아래는 그림자로 둔다. 정면 뷰티 키가 아닌 천장, 조명 장치 또는 높은 실용 광원이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "의자에 앉은 권력자나 죄책감을 빛의 뚜껑 아래 머리처럼 표현한다. 범죄 보스와 심문, 밤 야외에서는 눈이 들어가 보이도록 상부광을 쓴다."
+        },
+        {
+          "index": 1,
+          "text": "인물은 여전히 사람이며 눈동자가 발광해서는 안 된다. 글래머에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "광원을 머리 앞쪽으로 옮기면 Butterfly가 된다. 눈 반사가 필요하면 상부광을 정면 주광이 될 만큼 내리기보다 작은 아이 라이트를 추가한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "조명이나 천장 설비를 바로 위에 두고 정면에서 코를 비추지 않도록 차단한다. 맨 전구는 강하게, 식당의 갓 조명은 조금 더 부드럽게 만들 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "텅스텐이나 차가운 산업 색을 사용한다. 별도의 눈 반사를 더하지 않는다면 눈구멍보다 이마에 노출을 둔다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject] 바로 위의 램프, 이마와 어깨의 빛, 눈구멍의 그림자와 발광하지 않는 사람 눈을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "의자에 앉은 권력자, 테이블 위 조명 또는 차고 전구 아래 죄책감이 있는 얼굴에 사용한다. 뷰티 조명으로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Underlighting은 아래에서 오는 반대 방향이다. Butterfly는 높지만 얼굴 앞쪽에 있다."
+        },
+        {
+          "index": 1,
+          "text": "Low-Key는 톱 라이트를 자주 사용하는 대비 환경이다. Hair Light는 이마의 하향 주광이 아닌 뒤쪽 위의 머리 조명이다."
+        },
+        {
+          "index": 2,
+          "text": "Cameo는 톱 라이트를 쓸 수 있지만 인물을 빈 공간에 고립하는 개념이다."
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n미스터리, 범죄 또는 도덕적 어둠."
+        },
+        {
+          "index": 4,
+          "text": "Underlighting\n아래의 불, 화면 또는 위협적인 광원."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Underlighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Godfather의 사무실은 이마와 손을 비추고 눈을 깊은 그림자에 둔 유명한 상부광 사례다. The Batman 2022는 위쪽의 비와 설비 조명으로 얼굴 위에 빛의 뚜껑을 만든다."
+        },
+        {
+          "index": 1,
+          "text": "눈구멍은 의도적으로 어둡다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Butterfly나 발광하는 눈이 될 수 있다. 밝은 눈과 코 아래 나비 그림자가 있거나 눈동자가 LED처럼 빛나는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "광원을 실제로 머리 위에 두고 눈은 작은 반사만 있을 수 있는 어두운 사람의 표면으로 유지한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Top Light란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "바로 위에서 이마와 어깨를 비추고 눈구멍을 그림자로 만드는 하향 주광입니다. 머리의 후방 윤곽광과 다릅니다."
+        },
+        {
+          "index": 2,
+          "text": "Top Light와 Butterfly Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Butterfly는 높지만 얼굴 앞에 있어 눈이 보이고 코 아래 작은 그림자를 만듭니다. Top Light는 머리 위여서 눈구멍이 어두워집니다."
+        },
+        {
+          "index": 4,
+          "text": "Top Light는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "권력, 죄책감, 테이블 위 조명 또는 의자에 앉은 보스를 표현할 때 사용합니다. 글래머에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Top Light를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "램프를 바로 위에 두고 이마와 어깨의 빛, 어두운 눈구멍과 발광하지 않는 사람 눈을 지정하세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Top Light example"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Underlighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Top Light"
+    }
+  ]
+}

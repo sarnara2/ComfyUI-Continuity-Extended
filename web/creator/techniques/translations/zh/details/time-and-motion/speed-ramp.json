@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/speed-ramp",
+  "sourceHtmlSha256": "6b8875dae387c24a24e0cfc6675827c2b53941269ae5eca8fc4c0c0b77cd8acb",
+  "description": "Speed Ramp 在单个镜头内改变拍摄或播放速度，而非维持一种变速比例；靠近与恢复保持活力，冲击、目光或转身等有依据的瞬间被拉长，然后时间恢复。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把它当作时间上的特写：镜头以实时速度靠近，落在重要事实，再释放。"
+        },
+        {
+          "index": 1,
+          "text": "打斗、接球或穿过房间的目光都可使用，前提是事件可读；观众应感到一次连续动作，而非另一个片段被粘上。"
+        },
+        {
+          "index": 2,
+          "text": "整个情节应保持缓慢，或只需突然放大时不适合；速度从不恢复就是 Slow Motion，不是 Ramp。"
+        },
+        {
+          "index": 3,
+          "text": "如果通过焦距突然推近，应选 Crash Zoom；不要用变速掩盖无法看清的动作设计。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "以足够高帧率捕获时间细节，使快速与慢速部分都有帧；确定有依据的事件，设计加速度曲线及匹配的运动模糊。"
+        },
+        {
+          "index": 1,
+          "text": "速度改变时身体机械运动必须连续。提示词：Speed ramp on [Subject], real time slamming into slow motion at the impact or glance, then releasing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合标记打斗或目光中的单个瞬间，如跳跃顶点时滑板离开坡道；每次切镜都使用会使强调失效。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Ramp 不同于始终不恢复实时速度的 Slow Motion，也不同于改变焦距而非时间的 Crash Zoom In。"
+        },
+        {
+          "index": 1,
+          "text": "Freeze Frame 保持一帧；Bullet Time 让摄影机绕几乎停止的瞬间移动，而非拉长并释放同一视角的动作。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n强调打击、顿悟或喜剧突转。"
+        },
+        {
+          "index": 4,
+          "text": "Fast Motion\n现实时间容不下的生活。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Fast Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《斯巴达300勇士》在快速与延长慢动作之间切换，使选定打击可读；《大侦探福尔摩斯》（2009）先隔离预想的战斗细节，再回到实际打击。"
+        },
+        {
+          "index": 1,
+          "text": "《黑客帝国》在选定冲击周围混合速度，但摄影机阵列环绕属于另一机制。"
+        },
+        {
+          "index": 2,
+          "text": "300 2006\n战斗在快速与延长慢动作之间切换。"
+        },
+        {
+          "index": 3,
+          "text": "Sherlock Holmes 2009\n预想的战斗细节被隔离，随后动作恢复。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "300 2006"
+        },
+        {
+          "index": 1,
+          "alt": "Sherlock Holmes 2009"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是全程 Slow Motion：镜头从不恢复实时速度，或变速处姿态跳变。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：写明靠近、强调和释放，并保持身体运动在曲线中连续。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Speed Ramp 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在单镜头内改变拍摄或播放速度，强调一个瞬间后恢复。"
+        },
+        {
+          "index": 2,
+          "text": "Speed Ramp 与 Slow Motion 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motion 保持一种拉长速度；Speed Ramp 在有依据的事件进入慢速再离开，使靠近和恢复仍快速。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Speed Ramp？"
+        },
+        {
+          "index": 5,
+          "text": "需要观察一次接触、认出或转身，而不耗尽周围动作能量时使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Speed Ramp 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明实时动作在指定事件进入慢动作再恢复；要求一个连续动作和匹配运动模糊，不要切到不同片段。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Speed Ramp 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 9,
+      "alt": "300 2006"
+    },
+    {
+      "index": 10,
+      "alt": "Sherlock Holmes 2009"
+    },
+    {
+      "index": 11,
+      "alt": "Speed Ramp"
+    }
+  ]
+}

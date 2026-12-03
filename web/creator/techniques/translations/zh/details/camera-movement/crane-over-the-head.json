@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/crane-over-the-head",
+  "sourceHtmlSha256": "b5c44daaf53715900ce5abe50f525dd1400e81a8708e1742465d22f5b9406564",
+  "description": "Crane Over the Head 让摇臂上升越过人物，直到镜头近乎垂直向下，人物变成平面地图。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "以向下看结束：地板上的身体、犯罪、舞蹈或陷入图案的人物；摇臂持续上升直至近乎垂直俯视。"
+        },
+        {
+          "index": 1,
+          "text": "Crane Up 后退至天际线会以斜高角度呈现人物融入地理；Overhead 和 Bird’s-Eye 可是静止构图。"
+        },
+        {
+          "index": 2,
+          "text": "此处强调抵达俯视的运动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用短臂或伸缩摇臂，从人物高度或四分之三角上升越过，俯仰接近向下 90 度；少量向外移动可防止主体滑出。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Crane over the head of [Subject], the arm rising until the camera looks nearly straight down, a person becoming a map."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合以人物的俯视地图结束；不要停在高位四分之三角就称为头顶越过。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Over 可越过障碍或人群而不一定垂直俯视；Overhead Top-Down 是固定顶视画面。"
+        },
+        {
+          "index": 1,
+          "text": "Bird’s-Eye View 是高处向下的视角；本技法是到达这些视角的摇臂运动。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Over\n不切镜将场景变成地图。"
+        },
+        {
+          "index": 3,
+          "text": "Overhead Top-Down\n桌面、犯罪现场或舞蹈队形。"
+        },
+        {
+          "index": 4,
+          "text": "Bird’s-Eye View\n把生活变成棋盘或仪式。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Over"
+        },
+        {
+          "index": 2,
+          "alt": "Overhead Top-Down"
+        },
+        {
+          "index": 4,
+          "alt": "Bird's-Eye View"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《铁面无私》用车站等高位俯视摇臂把地板变成地图；《鸟人》越过剧场，让人物成为图案。"
+        },
+        {
+          "index": 1,
+          "text": "语法：上升直到向下看。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是保持斜角的 Crane Up，或没有移动的固定顶视：从未向下看，或一开始已在顶视。"
+        },
+        {
+          "index": 1,
+          "text": "上升越过，直到镜头近乎垂直向下。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Crane Over the Head 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摇臂上升并越过人物，直到摄影机几乎垂直向下，使人物变成地图。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Over the Head 与 Overhead Top-Down 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Overhead 是固定顶视画面；Crane Over the Head 是从人物高度移动至该画面的过程。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Crane Over the Head？"
+        },
+        {
+          "index": 5,
+          "text": "需要最终俯视人物时；高位四分之三角还不够。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Crane Over the Head 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定摇臂最终近乎垂直向下。例如：Crane over the head of [Subject], the arm rising until the camera looks nearly straight down, a person becoming a map."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Crane Over The Head 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Over"
+    },
+    {
+      "index": 5,
+      "alt": "Overhead Top-Down"
+    },
+    {
+      "index": 7,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 9,
+      "alt": "Crane Over The Head"
+    }
+  ]
+}

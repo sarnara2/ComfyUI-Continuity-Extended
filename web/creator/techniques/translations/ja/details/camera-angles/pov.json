@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/pov",
+  "sourceHtmlSha256": "280ebf54d00b259c5dc8252c75cfe73669a85bed06fd360c5cbe04696bbfd20d",
+  "description": "POVはカメラを登場人物の目の高さの視覚的な視点とし、本人が見るものを見せます。本人の頭や肩を画面に入れず、背後に座るのではなく視線の中に入ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "古典的なPOVは文章のように、人物が見る、見えたものへ切る、反応へ戻るという順序を作ります。『裏窓』はこの文法を使います。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを本人の目に置き、視線の方向へ向け、後頭部を入れません。観客が一瞬人物になることで同一化します。"
+        },
+        {
+          "index": 2,
+          "text": "見る人の肩を残して人物と一緒にいるOver-the-Shoulder Coverageではなく、手、呼吸、移動で身体が長くレンズを所有するFirst-Personでもありません。"
+        },
+        {
+          "index": 3,
+          "text": "POVは一枚の挿入画でも成立し、First-Personは見続ける身体です。"
+        },
+        {
+          "index": 4,
+          "text": "耳鳴りや音の消えた海岸のような主観音はPOVにも客観画にも使えます。聴覚のフィルターを視覚の設定と混同しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "指定した人物の目の高さにカメラを置き視線の方向へ向けます。双眼鏡の注視なら長いレンズ、混乱した走査なら広い視野など注意に合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "『ハロウィン』のような物語内のマスクやバイザーを除き所有者の身体を入れません。肩が入ればOTSです。"
+        },
+        {
+          "index": 2,
+          "text": "例: what [Subject] sees, world at their eye height, no back of a head, no shoulder of the looker."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "見ている間、観客を人物に同一化させる場面に。例えば画面外を見る人物の後、本人の目の高さで無人の線路、蒸気、灯りを見せます。"
+        },
+        {
+          "index": 1,
+          "text": "同じショットに本人の顔も必要な場合は、見る人物とPOVを分けるかOTSを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder Coverageは手前の肩と奥の顔を見せ、人物と一緒に立ちます。First-Personは手、呼吸、レンズを持続的に所有する身体を加えます。"
+        },
+        {
+          "index": 1,
+          "text": "Object POVは人ではなく道具や車両が見ます。Fourth Wallは反対に目をレンズへ向けます。"
+        },
+        {
+          "index": 2,
+          "text": "SnorriCamは身体にカメラを固定し本人の顔を見ます。"
+        },
+        {
+          "index": 3,
+          "text": "SnorriCam\n逃れられない身体の中に観客を閉じ込めます。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        },
+        {
+          "index": 5,
+          "text": "High Angle\n弱さ、監視、部屋の地図。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "SnorriCam"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 3,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『裏窓』はジェフから双眼鏡に合う中庭の視点へ切り、『ハロウィン』の冒頭はマスク越しに観察者の視点を取ります。"
+        },
+        {
+          "index": 1,
+          "text": "『ゼロ・グラビティ』はヘルメットの高さの視点に入り、『プライベート・ライアン』は視覚的衝撃とミラーの鈍った聴覚を組み合わせます。音は近縁でありショットの定義ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Saving Private Ryan 1998\nオマハ・ビーチの攻撃中にミラーの知覚が鈍ります。"
+        },
+        {
+          "index": 3,
+          "text": "Sound of Metal 2019\n音がルーベンの変化する聴覚体験へ繰り返し切り替わります。"
+        },
+        {
+          "index": 4,
+          "text": "Gravity 2013\n宇宙飛行士、宇宙空間、ヘルメットの高さの主観を連続的に移ります。"
+        },
+        {
+          "index": 5,
+          "text": "Halloween 1978\n冒頭は観察者を明かす前に殺人者の視覚を取ります。"
+        },
+        {
+          "index": 6,
+          "text": "Lady in the Lake 1947\n長い一人称の探偵物語。"
+        },
+        {
+          "index": 7,
+          "text": "Rear Window 1954\n双眼鏡や望遠の視点がジェフの観察に合います。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gravity 2013"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder Coverageやカメラを見る顔との混同。ぼけた肩、後頭部、こちらを見る本人が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "所有者を画面から外し、視線を場面に向け、直前に見せた人物の目の高さに合わせます。手と銃が入って続けばFirst-Personです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPOVとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物が目の高さから見るものを見せるショット。カメラが目の代わりになり、本人の頭と肩は画面に入りません。"
+        },
+        {
+          "index": 2,
+          "text": "POVとOver-the-Shoulderの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "POVは人物そのものとして見るため本人の身体を入れません。OTSは手前の肩と奥の顔を見せ、本人の視線の中ではなく一緒にいます。"
+        },
+        {
+          "index": 4,
+          "text": "POVを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "人物が見た後、中庭、脅威、バイザーなどを本人と同一化して見る場面に。会話の唯一の描写には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "What [Subject] sees at their eye height, no back of head, no looker shoulder, [object of the look] filling the frame. と指定。誰の視点か明示します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "人物視点の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "High Angle"
+    },
+    {
+      "index": 8,
+      "alt": "Gravity 2013"
+    },
+    {
+      "index": 9,
+      "alt": "人物視点"
+    }
+  ]
+}

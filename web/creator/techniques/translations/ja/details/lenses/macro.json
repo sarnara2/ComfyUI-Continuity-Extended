@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lenses/macro",
+  "sourceHtmlSha256": "29752d1fb93d6ed33f19f452d822393b631c7199ac434dc95d45b19088b2d5d7",
+  "description": "小さな物や表面に近く焦点を合わせ、高い倍率で画面を満たす撮影です。質感や非常に浅い被写界深度が画面の中心になります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "薬、時計の歯車、しずく、瞳など一センチの世界が場面全体になります。"
+        },
+        {
+          "index": 1,
+          "text": "被写界深度は薄く、わずかな焦点移動が表面を横断します。単に顔を大きく撮りたい場合とは異なります。"
+        },
+        {
+          "index": 2,
+          "text": "目のExtreme Close-Upは遠いレンズによる切り取りでも可能で、マクロ倍率とは限りません。通常の接写の拡大も同じ質感にはなりません。"
+        },
+        {
+          "index": 3,
+          "text": "グラスや機械の内部を移動するならProbe Lensです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "マクロレンズで物を安定させ、小さな硬い光で凹凸、柔らかい光で透過を見せます。浅い焦点と微細な移動を考慮します。"
+        },
+        {
+          "index": 1,
+          "text": "作動距離が短いため自分の影に注意します。倍率は撮像面の像と実物の比率です。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: Macro lens on a detail of [Subject], insects of texture, an eye, a watch, a drop of rain, a world in a centimeter."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "薬の儀式、虫、錠の仕組みなど小さな物が主題の場合に。普通の肖像や単なる拡大の同義語にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Extreme Close-Upは画面のサイズ、Insert Shotは編集上の物の挿入です。"
+        },
+        {
+          "index": 1,
+          "text": "Probe Lensは狭い場所に入れる細いレンズ、Magnificationは倍率の数値です。"
+        },
+        {
+          "index": 2,
+          "text": "Extreme Close-Up\n目や口などの細部を主題にする。"
+        },
+        {
+          "index": 3,
+          "text": "Insert Shot\n重要になる物を示す。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n広すぎる空間や近さの中に置く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 2,
+          "alt": "Insert Shot"
+        },
+        {
+          "index": 4,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Requiem for a Dreamは極端な細部で儀式を感覚的な断片にします。Amélieは身近な物を触覚的に見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Microcosmosは虫の尺度をドラマにします。画像を複製せず近接撮影を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "Requiem for a Dream 2000\n極端な細部の反復で儀式を感覚的な断片にする。"
+        },
+        {
+          "index": 3,
+          "text": "Amélie 2001\n身近な物の触覚的な細部を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Requiem for a Dream 2000"
+        },
+        {
+          "index": 1,
+          "alt": "Amélie 2001"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物用レンズのExtreme Close-Upや単なる切り取りとは異なります。顔全体や通常の深い焦点は違います。"
+        },
+        {
+          "index": 1,
+          "text": "小物を大きく収め、本来の浅い焦点と地形のような質感を照らします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMacroとは？"
+        },
+        {
+          "index": 1,
+          "text": "小さな物を撮像面に高い倍率で写し、質感と浅い焦点を見せる近接撮影です。"
+        },
+        {
+          "index": 2,
+          "text": "Extreme Close-Upとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Close-Upは画面の大きさ、Macroは小さな物を高倍率で写す光学的な尺度です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "小さな物や表面自体が場面の場合に。普通の肖像や近接倍率のない挿入には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Macro lens on a detail of [Subject], a world in a centimeter, razor-thin focus, surface texture. 物を指定し、通常の接写と区別します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "マクロ撮影の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Insert Shot"
+    },
+    {
+      "index": 7,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 8,
+      "alt": "Requiem for a Dream 2000"
+    },
+    {
+      "index": 9,
+      "alt": "Amélie 2001"
+    },
+    {
+      "index": 10,
+      "alt": "Macro"
+    }
+  ]
+}

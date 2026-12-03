@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/low-angle",
+  "sourceHtmlSha256": "f052622d7546dcaaf43c00db52c6ffc904e5cd6a62b213f3becc508c3b863e15",
+  "description": "Low Angle 从眼睛下方仰拍主体，使竖线汇聚、天花板或天空占据更多画面。关键是向上倾斜，不只是摄影机高度低，仰角可赋予人物威严或威胁感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "向上看使身体像建筑，门框、天花板横梁和下巴底部进入画面。"
+        },
+        {
+          "index": 1,
+          "text": "门口的老板、雕像或威胁人物占据画面上方，观众仿佛在地面；《公民凯恩》搭建天花板，有时挖坑，以形成真实的上方边界。"
+        },
+        {
+          "index": 2,
+          "text": "不要混同于保持水平的低机位；榻榻米或坐姿高度的水平视线接近坐姿 Eye Level，而非仰角。"
+        },
+        {
+          "index": 3,
+          "text": "小津的房间机位低但通常水平，不把家庭拍成高塔；如果向上倾斜，表达就变了。"
+        },
+        {
+          "index": 4,
+          "text": "不适合同辈对话，也不是对摩天楼的极端虫视。适度仰拍仍是有等级感的肖像。"
+        },
+        {
+          "index": 5,
+          "text": "极端仰视是 Worm’s-Eye View。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机降到主体眼睛下方，如胸、腰或地坑高度，向上倾斜使竖线向画面上方汇聚。广角夸大汇聚；同高度长焦仍仰视但拉伸较少。"
+        },
+        {
+          "index": 1,
+          "text": "天花板实景灯可作为合理主光；除非同时使用 Dutch Angle，否则保持水平。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：low-angle looking up, converging verticals, ceiling or sky in frame, not camera on the dirt looking straight up."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合权力、纪念碑感或威胁，如应占满门口的人物；例如坐着的听者仰看站立人物，天花板横梁压在头顶。"
+        },
+        {
+          "index": 1,
+          "text": "不要默认对每位主角仰拍成海报。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Eye Level 保持视线水平；Worm’s-Eye View 从地面或更低处剧烈仰望，使主体像高塔、竖线向内汇聚。"
+        },
+        {
+          "index": 1,
+          "text": "Ground Level 指地面高度，可沿地面水平看；High Angle 是相反倾斜方向。"
+        },
+        {
+          "index": 2,
+          "text": "Trunk Shot 从容器内部向上看，是位置而非只有倾角。"
+        },
+        {
+          "index": 3,
+          "text": "Worm’s-Eye View\n主体如高塔，观众如尘土。"
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n表现脆弱、监视感或房间布局。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n坦率中立的基本视角。没有意图时，不要俯拍或仰拍。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Worm's-Eye View"
+        },
+        {
+          "index": 1,
+          "alt": "High Angle"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《公民凯恩》从低机位仰看，使天花板和高大身体进入对峙；《历劫佳人》用类似手法使 Quinlan 的体型成为画面。"
+        },
+        {
+          "index": 1,
+          "text": "《黑暗骑士》常向上拍服装和建筑，让人物像结构；《东京物语》和《晚春》常被误认为此手法，实际上低坐姿机位大多保持水平。"
+        },
+        {
+          "index": 2,
+          "text": "Tokyo Story 1953\n从低而稳定的视点拍摄家庭对话。"
+        },
+        {
+          "index": 3,
+          "text": "Late Spring 1949\n坐姿室内与精心布置的家庭交流。"
+        },
+        {
+          "index": 4,
+          "text": "Citizen Kane 1941\n低角度对峙让天花板和高大身体成为画面的一部分。"
+        },
+        {
+          "index": 5,
+          "text": "Touch of Evil 1958\nQuinlan 以具有压迫感的低角度出现。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tokyo Story 1953"
+        },
+        {
+          "index": 1,
+          "alt": "Late Spring 1949"
+        },
+        {
+          "index": 2,
+          "alt": "Citizen Kane 1941"
+        },
+        {
+          "index": 3,
+          "alt": "Touch of Evil 1958"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Worm’s-Eye View 或普通 Ground Level 靴子镜头：只有鼻孔和天空消失点，或只有鞋子。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：低于眼睛、向上倾斜，仍可看清眼与嘴并纳入天花板；小津式低高度水平机位是另一种情况。"
+        },
+        {
+          "index": 2,
+          "text": "门框和地面线仍正交，说明没有真正仰拍。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Low Angle 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从眼睛下方向上拍主体；竖线汇聚，天花板或天空面积增加，人物比平视肖像显得更大。"
+        },
+        {
+          "index": 2,
+          "text": "Low Angle 与 Worm’s-Eye View 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Low Angle 是仍能读出面孔的适度仰拍；虫视极端地从地面或更低处向上看，竖线向内汇聚，主体像高塔。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Low Angle？"
+        },
+        {
+          "index": 5,
+          "text": "需要通过几何表现权力、纪念碑感或威胁时，如站立威胁人物俯视坐着的听者；不要默认用于美化。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Low Angle 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Low-angle shot looking up at [Subject], camera below their eyes, converging verticals, ceiling in frame. 说明不是虫视或只拍地面靴子。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Low Angle 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Worm's-Eye View"
+    },
+    {
+      "index": 4,
+      "alt": "High Angle"
+    },
+    {
+      "index": 6,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 7,
+      "alt": "Tokyo Story 1953"
+    },
+    {
+      "index": 8,
+      "alt": "Late Spring 1949"
+    },
+    {
+      "index": 9,
+      "alt": "Citizen Kane 1941"
+    },
+    {
+      "index": 10,
+      "alt": "Touch of Evil 1958"
+    },
+    {
+      "index": 11,
+      "alt": "Low Angle"
+    }
+  ]
+}

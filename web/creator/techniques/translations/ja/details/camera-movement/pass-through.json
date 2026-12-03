@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/pass-through",
+  "sourceHtmlSha256": "01fd0233bfb01e71bcdb9693300537683489c78acdba8bd6dd916e5a7254c8ad",
+  "description": "Pass Throughは壁、身体、窓を物質が障害にならないようにカメラが通過します。障壁の片側、厚み、次の空間をカットせず一続きに進みます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映像ではなく建物を切ります。家は機械、クラブは部屋の連続、身体は扉になります。"
+        },
+        {
+          "index": 1,
+          "text": "観客は全知の視点で空間へ入れます。通過するトラックでカットを隠すなら見えないカットでありPass Throughではありません。"
+        },
+        {
+          "index": 2,
+          "text": "壁や肉体の厚みが一瞬レンズを占めなければ仕掛けが不自然に見えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "3D経路か取り外せる壁のセットを作り、物の厚みと形を保つよう合成します。レンズの挙動は一貫させ、壁材を溶かしません。"
+        },
+        {
+          "index": 1,
+          "text": "障壁を通る間は速度を緩めても構いません。例: Pass-through of [Subject], the camera traveling through a wall, a body, a window as if matter were optional."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カットせず次の部屋へ入る、建物を機械のように扱う場面に。あらゆる二つのショットの標準的な転換には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Flying Cam Transitionは境界を飛び抜け新しい部屋へ着地する設計された接続。Through Object Inは鍵穴やカップなど指定した小道具を通り縮尺を変えることもあります。"
+        },
+        {
+          "index": 1,
+          "text": "Object Portalは物を扉にする考え方。FPV Droneは実際の開口部を通れますが、Pass Throughは物質を無視できます。"
+        },
+        {
+          "index": 2,
+          "text": "Object Portal\n小道具がワームホールになります。"
+        },
+        {
+          "index": 3,
+          "text": "FPV Drone\n不可能な接近と速度。レンズ付きのミサイル。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Object Portal"
+        },
+        {
+          "index": 2,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『エンター・ザ・ボイド』は壁がないかのように東京の部屋や身体を抜け、『ファイト・クラブ』の家の見学は住まいを連続した機械として扱います。"
+        },
+        {
+          "index": 1,
+          "text": "厚みを通り次の空間へ進む文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗い画面や通過する物で隠すカットとの混同。厚みを通らず新しい部屋へ飛ぶのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "障壁を移動して通り抜け、通過中も形を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPass Throughとは？"
+        },
+        {
+          "index": 1,
+          "text": "壁、身体、窓をカメラが一続きに通過し、物質を障害にせず次の空間の一貫性を保つ動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Pass ThroughとThrough Object Inの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Pass Throughは建築や身体を障壁にし、Through Object Inは鍵穴やカップなど明示した小道具から入り、縮尺を変えることが多いです。"
+        },
+        {
+          "index": 4,
+          "text": "Pass Throughを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "カットせず部屋を変える、建物を機械のように感じさせる場合に。安易なワイプには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "障壁と到着する空間を明示し経路を連続させます。例: Pass-through of [Subject], the camera traveling through a wall, a body, a window as if matter were optional."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "通過移動の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Object Portal"
+    },
+    {
+      "index": 5,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "通過移動"
+    }
+  ]
+}

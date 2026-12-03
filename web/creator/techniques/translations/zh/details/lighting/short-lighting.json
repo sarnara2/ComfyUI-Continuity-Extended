@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/short-lighting",
+  "sourceHtmlSha256": "7f8578c917f8f2f5f02c89ce20468aeff380622c421600425d630a9d0d8ce16b",
+  "description": "Short Lighting 照亮面部背向摄影机的一侧，使镜头看到更多阴影；近侧脸颊变暗，让头部显得更瘦、更立体。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "神秘感位于摄影机近侧；观众看着暗面，从远侧受光脸颊推断人物。"
+        },
+        {
+          "index": 1,
+          "text": "黑色电影肖像和严肃特写用它雕塑面孔，而不是像证件照般展示；喜剧或公众人物需要开放感时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "Short 本身不是阴影图案，可与 Rembrandt、Loop 或柔和包裹结合；定义是哪个脸颊朝镜头，而非鼻影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "转动面部，使远侧脸颊接受主光，常与摄影机相差 45 至 90 度；画面中占比较大的近侧脸颊转向阴影。"
+        },
+        {
+          "index": 1,
+          "text": "黑色电影可用硬光，剧情可用中等硬度，颜色随主光源。"
+        },
+        {
+          "index": 2,
+          "text": "配合低补光，使近侧眼睛不完全消失，除非有意如此。提示词：Short lighting on [Subject], the side turned away from camera is keyed, the near side falls toward shadow, slimming and dramatic."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合雕塑面孔并让摄影机近侧保持神秘，如办公室或夜间酒吧特写；人物需要向公众开放展示自己时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Broad Lighting 相反，照亮朝镜头的脸颊。Rembrandt 是常与 Short 结合的三角图案，但三角在近侧时也可为 Broad。"
+        },
+        {
+          "index": 1,
+          "text": "Split 是 90 度切线，暗半边朝镜头时通常为 Short；Side Lighting 描述方向，不决定哪侧脸颊靠近摄影机。"
+        },
+        {
+          "index": 2,
+          "text": "Broad Lighting\n开放、可读、少些神秘。"
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt Lighting\n经典戏剧肖像。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Broad Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Rembrandt Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "黑色肖像和《教父》式特写常照亮远侧脸颊，使摄影机与阴影同侧；《毁灭之路》也在暗室中如此塑形。"
+        },
+        {
+          "index": 1,
+          "text": "观察近侧脸颊：暗的一侧朝镜头，就是 Short。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Broad 或正面 Butterfly：明亮的近侧脸颊占满画面。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：转动面孔或移动主光，使远侧受光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Short Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "照亮背向摄影机的面部一侧，让近侧脸颊落入阴影，使脸显瘦并更立体。"
+        },
+        {
+          "index": 2,
+          "text": "Short Lighting 与 Broad Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Short 照亮远侧脸颊，镜头看到更多阴影；Broad 照亮近侧脸颊，镜头看到更多光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Short Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "需要雕塑面孔、让镜头近侧保持神秘时使用；开放、公众或喜剧肖像不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Short Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "说明背向摄影机的一侧受主光，近侧脸颊落入阴影，并提及显瘦、立体面孔。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Short Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Broad Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Rembrandt Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Short Lighting"
+    }
+  ]
+}

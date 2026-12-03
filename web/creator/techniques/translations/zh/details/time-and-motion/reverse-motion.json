@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/reverse-motion",
+  "sourceHtmlSha256": "211dcf9ec6fb8341b4771686e1464fbb8dd519401cefb435dd11cf2c3d6d7833",
+  "description": "Reverse Motion 将已记录的动作倒放，使镜头内原因出现在结果之后：雨向上升、烟倒吸、碎物重新组合；这不是按倒序讲述场景。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合摄影特技、想要撤销的悲伤或物理方向相反的世界；观众看到水、布料、火花与脚步的惯性倒转。"
+        },
+        {
+          "index": 1,
+          "text": "单个倒放动作像咒语，整场倒放打斗像熵朝错误方向运行。"
+        },
+        {
+          "index": 2,
+          "text": "只需要玩具循环，或剧情从结果讲到原因但画面正常播放时不适合；Boomerang 沿同一路径先正放再倒放。"
+        },
+        {
+          "index": 3,
+          "text": "《记忆碎片》式时间顺序重排的是正常播放的场景；不要在同一提示中混淆两种机制。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先正向拍摄接触清晰的动作，再倒放片段；重力、流体和布料是证明。"
+        },
+        {
+          "index": 1,
+          "text": "正向穿外套时布料必须真实，倒放才会呈现不可能的脱衣动作。提示词：Reverse motion of [Subject], time running backward, rain rising, a broken thing assembling."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合破碎物重新组合或雨向上升等可见撤销；不要用来表示正常速度场景的倒序叙事。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "倒放不是倒序叙事；Boomerang 将同一动作先正放再倒放并循环。"
+        },
+        {
+          "index": 1,
+          "text": "Slow Motion 只改变速度，不改变方向；Infinite Loop 连接首尾，可保持向前。"
+        },
+        {
+          "index": 2,
+          "text": "《信条》结合逆向世界线与真正倒放摄影；《记忆碎片》和《不可撤销》主要重排场景。"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        },
+        {
+          "index": 4,
+          "text": "Fast Motion\n现实时间容不下的生活。"
+        },
+        {
+          "index": 5,
+          "text": "Speed Ramp\n标记打斗或目光中的一个瞬间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 2,
+          "alt": "Fast Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Speed Ramp"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《信条》让物体和人物逆着当地时间运动，包括真正倒放摄影；Cocteau 的《奥菲斯》等特技镜头倒放普通动作，使其像仪式。"
+        },
+        {
+          "index": 1,
+          "text": "《记忆碎片》开场宝丽来和暴力动作倒放，其后大量内容按场景倒序讲述；《不可撤销》将主要段落从后往前排列，不是每镜倒放。"
+        },
+        {
+          "index": 2,
+          "text": "Memento 2000\n彩色段落按故事倒序，并与正向黑白内容交错。"
+        },
+        {
+          "index": 3,
+          "text": "Irréversible 2002\n故事主要段落按相反顺序呈现。"
+        },
+        {
+          "index": 4,
+          "text": "Memento 2000\n开场宝丽来和暴力动作倒放。"
+        },
+        {
+          "index": 5,
+          "text": "Tenet 2020\n物体与人物可逆时间方向穿过事件。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Memento 2000"
+        },
+        {
+          "index": 1,
+          "alt": "Tenet 2020"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是倒序叙事或 Boomerang：正常速度场景被重排，或片段先正放再弹回。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：倒放一个记录动作，让流体、布料或碎片沿单一路径逆向移动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Reverse Motion 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将记录动作倒放，使镜头内惯性、流体和接触从结果朝原因运行。"
+        },
+        {
+          "index": 2,
+          "text": "Reverse Motion 与 Reverse Chronology 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Reverse Motion 倒放画面；Reverse Chronology 如《记忆碎片》《不可撤销》将正常速度场景从结果向原因重排。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Reverse Motion？"
+        },
+        {
+          "index": 5,
+          "text": "画面本身必须撤销物理，如雨上升、碎物组合或动作像倒转仪式时使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Reverse Motion 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明时间倒行、雨上升、烟倒吸，并说明片段倒放；除非确有需要，否则不要要求打乱场景顺序。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Reverse Motion 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 5,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Speed Ramp"
+    },
+    {
+      "index": 9,
+      "alt": "Memento 2000"
+    },
+    {
+      "index": 10,
+      "alt": "Tenet 2020"
+    },
+    {
+      "index": 11,
+      "alt": "Reverse Motion"
+    }
+  ]
+}

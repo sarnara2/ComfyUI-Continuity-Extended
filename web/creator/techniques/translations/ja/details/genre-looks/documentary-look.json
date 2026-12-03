@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/documentary-look",
+  "sourceHtmlSha256": "7c5093577478ca70d087ea85d71c4a92550febdac97a700ccec505cbae0afe58",
+  "description": "観察、インタビュー、アーカイブを組み合わせ、混合した色温度、飾らない照明、焦点を探すズームで証拠のように見せる表現です。架空の作品もこの形式を使えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラは証拠を主張します。窓辺のインタビュー。"
+        },
+        {
+          "index": 1,
+          "text": "仕事をする人の広い画面。発言を証明するように見える挿入。"
+        },
+        {
+          "index": 2,
+          "text": "人が語ることとカメラが目撃するように見えることの差が喜劇や不安を生みます。Cinéma Véritéより広い概念です。"
+        },
+        {
+          "index": 3,
+          "text": "Véritéはズームで瞬間を探し撮影者の存在を認めます。Documentaryは固定したインタビュー、アーカイブ、架空の撮影班も含めます。"
+        },
+        {
+          "index": 4,
+          "text": "通常は撮影班が想定されるため、紛失したテープであるFound Footageとは異なります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "色温度の混合を残し、インタビューには窓の光、35〜50mm、目線を使い、質問者を画面外に置くことが多くあります。"
+        },
+        {
+          "index": 1,
+          "text": "観察の広い画面にはズームを使い、撮影班に合う場合は焦点を探す動きも許します。実際の部屋にないヘアライトは加えません。"
+        },
+        {
+          "index": 2,
+          "text": "不完全さも撮影班に合う範囲で使い、混合光、飾らない照明、観察やインタビューを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "美しく整えると嘘になる場合や、架空の作品で証言と観察の差を見せたい場合に。無作為な揺れや発見されたカメラの物語にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Documentaryはインタビュー、観察、アーカイブの表現、Cinéma Véritéは実際の光と撮影者の存在を使う方法です。"
+        },
+        {
+          "index": 1,
+          "text": "Found Footageは物語内の記録装置、Available Lightは光源だけです。"
+        },
+        {
+          "index": 2,
+          "text": "BTSは撮影現場を見せ、Mockumentaryは架空の人物にDocumentaryの形式を使います。"
+        },
+        {
+          "index": 3,
+          "text": "これらは同じではありません。"
+        },
+        {
+          "index": 4,
+          "text": "Cinéma Vérité\n飾らず出来事に参加する。"
+        },
+        {
+          "index": 5,
+          "text": "Available Light\nその場の光を使う。"
+        },
+        {
+          "index": 6,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cinéma Vérité"
+        },
+        {
+          "index": 1,
+          "alt": "Available Light"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Act of Killingは再演とインタビュー、Honeylandは観察と混合した自然光を使います。"
+        },
+        {
+          "index": 1,
+          "text": "Won't You Be My Neighbor?はアーカイブとインタビューを組み合わせます。"
+        },
+        {
+          "index": 2,
+          "text": "This Is Spinal TapやBest in Showは架空の撮影班によるインタビューと観察を使います。画面を複製せず文法を参考にします。"
+        },
+        {
+          "index": 3,
+          "text": "This Is Spinal Tap 1984\nインタビュー、舞台裏、演奏映像で架空のバンドを描く。"
+        },
+        {
+          "index": 4,
+          "text": "Best in Show 2000\nインタビューと観察で犬の展示会の群像を描く。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Found Footageや光を整えたトーク番組とは異なります。タイムスタンプや華やかなヘアライトが兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "撮影班の形式を決め、色を混ぜ、ズームや窓の光を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDocumentaryとは？"
+        },
+        {
+          "index": 1,
+          "text": "観察、インタビュー、アーカイブ、混合した色、飾らない照明を使う形式です。架空の作品もこの形式を使えます。"
+        },
+        {
+          "index": 2,
+          "text": "Cinéma Véritéとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Véritéは実際の光、ズーム、撮影者の存在を使う方法です。Documentaryは固定したインタビューやアーカイブも含む広い概念です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "証拠のように見せる、または証言と観察の差を見せたい場合に。発見されたテープや華やかな照明には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Documentary look on [Subject], mixed color, unstyled wardrobe light, zoom finding focus, interview or observational coverage. 撮影班の位置を指定し、タイムスタンプやヘアライトを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ドキュメンタリーの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Cinéma Vérité"
+    },
+    {
+      "index": 4,
+      "alt": "Available Light"
+    },
+    {
+      "index": 5,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 6,
+      "alt": "Documentary"
+    }
+  ]
+}

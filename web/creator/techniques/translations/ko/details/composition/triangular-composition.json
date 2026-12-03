@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/triangular-composition",
+  "sourceHtmlSha256": "6fe6b95eff08768968202450dd0392b37832b761912d2dfe8cd1445ea54219c2",
+  "description": "삼각 구도는 피사체나 시각적 덩어리를 세 꼭짓점의 삼각형으로 배치한다. 정점은 보통 권력, 관찰자 또는 욕망의 대상을, 밑변은 지지·위협 또는 화면 속 청중을 나타낸다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "두 사람과 책상, 가족과 문 또는 세 사람과 총의 삼각형은 누가 구도의 정점인지 보여 준다. 르네상스의 인물 배치에서 이어진 방식이다."
+        },
+        {
+          "index": 1,
+          "text": "카메라는 제단 구도를 물려받았다. 평평한 두 사람의 축이나 위계 없는 군중에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "두 사람과 화분을 억지로 삼각형으로 만드는 것은 가짜 권력 구도다. 아이, 시신이나 서류 가방처럼 낮은 정점도 화면을 지배할 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "높이가 자동으로 서열은 아니다. 삼각형 안의 위치가 중요하다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "세 덩어리를 뚜렷한 꼭짓점으로 배치한다. 보통 27~40mm의 넓은 렌즈나 멀리서 긴 렌즈를 사용해 세 실루엣이 모두 읽히게 한다."
+        },
+        {
+          "index": 1,
+          "text": "필요한 지점이 선명하도록 심도를 확보한다. Three-Shot은 화면 크기다."
+        },
+        {
+          "index": 2,
+          "text": "삼각형은 그 안의 기하다. [Subject]를 정점에 두고 세 덩어리가 화면을 고정하는 배치를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "두 부하와 보스, 비밀이 있는 가족사진 또는 협상 테이블처럼 집단에 위계가 있을 때 사용한다. 역할 없는 가구를 세 번째 점으로 억지로 만들지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Three-Shot은 세 몸을 담으며 일렬일 수도 있다. 삼각 구도는 꼭짓점 하나가 문이나 조명이어도 피라미드를 만든다."
+        },
+        {
+          "index": 1,
+          "text": "Visual Weight는 어느 꼭짓점이 시선을 차지하는지 결정한다. Centered Composition은 정점을 축 위에 둘 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "Tableau는 삼각형을 시간 속에 고정한다. Symmetry는 삼각형을 격식 있는 좌우 관계로 나눌 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "Three-Shot\n세 사람 사이의 관계가 중요하다."
+        },
+        {
+          "index": 4,
+          "text": "Visual Weight\n이야기에서 중요한 곳에 시선이 도착해야 한다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Three-Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Visual Weight"
+        },
+        {
+          "index": 2,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Godfather는 누가 앉고 서고 문에서 기다리는지로 권력의 피라미드를 만든다. 중앙 정점과 양쪽 집단의 최후의 만찬 구도가 그 선조다."
+        },
+        {
+          "index": 1,
+          "text": "특정 그림보다 서열의 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "일렬의 평평한 Three-Shot이 될 수 있다. 세 머리가 같은 높이에 있고 피라미드가 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "한 인물은 앉히고 다른 인물은 세우며 세 번째에는 문이나 의자를 주어 삼각형을 만든다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Triangular Composition이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "피사체나 덩어리가 세 꼭짓점의 삼각형을 만드는 구도입니다. 정점은 보통 권력, 욕망 또는 판단 대상을, 밑변은 지지나 위협을 나타냅니다."
+        },
+        {
+          "index": 2,
+          "text": "Triangular Composition과 Three-Shot의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Three-Shot은 세 사람을 담는 구도로 일렬일 수도 있습니다. 삼각 구도는 기하 형태이며 한 꼭짓점이 물건이나 문일 수도 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Triangular Composition은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "가족, 재판, 거래 또는 심문처럼 집단에 위계나 숨은 세 번째 요소가 있을 때 사용합니다. 역할 없는 가구를 억지 세 번째 점으로 만들지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Triangular Composition을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]를 정점에 두고 다른 두 덩어리를 지정하세요. 높이가 위계를 만든다면 누가 서고 앉는지도 밝힙니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Triangular Composition example"
+    },
+    {
+      "index": 1,
+      "alt": "Three-Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Visual Weight"
+    },
+    {
+      "index": 3,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 4,
+      "alt": "Triangular Composition"
+    }
+  ]
+}

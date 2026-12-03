@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/gobo-lighting",
+  "sourceHtmlSha256": "62bb7ccc2bbeb4f05951854297c51bad716568a3bf8814b353072da3431c5aec",
+  "description": "고보 조명은 빛의 경로에 무늬판이나 물체를 두어 얼굴, 몸과 벽에 그래픽적인 그림자를 투사한다. 방의 구조가 인물 위에 새겨지는 효과다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "베네치안 블라인드, 창살, 설계된 나뭇가지, 팬 또는 격자의 그림자를 인물이 입은 듯 보인다. 누아르와 정치적 실내에서는 말을 하기 전부터 인물이 감옥에 있는 듯하다."
+        },
+        {
+          "index": 1,
+          "text": "눈에 띄지 않는 자연스러움이나 설계된 무늬처럼 보이지 않아야 하는 무작위 잎사귀에는 적합하지 않다. 불규칙한 나뭇잎 무늬는 Dappled Light가 적합하다."
+        },
+        {
+          "index": 2,
+          "text": "고보의 무늬가 읽히려면 충분히 강한 성질의 빛이 필요하다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "작고 강한 광원을 블라인드, 잘라 만든 쿠콜로리스 또는 조명 안의 금속 고보에 통과시킨다. 무늬와 피사체 사이의 거리가 그림자의 선명도를 결정한다."
+        },
+        {
+          "index": 1,
+          "text": "주광 방향은 광원이 있는 쪽이며 흔히 높고 축에서 벗어난다. 흰 달빛색이나 강한 텅스텐을 자주 쓴다."
+        },
+        {
+          "index": 2,
+          "text": "무늬가 흐려지지 않도록 새는 빛을 차단한다. [Subject]의 얼굴과 벽에 블라인드, 창살 또는 나뭇가지의 그래픽 그림자를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "거짓말쟁이 얼굴의 블라인드나 죄수의 창살처럼 방이 인물 위에 의미를 새겨야 할 때 사용한다. 모든 클로즈업의 기본 질감으로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dappled Light는 불규칙하고 자연스럽다. Hard Light는 고보가 필요한 빛의 성질이다."
+        },
+        {
+          "index": 1,
+          "text": "블라인드를 통과한 Window Light는 자연스러운 근거가 있는 고보다. Split Lighting은 무늬 없는 얼굴 반쪽 분할이다."
+        },
+        {
+          "index": 2,
+          "text": "Film Noir는 이 도구를 자주 사용하는 장르 표현이다."
+        },
+        {
+          "index": 3,
+          "text": "Hard Light\n거친 질감, 한낮의 태양 또는 심문."
+        },
+        {
+          "index": 4,
+          "text": "Dappled Light\n자연의 불규칙한 빛과 그림자."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 1,
+          "alt": "Dappled Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Conformist는 건축물의 판자와 그래픽 그림자를 얼굴과 벽에 투사한다. 고전 누아르는 블라인드와 창살을 감옥처럼 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "무작위 잎사귀가 아닌 의도적으로 배치된 무늬다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "불규칙한 잎사귀나 판자 그림자를 지우는 부드러운 빛이 될 수 있다. 흐린 얼룩이거나 무늬가 전혀 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "광원을 강하게 만들고 실제 판자나 쿠콜로리스를 빛의 경로에 둔다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Gobo Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "빛의 경로에 무늬판이나 물체를 두어 피사체와 세트에 그래픽 그림자를 만드는 조명입니다. 블라인드와 창살이 흔한 예입니다."
+        },
+        {
+          "index": 2,
+          "text": "Gobo Lighting과 Dappled Light의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "고보는 쿠콜로리스, 블라인드나 창살처럼 설계된 가림물입니다. Dappled는 보통 나뭇잎이나 물에서 생기는 불규칙한 무늬입니다."
+        },
+        {
+          "index": 4,
+          "text": "Gobo Lighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "건축물의 블라인드, 창살이나 격자가 얼굴에 의미를 새겨야 할 때 사용합니다. 연출되지 않은 자연스러움에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Gobo Lighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "강한 빛 앞의 블라인드, 창살 또는 쿠콜로리스와 얼굴·벽의 그래픽 그림자를 지정하세요. 무늬가 선명할 만큼 광원을 강하게 유지합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Gobo Lighting example"
+    },
+    {
+      "index": 1,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 2,
+      "alt": "Dappled Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Gobo Lighting"
+    }
+  ]
+}

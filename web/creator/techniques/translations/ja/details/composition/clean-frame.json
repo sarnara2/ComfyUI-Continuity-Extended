@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/clean-frame",
+  "sourceHtmlSha256": "d72a8175e120eccf27d59afa63774ceb0d5124aea992cd3add5b464093187e60",
+  "description": "画面の四辺から偶然の物を除き、ぼかしではなく整然とした配置で被写体を際立たせます。実際の街でもスタジオのポスターのような明瞭さを作れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "余計なものを除きます。画面内に残した人物や物が空間を支配します。"
+        },
+        {
+          "index": 1,
+          "text": "夜の運転手、無地背景の瓶、片付いたホールのダンサー。画面の端が視線を邪魔しません。盗み見や混雑した記録映像には不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "物語上の点検のために片付けたのでなければ、不自然な清潔さになることがあります。整っていることは空であることと違います。"
+        },
+        {
+          "index": 3,
+          "text": "作り込んだセットでも、ランプや植物、肩が四辺を横切らなければ整った画面です。Negative Spaceは余白そのものを重視します。"
+        },
+        {
+          "index": 4,
+          "text": "Clean Frameは配置の規律を重視します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手前を片付け、モニターで四辺すべてを確認します。"
+        },
+        {
+          "index": 1,
+          "text": "長いレンズだけでなく遮光板や美術も使います。広角でも縁を整えれば、部屋全体を設計した強い構図になります。"
+        },
+        {
+          "index": 2,
+          "text": "空の壁も明瞭に見せたい場合は絞ります。プロンプト: Clean frame of [Subject], edges empty, no accidental objects, studio-poster clarity, isolation by tidiness."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "商品、儀式、ポスター風の肖像、支配的な人物に使います。盗み見のように見せたい画面は整えすぎません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frameは画面の縁を物で占める反対の手法です。"
+        },
+        {
+          "index": 1,
+          "text": "Negative Spaceは余白を意味のある塊にします。Clean Frameは周囲が整っていればセット内に物が多くても成立します。Centered Compositionも整った縁と相性が良い手法です。"
+        },
+        {
+          "index": 2,
+          "text": "Voidは世界を消します。Clean Frameは世界を残し、整理します。"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space\n孤独を表す余白。"
+        },
+        {
+          "index": 4,
+          "text": "Centered Composition\n支配、儀式、コメディ、運命を表す。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 2,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Driveは夜の人物や車をポスターのように整理し、偶然の物を端に入れません。商品映像では卓上を片付け、対象を際立たせます。"
+        },
+        {
+          "index": 1,
+          "text": "基本は制御です。その秩序を崩す傷も意図して配置します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雑然とした街をポスター風と呼ぶことや、照明を消しただけのVoidと混同することがよくあります。端の肩や植物、場所が分からない黒い画面が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "縁を整理するか、遮られた縁を意図したDirty Frameとして撮ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のClean Frameとは？"
+        },
+        {
+          "index": 1,
+          "text": "画面の縁に偶然の物がなく、すべてが選ばれた構図です。整然とした配置で被写体を際立たせます。"
+        },
+        {
+          "index": 2,
+          "text": "Negative Spaceとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Negative Spaceは大きな余白が物語に働く構図です。Clean Frameは画面の縁の整理が中心で、内部に物が多くても成立します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "支配、商品、儀式、ポスター風の孤立を表す場面に。盗み見や混雑した記録映像は整えすぎません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "遮る物を禁止します。例: Clean frame of [Subject], edges empty, no accidental objects, studio-poster clarity, isolation by tidiness. 画面端に前景物や植物を置かないことも指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "整理された画面の例"
+    },
+    {
+      "index": 1,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 3,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Clean Frame"
+    }
+  ]
+}

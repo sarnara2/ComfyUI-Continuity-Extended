@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/aerial-pullback",
+  "sourceHtmlSha256": "c52ca15d3425b28c2ba539193a77a6a485cc16370d429a86cca1df3c283675d6",
+  "description": "Aerial Pullback 从高空上升并后退，直到人物或建筑成为风景中的小点，将场景从人物交给地理空间。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "结束一个章节，让地理空间占主导。"
+        },
+        {
+          "index": 1,
+          "text": "人物需保持足够长时间可追踪以证明连续性，随后土地、城市或军队占满画面；时机决定释放感或消失感。"
+        },
+        {
+          "index": 2,
+          "text": "场景仍需要脸部的开头，或几十英尺摇臂已经足够时不适合；未离开人物尺度只是 Crane。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用直升机、高空无人机或虚拟摄影机沿上升后退路径移动，尺度变化时保持可辨参照。"
+        },
+        {
+          "index": 1,
+          "text": "水平线可保持稳定。提示词：aerial pullback, camera rising and receding until the figure is a speck in geography, helicopter or high drone grammar."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合以地理空间结束章节，例如山脊骑手变成沙漠中的小点。"
+        },
+        {
+          "index": 1,
+          "text": "终点仍是同一人物的中全景时不必后拉。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Up 从地面摇臂的人物高度开始，可能只揭示广场；Extreme Long Shot 可是静止终点画面。"
+        },
+        {
+          "index": 1,
+          "text": "Aerial Push In 是从地图到人物的反向路径；Aerial Pullback 结合高度与后退，直到土地占据画面。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Up\n结束场景或揭示城市。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Long Shot\n尺度本身就是情绪。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Up"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《阿拉伯的劳伦斯》让沙漠尺度定义并吞没人物；《指环王》以高空后拉使队伍成为山脉和平原中的小点。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴把场景交给土地的语法，不必复制山峰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Crane Up 或直接切到大远景：升高只有短臂尺度，或尺度突然跳变。"
+        },
+        {
+          "index": 1,
+          "text": "连续上升后退，人物可追踪，最后由土地占据画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Aerial Pullback 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "高空摄影机上升并后退，直到人物或建筑在风景中变小，将场景交给地理空间。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback 与 Crane Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crane Up 使用地面摇臂，常止于街区或广场；Aerial Pullback 到直升机或高空无人机高度。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Aerial Pullback？"
+        },
+        {
+          "index": 5,
+          "text": "需要以土地、军队或城市而非人物面部结束章节时；不要作为装饰性无人机悬停。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Aerial Pullback 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 camera rises and pulls back from [Subject] until landscape dominates, helicopter or high drone, figure remains trackable, then becomes a speck。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Aerial Pullback 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Up"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 8,
+      "alt": "Aerial Pullback"
+    }
+  ]
+}

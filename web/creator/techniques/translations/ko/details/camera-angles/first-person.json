@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/first-person",
+  "sourceHtmlSha256": "82ce8b989873e782d2e184331d4d8affef6569f21ab69d038b912250644025e4",
+  "description": "퍼스트 퍼슨은 손, 호흡, 도구와 이동이 화면에 들어오는 인물의 신체적 시점으로 카메라를 사용한다. 단 한 번의 광학적 삽입 화면이 아닌 지속적인 몸의 경험이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "관객이 일정 시간 인물이 된다. Lady in the Lake는 이 방식으로 탐정 이야기를 전하려 한다."
+        },
+        {
+          "index": 1,
+          "text": "Hardcore Henry는 액션하는 몸으로, Enter the Void는 방을 지나는 의식의 경로로 이를 사용한다."
+        },
+        {
+          "index": 2,
+          "text": "손, 운전대, 총이나 가장자리에서 여는 문은 보이지 않는 관찰자가 아닌 사람이 보고 있다는 단서다. POV는 관찰자 몸 없이 보이는 것을 한 번 보여 줄 수도 있다."
+        },
+        {
+          "index": 3,
+          "text": "First-Person은 관찰자의 몸을 계속 느끼게 한다. Object POV는 카메라를 소품에 연결한다."
+        },
+        {
+          "index": 4,
+          "text": "SnorriCam은 가슴에서 얼굴을 바라보므로 반대 방식이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라를 인물의 머리나 가슴 위쪽에 연결하고 사람의 화각을 사용한다. 보통 구면 렌즈 약 24~35mm이며 이야기 속 장치가 아니라면 작은 액션캠처럼 만들지 않는다. 손, 화면 끝의 어깨나 도구가 들어올 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "호흡과 걸음에 따른 움직임은 실제 몸에 맞는 정도만 추가한다. 거울에 비치는 경우를 제외하고 관찰자의 얼굴을 보여 주지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]가 보는 1인칭 카메라, 화면에 들어오는 손과 호흡, 카메라를 소유한 몸을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "관객이 잠깐 보는 것에 그치지 않고 일정한 행동이나 지각 동안 인물의 몸을 경험해야 할 때 사용한다. 예를 들어 젖은 고가도로를 달리며 장갑 낀 손이 난간을 잡고 차가운 숨이 나오되 얼굴은 보이지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "두 사람의 대화 화면에는 듣는 사람을 놓칠 수 있으므로 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Point of View는 보이는 세계의 광학적 단면으로, 흔히 시선 뒤에 삽입되며 관찰자의 몸을 보여 주지 않는다. Object POV는 공, 총알, 전화기 또는 차량의 시점이다."
+        },
+        {
+          "index": 1,
+          "text": "Over-the-Shoulder Coverage는 보이는 인물 뒤에 관객을 둔다. Fourth Wall은 인물이 관객을 바라본다."
+        },
+        {
+          "index": 2,
+          "text": "SnorriCam은 카메라를 몸통에 고정해 얼굴을 바라보고 주변 세계가 지나가게 한다."
+        },
+        {
+          "index": 3,
+          "text": "Point of View\n관객이 인물의 시선을 경험하게 한다."
+        },
+        {
+          "index": 4,
+          "text": "SnorriCam\n벗어날 수 없는 몸 안에 관객을 가둔다."
+        },
+        {
+          "index": 5,
+          "text": "Object POV\n소품이 눈을 가진다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Point of View"
+        },
+        {
+          "index": 2,
+          "alt": "SnorriCam"
+        },
+        {
+          "index": 4,
+          "alt": "Object POV"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hardcore Henry는 손, 무기와 충격으로 몸을 렌즈에 담는다. Enter the Void는 몸이 사라진 뒤에도 움직이는 1인칭 경로로 의식을 따라간다."
+        },
+        {
+          "index": 1,
+          "text": "Lady in the Lake 1947은 다른 인물들이 렌즈를 Marlowe로 대하며 장시간 1인칭 탐정 이야기를 시도한다. 신체적 경험의 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "손이 없는 깨끗한 POV나 배우 뒤를 따르는 Follow Shot으로 잘못 표현될 수 있다. 뒷머리가 보이거나 몸이 없는 정지 화면인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "손이나 도구를 화면에 넣고 걷거나 고개를 돌리듯 움직이며 관찰자의 얼굴은 보이지 않게 한다. 자동차 보닛에 카메라가 고정되고 차체가 보인다면 Object POV다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 First-Person 카메라란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "관객이 인물처럼 보고 손, 호흡 또는 도구를 화면에 담아 카메라를 인물의 몸으로 사용하는 방식입니다. 한 번의 시선보다 지속적인 신체 경험입니다."
+        },
+        {
+          "index": 2,
+          "text": "First-Person과 POV의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "POV는 종종 관찰자의 몸이 없는 한 번의 시선 삽입 화면입니다. First-Person은 손, 이동과 호흡으로 시간이 흐르는 동안 몸의 존재를 유지합니다."
+        },
+        {
+          "index": 4,
+          "text": "First-Person은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "관객이 행동이나 지각의 일정 구간 동안 인물의 몸을 경험해야 할 때 사용합니다. 일반적인 대화의 교차 화면에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 First-Person을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]가 보는 1인칭 카메라, 화면에 들어오는 손과 호흡을 지정하세요. 영상에서는 인물처럼 움직이고 가장자리에 도구가 보이며 관찰자의 얼굴은 보이지 않게 합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 First-Person 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Point of View"
+    },
+    {
+      "index": 5,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 7,
+      "alt": "Object POV"
+    },
+    {
+      "index": 9,
+      "alt": "First-Person"
+    }
+  ]
+}

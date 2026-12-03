@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/gesture",
+  "sourceHtmlSha256": "1eb1c9d233f8889c7420050bda2780d574e72c3101d44083ef6a3014dc65b3c9",
+  "description": "Gesture 围绕独立的表达性身体动作选择景别和时长，例如手、一瞥或重心移动；情节在动作中而非静止物件。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "场景有时不在脸或道具，而在差一点触碰、手套收紧或没有落点的目光；小动作就是节拍。"
+        },
+        {
+          "index": 1,
+          "text": "动作有开始、顶点和落定；钥匙或信件本身是事实而非身体动作时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "广 Master 中手指容易淹没；应靠近到动作可辨并让其完成。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "为运动部位构图：手可用近裁而不变成商品镜头，目光可在眼部特写中。"
+        },
+        {
+          "index": 1,
+          "text": "保留手腕或肩膀等身体连接，使动作有来源；用光分离手指与背景。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Gesture close on [Subject], the meaning in a hand, a glance, a weight shift, coverage of the small action."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "情节在手指中时使用，如走廊中差点触碰、手套或几乎举起的杯子；不要拍太远或冻结成物件 Insert。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Insert Shot 通常把物件当作事实；Close-Up 是景别，可容纳动作或静脸。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Up 可将指尖当纹理而非动作；Gesture 的主体是表达性运动。"
+        },
+        {
+          "index": 2,
+          "text": "什么都不动时可能需要 Insert。"
+        },
+        {
+          "index": 3,
+          "text": "Insert Shot\n指向之后重要的物件。"
+        },
+        {
+          "index": 4,
+          "text": "Close-Up\n读取微表情，适合重要对白。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Insert Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《花样年华》更多通过手、目光与缓慢重心变化表现克制爱情；《亡命驾驶》让手套、方向盘和微小身体决定承载威胁。"
+        },
+        {
+          "index": 1,
+          "text": "小动作就是台词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是静物 Insert 或没有动作的面部特写；静止商品英雄镜头或远景中的模糊手是信号。"
+        },
+        {
+          "index": 1,
+          "text": "按运动部位选择景别，让动作完成。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Gesture 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "为手、一瞥或重心变化等独立身体动作选景别和时长，让行动本身承载意义。"
+        },
+        {
+          "index": 2,
+          "text": "Gesture 与 Insert Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Insert 常展示可读的故事物件；Gesture 展示身体如何行动。掌心钥匙可为 Insert，握紧前的犹豫则是 Gesture。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Gesture？"
+        },
+        {
+          "index": 5,
+          "text": "广景无法证明的小身体动作是重点时；静止商品或埋在 Master 中的动作不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Gesture 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Gesture close on [Subject]. 指定手、目光或重心变化；视频描述一个动作及落定，除非技法要求移动，否则固定摄影机。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Gesture 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Insert Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 6,
+      "alt": "Gesture"
+    }
+  ]
+}

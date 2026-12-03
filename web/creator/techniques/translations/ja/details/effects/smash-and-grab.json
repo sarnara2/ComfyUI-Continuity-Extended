@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/smash-and-grab",
+  "sourceHtmlSha256": "b09f723f6a853a62f50961b4ce1ae70865ddbd5ce84853c2bd6d666612a3d24c",
+  "description": "ガラスの破壊、奪取、手持ちカメラの混乱で、犯罪の現場に近すぎ、遅すぎる視点を作る表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ガラスが割れ、手はすでに去り始めています。"
+        },
+        {
+          "index": 1,
+          "text": "フラッシュや街灯が破片を照らします。強盗、パパラッチ、パニックなど最悪の瞬間に参加する場合に使います。"
+        },
+        {
+          "index": 2,
+          "text": "軸を明確に示す計画的な戦闘や、静かなインタビューの手持ち撮影には不向きです。編集だけの衝撃はCrash Cutです。"
+        },
+        {
+          "index": 3,
+          "text": "静かな部屋に撮影者がいるだけならHandheldです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手持ちの短いレンズを現場に置き、ガラスの破片がレンズへ飛ぶ前景を作ります。一度衝撃を見せて逃げます。"
+        },
+        {
+          "index": 1,
+          "text": "動きのにじみは許されますが、美しい中央配置は避けます。"
+        },
+        {
+          "index": 2,
+          "text": "フラッシュや灯りで破片を止め、奪う物か割れた窓を画面に保ちます。"
+        },
+        {
+          "index": 3,
+          "text": "ガラス、衝撃、奪取、手持ちの混乱、逃走を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "物語がすでに進み、奪取の瞬間に参加する場合に。位置関係を明確に示す武術の戦いには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Handheldは静かな場面でも撮影者の身体を感じさせます。Smash-and-Grabは衝撃、破片、奪取、逃走です。"
+        },
+        {
+          "index": 1,
+          "text": "Crash Cutは編集上の衝撃で、こちらは撮影時の衝撃です。"
+        },
+        {
+          "index": 2,
+          "text": "Handheld\n緊急性、記録性、落ち着かない意識。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Cut\n次の映像で衝撃を与える。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Handheld"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Uncut Gemsは近すぎ、遅すぎる視点と光で緊張を作ります。The Townはガラスと奪取を実際の動作として描きます。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず奪取の文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ポーズしたアクション写真や穏やかなHandheldとは異なります。広い店、中央の人物、レンズへ飛ばないガラスは違います。"
+        },
+        {
+          "index": 1,
+          "text": "遮られた縁、レンズ近くの破片、すでに離れる手を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSmash and Grabとは？"
+        },
+        {
+          "index": 1,
+          "text": "ガラス、衝撃、奪取、手持ちの混乱で、犯罪の中の瞬間を盗むように見せる撮影です。"
+        },
+        {
+          "index": 2,
+          "text": "Handheldとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Handheldは静かな場面も撮れます。Smash and Grabは衝撃、破片、奪取、逃走を中心にします。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "強盗、パニック、パパラッチなど最悪の瞬間に参加する場合に。明確な戦闘や静かなインタビューには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Smash-and-grab energy on [Subject], glass, impact, snatch, handheld chaos. レンズへ飛ぶ破片と奪う物を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "強奪の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Handheld"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Smash and Grab"
+    }
+  ]
+}

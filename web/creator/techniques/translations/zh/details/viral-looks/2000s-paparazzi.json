@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/2000s-paparazzi",
+  "sourceHtmlSha256": "52cb4163c6ba4e9b6791ab6e46cd35f5465d30caa19b330feab9bc5a2cd2b5a6",
+  "description": "2000s Paparazzi 模拟便携数码相机机顶闪光：偏绿白平衡、硬墙影、人行道眩光及尚未摆姿势的脸。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合丑闻、青春或被注意力追逐的人：夜晚的夜店围绳、人行道和车门，可保留运动拖影。"
+        },
+        {
+          "index": 1,
+          "text": "不使用美容光；Superstar 是经允许的近亲。"
+        },
+        {
+          "index": 2,
+          "text": "Magazine 是刊登页面，此处是被保留的偶然瞬间。"
+        },
+        {
+          "index": 3,
+          "text": "皇室肖像、美容封面或计划好的时尚主光不适合；没有红眼和墙影则更接近 Glam。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "胸部至眼平高度，28 至 50mm，仿佛人群中的便携相机；使用直接机顶闪光、硬墙影、数码伪影和人行道或夜店围绳。"
+        },
+        {
+          "index": 1,
+          "text": "不要美容照明，也不要杂志刊头。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：2000s paparazzi of [Subject], on-camera flash, compact digital, sidewalk fame, a decade of glare."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合被追逐的离场、丑闻或处于关注下的青春；正式封面和美容碟灯不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Superstar 是经允许的封面照明；Flash Cut 是剪辑中的白帧。"
+        },
+        {
+          "index": 1,
+          "text": "2000s Paparazzi 强调便携数码、机顶闪光和未摆姿势的脸；Glam 是相反的精致照明。"
+        },
+        {
+          "index": 2,
+          "text": "Superstar\n人物已在画面中成名。"
+        },
+        {
+          "index": 3,
+          "text": "Flash Cut\n持续三帧的念头。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Superstar"
+        },
+        {
+          "index": 2,
+          "alt": "Flash Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《珠光宝气》表现人行道名望与粗粝闪光；《狗仔队》（2004）将便携闪光当作武器。"
+        },
+        {
+          "index": 1,
+          "text": "大量夜店出口照片体现这一语法，画面应显得偶然。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "柔和闪光仍像时尚摄影，或滑向 Superstar；缺少硬墙影和便携数码伪影是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "使用直接机顶闪光、偶然感和尚未准备好的脸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 2000s Paparazzi 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "便携数码机顶闪光、人行道眩光和未准备好的脸组成的偷拍照明外观，重点是灯和传感器。"
+        },
+        {
+          "index": 2,
+          "text": "2000s Paparazzi 与 Superstar 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Superstar 是经允许的美容照明；Paparazzi 是被抢拍的频闪，人物不应看起来已经准备好。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 2000s Paparazzi？"
+        },
+        {
+          "index": 5,
+          "text": "丑闻、被追逐的离场或青春受关注时；皇室肖像和美容封面不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 2000s Paparazzi 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定便携闪光与人行道，再写 2000s paparazzi of [Subject], on-camera flash, compact digital, sidewalk fame, a decade of glare；保留墙影，禁止美容照明。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "2000s Paparazzi 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Superstar"
+    },
+    {
+      "index": 5,
+      "alt": "Flash Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "2000s Paparazzi"
+    }
+  ]
+}

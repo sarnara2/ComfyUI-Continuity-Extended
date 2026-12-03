@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/frozen-in-motion",
+  "sourceHtmlSha256": "41b5f51387c17b57fa2c723465aaab55e917be0d3d3d7445d754b129a5c579c3",
+  "description": "環境や周囲の人々の大半を停止させ、選んだ人物、カメラ、または両方だけを動かす効果です。誰が動けるかという規則が中心です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "超人的な知覚や止まった広場を歩く感覚を見せます。人物が止まった街を走ったり、一人だけが台所で動いたりします。"
+        },
+        {
+          "index": 1,
+          "text": "髪、天候、影、緩い物も同じ停止規則に従う必要があります。"
+        },
+        {
+          "index": 2,
+          "text": "画像全体を止めるFreeze Frame、停止した瞬間を周回するBullet Time、群衆が速く人物が静止するTimelapse Humanとは異なります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "周囲の人、水、破片を止め、被写体やカメラのどちらが動けるか決めます。単純な場面は停止した人と支え、複雑な場面はVFXや3Dを使います。"
+        },
+        {
+          "index": 1,
+          "text": "プロンプト: Frozen-in-motion of [Subject], the world stopped mid-gesture, particles hanging, [Subject] or the camera still allowed to move."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人が止まった街や台所を動き、周囲の人や鳥が停止する場合に。画面全体の静止や速い群衆にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Freeze Frameはカメラと世界を止め、Bullet Timeはほぼ停止した出来事の周囲を回ります。"
+        },
+        {
+          "index": 1,
+          "text": "Timelapse Humanは群衆が速く人物が静止し、Slow Motionは全員が遅く進みます。"
+        },
+        {
+          "index": 2,
+          "text": "動ける対象を明確にします。"
+        },
+        {
+          "index": 3,
+          "text": "Bullet Time\n一瞬を空間として見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Freeze Frame\n終わり、冗談、証拠。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bullet Time"
+        },
+        {
+          "index": 2,
+          "alt": "Freeze Frame"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "X-Men: Days of Future PastはQuicksilverだけが動く台所を見せます。The Worst Person in the Worldは他の人が止まった街をJulieが走ります。"
+        },
+        {
+          "index": 1,
+          "text": "The Matrixの屋上は周回するBullet Timeです。"
+        },
+        {
+          "index": 2,
+          "text": "X-Men: Days of Future Past 2014\n台所でQuicksilverの主観的な瞬間を広げる。"
+        },
+        {
+          "index": 3,
+          "text": "The Worst Person in the World 2021\n止まった街の中をJulieが走る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "X-Men: Days of Future Past 2014"
+        },
+        {
+          "index": 1,
+          "alt": "The Worst Person in the World 2021"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Freeze Frame、Bullet Time、Timelapse Humanとは異なります。画面全体の静止、彫像の周回、速い群衆は違います。"
+        },
+        {
+          "index": 1,
+          "text": "停止の規則を決め、周囲を止め、選んだ人物かカメラだけを動かします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFrozen in Motionとは？"
+        },
+        {
+          "index": 1,
+          "text": "世界の大半を停止しながら、選んだ人物やカメラだけを動かす効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Bullet Timeとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Bullet Timeはほぼ停止した出来事の周囲をカメラが回り、Frozen in Motionは人物が止まった世界の中で動けます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "一人の経験を世界の時間から分け、止まった街を走るなどの場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "停止した環境、止まった粒子、動ける人物やカメラを明記し、画面全体の静止や速い群衆を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "停止した世界の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Bullet Time"
+    },
+    {
+      "index": 5,
+      "alt": "Freeze Frame"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "X-Men: Days of Future Past 2014"
+    },
+    {
+      "index": 10,
+      "alt": "The Worst Person in the World 2021"
+    },
+    {
+      "index": 11,
+      "alt": "Frozen in Motion"
+    }
+  ]
+}

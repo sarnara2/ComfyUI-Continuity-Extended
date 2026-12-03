@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/chromatic-aberration",
+  "sourceHtmlSha256": "69b8802a9d445eac0608395c1009dbe6f60b92a09ffbfa92080edadce71b62c0",
+  "description": "Chromatic Aberration 是不同波长在不同距离或倍率成像造成的色边。横向色差让高反差边缘出现红青等色边，越靠画面边缘越明显；纵向色差使焦平面前后的模糊呈不同颜色。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "廉价、广角或复古镜头无法把所有颜色落在同一平面，树枝、肩膀或霓虹招牌长出红色或青色边。"
+        },
+        {
+          "index": 1,
+          "text": "镜头可以是有意不完美，也可以只是老旧；适合低保真夜景、光学而非调色式梦境或全开光圈广角。"
+        },
+        {
+          "index": 2,
+          "text": "色边应绑定高反差边缘，角落更强；全画面 RGB 分离是通道偏移，不是色差。"
+        },
+        {
+          "index": 3,
+          "text": "整张图像变成三层相同画面是数字处理，不是 CA。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用广角、全开光圈、简单或复古设计；横向色差随离中心距离增大。"
+        },
+        {
+          "index": 1,
+          "text": "纵向色差会使散景染色，如前方品红、后方绿色，或相反；模拟时只给高反差边缘加色边，不要移动整个通道。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：red-cyan fringing at high-contrast edges, stronger at the frame edge, cheap or vintage glass."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如夜间高架桥上，雨衣对着霓虹，最亮招牌边缘与人物轮廓有红青色边；不要把整个人物做 RGB 通道分离。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lens Flare 是散射与鬼影，不是边缘色差；Fisheye 是极端桶形畸变。"
+        },
+        {
+          "index": 1,
+          "text": "Fisheye 可带色差，但它本身是几何；Vintage Cine Glass 常同时包含色差、雾感和暗角。"
+        },
+        {
+          "index": 2,
+          "text": "Distortions 是空间扭曲；CA 是可叠加于其上或独立存在的颜色对焦误差。"
+        },
+        {
+          "index": 3,
+          "text": "Fisheye\n让心智扭曲，或让空间呈穹顶。"
+        },
+        {
+          "index": 4,
+          "text": "Vintage Cine Glass\n以记忆、年代或美感优先于分辨率。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fisheye"
+        },
+        {
+          "index": 2,
+          "alt": "Vintage Cine Glass"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《春假》让廉价色边和模拟误差出现在派对灯光上；音乐视频常把横向色差推成全开光圈夜景风格。"
+        },
+        {
+          "index": 1,
+          "text": "《遁入虚无》将光学误差作为主观夜景；借鉴手法，不当模板。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 RGB 分离、Lens Flare 或鱼眼拉伸：整个人变成三种颜色副本，或只有彩虹条纹而没有边缘色差。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：色彩限制在高反差边缘、远离中心更强、核心图像保持对齐。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Chromatic Aberration 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "不同波长未共享焦点或倍率造成的色边；横向色差污染边缘，纵向色差使焦平面前后模糊染色。"
+        },
+        {
+          "index": 2,
+          "text": "Chromatic Aberration 与 Lens Flare 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Flare 是杂散光形成鬼影或光幕；色差是聚焦误差使不同颜色出现在高反差边缘，一个是散射，另一个是色散。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Chromatic Aberration？"
+        },
+        {
+          "index": 5,
+          "text": "镜头应显得不完美时，如复古镜头、广角夜景或稍不可信的画面；不要全画面通道分离。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Chromatic Aberration 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求高反差边缘有红青或指定颜色色边、角落更强，来自廉价或复古镜头；禁止整个图像 RGB 偏移。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Chromatic Aberration 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Fisheye"
+    },
+    {
+      "index": 3,
+      "alt": "Vintage Cine Glass"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Chromatic Aberration"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/cutaway",
+  "sourceHtmlSha256": "98bf5b24d4ec71f09b0ce4d22a29687ab06b7560f95f4c100ad7501df5482d1d",
+  "description": "Cutaway 暂时离开主要动作，转向相关细节、观察者或同一世界的其他部分，用于环境、反应、压缩时间或修复连续性。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cutaway 是短暂离开：钟、水壶、街道或门口听者；价值在增加的关系，而非仅掩盖剪接。"
+        },
+        {
+          "index": 1,
+          "text": "它可建立期待、让房间评论或暗示时间流逝；演员手中的情节物件应使用 Insert。"
+        },
+        {
+          "index": 2,
+          "text": "返回主要动作时不能重启原本应继续的手势，必须检查时间逻辑。"
+        },
+        {
+          "index": 3,
+          "text": "它可以释放压力，但不可能同时存在的新视角会欺骗空间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择此刻合理存在的细节，匹配环境光，并在剪辑中考虑房间声音。"
+        },
+        {
+          "index": 1,
+          "text": "返回时进入动作的较晚阶段，而非握手的同一帧。提示词：Cutaway from [Subject] to a related detail in the same world, a pressure-release or information beat that is not an insert on the actor."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "遮盖剪接、展示钟或让房间评论时使用，如争论中的颤动水壶；不要切到暗示错误时间的新地理，也不要把手中物件称作 Cutaway。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Insert Shot 留在动作内展示情节物件；Reaction Shot 是人的反应，Cutaway 可是听者也可不是人。"
+        },
+        {
+          "index": 1,
+          "text": "Cut-In 对 Master 已有物件切近，通常同空间同轴，不离开该时刻；Cutaway 则离开。"
+        },
+        {
+          "index": 2,
+          "text": "Insert Shot\n指向之后重要的物件。"
+        },
+        {
+          "index": 3,
+          "text": "Reaction Shot\n重要动作是观看。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Insert Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Reaction Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《热血警探》以 Cutaway 制造笑点并连接剪辑；《窃听大阴谋》让听者周围世界参与评论。"
+        },
+        {
+          "index": 1,
+          "text": "《黑暗中的舞者》用远近视图包围车内对话；《侏罗纪公园》以环境细节和观察者强调威胁逼近。"
+        },
+        {
+          "index": 2,
+          "text": "离开、增加关系、诚实返回。"
+        },
+        {
+          "index": 3,
+          "text": "《黑暗中的舞者》（2000）\n远近视图包围比尔车内对话。"
+        },
+        {
+          "index": 4,
+          "text": "《侏罗纪公园》（1993）\n环境细节和观察者强调威胁逼近。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是动作内 Insert 或随机漂亮细节：将英雄手中的信称 Cutaway，或返回时动作倒退。"
+        },
+        {
+          "index": 1,
+          "text": "离开主要时刻，选择此刻合理的内容，并注意返回时的时间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cutaway 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "离开主要动作的镜头，用于环境、反应、时间压缩或连续性修复，可拍钟、街道、观察者或房间。"
+        },
+        {
+          "index": 2,
+          "text": "Cutaway 与 Insert Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Insert 留在主要动作中的信、门闩或杯子；Cutaway 离开动作拍相关世界，例如争论时炉上的水壶。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Cutaway？"
+        },
+        {
+          "index": 5,
+          "text": "增加关系、掩盖剪接、压缩时间或让世界评论时；不要用于演员手中物件，也不要返回并倒退动作。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cutaway 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Cutaway from [Subject] to a related detail in the same world. 指定细节、说明不是演员动作内 Insert，并匹配场景光线。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Cutaway 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Insert Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Reaction Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 9,
+      "alt": "Cutaway"
+    }
+  ]
+}

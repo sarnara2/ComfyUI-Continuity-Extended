@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/monet-muse",
+  "sourceHtmlSha256": "a7528877ede96ccbc03940bda8b40e21571ea67555e67b79b015fe55e8982b79",
+  "description": "Monet Museは写真の場面を分割された色の筆触へ溶かし、庭や水を点描で表します。見る人の目で色が混ざり、光が主題になります。単なるぼかしとは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "牧歌、記憶、絵のようなピクニックに。高い太陽、庭や川、溶けかけても人物と分かる顔を使います。Canvasは筆と布目を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "こちらは視覚上の色の混合。硬いインクの輪郭はComicです。"
+        },
+        {
+          "index": 2,
+          "text": "対立を狙わない夜のネオンや、写真をぼかすだけの場合には不向き。柔らかいフィルターではなく筆触が必要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "庭や水辺の目線の高さ、35〜85mm、固定。高い太陽またはGolden Hourの光を真の主題にします。"
+        },
+        {
+          "index": 1,
+          "text": "分割された色、離れて見ると混ざる筆触、人物と分かる程度の描線を指定します。例: Monet-muse image of [Subject], broken color, garden light, water as dabs, impression as grade."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "庭の牧歌、分割された色の記憶、筆触としての水に。単なるぼかしや対立が目的でない夜のネオンには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Canvasは布目と筆跡を見せる油絵という物体。Monet Museは視覚上の色の混合と光が主題です。"
+        },
+        {
+          "index": 1,
+          "text": "Golden Hourは筆触のない太陽光、Sketchは線です。"
+        },
+        {
+          "index": 2,
+          "text": "硬いインク線は使いません。それはComicです。"
+        },
+        {
+          "index": 3,
+          "text": "Canvas\n画面の素材が絵の具です。"
+        },
+        {
+          "index": 4,
+          "text": "Golden Hour\n短い特別な光の時間。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Canvas"
+        },
+        {
+          "index": 1,
+          "alt": "Golden Hour"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ターナー、光に愛を求めて』は水と空の光を制作の営みとして見つめます。"
+        },
+        {
+          "index": 1,
+          "text": "印象派を描く時代劇では分割された色そのものが見る目的になります。ニスではなく光です。"
+        },
+        {
+          "index": 2,
+          "text": "絵画を複製するものではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "絵画風のぼかし写真や硬い漫画のインク線。筆触がなくピントだけが外れているのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "分割された色、庭や水、目の中での混合、下地の描線を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMonet Museとは？"
+        },
+        {
+          "index": 1,
+          "text": "庭や水を分割された筆触で描き、光を主題として見る人の目で色を混ぜる表現。ぼかしだけでは足りません。"
+        },
+        {
+          "index": 2,
+          "text": "Monet MuseとCanvasの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Canvasは油絵の筆跡と布目を見せ、Monet Museは形を視覚上混ざる筆触へ溶かします。布目と色の混合の違いです。"
+        },
+        {
+          "index": 4,
+          "text": "Monet Museを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "牧歌、記憶、絵のようなピクニックに。夜のネオンやぼかしだけのフィルターには向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "庭か水辺、高い太陽と Monet-muse image of [Subject], broken color, garden light, water as dabs, impression as grade. を指定。ピンぼけではなく筆触を求めます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "モネ風表現の例"
+    },
+    {
+      "index": 1,
+      "alt": "Canvas"
+    },
+    {
+      "index": 2,
+      "alt": "Golden Hour"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "モネ風表現"
+    }
+  ]
+}

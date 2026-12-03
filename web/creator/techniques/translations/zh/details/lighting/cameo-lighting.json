@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/cameo-lighting",
+  "sourceHtmlSha256": "936f2cfbcd0abe1ed47e9c8fa4e1b91686298a74c430b1cb78f831c8faae9519",
+  "description": "Cameo Lighting 将受光主体孤立在主要为暗色的环境中，使人物处于光池而世界落入黑暗；人物仍有立体塑形，布景被隐藏。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "抹去世界，保留人物。戏剧转电影、审讯和部分漫画夜景使用不描述建筑的光池。"
+        },
+        {
+          "index": 1,
+          "text": "观众得到仿佛从虚无中切出的半身或全身人物；地点地理是情节，或画面仍需要雨、家具和城市时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "如果人物也没有塑形且背景明亮，是相反的 Silhouette；重点是硬边可见圆圈则选 Spotlight。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用任意肖像图案照主体，以黑布、距离和遮光板去掉环境光与反射；背景欠曝到黑，而非仍可看清的暗房，后者可属于 Low-Key。"
+        },
+        {
+          "index": 1,
+          "text": "硬度和颜色可自由选择，重点是孤立。提示词：Cameo lighting on [Subject], figure isolated in a pool against a black void, theatrical isolation, no environment."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界应消失而人物保留时使用，如忏悔或舞台旁白；需要走廊空间的追逐不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Spotlight 是聚焦灯具产生的硬边舞台光池；Cameo 是孤立结果，也可用更柔主光。"
+        },
+        {
+          "index": 1,
+          "text": "Low-Key 仍允许暗房间存在；High-Key 是相反的明亮环境。"
+        },
+        {
+          "index": 2,
+          "text": "Epiphany 是与思绪同步的光变化，不是静态虚无；Silhouette 是明亮背景上的暗人物。"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n神秘、犯罪或道德黑夜。"
+        },
+        {
+          "index": 4,
+          "text": "High-Key Lighting\n喜剧、天堂、医院或糖果。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "High-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《新蝙蝠侠》在隐藏环境前把人物孤立在光池；《鸟人》暗舞台段落等舞台转银幕作品把演员当作黑色中的剪影式人物。"
+        },
+        {
+          "index": 1,
+          "text": "《象人》也把身体放在独立光池中；布景是有意消失。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是仍可见房间的 Low-Key，或 Silhouette：黑暗中有家具，或亮背景前人物没有受光。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：按人物曝光，让背景真正变黑。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cameo Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "受光且有立体感的主体孤立在主要暗色或黑色环境中；世界被隐藏，人物保留。"
+        },
+        {
+          "index": 2,
+          "text": "Cameo Lighting 与 Spotlight 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Cameo 是人物位于虚无中的孤立结果；Spotlight 是有可见硬圆圈的聚焦光池，是实现 Cameo 的一种方式而非唯一方式。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Cameo Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "人物是唯一重要空间信息时使用；房间、街道或天气必须保留时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cameo Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "人物在黑色虚无前的光池中孤立、没有环境、面孔仍有立体感；不要剪影或可辨认的暗房。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cameo Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "High-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Cameo Lighting"
+    }
+  ]
+}

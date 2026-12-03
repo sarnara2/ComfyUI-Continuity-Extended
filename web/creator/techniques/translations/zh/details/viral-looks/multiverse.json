@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/multiverse",
+  "sourceHtmlSha256": "a319271d6c570d6a027c7a0aea564aa19b6e9f8b014835f98e13591ec74e80b1",
+  "description": "Multiverse 将同一人物的多个版本放在不同房间、色调和服装中并行呈现；身份保持一致，各世界必须可区分。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择、遗憾或喜剧过载可让两三个世界共享画面；锁定同一张脸，建筑可重复变化。"
+        },
+        {
+          "index": 1,
+          "text": "每个分身都有自己的世界，而不仅是幽灵；普通单一场景不需要复制。"
+        },
+        {
+          "index": 2,
+          "text": "若无法说清各世界，或错误没有代价，复杂本身不能代替情节。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "实现方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定能容纳两三套场景的构图：分割建筑、层叠房间或重复走廊；脸相同，服装与色调不同，不混合五官。"
+        },
+        {
+          "index": 1,
+          "text": "明确进入和离开的线索，指定同一人物的多个版本与平行房间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于选择分岔、遗憾中的另一种人生或多重自我的喜剧；普通单一房间不必使用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "相似技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Duplication 只增加人物，不要求每个分身都有世界；Split Screen 是可用于分开版本的画面分割。"
+        },
+        {
+          "index": 1,
+          "text": "Multiverse 需要不同房间、色调和一致身份；无法辨认世界时只剩幽灵叠影。"
+        },
+        {
+          "index": 2,
+          "text": "Duplication：一个人不止一个自我。"
+        },
+        {
+          "index": 3,
+          "text": "Split Screen：两个空间，同一时刻。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon：古代与宿命。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Duplication"
+        },
+        {
+          "index": 2,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的运用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Everything Everywhere All at Once 通过服装与色调列出不同人生；Doctor Strange 构建平行空间。"
+        },
+        {
+          "index": 1,
+          "text": "Inception、eXistenZ 与 Paprika 以嵌套规则让出口也可能是假的；借鉴平行规律而非复制画面。"
+        },
+        {
+          "index": 2,
+          "text": "Inception（2010）：行动发生在嵌套的梦境层级中。"
+        },
+        {
+          "index": 3,
+          "text": "eXistenZ（1999）：游戏与现实的边界变得不确定。"
+        },
+        {
+          "index": 4,
+          "text": "Paprika（2006）：梦与清醒空间反复交叉。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见错误与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是重曝糊成一团，或分身像不同的人；五官混合、世界不明是信号。"
+        },
+        {
+          "index": 1,
+          "text": "分清各版本，锁定身份，并明确走错门的代价。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Multiverse 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "同一人同时存在于不同房间、色调和服装中，每个版本都有可辨认的世界。"
+        },
+        {
+          "index": 2,
+          "text": "与 Split Screen 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "分屏是画面布局；多元宇宙是同一身份的平行人生与不同世界，可用分屏承载但二者不等同。"
+        },
+        {
+          "index": 4,
+          "text": "何时使用？"
+        },
+        {
+          "index": 5,
+          "text": "用于选择、遗憾和喜剧过载；不用于单一场景或没有代价的谜题。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频描述？"
+        },
+        {
+          "index": 7,
+          "text": "锁定同一张脸，指定两三个可区分的平行世界、服装与色调，禁止混合五官。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Multiverse 随时间变化的画面"
+    },
+    {
+      "index": 3,
+      "alt": "Duplication"
+    },
+    {
+      "index": 5,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "Multiverse"
+    }
+  ]
+}

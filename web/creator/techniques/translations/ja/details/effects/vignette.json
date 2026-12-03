@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/vignette",
+  "sourceHtmlSha256": "d16aa22c18ae95a60de67388c9bfba533f9e6d1b639e18e07631c8b17104b041",
+  "description": "レンズの光量低下、鏡筒、フィルター、色調整などによって画面の端ほど暗くなったり彩度やコントラストが下がったりする効果です。自然な光学的減衰と後処理の楕円は異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "四隅が暗くなり、人物をスポットライトで照らさずとも視線が中央に集まります。"
+        },
+        {
+          "index": 1,
+          "text": "古い広角や一部のアナモルフィックレンズでは自然に生じます。Cameo Lightingは似て見えても照明による暗さです。"
+        },
+        {
+          "index": 2,
+          "text": "視線を内側に保ち、古いレンズを再現する場合に。画面端の情報が残る程度に控えます。"
+        },
+        {
+          "index": 3,
+          "text": "すべての広い画面に強い黒い楕円を重ねるのは不適切です。レンズと無関係な完璧な形の黒い縁は後処理に見えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "開放の古いレンズ、画角に対して小さいイメージサークル、フィルターなどで生じます。自然な光量の減衰があります。"
+        },
+        {
+          "index": 1,
+          "text": "鏡筒が光を遮る場合もあります。色調整では硬い楕円でなくレンズに沿う柔らかな減衰にします。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: natural optical vignette, edges falling off, vintage falloff, not a post oval."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夕暮れの屋上で四隅を一段暗くし、中央の人物と街を保ちます。集合写真で端の人物が消えるほど暗くしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cameo Lightingは暗いセットの人物を照らす方法で、暗さはレンズではなく照明によります。"
+        },
+        {
+          "index": 1,
+          "text": "Vintage Cine Glassは自然な周辺減光と収差を伴うことがあります。Central Framingは構図であり周辺減光で補えます。"
+        },
+        {
+          "index": 2,
+          "text": "Halationはハイライトを光らせ、Vignetteは縁を暗くします。"
+        },
+        {
+          "index": 3,
+          "text": "Vintage Cine Glass\n記憶、時代、解像度より美しさ。"
+        },
+        {
+          "index": 4,
+          "text": "Cameo Lighting\n世界を消し人物を残す。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Vintage Cine Glass"
+        },
+        {
+          "index": 1,
+          "alt": "Cameo Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Barry Lyndonはろうそくの部屋で古い明るいレンズの自然な周辺減光を見せます。The Witchは端を静かに暗くして視線を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "円形の切り抜き、スポットライト、強い黒い楕円とは異なります。完璧な黒い楕円や端の人物の消失が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "柔らかい光量の減衰にし、端の情報を残してレンズに合わせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のVignetteとは？"
+        },
+        {
+          "index": 1,
+          "text": "光学系やフィルター、色調整によって画面端の光量やコントラストが下がる効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Cameo Lightingとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Cameo Lightingはセットを暗くして人物を照らします。Vignetteは画面自体の四隅に向かう光量低下です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "視線を内側に保つ、古いレンズに合わせる場合に。集合や広い画面の端を既定で潰しません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "自然な光学的減衰、四隅の控えめな暗さ、硬い後処理の楕円なしを指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "周辺減光の例"
+    },
+    {
+      "index": 1,
+      "alt": "Vintage Cine Glass"
+    },
+    {
+      "index": 2,
+      "alt": "Cameo Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 5,
+      "alt": "Vignette"
+    }
+  ]
+}

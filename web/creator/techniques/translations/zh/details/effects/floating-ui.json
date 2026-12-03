@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/floating-ui",
+  "sourceHtmlSha256": "e2eefc5c118a057247c77de762fa3dcbd9ca52265f3a33f8e0d7541d31472da6",
+  "description": "Floating UI 或 HUD 叠层将可读界面、标注和数据平面放入场景空间，让信息存在于空气中，而非只在实体屏幕上；房间就是驾驶舱。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一只手伸入图表，标注悬浮在面孔旁边。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机可移动，面板应相对墙壁产生视差；适合人物像摆弄家具一样操作数据。"
+        },
+        {
+          "index": 2,
+          "text": "如果文字像电视台标一样贴在画面上则不适合；图形没有三维空间感时只是下三分之一字幕，不是空中 HUD。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "以房间内真实主光拍摄主体；合成具有各自消失点的界面平面，放在面孔前几厘米至几米处。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机移动时面板必须产生视差；文字应足够清晰可读。"
+        },
+        {
+          "index": 2,
+          "text": "界面平面可有微弱自发光，但不能代替皮肤上的主光。"
+        },
+        {
+          "index": 3,
+          "text": "提示主体周围悬浮 UI：HUD、标注和三维界面平面，让房间成为驾驶舱。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合飞行员、外科医生或侦探阅读空气中的数据；肖像没有数据需要解析时，不要只加装饰性金属界面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Projections 将画面投到墙壁和身体；Floating UI 把面板悬浮在空间中。"
+        },
+        {
+          "index": 1,
+          "text": "Video Game 使用可玩摄影机和游戏 HUD；Floating UI 可在真人空间存在，而不变成可导航的游戏引擎。"
+        },
+        {
+          "index": 2,
+          "text": "Video Game\n世界可以游玩。"
+        },
+        {
+          "index": 3,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        },
+        {
+          "index": 4,
+          "text": "Anamorphic Flare\n让夜灯与车灯在镜头上留下条纹。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Video Game"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《少数派报告》把数据表现为身体可推动的平面；《钢铁侠》让标注位于头盔中的空气里。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴三维可读界面，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是二维叠层或墙面投影：文字固定在画面边缘，或光线爬过砖墙但没有悬浮平面。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：界面具有深度与视差，房间仍有正常主光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Floating UI 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将 HUD、标注和界面平面置于主体周围三维空间，让数据存在于空气中，仿佛房间是驾驶舱。"
+        },
+        {
+          "index": 2,
+          "text": "Floating UI 与 Projections 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Projections 将光投到表面；Floating UI 把可读面板悬浮于不同深度的空间。一个让墙变成屏幕，另一个让人物站在图表中。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Floating UI？"
+        },
+        {
+          "index": 5,
+          "text": "人物需要在空气中阅读或移动数据时使用；只需字幕或墙面标牌时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Floating UI 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Floating UI over [Subject], HUD, callouts, and interface planes in 3D space. 要求文字可读，摄影机移动时产生视差，不要把图形固定在画面上。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Floating UI 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Video Game"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Floating UI"
+    }
+  ]
+}

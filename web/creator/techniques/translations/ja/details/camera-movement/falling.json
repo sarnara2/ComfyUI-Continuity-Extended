@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/falling",
+  "sourceHtmlSha256": "2f3b48a8f99f89a2f44c9e97af6a55dcc4745fecd77994593d2c536ea5391157",
+  "description": "Fallingは重みと風を伴ってレンズが空中を落ちる動きです。自由落下する身体か視点として、地面が迫り、空気が流れ、地平も安定しないことがあります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "重力が物語です。跳躍、滑落、屋根から離れる身体。ショットは通常数秒の落下の間続き、カメラは人物とともに落ちるか人物そのものになります。"
+        },
+        {
+          "index": 1,
+          "text": "Crane Downは落下ではありません。アームが支え、速度を選べるなら重力ではなく上下移動です。"
+        },
+        {
+          "index": 2,
+          "text": "ゆっくり下降するドローンもこのショットではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを落とす、投げる、または下方へ加速する経路で飛ばします。ワイヤー、下降装置、同じ加速度を持つデジタル落下を使い、広角か準広角で地面の接近を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "例: Falling camera with [Subject], the lens dropping through air, weight, and wind, a body or viewpoint in free fall. 動画では数秒の落下、流れる空気、迫る地面を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "跳躍、滑落、建物から離れる身体など落下が主題の場面に。ロビーへ入るおしゃれな方法としては使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "FPV Droneも落下できますが旋回、上昇、通り抜けもできます。Fallingは重力に従います。"
+        },
+        {
+          "index": 1,
+          "text": "Ground Levelは終点の高さであり落下ではありません。Crane Downは支えられた速度を選べる下降です。"
+        },
+        {
+          "index": 2,
+          "text": "FPV Drone\n不可能な接近と速度。レンズ付きのミサイル。"
+        },
+        {
+          "index": 3,
+          "text": "Ground Level\n土の高さから始めます。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 2,
+          "alt": "Ground Level"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ザ・ウォーク』は都市の上の空中に視点と身体を置き、『ハートブルー』は自由落下を装飾ではなく場面そのものにします。"
+        },
+        {
+          "index": 1,
+          "text": "重み、風、迫る地面が文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "クレーンやドローンの下降との混同。一定速度、安定した地平、重みのなさが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "下へ加速し、地面を迫らせ、風と短い時間を加えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFallingとは？"
+        },
+        {
+          "index": 1,
+          "text": "重力でカメラが空中を落ち、地面が迫り風を感じさせる動き。支えられた下降ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "FallingとCrane Downの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Crane Downは支えられた速度を選べる下降。Fallingは重みで加速し、身体とともに、または身体として自由落下します。"
+        },
+        {
+          "index": 4,
+          "text": "Fallingを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "跳躍、滑落、屋根からの落下など重力が主題の場面に。部屋へおしゃれに入るためには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "落下、流れる空気、迫る地面を指定。例: Falling camera with [Subject], the lens dropping through air, weight, and wind, a body or viewpoint in free fall."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "落下カメラの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 5,
+      "alt": "Ground Level"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 8,
+      "alt": "落下カメラ"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/macro",
+  "sourceHtmlSha256": "29752d1fb93d6ed33f19f452d822393b631c7199ac434dc95d45b19088b2d5d7",
+  "description": "Macro 使用近距离对焦光学，以高放大倍率（常接近 1:1）让小物件或表面占据画面，使纹理、昆虫、眼睛或机构成为整个场景。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "情节变成一厘米：药片、齿轮、水滴或瞳孔不再是房间里的插镜，而成为房间。"
+        },
+        {
+          "index": 1,
+          "text": "景深缩小到毫米，一次呼吸或拉焦仿佛穿过毛孔地形；只需紧拍面孔时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "眼睛 ECU 可用长焦从一英尺外裁切，它是景别而非微距倍率；普通特写后期放大也不会自动具有真实微距纹理和景深。"
+        },
+        {
+          "index": 3,
+          "text": "需要穿过玻璃或机器时使用 Probe Lens。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用微距镜头或近摄装置，固定物件并按表面纹理照明：小硬光显示起伏，包裹光表现半透明；预期浅景深和微小焦点变化。"
+        },
+        {
+          "index": 1,
+          "text": "工作距离短，注意自身阴影；放大倍率是像与物尺寸之比，不是景别名称。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Macro lens on a detail of [Subject], insects of texture, an eye, a watch, a drop of rain, a world in a centimeter."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "药片仪式、昆虫或锁机构等微小物件是情节时使用；不要把它当普通 Close-Up 的同义词，也不要放大普通肖像冒充。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Extreme Close-Up 是构图景别，可能使用也可能不使用微距；Insert Shot 是剪辑中的故事物件，可有不同景别。"
+        },
+        {
+          "index": 1,
+          "text": "Probe Lens 是可进入小空间的细长镜筒；Magnification 是尺度数字，Macro 是达到它的光学方式。"
+        },
+        {
+          "index": 2,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        },
+        {
+          "index": 3,
+          "text": "Insert Shot\n指向之后重要的物件。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 2,
+          "alt": "Insert Shot"
+        },
+        {
+          "index": 4,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《梦之安魂曲》重复极端细节，将仪式压缩成感官片段；《天使爱美丽》将普通物件变成触觉小快乐。"
+        },
+        {
+          "index": 1,
+          "text": "《微观世界》将昆虫当作完整戏剧；借用近摄尺度，不复制瞳孔画面。"
+        },
+        {
+          "index": 2,
+          "text": "《梦之安魂曲》（2000）\n重复细节影像将仪式压缩为感官片段。"
+        },
+        {
+          "index": 3,
+          "text": "《天使爱美丽》（2001）\n触觉细节使普通物件与动作成为小快乐。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Requiem for a Dream 2000"
+        },
+        {
+          "index": 1,
+          "alt": "Amélie 2001"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是肖像镜头拍的 ECU 或放大裁切；普通毛孔尺度、较深景深或整脸被称为 Macro 是信号。"
+        },
+        {
+          "index": 1,
+          "text": "小物件填满传感器，保持真实近摄景深，让纹理像地形一样被照亮。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Macro 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "近距离对焦并以高倍率重现小物件，常接近传感器上的实物大小，使纹理及极浅景深成为画面。"
+        },
+        {
+          "index": 2,
+          "text": "Macro 与 Extreme Close-Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "ECU 是一个部位的裁切，可用长焦远一些拍；Macro 是高倍率光学尺度和真实近摄景深。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Macro？"
+        },
+        {
+          "index": 5,
+          "text": "微小物件或表面就是场景时；普通肖像和只是裁切紧的插镜不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Macro 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Macro lens on a detail of [Subject], a world in a centimeter, razor-thin focus, surface texture. 指定物件，避免普通 Close-Up，除非需要也不要穿隧 Probe。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Macro 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Insert Shot"
+    },
+    {
+      "index": 7,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 8,
+      "alt": "Requiem for a Dream 2000"
+    },
+    {
+      "index": 9,
+      "alt": "Amélie 2001"
+    },
+    {
+      "index": 10,
+      "alt": "Macro"
+    }
+  ]
+}

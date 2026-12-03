@@ -47,10 +47,9 @@ import { zh } from "./locales/zh.js";
 // than English.
 const DICTIONARIES = { ja, ko, zh, "zh-TW": zh };
 
-/** The dictionary for the frontend's current locale, or null for English.
- *  Read per call rather than cached: the setting can change under a running
- *  page, and everything this pack draws is rebuilt often enough to follow. */
-function dictionary() {
+/** The supported language for the frontend's current locale. Read per call
+ *  because the setting can change under a running page. */
+export function uiLocale() {
   let locale;
   try {
     locale = globalThis.app?.extensionManager?.setting?.get?.("Comfy.Locale");
@@ -58,7 +57,12 @@ function dictionary() {
     locale = null;
   }
   locale ||= (typeof navigator !== "undefined" && navigator.language) || "en";
-  return DICTIONARIES[locale] ?? DICTIONARIES[locale.split("-")[0]] ?? null;
+  const language = typeof locale === "string" ? locale.split("-")[0] : "en";
+  return Object.hasOwn(DICTIONARIES, language) ? language : "en";
+}
+
+function dictionary() {
+  return DICTIONARIES[uiLocale()] ?? null;
 }
 
 /**

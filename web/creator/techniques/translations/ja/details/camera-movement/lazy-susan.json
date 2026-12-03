@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/lazy-susan",
+  "sourceHtmlSha256": "5f9a62a5434a4f74012209904a2aa364cda96dab0040e3b2af379f3b89b0ed07",
+  "description": "Lazy Susanはカメラを固定し被写体を電動回転台で回すか、商品を見せる一定距離でカメラが回ります。距離と大きさを保ち、台が回る場合は奥の壁の視差がほぼ生じません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "検査するために使います。コート、ボトル、武器、商品としての人物の全方向をカットせず見せます。"
+        },
+        {
+          "index": 1,
+          "text": "部屋ではなく物の変化が分かるよう光を一定にします。位置関係が重要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "生きた空間を示すため壁、通行人、ランプをずらすならOrbit。会話、追跡、人物配置のある部屋にはカメラの移動が必要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "典型的には被写体の下の電動台を回し、カメラを目か商品の高さの三脚に固定します。シルエットを保つため50〜85mmを使うことが多いです。別法として被写体を固定し一定半径の円形スライダーを使います。"
+        },
+        {
+          "index": 1,
+          "text": "いずれも節点との距離は一定。ゆっくりした回転台か商品から一定距離で回るカメラ、一周か90度の発見、ズームなしを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "マネキンのドレス、無限背景の車、ガラス上の遺物などを全方向から見せる場合に。会話の顔を回す必要はありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360-Degree Orbitは生きた空間でカメラが回り、壁や通行人に視差が生じます。Lazy Susanは半径を保ち通常は部屋を静止させます。"
+        },
+        {
+          "index": 1,
+          "text": "3D Rotationは計算された空間の仮想彫刻。Arcは実際の部屋の人物を向く部分的な円です。"
+        },
+        {
+          "index": 2,
+          "text": "360-Degree Orbit\n一人の周囲で時間を凝縮します。"
+        },
+        {
+          "index": 3,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom Out\n画面外の文脈、孤独、ギャグを見せます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 2,
+          "alt": "Slow Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom Out"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "商品映像やミュージックビデオの衣装回転が文法です。香水の回転台、アルバムカバーの回転、標本として見せる主役の小道具。物語の街路の周回ではなく検査用途です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Orbitとの混同。背景が流れランプがずれ部屋が回るのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを固定するか被写体を台に固定し、半径を一定にして物だけを回します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のLazy Susanとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体を回転台で回してカメラを固定する、または商品から一定距離でカメラが回ることで、大きさを変えず全方向を見せるショットです。"
+        },
+        {
+          "index": 2,
+          "text": "Lazy Susanと360-Degree Orbitの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Orbitは実際の部屋をカメラが移動し壁や通行人の視差を示します。Lazy Susanは半径を保ち通常背景は静止し、物が標本のように回ります。"
+        },
+        {
+          "index": 4,
+          "text": "Lazy Susanを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "衣装、商品、遺物を全方向から見せる場合に。場所が作用する必要があればOrbitかArcを使います。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "回転台か商品から一定距離で回るカメラを指定し、物と距離を明示、ズームを避けます。例: Lazy-Susan rotation of [Subject] on a turntable while the camera stays put."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "回転台の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 5,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom Out"
+    },
+    {
+      "index": 9,
+      "alt": "回転台"
+    }
+  ]
+}

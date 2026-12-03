@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/locked-on",
+  "sourceHtmlSha256": "15b98ec6d31837b68a7ad93a1b9567ffa3d864b2ce334206a7b9b8ba16f14f80",
+  "description": "Locked-On 将摄影机牢固绑定一个物体或脸部，使它在画面中保持稳定，而环境从旁掠过。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "移动世界中只有一件东西稳定，例如方向盘、旋转的宇航员或驾驶员眼睛。"
+        },
+        {
+          "index": 1,
+          "text": "关键是与主体刚性绑定，而非附近操作者行走；需要特定面向脸部的身体支架或普通跟拍时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "固定连接不等于普通跟随。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将摄影机安装在主体、车辆上，或通过跟踪合成模拟刚性安装；与所选物体的距离和角度几乎不变，背景可强烈旋转和产生视差。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：locked-on move, camera glued to one object or face, environment streaming past, as if bolted to a vehicle or a falling body."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让车辆、下落或物件成为移动世界唯一稳定点，例如方向盘与仪表盘近景中城市从窗外掠过。"
+        },
+        {
+          "index": 1,
+          "text": "不要用于普通人行道跟随。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "SnorriCam 是面向演员的特定身体支架；Tracking Shot 保持距离但并非刚性连接，可以有呼吸感。"
+        },
+        {
+          "index": 1,
+          "text": "Locked-On 要求摄影机与主体共用支架，或用跟踪合成模拟这种关系。"
+        },
+        {
+          "index": 2,
+          "text": "SnorriCam\n让观众困在身体视角中。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n陪伴行走者。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "SnorriCam"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《地心引力》将下落身体和面罩作为稳定参照，地球在后方移动；《极盗车神》固定驾驶员、车轮和车内视角，街道掠过。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴刚性连接，而非音乐。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Follow Shot 或 SnorriCam：摄影机从身后保持行走距离，或使用面向脸部的胸前支架。"
+        },
+        {
+          "index": 1,
+          "text": "指定固定位置，保持主体尺寸和角度，让世界流过。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Locked-On 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机刚性绑定主体，使物体固定在画面中而环境围绕它移动。"
+        },
+        {
+          "index": 2,
+          "text": "Locked-On 与 SnorriCam 的区别"
+        },
+        {
+          "index": 3,
+          "text": "SnorriCam 是面向佩戴者的身体支架；Locked-On 更广，可绑定汽车、头盔、下落身体等。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Locked-On？"
+        },
+        {
+          "index": 5,
+          "text": "车辆、下落身体或物体需要成为唯一稳定点时；不能把它当作走廊跟随的同义词。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Locked-On 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 camera glued to [Subject], as if bolted, environment streaming past, subject size and angle constant，并指定安装点。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Locked-On 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Locked-On"
+    }
+  ]
+}

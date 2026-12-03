@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/monochrome",
+  "sourceHtmlSha256": "4f1e2b547946dcff3a928932acbc4fc4c5e4e49c8d34a34ca61c831bd7c34ffa",
+  "description": "Monochrome 包括黑白摄影，移除或不记录色彩信息，使画面由明度、纹理和形状构成；色相消失，反差、颗粒与轮廓承担表达。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "简化成绘画：灯塔、拳击场或名单没有色相后，服装与光线必须表现等级。"
+        },
+        {
+          "index": 1,
+          "text": "皮肤成为灰度，血液成为密度。"
+        },
+        {
+          "index": 2,
+          "text": "观众像看印片一样读取边缘和色调；残留颜色是重点时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "Desaturation 仍让红外套或黄灯表达；Bleach Bypass 在银盐下保留少量色度。"
+        },
+        {
+          "index": 4,
+          "text": "Sepia 不是黑白，而是棕金世界。如果单个物体必须在灰色电影中出现颜色，是 Color Shift 或选择性保色，而非纯粹 Monochrome。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "可彩色拍摄后去色，也可采用全色或正色黑白流程直接不记录色度。按完整灰阶曝光，让帽子、天空和面孔在失去色相后仍可区分。"
+        },
+        {
+          "index": 1,
+          "text": "正色胶片使嘴唇和天空变暗的方式不同于全色；指定年代胶片时保留该物理。提示词：Monochrome treatment of [Subject], silver highlights, deep blacks, no chroma, shape and light only."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "场景应像光与形状的绘画时使用，如塔中忏悔、打斗或历史记录；残留颜色承担情绪或需要棕色记忆调时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Desaturation 降低强度但保留色相；Bleach Bypass 褪色并增加密度，但不完全变灰。"
+        },
+        {
+          "index": 1,
+          "text": "Sepia 将整套灰阶染为棕金；Tonal Contrast 是黑白如何排列，Monochrome 是色度缺失。"
+        },
+        {
+          "index": 2,
+          "text": "Bleach Bypass\n战争、犯罪或无情的世界。"
+        },
+        {
+          "index": 3,
+          "text": "Tonal Contrast\n把一帧变成海报。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bleach Bypass"
+        },
+        {
+          "index": 2,
+          "alt": "Tonal Contrast"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《灯塔》坚持纹理和等级鲜明的黑白世界；《愤怒的公牛》用黑白让拳击成为色调与冲击。"
+        },
+        {
+          "index": 1,
+          "text": "《辛德勒的名单》大部分是黑白，受控例外属于不同手法；借鉴明度语言，不复制海报。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Desaturation 或 Sepia：阴影仍有蓝色，或棕色光层自称黑白。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：零色度、真正灰阶，让纹理承担画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Monochrome 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "没有色相的图像，如黑白或其他单一灰阶处理，以明度、纹理和形状代替颜色；色彩信息被移除或从未记录。"
+        },
+        {
+          "index": 2,
+          "text": "Monochrome 与 Bleach Bypass 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Bleach Bypass 压低色彩并增加银盐密度，但通常保留少量色相；Monochrome 没有色度。仍能识别绿色或棕色就不是完全黑白。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Monochrome？"
+        },
+        {
+          "index": 5,
+          "text": "画面应像光与形的绘画时使用；残留色彩、棕色记忆或互补色分离是重点时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Monochrome 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Monochrome treatment of [Subject], silver highlights, deep blacks, no chroma, shape and light only. 除非需要另一手法，否则禁止 Sepia、青色与残余色彩。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Monochrome 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 5,
+      "alt": "Tonal Contrast"
+    },
+    {
+      "index": 6,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 7,
+      "alt": "Monochrome"
+    }
+  ]
+}

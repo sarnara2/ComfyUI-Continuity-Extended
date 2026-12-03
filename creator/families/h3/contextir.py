@@ -31,6 +31,8 @@ user writes can be silently rewritten out from under them.
 
 import re
 
+from ...prompt_techniques import mask_techniques
+
 # The three base-mode fields, in the order the guide emits them.
 BODY_FIELD = "integrated_multimodal_description"
 SOUNDSCAPE_FIELD = "overall_soundscape"
@@ -835,7 +837,7 @@ def _english(items):
 
 def count_shots(body):
     """How many shots a description holds — what `instruction`'s `Shot N` is."""
-    return len(SHOT_RE.findall(body or ""))
+    return len(SHOT_RE.findall(mask_techniques(body or "")))
 
 
 # `[Shot 3]` with its number, for `appears_in`.
@@ -858,19 +860,20 @@ def appears_in(label, body):
     if label not in (body or ""):
         return ""
     shots = []
-    current = 1
-    for piece in re.split(r"(\[Shot\s+\d+\])", body):
-        match = _SHOT_NUMBER_RE.fullmatch(piece)
-        if match:
-            current = int(match.group(1))
-        elif label in piece and current not in shots:
+    current, start = 1, 0
+    for match in [*_SHOT_NUMBER_RE.finditer(mask_techniques(body)), None]:
+        end = match.start() if match else len(body)
+        if label in body[start:end] and current not in shots:
             shots.append(current)
+        if match:
+            current, start = int(match.group(1)), match.end()
     return ", ".join(f"[Shot {n}]" for n in sorted(shots))
 
 
 def has_field(text, name):
     """Whether `text` already carries a `name:` section, at the start of a line."""
-    return re.search(rf"^[ \t]*{re.escape(name)}[ \t]*:", text or "", re.MULTILINE) is not None
+    return re.search(rf"^[ \t]*{re.escape(name)}[ \t]*:",
+                     mask_techniques(text or "", preserve_lines=True), re.MULTILINE) is not None
 
 
 def join_paragraphs(*texts):
@@ -1051,9 +1054,11 @@ def _quoted_parts(text, quote=""):
 
 
 def _protocol_lines(text):
+    text = str(text or "")
+    visible = mask_techniques(text, preserve_lines=True)
     fence, quote = None, ""
-    for line in str(text or "").splitlines(keepends=True):
-        marker = re.match(r"[ \t]*(`{3,}|~{3,})(.*)", line.rstrip("\r\n"))
+    for line, shadow in zip(text.splitlines(keepends=True), visible.splitlines(keepends=True)):
+        marker = re.match(r"[ \t]*(`{3,}|~{3,})(.*)", shadow.rstrip("\r\n"))
         if marker and not quote:
             token, tail = marker.groups()
             if fence is None:
@@ -1062,10 +1067,14 @@ def _protocol_lines(text):
                 fence = None
             yield line, True
             continue
-        literal = fence is not None or bool(quote)
+        # Anything starting inside an atom is literal, including nested
+        # section headings and embedded quote or code-fence characters.
+        index = len(line) - len(line.lstrip(" \t"))
+        inside = index < len(line) and shadow[index] == " " and line[index] != " "
+        literal = fence is not None or bool(quote) or inside
         yield line, literal
         if fence is None:
-            _, quote = _quoted_parts(line, quote)
+            _, quote = _quoted_parts(shadow, quote)
 
 
 def model_prose(text):

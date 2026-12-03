@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/video-game",
+  "sourceHtmlSha256": "71d5bbf8cb53319222234e721a8214086b6a1d1f64161ad423be2b28af7c49a3",
+  "description": "Video Game 使用可玩摄影机逻辑：跟随镜头、等距视角或第一人称视线，空间可读作关卡，HUD 可隐含；碰撞、镜头臂高度和路径像游戏引擎一样约束视角。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界可以游玩：角色移动时摄影机以固定高度跟随，地图呈 45 度，或视线穿过准星。"
+        },
+        {
+          "index": 1,
+          "text": "可收集空间、平台和竞技场都重要，玻璃上可有 HUD。"
+        },
+        {
+          "index": 2,
+          "text": "除非关卡也由图块构成，否则不等于 Pixel Art；它也不是穿过真实空间的 FPV Drone。"
+        },
+        {
+          "index": 3,
+          "text": "不能只在真实电影上贴一个准星，摄影机必须表现得像游戏镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择第三人称跟随（镜头臂 2 至 3 米、延迟和碰撞）、45 度正交等距或 FPS，保持路径可读。"
+        },
+        {
+          "index": 1,
+          "text": "只有场景强调游玩时才加 HUD；动作应像摇杆缓动，而非电影轨道车。"
+        },
+        {
+          "index": 2,
+          "text": "提示跟随或等距逻辑、暗示 HUD、空间作为关卡。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空间必须感觉可游玩时使用；不要仅作为普通分镜的外皮，也不要把它简化为非指定的粗像素。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Video Game 是引擎式摄影机逻辑；Pixel Art 是采样形式。"
+        },
+        {
+          "index": 1,
+          "text": "FPV Drone 是穿过真实空间的飞行摄影机；Animation 可以渲染游戏，也可以不是游戏。"
+        },
+        {
+          "index": 2,
+          "text": "如果摄影机像剧组轨道车且没有跟随、等距或 FPS 约束，就不是此风格。"
+        },
+        {
+          "index": 3,
+          "text": "FPV Drone\n极近距离和速度；像带镜头的导弹。"
+        },
+        {
+          "index": 4,
+          "text": "Pixel Art\n世界由图块组成。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 2,
+          "alt": "Pixel Art"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《失控玩家》使用游戏中的跟随镜头与 HUD 逻辑；《歪小子斯科特对抗全世界》"
+        },
+        {
+          "index": 1,
+          "text": "将战斗空间、界面与关卡逻辑融入实拍；学习语言而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是像素画，或在电影跟拍上叠准星；连续电影调度或不需要的图块是信号。"
+        },
+        {
+          "index": 1,
+          "text": "锁定镜头臂高度或等距角，让路径成为关卡，并让摄影机像引擎一样碰撞或延迟。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Video Game 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "借用可玩摄影机逻辑的影像：跟随、等距或 FPS，空间像关卡并常有 HUD；镜头受引擎而非剧组方式约束。"
+        },
+        {
+          "index": 2,
+          "text": "Video Game 与 Pixel Art 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Pixel Art 决定图像如何采样；Video Game 决定摄影机如何在可玩空间移动，可为连续 3D。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Video Game？"
+        },
+        {
+          "index": 5,
+          "text": "关卡、跟随镜头、HUD 或首领战等游玩情节；普通场景加假叠层、无人机 FPV 或未要求像素图块不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Video Game 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Video-game camera on [Subject], follow cam or isometric logic, HUD implied, space as a level. 指定镜头臂高度或 45 度视角，不默认电影轨道车。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Video Game 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 5,
+      "alt": "Pixel Art"
+    },
+    {
+      "index": 6,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 7,
+      "alt": "Video Game"
+    }
+  ]
+}

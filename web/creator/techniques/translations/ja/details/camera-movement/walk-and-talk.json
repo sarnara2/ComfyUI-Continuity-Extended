@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/walk-and-talk",
+  "sourceHtmlSha256": "e51fec677632664e5be54b8af228044bb2b5470eac621839913a67dcab015cd4",
+  "description": "Walk and Talkは話しながら歩く人物をミディアムで先導するか横から伴走し、情報と位置関係を一緒に進めます。建築が流れる中、動く二人のショットや割り込みのある一人のショットで会話を伝えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "会話は部屋のために止まらず、部屋も会話のために止まりません。ドア、通行人、角を曲がる動きが台詞の句読点になります。"
+        },
+        {
+          "index": 1,
+          "text": "役割は移動中の会話の描写であり、無言の追跡ではありません。台詞のない追跡や座った尋問には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "誰も話しながら歩いていなければ単なるTrackingです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Steadicamかジンバルで通常は先導し、ときに横から伴走します。肩の高さの動くミディアムを保ち、ドアのための頭上の余白を残します。"
+        },
+        {
+          "index": 1,
+          "text": "録音者と通行人も経路の一部として配置します。先導か横からのミディアム、流れる建築、廊下の勢いを持つWalk and Talkを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "情報と位置関係を一緒に動かす場合に。例えば二人がオフィスをすり抜けながら政策を議論し、座りません。"
+        },
+        {
+          "index": 1,
+          "text": "テーブルが必要な場面では歩きながら話させません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tracking Shotはより広い移動の役割で無言の動作にも使えます。Follow Shotは後頭部の後ろに顔を隠します。"
+        },
+        {
+          "index": 1,
+          "text": "Steadicamはよく使う支持方法。Walk and Talkは特に会話と経路であり、ハンマーの戦いではなく『ザ・ホワイトハウス』の文法です。"
+        },
+        {
+          "index": 2,
+          "text": "Tracking Shot\n歩く人に伴走します。"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n建築の中をつなぐ長い移動。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ザ・ホワイトハウス』は廊下のWalk and Talkをシリーズの描写の中心にし、『ソーシャル・ネットワーク』は歩きながらの会話で地位と建築を台詞と共有させます。"
+        },
+        {
+          "index": 1,
+          "text": "『バードマン』は長くつながる会話の近縁です。動きながら話す文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "無言のFollow Shotや座った二人へのゆっくりしたDolly Inとの混同。後頭部や歩かない足が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "人物が話しながら歩き、カメラが先導か横に伴走し、顔が分かり、部屋が変わるようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のWalk and Talkとは？"
+        },
+        {
+          "index": 1,
+          "text": "話しながら歩く人々とカメラが移動し、台詞と建物を一緒に展開する会話の描写です。"
+        },
+        {
+          "index": 2,
+          "text": "Walk and TalkとTracking Shotの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Trackingは無言の歩行や戦いも追えます。Walk and Talkには移動中の会話が必要で、通常は先導か横からのミディアムです。"
+        },
+        {
+          "index": 4,
+          "text": "Walk and Talkを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "職場やキャンパスを移動しながら説明や議論をする場合に。静止した告白には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject] が話しながら歩き、カメラが先導か横に伴走し、ミディアム、流れる建築、分かる顔を指定。後ろからの無言のFollowは避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "歩きながらの会話の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "歩きながらの会話"
+    }
+  ]
+}

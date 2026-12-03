@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/soft-light",
+  "sourceHtmlSha256": "1d98340ec2529ea517c21f65a1846d394d849f9945527a9654b65df1b95cc8a8",
+  "description": "Soft Light 来自视觉面积大的光源，在面部或身体形成渐变阴影与包裹感；高光更大更暗，纹理减弱。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "温柔、记忆、阴天或北向窗户：主光仍有方向，但鼻影呈渐变，皮肤柔和，房间更有呼吸感。"
+        },
+        {
+          "index": 1,
+          "text": "补光少时仍可有反差；柔光不等于高调。不适合百叶窗投影、正午决斗或需要刀刃般阴影的分割光。"
+        },
+        {
+          "index": 2,
+          "text": "如果光源大到包围主体，方向消失，就变成无方向的环境光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让主体前最后一个发光表面变大，如柔光布、书本灯、阴天、大窗或反光墙；越近越大越柔。"
+        },
+        {
+          "index": 1,
+          "text": "常用经柔光处理的 5600K 日光或穿过大灯罩的钨丝灯；保留主光方向。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Soft wrapping light on [Subject] from a large source, gentle shadow transitions, luminous skin, north-window daylight."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合美感、记忆、温柔、日光室内或不希望毛孔显得粗糙的特写；需要投影图案或审讯感时不适用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hard Light 是相反的光质；Bounce Light 是获得柔光的一种方法。"
+        },
+        {
+          "index": 1,
+          "text": "Window Light 因窗户面积常较柔；Glam 使用柔主光、柔化与眼神光。"
+        },
+        {
+          "index": 2,
+          "text": "High-Key 常使用柔光与大量补光；只照局部且补光少时，也可形成柔和低调。"
+        },
+        {
+          "index": 3,
+          "text": "Bounce Light\n柔化但保留方向。"
+        },
+        {
+          "index": 4,
+          "text": "Window Light\n让日光室内看起来自然。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bounce Light"
+        },
+        {
+          "index": 1,
+          "alt": "Window Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《生命之树》和《请以你的名字呼唤我》用大型日光包裹皮肤和房间；柔和来自天空与窗户的面积，而非所谓发光滤镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是硬光或无方向环境光：阴影边缘锐利，或完全没有主光方向。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：扩大光源，同时保持它位于脸部一侧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Soft Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "来自视觉面积大的光源，包裹主体并形成渐变阴影；纹理减少，但方向仍可存在。"
+        },
+        {
+          "index": 2,
+          "text": "Soft Light 与 Bounce Light 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Soft 是光质；Bounce 通过大面积反射形成柔光。灯前放柔光布也是另一种方法。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Soft Light？"
+        },
+        {
+          "index": 5,
+          "text": "适合温柔、记忆和大多数日光室内；需要图形阴影或锐利投影时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Soft Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定大光源、包裹光和柔和阴影渐变；指定一侧窗户或柔光布以保留方向。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Soft Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Bounce Light"
+    },
+    {
+      "index": 2,
+      "alt": "Window Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Soft Light"
+    }
+  ]
+}

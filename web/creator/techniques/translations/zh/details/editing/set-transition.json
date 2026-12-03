@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/set-transition",
+  "sourceHtmlSha256": "477edc03eecbae6899f4364fd44834ff0e3e0ed261d367d97c3f1b3876ae3c09",
+  "description": "Set Transition 让地点在镜头内改变：墙移动、建筑重写，一个空间不经硬切变成另一个；两个地点共享连续摄影机路径，布景成为剪辑者。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "化妆间墙滑开，人物进入夜店；剧场门通向街道。"
+        },
+        {
+          "index": 1,
+          "text": "地理本身在剪辑，主体可能没有切换，但世界变了。"
+        },
+        {
+          "index": 2,
+          "text": "后台如心灵、城市如舞台或大厅在战火中重写时适用；只需在甩镜中藏剪应使用 Invisible Cut。"
+        },
+        {
+          "index": 3,
+          "text": "画面 A 融化成 B 是 Morphing；镜头穿墙进入另一地点接近 Pass Through。"
+        },
+        {
+          "index": 4,
+          "text": "Set Transition 是房间围绕身体改变。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "建造两个以上可在连续运动中物理或数字替换的完整空间，例如滑动景片、旋转墙、门口拼接或数字布景延展；空间变化时保持照明动机，或将灯光变化纳入技巧。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：set transition around [Subject], the location transforming in camera, walls walking, one space becoming another. 运动说明：the set around [Subject] transforms into a new location without a hard cut."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从排练走入表演、从记忆走入街道或从一建筑走入另一建筑且不承认剪辑时使用；硬切或 Wipe 更清楚时不必炫技。"
+        },
+        {
+          "index": 1,
+          "text": "第二空间没有新信息时，技巧是空的。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Invisible Cut 隐藏剪接，布景可不变；Pass Through 驱动摄影机穿过表面进入另一空间。"
+        },
+        {
+          "index": 1,
+          "text": "Morphing 插值影像；Set Transition 沿连续路径重写建筑，可为舞台或数字方式。"
+        },
+        {
+          "index": 2,
+          "text": "Match Motion 可沿身体向量改变世界，不需要墙移动。"
+        },
+        {
+          "index": 3,
+          "text": "Pass Through\n切开建筑，而非胶片。"
+        },
+        {
+          "index": 4,
+          "text": "Morphing\n变化本身可见。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pass Through"
+        },
+        {
+          "index": 2,
+          "alt": "Morphing"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《鸟人》让剧场与城市像一个可渗透布景；《1917》隐藏接合，使战壕、废墟与田野呈现连续地理。"
+        },
+        {
+          "index": 1,
+          "text": "《黑客帝国》大厅以动作与空间连续性重写空间；借用可渗透建筑，而非复制路径。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是让演员 Morph，或在门口出现可见硬切；人物融化或门槛处跳变是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持身体连续，让墙或布景延展重写，隐藏或省略剪接，并匹配变化时照明。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Set Transition 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "建筑围绕主体在镜头内重写，使地点沿同一连续路径改变，而非用硬切连接两镜。"
+        },
+        {
+          "index": 2,
+          "text": "Set Transition 与 Invisible Cut 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Invisible Cut 隐藏剪接，布景可不变；Set Transition 让地理本身完成剪辑，墙移动、房间变成其他房间。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Set Transition？"
+        },
+        {
+          "index": 5,
+          "text": "空间应可渗透且摄影机不应承认切换时；直接场景变化更清楚时不必炫技。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Set Transition 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Set transition around [Subject], walls walking, one space becoming another. 指定两地点和连续摄影机；视频中无硬切并保持身体稳定。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Set Transition 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Pass Through"
+    },
+    {
+      "index": 5,
+      "alt": "Morphing"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Set Transition"
+    }
+  ]
+}

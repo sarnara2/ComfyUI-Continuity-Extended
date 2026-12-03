@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/duplication",
+  "sourceHtmlSha256": "af981927227f97171c2ac542d39c5f8198c93a6c8ed6f13f310e5768f0d306ff",
+  "description": "Duplication 让同一演员以多个实体身体同时出现在画面中，如双胞胎、桌子对面的自己或同一房间中的复制体；通常使用分割遮罩、运动控制或固定机位合成，而非半透明双重曝光。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一个人不止一个自我，两次表演共享厨房。"
+        },
+        {
+          "index": 1,
+          "text": "他们争论、交换眼神、不能占同一张椅子；接触阴影、视线与传递物体是难点。"
+        },
+        {
+          "index": 2,
+          "text": "长得相似的两人不自动等于此效果；适合身份在空间中分裂，如双胞胎、作家与兄弟或与自己相遇。"
+        },
+        {
+          "index": 3,
+          "text": "相遇应像实体相处；第二自我是幽灵应选 Double Exposure，明显分界应选 Split Screen，一人融成另一人应选 Morph。"
+        },
+        {
+          "index": 4,
+          "text": "如果人物无法在纵深中坐立并相互遮挡，就是错误手法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定摄影机，或以运动控制重复移动；拍摄干净底板。"
+        },
+        {
+          "index": 1,
+          "text": "在匹配光线下分别拍摄表演；身体分开时使用分割遮罩，重叠时使用跟踪遮罩。"
+        },
+        {
+          "index": 2,
+          "text": "接触与传递物体可规划为单独镜头或后期协助。提示同一人物两次出现、实体、匹配光线、无幽灵叠层；除非需要分屏，否则不要可见分界。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如同一女子的两个版本坐在厨房桌子两侧，姿态与服装不同，阴影共享、摄影机固定；不要半透明叠加，也不要让桌上出现垂直接缝。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Exposure 是加法叠层，像幽灵而非两个坐着的人。"
+        },
+        {
+          "index": 1,
+          "text": "Split Screen 以设计边框显示两张画面；若分界可见可以用于分身，无缝 Duplication 则隐藏接缝。"
+        },
+        {
+          "index": 2,
+          "text": "Morph 随时间把一种形体变成另一种；Duplication 保留两者。"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposure\n两个时间或两个自我占据同一帧。"
+        },
+        {
+          "index": 4,
+          "text": "Split Screen\n两个房间，同一时刻。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 1,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《天生一对》让一名演员在共同构图中扮演双胞胎；《改编剧本》让 Charlie 与 Donald 同场。"
+        },
+        {
+          "index": 1,
+          "text": "《宿敌》让一个人与自己的复制体相遇；《社交网络》用类似运动控制分身表现温克莱沃斯兄弟。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Double Exposure、硬线分屏或仅长得相似的两人：半透明叠层、布景接缝、颗粒或主光不匹配、悬浮的手。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：固定或运动控制素材、相同身份、共享阴影和预先设计的遮挡。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Duplication 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "同一演员在一个镜头中以多个实体出现，通常使用分割遮罩或运动控制；是空间分身而非幽灵叠层。"
+        },
+        {
+          "index": 2,
+          "text": "Duplication 与 Double Exposure 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposure 叠加密度使两图互相透出；Duplication 合成两次表演，使身体可遮挡、坐下并投影。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Duplication？"
+        },
+        {
+          "index": 5,
+          "text": "一个人需要以实体与自己相遇时使用；记忆幽灵或一张脸变成另一张脸不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Duplication 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求同一张脸出现两次、姿态不同、光线匹配、接触阴影、摄影机固定；除非分屏是重点，否则禁止半透明叠层和可见分界。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Duplication 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 4,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Duplication"
+    }
+  ]
+}

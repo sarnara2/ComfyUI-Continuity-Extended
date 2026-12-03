@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/stylistic-suck",
+  "sourceHtmlSha256": "89e6a2372184b04b96fc82793f411efa658611978e05dec01f91b743178bc2e8",
+  "description": "焦点を探すズーム、安価な映像、意図的に間違えた色温度、白飛びで、作品自身が素人のような不格好さを選ぶ表現です。発見されたテープは必須ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "自動露出が変動し、ズームが顔を通り過ぎます。"
+        },
+        {
+          "index": 1,
+          "text": "蛍光灯の台所は緑になり、ハイライトは古いVHSのように白飛びします。"
+        },
+        {
+          "index": 2,
+          "text": "貧困、冗談、残酷さ、美への反抗を表すため、下手に見えること自体を選びます。Found Footageと重なる場合もあります。"
+        },
+        {
+          "index": 3,
+          "text": "Found Footageには物語内の撮影者とテープが必要です。Stylistic Suckは全知のカメラでも成立し、時刻表示は不要です。"
+        },
+        {
+          "index": 4,
+          "text": "Cinéma Véritéは目撃するためにズームで探し、こちらは失敗をスタイルとして選びます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "家庭用ビデオやVHS風の自動増幅、迷うズーム、ローリングシャッター、白飛び、間違った色温度、ずれた構図を使います。"
+        },
+        {
+          "index": 1,
+          "text": "色調整で直さず、急に美しい接写を加えて表現を壊しません。"
+        },
+        {
+          "index": 2,
+          "text": "意図的な素人風、悪いズーム、安い映像、選択としての誤った色温度を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "磨き上げると嘘になる場合に。偶然の未熟さや、撮影者の物語がないFound Footageの代わりにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Stylistic Suckは作品自体が不格好さを選び、Found Footageは人物の記録装置です。"
+        },
+        {
+          "index": 1,
+          "text": "Cinéma Véritéはその場の光で目撃し、Documentaryは尊重のある鮮明な映像も使えます。"
+        },
+        {
+          "index": 2,
+          "text": "時刻と装置の理由があればFound Footage、不格好さが作品の声ならStylistic Suckです。"
+        },
+        {
+          "index": 3,
+          "text": "Found Footage\n撮影者も危険の中にいる。"
+        },
+        {
+          "index": 4,
+          "text": "Cinéma Vérité\n飾らず出来事に参加する。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Found Footage"
+        },
+        {
+          "index": 2,
+          "alt": "Cinéma Vérité"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Blair Witch Projectは素人の光学系とFound Footageが重なる例です。Trash HumpersはVHSと白飛び、不格好さ自体を作品にします。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "意図せず時刻と撮影者を加えたFound Footageや、急にきれいな別角度が入る場合とは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "作品の全知のカメラを不格好に保つか、物語内の装置を意図して使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のStylistic Suckとは？"
+        },
+        {
+          "index": 1,
+          "text": "迷うズーム、安価な映像、誤った色温度、白飛びなどを作品自身が意図的に選ぶ素人風の表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Found Footageとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Found Footageは物語内の記録装置とテープの理由が必要です。Stylistic Suckは撮影者の人物がいなくても成立します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "磨き上げると嘘になる場合に。発見されたカメラの物語や尊重あるVéritéが必要なら区別します。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Deliberate amateur look on [Subject], bad zoom, cheap video, wrong white balance as a choice, blown practicals. 物語内の装置でない限り時刻表示を加えません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "意図的な素人風映像の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Found Footage"
+    },
+    {
+      "index": 5,
+      "alt": "Cinéma Vérité"
+    },
+    {
+      "index": 6,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 7,
+      "alt": "Stylistic Suck"
+    }
+  ]
+}

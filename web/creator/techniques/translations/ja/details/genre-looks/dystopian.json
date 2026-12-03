@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/dystopian",
+  "sourceHtmlSha256": "f6ebb8785396a9184e2d96d684338156b20f5c418de624daa453d30d433b3970",
+  "description": "古びた建築、霞、階級、看板によって社会の制度自体を敵として見せる表現です。未来は輝くのでなく、昼でも夜でも使い古され冷たく見えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "検問所、高層ビル。"
+        },
+        {
+          "index": 1,
+          "text": "望遠で圧縮された群衆や、ゴミとコンクリートの中を歩く手持ち映像。空は澄んでいません。"
+        },
+        {
+          "index": 2,
+          "text": "服、列、壁のロゴで人物の階級が示されます。必ずしもTech Noirではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Tech Noirは画面が光源となる雨の夜の犯罪と捜査です。Dystopianは探偵のいない灰色の午後や難民キャンプ、工業地帯の霧でも成立します。"
+        },
+        {
+          "index": 4,
+          "text": "Bleach Bypassは彩度を落とす処理であり、社会の設計全体ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "汚れた手持ち35mmと混合光で社会の崩壊を見せるか、霞と灰色や橙色の広い画面で国家の規模を見せます。汚れ、看板、階級を残します。"
+        },
+        {
+          "index": 1,
+          "text": "体制が自らをそう照らすのでなければ英雄的な縁取りを避け、冷たい社会の規模、霞、看板、階級、使い古された未来を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人の悪役ではなく制度自体を街の脅威として見せたい場合に。単なる灰色のSFや階級のないネオン犯罪にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dystopianは使い古された社会の未来、Tech Noirは機械都市の夜の犯罪です。"
+        },
+        {
+          "index": 1,
+          "text": "Bleach Bypassは彩度を落とす処理、Blockbuster Glossは冒険を磨き上げる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "雨とネオンの捜査ならTech Noirを確認し、澄んだ空と英雄的な光なら別の表現です。"
+        },
+        {
+          "index": 3,
+          "text": "Tech Noir\n未来は濡れて罪深い。"
+        },
+        {
+          "index": 4,
+          "text": "Bleach Bypass\n戦争、犯罪、容赦のない世界。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tech Noir"
+        },
+        {
+          "index": 1,
+          "alt": "Bleach Bypass"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Children of Menは手持ちの汚れた街と使い古された近未来を見せます。Blade Runner 2049は巨大な霧、橙色、階級、尺度を使います。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ネオンの捜査であるTech Noirや、きれいな未来のBlockbuster Glossとは異なります。階級のないノワールの顔や英雄的な空は違います。"
+        },
+        {
+          "index": 1,
+          "text": "表面を汚し、看板と霞を加え、手持ちの社会か巨大な霧かを決めます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDystopianとは？"
+        },
+        {
+          "index": 1,
+          "text": "社会の規模、使い古された表面、霞、看板、階級で制度を敵として見せる表現です。昼の官僚制度も含みます。"
+        },
+        {
+          "index": 2,
+          "text": "Tech Noirとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Tech Noirは未来の画面と夜の犯罪、Dystopianは列、塔、汚染、階級など社会全体を扱います。重なる場合もあります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "制度そのものを脅威として見せたい場合に。古典的犯罪、パステルの懐古、磨かれた冒険、階級のないネオン捜査には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Dystopian view of [Subject], civic scale gone cold, haze, signage, and rank, used surfaces. 列や塔を指定し、自動的にネオンの探偵物にしません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "ディストピアの例"
+    },
+    {
+      "index": 1,
+      "alt": "Tech Noir"
+    },
+    {
+      "index": 2,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Dystopian"
+    }
+  ]
+}

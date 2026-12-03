@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/match-morph",
+  "sourceHtmlSha256": "8d7a0bef4e62190f762f2f4330302023fa22c3a17f299a98ee772f6832c8a213",
+  "description": "対応する形状を時間とともに補間し、画像、顔、物体を別の形へ連続的に変える効果です。透明度のフェードや画像の重ね合わせとは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔が別の顔へ切り替わるのでなく、特徴点が移動します。"
+        },
+        {
+          "index": 1,
+          "text": "鼻、顎、輪郭が中間の形を通り、数秒の後に新しい形になります。"
+        },
+        {
+          "index": 2,
+          "text": "液体金属の人物、解剖学的に変わる仮面、別人になる人物など変化が物語の場合に使います。フェードで推測させず変化を見せます。"
+        },
+        {
+          "index": 3,
+          "text": "優勢な画像の交代はDissolve、共存はDouble Exposure、似た形のカットはMatch Cutです。二つの顔が透けて見えるならフェードです。"
+        },
+        {
+          "index": 4,
+          "text": "似た輪郭で急に切り替わるならグラフィックマッチです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目と目、輪郭と輪郭の対応点を決めて補間します。変形に加えて質感のクロスフェードを使う場合もあります。"
+        },
+        {
+          "index": 1,
+          "text": "変化にかかる時間も表現の一部です。プロンプト: [Subject] morphs into a named second form over N seconds, continuous transformation, not a dissolve, not a cut."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔が約六秒かけて別の顔になり、特徴が移動して最後に一つの顔になります。二枚の肖像を単にクロスフェードしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dissolveは透明度を変え、形の対応は必要ありません。"
+        },
+        {
+          "index": 1,
+          "text": "Double Exposureは両画像を保ち、Match Cutは中間を補間せず似た形で切り替えます。"
+        },
+        {
+          "index": 2,
+          "text": "Duplicationは一人の二つの実体を置き、Morphは一方を他方へ変えます。"
+        },
+        {
+          "index": 3,
+          "text": "Dissolve\n記憶や時間の移行。"
+        },
+        {
+          "index": 4,
+          "text": "Double Exposure\n二つの時間や自己を一画面に重ねる。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dissolve"
+        },
+        {
+          "index": 2,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Terminator 2はT-1000を金属と人間の形の間で変えます。The Maskは身体を変形の対象にします。"
+        },
+        {
+          "index": 1,
+          "text": "Willow (1988)とMichael JacksonのBlack or Whiteは対応点と時間を使う初期のデジタル表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dissolve、Double Exposure、Match Cutとは異なります。二つの幽霊、似た形での急なカット、形の変化のない質感のフェードは違います。"
+        },
+        {
+          "index": 1,
+          "text": "対応する特徴を移動させ、中間の形を見せ、最後に一つの実体にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMorphとは？"
+        },
+        {
+          "index": 1,
+          "text": "対応する特徴点を補間し、一つの画像や身体を別の形へ連続的に変える技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Dissolveとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dissolveは透明度、Morphは形を変えます。前者は二つの画像が見えることがあります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "同一性や物質が不安定で、変化を見せたい場合に。無関係な場面間の飾りのフェードにはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "始点、終点、時間を指定し、特徴が移動する連続的な変化を求め、DissolveやDouble Exposureを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "モーフの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dissolve"
+    },
+    {
+      "index": 5,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Morph"
+    }
+  ]
+}

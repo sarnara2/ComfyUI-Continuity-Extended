@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/cameo-lighting",
+  "sourceHtmlSha256": "936f2cfbcd0abe1ed47e9c8fa4e1b91686298a74c430b1cb78f831c8faae9519",
+  "description": "카메오 조명은 인물을 빛 안에 두고 주변 환경을 대체로 어둡게 하여 배경에서 고립한다. 인물의 입체감은 유지하고 세트는 감춘다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "세계를 지우고 인물만 남긴다. 연극을 영화화한 장면, 심문과 일부 만화풍의 밤에서 건축물을 설명하지 않는 빛 영역을 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "관객은 인물의 상반신이나 전신을 빈 공간에서 오려낸 듯 본다. 공간 관계가 줄거리이거나 비, 가구와 도시가 화면에 남아야 한다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "인물도 입체감 없이 어둡고 배경이 밝으면 반대인 실루엣이다. 선명하게 보이는 원이 핵심이면 Spotlight가 적합하다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "어떤 인물 조명 무늬든 피사체에 주광을 주고 검은 천, 거리와 플래그로 주변광과 반사광을 차단한다. 배경은 희미한 방이 아닌 완전한 검정에 가깝게 노출한다."
+        },
+        {
+          "index": 1,
+          "text": "빛의 성질과 색은 자유롭고 고립이 목적이다. [Subject]를 검은 빈 공간의 빛 영역에 고립하고 환경은 없다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "고백이나 무대의 방백처럼 세계는 사라지고 사람만 남아야 할 때 사용한다. 복도가 필요한 추격에는 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Spotlight는 집광 조명으로 만든 선명한 경계의 무대 빛이다. Cameo는 더 부드러운 주광으로도 가능한 고립의 결과다."
+        },
+        {
+          "index": 1,
+          "text": "Low-Key는 어두운 방이 남을 수 있다. High-Key는 반대의 밝은 영역이다."
+        },
+        {
+          "index": 2,
+          "text": "Epiphany는 생각에 맞춘 조명 변화이지 정적인 빈 공간이 아니다. Silhouette는 밝은 배경의 어두운 인물이다."
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n미스터리, 범죄 또는 도덕적 어둠."
+        },
+        {
+          "index": 4,
+          "text": "High-Key Lighting\n코미디, 천국, 병원 또는 사탕 같은 밝음."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "High-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Batman은 환경을 숨긴 빛의 영역에 인물을 고립한다. Birdman의 어두운 무대 장면처럼 연극을 영화화한 작업은 배우를 검정 안의 형태로 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "The Elephant Man도 몸을 고립된 빛 영역에 둔다. 세트가 없는 것은 의도다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "방이 여전히 보이는 Low-Key나 실루엣이 될 수 있다. 어둠 속 가구나 밝은 배경의 불 꺼진 인물인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "인물에 노출을 맞추고 배경은 완전히 검게 둔다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Cameo Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "입체적으로 비춘 인물을 대체로 어둡거나 검은 환경에서 고립하는 조명입니다. 세계는 감추고 인물은 남깁니다."
+        },
+        {
+          "index": 2,
+          "text": "Cameo Lighting과 Spotlight의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Cameo는 빈 공간에 인물을 고립하는 결과입니다. Spotlight는 보이는 선명한 원을 만드는 집광 조명으로 카메오를 만드는 한 방법입니다."
+        },
+        {
+          "index": 4,
+          "text": "Cameo Lighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "인물만이 중요한 공간일 때 사용합니다. 방, 거리나 날씨가 남아야 한다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Cameo Lighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "검은 빈 공간의 빛 안에 인물을 고립하고 환경은 없으며 얼굴의 입체감은 유지한다고 지정하세요. 실루엣이나 희미하게 읽히는 방은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cameo Lighting example"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "High-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Cameo Lighting"
+    }
+  ]
+}

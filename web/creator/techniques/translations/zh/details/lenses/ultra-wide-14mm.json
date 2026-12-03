@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/ultra-wide-14mm",
+  "sourceHtmlSha256": "eec08ec0dbf96f1b327de6a2daf793582b112d9a80bda6cd6a4979d4ddea9e8a",
+  "description": "14mm Ultra-Wide 是极短焦距；在近站位纳入巨大视野并夸大远近尺寸。让前景面孔或物件膨胀的是近距离，而非焦距标记本身。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "离人一臂距离时，14mm 仍能容纳天花板、走廊和背后街道，近处物体膨胀。"
+        },
+        {
+          "index": 1,
+          "text": "远墙退开，人物位于不再温和的空间中，因此可同时亲密与对抗。"
+        },
+        {
+          "index": 2,
+          "text": "美化头肩肖像不适合；面部靠近画面边缘会夸张耳朵与脸颊。"
+        },
+        {
+          "index": 3,
+          "text": "只需身体加可读房间时后退并用 24mm；需要墙壁弯曲则用 Fisheye。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先确定站位再选镜头，让手、桌或脸因近距离主导尺度，再以 14mm 包含其余环境。"
+        },
+        {
+          "index": 1,
+          "text": "直线型 14mm 比鱼眼更能保持直线；剩余拉伸主要来自近视点。除非想进一步拉伸，脸不要置于极端边缘。"
+        },
+        {
+          "index": 2,
+          "text": "建筑从镜头轴线向外扩张。提示词：14mm ultra-wide on [Subject], exaggerated perspective, looming foreground, stretched architecture, slight heroic distortion."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物或物件很近但周围空间仍需侵入时使用，如酒店大厅中的脸和天花板；不要当默认肖像焦距或仅表示宽的贴纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24mm 是下一档，人物和地点共享而少一些膨胀；Fisheye 有意弯曲直线。"
+        },
+        {
+          "index": 1,
+          "text": "同样近站位的 50mm 会裁掉房间；Forced Perspective 是沿轴调度技巧，14mm 是近站位的光学视野。"
+        },
+        {
+          "index": 2,
+          "text": "24mm Wide\n人物和地点同样重要。"
+        },
+        {
+          "index": 3,
+          "text": "Fisheye\n心理扭曲或空间成为圆顶。"
+        },
+        {
+          "index": 4,
+          "text": "35mm Moderate Wide\n大多数叙事覆盖，人性化但非长焦。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "24mm Wide"
+        },
+        {
+          "index": 2,
+          "alt": "Fisheye"
+        },
+        {
+          "index": 4,
+          "alt": "35mm Moderate Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《荒野猎人》常在天气中靠近人物，让身体和树处于同一强烈空间；《鸟人》在狭窄室内使用广角，让房间不放过演员。"
+        },
+        {
+          "index": 1,
+          "text": "《堕落天使》把脸放在扩张城市夜景中；《恐惧拉斯维加斯》以近广角强化主观不安。"
+        },
+        {
+          "index": 2,
+          "text": "借用站位与视野，而非静帧。"
+        },
+        {
+          "index": 3,
+          "text": "《堕落天使》（1995）\n面孔及身体极近，城市空间强烈扩张。"
+        },
+        {
+          "index": 4,
+          "text": "《恐惧拉斯维加斯》（1998）\n扭曲的近距离强化主观不安。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fallen Angels 1995"
+        },
+        {
+          "index": 1,
+          "alt": "Fear and Loathing in Las Vegas 1998"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是弯墙鱼眼，或远站位的 24mm 被标为 14mm；曲线弯曲或没有压迫前景的平静环境肖像是信号。"
+        },
+        {
+          "index": 1,
+          "text": "靠近、保持线条大致笔直，让近物主导尺度；广角不会在所有距离自动扭曲脸，视点更关键。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 14mm Ultra-Wide 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "近站位使用极短直线型焦距，纳入巨大视野，使近物远大于远物；夸张来自近摄影机位置。"
+        },
+        {
+          "index": 2,
+          "text": "14mm Ultra-Wide 与 24mm Wide 的区别"
+        },
+        {
+          "index": 3,
+          "text": "近处 14mm 使前景压迫、房间强烈后退；24mm 也纳入人物与地点，但拉伸较适度。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 14mm Ultra-Wide？"
+        },
+        {
+          "index": 5,
+          "text": "脸或物件须靠近而世界仍具侵入性时；普通肖像或需要鱼眼弯曲时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 14mm 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：14mm ultra-wide on [Subject], exaggerated perspective, looming foreground, stretched architecture, slight heroic distortion. 指定近站位，除非需要鱼眼，否则避免桶形畸变。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "14mm Ultra-Wide 示例"
+    },
+    {
+      "index": 1,
+      "alt": "24mm Wide"
+    },
+    {
+      "index": 3,
+      "alt": "Fisheye"
+    },
+    {
+      "index": 5,
+      "alt": "35mm Moderate Wide"
+    },
+    {
+      "index": 6,
+      "alt": "Fallen Angels 1995"
+    },
+    {
+      "index": 7,
+      "alt": "Fear and Loathing in Las Vegas 1998"
+    },
+    {
+      "index": 8,
+      "alt": "14mm Ultra-Wide"
+    }
+  ]
+}

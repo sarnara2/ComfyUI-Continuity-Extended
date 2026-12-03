@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/crane-over-the-head",
+  "sourceHtmlSha256": "b5c44daaf53715900ce5abe50f525dd1400e81a8708e1742465d22f5b9406564",
+  "description": "Crane Over The Headはアームを上げ、カメラが人物をほぼ真下に見るまで移動します。終点は高い斜めではなく真上で、人物が地図になります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "見下ろして終えます。床の身体、犯罪、ダンス、模様の中に消える人物を、レンズがほぼ真下になるまでアームが上昇して捉えます。"
+        },
+        {
+          "index": 1,
+          "text": "上昇して後退し街並みを見せるCrane Upは別の終点で、人物が斜めの高所から地形になります。OverheadやBird's-Eyeは固定もできます。"
+        },
+        {
+          "index": 2,
+          "text": "こちらはその視点へ到達する移動です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ジブかTechnocraneで人の高さか斜めから始め、ほぼ90度下を見るまで上へ越えます。少しアームを伸ばすと被写体が画面から外れにくくなります。"
+        },
+        {
+          "index": 1,
+          "text": "例: Crane over the head of [Subject], the arm rising until the camera looks nearly straight down, a person becoming a map."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物を見下ろす地図で終える場面に。高い斜めで止めて頭上越えとは呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Overは真下を必須とせず障害物や群衆の上を移動します。Overhead Top-Downは固定した真上の画面です。"
+        },
+        {
+          "index": 1,
+          "text": "Bird's-Eye Viewは高所の見下ろしという視点。Crane Over The Headはその視点へ変わるアームの動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Over\nカットせず場面を地図に変えます。"
+        },
+        {
+          "index": 3,
+          "text": "Overhead Top-Down\nテーブル、犯罪現場、ダンスの隊形。"
+        },
+        {
+          "index": 4,
+          "text": "Bird's-Eye View\n生活を盤上ゲームや儀式に変えます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Over"
+        },
+        {
+          "index": 2,
+          "alt": "Overhead Top-Down"
+        },
+        {
+          "index": 4,
+          "alt": "Bird's-Eye View"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『アンタッチャブル』は駅や乳母車の場面で床を地図として見せる高い下降視点のクレーンを使い、『バードマン』は劇場空間の上に上がって人々を模様にします。"
+        },
+        {
+          "index": 1,
+          "text": "見下ろすまで上昇する文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "斜めのままのCrane Upや移動のない固定Overheadとの混同。見下ろす終点に達しない、または最初から真下を見るのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "レンズがほぼ真下になるまでアームを上げて越えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCrane Over The Headとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物の上へアームを上げ、カメラがほぼ真下を向いて人物を地図にする動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Over The HeadとOverhead Top-Downの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Overheadは固定された真上の画面。Crane Over The Headは人の高さからそこへ到達する移動です。"
+        },
+        {
+          "index": 4,
+          "text": "Crane Over The Headを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "人物を見下ろして終える場合に。高い斜めのまま止めません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "ほぼ真下で終わるアームの動きを指定。例: Crane over the head of [Subject], the arm rising until the camera looks nearly straight down, a person becoming a map."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "頭上越えクレーンの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Over"
+    },
+    {
+      "index": 5,
+      "alt": "Overhead Top-Down"
+    },
+    {
+      "index": 7,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 9,
+      "alt": "頭上越えクレーン"
+    }
+  ]
+}

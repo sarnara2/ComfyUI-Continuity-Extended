@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/centered-composition",
+  "sourceHtmlSha256": "4374620ab43c70d676f6477ae9b2d22d5a94cdc2a6a57a8fbc8a80d3978718cd",
+  "description": "Centered Compositionは主要な被写体を中央の垂直軸上またはその近くに置き、画面全体をその軸に沿って整える構図です。壁、家具、周囲の人物を前面からのタブローとして配置します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "支配、儀式、喜劇、運命に適した構図です。人物は三分割の一部を借りるのではなく中央に置かれます。"
+        },
+        {
+          "index": 1,
+          "text": "部屋がその人物に従うように見え、建築によって空間の支配者があらかじめ決まります。"
+        },
+        {
+          "index": 2,
+          "text": "盗み聞き、追跡、画面外への視線が必要な会話には向きません。左右が異なる要素で忙しい場合は、中央に頭を置いただけの別の構図です。"
+        },
+        {
+          "index": 3,
+          "text": "ウェス・アンダーソンによって知られる表現ですが、重要なのは形式の正確さです。"
+        },
+        {
+          "index": 4,
+          "text": "パステル色の荷物を置くだけでは成立しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを背後の壁に正対させ、左右の塊を合わせるか、意図的な違いを一つのジョークにします。"
+        },
+        {
+          "index": 1,
+          "text": "レンズをセットの中心線に置き、手持ちで大まかに合わせるだけにしません。27〜40mm程度なら部屋全体の整列を示せます。"
+        },
+        {
+          "index": 2,
+          "text": "望遠では周囲が切れ、単に中央に置くだけのCentral Framingになります。プロンプト例：[Subject]の中央構図、左右対称または正面のタブロー、ウェス・アンダーソン風の形式、人物を祭壇のように示す。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "儀式的な登場、権力者の机、ドールハウス風の喜劇、設計された運命を感じる場面に使います。追跡や盗み聞きするようなささやきには向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Central Framingは人物を中央に置くだけですが、Centered Compositionは画面全体を軸に沿って構成します。"
+        },
+        {
+          "index": 1,
+          "text": "Symmetryは左右の塊を鏡のように対応させる、より強い条件です。対称でない部屋でも人物を中央に置けます。"
+        },
+        {
+          "index": 2,
+          "text": "One-Point Perspectiveは同じ軸に消失点を置き、平面的な祭壇よりトンネルの奥行きを作ります。Tableauは配置を時間の中で保ちます。"
+        },
+        {
+          "index": 3,
+          "text": "Symmetry\n世界が設計された、またはそう見せかけた印象を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n一つの消失点で方向を決めます。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 1,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『グランド・ブダペスト・ホテル』はホテルの室内を正面の祭壇のように作り、『ムーンライズ・キングダム』はテント、教会、子どもを整った図のように見せます。"
+        },
+        {
+          "index": 1,
+          "text": "軸が整っているため小さな人物のずれが目立ちます。衣装をコピーせず原理を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは整っていない部屋の中央に頭だけを置いた画です。片側に植物、反対側に扉がある中央の顔が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを正対させて塊を合わせるか、Central Framingとして不均衡な部屋をそのまま使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるCentered Compositionとは？"
+        },
+        {
+          "index": 1,
+          "text": "主要な被写体を中央の軸に置き、画面全体をその軸の周囲に整える構図です。正面のタブローになり、残りの空間は画面外の視線のためだけには使いません。"
+        },
+        {
+          "index": 2,
+          "text": "Centered CompositionとSymmetryの違い"
+        },
+        {
+          "index": 3,
+          "text": "Centered Compositionは主要な被写体を軸に置きます。Symmetryはその軸を挟んで左右を対応させます。中央の机がある非対称な部屋は中央構図でも対称とは限りません。"
+        },
+        {
+          "index": 4,
+          "text": "Centered Compositionはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "支配、儀式、喜劇、運命など、部屋が人物を正式に提示する場合に使います。空間を探る人物や他人の構図に隠れる人物には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCentered Compositionを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "中央の軸と部屋を指定します。例：[Subject]の中央構図、左右対称または正面のタブロー、ウェス・アンダーソン風の形式、人物を祭壇のように示す。背後の壁にカメラを正対させます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Centered Compositionの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 4,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "Centered Composition"
+    }
+  ]
+}

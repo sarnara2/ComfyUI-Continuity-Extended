@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/stutter",
+  "sourceHtmlSha256": "634ad6a71f8b51c3f64e8000255aef2bef5add805adf0e279dee5e3bf51fa48d",
+  "description": "Stutter 通过丢弃或重复画格让播放跳顿，仿佛世界时钟卡住；它是焦虑节奏，不是 Step Printing 的抒情拖影或 Jump Cut 的空间跳跃。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "思绪受损时使用：执念、恐慌或头痛将时间切成碎片；画面可保持同一机位而画格缺失或重复。"
+        },
+        {
+          "index": 1,
+          "text": "节奏本身是意义，少量像抽动。"
+        },
+        {
+          "index": 2,
+          "text": "大量则像发作；王家卫雨景、戈达尔式空间不连续或定格手工不适合。"
+        },
+        {
+          "index": 3,
+          "text": "浪漫拖影用 Step Printing；摄影机角度或身体位置跳跃更接近 Jump Cut。"
+        },
+        {
+          "index": 4,
+          "text": "除非故事是损坏文件，不要加编码故障。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从干净镜头出发，按计划的不规则节奏删除或复制画格；也可低采样率拍摄但不使用长曝光拖影。"
+        },
+        {
+          "index": 1,
+          "text": "保持身份和空间连续，使卡顿读作时间而非剪接。提示词：Stuttered motion of [Subject], frames dropping or repeating, a glitch in time, anxiety as rhythm."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "思绪或恐慌应跳顿时使用，如近脸眨眼不再遵循稳定时钟；抒情街景纹理不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Step Printing 重印长曝光画格形成模糊延迟；Jump Cut 删除时间并常在相同机位显示空间跳跃。"
+        },
+        {
+          "index": 1,
+          "text": "Stop Motion 是姿势到姿势的手工制作；Datamosh 是压缩损坏。"
+        },
+        {
+          "index": 2,
+          "text": "提示词应区分它们。"
+        },
+        {
+          "index": 3,
+          "text": "Step Printing\n无法正常速度移动的渴望。"
+        },
+        {
+          "index": 4,
+          "text": "Jump Cut\n不要抚平，展示跳跃。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Step Printing"
+        },
+        {
+          "index": 2,
+          "alt": "Jump Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《π》以断续高反差跳顿让数字和疼痛共享节奏；音乐视频也常以手势顿挫形成节拍。"
+        },
+        {
+          "index": 1,
+          "text": "阿伦诺夫斯基后来的《梦之安魂曲》等蒙太奇接近这种卡顿，但不完全等于跳帧 Stutter。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Step Printing 的浪漫长曝光人群，或读作剪辑的身体位置突跳。"
+        },
+        {
+          "index": 1,
+          "text": "保持空间连续，让节奏不规则并数清缺失画格。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Stutter / Stop-Stutter 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "播放时丢弃或重复画格，使时间卡顿，通常保持同一机位。"
+        },
+        {
+          "index": 2,
+          "text": "Stutter 与 Step Printing 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Step Printing 是有拖影的抒情复制延迟；Stutter 是焦虑跳帧或重复节奏，不要求长曝光纹理。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Stutter？"
+        },
+        {
+          "index": 5,
+          "text": "恐慌、执念或疼痛让思绪跳顿时，保持机位一致使卡顿属于时间。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Stutter 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 frames repeating and skipping、anxious rhythm 和 same camera setup，避免平滑慢动作、浪漫拖影和跳切空间变化。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Stutter / Stop-Stutter 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Step Printing"
+    },
+    {
+      "index": 5,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Stutter / Stop-Stutter"
+    }
+  ]
+}

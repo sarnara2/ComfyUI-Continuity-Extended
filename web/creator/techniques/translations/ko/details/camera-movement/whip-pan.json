@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/whip-pan",
+  "sourceHtmlSha256": "d3c8eb6b5d46c536acc3de29d02c1f85f2a363aa4681f032e1e8403d9fb33564",
+  "description": "휩 팬은 화면이 수평 잔상으로 흐려질 만큼 빠르게 팬한 뒤 새로운 구도에 선명하게 멈춘다. 같은 방향의 블러 안에서 두 화면을 이어 하나의 빠른 시선 전환처럼 보이게 할 수 있다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "장면 전환, 웃음의 핵심 또는 갑작스러운 시선 이동을 만든다. 서로 붙어 있지 않은 공간 사이에도 에너지를 전달할 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "블러가 맞으면 평범한 장소 변화도 코믹한 순간 전환처럼 느껴진다. 벽화를 읽으며 천천히 훑거나 이동 과정을 보여 줘야 한다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "도착 화면이 선명하지 않으면 휩은 단순한 흐림에 그친다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "블러 안에서 컷을 넣는다면 방향, 밝기, 길이와 가속도를 맞춘다. 두 화면을 만들기 전에 선명한 도착 구도를 설계한다."
+        },
+        {
+          "index": 1,
+          "text": "팬 방향이 반대거나 밝기가 맞지 않으면 이음새가 드러난다. 대상을 벗어나는 거친 휩 팬, 수평 모션 블러와 다음 장면의 선명한 정지를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "전환, 웃음의 핵심 또는 갑작스러운 시선 이동에 사용한다. 예를 들어 화면 밖을 바라본 뒤 블러를 거쳐 이미 진행 중인 다른 방으로 전환한다."
+        },
+        {
+          "index": 1,
+          "text": "관객이 읽어야 할 정보 위를 휩 팬으로 지나가지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pan Left와 Pan Right는 중간 내용이 읽힌다. Whip Tilt는 같은 발상을 수직 회전축에 적용한다."
+        },
+        {
+          "index": 1,
+          "text": "Crash Zoom In은 초점 거리를 바꿔 방사형 블러를 만든다. Whip Pan은 알아볼 수 없을 정도로 빠르게 수평 회전한 뒤 멈춘다."
+        },
+        {
+          "index": 2,
+          "text": "Whip Tilt\n수평 휩 대신 수직 방향의 충격을 만든다."
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n타격, 깨달음 또는 웃음을 주는 순간을 강조한다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Whip Tilt"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Shaun of the Dead는 빠른 시각적 연결로 일상과 이동을 압축한다. Hot Fuzz는 휩에 가까운 움직임으로 설명을 빠르게 진행한다."
+        },
+        {
+          "index": 1,
+          "text": "Baby Driver와 Whiplash는 블러의 타이밍을 음악과 타격에 맞춘다. 음악 목록보다 맞물리는 블러와 도착을 참고한다."
+        },
+        {
+          "index": 2,
+          "text": "Shaun of the Dead 2004\n빠른 시각 전환으로 일상과 이동을 압축한다."
+        },
+        {
+          "index": 3,
+          "text": "Hot Fuzz 2007\n급격한 움직임과 화면 연결로 설명을 빠르게 진행한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "블러가 생기지 않는 빠른 Pan Right나 Crash Zoom In으로 잘못 표현될 수 있다. 중간 정보가 읽히거나 방사형 줌 블러가 나타나거나 이음새 양쪽의 블러 방향이 다른지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "중간은 알아볼 수 없게 만들고 연결부를 맞춘 뒤 선명하게 멈춘다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Whip Pan이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "화면이 수평 모션 블러로 변할 정도로 빠른 팬입니다. 컷을 감추거나 새 구도를 강하게 강조하는 데 사용합니다."
+        },
+        {
+          "index": 2,
+          "text": "Whip Pan과 Crash Zoom In의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In은 초점 거리를 바꿔 방사형으로 흐려집니다. Whip Pan은 카메라를 수평 회전해 옆으로 흐려진 뒤 새로운 방향에서 선명해집니다."
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "시선을 순간적으로 전환하거나 두 촬영 화면을 자연스럽게 연결할 때 사용합니다. 풍경을 자세히 보여 주는 데는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Whip Pan을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "극도로 빠른 수평 팬, 강한 모션 블러와 지정한 대상에서 선명한 정지를 요구하세요. 컷으로 사용한다면 양쪽의 블러 방향을 맞춥니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Whip Pan 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Whip Tilt"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Whip Pan"
+    }
+  ]
+}

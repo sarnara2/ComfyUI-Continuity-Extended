@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/soft-light",
+  "sourceHtmlSha256": "1d98340ec2529ea517c21f65a1846d394d849f9945527a9654b65df1b95cc8a8",
+  "description": "소프트 라이트는 겉보기 크기가 큰 광원에서 나와 얼굴과 몸을 감싸고 그림자를 점진적으로 전환한다. 반사는 더 넓고 희미해지며 질감이 줄어든다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "친절함, 기억, 흐린 날 또는 북쪽 창문처럼 주광의 방향은 유지하되 코 그림자는 점진적으로 변한다. 피부가 부드럽고 방은 숨 쉴 여유가 느껴진다."
+        },
+        {
+          "index": 1,
+          "text": "필이 약하면 대비는 여전히 가능하므로 부드러운 빛이 곧 High-Key는 아니다. 블라인드 고보, 한낮 결투 또는 날카로운 스플릿에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "광원이 너무 커서 피사체를 둘러싸면 방향이 사라지고 무방향의 주변광이 된다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "피사체 앞 마지막 광면을 확산천, 북라이트, 흐린 하늘, 큰 창문이나 반사 벽처럼 크게 만든다. 더 가깝고 클수록 부드럽다."
+        },
+        {
+          "index": 1,
+          "text": "확산된 5600K 주광색이나 큰 갓을 통과한 텅스텐을 자주 사용한다. 주광의 방향은 유지한다."
+        },
+        {
+          "index": 2,
+          "text": "큰 광원에서 [Subject]를 감싸는 부드러운 빛과 완만한 그림자 전환, 북쪽 창문의 자연광을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "아름다움, 기억, 친절함과 자연광 실내 또는 모공을 거칠게 강조하지 않을 클로즈업에 사용한다. 투사된 무늬나 심문이 필요할 때는 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hard Light는 반대 성질이다. Bounce Light는 부드러운 빛을 만드는 방법이다."
+        },
+        {
+          "index": 1,
+          "text": "Window Light는 건축물 특성상 크고 부드러운 경우가 많다. Glam은 부드러운 주광에 확산과 캐치라이트를 더한다."
+        },
+        {
+          "index": 2,
+          "text": "High-Key는 부드러운 광원과 많은 필을 쓰지만 큰 빛을 제한해 부드러운 Low-Key도 만들 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "Bounce Light\n방향을 잃지 않고 부드럽게 한다."
+        },
+        {
+          "index": 4,
+          "text": "Window Light\n조명한 티가 나지 않는 낮 실내."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bounce Light"
+        },
+        {
+          "index": 1,
+          "alt": "Window Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Tree of Life와 Call Me by Your Name은 큰 자연광이 피부와 방을 감싸게 한다. 부드러움은 미용 필터가 아닌 하늘과 창문의 크기에서 나온다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "강한 빛이나 방향 없는 주변광이 될 수 있다. 날카로운 경계가 있거나 주광 방향 자체가 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "광원을 키우되 얼굴 한쪽에 유지한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Soft Light란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "겉보기 크기가 큰 광원에서 나와 피사체를 감싸고 그림자 경계를 점진적으로 만드는 빛입니다. 질감은 줄지만 방향은 유지할 수 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Soft Light와 Bounce Light의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Soft는 빛의 성질입니다. Bounce는 큰 표면에 반사해 이를 만드는 한 방법이며 조명 앞의 확산천도 다른 방법입니다."
+        },
+        {
+          "index": 4,
+          "text": "Soft Light는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "친절함, 기억과 대부분의 낮 실내에 사용합니다. 그래픽적인 그림자나 선명한 고보가 필요할 때는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Soft Light를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "큰 광원, 감싸는 빛과 부드러운 그림자 전환을 지정하세요. 한쪽의 창문이나 확산천을 명시해 방향을 유지합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Soft Light example"
+    },
+    {
+      "index": 1,
+      "alt": "Bounce Light"
+    },
+    {
+      "index": 2,
+      "alt": "Window Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Soft Light"
+    }
+  ]
+}

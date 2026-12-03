@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/slow-zoom-in",
+  "sourceHtmlSha256": "c0bcaf9ae287a1c62dbe27791c923b459319f613d2016216cb84f075f64662f2",
+  "description": "Slow Zoom In 在摄影机机身固定时缓慢增加焦距，逐渐收紧画面。摄影机位置不变，画面放大并产生更明显的空间压缩感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "镜头像不需走动便逐渐收紧的思绪；空间关系保持，观众感到被注视或分析而非有人走近。"
+        },
+        {
+          "index": 1,
+          "text": "面孔变大，墙的位置关系不变，压力来自光学变化；适合注意力收窄而房间不应重新排列。"
+        },
+        {
+          "index": 2,
+          "text": "如果要通过进入同一空间来走进人物内心，则应使用实体接近，因为变焦不会改变摄影机位置。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定稳固三脚架，保持高度、俯仰与位置不变。"
+        },
+        {
+          "index": 1,
+          "text": "数秒内平滑改变焦距，并随景深变浅预演焦点补偿；远处平面看似更靠近主体，实际无人移动。"
+        },
+        {
+          "index": 2,
+          "text": "提示机身固定、缓慢光学推近、压缩增强，并明确禁止推轨视差。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合在建筑关系不变时增加静止人物的压力，例如监控长焦在人群中缓慢隔离一人。"
+        },
+        {
+          "index": 1,
+          "text": "如果前景物必须滑动以证明摄影机走入空间，则不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly In 让整个摄影机移动，使前景和背景速度不同；Push In 是实体或虚拟走近，用于表现顿悟。"
+        },
+        {
+          "index": 1,
+          "text": "Crash Zoom In 使用相同光学机制但速度更快；摄影机位置必须不变时选择 Slow Zoom In。"
+        },
+        {
+          "index": 2,
+          "text": "Push In\n让想法落下，不要太快。"
+        },
+        {
+          "index": 3,
+          "text": "Dolly In\n进入内心、房间或威胁，摄影机移动改变空间关系。"
+        },
+        {
+          "index": 4,
+          "text": "Crash Zoom In\n强调打击、顿悟或喜剧突转。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Push In"
+        },
+        {
+          "index": 2,
+          "alt": "Dolly In"
+        },
+        {
+          "index": 4,
+          "alt": "Crash Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《窃听大阴谋》用逐渐收紧的长焦在联合广场隔离人物；《血色将至》和《霓裳魅影》用缓慢光学收紧表现耐心与审视。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴固定机身压缩的视觉语言，不复制画面。"
+        },
+        {
+          "index": 2,
+          "text": "Barry Lyndon 1975\n缓慢变宽揭示绘画般社会场面。"
+        },
+        {
+          "index": 3,
+          "text": "The Conversation 1974\n开场监控视角逐渐隔离联合广场人物。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Barry Lyndon 1975"
+        },
+        {
+          "index": 1,
+          "alt": "The Conversation 1974"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Dolly In 或被当成变焦的数字裁切；如果前景椅子相对墙滑动，摄影机发生了位移。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：固定机身、真实焦距变化，最后保持紧构图。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Slow Zoom In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机支撑固定，焦距逐渐增加；画面变紧、空间显得压缩，但摄影机不进入新位置。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Zoom In 与 Dolly In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly In 移动摄影机并改变透视与视差；Slow Zoom In 只改变焦距，主体变大而平面相对几何关系保持。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Slow Zoom In？"
+        },
+        {
+          "index": 5,
+          "text": "需要压力、审视或缓慢隔离，同时房间必须保持同一空间时使用；真正需要进入空间时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Slow Zoom In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定固定三脚架、光学推近、时长和机身不移动。例如：camera body locked, lens slowly zooming in for 6 seconds, compression increasing, no dolly."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Slow Zoom In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Push In"
+    },
+    {
+      "index": 5,
+      "alt": "Dolly In"
+    },
+    {
+      "index": 7,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Barry Lyndon 1975"
+    },
+    {
+      "index": 10,
+      "alt": "The Conversation 1974"
+    },
+    {
+      "index": 11,
+      "alt": "Slow Zoom In"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/low-angle",
+  "sourceHtmlSha256": "f052622d7546dcaaf43c00db52c6ffc904e5cd6a62b213f3becc508c3b863e15",
+  "description": "로 앵글은 눈높이 아래에서 피사체를 올려다보아 수직선이 모이고 천장이나 하늘이 강조된다. 카메라가 낮은 데 그치지 않고 위로 기울어져 위엄이나 위압감을 만든다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "올려다보는 시선은 몸을 건축물처럼 만든다. 문틀, 천장 들보와 턱 아래쪽이 화면에 들어온다."
+        },
+        {
+          "index": 1,
+          "text": "문간의 상사, 조각상 또는 위협이 화면 위를 차지하고 관객은 바닥에 있는 듯하다. Citizen Kane은 실제 천장을 만들고 때로 바닥에 구덩이를 파 올려다보는 공간에 천장을 넣었다."
+        },
+        {
+          "index": 2,
+          "text": "낮은 위치에서 수평으로 보는 카메라와 혼동하지 않는다. 다다미나 앉은 높이에서 수평으로 보는 것은 앉은 Eye Level에 가까운 높이 선택이다."
+        },
+        {
+          "index": 3,
+          "text": "Ozu의 방은 카메라가 낮아도 가족을 탑처럼 만들지 않는다. 그 설정에서 위로 기울이면 표현이 달라진다."
+        },
+        {
+          "index": 4,
+          "text": "동등한 대화나 마천루를 극단적으로 올려다보는 장면에는 적합하지 않다. 적당한 올려다보기는 위계가 있는 인물상이다."
+        },
+        {
+          "index": 5,
+          "text": "극단적인 올려다보기는 Worm's-Eye View다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라를 피사체의 눈 아래, 가슴이나 허리 높이 또는 바닥의 구멍에 두고 수직선이 화면 위쪽으로 모이도록 기울인다. 광각은 수렴을 강조하고 긴 렌즈는 같은 높이에서 덜 늘어난다."
+        },
+        {
+          "index": 1,
+          "text": "천장의 실제 조명은 자연스러운 주요 광원이 될 수 있다. Dutch Angle을 함께 사용하지 않는다면 수평 회전은 유지한다."
+        },
+        {
+          "index": 2,
+          "text": "눈높이 아래에서 올려다보는 로 앵글, 모이는 수직선과 화면 속 천장이나 하늘을 지정한다. 흙바닥에서 수직으로 올려다보는 화면은 제외한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "문간을 채우는 사람처럼 권력, 기념비적 느낌이나 위압감이 필요할 때 사용한다. 예를 들어 앉은 청자의 시점에서 선 인물을 바라보며 천장 들보가 머리 위를 채운다."
+        },
+        {
+          "index": 1,
+          "text": "모든 주인공을 기본 포스터처럼 무조건 올려다보지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Eye Level은 시선이 수평이다. Worm's-Eye View는 지면 또는 그 아래에서 급격히 올려다보아 대상이 탑처럼 보이고 수직선이 안쪽으로 모인다."
+        },
+        {
+          "index": 1,
+          "text": "Ground Level은 바닥 높이를 뜻하며 위가 아닌 흙바닥을 따라 볼 수도 있다. High Angle은 반대 방향의 기울기다."
+        },
+        {
+          "index": 2,
+          "text": "Trunk Shot은 용기 내부에서 올려다보는 위치를 뜻하며 단순한 기울기만은 아니다."
+        },
+        {
+          "index": 3,
+          "text": "Worm's-Eye View\n피사체는 탑이고 관객은 먼지처럼 작다."
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n취약함, 감시 또는 방의 배치를 보여 준다."
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n기본적인 수평 시선이다. 의도가 없으면 위나 아래로 기울이지 않는다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Worm's-Eye View"
+        },
+        {
+          "index": 1,
+          "alt": "High Angle"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Citizen Kane은 낮은 카메라로 올려다보아 천장과 위압적인 인물을 대치 장면에 넣는다. Touch of Evil은 Quinlan을 비슷하게 촬영해 덩치가 화면을 지배하게 한다."
+        },
+        {
+          "index": 1,
+          "text": "The Dark Knight는 의상과 건축물을 올려다보아 인물이 구조물처럼 보이게 한다. Tokyo Story와 Late Spring은 흔히 혼동되지만 카메라가 낮고 대체로 수평이다."
+        },
+        {
+          "index": 2,
+          "text": "Tokyo Story 1953\n낮고 안정된 시점으로 가정 내 대화를 촬영한다."
+        },
+        {
+          "index": 3,
+          "text": "Late Spring 1949\n앉은 높이의 실내와 정교하게 배치된 가정 대화."
+        },
+        {
+          "index": 4,
+          "text": "Citizen Kane 1941\n로 앵글 대치 장면에서 천장과 위압적인 인물이 화면을 채운다."
+        },
+        {
+          "index": 5,
+          "text": "Touch of Evil 1958\n위압적으로 보이는 Quinlan의 로 앵글 장면."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tokyo Story 1953"
+        },
+        {
+          "index": 1,
+          "alt": "Late Spring 1949"
+        },
+        {
+          "index": 2,
+          "alt": "Citizen Kane 1941"
+        },
+        {
+          "index": 3,
+          "alt": "Touch of Evil 1958"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Worm's-Eye View나 일반적인 Ground Level의 신발 화면으로 잘못 표현될 수 있다. 콧구멍과 하늘의 소실점만 보이거나 신발만 보이는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "눈높이 아래에서 위로 기울이되 눈과 입을 알아볼 수 있게 하고 천장을 넣는다. 반대로 Ozu의 화면은 높이가 낮아도 카메라는 수평이다."
+        },
+        {
+          "index": 2,
+          "text": "문과 바닥 선이 직교 상태로 유지된다면 위로 기울이지 않은 것이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 로 앵글이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "피사체의 눈높이 아래에서 올려다보는 구도입니다. 수직선이 모이고 천장이나 하늘이 넓어져 눈높이 인물상보다 대상이 크게 보입니다."
+        },
+        {
+          "index": 2,
+          "text": "로 앵글과 Worm's-Eye View의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "로 앵글은 얼굴을 알아볼 수 있는 적당한 올려다보기입니다. Worm's-Eye View는 바닥이나 그 아래에서 극단적으로 올려다보아 대상이 탑처럼 보입니다."
+        },
+        {
+          "index": 4,
+          "text": "로 앵글은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "앉은 청자 위에 선 위협이나 문간의 인물처럼 권력과 위압감을 구도에 담을 때 사용합니다. 기본적인 미화 효과로 남용하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 로 앵글을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "눈높이 아래에서 [Subject]를 올려다보고 수직선이 모이며 천장이 화면에 들어온다고 지정하세요. Worm's-Eye View나 신발만 보이는 바닥 화면은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Low Angle 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Worm's-Eye View"
+    },
+    {
+      "index": 4,
+      "alt": "High Angle"
+    },
+    {
+      "index": 6,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 7,
+      "alt": "Tokyo Story 1953"
+    },
+    {
+      "index": 8,
+      "alt": "Late Spring 1949"
+    },
+    {
+      "index": 9,
+      "alt": "Citizen Kane 1941"
+    },
+    {
+      "index": 10,
+      "alt": "Touch of Evil 1958"
+    },
+    {
+      "index": 11,
+      "alt": "Low Angle"
+    }
+  ]
+}

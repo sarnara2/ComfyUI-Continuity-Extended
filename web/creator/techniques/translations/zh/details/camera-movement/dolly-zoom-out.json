@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/dolly-zoom-out",
+  "sourceHtmlSha256": "808d1e69e2aa243b78bbc2ac7d0e4a908e8c14dc7e3a489a97bbc58bd7fd1293",
+  "description": "Dolly Zoom Out 让摄影机实体后退，同时镜头变焦推近；人物大小保持或缓慢缩小，背景空间拉伸。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "离开人物却保留脸部：走廊延长、房间变成隧道、人物被留在拉伸的空间中。"
+        },
+        {
+          "index": 1,
+          "text": "后退是真实的，镜头与之相反使人物不至于立刻变成小点；普通 Pull Out 则自然缩小所有人。"
+        },
+        {
+          "index": 2,
+          "text": "普通 Zoom In 从固定支架收紧；复合运动在空间扩张时保留脸部。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "沿镜头轴线 Dolly Out，同时变焦至更长焦距，协调使主体保持大小或缓慢缩小；随着后退，背景透视压缩并拉伸。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Dolly zoom out on [Subject], the figure shrinking or holding while space yawns, a retreat that stretches the room."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合离开人物但仍保留脸部，同时拉伸房间；普通增加头顶空间不必使用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Zoom 是上位概念；Pull Out 以后退保持自然透视。"
+        },
+        {
+          "index": 1,
+          "text": "Dolly Zoom In 反向组合，是靠近时反向变焦；Out 在离开时拉伸深度。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom\n地面不再稳定的顿悟。"
+        },
+        {
+          "index": 3,
+          "text": "Pull Out\n展现情绪周围的环境。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Zoom"
+        },
+        {
+          "index": 2,
+          "alt": "Pull Out"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《鬼驱人》将走廊拉长，后退却不放开人物；《好家伙》也用复合技法令空间不安。"
+        },
+        {
+          "index": 1,
+          "text": "语法：离开、保留脸部、拉伸房间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Pull Out：人物变小，房间保持自然透视。"
+        },
+        {
+          "index": 1,
+          "text": "同时 Dolly Out 和 Zoom In，让背景拉伸，脸部保持或缓慢缩小。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dolly Zoom Out 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机后退同时变焦推近，人物保持或缓慢缩小，背景拉伸。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom Out 与 Pull Out 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Pull Out 以自然透视后退、人物变小；Dolly Zoom Out 以反向变焦抵消后退，使空间扭曲。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dolly Zoom Out？"
+        },
+        {
+          "index": 5,
+          "text": "希望离开人物却保留脸部，同时让空间伸展时；普通头顶空间调整不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dolly Zoom Out 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 dolly out plus zoom in。例如：Dolly zoom out on [Subject], the figure shrinking or holding while space yawns, a retreat that stretches the room."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dolly Zoom Out 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Zoom"
+    },
+    {
+      "index": 5,
+      "alt": "Pull Out"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Dolly Zoom Out"
+    }
+  ]
+}

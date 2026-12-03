@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/canvas",
+  "sourceHtmlSha256": "e1cc8b80bfe1a975e827a6944b3e7477560b7b154dcec8bf7cd2ba8aa17389d6",
+  "description": "Canvas 让摄影主体呈现油画材质：可见刷毛、画布纹理和高光厚涂，眼睛仍有神。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合手绘肖像、片头或回忆；仍按人物镜头构图，再让画面材质成为颜料，常用固定肖像距离以读出笔触。"
+        },
+        {
+          "index": 1,
+          "text": "看不到笔触只是调色而非 Canvas；未完成线稿、光点色彩或湿画过程不适合。"
+        },
+        {
+          "index": 2,
+          "text": "它们分别更接近 Sketch、Monet Muse 和 Hand Paint；奢侈品广告可考虑 Magazine。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用眼平 50 至 85mm 固定机位，北窗或大型柔光，遵循画家工作室照明。"
+        },
+        {
+          "index": 1,
+          "text": "要求可见刷毛、画布纹理、高光厚涂及下方摄影结构。提示词：Canvas treatment of [Subject], visible brush, oil tooth, a painting that still has a face."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合完成的手绘肖像、片头静帧或绘画感记忆；没有纹理的平滑滤镜不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Monet Muse 让碎色在眼中混合、以光为主体；Sketch 在上色前停止。"
+        },
+        {
+          "index": 1,
+          "text": "Hand Paint 展示湿画过程；Akrill 是表面的塑料感海报颜料。"
+        },
+        {
+          "index": 2,
+          "text": "Canvas 是完成的油画材质。"
+        },
+        {
+          "index": 3,
+          "text": "Monet Muse\n光是主体。"
+        },
+        {
+          "index": 4,
+          "text": "Sketch\n在上色前停止。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Monet Muse"
+        },
+        {
+          "index": 1,
+          "alt": "Sketch"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《至爱梵高》让整幅画面成为油画，同时保留人物眼神；《磨坊与十字架》将绘画空间重新调度成活着的人群。"
+        },
+        {
+          "index": 1,
+          "text": "颜料是物质，而非一层光漆。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "平滑塑料式绘画而无纹理，或与 Sketch 线条混杂；看不到笔触是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "加入刷毛、画布织纹、高光厚涂和有眼神的脸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Canvas 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "具有油画材质的摄影构图，可见刷毛、画布纹理及仍有眼神的脸。"
+        },
+        {
+          "index": 2,
+          "text": "Canvas 与 Monet Muse 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Canvas 强调刷毛和画布物质；Monet Muse 通过碎色光点形成视觉混合。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Canvas？"
+        },
+        {
+          "index": 5,
+          "text": "手绘肖像、片头和记忆；未完成素描、湿画过程或无笔触的平滑滤镜不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Canvas 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定肖像镜头、窗光，再写 Canvas treatment of [Subject], visible brush, oil tooth, a painting that still has a face，要求刷毛、纹理并保留眼睛。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Canvas 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Monet Muse"
+    },
+    {
+      "index": 2,
+      "alt": "Sketch"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Canvas"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/zoom",
+  "sourceHtmlSha256": "786adaaa57332645d06885fe885fea6a0ca72e652a6dc089f615e28bea697325",
+  "description": "Zoom 在摄影机不移动时改变焦距；镜头节点固定，远近物体一起放大或缩小，不产生实体移动视差。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不走动地改变大小；监视、强调或突击感由镜头完成。"
+        },
+        {
+          "index": 1,
+          "text": "背景不发生层次错动，只在画面中占更多或更少空间；需要房间有真实空间感时应使用 Dolly。"
+        },
+        {
+          "index": 2,
+          "text": "复合技法 Dolly Zoom 有意让移动与变焦相反；用变焦伪装空间行走会暴露平面感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "机身固定，使用变焦镜头，常架在三脚架上；变焦推近趋向长焦，拉远趋向广角。"
+        },
+        {
+          "index": 1,
+          "text": "近物不产生行走视差。提示词：Zoom on [Subject], optical magnification, camera body still, space flattening or opening without parallax."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合从一个机位改变景别，例如监视、快速转向一张脸或缓慢收紧；不要把 Dolly 称作 Zoom。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Zoom In 是慢速变焦推近；Crash Zoom In 是快速强调。"
+        },
+        {
+          "index": 1,
+          "text": "Dolly Zoom 将反方向移动与变焦结合使透视变形；Dolly 则实体移动并产生视差。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n强调击打、顿悟或喜剧效果。"
+        },
+        {
+          "index": 4,
+          "text": "Dolly Zoom\n让地面不再稳定的顿悟，谨慎使用。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Slow Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Dolly Zoom"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《窃听大阴谋》用光学放大表现监视；《大白鲨》海滩惊吓是 Dolly Zoom，不应称为普通变焦。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Dolly In：灯具或门框相对滑动，出现真实视差。"
+        },
+        {
+          "index": 1,
+          "text": "固定摄影机，只改变焦距，让各层一起缩放。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Zoom 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机机身不动而改变焦距，使画面大小变化但没有实体位移视差。"
+        },
+        {
+          "index": 2,
+          "text": "Zoom 与 Dolly 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly 在空间中移动，近物相对远物滑动；Zoom 只改变镜头焦距。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Zoom？"
+        },
+        {
+          "index": 5,
+          "text": "需要从固定位置监视、快速放大或缓慢收紧时；不要用它伪装穿过房间。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Zoom 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 optical magnification 和 no camera travel。例如：Zoom on [Subject], optical magnification, camera body still, space flattening or opening without parallax."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Zoom 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Dolly Zoom"
+    },
+    {
+      "index": 9,
+      "alt": "Zoom"
+    }
+  ]
+}

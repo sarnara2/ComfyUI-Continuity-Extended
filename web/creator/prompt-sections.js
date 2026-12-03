@@ -10,6 +10,8 @@ import { clearButton } from "./clear.js";
 import { refineButton, refineActivity } from "./refine.js";
 import { openTaskHelp, openTaskPresets } from "./summary-tasks.js";
 import { openDialogueComposer } from "./dialogue-composer.js";
+import { techniqueActions } from "./technique-actions.js";
+import { maskTechniques } from "./technique-syntax.js";
 
 const FIELDS = new Set(["subject_definitions", "summary", "retention_analysis",
   "detailed_description", "integrated_multimodal_description", "overall_soundscape", "non_diegetic_music"]);
@@ -26,8 +28,11 @@ export function splitExplicitPrompt(text) {
     else if (value) plain.push(value);
     lines = [];
   };
-  for (const line of String(text ?? "").split(/\r?\n/)) {
-    const trimmed = line.trimStart();
+  const source = String(text ?? "");
+  const visibleLines = maskTechniques(source).split(/\r?\n/);
+  for (const [index, line] of source.split(/\r?\n/).entries()) {
+    const visible = visibleLines[index];
+    const trimmed = visible.trimStart();
     const mark = trimmed.match(/^(`{3,}|~{3,})/);
     if (mark && !quote) {
       if (!fence) fence = mark[1][0];
@@ -35,13 +40,14 @@ export function splitExplicitPrompt(text) {
       lines.push(line);
       continue;
     }
-    let quotedLine = line;
+    let quotedLine = visible;
     let matched = false;
     if (!fence && !quote) {
-      const heading = line.match(/^[ \t]*([a-z_]+)[ \t]*:[ \t]*(.*)$/);
+      const heading = visible.match(/^[ \t]*([a-z_]+)[ \t]*:/);
       if (heading && FIELDS.has(heading[1])) {
-        flush(); name = heading[1]; lines.push(heading[2]);
-        quotedLine = heading[2]; matched = true;
+        const end = heading[0].length;
+        flush(); name = heading[1]; lines.push(line.slice(end).replace(/^[ \t]+/, ""));
+        quotedLine = visible.slice(end); matched = true;
       }
     }
     if (!matched) lines.push(line);
@@ -135,6 +141,10 @@ export class SegmentPromptSections {
         onclick: (event) => { event.stopPropagation(); openDialogueComposer(event.currentTarget, this.editor); } });
       actions.unshift(compose);
     }
+    if (field === "prompt") actions.unshift(...techniqueActions({
+      box: this.editor.prompt, kind: "segment", getOwner: () => this.editor.state,
+      getPiece: () => this.editor.piece, getCastAssets: () => S.castAssets(this.editor.castPiece),
+    }));
     if (this.editor.refineTarget) {
       actions.push(this.refineControl(field, title));
     }

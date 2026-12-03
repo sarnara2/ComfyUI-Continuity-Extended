@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/smash-cut",
+  "sourceHtmlSha256": "96b5c767449703a7f37ef5fe613112cae7f61827a979697a1d8311170e09c0eb",
+  "description": "Smash Cut 在画面、声音、语气、尺度或时间上进行突然高反差切换：前一侧已建立安静、祈祷或结束状态，后一侧直接打破它，不用柔和混合。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜间行走越来越紧张，一扇公共汽车门突然嘶响进入画面。"
+        },
+        {
+          "index": 1,
+          "text": "惊吓来自车辆而非怪物，切镜同时是笑点与打击；又如墓前探访平静下来，随后一只手破土而出。"
+        },
+        {
+          "index": 2,
+          "text": "下一个画面应带来冲击，反差本身就是意义。"
+        },
+        {
+          "index": 3,
+          "text": "两侧相似或需要观众留在同一连续动作中时不适合；相似构图中跳过时间是 Jump Cut。"
+        },
+        {
+          "index": 4,
+          "text": "偷入几帧另一画面是 Flash Cut；必须先建立第一种状态。"
+        },
+        {
+          "index": 5,
+          "text": "没有安静或神圣状态作为铺垫，突切只剩响亮。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让 A 保持足够久以建立语气、尺度或表面结束感；切到 B 时大幅改变亮度、响度、景别或主体类型，例如安静到噪声、室内到爆炸、圣歌到谋杀。"
+        },
+        {
+          "index": 1,
+          "text": "不用叠化或淡入淡出，除非匹配本身就是冲突，否则不匹配轮廓。画面与声音可一起撞击，也可延迟声音形成第二次冲击。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：from [Subject] to a violently different image, no polite dissolve."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合假结尾、黑暗中的公共汽车、从亲吻切到警笛；不要每次场景变化都用。"
+        },
+        {
+          "index": 1,
+          "text": "A 没有建立安静、神圣或结束感时，B 就没有可打破的状态。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Jump Cut 在相似构图中跳过时间；Crash Cut 用硬碰撞作节奏或进入事件内部；Smash Cut 在铺垫后以反差打破状态。"
+        },
+        {
+          "index": 1,
+          "text": "Match Cut 押韵，Smash Cut 通常拒绝押韵；Cross-Cutting 随时间交替，Smash 是一次猛烈接合。"
+        },
+        {
+          "index": 2,
+          "text": "Jump Cut\n不要抚平，展示跳跃。"
+        },
+        {
+          "index": 3,
+          "text": "Match Cut\n两张图表达同一思想。"
+        },
+        {
+          "index": 4,
+          "text": "Graphic Match\n形状带观众穿越时间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Jump Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Match Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Graphic Match"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《豹人》用公共汽车打断紧张行走，剪切同时造成惊吓和释放；《魔女嘉莉》让余波平静，再打破尾声。"
+        },
+        {
+          "index": 1,
+          "text": "《爆裂鼓手》将安静撞向鼓组；《奥本海默》让三位一体闪光先于爆炸声到达。"
+        },
+        {
+          "index": 2,
+          "text": "借鉴反差语言，不复制镜头。"
+        },
+        {
+          "index": 3,
+          "text": "Carrie 1976\n看似结束的余波和墓前探访通向最后的不安事件。"
+        },
+        {
+          "index": 4,
+          "text": "Oppenheimer 2023\n先看到三位一体爆炸，随后听到完整爆炸声。"
+        },
+        {
+          "index": 5,
+          "text": "Cat People 1942\n公共汽车打断紧张的夜间行走。"
+        },
+        {
+          "index": 6,
+          "text": "The Exorcist III 1990\n医院走廊长时间观察后发生突然袭击。"
+        },
+        {
+          "index": 7,
+          "text": "Alien 1979\n猫 Jones 发出看似威胁的声音或动作，实际有无害解释。"
+        },
+        {
+          "index": 8,
+          "text": "Cat People 1942\n驶近的公共汽车解除一次即时袭击预期。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是礼貌的 Dissolve 或相同机位 Jump Cut：A、B 亮度、尺度和语气相似，没有撞击。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：在 A 建立状态，B 至少改变两个维度，如声音与尺度或语气与时间，然后硬切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Smash Cut 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "画面、声音、语气、尺度或时间上的突然高反差接合；一侧建立状态，另一侧不经混合直接打破。"
+        },
+        {
+          "index": 2,
+          "text": "Smash Cut 与 Jump Cut 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Jump Cut 在相似构图中跳过时间；Smash Cut 离开该状态进入强烈不同的画面。前者的标志是相似，后者是反差。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Smash Cut？"
+        },
+        {
+          "index": 5,
+          "text": "安静、祈祷或假结束后，下一个画面应产生冲击时使用；不要作为默认场景变化。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Smash Cut 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定先建立的状态和相反画面。例如：Smash cut from [Subject] to a violently different image, silence to noise, no dissolve. 保持 A 后硬切到 B。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Smash Cut 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Graphic Match"
+    },
+    {
+      "index": 9,
+      "alt": "Smash Cut"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/wigglegram",
+  "sourceHtmlSha256": "a953d003427e57d533fe613c532f81681060be0bf01db3ac8963eb76a760ce2b",
+  "description": "Wigglegram 在相距几厘米的两三个视点之间短暂交替，以轻微立体跳动表现深度，而非实体轨道运动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "明信片像廉价立体光栅画般活起来，主体几乎不动。"
+        },
+        {
+          "index": 1,
+          "text": "房间在两只眼睛的视点之间跳动；适合不用长路径表现立体深度。"
+        },
+        {
+          "index": 2,
+          "text": "真实跟拍或随机摄影机抖动不适合；各层连续错动属于实体移动的 Parallax。"
+        },
+        {
+          "index": 3,
+          "text": "同一视点反复跳动则更接近 Wiggle 或 Stutter。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在几厘米基线上拍两三张同高度、同镜头静帧，以 A-B-A 交替。"
+        },
+        {
+          "index": 1,
+          "text": "前景比背景偏移更多形成双目视差，不应出现摇摄造成的运动模糊。"
+        },
+        {
+          "index": 2,
+          "text": "两帧使用相同主光，使变化只来自位置。提示词：wigglegram of the subject: two or three frames rocking, a cheap stereo shiver."
+        },
+        {
+          "index": 3,
+          "text": "视频在两个视点间短暂交替。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合肖像、产品或深度笑点呈现立体明信片、GIF 效果；不能替代穿越房间的轨道运动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Parallax 来自摄影机连续移动时各层不同速度；Wigglegram 只在固定双视点间摇动。"
+        },
+        {
+          "index": 1,
+          "text": "Stutter 是一次拍摄的时间跳步；Wiggle 是支撑微颤，不是立体帧对。"
+        },
+        {
+          "index": 2,
+          "text": "Parallax\n证明世界具有层次。"
+        },
+        {
+          "index": 3,
+          "text": "Stutter／Stop-Stutter\n思维跳帧。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Parallax"
+        },
+        {
+          "index": 2,
+          "alt": "Stutter / Stop-Stutter"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "立体光栅照片、明信片、早期网页 3D GIF 和社交立体静帧是典型应用；电影借用这一跳动。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴双眼视差语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Wiggle 抖动和微小 Dolly In：出现运动模糊或连续路径。"
+        },
+        {
+          "index": 1,
+          "text": "使用相距几厘米的两张清晰静帧交替。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Wigglegram 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "两三帧略有视点差的图像交替，使深度像立体颤动，不是连续摄影机路径。"
+        },
+        {
+          "index": 2,
+          "text": "Wigglegram 与 Parallax 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Parallax 是摄影机移动时各层的连续相对运动；Wigglegram 是两个固定立体视点间的短循环。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Wigglegram？"
+        },
+        {
+          "index": 5,
+          "text": "需要立体明信片或 GIF 式深度感时；场景需要真正跟拍时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Wigglegram 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Wigglegram of [Subject], two or three frames rocking, a cheap stereo shiver；视频使用两视点短暂交替，主体静止、基线较小。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Wigglegram 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Parallax"
+    },
+    {
+      "index": 5,
+      "alt": "Stutter / Stop-Stutter"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Wigglegram"
+    }
+  ]
+}

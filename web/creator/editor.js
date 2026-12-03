@@ -40,6 +40,7 @@ import * as Turbo from "./turbo.js";
 import * as Guide from "./guide.js";
 import { viewUrl, thumbUrl, probe, probeAudio, primeSettings, buildPlate, stillUrl } from "./api.js";
 import * as S from "./state.js";
+import { techniqueActions } from "./technique-actions.js";
 import { describeRatio, framesForSeconds, isTrainedLength,
          rulesFor, secondsForFrames } from "./canvas.js";
 
@@ -500,7 +501,14 @@ export class CreatorEditor {
         // keepScroll: the well is the face's scroll container once a rewrite
         // outgrows the node, and on the canvas the wheel is the zoom.
         this.well = keepScroll(el("div", { class: "mmc-well" }, [
-          this.sectionEditor?.root ?? this.prompt.frame, this.refinePanel.root,
+          ...(this.sectionEditor ? [this.sectionEditor.root] : [
+            el("div", { class: "mmc-technique-prompt-actions" }, techniqueActions({
+              box: this.prompt, kind: "segment", getOwner: () => this.state,
+              getPiece: () => this.piece, getCastAssets: () => S.castAssets(this.castPiece),
+            })),
+            this.prompt.frame,
+          ]),
+          this.refinePanel.root,
         ])),
         this.pillsHost,
       ]),

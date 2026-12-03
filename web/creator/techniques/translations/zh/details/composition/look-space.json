@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/look-space",
+  "sourceHtmlSha256": "7b5c63ba508c016a0d809a609086cde1c7c9f9f12cbf68026e65faa62656a89d",
+  "description": "Look Space 是视线前方所拥有的画面空间，重要对象常在画外；剪辑可将这一目光连接到所见对象。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "脸与一块空白空间可以构成整个场景，观众等待进入的人、画作或庭院窗户。"
+        },
+        {
+          "index": 1,
+          "text": "多余空间属于未见之物，而非主体。"
+        },
+        {
+          "index": 2,
+          "text": "没有目光时不适用；脸直视镜头旁的空白不是视线空间。"
+        },
+        {
+          "index": 3,
+          "text": "它只是剩余边距；需要对象入画就应直接放入，不要把空气假装成谜。"
+        },
+        {
+          "index": 4,
+          "text": "Look Space 是构图，POV 切镜可完成它。"
+        },
+        {
+          "index": 5,
+          "text": "也可一直停留目光而不揭示，形成另一种残酷。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "除非有意 Short Siding，在目光方向比后脑留下更多画面；下一镜是对象时匹配视线高度和方向。"
+        },
+        {
+          "index": 1,
+          "text": "侧面或四分之三角度可让视线拥有的空间明显；除非竞争是重点，不要填入竞争面孔。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Generous look space for [Subject], the off-screen gaze owning a field of air, tension in what we cannot see."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "注意对象在画外或即将进入时使用，如观察者、画家、狙击手或门口恋人；对镜访谈旁无用空白不是视线空间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lead Room 包括行进方向的空间；Look Space 特指朝对象的目光，尤其对象在画外。"
+        },
+        {
+          "index": 1,
+          "text": "POV 是所见的镜头；Look Space 是人物正在看的镜头。"
+        },
+        {
+          "index": 2,
+          "text": "Short Siding 刻意扣减此空间；Reaction Shot 可只拍脸而空间极少。"
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frame 可把对象置于视线空间中的窗口。"
+        },
+        {
+          "index": 4,
+          "text": "Lead Room\n即使站着，也有要去的方向。"
+        },
+        {
+          "index": 5,
+          "text": "Point of View\n强制认同，观众成为角色。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Lead Room"
+        },
+        {
+          "index": 1,
+          "alt": "Point of View"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《后窗》先建立杰夫的视线，再以庭院活动回应；《燃烧女子的肖像》让画家与模特之间的观看成为主体。"
+        },
+        {
+          "index": 1,
+          "text": "《司汤达综合征》将安娜目光与博物馆画作对应；借用视线语法，不复制旅游景观。"
+        },
+        {
+          "index": 2,
+          "text": "《后窗》（1954）\n杰夫向外看，随后展示庭院活动。"
+        },
+        {
+          "index": 3,
+          "text": "《司汤达综合征》（1996）\n安娜的目光与博物馆画作对应。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是剩余壁纸或错误视线剪辑：空白在脸的错误一侧，或下一镜位置无法从视线几何到达。"
+        },
+        {
+          "index": 1,
+          "text": "在目光方向留空间，若揭示所见则匹配高度与角度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Look Space 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "目光拥有的画面区域，通常位于眼前；重要对象常在画外，使空白产生张力，可在剪辑中连接所见。"
+        },
+        {
+          "index": 2,
+          "text": "Look Space 与 Lead Room 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room 是运动方向的空间，也可用于站立目光；Look Space 特指目光与对象的关系。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Look Space？"
+        },
+        {
+          "index": 5,
+          "text": "重要对象在画外或即将到来，而观看的脸是当下时；访谈旁剩余边距不一定是目光。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Look Space 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Generous look space for [Subject], the off-screen gaze owning a field of air, tension in what we cannot see. 指定对象在画外，视频可另加 POV 镜头。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Look Space 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Lead Room"
+    },
+    {
+      "index": 2,
+      "alt": "Point of View"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Look Space"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/epiphany",
+  "sourceHtmlSha256": "c1080d7d7e4cd2d5def5529d8282cbe72bff87c5c45b0fdad338cf1cab02fca1",
+  "description": "Epiphany Lighting 在顿悟发生时改变照明，使面孔或人物突然成为房间中最明亮可读的重点；光找到人物，时机与理解同步，而非静态布光。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让思绪可见：昏暗室内、森林或教堂中，云、门、隐藏灯或火柴发生变化，面孔得到主光，仿佛想法打开了一盏灯。"
+        },
+        {
+          "index": 1,
+          "text": "精神与内心题材使用这种变化，让观众把曝光读成领悟；仅仅漂亮的整场戏或惊吓闪光不适合。"
+        },
+        {
+          "index": 2,
+          "text": "光池从不变化则是 Cameo 或静态光束；光束只作气氛则是没有思绪的 Volumetric Light。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先从暗处开始，再让有依据的光照到面孔，如云间阳光、门打开、实景灯变亮或遮挡解除。方向常从上方或后方来，像被赐予而非正面美颜光。"
+        },
+        {
+          "index": 1,
+          "text": "光质可为柔和包裹或突然光束，颜色常比之前的昏暗更暖或更清；视频中变化本身就是镜头。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Epiphany light on [Subject], a sudden intelligible brightness, as if the thought itself switched a lamp. Motion: Light finds [Subject] as a realization lands, the face becoming the brightest fact in the room."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "理解应被看见时使用，如决定、恩典或落下的忏悔；不要无叙事原因地随机增加亮度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cameo Lighting 把人物孤立在静态光池；Volumetric Light 显示空气中光束，Epiphany 可使用它，但任务是与脸上顿悟同步的变化。"
+        },
+        {
+          "index": 1,
+          "text": "Spotlight 是舞台灯具，不一定表示思绪；High-Key 是整个画面比例，不是揭示。"
+        },
+        {
+          "index": 2,
+          "text": "Cameo Lighting\n抹去世界，保留人物。"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light\n不仅拍主体，也要拍空气。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cameo Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《生命之树》让太阳和室内光到来，像注意力本身变亮；《沉默》在精神危机时让突然或仿佛被赐予的光照脸。"
+        },
+        {
+          "index": 1,
+          "text": "重点是变化，不是镜头眩光贴纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是静态 Cameo 或装饰性体积光束：没有变化，或亮度增加没有原因。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：先暗，再在思绪到来时让有依据的光源找到面孔。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Epiphany Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "领悟发生时使人物突然成为最明亮可读重点的照明变化，光的时机与理解同步。"
+        },
+        {
+          "index": 2,
+          "text": "Epiphany 与 Cameo Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Cameo 是暗背景中的静态孤立光池；Epiphany 是变化，思绪到来时有依据的光找到面孔。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Epiphany Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "决定或领悟应通过曝光变得可见时使用；场景没有内在转折时不要当装饰。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Epiphany Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "描述顿悟时面孔突然出现可理解的亮光；视频先暗再让光找到主体，并说明原因。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Epiphany 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Cameo Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 6,
+      "alt": "Epiphany"
+    }
+  ]
+}

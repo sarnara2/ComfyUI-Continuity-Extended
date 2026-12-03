@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/infrared",
+  "sourceHtmlSha256": "f6063d132f6521df8c3fe927538f5e719c3518552dc9599bcfecdfd1c282d4bb",
+  "description": "近赤外線（約700〜900nm）の反射を撮影する方法で、熱を写すものではありません。葉は白く、空は暗く、肌は蝋のように見えることがあります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "森が白く、空はほぼ黒になります。"
+        },
+        {
+          "index": 1,
+          "text": "顔、血管、粉、布の染料も普段と違って見えますが、場所は地球のままです。"
+        },
+        {
+          "index": 2,
+          "text": "目に見えない波長を使います。禁じられた森やライブ撮影など、実際の場所を異世界のように見せたい場合に使います。"
+        },
+        {
+          "index": 3,
+          "text": "暗闇で光を増幅するNight Visionや体温を見るThermalとは異なります。緑色で粒子があり灯りがにじむならNight Visionです。"
+        },
+        {
+          "index": 4,
+          "text": "顔が温度色のマスクならThermalです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "赤外線透過フィルターと近赤外線に感度のあるセンサーやフィルムを使います。写すのは太陽光やタングステン光の反射であり、放射熱ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "葉が白くなる効果に露出を合わせます。プロンプト: pale foliage, dark sky, waxy skin, near-infrared photograph, not green phosphor, not a thermal palette."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "尾根の騎手、白い木、黒い空、少し不自然な肌を昼の風景として見せます。熱画像の色や緑色の暗視画面にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Night Visionは残る光を増幅して通常緑色の画面に表示します。Thermalは放射熱を疑似色に変えます。"
+        },
+        {
+          "index": 1,
+          "text": "Monochromeは可視光の白黒です。赤外線写真も白黒にできますが、白い葉や黒い空は反射特性によります。"
+        },
+        {
+          "index": 2,
+          "text": "Night Vision\n暗闇で狩る視点。"
+        },
+        {
+          "index": 3,
+          "text": "Monochrome\n描画のように簡潔にする。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Night Vision"
+        },
+        {
+          "index": 1,
+          "alt": "Monochrome"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Villageは森を実際の場所のまま別世界に見せるため赤外線フィルムを使いました。ライブの赤外線写真も白い肌と暗い衣装を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Night VisionやThermalとは異なります。緑の粒子、熱の疑似色、通常の暗い木の白黒画像は違います。"
+        },
+        {
+          "index": 1,
+          "text": "葉を明るく空を暗くし、反射光の写真として保ち、ゴーグルのHUDを付けません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のInfraredとは？"
+        },
+        {
+          "index": 1,
+          "text": "近赤外線の反射を撮影する方法です。葉が白く、空が暗くなり、肌や染料が変化します。熱画像ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Night Visionとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "赤外線写真は反射する波長を写し、Night Visionは残る光を増幅して通常緑色で粒子のある画面にします。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "白い森と黒い空など、実際の風景を異なる波長で異世界のように見せたい場合に。ゴーグル視点や熱検出には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "白い葉、暗い空、蝋のような肌、近赤外線写真を指定し、緑の暗視画面と熱の疑似色を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "近赤外線撮影の例"
+    },
+    {
+      "index": 1,
+      "alt": "Night Vision"
+    },
+    {
+      "index": 2,
+      "alt": "Monochrome"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Infrared"
+    }
+  ]
+}

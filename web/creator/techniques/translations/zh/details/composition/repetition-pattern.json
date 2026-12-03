@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/repetition-pattern",
+  "sourceHtmlSha256": "b8f8d92c73068ad6dff333e99b7f5f933e7733fd9eb1e80055e4469416b20e58",
+  "description": "Repetition and Pattern 重复形状、颜色、线条、位置或动作，使观众读出柱、窗、士兵或酒店门的系统；打破重复常成为故事。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "机构、军队、酒店和工厂适合这一结构，网格拥有空间。"
+        },
+        {
+          "index": 1,
+          "text": "人物先是单位，直到不再匹配；空桌、红衣或迟到士兵无需更近镜头就可成为主体。"
+        },
+        {
+          "index": 2,
+          "text": "独特不规则的地点不适合强加图案，除非角色正试图建立秩序。"
+        },
+        {
+          "index": 3,
+          "text": "重复也可在时间中返回，如另一天的相同调度，成为结构回声。"
+        },
+        {
+          "index": 4,
+          "text": "构图仍需要可辨空间韵律，让观众衡量变化。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择重复单位并放置摄影机使其铺开，例如正面立面、长焦压叠队列或桌面俯拍；排列应可计数。"
+        },
+        {
+          "index": 1,
+          "text": "把缺项、不同颜色或行列中的静止人物放在重要位置。提示词：Repeating pattern around [Subject], columns, windows, soldiers, a break in the pattern as the story."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "酒店、办公室、军队、数据中心或合唱队等系统与复制适用；若没有任何可打破的期待，不要只把图案当壁纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Symmetry 是跨轴镜像，是一种重复；Pattern 可沿一行或整个平面重复而不镜像。"
+        },
+        {
+          "index": 1,
+          "text": "Bird’s-Eye 常通过去掉地平线揭示图案；Architexture 将材料和立面当作纹理。"
+        },
+        {
+          "index": 2,
+          "text": "Pattern 是其中可计数的网格；One-Point Perspective 可将重复引向隧道。"
+        },
+        {
+          "index": 3,
+          "text": "Symmetry\n世界被设计，或假装如此。"
+        },
+        {
+          "index": 4,
+          "text": "Bird’s-Eye View\n把生活变成棋盘或仪式。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 1,
+          "alt": "Bird's-Eye View"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《布达佩斯大饭店》重复制服、门和糕点盒，使磨损显眼；《黑客帝国》以复制构成哲学图案。"
+        },
+        {
+          "index": 1,
+          "text": "《僵尸肖恩》重复去商店的路线并改变世界；《大白鲨》和《星球大战：帝国反击战》的重复音乐动机是声音近亲。"
+        },
+        {
+          "index": 2,
+          "text": "《僵尸肖恩》（2004）\n反复去商店随世界变化而改变意义。"
+        },
+        {
+          "index": 3,
+          "text": "《大白鲨》（1975）\n重复音乐动机与鲨鱼威胁关联。"
+        },
+        {
+          "index": 4,
+          "text": "《星球大战：帝国反击战》（1980）\n帝国进行曲提供重复的音乐身份。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是繁忙布景：很多东西但没有可计数的单位。"
+        },
+        {
+          "index": 1,
+          "text": "选一个母题，安排摄影机使其重复，并突出一个不匹配。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Repetition and Pattern 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "重复形状、颜色、线条、位置或动作，使画面形成系统；图案建立期待，打破它常成为主体，也可跨时间呼应。"
+        },
+        {
+          "index": 2,
+          "text": "Repetition and Pattern 与 Symmetry 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Symmetry 跨轴镜像；Pattern 可沿行、网格或时间重复，不要求左右相同。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Repetition and Pattern？"
+        },
+        {
+          "index": 5,
+          "text": "军队、酒店、工厂、办公室或合唱队等系统；不规则私人空间除非角色正强加秩序，否则不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Repetition and Pattern 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Repeating pattern around [Subject], columns, windows, soldiers, a break in the pattern as the story. 指定并尽量数清重复单位及例外。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Repetition and Pattern 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 2,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Repetition and Pattern"
+    }
+  ]
+}

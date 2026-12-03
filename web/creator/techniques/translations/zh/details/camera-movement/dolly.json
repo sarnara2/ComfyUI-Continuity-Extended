@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/dolly",
+  "sourceHtmlSha256": "859ad1f42181676ab43db9581f7b7499819a290706a5a0b48b6d72a576cbe30d",
+  "description": "Dolly 镜头使用可滚动的平台使摄影机在空间中移动。由于镜头节点的位置改变，前景、中景与背景产生视差；变焦做不到这一点。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让摄影机行走，改变空间关系。"
+        },
+        {
+          "index": 1,
+          "text": "向前、向后或侧向移动时，支撑平台滚动，不同距离的物体相对运动，证明空间真实存在；脸变大是因为摄影机靠近，不是焦距变长。"
+        },
+        {
+          "index": 2,
+          "text": "需要房间具有真实空间感时，变焦并非合适替代；只需从固定位置收紧画面时可用变焦。"
+        },
+        {
+          "index": 3,
+          "text": "地面无法铺设轨道时应说明，并考虑稳定器或摇臂，而不是假称使用轨道。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "铺设平整轨道或在地面平稳推动车轮；通过立柱设定高度，通常为视线或胸部高度。"
+        },
+        {
+          "index": 1,
+          "text": "前进或后退沿镜头轴线，侧向移动也可由轨道车完成；保持地平线稳定。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Dolly toward or beside [Subject], camera body traveling on a smooth path, true parallax, not a zoom."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要摄影机走近人物、离开房间或沿走廊滑行时使用；不要把变焦称作 dolly。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly In 和 Dolly Out 指沿镜头轴线运动；Tracking Shot 则跟随移动的主体。"
+        },
+        {
+          "index": 1,
+          "text": "Zoom 在摄影机不动时改变焦距，因此没有行走视差；Push In 通常指较宽泛的靠近，可能用稳定器，而 dolly 指车轮和路径。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly In\n进入人物内心、房间或威胁；摄影机行走使空间关系改变。"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Out\n留下人物，或展示他们在环境中的渺小。"
+        },
+        {
+          "index": 4,
+          "text": "Tracking Shot\n陪伴行走的人；重点在旅程。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly In"
+        },
+        {
+          "index": 2,
+          "alt": "Dolly Out"
+        },
+        {
+          "index": 4,
+          "alt": "Tracking Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《闪灵》让摄影机穿过酒店空间，使其仿佛陷阱；《好家伙》利用轨道和稳定器构成连续空间。"
+        },
+        {
+          "index": 1,
+          "text": "语法：摄影机实体移动，房间各层发生相对错动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是变焦：近远物体同时放大，但灯或门框没有相对错动。"
+        },
+        {
+          "index": 1,
+          "text": "明确实体移动、真实视差和运动路径。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dolly 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机装在轮式平台上穿行空间并产生视差，是实体路径而非变焦。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly 与 Zoom 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "Zoom 在固定位置改变焦距；Dolly 移动摄影机，使近处物体相对远处滑动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dolly？"
+        },
+        {
+          "index": 5,
+          "text": "需要通过摄影机行走改变空间关系时；固定机位变焦不应称为 Dolly。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dolly 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Dolly toward or beside [Subject], camera body traveling on a smooth path, true parallax, not a zoom."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dolly 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly In"
+    },
+    {
+      "index": 5,
+      "alt": "Dolly Out"
+    },
+    {
+      "index": 7,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 9,
+      "alt": "Dolly"
+    }
+  ]
+}

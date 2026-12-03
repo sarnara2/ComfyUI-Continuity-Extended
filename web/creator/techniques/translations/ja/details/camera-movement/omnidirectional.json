@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/omnidirectional",
+  "sourceHtmlSha256": "6d0ef67bc44702345887eb1c682ecb40b9512622a8e25146b8965a5efd7cd8a0",
+  "description": "Omnidirectionalは360度カメラで球状の空間を記録し、観客がどの方向も見られるようにします。カメラの後ろがなく、画面外は隠れ場所になりません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラの後ろがありません。スタッフ、照明、未完成の壁を撮影者の背後に隠せないため、球全体で演出する必要があります。"
+        },
+        {
+          "index": 1,
+          "text": "映画の長方形は後から切り取るか、作品を真のVRにします。古典的なショットの組み合わせには向きません。"
+        },
+        {
+          "index": 2,
+          "text": "画面外を脅威として使うなら端のある方向づけた画面が必要です。360度ファイルを固定広角としてしか見ないなら球を使う意味がありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "球面リグか二つの魚眼映像をつなぎ正距円筒図法の世界を作ります。節点は部屋の一点であり長方形ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "スタンドは上部かセットの装飾に隠し、照明も空間内に置きます。例: Omnidirectional capture of [Subject], a world that can look every way, spherical space, no off-screen."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "VR映画や全方向が罠になる部屋など観客がどこでも見られる必要がある場合に。Orbitの凝った同義語には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360-Degree Orbitは方向づけたカメラが円を進むため画面外があります。First-Personは通常手を含む長方形の人物の身体視点です。"
+        },
+        {
+          "index": 1,
+          "text": "Omnidirectionalは球。Panは固定位置から限られた角度を水平回転するだけです。"
+        },
+        {
+          "index": 2,
+          "text": "360-Degree Orbit\n一人の周囲で時間を凝縮します。"
+        },
+        {
+          "index": 3,
+          "text": "First-Person\n観客が人物になります。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 2,
+          "alt": "First-Person"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "VR映画が本来の文法。『ハードコア』は主観性の近縁であるFirst-Personですが球面ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "360度撮影の例として扱いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360度のOrbitとの混同。カメラの後ろが明確にあり、人物の周りを移動する長方形画面が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "球状の空間、どこでも見られる視点、スタッフを隠し、画面外をなくします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のOmnidirectionalとは？"
+        },
+        {
+          "index": 1,
+          "text": "360度カメラで球面を記録し、観客がどの方向も見られ撮影者の後ろに何も隠せない撮影です。"
+        },
+        {
+          "index": 2,
+          "text": "Omnidirectionalと360-Degree Orbitの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Orbitは普通の画面を持つカメラが円を進み、Omnidirectionalは画面外のない球面撮影です。"
+        },
+        {
+          "index": 4,
+          "text": "Omnidirectionalを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "VRや全方向で成立しなければならない場面に。画面外の脅威が目的なら向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "球状の空間と全方向を見られる視点を指定。例: Omnidirectional capture of [Subject], a world that can look every way, spherical space, no off-screen."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "全方向撮影の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 5,
+      "alt": "First-Person"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "全方向撮影"
+    }
+  ]
+}

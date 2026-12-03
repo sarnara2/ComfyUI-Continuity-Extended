@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/one-point-perspective",
+  "sourceHtmlSha256": "0dd2336807851184bdfb504c48de98e2d042d0d62d7e5d70bb5116fa3a0c41c1",
+  "description": "一点透視はカメラを面に正対させ、奥へ延びる平行線を通常中央にある一つの消失点へ集めます。廊下や聖堂が奥行きのトンネルや儀式的な秩序を作ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "建築が揃えば、運命にも消失点が生まれます。そこへ進むと世界が一点に収束します。"
+        },
+        {
+          "index": 1,
+          "text": "中央に立てば世界が正面に現れます。正確な構図では軸からの小さなずれも目立ちます。"
+        },
+        {
+          "index": 2,
+          "text": "奥へ続く平行線のない部屋や、作り込まない自然な雰囲気を求める場面には不向きです。森に無理なトンネルを作るべきではありません。"
+        },
+        {
+          "index": 3,
+          "text": "顔を中央に置くだけでは不十分です。壁が一点に収束しなければ、箱の中の中央配置にすぎません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズを建築の中心線に合わせます。シフト、水平器、または離れて長めのレンズを使い、垂直線を垂直に保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "消失点を顔、扉、または空の奥に置きます。適度な広角（24〜35mm）で収束を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "広すぎると壁が湾曲します。プロンプト: One-point perspective corridor toward [Subject] or through them, vanishing point on axis, Kubrick infinity."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ホテル、宇宙船、聖堂、地下壕など、設計された運命を感じさせたい場所に使います。雑然とした街で顔が中央にあるだけでは一点透視ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Leading Linesは完全に軸を揃えなくても収束できます。Centered Compositionは被写体を軸上に置きますが、奥行きのない平面でも成立します。"
+        },
+        {
+          "index": 1,
+          "text": "Vanishing Pointは線が集まる点で、二点透視では軸から外れることもあります。Symmetryと共存しやすいものの、非対称の物をあえて置くこともできます。"
+        },
+        {
+          "index": 2,
+          "text": "Architextureは建築を奥へ向けず、平面的な模様として扱うことがあります。"
+        },
+        {
+          "index": 3,
+          "text": "Leading Lines\n建築の線で視線を導く。"
+        },
+        {
+          "index": 4,
+          "text": "Centered Composition\n支配、儀式、コメディ、運命を表す。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Leading Lines"
+        },
+        {
+          "index": 1,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Shiningはホテルの廊下を運命のような一点に向けます。2001: A Space Odysseyは軸を揃えた室内で設計された未来を表します。"
+        },
+        {
+          "index": 1,
+          "text": "LeonやThe Grand Budapest Hotelも廊下やロビーを正対させ、秩序を感じさせます。装飾でなく構造を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "The Shining 1980\nホテルの廊下と建築内部。"
+        },
+        {
+          "index": 3,
+          "text": "The Grand Budapest Hotel 2014\n正面から捉えたホテル内部とコンシェルジュの構図。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 1,
+          "alt": "The Grand Budapest Hotel 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よくある間違いは、廊下の隅から撮った中央配置の人物を一点透視と呼ぶことです。消失点が二つあり、片側の壁だけが奥へ延びます。"
+        },
+        {
+          "index": 1,
+          "text": "左右の線が一緒に収束するまで軸上に移動するか、二点透視の消失点として明示します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の一点透視とは？"
+        },
+        {
+          "index": 1,
+          "text": "面に正対したカメラで奥へ延びる平行線を一つの消失点に集める構図です。廊下や室内にトンネルや儀式のような奥行きを作ります。"
+        },
+        {
+          "index": 2,
+          "text": "中央構図との違いは？"
+        },
+        {
+          "index": 3,
+          "text": "中央構図は被写体の位置、一点透視は一つの消失点に向かう空間構造です。中央の顔に奥行きがない場合も、軸の揃った廊下で人物を脇に置く場合もあります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "ホテル、船、教会、地下壕など、建築の線で視線を導ける場所に。形の不規則な空間で無理に作らず、中央の顔だけで判断しません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "正対するカメラと軸上の消失点を指定します。例: One-point perspective corridor toward [Subject] or through them, vanishing point on axis, Kubrick infinity. 廊下の種類と垂直線も指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "一点透視の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Leading Lines"
+    },
+    {
+      "index": 4,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 8,
+      "alt": "The Grand Budapest Hotel 2014"
+    },
+    {
+      "index": 9,
+      "alt": "One-Point Perspective"
+    }
+  ]
+}

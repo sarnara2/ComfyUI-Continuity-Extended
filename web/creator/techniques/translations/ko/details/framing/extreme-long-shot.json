@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/extreme-long-shot",
+  "sourceHtmlSha256": "369e8382d555d38edbdee7a796a5b0ac3cb3e64db69063384e2f139ec7757990",
+  "description": "익스트림 롱 샷은 인물의 세부보다 환경, 규모, 지형 또는 고립을 강조한다. 사람이 있다면 인물상이 아닌 규모를 재는 작은 점으로 보인다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "규모를 경외, 하찮음, 외로움이나 야망 같은 감정으로 만든다. 작은 기준 대상은 추상적일 수 있는 공간을 가늠하게 한다."
+        },
+        {
+          "index": 1,
+          "text": "땅, 정거장, 방수로나 허공이 중심이다. 얼굴, 의상 또는 명확한 전신 자세가 필요하다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "사람, 차량이나 크기를 아는 물건이 없으면 거대한 건축물이 미니어처처럼 보일 수 있다. 규모가 핵심일 때 사용하고 인물의 행동이 중요해지면 가까이 간다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "대비, 움직임 또는 배치로 규모 기준점을 찾을 수 있게 한다. 지형의 층이 읽히도록 깊은 초점과 깊이 단서를 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "Aerial Pullback으로 이 크기에 도달할 수 있지만 능선이나 높은 곳의 고정 화면일 수도 있다. 넓은 지형 속 점 같은 [Subject]와 풍경 자체가 중심인 구도를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "규모가 감정일 때 사용한다. 예를 들어 방수로 아래 노란 코트, 사막에 삼켜진 기수 또는 행성에 비해 작은 우주선이다. 찾을 수 있는 기준물을 남기고 대화 장면에는 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Long Shot은 넓은 지형 속에서도 전신을 알아볼 수 있다. Wide Shot은 장소를 중심으로 보여 주되 사람이 반드시 점일 필요는 없다."
+        },
+        {
+          "index": 1,
+          "text": "Establishing Shot은 이 크기를 자주 쓰지만 표지판이나 건물로도 할 수 있는 역할이다. ELS는 점처럼 작은 규모다."
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback은 이 크기에서 끝날 수 있는 이동이다."
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback\n한 장을 마무리하고 더 넓은 지형을 보여 준다."
+        },
+        {
+          "index": 4,
+          "text": "Establishing Shot\n장면을 열고 언제 어디인지 알려 준다."
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 2,
+          "alt": "Establishing Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lawrence of Arabia는 인물과 기수를 거대한 사막 속 작은 흔적으로 둔다. 2001: A Space Odyssey는 작은 사람이나 우주선을 거대한 환경과 대비한다."
+        },
+        {
+          "index": 1,
+          "text": "Nomadland도 밴과 사람을 규모 기준점으로 삼아 땅을 중심에 둔다. 인물상이 아닌 세계의 크기를 표현한다."
+        },
+        {
+          "index": 2,
+          "text": "Lawrence of Arabia 1962\n인물과 기수가 광활한 사막을 차지한다."
+        },
+        {
+          "index": 3,
+          "text": "2001: A Space Odyssey 1968\n작은 사람이나 우주선이 거대한 환경과 대비된다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Lawrence of Arabia 1962"
+        },
+        {
+          "index": 1,
+          "alt": "2001: A Space Odyssey 1968"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "사람이 명확한 전신으로 보이는 Long Shot이나 규모 기준점이 없는 건물 엽서 같은 Establishing Shot으로 잘못 표현될 수 있다. 전신 자세가 읽히거나 넓은 공간이 탁상 모형처럼 보이는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "사람을 작은 점으로 줄이되 찾을 수 있게 유지하고 깊이 단서를 추가한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Extreme Long Shot이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "인물의 얼굴 세부를 의도적으로 없애고 사람을 훨씬 큰 풍경이나 구조물 속 작은 기준점으로 둬 환경과 규모를 중심으로 만드는 구도입니다."
+        },
+        {
+          "index": 2,
+          "text": "Extreme Long Shot과 Long Shot의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Long Shot은 큰 지형 속에서도 전신을 알아볼 수 있습니다. Extreme Long Shot은 인물을 점으로 만들고 지형, 건축물이나 하늘이 화면을 지배합니다."
+        },
+        {
+          "index": 4,
+          "text": "Extreme Long Shot은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "규모 자체가 감정이고 알아볼 수 있는 사람이나 물건을 기준으로 둘 때 사용합니다. 대화나 기준점 없는 빈 공간에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Extreme Long Shot을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "광활한 지형 속 점 같은 [Subject], 풍경이 중심인 구도를 지정하세요. 기준점은 찾을 수 있게 하고 깊은 초점과 환경의 깊이 단서로 미니어처처럼 보이지 않게 합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Extreme Long Shot example"
+    },
+    {
+      "index": 1,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 3,
+      "alt": "Establishing Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Lawrence of Arabia 1962"
+    },
+    {
+      "index": 8,
+      "alt": "2001: A Space Odyssey 1968"
+    },
+    {
+      "index": 9,
+      "alt": "Extreme Long Shot (ELS)"
+    }
+  ]
+}

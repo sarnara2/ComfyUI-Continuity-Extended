@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/split-screen",
+  "sourceHtmlSha256": "7efb8aadf909996410a5381c7ee0b4f7a465be4abba0c883cfc2a5b1df2c1fa6",
+  "description": "Split Screen 在同一画面同时展示两个以上图像区域，使不同空间共享同一时刻；双方同时可见，而非等待下一次切换。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电话让两间公寓进入一幅画；派对可分为期望的夜晚和实际得到的夜晚。"
+        },
+        {
+          "index": 1,
+          "text": "双重身份、时间或见证可通过分栏表达；两间房须共享一刻或比较本身是笑点时适用。"
+        },
+        {
+          "index": 2,
+          "text": "需要观众误以为双方接触后揭示错误时，Cross-Cutting 常更合适；布景中的窗、门或镜子是 Frame within Frame。"
+        },
+        {
+          "index": 3,
+          "text": "那是故事内边框而非图形分栏；从另一角度重播事件不自动证明叙述不可靠。"
+        },
+        {
+          "index": 4,
+          "text": "分屏既可显示一致，也可显示谎言。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "若需各栏像一个整体，可匹配视线、地平线或运动，形成 Match Split；电话则可明确分开。"
+        },
+        {
+          "index": 1,
+          "text": "选择硬竖线、建筑式或撕裂边界；除非表达同一人的两个版本，否则保持身份稳定。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：split screen with [Subject] in one pane and another life in the other, simultaneous spaces, phone-call cinema or dual identity."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "同时电话、双胞胎、期望与现实或一小时四象限适用；普通单场对白不应仅以分屏作壁纸。"
+        },
+        {
+          "index": 1,
+          "text": "第二房间以后才需要时，之后再切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cross-Cutting 交替展示；Split Screen 同时呈现。Frame within Frame 是世界中的窗、手机或门。"
+        },
+        {
+          "index": 1,
+          "text": "Match Split 让分界线或轮廓跨两个世界连续；Montage 按顺序排列图像，分屏则同时堆叠。"
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frame\n有人被观看、困住或呈现。"
+        },
+        {
+          "index": 3,
+          "text": "Cross-Cutting\n“与此同时”是动力。"
+        },
+        {
+          "index": 4,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Cross-Cutting"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《枕边细语》等影棚喜剧让电话两端同框；《时间码》以四象限同时播放四个连续视图。"
+        },
+        {
+          "index": 1,
+          "text": "《杀死比尔》和《姐妹情仇》以分栏呈现同时动作；《和莎莫的500天》将派对分为期望与现实。"
+        },
+        {
+          "index": 2,
+          "text": "借用分栏逻辑，不复制海报。"
+        },
+        {
+          "index": 3,
+          "text": "《罗生门》（1950）\n证词为核心事件提供不相容版本。"
+        },
+        {
+          "index": 4,
+          "text": "《大象》（2003）\n从不同学生视点再次观察路径和相遇。"
+        },
+        {
+          "index": 5,
+          "text": "《危险关系》（1997）\n交易从不同参与者视角重演。"
+        },
+        {
+          "index": 6,
+          "text": "《魔女嘉莉》（1976）\n舞会灾难使用同时分栏。"
+        },
+        {
+          "index": 7,
+          "text": "《姐妹情仇》（1972）\n不同动作区域共享屏幕。"
+        },
+        {
+          "index": 8,
+          "text": "《枕边细语》（1959）\n电话让分离人物同框。"
+        },
+        {
+          "index": 9,
+          "text": "《时间码》（2000）\n四个连续视图占据四象限。"
+        },
+        {
+          "index": 10,
+          "text": "《拿破仑》（1927）\nPolyvision 版本的结尾扩展为三联画。"
+        },
+        {
+          "index": 11,
+          "text": "《和莎莫的500天》（2009）\n派对分为期望与现实。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是布景内真实窗口的 Frame within Frame 或顺序交替的 Cross-Cutting；只给广景划一道痕也不够。"
+        },
+        {
+          "index": 1,
+          "text": "建立两个完整导演过的空间、图形边界和同时性。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Split Screen 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "同一画面同时显示多个图像区域，使两个房间或两个版本共享一刻。"
+        },
+        {
+          "index": 2,
+          "text": "Split Screen 与 Cross-Cutting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Cross-Cutting 先后交替，表达与此同时；Split Screen 同时呈现，表达共同存在。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Split Screen？"
+        },
+        {
+          "index": 5,
+          "text": "电话、双胞胎或期望与现实必须同时存在时；布景窗户或普通覆盖不应被其替代。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Split Screen 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Split screen with [Subject] in one pane and another life in the other, simultaneous spaces. 分别描述每栏，指定硬边界和两场完整内容。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Split Screen 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 5,
+      "alt": "Cross-Cutting"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Split Screen"
+    }
+  ]
+}

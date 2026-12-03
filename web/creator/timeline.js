@@ -42,6 +42,7 @@ import { Stage, stageSource } from "./stage.js";
 import { watchSubmittedPrompts, submittedPrompt } from "./queue.js";
 import { familyPill, weightsPill, loadCatalog, adoptWeights, rememberedWeights } from "./models.js";
 import * as S from "./state.js";
+import { techniqueActions } from "./technique-actions.js";
 import { timelineSummary, observeTimelineSummary } from "./timeline-summary.js";
 import { confirmStoryboardChange, storyboardGuidance } from "./storyboard-notice.js";
 import * as Turbo from "./turbo.js";
@@ -918,7 +919,11 @@ class Timeline {
       // Display label only. The serialized key remains `prompt`.
       title: "global_prompt", content: this.promptBox.frame,
       summary: true, inlineActions: true, actionsBeforeHint: true,
-      actions: [this.globalPromptClearButton(), this.fieldRefineButton("prompt", this.promptBox.root)],
+      actions: [
+        ...techniqueActions({ box: this.promptBox, kind: "global", getOwner: () => this.timeline,
+          getCastAssets: () => S.castAssets(this.timeline) }),
+        this.globalPromptClearButton(), this.fieldRefineButton("prompt", this.promptBox.root),
+      ],
       onBeforeCollapse: () => this.promptBox.closeMenu(),
     });
     this.promptBox.root.setAttribute("aria-labelledby", this.promptSection.titleId);

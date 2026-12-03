@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/available-light",
+  "sourceHtmlSha256": "2f4ada557e1ca1e5fc1ad01f428beb46717f7f8e59f19c401939ea8129b357df",
+  "description": "Available Light 是摄制组添加或改变灯具之前地点已有的照明，如太阳、天空或现有室内灯具；需要接受实际时间与现有反差。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "白天就是灯光师：一盏顶灯的厨房或钠灯车站，按现有光曝光并将演员安排在其中。"
+        },
+        {
+          "index": 1,
+          "text": "纪录片及部分故事片把这种限制当作风格；需要夜景控制、太阳无法维持的脸颊三角，或三小时内匹配同一场景时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "加入反光板就离开纯 Available Light，进入少量反射或自然主义补光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不加灯，选择太阳角度、天气与现有灯具。"
+        },
+        {
+          "index": 1,
+          "text": "硬度由太阳决定：晴天硬、阴天柔；色温由真实时间决定，如高位日光约 5600K、晚阳较暖，室内则取决于现有灯具。"
+        },
+        {
+          "index": 2,
+          "text": "反差巨大时为面孔或天空曝光，而非强求两者兼顾。提示词：Available light only on [Subject], sun, sky, or existing interior fixtures, documentary humility, no added units."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合愿意接受实际时间的山脊、真实厨房或故事所需时刻的街道；计划偷偷加入 HMI 时不要仍称为 Available Light。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Motivated Lighting 可加隐藏灯模拟世界光源；Naturalistic Ambient 是设计成无造型感的环境光，可以加灯。"
+        },
+        {
+          "index": 1,
+          "text": "Golden Hour 和 Blue Hour 是特定现有光条件；已有灯具不增强时，Practical Lighting 也可以是 Available Light。"
+        },
+        {
+          "index": 2,
+          "text": "Naturalistic Ambient\n看不见的技艺。"
+        },
+        {
+          "index": 3,
+          "text": "Motivated Lighting\n有控制的真实感；像世界而非影棚一样布光。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Naturalistic Ambient"
+        },
+        {
+          "index": 1,
+          "alt": "Motivated Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《天堂之日》等待一天中自然光的边缘时刻；《荒野猎人》依赖现场太阳、阴天和空间里已有的火。"
+        },
+        {
+          "index": 1,
+          "text": "重点是耐心与地点，而非名为自然的色片。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是将 Motivated Lighting 称为 Available Light：正午露天阳光下阴影脸颊却有完美补光。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：移除额外灯具，或将设置改称 Motivated。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Available Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄制组添加或改变任何设备之前地点已有的照明，如太阳、天空或现有灯具。"
+        },
+        {
+          "index": 2,
+          "text": "Available Light 与 Naturalistic Ambient 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Available Light 不加设备；Naturalistic Ambient 是设计成像房间或天空的包裹光，可使用隐藏灯。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Available Light？"
+        },
+        {
+          "index": 5,
+          "text": "真实时间与地点是重点且能按其安排拍摄时使用；必须锁定连续性或特定肖像图案时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Available Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明只用太阳、天空或现有灯具，不添加设备，并指定时间及真实光源方向。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Available Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Naturalistic Ambient"
+    },
+    {
+      "index": 2,
+      "alt": "Motivated Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Available Light"
+    }
+  ]
+}

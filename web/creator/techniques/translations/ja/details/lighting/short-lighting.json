@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/short-lighting",
+  "sourceHtmlSha256": "7f8578c917f8f2f5f02c89ce20468aeff380622c421600425d630a9d0d8ce16b",
+  "description": "Short Lightingはカメラから遠い側の頬を主光で照らし、カメラ側の頬を影にする人物照明です。顔を細く立体的に見せ、観客には光より影が多く見えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラ側に謎が残ります。観客は暗い面を見て、奥の明るい頬から人物を推測します。"
+        },
+        {
+          "index": 1,
+          "text": "ノワールの肖像や真剣な接写で、証明写真のように提示するのではなく顔を彫刻的に見せます。喜劇や公的人物を開放的に見せる場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "Shortは鼻の影のパターンではなく、カメラに対してどの頬を照らすかの分類です。Rembrandt、Loop、柔らかい光でも作れます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔を回し、カメラから遠い頬に主光を当てます。多くはカメラから45〜90度方向に置き、画面で広く見える手前の頬を暗くします。"
+        },
+        {
+          "index": 1,
+          "text": "ノワールなら硬く、ドラマなら中程度の硬さにでき、色は主光の光源に合わせます。"
+        },
+        {
+          "index": 2,
+          "text": "意図的に消さない限り手前の目が見える程度の弱い補助光を使います。プロンプト例：[Subject]にShort Lighting、カメラから遠い側に主光、手前の頬は影へ、細く立体的で劇的な顔。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "オフィスや夜のバーの接写で、顔を彫刻的にしてカメラ側に謎を残したいときに使います。公の場で開放的に自分を見せる人物には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Broad Lightingは逆にカメラ側の頬を照らします。Rembrandtは三角形のパターンで、Shortと組み合わせることが多いですが、手前に三角形があればBroadにもなります。"
+        },
+        {
+          "index": 1,
+          "text": "Split Lightingは90度で顔を分け、暗い側がカメラを向けばShortになることが多いです。Side Lightingは方向であり、どの頬が手前かは示しません。"
+        },
+        {
+          "index": 2,
+          "text": "Broad Lighting\n開放的で読みやすく、謎を抑えます。"
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt Lighting\n古典的な劇的肖像を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Broad Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Rembrandt Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ノワールや『ゴッドファーザー』に近い肖像では奥の頬を照らし、カメラを影側に置きます。『ロード・トゥ・パーディション』も暗い室内で顔を同様に彫刻的に見せます。"
+        },
+        {
+          "index": 1,
+          "text": "手前の頬が暗ければShortです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはBroad Lightingや正面のButterflyです。明るい手前の頬が画面を占めることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "顔を回すか、主光を奥側へ移します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるShort Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラから遠い側の頬を照らし、手前の頬を影にする照明です。顔を細く立体的に見せます。"
+        },
+        {
+          "index": 2,
+          "text": "Short LightingとBroad Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Shortは奥の頬を照らし、カメラには影が多く見えます。Broadは手前の頬を照らし、光が多く見えます。"
+        },
+        {
+          "index": 4,
+          "text": "Short Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "顔を彫刻的にし、カメラ側に謎を残したいときです。開放的、公的、喜劇的な肖像には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でShort Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "カメラから遠い顔の側に主光を当て、手前の頬を影にし、細く立体的な顔にすると指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Short Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Broad Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Rembrandt Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Short Lighting"
+    }
+  ]
+}

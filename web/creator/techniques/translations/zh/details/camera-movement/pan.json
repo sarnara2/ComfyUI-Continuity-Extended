@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/pan",
+  "sourceHtmlSha256": "476b527be839a21f6aeed9c30d02305e78cd56d7ca5ed934d3cab4b6d51c48b2",
+  "description": "Pan 在固定位置围绕垂直轴水平旋转摄影机；支撑不移动，画面扫过环境时水平线保持平稳。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不移动脚步连接两个事实：目光、风景或第二个人；摇摄可以揭示、跟随、预期或延迟。"
+        },
+        {
+          "index": 1,
+          "text": "小幅摇摄也能随调度重新构图，在画面内权力变化时保持摄影机隐形；无动机的持续漂移会削弱变化。"
+        },
+        {
+          "index": 2,
+          "text": "如果没有新信息需要连接，摇摄只是躁动；需要视差时应使用横移或轨道而非旋转。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用三脚架或固定遥控云台，沿垂直轴旋转；除非有意使用 Dutch 倾斜，否则保持水平。"
+        },
+        {
+          "index": 1,
+          "text": "速度可缓慢、跟随或甩动；快速摇摄会使近物边缘模糊，但不会产生轨道移动的相对错动。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Pan across [Subject], camera rotating on its vertical axis from a fixed point, a horizontal sweep of the world."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合从同一机位连接枪与脸、窗与街道、说话者与听者；不要用摇摄代替轨道。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pan Left 和 Pan Right 指方向；Whip Pan 沿同一轴快速旋转，使连接处模糊。"
+        },
+        {
+          "index": 1,
+          "text": "Tilt 绕另一轴俯仰；Dolly 移动机身并产生视差。"
+        },
+        {
+          "index": 2,
+          "text": "Pan Left\n不移动支撑，连接同一空间的两件事。"
+        },
+        {
+          "index": 3,
+          "text": "Pan Right\n反方向，停在叙事节拍上。"
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan\n用于转场、笑点或注意力突变。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pan Left"
+        },
+        {
+          "index": 2,
+          "alt": "Pan Right"
+        },
+        {
+          "index": 4,
+          "alt": "Whip Pan"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《搜索者》和《血色将至》从固定位置扫视土地；《大开眼戒》随舞伴移动调整构图。"
+        },
+        {
+          "index": 1,
+          "text": "《十二怒汉》随陪审团联盟变化重新构图；《后窗》巡视庭院。"
+        },
+        {
+          "index": 2,
+          "text": "《司汤达综合征》使用博物馆摇摄巡视空间。"
+        },
+        {
+          "index": 3,
+          "text": "《大开眼戒》（1999）\n舞伴移动时调整舞厅构图。"
+        },
+        {
+          "index": 4,
+          "text": "《十二怒汉》（1957）\n陪审团联盟改变时，群体位置变化。"
+        },
+        {
+          "index": 5,
+          "text": "《后窗》（1954）\n开场探索庭院和公寓。"
+        },
+        {
+          "index": 6,
+          "text": "《司汤达综合征》（1996）\n博物馆全景式巡视。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Eyes Wide Shut 1999"
+        },
+        {
+          "index": 1,
+          "alt": "12 Angry Men 1957"
+        },
+        {
+          "index": 2,
+          "alt": "Rear Window 1954"
+        },
+        {
+          "index": 3,
+          "alt": "The Stendhal Syndrome 1996"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是横移镜头：前景错动仿佛摄影机走动。"
+        },
+        {
+          "index": 1,
+          "text": "固定机位，只作水平旋转，保持水平线，让连接发生在角度而非空间位置上。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Pan 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机从固定位置水平旋转，向左或右扫过画面以连接信息。"
+        },
+        {
+          "index": 2,
+          "text": "Pan 与 Dolly 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Pan 在固定支架上旋转；Dolly 使摄影机穿越空间并产生视差。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Pan？"
+        },
+        {
+          "index": 5,
+          "text": "需要不走动地连接信息或随调度重新构图时；不要用它伪造空间移动。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Pan 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明三脚架、水平线和机身不移动。例如：Pan across [Subject], camera rotating on its vertical axis from a fixed point, a horizontal sweep of the world."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Pan 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Pan Left"
+    },
+    {
+      "index": 5,
+      "alt": "Pan Right"
+    },
+    {
+      "index": 7,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 9,
+      "alt": "Eyes Wide Shut 1999"
+    },
+    {
+      "index": 10,
+      "alt": "12 Angry Men 1957"
+    },
+    {
+      "index": 11,
+      "alt": "Rear Window 1954"
+    },
+    {
+      "index": 12,
+      "alt": "The Stendhal Syndrome 1996"
+    },
+    {
+      "index": 13,
+      "alt": "Pan"
+    }
+  ]
+}

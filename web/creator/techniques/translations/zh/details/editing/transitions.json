@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/transitions",
+  "sourceHtmlSha256": "67b85009ee3baab2044efc4111fc1e4827e621c37dc93f8dfa04e714067fa86a",
+  "description": "Transitions 是有意设计的镜头接合：剪辑点作为观众能察觉的动作，而非隐藏的连续性黏合；A 与 B 两侧需要成对规划。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "划像翻页，匹配提出一个观点。"
+        },
+        {
+          "index": 1,
+          "text": "叠化带来记忆，甩镜把观众抛向另一处。"
+        },
+        {
+          "index": 2,
+          "text": "剪接应被看见；Transitions 是这类手法的总称，不能代替选择具体类型。"
+        },
+        {
+          "index": 3,
+          "text": "适合不可见连续性会误导观众，或接合本身是笑点、主题或章节标记的情况；不适合应显得自然未剪辑的场景。"
+        },
+        {
+          "index": 4,
+          "text": "那时应隐藏剪切或不剪，具体类型需要明确选择。"
+        },
+        {
+          "index": 5,
+          "text": "“酷炫转场”不是镜头清单；应写明划、匹配、混合、光或甩镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先决定接合目的：Match Cut 押韵、Dissolve 混合、Fade In / Fade Out 清空、Wipe 移动边缘、Iris 聚焦、Whip Pan 模糊、Set Transition 重写空间。将 A 与 B 一起设计，让选定手法有可用材料。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：a designed transition around [Subject], the join as a gesture: wipe, morph, match, or light."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合章节间隔、世界跳跃、电影笑点或离开方式本身有意义的时刻；不要在每次对话反打都使用。"
+        },
+        {
+          "index": 1,
+          "text": "如果剪接处除了摄影机什么也没变，直接切就是设计。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Match Cut 是硬切两侧的对应；Dissolve 是混合。"
+        },
+        {
+          "index": 1,
+          "text": "Whip Pan 可用模糊隐藏或强调接合；Wipe 显示移动边缘。"
+        },
+        {
+          "index": 2,
+          "text": "本页讨论让接合成为动作的选择；其他页面是具体类型。Invisible Cut 是相反原则。"
+        },
+        {
+          "index": 3,
+          "text": "Match Cut\n两张图表达同一思想。"
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan\n转场、笑点或突然转移注意力。"
+        },
+        {
+          "index": 5,
+          "text": "Dissolve\n记忆、时间流逝或场景温和消逝。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Match Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Dissolve"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《星球大战》以方向性划像构成连续剧式转场；《2001太空漫游》用硬匹配完成影片最大的跨越。"
+        },
+        {
+          "index": 1,
+          "text": "这些例子说明可见接合可以承载叙事，不是每个剪辑点都要套用的工具包。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是无意暴露 Invisible Cut，或因为没有选择接合方式而使用变形：A、B 没有设计关系，只靠滤镜混在一起。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：选定一种类型，让两侧各有作用，只执行该手法的物理过程。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Transitions 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "观众应能察觉的设计接合；两侧作为一对规划，划、匹配、混合或光等动作成为表达的一部分。"
+        },
+        {
+          "index": 2,
+          "text": "Transitions 与 Match Cut 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Match Cut 是设计接合的一种，通过硬切建立对应；Transitions 是总称，也可选择划像、叠化或甩镜。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Transitions？"
+        },
+        {
+          "index": 5,
+          "text": "离开 A 的方式本身参与叙事时使用；不要装饰每次反打。如果接合应消失，就不要设计成可见动作。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Transitions 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定 A、B 和接合类型。例如：a designed transition around [Subject], the join as a gesture: wipe, morph, match, or light. 不要只写“无缝”或“酷”。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Transitions 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Dissolve"
+    },
+    {
+      "index": 9,
+      "alt": "Transitions"
+    }
+  ]
+}

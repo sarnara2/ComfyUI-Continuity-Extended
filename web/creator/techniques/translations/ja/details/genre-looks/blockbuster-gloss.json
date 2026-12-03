@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/blockbuster-gloss",
+  "sourceHtmlSha256": "2d47c27a2732d8396983e3dcced6fa70d0936783cd39ad016be8f502f4a44945",
+  "description": "高いコントラスト、整えた空や天候、人物の逆光の縁取り、光の筋で、大画面やポスターでも読める冒険映像の仕上げです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画を売るポスターのような冒険の一枚。顔は光で形作られます。"
+        },
+        {
+          "index": 1,
+          "text": "地平線は明瞭で、砂や霞は情報を隠すのでなく光の筋を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "仕上げは高価なコントラストであり空の時間ではありません。思考の余白や安さが真実である場面には不向きです。"
+        },
+        {
+          "index": 3,
+          "text": "Arthouseは余白を残し待ちます。Stylistic Suckとは逆に磨き上げることが条件です。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orangeは色調整だけですが、Glossは縁取り、尺度、明瞭さを含みます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光と強い逆光の縁取りを使い、霞で光の筋を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "空をきれいに、または意図的に劇的に設計します。尺度には24〜40mm、顔には長めのレンズを使えます。"
+        },
+        {
+          "index": 2,
+          "text": "高いコントラスト、しばしば青緑と橙、明るいハイライトを使います。整えた空、英雄的な縁取り、大画面の仕上げを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "広告板でも読める大規模な冒険として見せたい場合に。空の室内、Véritéのインタビュー、腐朽した玄関には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blockbuster Glossは縁取り、尺度、明瞭なコントラスト、Teal and Orangeは色調整だけです。"
+        },
+        {
+          "index": 1,
+          "text": "Volumetric Lightは光の筋だけで、Arthouseは余白と時間を使います。"
+        },
+        {
+          "index": 2,
+          "text": "Maximalismは模様を詰め、Glossは比較的単純でも高価な印象にできます。"
+        },
+        {
+          "index": 3,
+          "text": "Dystopianは社会の未来を汚し、Glossは冒険を磨きます。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n現代的な色の対比。"
+        },
+        {
+          "index": 5,
+          "text": "Volumetric Light\n被写体だけでなく空気を写す。"
+        },
+        {
+          "index": 6,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Teal and Orange"
+        },
+        {
+          "index": 1,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mad Max: Fury Roadは硬い太陽と砂漠のコントラストを大画面向けに使います。Dune (2021)は光の筋と巨大な広い画面を使います。"
+        },
+        {
+          "index": 1,
+          "text": "Skyfallはポスターのように読めるアクションの空間を作ります。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arthouseの余白や照明の弱い顔へのTeal and Orangeとは異なります。縁取りがなく空が偶然汚れ、縮小すると読めない場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "逆光の縁取り、整えた空、小さくしても読めるシルエットのコントラストを作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のBlockbuster Glossとは？"
+        },
+        {
+          "index": 1,
+          "text": "高コントラスト、整えた天候、英雄的な縁取り、光の筋、遠くから読める空間を使う大規模な冒険の仕上げです。"
+        },
+        {
+          "index": 2,
+          "text": "Arthouseとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Glossは縁取りとコントラストで画面を整え、Arthouseは余白と時間を残します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "資金をかけた冒険の一枚として読ませたい場合に。Vérité、腐朽、空の室内には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Blockbuster gloss on [Subject], expensive contrast, clean skies, heroic rim, volumetric haze, IMAX-scale finish. 地平線を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "大作映画風の仕上げの例"
+    },
+    {
+      "index": 1,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 2,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Blockbuster Gloss"
+    }
+  ]
+}

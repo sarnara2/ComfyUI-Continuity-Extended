@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/frame-in-frame",
+  "sourceHtmlSha256": "7ee618d62d409fe1f89b46c7e119cab311116da991a6d4599f469c2581a1fc1e",
+  "description": "Frame within Frame 在画面内部使用门、窗、拱、镜子或缝隙构成第二边界，包围主体；跨越内框应成为叙事事件而非装饰。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物被观看、困住或呈现；内框决定谁能进入画中画。"
+        },
+        {
+          "index": 1,
+          "text": "门口的人可能回家或被拒之门外，取决于摄影机站在门框哪侧；只有漂亮拱门在居中脸后方时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "若没人能进入或离开开口，它只是贴纸；Dirty Frame 则占据外边缘。"
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frame 建立清晰内边界，两者可结合：通过模糊外边缘看清晰门框。"
+        },
+        {
+          "index": 4,
+          "text": "决定哪个边界主导主体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "构图两个矩形，让内开口的两侧、顶部及通常存在的门槛可辨。"
+        },
+        {
+          "index": 1,
+          "text": "控制两空间曝光，如室内暖、室外冷；32mm 至 40mm 适度广角可展示两重边界。"
+        },
+        {
+          "index": 2,
+          "text": "内框吞没外框只剩重新裁切。提示词：Frame-within-frame around [Subject], doorway, window, mirror, or arch as a second rectangle, nested attention."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "抵达、告别、走廊秘密或房屋框住人物时使用；不要仅在肖像背后放装饰拱门。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frame 用柔焦物体占据外边缘；Frame within Frame 是常较清晰的内部图形边界。"
+        },
+        {
+          "index": 1,
+          "text": "Windows 将多个开口叠成建筑网格；Screen in Screen 是显示器中的图像。"
+        },
+        {
+          "index": 2,
+          "text": "Negative Space 可围绕小内框；Voyeur 是从隐藏处透过开口观看的立场。"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frame\n我们不该获得这个视角。"
+        },
+        {
+          "index": 4,
+          "text": "Negative Space\n孤独需要空间。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dirty Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《搜索者》开头和结尾以门框区分沙漠与家；《花样年华》用门框及走廊缝隙限制不能公开的相遇。"
+        },
+        {
+          "index": 1,
+          "text": "进入或离开内框可以成为无需剪辑的转折。"
+        },
+        {
+          "index": 2,
+          "text": "《搜索者》（1956）\n开头和结尾的门框构图。"
+        },
+        {
+          "index": 3,
+          "text": "《花样年华》（2000）\n门框和走廊限制相遇。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Searchers 1956"
+        },
+        {
+          "index": 1,
+          "alt": "In the Mood for Love 2000"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是无人可穿过的装饰拱线，而主体已填满画面。"
+        },
+        {
+          "index": 1,
+          "text": "至少展示内框三边，并赋予门槛叙事作用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Frame within Frame 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "画面内的门、窗、拱、镜或缝隙形成第二边界包围主体，决定归属、排斥或被观看。"
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frame 与 Dirty Frame 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frame 常以柔焦肩膀、玻璃或树叶占据外缘；Frame within Frame 是包围动作的第二内框，两者可结合。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Frame within Frame？"
+        },
+        {
+          "index": 5,
+          "text": "人物被观看、困住、欢迎或由建筑框住，且跨越门槛有意义时；不要只作肖像装饰。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Frame within Frame 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Frame-within-frame around [Subject], doorway, window, mirror, or arch as a second rectangle, nested attention. 指定摄影机在门槛哪侧及两空间曝光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Frame within Frame 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dirty Frame"
+    },
+    {
+      "index": 5,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 7,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 8,
+      "alt": "The Searchers 1956"
+    },
+    {
+      "index": 9,
+      "alt": "In the Mood for Love 2000"
+    },
+    {
+      "index": 10,
+      "alt": "Frame within Frame"
+    }
+  ]
+}

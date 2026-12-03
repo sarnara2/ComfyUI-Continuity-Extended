@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/extreme-long-shot",
+  "sourceHtmlSha256": "369e8382d555d38edbdee7a796a5b0ac3cb3e64db69063384e2f139ec7757990",
+  "description": "Extreme Long Shot 让环境、尺度、地理或孤立主导细节；人物若出现，只是可辨的小点，用于衡量空间。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ELS 让尺度成为敬畏、渺小、孤独或雄心的情绪；小参照使抽象空间可衡量。"
+        },
+        {
+          "index": 1,
+          "text": "土地、车站、泄洪道或虚空是主体；需要脸、服装或清晰全身姿态时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "没有人、车或已知物参照的巨大建筑可能看起来像模型；尺度是重点时使用，需要人物动作时收近。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "通过反差、运动或位置保持尺度参照可发现；深焦使地形层次可读，缺少纵深线索会像模型。"
+        },
+        {
+          "index": 1,
+          "text": "Aerial Pullback 可运动到此景别，也可从山脊或高处固定。提示词：Extreme long shot of [Subject] as a speck against vast terrain, landscape as the true subject."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "尺度就是情绪时使用，如泄洪道底黄色外套、沙漠吞没骑手、飞船对行星；不要省略可辨参照，也不要用来覆盖对白。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Long Shot 仍呈现可定位的完整人物；Wide Shot 在覆盖中让地点表达，身体小但不一定是点。"
+        },
+        {
+          "index": 1,
+          "text": "Establishing Shot 是常用此景别的功能，也可只拍标志或建筑；ELS 指小点尺度。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback 是可结束于此景别的运动。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback\n结束一章，让地理胜出。"
+        },
+        {
+          "index": 4,
+          "text": "Establishing Shot\n开启场景，说明何时何地。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 2,
+          "alt": "Establishing Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《阿拉伯的劳伦斯》让人物和骑手成为沙漠标记；《2001太空漫游》将小人物或飞船放在巨大环境中。"
+        },
+        {
+          "index": 1,
+          "text": "《无依之地》以车和身体衡量旷野；测量世界，不要拍人物肖像。"
+        },
+        {
+          "index": 2,
+          "text": "《阿拉伯的劳伦斯》（1962）\n人物和骑手置于广阔沙漠。"
+        },
+        {
+          "index": 3,
+          "text": "《2001太空漫游》（1968）\n小人物或飞船元素对照巨大环境。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Lawrence of Arabia 1962"
+        },
+        {
+          "index": 1,
+          "alt": "2001: A Space Odyssey 1968"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是人物仍清楚的 Long Shot，或没有尺度的建筑明信片；清晰全身姿态或像桌面模型的空间是信号。"
+        },
+        {
+          "index": 1,
+          "text": "缩小人物至标记但仍可找到，加入纵深线索。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Extreme Long Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "让环境与尺度成为主体，人物缩小为庞大景观或建筑中的参照，刻意不显示面部细节。"
+        },
+        {
+          "index": 2,
+          "text": "Extreme Long Shot 与 Long Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Long Shot 仍有可定位的完整人物；ELS 将人物变成小点，让地形、建筑或天空主导。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Extreme Long Shot？"
+        },
+        {
+          "index": 5,
+          "text": "尺度就是情绪且有可辨人或物作参照时；对白或没有参照的空旷不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Extreme Long Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Extreme long shot of [Subject] as a speck against vast terrain, landscape as the true subject. 保持参照可见，要求深焦和环境纵深线索。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Extreme Long Shot 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 3,
+      "alt": "Establishing Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Lawrence of Arabia 1962"
+    },
+    {
+      "index": 8,
+      "alt": "2001: A Space Odyssey 1968"
+    },
+    {
+      "index": 9,
+      "alt": "Extreme Long Shot (ELS)"
+    }
+  ]
+}

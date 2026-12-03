@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/3d-render",
+  "sourceHtmlSha256": "e1150f3e02f5ba892682ba8c497707cd115537a0e071f49006d81415d27cf805",
+  "description": "人物を商品ビジュアライゼーションのように、均一な肌のシェーダー、きれいな大域照明、無限背景、整った接地影で計算された存在として見せる表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "玩具のようなファッション、広告、完全な生身ではない人物に使います。スタジオのHDRIと回転台のような画面で、意図的な混合でなければフィルム粒子は加えません。"
+        },
+        {
+          "index": 1,
+          "text": "関連するモーションキャプチャでは架空の身体の演技が重要です。ここでは計算された表面を主題にします。"
+        },
+        {
+          "index": 2,
+          "text": "毛穴やフィルム粒子が残る写真にCGIと名前を付けただけでは異なります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の50〜85mm、固定カメラ、HDRIの回り込む光、均一な肌、無限背景、正確な接地影を使います。"
+        },
+        {
+          "index": 1,
+          "text": "粒子や汚れたアナモルフィックを避けます。プロンプト: 3D-render look of [Subject], CG shader, clean GI, a person as a product visualization."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物を商品として見せる広告や生身ではないキャラクターに。計算された存在が主題でない時代劇には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Photogrammetryは汚れも含む実際の表面のスキャン、Productは物の照明と回転台の規律です。"
+        },
+        {
+          "index": 1,
+          "text": "3D Renderは計算された光を人物に適用します。Action Figureは樹脂の玩具、Marbleは石の質感です。"
+        },
+        {
+          "index": 2,
+          "text": "Marbleは照明方式ではなく地質です。"
+        },
+        {
+          "index": 3,
+          "text": "Photogrammetry\n現実を形状として取り込む。"
+        },
+        {
+          "index": 4,
+          "text": "Product\n物を顔のように照らす。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古代と運命を示す。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Photogrammetry"
+        },
+        {
+          "index": 2,
+          "alt": "Product"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "TRON: LegacyやThe Congressの計算された身体、The Lord of the Rings: The Two Towers、Rise of the Planet of the Apes、Avatarの架空の身体が関連します。"
+        },
+        {
+          "index": 1,
+          "text": "モーションキャプチャには別途演技とアニメーションの判断が必要です。"
+        },
+        {
+          "index": 2,
+          "text": "The Lord of the Rings: The Two Towers 2002\nGollumとFrodo、Samの表情豊かな交流。"
+        },
+        {
+          "index": 3,
+          "text": "Rise of the Planet of the Apes 2011\nCaesarの社会的・感情的な行動の変化。"
+        },
+        {
+          "index": 4,
+          "text": "Avatar 2009\n実写と仮想人物が一貫した世界を共有する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "毛穴や粒子の残る写真にCGIと書くことや、汚れたPhotogrammetryとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "シェーダーの光、大域照明、無限背景、計算された肌を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の3D Renderとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物をきれいな大域照明とシェーダーの肌で商品ビジュアライゼーションのように見せる計算された表面の表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Photogrammetryとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Photogrammetryは汚れを含む実際の表面を取り込み、3D Renderは意図的にきれいなシェーダーと照明を使います。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "広告、玩具風のファッション、生身ではない人物に。計算自体が主題でない時代物の現実には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "3D-render look of [Subject], CG shader, clean GI, a person as a product visualization. HDRI、無限背景、粒子のない均一な肌を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "3Dレンダーの例"
+    },
+    {
+      "index": 1,
+      "alt": "Photogrammetry"
+    },
+    {
+      "index": 3,
+      "alt": "Product"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "3D Render"
+    }
+  ]
+}

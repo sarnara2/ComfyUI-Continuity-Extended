@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/golden-ratio",
+  "sourceHtmlSha256": "bb85b6b93604b32d109da4a469e3fb4271953326791e2bd0fbaa8de16d31b65f",
+  "description": "黄金比構図は、約8対5の比率を持つグリッドや対数螺旋で画面を整理します。主な被写体を三分割線より中央寄りに置き、視線を副次的な要素の曲線に沿って導きます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "黄金比は三分割より控えめな秩序を生みます。広い領域も単純な三分の二の塊にはなりません。"
+        },
+        {
+          "index": 1,
+          "text": "隅から顔、戸口、空へ続く螺旋は、格子を意識させず自然な流れを作れます。一目で構図を伝える必要がある場面には不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "動きの位置関係、コメディの配置、通常の撮影にはより単純な軸が向いています。実際の視線の曲線がなければ数字による飾りにすぎません。"
+        },
+        {
+          "index": 3,
+          "text": "静止する絵画と違い、映像ではパンや移動、焦点変更の間も螺旋が保たれる必要があります。"
+        },
+        {
+          "index": 4,
+          "text": "まず静止画として設計し、動いても曲線が続くか確認します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "黄金比分割線は約38％と62％にあり、三分割より内側です。螺旋は図形の貼り付けではなく視線の経路です。静かな隅から顔や注目対象へ巻き込みます。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを水平に保ち、中程度の焦点距離（40〜65mm）で比率を維持します。"
+        },
+        {
+          "index": 2,
+          "text": "超広角は部屋を歪めて偽の螺旋を作ります。プロンプト: Golden-ratio spiral composition around [Subject], the eye traveling a harmonic curve rather than a grid."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "作り込んだ室内の肖像や、道・木・人物が実際に曲線を描く風景など、絵画的な長いショットに使います。要素が曲線上にない画面には無理に当てはめません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rule of Thirdsは線が約33％にある、素早く使える標準的な構図です。Centered Compositionは被写体を軸上に置き、螺旋を必要としません。"
+        },
+        {
+          "index": 1,
+          "text": "建築が曲線を作るならLeading Linesでも同じ経路を示せますが、黄金比は必須ではありません。的のような構図ならCentral Framingです。"
+        },
+        {
+          "index": 2,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        },
+        {
+          "index": 3,
+          "text": "Centered Composition\n支配、儀式、コメディ、運命を表す。"
+        },
+        {
+          "index": 4,
+          "text": "Central Framing\n被写体を十字線の中心に置く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rule of Thirds"
+        },
+        {
+          "index": 1,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 3,
+          "alt": "Central Framing"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "絵画的な映画は比率を明示せず使います。Barry Lyndonは人物と家具を静かな調和のある室内に配置します。"
+        },
+        {
+          "index": 1,
+          "text": "The Tree of Lifeは風景、光、小さな人物を格子より曲線で結び、Portrait of a Lady on Fireは顔と火の光でゆっくり視線を導きます。"
+        },
+        {
+          "index": 2,
+          "text": "図形を真似るのでなく構図の文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よくある間違いは、三分割構図に螺旋を想像することです。顔が33％の線にあり、指示がgoldenだけならその兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "主要な塊を62％付近へ内側に移すか、副次的な物で視線が進む実際の経路を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の黄金比構図とは？"
+        },
+        {
+          "index": 1,
+          "text": "約1.618の比率を格子や螺旋状の経路に使う構図です。被写体は少し中央からずれ、視線は一か所に止まらず移動します。"
+        },
+        {
+          "index": 2,
+          "text": "黄金比と三分割法の違いは？"
+        },
+        {
+          "index": 3,
+          "text": "三分割は約33％、黄金比は約38％と62％に線を置きます。黄金比はより緻密な比率や曲線を使いますが、どちらも絶対の法則ではありません。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "物の配置に実際の経路があり、目立たない秩序を出したい静止画やゆっくりした画面に。動きの位置関係や冗談を素早く伝える場面では無理に使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "螺旋または黄金比分割と視線の経路を指定します。例: Golden-ratio spiral composition around [Subject], the eye traveling a harmonic curve rather than a grid. 始点と終点も明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "黄金比構図の例"
+    },
+    {
+      "index": 1,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 2,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 4,
+      "alt": "Central Framing"
+    },
+    {
+      "index": 5,
+      "alt": "Golden Ratio"
+    }
+  ]
+}

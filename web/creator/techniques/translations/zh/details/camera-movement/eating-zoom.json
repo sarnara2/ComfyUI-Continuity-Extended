@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/eating-zoom",
+  "sourceHtmlSha256": "56844b411a03d629de19dae08801a8db5bd0b1c2695be5503f8f35ed617bf71b",
+  "description": "Eating Zoom 是对准入口瞬间的急速变焦，筷子或勺子留在最近前景，用推近强调食欲。移动短促且由镜头变焦完成，最终画面应能辨认菜肴。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "入口的瞬间就是重点。面条、初次约会或吃得太优雅的反派：摄影机急速对准食物与嘴相遇之处。"
+        },
+        {
+          "index": 1,
+          "text": "光线柔和与否决定效果偏喜剧还是感官享受；不适合覆盖整个晚餐的广景。"
+        },
+        {
+          "index": 2,
+          "text": "如果还能看见餐厅，就不够急速；最终画面没有食物，则拍成了 Mouth In。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "写明一秒以内的急速变焦，结束在入口瞬间，然后保持画面。"
+        },
+        {
+          "index": 1,
+          "text": "不要使用推轨。用蒸汽、光泽或滴落表现食物。"
+        },
+        {
+          "index": 2,
+          "text": "面部可以只出现一部分。提示词：Eating zoom on [Subject], a crash into the bite, chopsticks or spoon as the last foreground, appetite as a punch-in."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "当入口就是事件重点时使用，不适合空盘子或整个餐桌。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom In 可以对准任何东西；Eating Zoom 必须对准食物与嘴相遇。Mouth In 进入嘴部，不要求出现食物。"
+        },
+        {
+          "index": 1,
+          "text": "Macro 是画面尺度，通常固定，不等于急速变焦。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom In\n强调一次打击、顿悟或喜剧式的突然转折。"
+        },
+        {
+          "index": 3,
+          "text": "Mouth In\n让说话或饥饿成为场景。"
+        },
+        {
+          "index": 4,
+          "text": "Macro\n故事发生在微观尺度。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "Mouth In"
+        },
+        {
+          "index": 4,
+          "alt": "Macro"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《蒲公英》把入口当作场景重点；ASMR 餐桌借用了这种视觉语言并将其柔化。"
+        },
+        {
+          "index": 1,
+          "text": "最终静帧应能让人认出菜肴。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是拍成 Mouth In 或餐厅广景：最终画面没有食物，或整个餐厅仍然可见。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：急速变焦到入口瞬间，餐具作为最近前景，然后保持。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Eating Zoom 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "对准入口瞬间的急速变焦，食物或餐具在最近前景，以推近突出食欲。"
+        },
+        {
+          "index": 2,
+          "text": "Eating Zoom 与 Mouth In 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Mouth In 将嘴部作为空间进入；Eating Zoom 以食物为主，通过光学变焦结束于入口瞬间。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Eating Zoom？"
+        },
+        {
+          "index": 5,
+          "text": "当入口瞬间是事件重点时使用，不适合覆盖整个餐桌。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Eating Zoom 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明急速对准食物与嘴相遇。例如：Eating zoom on [Subject], a crash into the bite, chopsticks or spoon as the last foreground."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Eating Zoom 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "Mouth In"
+    },
+    {
+      "index": 7,
+      "alt": "Macro"
+    },
+    {
+      "index": 9,
+      "alt": "Eating Zoom"
+    }
+  ]
+}

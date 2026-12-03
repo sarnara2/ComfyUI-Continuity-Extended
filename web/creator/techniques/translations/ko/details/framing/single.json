@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/single",
+  "sourceHtmlSha256": "3f6438a519f534eb4364d20c86f5d2557900fa804d65fc7933aa3f2d0da4669c",
+  "description": "싱글은 한 명의 주요 인물을 담는 촬영 구도이며 원테이크 장면을 뜻하지 않는다. 클린 싱글은 다른 몸을 제외하고 더티 싱글은 상대의 일부가 가장자리에 조금 들어올 수 있다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "싱글은 인물을 고립시킨다. 상대가 방에 있어도 더 이상 그 화면을 함께 차지하지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "대화 중 혼자가 된 느낌이나 듣는 사람의 사적인 순간을 만든다. 원테이크와 롱테이크는 지속 시간에 관한 말이다."
+        },
+        {
+          "index": 2,
+          "text": "싱글은 주요 인물 한 명이라는 화면 점유다. 어깨나 공동 투 샷으로 관계를 계속 보여 줘야 할 때는 적합하지 않다."
+        },
+        {
+          "index": 3,
+          "text": "너무 빨리 싱글로 가면 대화가 탁구처럼 보인다. 적절한 순간의 클린 싱글은 상대가 지워진 듯 느껴질 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "한 사람을 담는다. 클린 싱글은 상대의 몸을 화면 가장자리에서도 제외한다."
+        },
+        {
+          "index": 1,
+          "text": "더티 싱글은 상대 몸의 일부가 가장자리에 조금 들어오지만 구성된 전경 어깨가 중심이 되지는 않는다. Close-Up이나 Medium Close-Up이 흔하지만 한 사람의 Medium도 가능하다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject] 한 사람만 담고 전경 어깨가 없는 클린 싱글을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "상대가 방에 있어도 화면에서는 사라진 듯 인물을 고립시킬 때 사용한다. 클린을 원하면 전경 어깨를 남기지 않고 연속 롱테이크를 싱글과 혼동하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder Coverage는 상대를 전경 기준점으로 사용한다. Two-Shot은 두 주요 인물을 함께 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "Close-Up은 싱글에서 자주 쓰는 화면 크기다. Oner는 긴 무편집 테이크로 다른 말이다."
+        },
+        {
+          "index": 2,
+          "text": "Single은 한 주요 인물이 화면을 차지한다는 뜻이다."
+        },
+        {
+          "index": 3,
+          "text": "Close-Up\n중요한 대사의 미세한 표정을 읽는다."
+        },
+        {
+          "index": 4,
+          "text": "Over-the-Shoulder Coverage\n공간 연결을 유지하는 기본 대화 구도."
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Over-the-Shoulder Coverage"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Silence of the Lambs는 면담에서 정면의 클린 싱글을 사용해 유리와 상대가 사라지고 얼굴이 화면을 차지하게 한다."
+        },
+        {
+          "index": 1,
+          "text": "한 사람을 남기고 나머지 관계는 화면 밖에 두는 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "구성된 가까운 어깨가 있는 Over-the-Shoulder Coverage나 Two-Shot으로 잘못 표현될 수 있다. 선명한 두 번째 얼굴이나 전형적인 OTS가 있는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "Oner를 싱글이라 부르는 것도 오류다. 주요 인물 한 명을 두고 클린 또는 더티를 정하며 점유와 지속 시간을 구분한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Single이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "한 명의 주요 인물을 담는 구도입니다. 클린 싱글은 다른 몸을 제외하고 더티 싱글은 상대 일부가 가장자리에 들어옵니다. 원테이크와는 다른 개념입니다."
+        },
+        {
+          "index": 2,
+          "text": "Single과 오버숄더의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "OTS는 가까운 어깨나 머리를 전경 기준점으로 두고 먼 얼굴을 봅니다. 싱글은 그 기준점을 없애 한 사람이 화면을 차지합니다. 더티 싱글도 완전한 OTS와는 다릅니다."
+        },
+        {
+          "index": 4,
+          "text": "Single은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "대화 중이나 이후 한 사람을 고립할 때 사용합니다. 관계가 화면에 드러나기도 전에 너무 빨리 전환하지 않고 Oner와 혼동하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Single을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject] 한 사람, 전경 어깨가 없는 클린 싱글을 지정하세요. 더티 싱글이라면 다른 몸 일부가 가장자리에 들어오게 하고 두 번째 얼굴은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Single example"
+    },
+    {
+      "index": 1,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 2,
+      "alt": "Over-the-Shoulder Coverage"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 6,
+      "alt": "Single"
+    }
+  ]
+}

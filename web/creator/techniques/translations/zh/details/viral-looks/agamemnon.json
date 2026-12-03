@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/agamemnon",
+  "sourceHtmlSha256": "e68728ddd7b3789dcf6da0b0eafcf82c2dbac0617a1b26aa349265bfcb779107",
+  "description": "Agamemnon 是硬太阳、青铜反光与淤青色黄昏组成的悲剧史诗调色，让活人仿佛古代金属。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合人物已注定悲剧、天空也认同的时刻，如山脊骑手、空站台上的人；摄影机多保持静止，让金属与暮色表达。"
+        },
+        {
+          "index": 1,
+          "text": "人物可像雕像般巨大或地图中般渺小，但阳光要硬，补光不能变成美容肖像。"
+        },
+        {
+          "index": 2,
+          "text": "魅力、调情或干净主光的场景不适合；浪漫喜剧会变成多余的悲剧或脏污香水广告。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定机位或缓慢推进，眼平至略低，35 至 50mm 避免脸部变形。"
+        },
+        {
+          "index": 1,
+          "text": "使用画面左侧或后方硬太阳／硬 HMI；反射用暖尘、青铜或铁色而非白卡。"
+        },
+        {
+          "index": 2,
+          "text": "阴影保持深暗，不要霓虹和美容碟。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Agamemnon look on [Subject], bronze, blood-dusk, tragic scale, a king under a bad sky, antique epic as grade；指定站位、主光方向及须保持可辨的内容。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合神话、战争肖像或带诅咒感的现代面孔，例如山脊骑手下方的城堡已像坟墓；不要作为所有远景默认暖色 LUT。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Spaghetti Western 同样使用硬太阳与尘土，但其道德氛围是边疆反讽；Hard Light 只有硬光，没有青铜暮色规则。"
+        },
+        {
+          "index": 1,
+          "text": "Knight’s Diary 将时代渴望写成纸页上的金箔与泥，而非恶劣天空下的国王。"
+        },
+        {
+          "index": 2,
+          "text": "Spaghetti Western\n尘土中的神话。"
+        },
+        {
+          "index": 3,
+          "text": "Hard Light\n粗粝、正午或审讯。"
+        },
+        {
+          "index": 4,
+          "text": "Ink Riot\n图像应当溢出。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Spaghetti Western"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Ink Riot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《特洛伊》提供太阳与金属语法；《北欧人》提供泥、铁与已显败意的脸。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴光与金属，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通青金色大片静帧或硬光美容肖像：皮肤像香水广告，天空只是漂亮。"
+        },
+        {
+          "index": 1,
+          "text": "指定青铜、淤青色暮光、渺小或雕像般巨大的人物，减少补光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Agamemnon 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "硬太阳、青铜反光和淤青色暮光使活人像古代金属的调色，不是摄影机运动；仍需选择高度、镜头和主体。"
+        },
+        {
+          "index": 2,
+          "text": "Agamemnon 与 Hard Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Hard Light 是任意小而锐利的光源；Agamemnon 增加青铜肤色反光和带审判感的黄昏。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Agamemnon？"
+        },
+        {
+          "index": 5,
+          "text": "悲剧、神话或带诅咒感的现代肖像；调情、喜剧和干净时尚主光不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Agamemnon 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "先指定主体、机位高度和硬太阳，再写 Agamemnon look on [Subject], bronze, blood-dusk, tragic scale, a king under a bad sky, antique epic as grade；固定摄影机，不要霓虹。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Agamemnon 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Spaghetti Western"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Ink Riot"
+    },
+    {
+      "index": 5,
+      "alt": "Agamemnon"
+    }
+  ]
+}

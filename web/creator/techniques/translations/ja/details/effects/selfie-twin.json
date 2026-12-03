@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/selfie-twin",
+  "sourceHtmlSha256": "02940e310a16a3cd39e5e13904a474ce3c714f2b3f3641ec62e4ab73492cee02",
+  "description": "スマートフォンを腕で持つ距離の広角画面に、同じ顔を二つ置く表現です。隠れたスタジオカメラではなく自撮りの視点を使います。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物が自分自身とポーズを取り、一方が少し近くにいます。"
+        },
+        {
+          "index": 1,
+          "text": "同じ小さな光源を共有します。同一性の冗談、自分の画像から逃げられない人物、SNS風の分身に使います。"
+        },
+        {
+          "index": 2,
+          "text": "部屋の双子を広く撮る画面や、一人が撮影レンズを見る画面とは異なります。固定された劇的な画面の同じ俳優はDuplicationです。"
+        },
+        {
+          "index": 3,
+          "text": "一人がレンズを見る場合はFourth Wallです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "短い焦点距離、見えるか暗示される腕、軽い樽型歪み、近くの顔を使い、二つの顔を一致させます。"
+        },
+        {
+          "index": 1,
+          "text": "衣装は意図的に揃えるか変えます。画面、窓、小さな灯りなど同じ光源で両方を照らします。"
+        },
+        {
+          "index": 2,
+          "text": "群衆が主題でなければ追加せず、腕の距離で同じ顔を二つ置くよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "分身が自分自身と自撮りしたように見せる場合に。似た別人二人のツーショットには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Duplicationは分割マットなどで人物を劇的な画面に複製し、Selfie Twinはその自撮り版です。"
+        },
+        {
+          "index": 1,
+          "text": "Fourth Wallは一人がレンズを見ます。ここではスマートフォンの視点に同じ顔が二つあります。"
+        },
+        {
+          "index": 2,
+          "text": "Duplication\n一人を複数の実体として見せる。"
+        },
+        {
+          "index": 3,
+          "text": "Fourth Wall\n観客の存在を知っている。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Duplication"
+        },
+        {
+          "index": 2,
+          "alt": "Fourth Wall"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Parent Trapは一人の俳優を二役にし、Enemyは分身を脅威として扱います。"
+        },
+        {
+          "index": 1,
+          "text": "これらは劇的な関連例で、Selfie Twinは同一性を腕の距離で気軽に表すものです。"
+        },
+        {
+          "index": 2,
+          "text": "画面の複製ではなく文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "似た別人のツーショットとは異なります。顔が違う、またはスマートフォンの視点がない望遠撮影は違います。"
+        },
+        {
+          "index": 1,
+          "text": "一つの同一性を二つ、腕の距離、近い広角で見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSelfie Twinとは？"
+        },
+        {
+          "index": 1,
+          "text": "同じ顔を二つ、腕の距離のスマートフォンの画面に置く自撮り風の分身です。"
+        },
+        {
+          "index": 2,
+          "text": "Duplicationとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Duplicationは劇的な画面の一般的な複製、Selfie Twinは短いレンズと自撮りの距離を持つその一種です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "同一性の冗談や自分自身との自撮りに。部屋の双子の広い場面やスマートフォンでない視点には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Selfie twin of [Subject], two of the same face in a phone-arm frame. 顔を一致させ、近い距離と小型カメラの歪みを保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "自撮りの分身の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Duplication"
+    },
+    {
+      "index": 5,
+      "alt": "Fourth Wall"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Selfie Twin"
+    }
+  ]
+}

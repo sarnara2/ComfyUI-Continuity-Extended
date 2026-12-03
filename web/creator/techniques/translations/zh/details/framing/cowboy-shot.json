@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/cowboy-shot",
+  "sourceHtmlSha256": "b927b96daad5b1fa21ca8d2bbc66649cc0044c52e920b3f762ebd46c6c76370a",
+  "description": "Cowboy Shot 从大腿中部或膝盖以上框住人物，使枪套位置的手仍可见；也称 American Shot 或 Knee Shot，不是腰部镜头或全身。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "牛仔景别存在的原因是手构成情节：枪、瓶、拳头或大腿处衣摆让姿态成为重点。"
+        },
+        {
+          "index": 1,
+          "text": "同一画面包含脸和威胁或放松姿态，不必留脚及地面的额外空间；步态、鞋或完整服装轮廓重要时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "餐桌对话不需要截到大腿；站立对峙、武器和姿势适用，眼睛需更近、行走需更远。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "下缘穿过大腿中部，让枪套、垂手及衣摆可辨。"
+        },
+        {
+          "index": 1,
+          "text": "退几步常用 35mm 至 50mm；与 Hip Level 结合可让镜头接近枪带，但高度不是景别本身。"
+        },
+        {
+          "index": 2,
+          "text": "也可平视拍摄。提示词：Cowboy shot of [Subject] framed mid-thigh up, hands visible at the holster line."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需看手、武器或姿势而不需全身时使用，如手悬在腰带旁、垂着瓶子或准备姿态；需要脚和行走或只需面孔时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Medium Shot 截至腰部，枪套和垂手消失；Full Body 包含从头到脚及少量地面。"
+        },
+        {
+          "index": 1,
+          "text": "Cowboy 是大腿中部景别，即 American Shot，不应混同普通中景或全身。"
+        },
+        {
+          "index": 2,
+          "text": "Medium Shot\n常用覆盖，许多场景在此景别展开。"
+        },
+        {
+          "index": 3,
+          "text": "Full Body\n服装、调度和步态重要。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Medium Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Full Body"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《黄金三镖客》先让枪与脸同框再切到眼睛；《被解救的姜戈》也在该景别保持手和武器可辨。"
+        },
+        {
+          "index": 1,
+          "text": "强调姿态加面孔，而非风景或腰部对话。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是腰部 Medium Shot 或脚入画的 Full Body；仅腰带裁切或看见鞋是信号。"
+        },
+        {
+          "index": 1,
+          "text": "在大腿裁切，手入画、脚不入画；不要因西部类型就把坐姿中景称牛仔景别。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cowboy Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从大腿中部或膝盖以上拍摄，使枪套位置的手可见，也称 American Shot，适合站立姿态和武器。"
+        },
+        {
+          "index": 2,
+          "text": "Cowboy Shot 与 Full Body 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Full Body 包含脚及少量地面；Cowboy 截至大腿中部，保留手但不展示鞋和步态。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Cowboy Shot？"
+        },
+        {
+          "index": 5,
+          "text": "手、武器或姿势重要而不需要行走时；餐桌对白或需要脚的服装步态不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cowboy Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Cowboy shot of [Subject] framed mid-thigh up, hands visible at the holster line. 可补充 American shot，排除脚和腰部裁切。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cowboy Shot 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Medium Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Full Body"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Cowboy Shot"
+    }
+  ]
+}

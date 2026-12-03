@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/high-key",
+  "sourceHtmlSha256": "ec017b14600f6755c116cf13480d8da70f7fec38f503a837cb57348c4990e169",
+  "description": "High-Key Lighting 使用较低反差、明亮曝光和有限深阴影，使画面开放可读；它是明暗比例，不是过曝命令。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "喜剧、天堂、医院和糖果店常用它，让世界显得安全、干净或人为完美；强烈色彩仍可存在，只是阴影不变黑。"
+        },
+        {
+          "index": 1,
+          "text": "明亮环境中的苦涩表演也可揭示承诺虚假；犯罪、夜晚或需要藏匿之处的情节不适合。"
+        },
+        {
+          "index": 2,
+          "text": "明亮不等于过曝；所有表面都变成同一白色就丢失材质与面孔。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用大型光源、大量补光，常从墙和天花板反射，使明暗比接近 2:1 或更低。主光仍可有一侧方向，只是过渡不陡峭。"
+        },
+        {
+          "index": 1,
+          "text": "保护皮肤、糖霜和墙上的高光细节；常用日光平衡或适合粉彩的色彩，无菌空间可略冷，糖果世界可偏暖。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：High-key lighting on [Subject], bright even illumination, minimal shadows, airy overexposure by a third, optimism or sterile future."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合开放的喜剧室内、展示厅、医院或玩具世界；不要把它当过曝同义词，也不要用于谋杀现场，除非有意讽刺。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low-Key Lighting 是相反比例：选择性照明和大量阴影。Soft Light 指硬度，也可以柔和低调。"
+        },
+        {
+          "index": 1,
+          "text": "Glam 用大主光美化面孔，但仍可处于高反差房间；Cameo Lighting 将人物孤立在黑暗中，与开放高调相反。"
+        },
+        {
+          "index": 2,
+          "text": "Soft Light\n表现美感、记忆或温柔。"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n神秘、犯罪或道德黑夜。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《瑟堡的雨伞》让鲜艳室内开放受光，使爱情显得人为而清晰；《芭比》精心控制芭比世界的明亮并保留高光细节。"
+        },
+        {
+          "index": 1,
+          "text": "《2001太空漫游》的发现号空间明亮干净；《绝代艳后》也常处于发光室内。"
+        },
+        {
+          "index": 2,
+          "text": "The Umbrellas of Cherbourg 1964\n鲜艳室内维持开放的人造浪漫世界。"
+        },
+        {
+          "index": 3,
+          "text": "Barbie 2023\n明亮且精心控制的芭比世界。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Umbrellas of Cherbourg 1964"
+        },
+        {
+          "index": 1,
+          "alt": "Barbie 2023"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是过曝，或暗房间中的柔光：墙面削波，或明亮面孔位于黑色虚无中（Cameo）。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：降低整个布景的反差并保留高光细节。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 High-Key Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "低反差、明亮曝光且深阴影有限的布光；仍可有颜色和立体塑形，不自动等于过曝。"
+        },
+        {
+          "index": 2,
+          "text": "High-Key Lighting 与 Low-Key Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "High-Key 保持画面开放、明暗比低；Low-Key 使用高反差，让大部分画面落入阴影。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 High-Key Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "适合喜剧、无菌空间、展示厅或糖果般明亮的世界；黑暗必须隐藏信息时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 High-Key Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定明亮均匀照明、少阴影、大光源和保留高光纹理；过曝不超过三分之一档。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "High-Key Lighting 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 4,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 6,
+      "alt": "The Umbrellas of Cherbourg 1964"
+    },
+    {
+      "index": 7,
+      "alt": "Barbie 2023"
+    },
+    {
+      "index": 8,
+      "alt": "High-Key Lighting"
+    }
+  ]
+}

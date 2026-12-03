@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/yoyo-zoom",
+  "sourceHtmlSha256": "67c35b946102a9c0503f2c0f8f6727d8d1c028dedc3d38601c1f2838e7cec07f",
+  "description": "悠悠球变焦沿光轴一收一放：快速推近后再拉远，机身保持不动，一气呵成地完成两个方向。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一条轴线，两次冲击。适合表现稍纵即逝的念头、突如其来的刺激或笑点：快速推近再拉远，一气呵成。"
+        },
+        {
+          "index": 1,
+          "text": "不要在任何一端停留太久。葬礼等场景可能不适合这种手法。"
+        },
+        {
+          "index": 2,
+          "text": "缓慢游移的变焦不是悠悠球变焦。Crash Zoom In 是单向冲击；这里则是冲击后立即释放。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定机身，使用变焦镜头，在同一轴线上短时间内先推近再拉远，或先拉远再推近。"
+        },
+        {
+          "index": 1,
+          "text": "速度不同，效果可偏向喜剧或暴力。提示词：对准 [Subject] 进行 Yo-yo zoom，在同一轴线上推近再拉远，一次冲击后释放，形成光学呼吸感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合在同一光轴上表现突然的刺激或笑点。缓慢搜索画面的变焦不属于这种手法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom In 只向内变焦，Crash Zoom Out 只向外变焦。"
+        },
+        {
+          "index": 1,
+          "text": "Zoom 是焦距变化的总称；悠悠球变焦则一气呵成地完成两个方向。"
+        },
+        {
+          "index": 2,
+          "text": "Rapid Zoom In 急速推近后保持画面。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n强调一次打击、顿悟或喜剧式的突然转折。"
+        },
+        {
+          "index": 4,
+          "text": "Crash Zoom Out\n以令人震惊的方式展示规模，或打破亲密瞬间。"
+        },
+        {
+          "index": 5,
+          "text": "Zoom\n在摄影机不移动的情况下改变画面大小。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom Out"
+        },
+        {
+          "index": 4,
+          "alt": "Zoom"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《僵尸肖恩》把急速变焦作为喜剧语言，包括推近后再拉远的节奏。音乐视频也会把光学呼吸感当作打击乐来使用。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：冲击，然后释放；机身保持不动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见的错误是拍成慢速变焦或单向急速变焦：前者太慢，后者没有返回。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：固定机身，快速完成两个方向的变焦，不要移动摄影机。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 YoYo Zoom 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在同一光轴上一气呵成地先推近再拉远，或先拉远再推近，机身不动，如同一次冲击后释放。"
+        },
+        {
+          "index": 2,
+          "text": "YoYo Zoom 与 Crash Zoom In 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In 单向推近后保持画面；YoYo Zoom 则沿同一轴线迅速返回。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 YoYo Zoom？"
+        },
+        {
+          "index": 5,
+          "text": "适合表现突然的刺激、笑点或稍纵即逝的念头，不适合用作缓慢搜索。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 YoYo Zoom 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明在同一轴线上推近再拉远，机身保持不动。例如：对准 [Subject] 进行 Yo-yo zoom，在同一轴线上推近再拉远，一次冲击后释放，形成光学呼吸感。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "YoYo Zoom 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom Out"
+    },
+    {
+      "index": 7,
+      "alt": "Zoom"
+    },
+    {
+      "index": 9,
+      "alt": "YoYo Zoom"
+    }
+  ]
+}

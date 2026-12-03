@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/golden-hour",
+  "sourceHtmlSha256": "c0c86693bc1ad1cd826b71e00689d382a04f1355bafe816b1bce261a28d8a73d",
+  "description": "Golden Hour 是日出后或日落前、太阳靠近地平线时的低角度暖阳光；阴影变长，光线有方向、温暖且短暂。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "窗口很短，太阳正在到来或离开，使普通动作显得短暂；光掠过面孔、照出灰尘，天空仍明亮。"
+        },
+        {
+          "index": 1,
+          "text": "农场、道路和童年外景会等待这一时刻，因为它不会持久；需要三小时匹配覆盖或太阳落下后的冷色时间时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "正午阳光加橙色调色不是 Golden Hour；晚间直射太阳仍偏硬，日落后的包裹光属于 Blue Hour 或暮色环境光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让场景朝向低太阳；常用背光形成暖轮廓和朝摄影机延伸的长地面阴影，正面或侧面掠射也可。"
+        },
+        {
+          "index": 1,
+          "text": "因大气作用比正午柔，但阴影仍明确；颜色为暖琥珀色，色温明显低于正午 5600K。"
+        },
+        {
+          "index": 2,
+          "text": "在时间窗口前排练。提示词：Golden hour backlight on [Subject], warm amber raking sun, long shadows, horizontal flare."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "太阳仍在地平线上、一天将结束或开始时使用，如最后的行走、田野或山脊；不要把正午橙色 LUT 称为此时刻。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blue Hour 在日落后或日出前，环境光偏冷，没有硬太阳照亮主体；Available Light 是方法，Golden Hour 是特定现有光条件。"
+        },
+        {
+          "index": 1,
+          "text": "Backlight 是此太阳常用位置；Warm Amber 是可模拟色相但没有长阴影的调色。"
+        },
+        {
+          "index": 2,
+          "text": "Blue Hour\n白天已逝，但天空仍有光。"
+        },
+        {
+          "index": 3,
+          "text": "Available Light\n接受现有时刻。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blue Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Available Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《天堂之日》等待农场与草原一天边缘的光；《生命之树》用低太阳表现童年。"
+        },
+        {
+          "index": 1,
+          "text": "《荒野猎人》和《请以你的名字呼唤我》都把晚阳或早阳作为需安排时间的光源，而非预设。"
+        },
+        {
+          "index": 2,
+          "text": "Days of Heaven 1978\n农场和草原位于一天的低光边缘时刻。"
+        },
+        {
+          "index": 3,
+          "text": "The Tree of Life 2011\n自然光童年段落，包括低太阳画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Days of Heaven 1978"
+        },
+        {
+          "index": 1,
+          "alt": "The Tree of Life 2011"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Blue Hour 或正午橙色调色：太阳太高，或天空冷且没有长阴影。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：降低太阳、暖化主光并投出长阴影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Golden Hour 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "日出后或日落前的低角度暖太阳，阴影长、色彩暖，时间窗口短。"
+        },
+        {
+          "index": 2,
+          "text": "Golden Hour 与 Blue Hour 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Golden Hour 太阳仍高于地平线，形成暖色方向光与长阴影；Blue Hour 是太阳落下后的冷色暮光，没有硬阳光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Golden Hour？"
+        },
+        {
+          "index": 5,
+          "text": "可接受长阴影与变化光线的短暂清晨或傍晚外景；无法安排时间窗口时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Golden Hour 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定刚高于地平线的暖琥珀色掠射太阳、长阴影，常作为背光；不是正午太阳加橙色调色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Golden Hour 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Blue Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Available Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Days of Heaven 1978"
+    },
+    {
+      "index": 5,
+      "alt": "The Tree of Life 2011"
+    },
+    {
+      "index": 6,
+      "alt": "Golden Hour"
+    }
+  ]
+}

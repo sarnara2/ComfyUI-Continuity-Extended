@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/night-vision",
+  "sourceHtmlSha256": "634f518e090d6bfaa77535f416a2971e2520f7f2d7ae498ead75de8673e907bd",
+  "description": "残存する光や近赤外線照明を増幅して表示する暗視装置の表現です。通常は緑色、粒子、灯りのにじみ、ゴーグルや照準器の視野を伴います。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "誰かが狩るか隠れており、世界は装置の視野になります。"
+        },
+        {
+          "index": 1,
+          "text": "反射光がにじみ、解像度は低くなります。"
+        },
+        {
+          "index": 2,
+          "text": "粒子は増幅の結果です。通常の夜景の色調整ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "暗闇を見えるようにする装置を通した視点です。急襲、発見されたカメラ、ゴーグルを使う地下室に使います。"
+        },
+        {
+          "index": 4,
+          "text": "緑または白は表示色です。月光の通常の夜景、白い葉の赤外線写真、熱の輪郭には使いません。"
+        },
+        {
+          "index": 5,
+          "text": "昼の白い木と黒い空ならInfrared、暖かい身体のマスクならThermalです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ゴーグル、照準器、監視カメラなど装置の理由を作ります。高い増幅、粒子、ハイライトのにじみ、狭いダイナミックレンジ、必要なら円形や双眼の枠を使います。"
+        },
+        {
+          "index": 1,
+          "text": "プロンプト: green phosphor, grainy intensification, surveillance or military eye, blooming lamps, not a teal grade, not thermal."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雪のホームの人物をゴーグル越しに緑色と粒子、灯りのにじみで見せます。通常の夜景を緑に塗りません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Thermalは放射熱を見せ、顔を温度として表します。"
+        },
+        {
+          "index": 1,
+          "text": "Infraredは近赤外線の反射写真です。Found Footageは暗視映像が収まることもある物語内カメラの表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Night Visionは装置の視野、Found Footageはその映像の物語上の理由です。"
+        },
+        {
+          "index": 3,
+          "text": "Thermal\n光ではなく温度を見る。"
+        },
+        {
+          "index": 4,
+          "text": "Found Footage\n撮影者も危険の中にいる。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Thermal"
+        },
+        {
+          "index": 1,
+          "alt": "Found Footage"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Hurt Lockerは戦闘の視点として暗視を使い、Zero Dark Thirtyは急襲のゴーグル映像を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "The Silence of the Lambsは暗闇で観客を暗視ゴーグルの視点に置きます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "単なる緑の色処理、熱画像、昼の赤外線の森とは異なります。通常の明暗に色だけが変わる、熱色の人物、粒子とにじみの欠如が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "増幅ノイズ、表示色、ハイライトのにじみ、物語内の装置の視野を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のNight Visionとは？"
+        },
+        {
+          "index": 1,
+          "text": "残存光を増幅して通常緑色で粒子のある画面にする、ゴーグルや暗視カメラの表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Thermalとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Night Visionは光を増幅し、Thermalは温度を示します。前者は灯りがにじみ、後者は暖かい身体を示します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "暗闇を装置越しに探索する人物やカメラの視点に。通常の夜景への緑色の塗りとして使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "緑または白の表示、粒子、明るい部分のにじみ、ゴーグルや照準器の枠を指定し、熱の疑似色を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "暗視映像の例"
+    },
+    {
+      "index": 1,
+      "alt": "Thermal"
+    },
+    {
+      "index": 2,
+      "alt": "Found Footage"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Night Vision"
+    }
+  ]
+}

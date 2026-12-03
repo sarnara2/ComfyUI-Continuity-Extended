@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/smash-and-grab",
+  "sourceHtmlSha256": "b09f723f6a853a62f50961b4ce1ae70865ddbd5ce84853c2bd6d666612a3d24c",
+  "description": "Smash-and-Grab 将撞击、碎玻璃、抢取与手持混乱作为镜头覆盖，摄影机仿佛过近、过迟地闯入事件。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "玻璃破裂，一只手已带走东西。"
+        },
+        {
+          "index": 1,
+          "text": "闪光或街灯照亮碎片；适合抢劫、狗仔或恐慌，在最糟糕的一秒加入事件。"
+        },
+        {
+          "index": 2,
+          "text": "需要清楚轴线的计划性打斗或安静采访中的手持呼吸不适合；冲击只发生在剪辑中属于 Crash Cut。"
+        },
+        {
+          "index": 3,
+          "text": "操作者只在安静房间现场则属于 Handheld。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让摄影机置身动作路径，手持短焦，玻璃在前景朝镜头飞来；一次撞击后逃离。"
+        },
+        {
+          "index": 1,
+          "text": "可以有运动拖影，但不要过度优美居中。"
+        },
+        {
+          "index": 2,
+          "text": "硬闪光或实景频闪可冻结碎片；保持被抢物或破碎玻璃在画面中。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：smash-and-grab energy: glass, impact, snatch, handheld chaos. For video, violent handheld smash, impact, grab, escape."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合事件已在进行、观众在抢取瞬间加入；需要清晰空间的武术交锋不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Handheld 表现操作者在场，也可安静；Smash-and-Grab 强调撞击、碎片与离开。"
+        },
+        {
+          "index": 1,
+          "text": "Crash Cut 在剪辑中制造冲击；此效果在拍摄画面中发生。"
+        },
+        {
+          "index": 2,
+          "text": "Handheld\n紧迫感与身体现场感。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Cut\n下一幅图像必须有冲击。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Handheld"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《原钻》具有过近、过迟和眩光的紧张感；《城中大盗》以玻璃和抢取作为事件。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴抢取时刻的语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是摆拍动作静帧或过于克制的手持：商店全景、居中斗士、没有碎玻璃朝向镜头。"
+        },
+        {
+          "index": 1,
+          "text": "加入脏乱边缘、飞向镜头的碎片和已在离开的手。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Smash-and-Grab 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以玻璃、撞击、抢取和手持混乱表现仿佛置身事件中的一个瞬间。"
+        },
+        {
+          "index": 2,
+          "text": "Smash-and-Grab 与 Handheld 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Handheld 可以安静地保留呼吸感；Smash-and-Grab 强调撞击、碎片、抢取和离开。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Smash-and-Grab？"
+        },
+        {
+          "index": 5,
+          "text": "抢劫、恐慌或狗仔等在最糟糕一秒加入时；清楚的打斗或安静采访不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Smash-and-Grab 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Smash-and-grab energy on [Subject], glass, impact, snatch, handheld chaos；视频包括撞击、抢取、逃离，碎片朝向镜头并指定被取物。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Smash and Grab 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Handheld"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Smash and Grab"
+    }
+  ]
+}

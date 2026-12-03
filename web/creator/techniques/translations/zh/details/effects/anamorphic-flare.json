@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/anamorphic-flare",
+  "sourceHtmlSha256": "08c49a1f6908fdcccf626b6177e1fd20432953791748a5ddeefc2e910ffef4ea",
+  "description": "Anamorphic Flare 是明亮点光打到变形镜头柱面元件时产生的水平条纹；它是镜头眩光的一种，通常伴随同一挤压机制产生的椭圆散景。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜灯与车灯在画面上写出横线，因为前方光学元件拉伸一个轴；颜色可因镀膜而青、蓝或品红，条纹与挤压后的世界保持水平。"
+        },
+        {
+          "index": 1,
+          "text": "背景椭圆高光证实同一镜头；适合湿街、霓虹或朝镜头驶来的汽车，让夜色写在拍摄镜头上。"
+        },
+        {
+          "index": 2,
+          "text": "条纹证明宽银幕变形光学，而不只是亮度；球面镜头覆盖或需要圆形光圈鬼影时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "散景圆而条纹是随机彩虹，说明混合了两种镜头类别。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用变形镜头，通常 2× 挤压；在画面内或附近放硬点光源，如车灯、实景灯或太阳。"
+        },
+        {
+          "index": 1,
+          "text": "柱面轴保持一致，使条纹水平；镀膜与前镜片决定颜色和长度。"
+        },
+        {
+          "index": 2,
+          "text": "缩光圈后椭圆更接近多边形；提示水平变形条纹、指定色相，并要求椭圆散景而非圆斑。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如夜间汽车驶上湿高架桥，车灯在雨衣人物周围画出青色横线；不要给圆散景的球面 50 毫米特写添加横线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lens Flare 包括鬼影、光幕和球面散射；Anamorphic Flare 是柱面镜片产生的水平条纹。"
+        },
+        {
+          "index": 1,
+          "text": "Anamorphic 是完整镜头格式，挤压、椭圆散景和眩光是其可能结果；Bokeh 是失焦光斑形状。"
+        },
+        {
+          "index": 2,
+          "text": "椭圆光斑支持该设定，圆光斑与其矛盾。"
+        },
+        {
+          "index": 3,
+          "text": "Anamorphic\n让画面宣告电影感。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        },
+        {
+          "index": 5,
+          "text": "Halation\n让高光像胶片般溢散，而非像视频般削波。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Anamorphic"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Halation"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手》让霓虹和车灯写在变形镜头上。"
+        },
+        {
+          "index": 1,
+          "text": "J. Abrams 的电影将水平条纹强化成标志；《超级八》（2011）以同类条纹表现年代宽银幕语言。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是普通 Lens Flare 或球面彩虹：圆形散景加上不随光源位置变化的贴纸横线。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：配合椭圆高光、保持条纹水平，并将其绑定画中点光源。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Anamorphic Flare 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "光照到柱面变形镜片形成的水平条纹，是光学效果，通常与同一挤压产生的椭圆散景同时出现。"
+        },
+        {
+          "index": 2,
+          "text": "Anamorphic Flare 与 Lens Flare 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Lens Flare 泛指镜头内散射；Anamorphic Flare 特指变形玻璃形成的长水平条纹，不是圆形鬼影或一般光幕。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Anamorphic Flare？"
+        },
+        {
+          "index": 5,
+          "text": "夜间车灯、霓虹或实景灯应在宽银幕镜头上留下条纹时使用；圆散景球面镜头不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Anamorphic Flare 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求水平条纹、指定色相、椭圆散景，以及画内或附近点光源；禁止圆斑和漂浮彩虹。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Anamorphic Flare 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Anamorphic"
+    },
+    {
+      "index": 3,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 5,
+      "alt": "Halation"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    }
+  ]
+}

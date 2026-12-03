@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/trunk-shot",
+  "sourceHtmlSha256": "2bd3865683dacd95db345bf5134027742df4c870120b3e73e041d8409301785a",
+  "description": "Trunk Shot 将摄影机置于汽车后备箱或类似狭窄容器内，向上看打开它的人，箱盖与边缘框住向下的视线；它是有明确地点的低视点。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观众成为物件或藏匿的身体；两张脸出现在明亮箱盖上方并向下看，暗边吞没画面边缘。"
+        },
+        {
+          "index": 1,
+          "text": "站立人物拥有高度，摄影机拥有秘密；汽车后备箱是塔伦蒂诺犯罪语法的标志，箱子或乐器盒也可使用相同物理关系。"
+        },
+        {
+          "index": 2,
+          "text": "街头 Low Angle 没有箱盖，仰视高塔的 Worm’s-Eye 没有人向镜头内看。"
+        },
+        {
+          "index": 3,
+          "text": "看不到开口就不是此镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把低位摄影机放进后备箱、箱子或可搭建容器，在画面多侧保留边缘。"
+        },
+        {
+          "index": 1,
+          "text": "安排箱盖打开，让演员视线对准同一内部点；日光或停车灯从上方照入，内部保持阴影。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：trunk shot looking up from inside a car trunk or confined pit, rim framing the faces."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物在后备箱中或揭示须来自容器内部时使用，例如两人打开盖子向下看，暗边对着明亮天空。"
+        },
+        {
+          "index": 1,
+          "text": "没有车或容器时不要用作黑帮低角度装饰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low Angle 不需要容器；Worm’s-Eye 从地面仰望建筑。"
+        },
+        {
+          "index": 1,
+          "text": "Object POV 可在物件内部，但通常随物体移动；已认识的被绑角色在箱内时，其 POV 可以与 Trunk Shot 重合。"
+        },
+        {
+          "index": 2,
+          "text": "Low Angle\n权力、纪念碑或威吓。"
+        },
+        {
+          "index": 3,
+          "text": "Worm’s-Eye View\n主体如高塔，观众如尘土。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Worm's-Eye View"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《低俗小说》从后备箱内看朱尔斯与文森特向下看；《落水狗》也展示向打开的后备箱内看。"
+        },
+        {
+          "index": 1,
+          "text": "《杀死比尔》和《杀出个黎明》也使用坑与盖的语法；借用边缘、箱盖和向箱内的视线。"
+        },
+        {
+          "index": 2,
+          "text": "《落水狗》（1992）\n人物向打开的后备箱内看。"
+        },
+        {
+          "index": 3,
+          "text": "《低俗小说》（1994）\n从后备箱内看朱尔斯与文森特。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是车道上普通 Low Angle：站立全身、没有盖和边缘，只有停车场地平线。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机置于箱内，画面保留边缘，面孔俯向开口并向下看；摄影机飘出并揭示观察者就离开了容器。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Trunk Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从汽车后备箱或类似坑内仰视，盖和边缘框住向下看的人，摄影机处于物件或囚徒的位置。"
+        },
+        {
+          "index": 2,
+          "text": "Trunk Shot 与 Low Angle 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Low Angle 可在任何低于眼睛的位置仰视；Trunk Shot 必须位于容器内，并能辨认开口及边缘。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Trunk Shot？"
+        },
+        {
+          "index": 5,
+          "text": "视点应属于后备箱、木箱或盒子，且站立者向内看时；不要贴在任意犯罪场景上。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Trunk Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Trunk shot looking up at [Subject] from inside a car trunk, dark rim framing the faces, lid open, actors looking down into the lens. 指定摄影机留在内部。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Trunk Shot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 5,
+      "alt": "Worm's-Eye View"
+    },
+    {
+      "index": 6,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 7,
+      "alt": "Trunk Shot"
+    }
+  ]
+}

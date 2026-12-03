@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/extreme-close-up",
+  "sourceHtmlSha256": "97fed359537b78451f4dc3f8ef83475256cb400c436d5b032c6e0d2062b27caf",
+  "description": "익스트림 클로즈업은 눈, 입, 손끝이나 방아쇠처럼 작은 세부 하나로 화면을 채운다. 얼굴 전체보다 더 좁아 주변 공간이 사라진다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "크기 자체가 하나의 문장이다. 수축하는 눈동자, 갈라지는 입술 또는 풀리는 안전장치처럼 세부 하나가 장면의 전부라고 말한다."
+        },
+        {
+          "index": 1,
+          "text": "이런 조각들을 교차하면 몸 대신 눈으로 구성한 대치처럼 바라보기가 물리적 대결이 된다. 배우가 얼굴 전체로 대사를 표현해야 한다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "이마선과 턱이 함께 보인다면 아직 이 크기가 아니다. 세부가 사건일 때 사용하고 질감이 포스터처럼 되기 전에 벗어난다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "화면 경계에 닿을 신체 부위를 정한다. 촬영 거리와 초점 거리는 화면 크기와 별개다. 몇 피트 떨어진 75mm나 100mm는 얼굴 비율을 유지하지만 피부에 가까운 광각은 코를 부풀린다."
+        },
+        {
+          "index": 1,
+          "text": "매크로 렌즈는 홍채나 시계 기어처럼 대상이 실제로 작을 때만 필요하다. 좁은 구도, 매크로 광학과 얕은 심도는 서로 다른 선택이다."
+        },
+        {
+          "index": 2,
+          "text": "모공과 흉터를 강조하려면 작은 광원을, 형태를 알아보기 쉽게 하려면 부드럽게 감싸는 빛을 쓴다. 막연한 타이트 클로즈업이 아니라 눈썹부터 윗뺨이나 입만 보이는 정확한 부분을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "발사 여부를 결정하는 눈이나 말하지 않는 입처럼 세부 자체가 사건일 때 사용한다. 일반 인물상이나 보통 대사에는 사람의 나머지 정보가 사라지므로 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Choker Shot은 이마선부터 턱까지 얼굴 전체를 보여 준다. Close-Up은 머리와 어깨 윗부분을 남긴다."
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Up은 인물상이 아닌 세부 조각이다. Insert Shot도 이만큼 좁을 수 있지만 Insert는 크기가 아닌 이야기상 중요한 물건이나 손을 뜻한다."
+        },
+        {
+          "index": 2,
+          "text": "두 눈과 입이 얼굴로 읽힌다면 아직 이 크기가 아니다."
+        },
+        {
+          "index": 3,
+          "text": "Choker Shot\n감정이 숨을 곳 없는 구도."
+        },
+        {
+          "index": 4,
+          "text": "Close-Up\n중요한 대사의 미세한 표정을 읽는다."
+        },
+        {
+          "index": 5,
+          "text": "Insert Shot\n나중에 중요해질 물건을 보여 준다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Choker Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 2,
+          "alt": "Insert Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Good, the Bad and the Ugly는 마지막 대치에서 눈과 얼굴의 몽타주로 바라보기를 총격전처럼 만든다. The Passion of Joan of Arc는 얼굴 조각에 심문과 재판의 압박을 담는다."
+        },
+        {
+          "index": 1,
+          "text": "Persona는 얼굴을 가까이 두어 정체성이 섞이기 시작한다. 홍채 포스터보다 조각과 전체의 관계를 참고한다."
+        },
+        {
+          "index": 2,
+          "text": "The Good, the Bad and the Ugly 1966\n마지막 대치의 몽타주를 눈과 얼굴이 지배한다."
+        },
+        {
+          "index": 3,
+          "text": "The Passion of Joan of Arc 1928\n얼굴이 심문과 재판의 압박을 전달한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Choker Shot이나 Close-Up처럼 얼굴 전체가 보이게 잘못 표현될 수 있다. 이마선과 턱이 함께 보이거나 어깨가 들어오는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "짧은 렌즈를 코 가까이 둔 광각 왜곡도 문제다. 특정 부위를 지정하고 얼굴 안쪽으로 자르며 필요하면 긴 렌즈를 쓴다. 실제로 작은 대상에만 매크로를 사용한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Extreme Close-Up이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "눈, 입이나 손끝 같은 작은 세부 하나가 화면을 채우는 크기입니다. 얼굴 전체보다 좁아 주변 공간이 부차적이거나 사라집니다."
+        },
+        {
+          "index": 2,
+          "text": "Extreme Close-Up과 Choker Shot의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Choker는 이마선부터 턱까지 완전한 얼굴을 보여 줍니다. Extreme Close-Up은 얼굴 전체가 아닌 한 부분입니다."
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "방아쇠, 눈이나 갈라진 입술처럼 세부 자체가 사건일 때 사용합니다. 보통 대화나 머리와 어깨가 필요한 인물상에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Extreme Close-Up을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 단일 부위를 지정하고 이마부터 턱까지보다 좁게 화면을 채운다고 적으세요. 필요하면 모공과 질감을 추가하고 영상에서는 카메라를 고정해 해당 부위만 조금 움직이게 합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Extreme Close-Up 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Choker Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Insert Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Extreme Close-Up (ECU)"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/product",
+  "sourceHtmlSha256": "c0f051ed5afdd899c553f2dfd0591041a02289a5c563c079f627669c997492de",
+  "description": "Product 以肖像对待面孔的方式照明和构图物件：英雄角度、商品目录清晰度和受控反光；物件本身是主体。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "商品画面展示标志平面、材料、边缘及金属玻璃表现，高光经过设计。"
+        },
+        {
+          "index": 1,
+          "text": "背景常为无缝背景、虚空或刻意消失的布景；杂乱房间中的情节事实不适合。"
+        },
+        {
+          "index": 2,
+          "text": "血信应是匹配房间主光的 Insert；摄影机绕得太快以致形体无法读出也不适合。"
+        },
+        {
+          "index": 3,
+          "text": "展示物件；若须看各面可用转台。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择英雄式四分之三角度或正立面，大型软光包裹高光，遮板和反光卡控制镀铬反光。"
+        },
+        {
+          "index": 1,
+          "text": "微距只用于纹理，转台或缓慢环绕是独立运动。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Product hero of [Subject], catalog clarity, controlled reflections, the object as the only subject."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手机、瓶子或手表需要像脸一样被照亮并出售时使用；情节物件应像在房间中发现时不要加商品美化光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Insert Shot 是匹配房间光的情节事实；Macro 是拍小纹理的光学方法，可用于商品。"
+        },
+        {
+          "index": 1,
+          "text": "Lazy Susan 是旋转方法；Product 是受控反光、英雄角度和物件主体的商业肖像。"
+        },
+        {
+          "index": 2,
+          "text": "Macro\n情节发生在微观。"
+        },
+        {
+          "index": 3,
+          "text": "Lazy Susan\n从各面展示物件或服装。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Macro"
+        },
+        {
+          "index": 2,
+          "alt": "Lazy Susan"
+        },
+        {
+          "index": 4,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "广告和苹果发布会常用单物件、干净平面与设计高光；电影有时也有意把道具拍得令人迷恋。"
+        },
+        {
+          "index": 1,
+          "text": "强调商品目录清晰，不要发现物件的污迹，除非要求磨损的英雄物件。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是脏场景光下的 Insert 或没有英雄角度的 Macro；残留房间杂物或失控高光是信号。"
+        },
+        {
+          "index": 1,
+          "text": "孤立物件，设计高光，选择英雄角度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Product 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将物件作为主体，以商品目录清晰度和受控反光拍成肖像，不是任何物件特写的同义词。"
+        },
+        {
+          "index": 2,
+          "text": "Product 与 Insert Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Insert 是匹配场景光线的情节细节；Product 常在无缝背景或虚空中以设计高光突出物件。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Product？"
+        },
+        {
+          "index": 5,
+          "text": "物件必须作为设计英雄被看清时；需要留在房间的情节事实不适合，并应控制金属与玻璃反光。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Product 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Product hero of [Subject], catalog clarity, controlled reflections, the object as the only subject. 指定材质和背景；视频可用缓慢转台或固定英雄镜头。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Product 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Macro"
+    },
+    {
+      "index": 3,
+      "alt": "Lazy Susan"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Product"
+    }
+  ]
+}

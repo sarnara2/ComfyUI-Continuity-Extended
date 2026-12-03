@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/earth-zoom",
+  "sourceHtmlSha256": "42279d2d38e6fa6b7b3e8dce681f4e00a93b3d38875fb9fc8cdda52e570817a6",
+  "description": "Earth Zoomは衛星の縮尺から大陸、街路、人物の顔へ、一続きか一続きに見える急速な移動です。入れ子の地理が一つの軸で縮み、滑らかなズームは実際の移動速度の証明ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "惑星から始めます。地球上の一点として人物を紹介するか、宇宙から玄関へのギャグにします。"
+        },
+        {
+          "index": 1,
+          "text": "雲、海岸、街の格子、屋根、顔という順で目印を縮めます。一作品に一度で十分です。"
+        },
+        {
+          "index": 2,
+          "text": "会話には惑星は不要。人物へ到達しない普通の空撮はこの技法ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "屋上から始まるCrash Zoomも違います。広角から接写まで人物の同一性を保たなければ最後が別人になります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "3Dや合成で入れ子の環境と縮尺の移行を設計し、方向と視覚的な目印を保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "衛星か成層圏から始め、目か足で終わり、一続きのズームで下降するよう指定。途中にパンや周回は加えません。"
+        },
+        {
+          "index": 2,
+          "text": "例: Earth zoom into [Subject], satellite to street in one rush, the planet collapsing into a face."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一気に人物を地球上に位置づける、または縮尺のギャグに。会話の導入には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aerial Push Inは一つの場所の縮尺内で空から接近し、Crash Zoom Inは通常室内か街路の固定カメラから光学的に急拡大します。"
+        },
+        {
+          "index": 1,
+          "text": "Earth Zoomは軌道と入れ子の縮尺から始まります。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial Push In\nシステムから一人を選び出します。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n打撃、気づき、コミカルなアクセントを強調します。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Push In"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『コンタクト』の冒頭は地球からより大きな宇宙へ後退し、同じ文法の逆方向を使います。『パワーズ・オブ・テン』はピクニックから外へ内へ縮尺を旅します。"
+        },
+        {
+          "index": 1,
+          "text": "『ザ・シンプソンズ』のソファギャグは宇宙から玄関へ急接近します。敬意とギャグは同じ漏斗です。"
+        },
+        {
+          "index": 2,
+          "text": "Contact 1997\n冒頭で地球からより大きな宇宙の縮尺へ後退します。"
+        },
+        {
+          "index": 3,
+          "text": "Powers of Ten 1977\nピクニックから外へ内へ縮尺を旅します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Contact 1997"
+        },
+        {
+          "index": 1,
+          "alt": "Powers of Ten 1977"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通の空撮や屋上からのCrash Zoomとの混同。大陸を感じられない、または最後の顔が別人になるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "軌道から始め、入れ子の縮尺を順に縮め、同一人物を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のEarth Zoomとは？"
+        },
+        {
+          "index": 1,
+          "text": "衛星や軌道から大陸、街路、顔まで一つの軸に沿って連続的に縮尺を変える急速な移動です。"
+        },
+        {
+          "index": 2,
+          "text": "Earth ZoomとAerial Push Inの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Push Inは一つの場所の中で空から接近します。Earth Zoomは惑星の縮尺から始まり、顔が地図になるまで入れ子の地理を縮めます。"
+        },
+        {
+          "index": 4,
+          "text": "Earth Zoomを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "人物を地球上に位置づける、または縮尺のギャグに。会話には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "軌道から街路、顔へ一軸で進むよう指定。例: Earth zoom into [Subject], satellite to street in one rush, the planet collapsing into a face."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "地球ズームの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Aerial Push In"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Contact 1997"
+    },
+    {
+      "index": 10,
+      "alt": "Powers of Ten 1977"
+    },
+    {
+      "index": 11,
+      "alt": "地球ズーム"
+    }
+  ]
+}

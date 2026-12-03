@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/probe-lens",
+  "sourceHtmlSha256": "549e590f53b69aa21d48dd62e693f302dc0f86094062076a4a754998258f014f",
+  "description": "Probe Lens 是细长近摄镜头，微小前镜片可进入狭小空间并从主体内部移动拍摄，而摄影机机身留在外面。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "机身留在外面，细管可穿过饮料冰块、齿轮之间、桌面森林或瓶子。"
+        },
+        {
+          "index": 1,
+          "text": "镜头尖端常为广视野，使液滴像湖、面包屑像巨石，镜头可穿越其中；普通外部 Macro 已能看见所需表面时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "面部肖像也不适合：此风格是穿过孔洞的极近视点，不是 85mm 单人；普通房间 14mm 广景也不是 Probe。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "安装探针、保护镜筒并规划尖端实际可行的路径；从外部或用光纤照明小空间，避免前镜片看到遮光板。"
+        },
+        {
+          "index": 1,
+          "text": "尽管常用较小光圈，近距离仍使景深浅；稳定运动，几英寸如同几英里。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Probe-lens view of [Subject], tiny wide lens on a stick, impossible proximity through glass, food, or machinery, miniature world."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机机身无法进入但镜头需穿过饮料、手表、食物或微缩间隙时使用；普通外部微距已能拍桌面时不必使用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Macro 从外部高倍率拍小物；Probe 进入空间。"
+        },
+        {
+          "index": 1,
+          "text": "14mm Ultra-Wide 是普通机身的广视野；Magnification 是尺度，Probe 是通常尖端较广的运送系统。"
+        },
+        {
+          "index": 2,
+          "text": "Macro\n情节发生在微观。"
+        },
+        {
+          "index": 3,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        },
+        {
+          "index": 4,
+          "text": "24mm Wide\n人物和地点同样重要。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Macro"
+        },
+        {
+          "index": 2,
+          "alt": "14mm Ultra-Wide"
+        },
+        {
+          "index": 3,
+          "alt": "24mm Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "食品和商品广告常用探针穿过气泡与配料；《霍比特人》相关的微缩摄影语言也使用构造世界内的微小视点。"
+        },
+        {
+          "index": 1,
+          "text": "借用不可思议的接近方式，而非复制静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是外部 Macro 或全尺寸房间内 14mm；可明显看出摄影机在外部的桌面静帧或普通室内广景是信号。"
+        },
+        {
+          "index": 1,
+          "text": "将视点放入小空间，沿镜筒路径运动，保持尖端广角尺度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Probe Lens 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "前端微小的细长近摄镜头，能进入狭小空间，从物件或微缩布景内部获得极近且常较广的视野。"
+        },
+        {
+          "index": 2,
+          "text": "Probe Lens 与 Macro 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Macro 从外部对准小物近摄；Probe 的镜筒可穿过物件或间隙，机身留在外部。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Probe Lens？"
+        },
+        {
+          "index": 5,
+          "text": "镜头需要穿过饮料、机器、食物或机身进不去的微缩间隙时；普通外部微距足够时不必使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Probe Lens 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Probe-lens view of [Subject], tiny wide lens on a stick, impossible proximity through glass, food, or machinery, miniature world. 指定穿行路径，避免普通肖像和俯拍微距。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Probe Lens 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Macro"
+    },
+    {
+      "index": 3,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 4,
+      "alt": "24mm Wide"
+    },
+    {
+      "index": 6,
+      "alt": "Probe Lens"
+    }
+  ]
+}

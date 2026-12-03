@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/master-shot",
+  "sourceHtmlSha256": "522b4efa8bab108730608f57940f4eed7273f2dff44402ff24f3a3e3d23a2667",
+  "description": "마스터 샷은 한 촬영 설정에서 장면 전체의 극적 행동과 공간 배치를 담는다. 전체를 재생할 수 있고 이후 더 가까운 화면으로 편집할 수 있는 뼈대다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "마스터는 장면을 지켜 준다. 클로즈업이 모두 사용할 수 없어도 누가 어디에 앉았고 누가 문에 닿을 수 있으며 논쟁이 방 안에서 어떻게 움직였는지 남는다."
+        },
+        {
+          "index": 1,
+          "text": "보통 동선을 담을 만큼 넓되 얼굴과 소품의 의미가 사라질 정도로 넓지는 않다. 밖에서 건물을 소개하기만 한다면 Establishing Shot이다."
+        },
+        {
+          "index": 2,
+          "text": "안전을 위해만 찍고 연기는 맞지 않는 싱글에서만 하는 생기 없는 와이드도 적합하지 않다. 동선과 카메라 경로를 함께 설계하면 움직이는 마스터가 전체 장면을 이끌 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "자리, 문, 탁자와 나가는 길 등 필수 동선을 모두 볼 수 있게 카메라를 둔다. 흔히 Wide Shot이나 넉넉한 Two-Shot이지만 핵심은 특정 화면 크기가 아닌 전체 행동이다."
+        },
+        {
+          "index": 1,
+          "text": "얼굴과 핵심 소품을 편집할 수 있을 만큼 알아볼 수 있게 하고 180도 선을 표시한다."
+        },
+        {
+          "index": 2,
+          "text": "나중에 가까운 화면이나 싱글로 컷할 수 있다. [Subject]와 모든 동선이 보이는 와이드 마스터, 하나의 연속 화면에 담긴 장면의 뼈대를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "한 번에 재생할 수 있는 배심원실 논쟁이나 사람들이 교차하는 파티처럼 공간과 동선을 확보할 때 사용한다. 싱글만으로 공간을 만들어 내길 기대하거나 외부 엽서 화면을 마스터로 취급하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Establishing Shot은 언제 어디인지, Master Shot은 그 공간에서 무엇이 일어나는지를 보여 준다. Wide Shot은 화면 크기다."
+        },
+        {
+          "index": 1,
+          "text": "두 사람과 동선이 장면 전체라면 Two-Shot이 마스터일 수 있다. Group Shot은 집단을 보여 주며 전체 행동이 그 안에 있을 때만 마스터다."
+        },
+        {
+          "index": 2,
+          "text": "나중에 가까이 갈 수는 있지만 처음부터 없던 문을 항상 만들어 낼 수는 없다."
+        },
+        {
+          "index": 3,
+          "text": "Establishing Shot\n장면을 열고 언제 어디인지 알려 준다."
+        },
+        {
+          "index": 4,
+          "text": "Two-Shot\n관계 자체가 장면이다."
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Establishing Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Two-Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "12 Angry Men은 넓은 화면으로 계속 돌아가 배심원의 바뀌는 배치를 보여 주므로 단독 화면에 공간 지도가 생긴다. Nashville은 넓은 화면 안에서 교차 동선과 음악을 하나의 공간으로 담는다."
+        },
+        {
+          "index": 1,
+          "text": "전체 장면이 이 화면에서 재생될 수 있는지에 주목한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "행동이 없는 Establishing Shot이나 나중에 필요한 문을 자른 Wide Shot으로 잘못 표현될 수 있다. 예쁜 외부 화면이거나 너무 비어 장면이 진행되지 않는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "모든 중요한 인물과 경로를 포함하고 장면 전체를 진행할 수 있게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Master Shot이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "장면 전체의 극적 행동과 공간 배치를 담는 촬영 설정입니다. 보통 넓게 촬영하는 장면의 뼈대이며 나중에 가까운 화면으로 컷할 수 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Master Shot과 Establishing Shot의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Establishing은 장소와 시간을 소개합니다. Master는 누가 어디로 움직이고 누구에게 닿을 수 있는지 등 장면 안의 행동을 담습니다. 부엌 논쟁의 마스터는 도시 전경이 될 수 없습니다."
+        },
+        {
+          "index": 4,
+          "text": "Master Shot은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "공간과 동선을 유지해 장면 전체를 확보할 때 사용합니다. 외부 장소 소개나 재생할 생각이 없는 생기 없는 와이드와 혼동하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Master Shot을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]와 모든 동선이 보이는 와이드 마스터를 하나의 연속 화면으로 지정하세요. 가구, 문과 위치를 밝히고 영상에서는 전체 행동을 그 화면 안에서 진행합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Master Shot example"
+    },
+    {
+      "index": 1,
+      "alt": "Establishing Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Two-Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Master Shot"
+    }
+  ]
+}

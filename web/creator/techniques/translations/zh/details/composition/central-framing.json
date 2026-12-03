@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/central-framing",
+  "sourceHtmlSha256": "40cd13ae2096a5fa3c559d7ef025bf1ad8a591aebc88caeafcab30edab798320",
+  "description": "Central Framing 将人物放在摄影机光轴正中央，像落在十字准星上；首要事实是人物位置，而非整个房间必须对称。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物位于准星，画面结构改变，偏侧空间不再属于目光。"
+        },
+        {
+          "index": 1,
+          "text": "左右剩余区域成为相等的陪衬，主体拥有轴线。"
+        },
+        {
+          "index": 2,
+          "text": "其他人位于侧翼；角色应搜寻、逃跑或偷听时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "人群中的间谍居中会像海报；神、穿制服的孩子、独裁者或喜剧人物居中可表达正式感。"
+        },
+        {
+          "index": 4,
+          "text": "杂乱房间中把脸放正中央仍是 Central Framing。"
+        },
+        {
+          "index": 5,
+          "text": "建筑不必呼应；整个房间呼应则更接近 Centered Composition 或 Symmetry。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将镜头轴线对准胸骨或鼻梁；除非需要笑点或威胁，保持垂直线笔直。"
+        },
+        {
+          "index": 1,
+          "text": "65mm 至 85mm 较长焦可孤立中心；广角可展示房间是否也沿轴安排。"
+        },
+        {
+          "index": 2,
+          "text": "检查两耳外的剩余空间是否相近，再决定是否需要相等。提示词：Central framing of [Subject], the figure on the optical axis, bilateral weight, a formal altar in the frame."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物需要被展示、审判或崇拜时使用，如正式入场、肖像或直视镜头的喜剧；需要视线前方留空间时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Centered Composition 组织整个画面围绕轴线；Central Framing 可以只是身体位于准星。"
+        },
+        {
+          "index": 1,
+          "text": "Symmetry 镜像重量；不对称街道中仍可让脸正中央。"
+        },
+        {
+          "index": 2,
+          "text": "Rule of Thirds 是被打破的默认；One-Point Perspective 在同轴加入消失点。"
+        },
+        {
+          "index": 3,
+          "text": "Centered Composition\n控制、仪式、喜剧或命运。"
+        },
+        {
+          "index": 4,
+          "text": "Symmetry\n世界被设计，或假装如此。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 2,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《布达佩斯大饭店》让礼宾和宾客如印章般正中；《月升王国》同样正面展示穿制服的孩子。"
+        },
+        {
+          "index": 1,
+          "text": "正式感同时构成笑点和温柔；借用语法而非服装套件。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是偏移不明确的三分构图；目光方向比后脑留更多空间是信号。"
+        },
+        {
+          "index": 1,
+          "text": "移动人物直到两侧剩余区域相近，或承认需要 Lead Room 并保留偏移。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Central Framing 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将人物放在光轴正中央，左右剩余空间相近，人物被正式呈现而非置于三分之一。"
+        },
+        {
+          "index": 2,
+          "text": "Central Framing 与 Centered Composition 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Central Framing 只决定身体在轴线上；Centered Composition 可让家具、墙和其他人共同组织整个画面。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Central Framing？"
+        },
+        {
+          "index": 5,
+          "text": "正式入场、肖像、制服孩子或桌前暴君需要展示、审判或喜剧时；目光需要空气或人物应是客人时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Central Framing 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Central framing of [Subject], the figure on the optical axis, bilateral weight, a formal altar in the frame. 明确正中央及正对摄影机。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Central Framing 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 3,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Central Framing"
+    }
+  ]
+}

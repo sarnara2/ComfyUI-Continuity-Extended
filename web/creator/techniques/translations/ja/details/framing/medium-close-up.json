@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/medium-close-up",
+  "sourceHtmlSha256": "7089547ba36bf2762afd7ea3870e94be3620d250baa50f81b0557ec3311d0c5e",
+  "description": "Medium Close-Up（MCU）は通常、人物を胸か肩から上で捉えるショットです。会話距離を保ち、顔、肩、胸の高さに上げた手などを読めます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "身体表現も大切な会話に使います。腰まで入れず、顔の思考と小さな肩すくめ、上げたグラス、たばこなどを見せられます。"
+        },
+        {
+          "index": 1,
+          "text": "インタビューや食卓の撮影でよく使われ、部屋は地図ではなく一部だけが残ります。ホルスター、歩き方、建築が重要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "顔の細部だけが必要な場合にも向きません。MCUでは肩や背景が残るため、会話から別の情報へ移る際にはサイズを変えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面の下端を胸の中央か胸骨に合わせます。手を上げれば画面に入れられます。"
+        },
+        {
+          "index": 1,
+          "text": "着席した会話距離では50〜75mm程度が一般的で、65〜75mmは目安です。肩の後ろにセットの一部を残します。"
+        },
+        {
+          "index": 2,
+          "text": "頭上には自然な余白を保ちます。プロンプト例：[Subject]を胸から上のMedium Close-Up、肩と手の動きも読める。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "食卓の二人や、空いた手を使う電話など、会話と身体表現を保ちたいときに使います。腰から上の身振り、ホルスター、胸を含まない顔の接写には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Close-Upは頭と肩の上部で、胸から上より狭い画です。Medium Shotは腰から上で、身振りと顔を均衡させます。"
+        },
+        {
+          "index": 1,
+          "text": "MCUはその中間で、胸から上を使い肩を失わず会話を見せます。Close-Upや腰から上と混同しません。"
+        },
+        {
+          "index": 2,
+          "text": "Close-Up\n微表情を読み、重要な台詞を見せます。"
+        },
+        {
+          "index": 3,
+          "text": "Medium Shot\n多くの場面で使う基本サイズです。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Medium Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ヒート』の食堂では対立する二人が肩や手を見せながら話し、より近い単独の画にも切り替わります。『ザ・ソプラノズ』は部屋の一部や上げたグラスを残す会話にMCUを多用します。"
+        },
+        {
+          "index": 1,
+          "text": "美顔の切り取りではなく会話距離の表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは胴体のないClose-Upや、腰が入るMedium Shotです。浮いた頭やベルトが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "胸で切り、手が入る余地と部屋の一部を残します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるMedium Close-Upとは？"
+        },
+        {
+          "index": 1,
+          "text": "胸か肩から上を会話距離で捉えるショットです。顔を主な情報としつつ、肩や上げた手も読めます。"
+        },
+        {
+          "index": 2,
+          "text": "Medium Close-UpとMedium Shotの違い"
+        },
+        {
+          "index": 3,
+          "text": "Medium Shotは腰から上で、下ろした手やベルトが入ります。MCUは胸から上のより狭い会話の画です。"
+        },
+        {
+          "index": 4,
+          "text": "Medium Close-Upはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "腰まで見せず会話と身体表現を保ちたいときです。ホルスター、歩き方、顔だけの接写には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でMedium Close-Upを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]を胸から上のMedium Close-Up、会話距離、肩と手が読める、と指定します。必要なら65〜75mmも指定し、胸のラインを残します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Medium Close-Upの例"
+    },
+    {
+      "index": 1,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 2,
+      "alt": "Medium Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Medium Close-Up（MCU）"
+    }
+  ]
+}

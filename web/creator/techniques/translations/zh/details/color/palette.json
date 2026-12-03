@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/palette",
+  "sourceHtmlSha256": "6b1df8b4626f90d94142f0533b9c7e11faa23358929f16500df5d6bc690509fe",
+  "description": "Palette 将有限色相作为布景、服装、照明和调色共同遵守的规则；少数颜色可标识地点、时间线或故事状态，避免过多色彩成为噪声。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "设计即规则：黄色沙漠章节、红布谎言或薄荷色酒店，让观众学会规则后感受到打破。"
+        },
+        {
+          "index": 1,
+          "text": "《毒品网络》可用不同色彩区分叙事线；酒店可维持粉色和紫色直到新房间打破。"
+        },
+        {
+          "index": 2,
+          "text": "地点须保留未设计的自然色彩时应使用 Natural Grade；唯一限制为无色相时是 Monochrome。"
+        },
+        {
+          "index": 3,
+          "text": "Split Toning 为曲线上色；Palette 为墙、服装和整个世界上色。色板变化应区分有意义状态，而非任意求变。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "为每条叙事线制定布景、服装、照明和调色的共同色板，保持足够稳定以便观众学会，再有意打破。"
+        },
+        {
+          "index": 1,
+          "text": "从画面去除多余色相，如意外霓虹或蓝塑料袋。提示词：Restricted palette on [Subject], a few chosen hues doing all the work, design as law."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "少数颜色应承担全部任务或不同故事线需以色相辨识时使用；不要任意变换外观，也不要把杂乱布景上的双色调色当色板。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Monochrome 是无色相的单一明度尺度；Split Toning 在调色中区分高光与阴影。"
+        },
+        {
+          "index": 1,
+          "text": "Color Shift 是观众看见的变化；Hyper-Saturation 可在色板内存在，但饱和度本身不是限制。"
+        },
+        {
+          "index": 2,
+          "text": "Palette 是设计允许的色相集合。"
+        },
+        {
+          "index": 3,
+          "text": "Split Toning\n阴影和高光属于不同的神。"
+        },
+        {
+          "index": 4,
+          "text": "Monochrome\n简化为绘画。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n适度使用现代影棚色彩反差。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Split Toning"
+        },
+        {
+          "index": 1,
+          "alt": "Monochrome"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《英雄》以变化的主色组织事件不同版本；《布达佩斯大饭店》让酒店空间遵循粉彩与紫色规则。"
+        },
+        {
+          "index": 1,
+          "text": "《毒品网络》对不同叙事线采用不同色彩处理；借用规则而非复制沙漠军队。"
+        },
+        {
+          "index": 2,
+          "text": "《毒品网络》（2000）\n不同叙事线使用不同视觉色彩处理。"
+        },
+        {
+          "index": 3,
+          "text": "《英雄》（2002）\n不同事件版本由变化的主色组织。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Traffic 2000"
+        },
+        {
+          "index": 1,
+          "alt": "Hero 2002"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是未控制布景上加 Split Toning，或 Natural Grade 上叠 LUT；服装、群演漏出额外色相，或调色与家具冲突是信号。"
+        },
+        {
+          "index": 1,
+          "text": "先控制墙、服装和光，再在规则内调色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Palette 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "对地点、时间线或叙事线使用的有限色相集合，布景、服装、照明和调色共同遵守。"
+        },
+        {
+          "index": 2,
+          "text": "Palette 与 Split Toning 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Split Toning 在调色中给高光与阴影上色；Palette 被设计进墙、服装、道具及灯光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Palette？"
+        },
+        {
+          "index": 5,
+          "text": "少数色相应承担任务或故事线须以颜色辨识时；真实地点必须保持未设计色彩时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Palette 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Restricted palette on [Subject], a few chosen hues doing all the work, design as law. 列出色相，避免服装与布景出现额外颜色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Palette 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Split Toning"
+    },
+    {
+      "index": 2,
+      "alt": "Monochrome"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Traffic 2000"
+    },
+    {
+      "index": 6,
+      "alt": "Hero 2002"
+    },
+    {
+      "index": 7,
+      "alt": "Palette"
+    }
+  ]
+}

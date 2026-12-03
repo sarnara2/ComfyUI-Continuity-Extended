@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/cold-vision",
+  "sourceHtmlSha256": "6b42f647a132c316e2cc807aa2493b86f06eca85c126213bf5d65546b9e11c8b",
+  "description": "Cold Visionは世界を温度として捉えます。吐息と氷のある極寒の色調か、熱の輪郭を示すサーモグラフィーの疑似色を選び、同じ視覚原理を維持します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "狩り、冬の戦争、追跡者の視点に。熱画像なら顔は壁より暖かく、寒冷な風景なら雪より青白く見えます。固定、手持ち、機器視点のどれでも、ショット中に視覚の原理を変えません。"
+        },
+        {
+          "index": 1,
+          "text": "優しさより冷酷さを感じさせる色調です。クリスマスの恋愛、美顔照明、肌を青白くするだけの青緑には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "吐息、氷、熱の輪郭がなければ単なる寒色LUTです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一つを選びます。(1) 35mmの極寒の静止画、見える吐息、氷、冬の日光または曇天、フィルム的な青。(2) サーモグラフィーの疑似色、室内より熱い人物。機器の枠は任意ですがHUDの文字は避けます。その機器でない限りNight Visionの緑は混ぜません。"
+        },
+        {
+          "index": 1,
+          "text": "例: Cold vision of [Subject], arctic grade, thermal edges, a world seen as temperature and threat."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雪の中の狩り、熱を見る追跡者、冬の戦争に。冷酷さが目的でない恋愛場面を悲しい青緑にするためには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Thermalは熱画像の機器表示。Night Visionは緑の増感という別のセンサーです。"
+        },
+        {
+          "index": 1,
+          "text": "Cool Blueは機器や氷の原理を伴わない色温度。Cold Visionは寒冷か熱画像の物理を一つ選んで徹底します。"
+        },
+        {
+          "index": 2,
+          "text": "Thermal\n光ではなく温度を見る。"
+        },
+        {
+          "index": 3,
+          "text": "Night Vision\n暗闇で誰かが狩りをしています。"
+        },
+        {
+          "index": 4,
+          "text": "Cool Blue\n冷たい組織、夜、疎外感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Thermal"
+        },
+        {
+          "index": 1,
+          "alt": "Night Vision"
+        },
+        {
+          "index": 2,
+          "alt": "Cool Blue"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『レヴェナント』は吐息、氷、容赦ない昼光で冬を描きます。『遊星からの物体X』は冷たい室内の孤立と、脅威として読む世界を描きます。"
+        },
+        {
+          "index": 1,
+          "text": "気候ではなく熱画像を望むなら機器を明示します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "青白い肌の青緑色調や、熱画像とNight Visionの混合。吐息、氷、熱の輪郭がないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "気候か機器を一つ選び、その物理を見せて顔を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCold Visionとは？"
+        },
+        {
+          "index": 1,
+          "text": "吐息と氷のある極寒か、熱の輪郭を示す疑似色の熱画像。悲しい青のLUTではなく温度と脅威として世界を見ます。"
+        },
+        {
+          "index": 2,
+          "text": "Cold VisionとThermalの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Thermalは特定の疑似色の機器表示。Cold Visionはそれを使う場合も、フィルム的な冬の場合もあります。機器ならThermal、気候なら吐息と氷を指定します。"
+        },
+        {
+          "index": 4,
+          "text": "Cold Visionを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "狩り、冬の戦争、追跡者の視点に。クリスマスの恋愛や青白い肌だけを狙う美顔照明には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "視覚原理を一つ選び Cold vision of [Subject], arctic grade, thermal edges, a world seen as temperature and threat. と指定。吐息と氷、または熱の輪郭と判別できる人物を加えます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Cold Visionの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Thermal"
+    },
+    {
+      "index": 4,
+      "alt": "Night Vision"
+    },
+    {
+      "index": 5,
+      "alt": "Cool Blue"
+    },
+    {
+      "index": 6,
+      "alt": "冷たい視覚"
+    }
+  ]
+}

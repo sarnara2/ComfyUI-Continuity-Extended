@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/steam",
+  "sourceHtmlSha256": "6e373905d7107024be07904b1b4a32755bc966e6f46e78198f9b58cfa68122d6",
+  "description": "Steam 是热源遇到冷空气形成的湿润白色蒸汽：从火车、井盖或淋浴处升起并消散，也可在镜头和毛织物上凝结；它不是燃烧烟雾。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "蒸汽机车喷出柱状蒸汽，站台风将其吹散；井盖像在呼吸。"
+        },
+        {
+          "index": 1,
+          "text": "淋浴的白雾遮住身体：热量遇到冷空气。"
+        },
+        {
+          "index": 2,
+          "text": "工业或亲密场景的物理相同；适合冷空间中的热水或热金属。"
+        },
+        {
+          "index": 3,
+          "text": "燃烧的云应选 Smoke；作为天气悬浮的雾应选 Fog。烟可下沉并留下污渍，蒸汽更倾向上升和消散。"
+        },
+        {
+          "index": 4,
+          "text": "没有井盖、水壶、火车或淋浴等来源的白云，更像雾。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "展示来源，如烟囱、井盖、淋浴喷头或水壶，让蒸汽上升并被风吹散。"
+        },
+        {
+          "index": 1,
+          "text": "用逆光呈现白色半透明体积，质感比烟更湿、更亮；玻璃与毛织物上的凝结有帮助。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：steam billowing around [Subject], trains, manholes, showers, a white veil, industrial or intimate heat."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合冬季站台、夜间街道井盖、浴室或工厂压力机；不要把没有热源的巷道云雾泛称蒸汽。"
+        },
+        {
+          "index": 1,
+          "text": "巷道着火用 Smoke；只有潮湿寒冷则用 Fog 或 Rain。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Smoke 是燃烧颗粒，常呈灰色或其他颜色并有火源；Fog 是没有热源的环境水滴。"
+        },
+        {
+          "index": 1,
+          "text": "Atmospheric Haze 是远处散射；Steam 是局部热现象，从井盖、烟囱或淋浴处呈白色升起。"
+        },
+        {
+          "index": 2,
+          "text": "Smoke\n拍摄房间中的空气。"
+        },
+        {
+          "index": 3,
+          "text": "Fog\n隐藏空间，延迟揭示。"
+        },
+        {
+          "index": 4,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Smoke"
+        },
+        {
+          "index": 1,
+          "alt": "Fog"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "惊悚片的冬季车站常把机车蒸汽作为移动建筑；《铁面无私》使用火车蒸汽形成猛烈白幕。"
+        },
+        {
+          "index": 1,
+          "text": "《亡命驾驶》让夜间街道井盖呼吸；《千与千寻》将澡堂蒸汽作为湿润的室内天气。"
+        },
+        {
+          "index": 2,
+          "text": "展示热源，而非烟雾弹。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Smoke 的错误颜色或来源，或 Fog 缺少由热量造成的上升：灰云静止且没有井盖或烟囱。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：热源、白色半透明上升、逆光和风吹散。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Steam 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "热量遇到冷空气产生的水汽，从火车、井盖、淋浴或水壶处涌出，形成有热源的湿润上升白幕。"
+        },
+        {
+          "index": 2,
+          "text": "Steam 与 Smoke 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Smoke 是燃烧颗粒，可以悬浮、染污并呈灰色；Steam 更湿更亮，因热与冷空气相遇而上升。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Steam？"
+        },
+        {
+          "index": 5,
+          "text": "场景有热源与冷空气时，如站台、井盖、浴室和压力机；不要用于没有来源的普通巷道云雾。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Steam 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定热源和上升白雾。例如：steam billowing around [Subject], trains, manholes, showers, a white veil. 使用逆光并让它比烟更湿润。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Steam 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Smoke"
+    },
+    {
+      "index": 2,
+      "alt": "Fog"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Steam"
+    }
+  ]
+}

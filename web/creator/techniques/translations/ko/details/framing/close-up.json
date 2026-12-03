@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/close-up",
+  "sourceHtmlSha256": "aa0698b78d24c2dbe06b9b964fcaeaebe674e9e2a6cd4068a928946a8b2ebc9a",
+  "description": "클로즈업은 보통 머리와 어깨 윗부분을 화면에 담아 주변보다 얼굴의 세부를 강조한다. 배경은 부차적이지만 인물은 한 조각이 아닌 하나의 머리로 읽힌다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "얼굴의 새로운 사실을 보여 준다. 미세한 표정, 거짓말이나 결심을 인물의 전체성을 잃지 않고 읽을 수 있어 중요한 대사에 자주 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "어깨가 조금 남아 침을 삼키거나 옷깃을 돌리는 몸의 움직임도 보인다. 손, 권총집 또는 방 건너편 문이 핵심일 때는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "모든 대사를 아름답게 보이게 하는 기본 설정으로 쓰면 머리만 이어지는 슬라이드쇼가 된다. 이 구도로 보여 줄 수 없는 새로운 사실이 생길 때 크기를 바꾼다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "아래쪽은 가슴 윗부분이나 쇄골, 위쪽은 머리카락 바로 위로 두고 적당한 머리 위 여백을 남긴다. 대화 거리에서는 65~85mm가 흔하며 75mm Cooke는 예시이지 필수 조건이 아니다."
+        },
+        {
+          "index": 1,
+          "text": "얕은 초점으로 방을 흐릴 수 있지만 화면 크기는 보케가 아닌 자르는 위치로 결정된다. 대화라면 반대 화면의 크기도 맞춘다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]의 머리와 어깨 윗부분을 담는 타이트한 클로즈업을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "대답하지 않기로 결심하는 순간처럼 중요한 대사의 미세한 표정을 읽을 때 사용한다. 모든 문장을 같은 구도로 담거나 가슴 아래의 정보가 중요한 장면에는 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Choker Shot은 어깨를 제외하고 이마선부터 턱까지 담는다. Medium Close-Up은 가슴에서 시작해 대화 거리의 몸짓도 보인다."
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Up은 얼굴의 한 부분이다. Close-Up은 머리와 어깨 윗부분을 담는 인물상 크기다."
+        },
+        {
+          "index": 2,
+          "text": "Medium Close-Up\n몸짓을 잃지 않고 대화한다."
+        },
+        {
+          "index": 3,
+          "text": "Choker Shot\n감정이 숨을 곳 없는 구도."
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Medium Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Choker Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Passion of Joan of Arc는 단편이 아닌 머리로 읽히는 얼굴들을 통해 재판의 압박을 만든다. The Silence of the Lambs는 면담에서 몸을 조금 남긴 클로즈업으로 생각을 보이게 한다."
+        },
+        {
+          "index": 1,
+          "text": "얼굴이 장소가 되되 사람으로 느낄 만큼 어깨를 남기는 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "가슴과 방이 너무 많은 Medium Close-Up이나 어깨가 없는 Choker Shot으로 잘못 표현될 수 있다. 몸통이 많거나 목이 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "머리와 어깨 윗부분만 담는다. 얼굴의 세부 하나만 원할 때는 클로즈업이 아닌 Extreme Close-Up을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Close-Up이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "보통 머리와 어깨 윗부분을 촘촘하게 담아 주변보다 세부를 강조하는 화면 크기입니다. 감정이 아닌 크기를 뜻하며 얼굴의 한 조각만 보여 주지는 않습니다."
+        },
+        {
+          "index": 2,
+          "text": "Close-Up과 Medium Close-Up의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Medium Close-Up은 가슴에서 시작해 어깨와 일부 몸짓을 남깁니다. Close-Up은 머리와 어깨 윗부분만 담아 방이 대부분 사라집니다."
+        },
+        {
+          "index": 4,
+          "text": "Close-Up은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "중요한 대사나 생각을 얼굴에서 읽어야 할 때 사용합니다. 모든 대사에 반복하거나 손, 문 또는 얼굴 전체를 극도로 가둔 구도가 필요할 때는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Close-Up을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 머리와 어깨 윗부분을 담는 타이트한 클로즈업을 지정하고 원하는 경우 75mm를 추가하세요. 영상에서는 이 구도를 유지하고 가슴 위나 이마선부터 턱까지의 구도와 혼동하지 않습니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Close-Up example"
+    },
+    {
+      "index": 1,
+      "alt": "Medium Close-Up"
+    },
+    {
+      "index": 2,
+      "alt": "Choker Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Close-Up (CU)"
+    }
+  ]
+}

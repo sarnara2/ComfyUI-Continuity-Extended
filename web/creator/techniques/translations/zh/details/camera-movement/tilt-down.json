@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/tilt-down",
+  "sourceHtmlSha256": "10c45a12721dbc58b8df0802c94f7b7540e7cbf4edbb612f9fa3a820a6b08380",
+  "description": "Tilt Down 从固定位置向下俯仰，由较高构图转向较低构图；三脚架不移动，可从天空或建筑落到人物、物件。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "新信息在下方：身体、钥匙、坟墓或孩子。先建立上方尺度再落下，用镜头俯仰而非摇臂下降表达地位。"
+        },
+        {
+          "index": 1,
+          "text": "若必须从地图高度真正下降进入街道，此方法不适合；它只能俯视人群，无法把镜头降入人群。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "构图高处起点和低处终点；离开天空时注意曝光。"
+        },
+        {
+          "index": 1,
+          "text": "保持支撑静止，让运动只是俯仰而非升降。提示词：slow tilt down onto the subject, starting in sky or ceiling and descending to the figure, a measured vertical scan."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合先建立上方尺度再落到人物或物体，例如天花板风扇转到睡着的人。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机本身必须下降至眼平高度时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt Up 是相反方向的俯仰；Crane Down 实际下降并可继续移动。"
+        },
+        {
+          "index": 1,
+          "text": "Pedestal Down 整体降低摄影机，俯仰角不变；Tilt Down 只是向下看。"
+        },
+        {
+          "index": 2,
+          "text": "Tilt Up\n最后揭示高度、敬畏感或脸部。"
+        },
+        {
+          "index": 3,
+          "text": "Crane Down\n从俯瞰视角进入人物。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tilt Up"
+        },
+        {
+          "index": 2,
+          "alt": "Crane Down"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《公民凯恩》使用垂直观看，让天花板与权力共享画面；《教父》从房间落到脸部和物件以表达地位。"
+        },
+        {
+          "index": 1,
+          "text": "这是俯仰语法，与改变机位的摇臂下降不同。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Crane Down：摄影机视线高度下降，物件因视差在画面中上升。"
+        },
+        {
+          "index": 1,
+          "text": "保持三脚架固定，向下俯仰，停在较低处的信息上。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Tilt Down 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机停在一个位置向下旋转，从较高构图扫向较低构图。"
+        },
+        {
+          "index": 2,
+          "text": "Tilt Down 与 Crane Down 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crane Down 实体降低摄影机且常同时前进；Tilt Down 只旋转，镜头高度保持不变。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Tilt Down？"
+        },
+        {
+          "index": 5,
+          "text": "叙事信息在当前视线下方且不需要新机位时；不能用它从天空进入街道。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Tilt Down 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 fixed camera, tilt down from sky or ceiling onto [Subject], no crane, no pedestal，并指定终点物体。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Tilt Down 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tilt Up"
+    },
+    {
+      "index": 5,
+      "alt": "Crane Down"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Tilt Down"
+    }
+  ]
+}

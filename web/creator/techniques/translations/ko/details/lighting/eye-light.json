@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/eye-light",
+  "sourceHtmlSha256": "8ce24f7926b4ef3c4c4069119f4846bff702c87f8f7995723cfb64d58aba6dce",
+  "description": "아이 라이트는 작은 정면 광원으로 홍채에 캐치라이트를 넣거나 눈만 아주 조금 밝힌다. 필 라이트처럼 얼굴을 다시 비추지 않으며 눈이 자체 발광하는 것이 아니다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "어두운 인물상에서 눈에 반사가 전혀 없으면 눈구멍이 빈 구덩이처럼 보일 수 있다. 각 홍채의 작은 조명 반사가 사람이 바라보고 있음을 알려 준다."
+        },
+        {
+          "index": 1,
+          "text": "범죄 클로즈업과 밤의 심문에서 방은 검게 유지하면서 생각을 따라갈 수 있게 한다. 뺨 전체를 열어야 하거나 눈이 비어 보이고 죽거나 괴물처럼 느껴져야 한다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "눈이 빛을 내면 캐치라이트가 발광체로 잘못 표현된 것이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라 가까이, 흔히 렌즈 바로 위에 작고 약한 광원을 둔다. 주광의 그림자 무늬가 평평해지지 않을 만큼 어둡게 한다. 흰 판, 약한 LED나 먼 실용 조명도 충분하다."
+        },
+        {
+          "index": 1,
+          "text": "보통 흰색이나 주광과 같은 색을 사용하고 가능한 피부에는 닿지 않게 한다. 뷰티 조명이 아닌 홍채의 작은 점을 원한다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]의 어두운 얼굴과 각 홍채에 비친 작은 흰 조명 반사를 지정한다. 눈은 자연스러운 갈색이나 회색이며 발광하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "주광 때문에 눈이 깊은 그림자에 놓인 클로즈업처럼 어두운 인물상에서 시선을 만나야 할 때 사용한다. 눈동자를 광원으로 만들지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fill Light는 그림자 쪽 뺨 전체를 밝히고 Key Light는 얼굴의 형태를 만든다."
+        },
+        {
+          "index": 1,
+          "text": "Low-Key Lighting은 아이 라이트가 자주 필요한 대비 환경이다. 아이 라이트 없는 Top Light는 의도적으로 눈을 비게 둔다."
+        },
+        {
+          "index": 2,
+          "text": "Low-Key Lighting\n미스터리, 범죄 또는 도덕적 어둠."
+        },
+        {
+          "index": 3,
+          "text": "Key Light\n빛이 어느 방향에서 오는지 결정한다."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Key Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Godfather는 때로 이 작은 반사마저 없애기 때문에 다른 고든 윌리스 계열 클로즈업의 작은 아이 라이트가 의도적으로 느껴진다. No Country for Old Men은 어두운 방에서도 발광하는 홍채가 아닌 자연스러운 눈의 반사를 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "발광이 아닌 반사라는 물리를 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "필 라이트나 초자연적인 발광 눈이 될 수 있다. 얼굴 전체가 밝아지거나 홍채가 빛을 내는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "정면 광원을 캐치라이트 수준으로 낮추고 눈 색이 표면의 색임을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Eye Light란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "홍채에 캐치라이트를 만들거나 눈만 조금 밝히는 작은 정면 광원입니다. 얼굴 전체를 다시 비추지 않습니다."
+        },
+        {
+          "index": 2,
+          "text": "Eye Light와 Fill Light의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Fill은 얼굴의 그림자 쪽 전체를 밝힙니다. Eye Light는 더 작아 눈의 반사나 아주 약한 노출만 만듭니다."
+        },
+        {
+          "index": 4,
+          "text": "Eye Light는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "어두운 인물상에서 관객이 여전히 시선을 만나야 할 때 사용합니다. 빈 눈구멍이 목적이라면 생략합니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Eye Light를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "각 홍채에 비친 작은 흰 조명 반사, 그림자에 남은 얼굴과 자연스러운 갈색이나 회색 눈을 지정하고 발광은 제외하세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Eye Light example"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Key Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Eye Light"
+    }
+  ]
+}

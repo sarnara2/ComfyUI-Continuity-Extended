@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/sticker-peel",
+  "sourceHtmlSha256": "a964487b80882abfa6e739eca47fa43032d6446c916bf7bb93ac5e1b245c7280",
+  "description": "Sticker Peel 让图像像标签般从底面剥离，显出厚度、卷曲及胶黏高光，而非静止撕纸拼贴。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面一角卷起，露出另一层或街道。"
+        },
+        {
+          "index": 1,
+          "text": "适合身份像贴上去的东西、移除本身是事件的片头、海报或脸部贴纸；打斗或只有静态图层的拼贴不适合。"
+        },
+        {
+          "index": 2,
+          "text": "多种媒介平等碰撞是 Mixed Media；撕纸静止则是 Collage。"
+        },
+        {
+          "index": 3,
+          "text": "此处需要卷曲及胶面高光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "制作具有纸张纹理或乙烯基光泽的模切层，沿一个方向动画剥离。"
+        },
+        {
+          "index": 1,
+          "text": "显示底面胶黏高光与露出的底层，手可有可无。"
+        },
+        {
+          "index": 2,
+          "text": "保持贴纸上的脸或物件可辨，用小型硬光突出卷边。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：sticker peel on the subject: the image lifting from a backing, adhesive shine. For video, a sticker layer peels off, revealing another layer."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合片头、身份笑点或揭示海报下方；仍需真实空间与摄影路径的追逐不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Collage 叠加图像但不一定剥离；Mixed Media 碰撞不同采集方式。"
+        },
+        {
+          "index": 1,
+          "text": "Sticker Peel 是有厚度、卷边和胶黏的单一图形层从底面揭起。"
+        },
+        {
+          "index": 2,
+          "text": "Collage\n叠加多个图像。"
+        },
+        {
+          "index": 3,
+          "text": "Mixed Media\n没有单一媒介占据全部真实。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Collage"
+        },
+        {
+          "index": 1,
+          "alt": "Mixed Media"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "片头和动态图形常用标签演职员名单、街头海报撕揭或墙面乙烯基剥离；借鉴纸张作为物质的语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是仅有布景海报：没有卷曲、胶面和模切边缘。"
+        },
+        {
+          "index": 1,
+          "text": "让图层揭起，显示胶黏高光与下方内容。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Sticker Peel 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "图像像标签般从底面揭起，可见厚度、卷曲和胶黏高光。"
+        },
+        {
+          "index": 2,
+          "text": "Sticker Peel 与 Collage 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Collage 叠加静态图层；Sticker Peel 是模切层从底面卷起的动态事件。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Sticker Peel？"
+        },
+        {
+          "index": 5,
+          "text": "片头、身份笑点或揭示海报下方时；需要真实房间和摄影机路径的动作场景不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Sticker Peel 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Sticker peel on [Subject], the image lifting from a backing, adhesive shine；视频中图层剥离并露出下层，指定卷曲方向和底面。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Sticker Peel 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Collage"
+    },
+    {
+      "index": 4,
+      "alt": "Mixed Media"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Sticker Peel"
+    }
+  ]
+}

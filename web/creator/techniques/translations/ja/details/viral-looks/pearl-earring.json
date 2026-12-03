@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/pearl-earring",
+  "sourceHtmlSha256": "1ecde58a5ac9771a416fa76daf777271d1045948c94984b00c98d00a6d8341ce",
+  "description": "Pearl Earringは北向きの窓一つ、暗い土色の背景、描かれた光のような肌、宝石の小さな反射でオランダの室内画を表現します。著作物の絵画を複製するものではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "静かな肖像や、じっくり観察される人物に。頭を振り向かせます。"
+        },
+        {
+          "index": 1,
+          "text": "視線はカメラかその少し外へ。頭の布は衣装の冗談ではなく布です。"
+        },
+        {
+          "index": 2,
+          "text": "真珠は役割を持つキャッチライト。動きは静けさを壊します。"
+        },
+        {
+          "index": 3,
+          "text": "窓と競合する二つ目の実光源も不適切。クラブ、追跡、美顔用ディッシュのスタジオには向きません。"
+        },
+        {
+          "index": 4,
+          "text": "部屋が照明にならなければフェルメールらしさは出ません。元の絵画のポーズやターバンを正確に複製しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "50〜85mm、目線の高さ、固定。画面左に窓一つ、冷たい昼光。美顔用ディッシュや他の実光源は使いません。"
+        },
+        {
+          "index": 1,
+          "text": "暗い土色の壁。耳飾りか同等の宝石に小さな反射を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "頭を振り向かせます。例: Pearl-earring portrait of [Subject], Vermeer window, turban implied, a quiet Dutch interior as grade."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "静かな肖像、人物の研究、昼光で描かれたような顔に。アクションや有名な絵の正確なポーズの複製には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Window Lightはオランダ絵画の顔料の規則を伴わない光源。Rembrandt Lightingは高い位置からの立体的なキーライトで頬に三角形の光を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "Pearl Earringはより冷たく静かで、宝石を一点とし、室内全体を色調にします。"
+        },
+        {
+          "index": 2,
+          "text": "Window Light\n照明らしさを感じさせない昼の室内。"
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt Lighting\n古典的で劇的な肖像。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Window Light"
+        },
+        {
+          "index": 1,
+          "alt": "Rembrandt Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『真珠の耳飾りの少女』（2003）は新しい演技で窓と宝石の文法を再構成します。窓、顔料、宝石を別の人物に使います。"
+        },
+        {
+          "index": 1,
+          "text": "絵画の偽物を作りません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "スタジオ照明で大きな耳飾りをつけた人物や絵画の複製。美顔用ディッシュと冗談のようなターバンが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "部屋を照明とし、冷たい窓光、宝石の反射、新しい顔を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPearl Earringとは？"
+        },
+        {
+          "index": 1,
+          "text": "窓一つ、暗い背景、絵のような肌、宝石の小さな反射によるオランダ室内画風の肖像。絵画のコピーではなく照明と色です。"
+        },
+        {
+          "index": 2,
+          "text": "Pearl EarringとRembrandt Lightingの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Rembrandtは影側の頬に三角形を作る立体的な光。Pearl Earringは冷たい北窓、静かな色、宝石の一点。似た照明でも部屋が異なります。"
+        },
+        {
+          "index": 4,
+          "text": "Pearl Earringを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "静かな肖像や観察される顔に。アクション、クラブ、有名なポーズの複製は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "画面左の窓一つ、85mmと Pearl-earring portrait of [Subject], Vermeer window, turban implied, a quiet Dutch interior as grade. を指定。追加の実光源と複製ポーズを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "真珠の耳飾り風の例"
+    },
+    {
+      "index": 1,
+      "alt": "Window Light"
+    },
+    {
+      "index": 2,
+      "alt": "Rembrandt Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "真珠の耳飾り風"
+    }
+  ]
+}

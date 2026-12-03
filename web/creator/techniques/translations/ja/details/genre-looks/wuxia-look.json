@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/wuxia-look",
+  "sourceHtmlSha256": "dbeecac70ab70462dfea1fa376eb4a2288db54e8ac2217d7f75d4ad4ba182324",
+  "description": "霧の竹林や絹の砂漠、広い風景、ワイヤーによる軽やかな動きで武侠を描く表現です。色は衣装や霧が担います。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "戦いは風景の中の詩となり、人物が霧の中を飛びます。"
+        },
+        {
+          "index": 1,
+          "text": "Long Shotで武術を衝撃のぼけではなく振付として見せ、絹や旗が色を運びます。"
+        },
+        {
+          "index": 2,
+          "text": "カメラは広く保つかクレーンで動き、大地も役者になります。荒れた街の殴り合いや砂埃の銃の対決とは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "都市のカンフーは近い手持ちと打撃、西部劇は硬い太陽と目を使います。"
+        },
+        {
+          "index": 4,
+          "text": "Wuxiaは天候、布、空中の経路を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24〜40mmでワイヤーの動きを広く見せ、50〜75mmで竹林を圧縮します。"
+        },
+        {
+          "index": 1,
+          "text": "霧や煙を拡散に使い、クレーンやワイヤーで上昇と浮遊の経路を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "歩行ではなく打撃を遅くし、絹の色、森の緑、砂漠の金、必要なら軍の色分けを使います。"
+        },
+        {
+          "index": 3,
+          "text": "霧の竹林、軽いワイヤーの動き、絹の色、英雄的な広い風景を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "武術の神話に風景と浮遊する経路が必要な場合に。酒場の乱闘、銃の対決、近い手持ちの打撃には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Wuxiaは霧、絹、ワイヤー、広い位置関係を使い、Spaghetti Westernは黄土色、硬い太陽、目の接写を使います。"
+        },
+        {
+          "index": 1,
+          "text": "Mistは空気だけ、Long Shotはサイズだけです。"
+        },
+        {
+          "index": 2,
+          "text": "街のカンフーは近く、荒く、重い動きです。"
+        },
+        {
+          "index": 3,
+          "text": "Mist\n霧より柔らかく詩的な謎。"
+        },
+        {
+          "index": 4,
+          "text": "Long Shot\n人間を世界の中に置く。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mist"
+        },
+        {
+          "index": 1,
+          "alt": "Long Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crouching Tiger, Hidden Dragonは竹林や屋根を飛ぶ経路を使います。Heroは色分けされた軍と風景を使います。"
+        },
+        {
+          "index": 1,
+          "text": "House of Flying Daggersは森と絹で戦いを踊りにします。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "荒い街の武術やSpaghetti Westernとは異なります。霧や空中の経路がなく、カメラが顔に近い場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "画面を広げ、霧を加え、空中の経路を見せ、衣装に色を担わせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のWuxiaとは？"
+        },
+        {
+          "index": 1,
+          "text": "広い風景、霧や絹、ワイヤーによる軽い動きで武侠を神話として見せる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Spaghetti Westernとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "両方とも風景を神話化しますが、Wuxiaは霧と絹、Spaghetti Westernは硬い太陽と砂、目の接写を使います。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "武術に大地、天候、浮遊する経路が必要な場合に。銃の対決や街の手持ちの戦いには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Wuxia look on [Subject], misted bamboo, wire-fu weightlessness implied, silk color, long-shot landscape. 空中の経路を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "武侠の例"
+    },
+    {
+      "index": 1,
+      "alt": "Mist"
+    },
+    {
+      "index": 2,
+      "alt": "Long Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Wuxia"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/particles",
+  "sourceHtmlSha256": "631eb088230218d140c9ae1eabf193b812ddd32c5b853f64d4851f18a47b1bae",
+  "description": "Particles 用尘埃、火星、花粉等可辨认的微粒充满空气，每个颗粒捕捉光线，而非形成均匀雾幕。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "光束让空气中的颗粒变得可数，余烬漂浮。"
+        },
+        {
+          "index": 1,
+          "text": "面粉悬在空气中；需要让空气像可数的物质，并由光束使其可见时使用。"
+        },
+        {
+          "index": 2,
+          "text": "空气应不可见或只需无颗粒的散射光束时不适合；带折射的肥皂薄膜属于 Bubbles。"
+        },
+        {
+          "index": 3,
+          "text": "只有光束时可用 Volumetric Light；教堂中的尘点可用 Dust Motes。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从背后照亮颗粒，使用硬光让每个微粒出现高光。"
+        },
+        {
+          "index": 1,
+          "text": "指定尘埃、余烬、花粉或灰烬，并保证云中的主体可辨。"
+        },
+        {
+          "index": 2,
+          "text": "光束是局部体积，不是整幅画面的滤镜；摄影机可以固定。"
+        },
+        {
+          "index": 3,
+          "text": "颗粒应移动。提示词：particles around the subject: dust, sparks, pollen, a weather of bits, light catching each one."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合神圣房间、谷仓、战后现场或面粉飞扬的厨房；空气应不可见时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dust Motes 特指光束中的尘埃；Particles 更广，包括火星和花粉。"
+        },
+        {
+          "index": 1,
+          "text": "Volumetric Light 是散射使光束可见；Particles 是可数的散射物本身。"
+        },
+        {
+          "index": 2,
+          "text": "Dust Motes\n仍有生命的静止感。"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light\n空气本身也需要被拍摄。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dust Motes"
+        },
+        {
+          "index": 1,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手2049》用侧光让微粒和水滴清晰可见；《神枪手之死》以逆光把尘埃变成天气。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴可数空气的语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Fog 或雾层：画面像毯子，没有单个颗粒。"
+        },
+        {
+          "index": 1,
+          "text": "使用逆光、指定颗粒种类，并让微粒可辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Particles 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "尘埃、火星、花粉等各自捕光的可数颗粒构成空气，而不是均匀雾幕。"
+        },
+        {
+          "index": 2,
+          "text": "Particles 与 Volumetric Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light 是可见光束；Particles 是构成散射的微粒，也可作为光束之外的火星或花粉存在。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Particles？"
+        },
+        {
+          "index": 5,
+          "text": "空气应成为可数物质时；空气应消失或只需干净光束时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Particles 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Particles around [Subject], dust, sparks, pollen, light catching each one，指定种类和逆光，要求离散微粒而非雾滤镜。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Particles 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dust Motes"
+    },
+    {
+      "index": 4,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Particles"
+    }
+  ]
+}

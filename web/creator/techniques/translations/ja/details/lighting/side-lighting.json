@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/side-lighting",
+  "sourceHtmlSha256": "b0b153e9872c689b5a2c9ebe44c6f2a2a14b2cffdc1064515d96c5e7ab8a0121",
+  "description": "Side Lightingはカメラと被写体を結ぶ線に対して約90度の横から主光を当て、形と質感を強調する照明です。片側が明るく、反対側が影になります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔や風景を彫刻のように見せます。横からかすめる光で汗、木目、頬骨が浮かびます。"
+        },
+        {
+          "index": 1,
+          "text": "アクションや犯罪劇では身体の面を示し、人物撮影では彫られたような個性を出します。証明写真のように明瞭な顔や、柔らかく包む美顔には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "部屋を横から照らすことが自動的にSplit Lightingになるわけではありません。Splitは顔の中央をほぼ回り込みなく分けるパターンです。"
+        },
+        {
+          "index": 3,
+          "text": "横光は肩、馬、壁にも使えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光を約90度に置き、顔なら目の高さ、地面の質感なら低い太陽など、場面に合う高さを選びます。質感を示す硬光が多いですが、側壁の大きな窓による柔らかな横光もあります。"
+        },
+        {
+          "index": 1,
+          "text": "色は光源に従います。より明確なSplitが必要ならフラッグで回り込みを抑えます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]に90度のSide Light、顔の半分は明るく半分は暗く、質感と二面性を示す。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔や身体を彫刻のように見せる、砂漠を横から照らす、汗のある戦いに使います。二人の顔を両方明るく見せる会話の標準にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Split Lightingはこの方向を顔に明確な半分のパターンとして使います。Cross Lightingは左右から二つの主光を使います。"
+        },
+        {
+          "index": 1,
+          "text": "Kickerは横後方のアクセントであり主光ではありません。Short LightingとBroad Lightingはカメラに対する顔の向きに基づき、単に90度とは限りません。"
+        },
+        {
+          "index": 2,
+          "text": "Split Lighting\n二面性を明確に表します。"
+        },
+        {
+          "index": 3,
+          "text": "Cross Lighting\n舞台、汗、二つの対立する光源を示します。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Split Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Cross Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『地獄の黙示録』は暗闇の顔を硬い横光で照らします。『ボーダーライン』は横からの太陽や主光で風景と顔の質感を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "雰囲気だけでなく90度の光の方向が重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは正面寄りのRembrandt Lightingや、第二の主光を使うCross Lightingです。頬の三角形、または両側の縁光が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "一つの主光を90度に置き、反対側の光を消します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるSide Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "約90度の横から当て、形と質感を強調する光です。片側が明るく、反対側が影になります。"
+        },
+        {
+          "index": 2,
+          "text": "Side LightingとSplit Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Side Lightingは顔、身体、部屋に使える光の方向です。Split Lightingは顔を中央でほぼ回り込みなく分けるパターンです。"
+        },
+        {
+          "index": 4,
+          "text": "Side Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "質感や二面性を彫刻のように見せたいときです。公的な会話で両目を明るく見せる必要がある場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でSide Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "一つの主光を90度に置き、片側を明るく反対側を暗くすると指定します。硬いか柔らかいかも明記し、反対側に第二の主光を置きません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Side Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Split Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Cross Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Side Lighting"
+    }
+  ]
+}

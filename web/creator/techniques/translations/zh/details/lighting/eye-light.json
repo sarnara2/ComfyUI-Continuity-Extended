@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/eye-light",
+  "sourceHtmlSha256": "8ce24f7926b4ef3c4c4069119f4846bff702c87f8f7995723cfb64d58aba6dce",
+  "description": "Eye Light 是小型正面光源，在虹膜中制造眼神光或轻微提亮眼睛，而不成为面部补光；脸可保持暗，眼睛仍像真人而非发光灯。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗肖像若眼窝没有高光会显得死寂；每只虹膜中的小灯反射告诉观众有人在看。"
+        },
+        {
+          "index": 1,
+          "text": "犯罪特写和夜间审讯可用它让观众追踪思绪，同时房间保持黑暗；需要照亮整个脸颊应选 Fill，角色应显盲、死或怪异时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "如果眼睛发光，模型把反射误变成了发光体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "把小而弱的光源放在镜头附近，常略高于镜头，亮度不足以抹平主光阴影；白卡、暗 LED 或远处实景灯即可。"
+        },
+        {
+          "index": 1,
+          "text": "颜色通常为白色或匹配主光，尽量不照亮皮肤；需要虹膜中的针点，而非美颜洗光。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：A dark portrait of [Subject], face mostly in shadow, a tiny white reflection of a lamp sitting in each human iris. Eyes stay brown or grey, not glowing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗肖像中眼睛落在深影但仍需让观众接触目光时使用；不要把瞳孔变成光源。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fill Light 打开整个阴影脸颊；Key Light 塑造面孔。"
+        },
+        {
+          "index": 1,
+          "text": "Low-Key Lighting 常需要眼神光；Top Light 不加眼神光可有意让眼窝空洞。"
+        },
+        {
+          "index": 2,
+          "text": "Low-Key Lighting\n神秘、犯罪或道德黑夜。"
+        },
+        {
+          "index": 3,
+          "text": "Key Light\n决定世界的光从哪里来，其他随之而定。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Key Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《教父》有时连这一点反光也舍弃，因此其他 Gordon Willis 风格特写中微小眼神光显得有意；《老无所依》在暗室保留人的眼神反光，而非发亮虹膜。"
+        },
+        {
+          "index": 1,
+          "text": "依据物理：反射，不是发光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是面部补光或超自然发光眼睛：整张脸变亮，或虹膜自行发光。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：将正面光调暗到只剩眼神光，并将眼睛颜色描述为表面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Eye Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在虹膜中制造眼神光或轻微提亮眼睛的小型正面光源，不重新照亮整张脸。"
+        },
+        {
+          "index": 2,
+          "text": "Eye Light 与 Fill Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Fill 打开整个面部阴影侧；Eye Light 更小，仅在眼睛产生反光或轻微曝光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Eye Light？"
+        },
+        {
+          "index": 5,
+          "text": "暗肖像仍需观众接触目光时使用；空洞眼窝是重点时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Eye Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "描述每只真人虹膜中有微小白灯反射、脸仍在阴影、眼睛自然棕或灰色、不自行发光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Eye Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Key Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Eye Light"
+    }
+  ]
+}

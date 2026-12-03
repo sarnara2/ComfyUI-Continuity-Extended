@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/lava",
+  "sourceHtmlSha256": "0777af9b77e32bf631cb91218be5114932450d844c23b8dc9c380adebe57226f",
+  "description": "Lavaは黒い地殻、オレンジ色の裂け目、下からの熱をキーライト、揺らぐ空気として描く溶融した光です。普通の街路をオレンジに染めても地質にはなりません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界の終わり、怒り、セットを焼く愛に。夜、小さな人物、白熱する裂け目が役立ちます。地殻のない下からの光はたき火です。"
+        },
+        {
+          "index": 1,
+          "text": "冗談でない限り台所の口論には溶岩は不要。暖色LUTや空気の熱揺らぎがない表現にも向きません。"
+        },
+        {
+          "index": 2,
+          "text": "地殻と流れを見せます。火山公園の看板は不要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線かやや高い位置、人物は小さく、24〜35mm、固定。下からのキーライトとして白熱する裂け目、黒い岩、熱の揺らぎを使います。"
+        },
+        {
+          "index": 1,
+          "text": "夜にします。例: Lava light on [Subject], black crust, orange wounds, heat as the key from below."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界の終わり、怒り、まだ溶けているセットに。街路へのオレンジ着色や溶岩自体が冗談でない台所の口論には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hard Lightは光の鋭さ。Underlightingはマグマを伴わない下からの光です。"
+        },
+        {
+          "index": 1,
+          "text": "Lavaは地質を照明にします。地殻、流れ、熱の揺らぎ、下からの光。オレンジLUTのアスファルトでは成立しません。"
+        },
+        {
+          "index": 2,
+          "text": "Hard Light\n荒さ、正午の日光、尋問。"
+        },
+        {
+          "index": 3,
+          "text": "Underlighting\n火、床の画面、怪物が下から照らします。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 1,
+          "alt": "Underlighting"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ブレードランナー 2049』の炉は下から人物にオレンジの光を投げ、『ロード・オブ・ザ・リング／王の帰還』などの火山映像は流れを場所と照明の両方にします。"
+        },
+        {
+          "index": 1,
+          "text": "下からの光という文法であり、火口をコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通の街路へのオレンジ着色や地質のないUnderlighting。地殻と揺らぎがないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "黒い岩、白熱する裂け目、下からの熱の光を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のLavaとは？"
+        },
+        {
+          "index": 1,
+          "text": "黒い地殻、オレンジの裂け目、下からの熱、空気の揺らぎによる場所と照明。オレンジLUTではありません。"
+        },
+        {
+          "index": 2,
+          "text": "LavaとUnderlightingの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Underlightingは下からの任意の光。Lavaはそれに地殻、流れ、熱揺らぎというマグマを加えます。たき火は前者、こちらは地質です。"
+        },
+        {
+          "index": 4,
+          "text": "Lavaを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "世界の終わり、怒り、溶融したセットに。溶岩が冗談でない限りオレンジ色の街路や台所の口論には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "夜、小さな人物と Lava light on [Subject], black crust, orange wounds, heat as the key from below. を指定。揺らぎと地殻を求めます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "溶岩の光の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 4,
+      "alt": "Underlighting"
+    },
+    {
+      "index": 5,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 6,
+      "alt": "溶岩の光"
+    }
+  ]
+}

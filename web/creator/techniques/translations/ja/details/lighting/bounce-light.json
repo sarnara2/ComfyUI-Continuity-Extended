@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/bounce-light",
+  "sourceHtmlSha256": "e445d6618bddb792f4acf1e86b6ee9eb51bd8b8d3ea73ab3b69f4081deeec761",
+  "description": "Bounce Lightは光を壁、天井、反射板などに当て、その面から被写体へ反射させる照明です。面全体が大きな光源となり、方向を残しつつ影を柔らかく包みます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "窓側やランプ側という方向を保ちながら、裸の光源の強さを和らげます。反射面の位置によって主光の方向が残り、顔が柔らかく、部屋が生活空間らしく見えます。"
+        },
+        {
+          "index": 1,
+          "text": "時代物の室内や昼の部屋で肌の強い斑点を避けるときに使います。鋭い影、Goboの模様、硬いSplitには向きません。"
+        },
+        {
+          "index": 2,
+          "text": "Bounceは方法であり顔のパターンではありません。反射しすぎるとRembrandt、Split、Butterflyの形が消えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ランプや太陽を白または中立色の面に当て、その面で被写体を照らします。反射面が大きく近いほど柔らかくなります。"
+        },
+        {
+          "index": 1,
+          "text": "白は色を保ち、クリーム色の壁は暖かく、緑の壁は緑に染まります。主光の方向は元のランプではなく反射面の側です。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]にBounce Light、主光を白い壁や反射板に当ててから照らす、大きな光源による柔らかい包み。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "白い壁の近くの顔、低い部屋での天井反射など、方向を失わず柔らかくしたいときに使います。鋭い鼻の影やブラインドの投影には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Soft Lightはランプの前に大きなディフューザーを置いても作れますが、Bounceは先に反射させます。Window Lightは室内へ入った後、壁で反射することがあります。"
+        },
+        {
+          "index": 1,
+          "text": "Fill LightはBounceがよく担う役割です。Motivated Lightingでは物語にある壁を模してBounceを使えます。"
+        },
+        {
+          "index": 2,
+          "text": "Hard LightはBounceによって和らぎます。"
+        },
+        {
+          "index": 3,
+          "text": "Soft Light\n美しさ、記憶、優しさを示します。"
+        },
+        {
+          "index": 4,
+          "text": "Window Light\n照明を感じさせず昼の室内を見せます。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Window Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『叫びとささやき』は壁や部屋からの包む光で、硬い境界なしに顔を明るく見せます。『ツリー・オブ・ライフ』は室内に入った太陽光を肌へ反射させます。"
+        },
+        {
+          "index": 1,
+          "text": "『Soft』というフィルターではなく反射という方法が重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは裸の硬い主光や、反射していない正面のディフューザーです。鋭い鼻の影や小さく見える光源が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "顔の前の最後の面を大きな壁や板にし、その面を明記します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるBounce Lightとは？"
+        },
+        {
+          "index": 1,
+          "text": "光を面に当ててから被写体へ反射させる方法です。面が大きく柔らかい光源になり、ある程度の方向を保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "Bounce LightとSoft Lightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Soft Lightは大きく見える光源による光の質です。Bounceは壁、天井、板で反射させ、その質を作る方法です。"
+        },
+        {
+          "index": 4,
+          "text": "Bounce Lightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "どちら側が明るいかを保ちつつ、包む光と柔らかな影が欲しいときです。硬い図形的な影には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でBounce Lightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "主光が白い壁や反射板に当たってから被写体を照らすと書き、反射する側と包む光を指定します。顔に小さな裸光源を直接当てません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Bounce Lightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 2,
+      "alt": "Window Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Bounce Light"
+    }
+  ]
+}

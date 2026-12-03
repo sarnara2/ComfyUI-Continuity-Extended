@@ -1376,19 +1376,22 @@ export class RefinePanel {
     const parts = [];
     if (refined) {
       const on = refined.enabled !== false;
+      const writtenPrompt = on && refined.technique_source_prompt === true;
       parts.push(el("div", { class: "mmc-refined-head" }, [
         el("button", {
-          class: `mmc-refined-toggle${on ? " on" : ""}`,
-          title: on
+          class: `mmc-refined-toggle${on && !writtenPrompt ? " on" : ""}`,
+          title: on && !writtenPrompt
             ? t("This rewrite is what the model will read. Click to queue your own prompt instead — "
               + "the rewrite is kept.")
             : t("Your own prompt is what the model will read. Click to use the rewrite again."),
           onclick: () => {
-            refined.enabled = !on;
+            if (writtenPrompt) delete refined.technique_source_prompt;
+            else refined.enabled = !on;
             this.onCommit?.();
             this.render();
           },
-        }, [el("span", { class: "mmc-dot" }), el("span", { text: on ? t("refined") : t("refined (off)") })]),
+        }, [el("span", { class: "mmc-dot" }),
+          el("span", { text: t(writtenPrompt ? "Written prompt" : on ? "refined" : "refined (off)") })]),
         ...(refined.model ? [el("span", { class: "mmc-refined-model", text: refined.model })] : []),
         // Which template this prose is in — the same answer the weights pill
         // gives about the checkpoint. A pin is marked, because a rewrite in a

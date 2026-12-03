@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/broken-mirror",
+  "sourceHtmlSha256": "fda6b093edb7d2cf300e1264532d93eb5fb689b60be1167bf2d257ab4474464f",
+  "description": "Broken Mirror 通过破裂镜面将同一人物分割成多个碎片，每片反射略有不同的角度或时间。只在完整面孔上叠加裂纹并不够。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合崩溃、虚荣或谎言：使用浴室或化妆间实景灯光，近景是镜面，玻璃中反射房间的不同部分。Argus 强调众多眼睛。"
+        },
+        {
+          "index": 1,
+          "text": "这里是一张面孔被分割，不适合团队合照。"
+        },
+        {
+          "index": 2,
+          "text": "碎片必须反射房间的不同部分；如果需要完整镜面，应选 Reflections。玻璃像切口一样分割画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "隔着玻璃固定拍摄，35 至 50 毫米镜头，使用浴室实景灯光。破裂镜面映出同一个人的不同片段；碎片应像玻璃，而非万花筒滤镜。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Broken-mirror of [Subject], silver shards, one face that does not agree with itself."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合镜前崩溃、分裂的虚荣或谎言；不要只在单张肖像上贴裂纹，也不适合团队合照。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fragments 是通过剪辑形成片段；Reflections 使用完整玻璃。"
+        },
+        {
+          "index": 1,
+          "text": "Broken Mirror 使用真实感破裂镜面，各碎片反射面部和房间的不同部分；每片都相同就只是滤镜。"
+        },
+        {
+          "index": 2,
+          "text": "Fragments\n不要展示完整画面。"
+        },
+        {
+          "index": 3,
+          "text": "Reflections\n同时展示观看者和被观看者。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fragments"
+        },
+        {
+          "index": 2,
+          "alt": "Reflections"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《黑天鹅》的化妆间通过玻璃分割舞者；黑色电影中的浴室常用镜子表现道德上的分裂。"
+        },
+        {
+          "index": 1,
+          "text": "玻璃作为切口；借鉴手法，不复制浴室。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是在面孔上叠加裂纹，或使用完整 Reflections；每个碎片都显示相同角度便是迹象。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：玻璃碎片各自反射房间与面部的不同部分。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Broken Mirror 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "破裂镜面表现身份分裂：同一面孔被切成略有不同角度或时间的碎片，而非简单叠加裂纹。"
+        },
+        {
+          "index": 2,
+          "text": "Broken Mirror 与 Reflections 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Reflections 使用完整玻璃；Broken Mirror 的碎片反射不同内容。完整镜面更接近 Reflections。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Broken Mirror？"
+        },
+        {
+          "index": 5,
+          "text": "适合崩溃、虚荣或谎言；避免团队合照和简单叠加裂纹。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Broken Mirror 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "使用浴室实景灯光，然后写：Broken-mirror of [Subject], silver shards, one face that does not agree with itself. 每片镜子应反射房间的不同部分。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Broken Mirror 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Fragments"
+    },
+    {
+      "index": 5,
+      "alt": "Reflections"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Broken Mirror"
+    }
+  ]
+}

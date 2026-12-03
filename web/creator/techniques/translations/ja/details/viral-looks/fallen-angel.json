@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/fallen-angel",
+  "sourceHtmlSha256": "508f2885568d39a9c9011d9c45de3f5edfcd76a9cef06613ab7a4095da10c18d",
+  "description": "Fallen Angelは墜落後の聖なる光を表します。汚れた教会の空気を通る光、暗い肌、布や影で暗示される傷んだ翼。顔が祭壇となり、衣装は任意です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "墜落はすでに終わっています。その直後を撮ります。身廊、崖、屋上で、傷んだ淡い布をまとい少し頭を下げた人物。"
+        },
+        {
+          "index": 1,
+          "text": "光が裁くように見える程度にカメラを静止させます。翼はコート、石の影、または何もなくても構いません。"
+        },
+        {
+          "index": 2,
+          "text": "文字どおりの羽は神聖さを安っぽくしがちです。ハロウィーン、スーパーヒーローの光沢、まだ救済を信じる恋愛には向きません。"
+        },
+        {
+          "index": 3,
+          "text": "光がきれいで翼がありきたりな白なら、祭りの山車のようになります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "身廊か崖で目線の高さかやや低く。35〜50mm。"
+        },
+        {
+          "index": 1,
+          "text": "高い汚れた窓か画面左からの硬い光をキーとし、長椅子や岩を黒へ落とします。ローキー照明のコントラストを使います。"
+        },
+        {
+          "index": 2,
+          "text": "肌は美容オイルではなく塗装された木のように。布で傷んだ翼を暗示し、羽を並べすぎません。"
+        },
+        {
+          "index": 3,
+          "text": "例: Fallen-angel image of [Subject], wrecked wings implied, church light, a holy fall, beauty after the drop."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "悲嘆、冒涜、裁かれるような肖像に。通路で頭を下げた人物と光の中のほこり。白い翼ときれいな光だけの衣装写真には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Epiphanyは知識として到来する啓示の光。Fallen Angelは失敗後の同じ神聖な空気です。"
+        },
+        {
+          "index": 1,
+          "text": "Low-Key Lightingは宗教的意味のないコントラスト。Silhouetteは顔を消します。"
+        },
+        {
+          "index": 2,
+          "text": "こちらは墜落後の顔を半分照らして残します。"
+        },
+        {
+          "index": 3,
+          "text": "Epiphany\n理解を目に見える形にします。"
+        },
+        {
+          "index": 4,
+          "text": "Low-Key Lighting\n謎、犯罪、道徳的な夜。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Epiphany"
+        },
+        {
+          "index": 2,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ベルリン・天使の詩』は現実の空気とコートをまとった見守る存在として天使を描き、『ゴッド・アーミー／悪の天使』は聖性を暴力的で疲れたものとして描きます。"
+        },
+        {
+          "index": 1,
+          "text": "光そのものが神学です。画面をコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ありきたりな白い翼の天使や普通のローキー美容写真。祭りの羽ときれいなキーライトが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "羽を減らし、光の筋を残し、布を傷ませ、顔を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFallen Angelとは？"
+        },
+        {
+          "index": 1,
+          "text": "墜落後の神聖なローキー肖像。教会や崖の光、暗示された傷んだ翼、祭壇としての顔。カメラ移動ではなく照明と衣装の表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Fallen AngelとEpiphanyの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Epiphanyは知識として到来する光。Fallen Angelは墜落後の聖なる空気で、恩寵はすでに損なわれています。光の筋は同じでも時制が違います。"
+        },
+        {
+          "index": 4,
+          "text": "Fallen Angelを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "悲嘆、冒涜、裁かれた肖像に。ハロウィーンの翼、スーパーヒーローのポスター、救済の照明が必要な場面には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "身廊か崖、汚れた高窓、暗い肌と Fallen-angel image of [Subject], wrecked wings implied, church light, a holy fall, beauty after the drop. を指定。衣装の羽を中心にしません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "堕天使の例"
+    },
+    {
+      "index": 1,
+      "alt": "Epiphany"
+    },
+    {
+      "index": 3,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "堕天使"
+    }
+  ]
+}

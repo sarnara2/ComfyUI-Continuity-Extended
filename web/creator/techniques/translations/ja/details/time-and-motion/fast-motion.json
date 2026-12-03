@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/fast-motion",
+  "sourceHtmlSha256": "0c0b020e4cb167711257084cd473106e039199c2be75f01fbb9ab0552441393e",
+  "description": "低いフレームレートで撮影する、または速度を変更して、連続した動作を実際より短い時間で再生する技法です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "止まらない工場、過剰に効率的な街、容赦ない追跡など実時間に収まらない動きに使います。軽い加速でも喜劇や圧迫感を作れます。"
+        },
+        {
+          "index": 1,
+          "text": "音は別の時間として扱います。足音の音程まで上がると効果が不自然になることがあります。"
+        },
+        {
+          "index": 2,
+          "text": "天候、建設、夜明けなどには連続動作の加速ではなくTime-Lapseが適します。"
+        },
+        {
+          "index": 3,
+          "text": "カメラも位置を変えながら長時間を縮めるならHyperlapseです。接触や重力を自然に保つ必要のある演技を無理に加速しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "低いフレームレートで撮るか、編集で計画した比率に速度を変えます。露光が長ければ動きのぼけも増えます。"
+        },
+        {
+          "index": 1,
+          "text": "変更後の手、物との接触、足の運びを確認します。プロンプト: Undercranked fast motion of [Subject], crowds smearing, clouds racing, planned speed ratio, coherent contacts."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "郵便室、組立ライン、群衆の過剰な効率を喜劇や圧迫感として見せる場合に。昼から夜への空の変化にはTime-Lapseを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fast Motionは連続した動作を加速し、Time-Lapseは長い間隔で撮影して遅い変化を短く見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Hyperlapseはカメラが空間を移動するTime-Lapse、Slow Motionは時間の引き伸ばしです。"
+        },
+        {
+          "index": 2,
+          "text": "Speed Rampは一つのショット内で速度を変えます。"
+        },
+        {
+          "index": 3,
+          "text": "Time-Lapse\n天候や朝への変化を見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Hyperlapse\n時間を移動として見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Hyperlapse"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Modern Timesは工場のリズムで機械化された労働の圧力を誇張します。A Clockwork Orangeは一部の動作を加速して不気味な効率を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "Mad Max: Fury Roadは選んだ動作の速度を変えます。Koyaanisqatsiの都市は主にTime-Lapseです。"
+        },
+        {
+          "index": 2,
+          "text": "Modern Times 1936\n工場のリズムで機械化された労働の圧力を誇張する。"
+        },
+        {
+          "index": 3,
+          "text": "Mad Max: Fury Road 2015\n選んだアクションの速度やリズムを変える。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Modern Times 1936"
+        },
+        {
+          "index": 1,
+          "alt": "Mad Max: Fury Road 2015"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Time-Lapseとは異なります。人が瞬間移動する、長時間の太陽の変化を連続加速として扱う場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "連続した動作と計画した速度比を保ち、接触を確認します。長時間を縮めるなら間隔撮影を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFast Motionとは？"
+        },
+        {
+          "index": 1,
+          "text": "低フレームレート撮影や速度変更で、動作を実際より短い時間で再生する技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Time-Lapseとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Fast Motionは連続した動作を加速し、Time-Lapseは長い間隔で撮って遅い変化を短く見せます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "通常の動作を過剰に効率的、喜劇的、容赦なく見せたい場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "加速した再生、速く動く群衆、自然な接触を指定します。長時間の太陽の移動が必要ならTime-Lapseを使います。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "早回しの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Hyperlapse"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Modern Times 1936"
+    },
+    {
+      "index": 10,
+      "alt": "Mad Max: Fury Road 2015"
+    },
+    {
+      "index": 11,
+      "alt": "Fast Motion"
+    }
+  ]
+}

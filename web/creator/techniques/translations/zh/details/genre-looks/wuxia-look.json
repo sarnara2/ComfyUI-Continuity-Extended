@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/wuxia-look",
+  "sourceHtmlSha256": "dbeecac70ab70462dfea1fa376eb4a2288db54e8ac2217d7f75d4ad4ba182324",
+  "description": "Wuxia 将武侠精神置于景观中：雾中竹林或沙漠丝绸、远景空间，以及像失重而非街头击打的威亚路径；颜色由服装和雾承载。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "战斗是实际或搭建景观中的诗，身体沿威亚路径穿过雾。"
+        },
+        {
+          "index": 1,
+          "text": "Long Shot 让侠义作为可读的编舞，而非模糊撞击；丝绸与旗帜承载颜色。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机摇臂或保持广景，让土地成为另一位演员；粗粝街斗或尘土枪战不适合。"
+        },
+        {
+          "index": 3,
+          "text": "香港城市功夫偏手持近广角和击打；Spaghetti Western 要硬太阳与眼睛。"
+        },
+        {
+          "index": 4,
+          "text": "Wuxia 需要天气、织物和穿过空气的路径。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用球面或变形镜头，24mm 至 40mm 拍威亚广景，50mm 至 75mm 压缩竹林。"
+        },
+        {
+          "index": 1,
+          "text": "用雾或烟柔化而非夜店薄霾；用摇臂、升降臂或威亚让路径上升并漂浮。"
+        },
+        {
+          "index": 2,
+          "text": "减慢打击而非行走；色板可用丝绸染色、森林绿、沙漠金及故事所需的军队分色。"
+        },
+        {
+          "index": 3,
+          "text": "提示雾竹、暗示威亚失重、丝绸色和英雄广景，让《卧虎藏龙》式空气成为天气而非口号。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "武侠神话需要风景和失重路径时使用；酒吧打斗、枪支对峙或手持击打不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Wuxia 是雾、丝绸、威亚和远景空间；Spaghetti Western 是赭色、硬阳光和眼部特写。"
+        },
+        {
+          "index": 1,
+          "text": "Mist 仅指氛围；Long Shot 仅指景别。"
+        },
+        {
+          "index": 2,
+          "text": "街头功夫是近、广、脏且有重量的相反方法，不要互换。"
+        },
+        {
+          "index": 3,
+          "text": "Mist\n比雾更柔和的神秘感，偏抒情。"
+        },
+        {
+          "index": 4,
+          "text": "Long Shot\n将人物置于可能无视他的世界。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mist"
+        },
+        {
+          "index": 1,
+          "alt": "Long Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《卧虎藏龙》使用竹林树冠、屋顶路径和威亚飞行；《英雄》以颜色区分军队，将沙漠和湖泊变成道德空间。"
+        },
+        {
+          "index": 1,
+          "text": "《十面埋伏》让森林、丝绸与战斗兼具舞蹈感；学习语言而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是粗粝武打或 Spaghetti Western：汗、赭色、拳击或正午对峙；没有雾、威亚路径且镜头贴脸是信号。"
+        },
+        {
+          "index": 1,
+          "text": "拉宽、加雾、展示空中路径，让服装承载颜色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Wuxia 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "武侠风格：景观广景、雾或丝绸、威亚辅助的失重运动，以及服装承载的颜色，将战斗拍成神话。"
+        },
+        {
+          "index": 2,
+          "text": "Wuxia 与 Spaghetti Western 的区别"
+        },
+        {
+          "index": 3,
+          "text": "两者都将景观神话化；Wuxia 用雾、丝绸和威亚路径，Spaghetti Western 用硬太阳、尘土和长焦眼睛。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Wuxia？"
+        },
+        {
+          "index": 5,
+          "text": "武侠段落需要土地、天气和漂浮路径时；枪战对峙、城市手持打斗或恐怖色片不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Wuxia 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Wuxia look on [Subject], misted bamboo, wire-fu weightlessness implied, silk color, long-shot landscape. 指定空中路径，不要尘土对峙或街头斗殴。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Wuxia 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Mist"
+    },
+    {
+      "index": 2,
+      "alt": "Long Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Wuxia"
+    }
+  ]
+}

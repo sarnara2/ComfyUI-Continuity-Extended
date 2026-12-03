@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/group-shot",
+  "sourceHtmlSha256": "3491178b9ae26d499b92a709a029a06fef66301bc0f28e9d581886f7090ee320",
+  "description": "그룹 샷은 가족, 팀 또는 배심원처럼 작은 집단을 하나의 관계 단위로 담는다. 위치, 높이와 빛이 소속감과 주도권을 보여 준다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "군중의 정지 화면이 아니라 테이블, 일, 범죄 또는 혈연을 공유하는 집단이다."
+        },
+        {
+          "index": 1,
+          "text": "앉은 사람, 선 사람, 가장 밝은 사람과 가장자리에 있는 사람을 통해 위계를 한눈에 읽게 한다. 관계의 중심이 두세 사람뿐이거나 집단 인물상이 아닌 전체 행동의 마스터가 필요하다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "모두를 같은 빛으로 비추면 졸업사진처럼 된다. 한 얼굴이 주광을 차지하거나 깊이로 세대를 구분한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "앉은 전경, 서 있는 중경, 뒤쪽 문간처럼 층을 나눈다. 누가 가장 높고 중앙에 있으며 가깝고 밝은지 정한다."
+        },
+        {
+          "index": 1,
+          "text": "약간 넓은 35~50mm는 인물을 개미처럼 만들지 않고 집단을 담는다. 압축하여 겹치려면 더 긴 렌즈를 쓴다. 여러 인물 가운데 [Subject]가 있고 위치와 빛으로 주도권이 보이는 그룹 샷을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "가족, 팀 또는 배심원처럼 집단 자체가 중심일 때 사용한다. 누군가 방을 지배한다면 모든 얼굴을 똑같이 비추지 않고 두 사람의 싸움이 중심이 되면 그룹 샷을 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Three-Shot은 정확히 세 주요 인물이다. Master Shot은 전체 행동을 담는다. Group Shot은 마스터일 수도, 더 큰 장면 속 포즈를 취한 집단일 수도 있다."
+        },
+        {
+          "index": 1,
+          "text": "Two-Shot은 두 사람이다. Group은 보통 세 명보다 많지만 군중이 아닌 개별 인물로 읽힐 만큼 작은 집단이다."
+        },
+        {
+          "index": 2,
+          "text": "Three-Shot\n세 사람 사이의 관계가 중요하다."
+        },
+        {
+          "index": 3,
+          "text": "Master Shot\n장면 전체를 확보한다. 나중에 더 가까이 갈 수 있다."
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Three-Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Master Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Godfather는 가족과 조직을 자리, 빛과 중앙 위치로 서열화한다. Parasite도 누가 일하고 앉고 문간에 서는지로 가정의 집단을 표현한다."
+        },
+        {
+          "index": 1,
+          "text": "서열이 읽히는 집단의 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Three-Shot을 그룹이라고 부르거나 얼굴을 알아볼 수 없을 만큼 넓은 Master Shot으로 만들 수 있다. 세 사람뿐이거나 서열 없는 군중인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "작은 집단의 얼굴이 읽히게 하고 한 사람이 위치나 주광을 차지하게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Group Shot이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "작은 집단을 하나의 관계 단위로 담아 동선과 빛으로 소속감과 주도권을 보여 주는 구도입니다. 보통 세 명보다 많되 개별 인물을 알아볼 수 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Group Shot과 Three-Shot의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Three-Shot은 세 주요 인물의 삼각 관계입니다. Group Shot은 가족, 팀 또는 배심원처럼 더 큰 단위입니다."
+        },
+        {
+          "index": 4,
+          "text": "Group Shot은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "집단 자체가 중심이고 위계가 보여야 할 때 사용합니다. 두세 사람의 장면에 쓰거나 모두를 같은 빛으로 평평하게 만들지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Group Shot을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "여러 인물 가운데 [Subject], 집단의 배치와 위치·빛으로 드러나는 주도권을 지정하세요. 인원수와 중심 인물도 밝힙니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Group Shot example"
+    },
+    {
+      "index": 1,
+      "alt": "Three-Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Master Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Group Shot"
+    }
+  ]
+}

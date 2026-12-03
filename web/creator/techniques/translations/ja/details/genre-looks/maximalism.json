@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/maximalism",
+  "sourceHtmlSha256": "b4d95a4266c04b07d1ec84b587757787e61a963887ac6557de14d6ef33bb5586",
+  "description": "画面の各領域に色、模様、装飾を詰め込み、混雑を読めるよう照らすことで豊かさ自体を主題にする表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "壁紙が衣装と競い、菓子が制服と競います。"
+        },
+        {
+          "index": 1,
+          "text": "ピンクと紫が競います。中心の軸で整理するか、色の衝突で休みを与えません。"
+        },
+        {
+          "index": 2,
+          "text": "速度や尺度も加えられますが、中心は豊かさです。Gialloとは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "Gialloは比較的整理された室内に原色を脅威として使い、Maximalismは模様自体を詰めます。"
+        },
+        {
+          "index": 4,
+          "text": "Hyper-Saturationは色調整で、空の砂漠を鮮やかにしてもMaximalismではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24〜40mmで家具と模様を詰め、複数の色付きの実際の灯りを使います。"
+        },
+        {
+          "index": 1,
+          "text": "高い彩度と細部、対称や中央の軸で密度を整理します。必要な場合を除き壁紙がボケないよう焦点を保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "過剰な色と模様、密度自体が主題であることを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "装飾的、演劇的、物が詰まった世界を表す場合に。空の部屋への派手な色処理や一色の脅威にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Maximalismはセットと色を詰め、Gialloは原色をファッション風の脅威として使います。"
+        },
+        {
+          "index": 1,
+          "text": "Hyper-Saturationは色調整だけ、Blockbuster Glossは比較的単純でも磨かれた画面です。"
+        },
+        {
+          "index": 2,
+          "text": "Arthouseは空にします。複数の競う模様が鮮明ならMaximalismです。"
+        },
+        {
+          "index": 3,
+          "text": "Giallo\nホラーとファッション。"
+        },
+        {
+          "index": 4,
+          "text": "Hyper-Saturation\n感情を現実より強くする。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Giallo"
+        },
+        {
+          "index": 1,
+          "alt": "Hyper-Saturation"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Grand Budapest Hotelは制服、菓子、壁紙を中央の密度として使います。Moulin Rouge!"
+        },
+        {
+          "index": 1,
+          "text": "は演劇的な色と模様、速度を装飾にします。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一色のGialloや空の壁へのHyper-Saturationとは異なります。広い余白と一色だけでは不足です。"
+        },
+        {
+          "index": 1,
+          "text": "各領域を模様で埋め、鮮明に保ち、複数の色を競わせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMaximalismとは？"
+        },
+        {
+          "index": 1,
+          "text": "各領域に装飾、模様、彩度を詰め、混雑を読めるよう照らす表現です。豊かさ自体が主題です。"
+        },
+        {
+          "index": 2,
+          "text": "Gialloとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Gialloは整理された室内の原色を脅威にし、Maximalismは楽しさや演劇的な過剰のため模様を詰めます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "ホテル、舞台、物の多い部屋など、抑制すると世界を偽る場合に。空のArthouseや一色の廊下には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Maximalist frame of [Subject], too much color, too much pattern, density as the point, multiple practicals, clutter sharp. 壁紙を指定し画面を空にしません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "マキシマリズムの例"
+    },
+    {
+      "index": 1,
+      "alt": "Giallo"
+    },
+    {
+      "index": 2,
+      "alt": "Hyper-Saturation"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Maximalism"
+    }
+  ]
+}

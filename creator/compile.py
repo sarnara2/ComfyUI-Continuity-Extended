@@ -26,6 +26,7 @@ from . import sound
 from . import variations
 from .families import grammar, registry
 from .families.h3 import contextir, declare as h3, subjects
+from .prompt_techniques import canonicalize_prompt_inputs, mask_techniques, unwrap_techniques
 from .screens import spec as screen_spec
 
 # Two bounds, on two different quantities, and only the second one is about work.
@@ -1900,7 +1901,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     if not isinstance(data, dict):
         raise CompileError("creator_data must be a JSON object")
 
-    data = apply_field_refinement(data)
+    data = apply_field_refinement(canonicalize_prompt_inputs(data, expressions="omit"))
 
     rules = registry.RULES[family]
     # How this family reads a request — its caps, its mode names, its routing
@@ -2535,10 +2536,10 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
         mode=mode,
         checkpoint=checkpoint,
         checkpoint_pinned=pinned,
-        prompt=prompt,
-        body=body,
-        soundscape=soundscape,
-        music=music,
+        prompt=unwrap_techniques(prompt),
+        body=unwrap_techniques(body),
+        soundscape=unwrap_techniques(soundscape),
+        music=unwrap_techniques(music),
         frames=frames,
         seconds=canvas.seconds_for_frames(frames, rules),
         width=width,
@@ -3799,7 +3800,7 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None):
     # Rebound rather than lifted piecemeal: everything below reads the piece —
     # the global prompt, the pool, the canvas — and a half-lifted blob would
     # read a lone generation's keyframes as a reference pool.
-    data = as_piece(data)
+    data = canonicalize_prompt_inputs(as_piece(data), expressions="omit")
     segments = timeline_segments(data)
     global_prompt = str(data.get("prompt") or "")
     pool = timeline_pool(data)
@@ -4870,7 +4871,7 @@ def _group_payload(data, start=0, end=None, reference_bindings=None):
                     local_sections[name] = contextir.join_paragraphs(local_sections.get(name), value)
         text = _renamed_text(source_text, rename).strip()
         if sectioned:
-            count = max(1, len(contextir.SHOT_RE.findall(text)))
+            count = max(1, len(contextir.SHOT_RE.findall(mask_techniques(text))))
             scope = list(range(next_shot, next_shot + count))
             next_shot += count
             for n in scope:

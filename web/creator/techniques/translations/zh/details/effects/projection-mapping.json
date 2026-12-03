@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/projection-mapping",
+  "sourceHtmlSha256": "ee9c916a9dc82795225078bb118d3bd2f1ee8014f8054e43a54068afc3ff2d71",
+  "description": "Projection Mapping 将影像投到屏幕或建筑表面，再由摄影机拍摄；包括正投影、背投及建筑投影映射。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "演员站在岩石前景，沙漠底片经与镜头同轴的投影照到反光幕上。"
+        },
+        {
+          "index": 1,
+          "text": "或在驾驶舱拍摄时将移动背景投到玻璃外屏幕；也可让城市建筑显示移动人脸。"
+        },
+        {
+          "index": 2,
+          "text": "影像媒介成为布景，适合大环境与实拍前景共存，或建筑本身成为显示屏。"
+        },
+        {
+          "index": 3,
+          "text": "正投影和背投是在机合成；映射则使用三维表面作为屏幕。"
+        },
+        {
+          "index": 4,
+          "text": "双重曝光没有投影仪；从未照到表面的数字背景也不同。生成图只能模仿外观。"
+        },
+        {
+          "index": 5,
+          "text": "生成图不能证明实际使用了投影仪。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "正投影通过分光器对齐摄影机与投影机，使用反光幕并照亮前景以免背景被冲淡；背投将半透明屏幕放在动作后方，匹配前景主光。"
+        },
+        {
+          "index": 1,
+          "text": "映射将投影对准建筑再重新拍摄。提示词：projected imagery on walls or a screen behind [Subject], shared viewpoint, foreground lit to match, not a ghost overlay."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合岩石前景与沙漠全景相接、演员光线匹配背景的固定远景；不要让山与摄影机独立漂移，也不要叠加半透明脸，除非需要双重曝光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Exposure 不借助投影机将两次影像记录组合；Practical Lighting 是场景中的灯具。"
+        },
+        {
+          "index": 1,
+          "text": "投影机可作为实景光源，但投影强调图像而不只是照明；驾驶背投与《2001》正投影同属表面影像再拍摄。"
+        },
+        {
+          "index": 2,
+          "text": "Double Exposure\n两个时间或自我共处一帧。"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\n让布景照亮人物。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 1,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《2001太空漫游》在人类黎明段落使用正投影；《捉贼记》和《迷魂记》的驾驶对话使用背景投影。"
+        },
+        {
+          "index": 1,
+          "text": "《银翼杀手2049》和《攻壳机动队》将建筑尺度影像作为空间一部分。"
+        },
+        {
+          "index": 2,
+          "text": "《2001太空漫游》（1968）\n前景调度与投影风景结合。"
+        },
+        {
+          "index": 3,
+          "text": "《捉贼记》（1955）\n车内演员与移动背景结合。"
+        },
+        {
+          "index": 4,
+          "text": "《迷魂记》（1958）\n受控前景与拍摄好的驾驶背景结合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是双重曝光或没有表面的悬浮全息：半透明叠层无视墙面、消失点不匹配或背景视差漂移。"
+        },
+        {
+          "index": 1,
+          "text": "使用共同视点、指定投影表面、匹配主光并克制背景运动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Projection Mapping 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "把影像投射到屏幕或建筑，再拍摄其结果，包括正投影、背投和映射视频。"
+        },
+        {
+          "index": 2,
+          "text": "Projection 与 Double Exposure 的区别"
+        },
+        {
+          "index": 3,
+          "text": "双重曝光叠加两份影像记录；投影把图像写到布景中的实体表面。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Projection？"
+        },
+        {
+          "index": 5,
+          "text": "环境是背景底片或建筑是显示屏，且前景演员需共享相应光线时；不要把任何合成都称为投影。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Projection 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定屏幕、墙或挡风玻璃等表面，保持共同视点，匹配前景光线，禁止幽灵叠层和漂移地平线。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Projections 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 2,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Projections"
+    }
+  ]
+}

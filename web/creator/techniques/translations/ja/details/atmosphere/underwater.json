@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/underwater",
+  "sourceHtmlSha256": "2b1a41985347693ad1636aba5d1f02fc29996e2256815c76db32d926b1ffe128",
+  "description": "カメラを水中に置き、光の模様、浮力、粒子、地平線の消失で空気中とは異なる世界を作ります。髪や衣服は水の抵抗でゆっくり動きます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "髪や布は遅れて動き、水面から揺れる光の模様が届きます。水面は天井になります。"
+        },
+        {
+          "index": 1,
+          "text": "通常の水平線はなく、上には銀色、下には暗さがあります。空気を離れます。"
+        },
+        {
+          "index": 2,
+          "text": "プール、海、タンク、浸水した廊下など実際に水中の場面に。青い色処理と空中のスローモーションでは、髪の落ち方から不自然さが分かります。"
+        },
+        {
+          "index": 3,
+          "text": "空のある水面上はOceanです。深さに応じて色は失われ、赤が先に弱くなります。"
+        },
+        {
+          "index": 4,
+          "text": "深い水中で赤い服が鮮やかなままなら空中に見えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "水中ハウジングやタンクを使い、太陽または硬い光を水面に通した光の模様に露出を合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "泡や沈殿物を逆光で照らし、衣服と髪を浮かせます。"
+        },
+        {
+          "index": 2,
+          "text": "カメラも水の抵抗で遅く動きます。プロンプト: underwater of [Subject], caustics, muffled space, hair and cloth in slow water, a world without horizon."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "潜水、溺水、生物、浸水した廊下に。乾いた寝室の色処理には使いません。"
+        },
+        {
+          "index": 1,
+          "text": "空と水面が必要ならOceanを撮り、物語上の潜水に合わせて水中に移ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Oceanはうねり、水平線、潮の光を持つ水面上です。Atmospheric Hazeは空気の散乱です。"
+        },
+        {
+          "index": 1,
+          "text": "Slow Motionはフレームレートの選択で、水中そのものではありません。水中は屈折、光の模様、浮力を持ち、空の水平線がありません。"
+        },
+        {
+          "index": 2,
+          "text": "Atmospheric Haze\n数キロの距離を見せる。"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 1,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 3,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Big Blueは色調ではなく水という媒質を描きます。The Shape of Waterはタンクや運河に別の重力を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "Thunderballは水中の空間で動作を成立させました。乾いた人物への青緑のLUTではなく光と浮力を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空中の青い色処理や船上からのOceanとは異なります。布や髪が下がり、地平線が見え、光の模様がない場合は不自然です。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを水中に置き、布を浮かせ、光の模様と逆光の粒子を加え、空の水平線をなくします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のUnderwaterとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラと被写体を水中に置き、光の模様、浮力、粒子、水平線の消失で画面を作る技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Oceanとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Oceanは空とうねりのある水面上です。Underwaterでは空を離れ、水面が天井になります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "実際に水中にある場面に。空中の青い色処理やスローモーションで代用しません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "水面の光の模様、浮く布、空の水平線がないことを指定します。例: underwater of [Subject], caustics, muffled space, hair and cloth in slow water. 逆光の泡や沈殿物も指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "水中の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 4,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 6,
+      "alt": "Rain"
+    },
+    {
+      "index": 7,
+      "alt": "Underwater"
+    }
+  ]
+}

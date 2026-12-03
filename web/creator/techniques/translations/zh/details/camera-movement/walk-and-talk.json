@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/walk-and-talk",
+  "sourceHtmlSha256": "e51fec677632664e5be54b8af228044bb2b5470eac621839913a67dcab015cd4",
+  "description": "Walk and Talk 随边走边说的人物移动，摄影机以前方或侧方中景跟拍，使对话信息与建筑空间一同展开。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "谈话不因房间而暂停，房间也不因谈话而暂停；门口、群众演员和转角成为台词的标点。"
+        },
+        {
+          "index": 1,
+          "text": "任务是覆盖移动中的对话，不是无声追猎；无台词追逐或坐着审讯不适合。"
+        },
+        {
+          "index": 2,
+          "text": "没人边走边说时，只是跟拍。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常用 Steadicam 或云台在前方引导，也可从侧方跟随；保持移动中景和肩部高度，给门口留出头顶空间。"
+        },
+        {
+          "index": 1,
+          "text": "录音人员与群众演员都需纳入路径调度。提示词：walk-and-talk tracking, camera leading or flanking at medium, architecture flowing, corridor energy."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让信息和地理空间共同移动，例如两人穿过开放式办公室争论政策。"
+        },
+        {
+          "index": 1,
+          "text": "需要坐在桌边的场景不必强行边走边说。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tracking Shot 是广义跟随，也可用于无声动作；Follow Shot 从后方跟随会隐藏面孔。"
+        },
+        {
+          "index": 1,
+          "text": "Steadicam 是常见支撑；Walk and Talk 特指对话加路径。"
+        },
+        {
+          "index": 2,
+          "text": "Tracking Shot\n陪伴行走者。"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n穿过建筑的长连接运动。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《白宫风云》将走廊边走边谈作为核心拍摄方式；《社交网络》用行走对话让地位和建筑与台词共同表达。"
+        },
+        {
+          "index": 1,
+          "text": "《鸟人》有更长的连接式对话；重点是运动中的讲话。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是无声 Follow Shot，或坐着的双人镜头加慢推进；迹象是只见后脑或脚不行走。"
+        },
+        {
+          "index": 1,
+          "text": "让人物边走边说，摄影机在前或侧方，面孔可辨且房间不断变化。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Walk and Talk 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机随边走边说的人物移动，让台词和建筑一起展开。"
+        },
+        {
+          "index": 2,
+          "text": "Walk and Talk 与 Tracking Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Tracking 可跟随无声行人或打斗；Walk and Talk 必须有移动中的对话，通常是前方或侧方中景。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Walk and Talk？"
+        },
+        {
+          "index": 5,
+          "text": "需要在办公场所或校园移动中交代信息或争论时；静止坦白不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Walk and Talk 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 camera leads or flanks [Subject] walking and talking, moving medium, architecture flowing, faces readable，禁止从后方无声跟随。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Walk and Talk 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Walk and Talk"
+    }
+  ]
+}

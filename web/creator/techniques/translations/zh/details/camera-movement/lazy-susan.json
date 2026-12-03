@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/lazy-susan",
+  "sourceHtmlSha256": "5f9a62a5434a4f74012209904a2aa364cda96dab0040e3b2af379f3b89b0ed07",
+  "description": "Lazy Susan 通常让主体在电动转盘上旋转而摄影机固定，也可用摄影机以恒定产品距离绕行；距离不变，尺度保持稳定。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于检查：外套、瓶子、武器或商品般的人物可不切镜地展示各个方位。"
+        },
+        {
+          "index": 1,
+          "text": "光线应保持一致，使变化来自物体而非房间；地理空间重要时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "如果墙、群众和灯必须滑动以证明真实空间，应使用 Orbit；对话、追逐和调度房间需要摄影机移动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典设备是主体下方的电动转盘，摄影机固定在眼平或产品高度，常用 50 至 85mm 保持轮廓；也可用恒定半径的圆形滑轨。"
+        },
+        {
+          "index": 1,
+          "text": "无论哪种方式，镜头节点距离保持不变。提示词：slow turntable rotation or a camera circling at product-hero distance, one revolution or a 90-degree reveal, no zoom."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合从各面展示服装或物件，如模特身上的裙子、摄影棚中的汽车、玻璃上的古物；对话中的脸不需要转圈。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360-Degree Orbit 使摄影机穿过真实空间，墙与群众发生视差；Lazy Susan 保持半径，通常房间静止。"
+        },
+        {
+          "index": 1,
+          "text": "3D Rotation 将人物视为虚拟雕塑；Arc 是真实房间中持续面向人物的部分圆弧。"
+        },
+        {
+          "index": 2,
+          "text": "360-Degree Orbit\n时间围绕人物或产品汇聚。"
+        },
+        {
+          "index": 3,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom Out\n揭示环境、孤立或画外笑点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 2,
+          "alt": "Slow Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom Out"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "产品影片和音乐视频服装转台是典型用法：香水、专辑封面旋转或像标本一样展示主角道具；这属于检查，不是叙事街道环绕。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Orbit：背景、灯和房间发生相对滑动。"
+        },
+        {
+          "index": 1,
+          "text": "固定摄影机或将主体固定在转盘，保持半径，只让物件旋转。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Lazy Susan 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "主体在转盘上旋转而摄影机固定，或摄影机以固定产品距离绕行，不改变主体大小地展示各面。"
+        },
+        {
+          "index": 2,
+          "text": "Lazy Susan 与 360-Degree Orbit 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Orbit 在真实房间移动摄影机，以墙与群众视差为证；Lazy Susan 保持半径，通常背景静止，物件像标本旋转。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Lazy Susan？"
+        },
+        {
+          "index": 5,
+          "text": "需要展示服装、产品或古物各面时；地点本身参与叙事时应考虑 Orbit 或 Arc。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Lazy Susan 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明转盘旋转或恒定产品距离绕行，指定物体与 no zoom。例如：Lazy-Susan rotation of [Subject] on a turntable while the camera stays put."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Lazy Susan 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 5,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom Out"
+    },
+    {
+      "index": 9,
+      "alt": "Lazy Susan"
+    }
+  ]
+}

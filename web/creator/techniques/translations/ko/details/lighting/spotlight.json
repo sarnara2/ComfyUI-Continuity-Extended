@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/spotlight",
+  "sourceHtmlSha256": "914895ea4326d58d3f254fb866ca793605c301192a34202ecf829c3f5f7a25c6",
+  "description": "스포트라이트는 연극 조명 등으로 선명한 경계의 빛 영역을 만들고 그 주위를 어둡게 둔다. 인물은 빛의 원 안에서 공연하는 주체가 된다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "무대는 빛의 원이다. 드러머, 연설자 또는 무용수는 경계가 보이는 빛 안에 있으며 밖으로 나가는 것은 장면에서 벗어나는 것처럼 느껴진다."
+        },
+        {
+          "index": 1,
+          "text": "연극과 콘서트는 실제로 그 조명이 세계의 일부이므로 사용한다. 자연스러운 아파트나 원형 경계가 없는 부드러운 카메오에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "빛 영역의 경계가 없으면 어두운 방의 일반 주광이다. 큰 확산천으로 인물을 분리했다면 스포트가 아닌 카메오다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "셔터나 아이리스를 가진 집광 조명, 팔로 스포트 또는 좁은 렌즈의 PAR로 선명한 영역을 만든다. 보통 높은 정면이나 약간 앞옆에 둔다."
+        },
+        {
+          "index": 1,
+          "text": "빛은 강하고 영역 경계에서 갑자기 약해진다. 흰색이나 연극용 색 필터를 자주 쓴다."
+        },
+        {
+          "index": 2,
+          "text": "주변은 비추지 않는다. [Subject]에 강한 빛 영역과 주변의 무대 어둠을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "솔로 공연, 연설 또는 클럽 무대처럼 빛의 원 밖으로 나가면 장면에서 벗어나는 순간에 사용한다. 그런 조명 장치가 없는 일반 부엌의 주광으로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cameo Lighting은 고립된 결과이고 Spotlight는 보이는 선명한 원으로 이를 만들 수 있는 광원이다. Hard Light는 빛의 성질이다."
+        },
+        {
+          "index": 1,
+          "text": "Top Light는 셔터로 만든 원 없이 위에서 비출 수 있다. Cross Lighting은 두 콘서트 주광이며 원형 스포트일 필요는 없다."
+        },
+        {
+          "index": 2,
+          "text": "Epiphany는 생각에 맞춘 빛의 변화로 스포트가 갑자기 켜지는 방식이 쓰일 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "Cameo Lighting\n세계를 지우고 사람은 남긴다."
+        },
+        {
+          "index": 4,
+          "text": "Hard Light\n거친 질감, 한낮의 태양 또는 심문."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cameo Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Whiplash는 연주자를 선명한 무대 조명 영역에 둔다. Birdman의 극장 장면은 팔로 스포트와 무대등을 공연의 세계로 다룬다."
+        },
+        {
+          "index": 1,
+          "text": "원의 경계가 무대의 경계가 된다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "부드러운 카메오나 일반 하드 키가 될 수 있다. 원이 없거나 바닥을 고르게 감싸는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "집광 조명의 아이리스를 조절해 빛 영역의 경계를 보이게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Spotlight란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "연극 조명 등으로 주변은 어둡게 두고 선명한 경계의 빛 영역을 만드는 방식입니다. 피사체는 빛의 원 안에 섭니다."
+        },
+        {
+          "index": 2,
+          "text": "Spotlight와 Cameo Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Spotlight는 선명한 원을 만드는 집광 조명입니다. Cameo는 인물을 빈 공간에 고립하는 결과로, 보이는 원 없이 부드러운 조명으로도 만들 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Spotlight는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "무대, 콘서트 또는 원 밖으로 나가면 장면에서 벗어나는 순간에 사용합니다. 그런 조명이 없는 일반 방에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Spotlight를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "선명한 빛 영역과 주변의 무대 어둠, 보이는 원형이나 셔터 경계를 지정하세요. 바닥 전체를 감싸는 부드러운 빛은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Spotlight example"
+    },
+    {
+      "index": 1,
+      "alt": "Cameo Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Spotlight"
+    }
+  ]
+}

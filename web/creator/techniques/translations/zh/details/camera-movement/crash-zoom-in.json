@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/crash-zoom-in",
+  "sourceHtmlSha256": "e7d34daeff72cbd98ff98d54257dda5beb79f46cde90f5c31c1606f725be77a3",
+  "description": "Crash Zoom In 通过迅速改变焦距从广景冲到细节，通常摄影机机身不动；这种明显的光学冲击比人走近更快。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于强调打击、名字、武器或喜剧突转；刻意的人造感就是重点。"
+        },
+        {
+          "index": 1,
+          "text": "观众不是被邀请靠近，而是被镜头击中；需要几秒缓慢落下的思绪或展示空间时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "快速变焦后保持。如果继续变焦或增加抖动，强调会变成噪声。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主体保持在变焦中心，使用可控快速变焦；后期可用高分辨率裁切模拟光学效果，不要扭曲。"
+        },
+        {
+          "index": 1,
+          "text": "快速变焦中出现径向运动模糊，然后固定在紧构图；避免自动对焦来回寻找。"
+        },
+        {
+          "index": 2,
+          "text": "提示一秒内强烈光学推近、变焦模糊、紧构图固定，并禁止摄影机实体推轨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合强调打击、顿悟或喜剧突转，例如说出名字时面孔瞬间冲到特写。"
+        },
+        {
+          "index": 1,
+          "text": "不要把它当成穿过房间走近的替代品。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Zoom In 使用相同光学机制但速度缓慢；Dolly In 产生视差，像人走近。"
+        },
+        {
+          "index": 1,
+          "text": "Whip Pan 通过旋转产生模糊，而非改变焦距；Crash Zoom In 是镜头快速推近后保持。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom Out\n突然揭示规模或打破亲密瞬间。"
+        },
+        {
+          "index": 3,
+          "text": "Whip Pan\n转场、笑点或突然转移注意力。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间位置地增强压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom Out"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《被解救的姜戈》用突然变焦作为西部片标点；《布达佩斯大饭店》急速对准喜剧信息。"
+        },
+        {
+          "index": 1,
+          "text": "《杀死比尔》和《热血警探》把快速变焦作为类型语言；借鉴速度和保持，而非服装。"
+        },
+        {
+          "index": 2,
+          "text": "Django Unchained 2012\n突然变焦强调反应和西部对峙。"
+        },
+        {
+          "index": 3,
+          "text": "The Grand Budapest Hotel 2014\n突然改变构图强调喜剧信息。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Django Unchained 2012"
+        },
+        {
+          "index": 1,
+          "alt": "The Grand Budapest Hotel 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是快速 Dolly In 或 Whip Pan：出现视差或水平拖影，而非径向变焦模糊。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：机身不动、主体居中、迅速变焦并保持紧画面，不加无关抖动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Crash Zoom In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通常固定摄影机，极快增加焦距，从广景冲到细节并保持。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom In 与 Dolly In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly In 让摄影机穿越空间；Crash Zoom In 只改变镜头，常有径向模糊，像标点而非走近。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Crash Zoom In？"
+        },
+        {
+          "index": 5,
+          "text": "面孔、枪、标题或笑点必须瞬间击中观众时使用，每个节拍一次并保持；不要用于游览地点。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Crash Zoom In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求一秒内急速光学推近、径向模糊、机身不动、紧画面保持；禁止实体推轨和额外抖动。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Crash Zoom In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom Out"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Django Unchained 2012"
+    },
+    {
+      "index": 10,
+      "alt": "The Grand Budapest Hotel 2014"
+    },
+    {
+      "index": 11,
+      "alt": "Crash Zoom In"
+    }
+  ]
+}

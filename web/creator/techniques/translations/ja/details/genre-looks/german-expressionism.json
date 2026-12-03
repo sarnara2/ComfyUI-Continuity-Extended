@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/german-expressionism",
+  "sourceHtmlSha256": "4cc62ab1e1e4f5e829e4b7f71c9161d0eb604c881305e36eb9c72f00465607f6",
+  "description": "歪んだ廊下、描かれた影、硬い光、傾いた建築で、セット自体を人物の心理のように見せる表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "心理が建築され、階段が傾きます。"
+        },
+        {
+          "index": 1,
+          "text": "影は身体より大きく、時には描かれています。部屋がすでに心理を示すため顔も仮面のように照らされます。"
+        },
+        {
+          "index": 2,
+          "text": "実際の濡れた街やファッション風の室内とは異なります。Noirは現実的な都市を硬い光で変えます。"
+        },
+        {
+          "index": 3,
+          "text": "Gialloは建築ではなく色を歪めます。壁が四角く色だけ暗ければ表現主義ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "収束する壁、大きすぎる窓、地平線に合わない階段を作るか描きます。硬く補助光のない光で影の縁を明確にします。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを少し傾け、高コントラストの白黒、35mm、演劇的な配置、固定画面を使います。"
+        },
+        {
+          "index": 2,
+          "text": "描かれた影、不可能な建築、硬く鋭い光、Caligariのような心理としてのセットを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "場所自体を人物の精神状態にしたい場合に。普通の現代の部屋を傾けるだけの飾りにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "German Expressionismは建築を歪め、Film Noirは実際の街を光で切ります。"
+        },
+        {
+          "index": 1,
+          "text": "Dutch Angleは一つの傾き、表現主義はセット全体です。Hard Lightは光の質です。"
+        },
+        {
+          "index": 2,
+          "text": "Chiaroscuroは明暗比であり、曲がった建築が必要です。"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Angle\n世界を傾ける。"
+        },
+        {
+          "index": 4,
+          "text": "Hard Light\n荒さ、真昼、尋問。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Cabinet of Dr. Caligariは描かれた影と傾いた街を心として見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Metropolisは光、尺度、機械の幾何学を社会の図にし、Nosferatuは身体を壁の影としても見せます。"
+        },
+        {
+          "index": 2,
+          "text": "画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "濡れた路地のFilm Noirや、普通の部屋を傾けただけのDutch Angleとは異なります。四角い建築にコントラストだけを加えても不足です。"
+        },
+        {
+          "index": 1,
+          "text": "セットや遠近を傾け、図形の影を描くか投影し、その形にカメラを固定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のGerman Expressionismとは？"
+        },
+        {
+          "index": 1,
+          "text": "歪んだセット、描かれた影、硬い光、様式化された配置で場所を心理の図にする表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noirとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Noirは現実的な都市を光で切り、表現主義は都市自体を歪んだ心として作ります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "人物の内面を建築として歩かせたい場合に。実際の濡れた街や傾きだけの現代の部屋には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "German expressionist treatment of [Subject], painted shadows, impossible architecture, jagged hard light, dutch horizon. 不自然な壁や階段を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "ドイツ表現主義の例"
+    },
+    {
+      "index": 1,
+      "alt": "Dutch Angle"
+    },
+    {
+      "index": 3,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "German Expressionism"
+    }
+  ]
+}

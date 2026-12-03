@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/earth-zoom",
+  "sourceHtmlSha256": "42279d2d38e6fa6b7b3e8dce681f4e00a93b3d38875fb9fc8cdda52e570817a6",
+  "description": "Earth Zoom 从卫星或轨道尺度连续或看似连续地冲向街道与人物，使大陆到脸部的嵌套尺度沿一轴收拢。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从地球开始，把人物作为地球上的一点介绍，或从宇宙冲到门廊制造尺度笑点。"
+        },
+        {
+          "index": 1,
+          "text": "地标应依次变化：云、海岸、网格、屋顶、脸；一部影片使用一次已足够。"
+        },
+        {
+          "index": 2,
+          "text": "普通对话不需要星球；未抵达人物的普通航拍不属于此类。"
+        },
+        {
+          "index": 3,
+          "text": "从屋顶开始的快速变焦也不属于此类；保持广景到近景的身份一致。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在三维或合成中设计嵌套环境及尺度过渡，保持方向与视觉锚点。"
+        },
+        {
+          "index": 1,
+          "text": "明确起点为卫星或平流层，终点为眼或脚，一次连续缩放；途中不要额外摇摄或环绕。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Earth zoom into [Subject], satellite to street in one rush, the planet collapsing into a face."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合一次冲刺将人物置于地球上，或制造尺度笑点；普通对话开场不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aerial Push In 从同一地点尺度的空中靠近；Crash Zoom In 通常从室内或街道固定机位快速光学变焦。"
+        },
+        {
+          "index": 1,
+          "text": "Earth Zoom 从轨道开始，依次穿越嵌套尺度。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial Push In\n从系统中选出一人。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n强调击打、顿悟或笑点。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Push In"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《超时空接触》开场从地球向宇宙后退，是同一语法的反方向；《十的次方》从野餐向外再向内探索尺度。"
+        },
+        {
+          "index": 1,
+          "text": "《辛普森一家》沙发笑点可从宇宙冲至门廊；庄严与笑点使用同一漏斗。"
+        },
+        {
+          "index": 2,
+          "text": "《超时空接触》（1997）\n开场从地球向更大宇宙尺度后退。"
+        },
+        {
+          "index": 3,
+          "text": "《十的次方》（1977）\n从野餐场景向外再向内的尺度旅程。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Contact 1997"
+        },
+        {
+          "index": 1,
+          "alt": "Powers of Ten 1977"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是普通航拍或屋顶快速变焦：感受不到大陆尺度，或终点的脸变成陌生人。"
+        },
+        {
+          "index": 1,
+          "text": "从轨道开始，按顺序收拢嵌套尺度，保持身份。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Earth Zoom 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从卫星或轨道尺度沿一轴连续冲至街道和人物的尺度运动。"
+        },
+        {
+          "index": 2,
+          "text": "Earth Zoom 与 Aerial Push In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Push In 从某地点上空靠近；Earth Zoom 从行星尺度开始并跨越嵌套地理。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Earth Zoom？"
+        },
+        {
+          "index": 5,
+          "text": "需要把人物置于地球或制造尺度笑点时；普通对话不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Earth Zoom 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定同一轴上的轨道、街道和脸。例如：Earth zoom into [Subject], satellite to street in one rush, the planet collapsing into a face."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Earth Zoom 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Aerial Push In"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Contact 1997"
+    },
+    {
+      "index": 10,
+      "alt": "Powers of Ten 1977"
+    },
+    {
+      "index": 11,
+      "alt": "Earth Zoom"
+    }
+  ]
+}

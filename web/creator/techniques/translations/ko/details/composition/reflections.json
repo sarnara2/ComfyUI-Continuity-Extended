@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/reflections",
+  "sourceHtmlSha256": "7fd12a3872201e5079c4fd72a297fe69b311a27ff3b1fd9654427312acc1bcdd",
+  "description": "반사 구도는 유리, 물, 크롬이나 거울을 사용해 관찰자와 관찰 대상을 한 평면에 둔다. 거울 대화와 일방향 유리는 필터가 아닌 광학 반사로 두 공간을 한 화면에 겹친다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "바라보는 사람과 대상을 함께 보여 주면 컷 하나를 생략할 수 있다. 남녀가 부스를 사이에 두고 대화한다."
+        },
+        {
+          "index": 1,
+          "text": "상점 창문에 얼굴과 거리가 겹친다. 디졸브 없이 정체성이 갈라진다."
+        },
+        {
+          "index": 2,
+          "text": "반사가 알아볼 수 없는 얼룩이거나 머리 회전에 거울이 반응하지 않는 등 물리적으로 맞지 않으면 적합하지 않다. 시선 경로를 설명할 수 없다면 관객은 이유를 몰라도 부자연스러움을 느낀다."
+        },
+        {
+          "index": 3,
+          "text": "반사는 프레임을 가리거나 프레임 속 다른 세계를 만들 수 있다. 어느 공간이 더 밝은지 결정한다."
+        },
+        {
+          "index": 4,
+          "text": "더 밝은 쪽이 어두운 유리 위에 비친다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "조명하기 전에 광학 경로를 정한다. 유리의 반사가 보이려면 반사될 쪽이 더 밝아야 한다."
+        },
+        {
+          "index": 1,
+          "text": "카메라는 감추거나 그것이 농담이라면 보여 준다. 시선과 반사의 기하 관계를 정확히 유지한다."
+        },
+        {
+          "index": 2,
+          "text": "편광 필터로 반사를 제거하거나 조절한다. 물에는 알맞은 각도와 정지 또는 움직이는 표면이 필요하다."
+        },
+        {
+          "index": 3,
+          "text": "유리, 물 또는 크롬에 비친 [Subject]와 한 평면의 관찰자·대상을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "분리된 정체성, 마주 볼 수 없는 대화, 창문의 도시 또는 유리 수납장에서 부모를 보는 아이에 사용한다. 세트에 있다는 이유만으로 무작위 거울을 넣지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frame은 명확한 내부 경계를 만든다. 반사는 흐림, 중첩 또는 완벽한 복사일 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Silhouette는 유리 위의 윤곽으로 보일 수 있다. Screen in Screen은 반사가 아닌 전자 또는 투사 화면이다."
+        },
+        {
+          "index": 2,
+          "text": "Dirty Frame은 유리로 가장자리를 가리지만 여기서는 유리 자체가 중심이다."
+        },
+        {
+          "index": 3,
+          "text": "Windows에도 반사가 있을 수 있지만 창문 기법은 여러 삶의 개구부를 쌓는다."
+        },
+        {
+          "index": 4,
+          "text": "Frame within Frame\n인물이 감시당하거나 갇히거나 그림처럼 보인다."
+        },
+        {
+          "index": 5,
+          "text": "Silhouette\n정체성보다 형태가 중요하다."
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Lady from Shanghai는 거울 미로에서 위치를 증식시켜 조준을 어렵게 한다. Paris, Texas는 Travis와 Jane을 일방향 유리 부스에 두어 보는 관계를 비대칭으로 만든다."
+        },
+        {
+          "index": 1,
+          "text": "In the Mood for Love는 유리와 비에 비친 몸을 담는다. Contact는 아이가 복도를 달리는 장면에서 수납장 거울로 공간을 연결한다."
+        },
+        {
+          "index": 2,
+          "text": "Paris, Texas 1984\nTravis와 Jane이 일방향 유리 부스를 사이에 두고 대화한다."
+        },
+        {
+          "index": 3,
+          "text": "The Lady from Shanghai 1947\n거울 미로의 절정에서 가능한 위치가 늘어난다."
+        },
+        {
+          "index": 4,
+          "text": "Contact 1997\n어린 Ellie가 쓰러진 아버지를 발견한 뒤 화장실 약장으로 달려간다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Paris, Texas 1984"
+        },
+        {
+          "index": 1,
+          "alt": "The Lady from Shanghai 1947"
+        },
+        {
+          "index": 2,
+          "alt": "Contact 1997"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "붙여 넣은 복제나 머리 움직임을 무시하는 거울이 될 수 있다. 반사의 각도, 밝기 또는 움직임이 맞는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "실제 가능한 광학 관계를 만들고 반사될 쪽의 밝기, 정확한 시선과 두 대상을 볼 수 있는 표면을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Reflections란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "유리, 물, 크롬 또는 거울로 두 공간을 한 화면에 담는 구도입니다. 관찰자와 대상이 한 평면에 놓일 수 있으며 반사는 각도, 밝기와 움직임을 따라야 합니다."
+        },
+        {
+          "index": 2,
+          "text": "Reflections와 Frame within Frame의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frame은 문이나 창문 같은 두 번째 경계입니다. Reflection은 표면의 광학적 복사나 중첩입니다. 양쪽 조명이 맞으면 창문은 입구와 거울 역할을 동시에 할 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Reflections는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "바라보는 사람과 대상을 함께 보여 주거나 자아를 나누고 마주할 수 없는 대화를 표현할 때 사용합니다. 광학적 역할 없이 거울을 가구처럼 추가하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Reflections를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 유리, 물 또는 크롬 반사와 관찰자·대상을 지정하세요. 일방향 유리, 상점 창문이나 물 중 표면을 밝히고 영상에서는 머리 움직임에 반사가 맞게 합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Reflections example"
+    },
+    {
+      "index": 1,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Paris, Texas 1984"
+    },
+    {
+      "index": 7,
+      "alt": "The Lady from Shanghai 1947"
+    },
+    {
+      "index": 8,
+      "alt": "Contact 1997"
+    },
+    {
+      "index": 9,
+      "alt": "Reflections"
+    }
+  ]
+}

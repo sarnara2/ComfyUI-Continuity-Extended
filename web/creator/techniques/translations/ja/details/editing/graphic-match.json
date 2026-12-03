@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "editing/graphic-match",
+  "sourceHtmlSha256": "32c66df9c30ca0b217512234e0f2322dbcf2a535ff7c50f5655ddbba35a66a93",
+  "description": "Graphic Matchは形、線、色、位置、動きのパターンが似た二つの映像をつなぐカットです。場所や時間が変わっても、共通する輪郭が画面内の同じ位置にあり、形が継ぎ目を越えて観客を導きます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "中央の丸い排水口から、中央の丸い目へ切り替わります。"
+        },
+        {
+          "index": 1,
+          "text": "説明がなくてもカットが橋を作り、観客は意味を聞く前に飛躍を感じます。"
+        },
+        {
+          "index": 2,
+          "text": "時間や場所を越える際に形でつなぎたいときに使います。指し示せる共通の輪郭がない場合には向きません。"
+        },
+        {
+          "index": 3,
+          "text": "衣装や俳優の同一性だけを合わせてもGraphic Matchではありません。モーフィングとも異なります。"
+        },
+        {
+          "index": 4,
+          "text": "明確なカットを挟んだ類似で十分です。映像が溶けて変わるなら編集ではなくMorphです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "前後の構図を一緒に設計します。全体を一致させるのではなく、円の大きさ、地平線の高さ、体の斜線など、重要な輪郭と画面上の位置を合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "瞬間的な対応が目的なら明確にカットします。短いDissolveで柔らかくできますが、対応の正確さは見えにくくなります。"
+        },
+        {
+          "index": 2,
+          "text": "両側のシルエットや反復する形、同じ配置、モーフィングなし、と指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "時計の文字盤からドーム、叫ぶ口からトンネルなど、時間の飛躍を越えて輪郭を残したいときに使います。無関係な引きの画の装飾にはしません。"
+        },
+        {
+          "index": 1,
+          "text": "輪郭が一致しなければ普通のカットです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Match Cutは形の対応を含む場合がありますが、考えの対応も示します。Graphic Matchは純粋に形だけの対応でも成立します。"
+        },
+        {
+          "index": 1,
+          "text": "Match on Actionは一つの場面で動作を続けます。Dissolveは形を瞬時につなぐ代わりに二つの映像を時間的に重ねます。"
+        },
+        {
+          "index": 2,
+          "text": "Morphは形を補間して変化させますが、Graphic Matchはしません。"
+        },
+        {
+          "index": 3,
+          "text": "Match Cut\n二つの映像を同じ発想でつなぎます。"
+        },
+        {
+          "index": 4,
+          "text": "Match on Action\n動きの中にカットを隠します。"
+        },
+        {
+          "index": 5,
+          "text": "Jump Cut\n飛躍を隠さず見せます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Match Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Match on Action"
+        },
+        {
+          "index": 4,
+          "alt": "Jump Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『2001年宇宙の旅』は投げられた骨から、似た向きと画面上の軌道を持つ宇宙船へ切り替えます。『サイコ』はシャワーの排水口からマリオンの目へ、同じ位置の二つの円をつなぎます。"
+        },
+        {
+          "index": 1,
+          "text": "『神経衰弱ぎりぎりの女たち』は構図の対応で連続する映像をつなぎます。ポスターではなく幾何学を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "2001: A Space Odyssey 1968\n投げられた骨に軌道上の宇宙船が続きます。"
+        },
+        {
+          "index": 3,
+          "text": "Women on the Verge of a Nervous Breakdown 1988\n構図の類似が連続する映像をつなぎます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはMorphや俳優だけを繰り返す安易なMatch Cutです。AがBへ溶ける、または二つ目の輪郭が同じ位置にないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "一つの形と配置を固定し、二つの異なる物体を保って明確にカットします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるGraphic Matchとは？"
+        },
+        {
+          "index": 1,
+          "text": "似た形、線、色、位置、動きのパターンで二つの映像をつなぐカットです。場所や時間が違っても共通の形が橋になります。"
+        },
+        {
+          "index": 2,
+          "text": "Graphic MatchとMatch Cutの違い"
+        },
+        {
+          "index": 3,
+          "text": "Graphic Matchは形の対応です。Match Cutは形に加え、考え、空間、音などの対応も含みます。両方に当てはまる例もありますが、Graphic Matchは輪郭に着目します。"
+        },
+        {
+          "index": 4,
+          "text": "Graphic Matchはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "時間や場所の飛躍を形でつなぎたいときです。二つの画に明確な共通の輪郭がなければ使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でGraphic Matchを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "両側の形やシルエットを画面の同じ位置に指定します。例：[Subject]のシルエットでGraphic Match、円から円へ。明確なカットと異なる二つの物体を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Graphic Matchの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Match on Action"
+    },
+    {
+      "index": 7,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Graphic Match"
+    }
+  ]
+}

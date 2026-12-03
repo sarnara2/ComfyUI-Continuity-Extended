@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/color-shift",
+  "sourceHtmlSha256": "2854c3bc1de79bf2ca9035a105ea8bd04338b20cb38707398a79820db8c4f035",
+  "description": "カラーシフトは、白黒から有彩色、別世界への移行、ショット内の色温度の変化など、観客に気付かせる色の状態変化。見えないLUTではなく、色の変化そのものが出来事になる。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dorothyが扉を開くと世界に色が生まれる。区域、うそ、記憶への境界は、カット、戸口、テイク内を移動するグレーディングで表現できる。"
+        },
+        {
+          "index": 1,
+          "text": "観客は人物とともに境界を渡る。画面全体の彩度を徐々に上げることと、扉の向こうに色のある世界を見せることは違う。"
+        },
+        {
+          "index": 2,
+          "text": "章ごとに静的なPaletteを使い分けるだけなら適さない。パレットは止まっていられるが、シフトは変化を見せるものだ。"
+        },
+        {
+          "index": 3,
+          "text": "変化しないCross ProcessやSplit Toningとも違う。最初のフレームから派手な世界を見せたいなら、シフトでなくHyper-Saturationや固定したパレットを選ぶ。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カットをまたいで変えるか、開口部の向こうに見せるか、画面内で徐々に変えるかを決める。美術と露出を合わせ、色や新しい色温度の到来を意図的に感じさせる。"
+        },
+        {
+          "index": 1,
+          "text": "灰色から色へ移るなら、後から色を載せられるよう灰色の章も露出を設計する。例：Color shift across [Subject], hues sliding mid-shot or mid-grade, a world that changes temperature in front of us."
+        },
+        {
+          "index": 2,
+          "text": "動画の例：The grade around [Subject] shifts hue during the shot, warmth turning cold or the reverse."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "新世界への扉、色温度を変えるうそ、特定の区域など、色自体が出来事になる場合に使う。無作為な色相の漂いにはせず、変化を見せない二章の固定パレットをシフトと呼ばない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Paletteは物語の筋や場所に安定した色相体系を割り当てる。Split Toningは静的な二色の階調曲線だ。"
+        },
+        {
+          "index": 1,
+          "text": "Cross Processは基本色を意図的にずらす見た目。Monochromeは、そこから離れる前の状態になり得る。"
+        },
+        {
+          "index": 2,
+          "text": "カラーシフトはその状態間の移行だ。"
+        },
+        {
+          "index": 3,
+          "text": "Split Toning\n暗部と明部を別々の色の支配下に置く。"
+        },
+        {
+          "index": 4,
+          "text": "Cross Process\n意図的に誤った現像処理を使う。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Split Toning"
+        },
+        {
+          "index": 1,
+          "alt": "Cross Process"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Wizard of Ozは農家の扉を色の世界への境界にする。Stalkerは外の世界とゾーンの間で映像処理を変える。"
+        },
+        {
+          "index": 1,
+          "text": "Heroは同じ出来事を異なる支配色で語り直す。一部は章の切り替えなので、シフトであると同時にパレットの使い分けでもある。Suspiria（2018）は物語とともに色の状態を変化させる。"
+        },
+        {
+          "index": 2,
+          "text": "赤い靴の静止画をまねるのでなく、境界を渡る表現原理を参考にする。"
+        },
+        {
+          "index": 3,
+          "text": "The Wizard of Oz 1939\nDorothyが農家の扉を開き、色彩豊かなOzの世界を見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Stalker 1979\n外の世界とゾーンの間で映像処理が変わる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Wizard of Oz 1939"
+        },
+        {
+          "index": 1,
+          "alt": "Stalker 1979"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "静的なPaletteや動かないSplit Toningになりやすい。境界のない二つの場面に別の見た目があるだけ、あるいは無作為に色相が漂う状態が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "変化前、変化後、そして扉・カット・移動する色調整などの見える境界を明確にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のColor Shiftとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "灰色から有彩色、暖色から寒色、ある世界の色から別の世界の色へと、はっきり変化することです。扉、カット、動くグレーディングのどれを使っても、変化自体が出来事になります。"
+        },
+        {
+          "index": 2,
+          "text": "Color ShiftとSplit Toningの違い"
+        },
+        {
+          "index": 3,
+          "text": "Split Toningは明部と暗部に安定した二色を割り当てます。カラーシフトは観客が見る移行です。二色が動かなければシフトではありません。"
+        },
+        {
+          "index": 4,
+          "text": "Color Shiftはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "世界、うそ、記憶をまたぐことを色で見せたいときに使います。章ごとに固定したパレットがあるだけなら適しません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でColor Shiftをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "変化前後と境界を指定します。動画ならthe grade around [Subject] shifts hue during the shot, warmth turning cold or the reverse。静止画なら扉や色が切り替わる境界を見せ、静的なLUTを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Color Shiftの時間に沿ったフレーム変化"
+    },
+    {
+      "index": 3,
+      "alt": "Split Toning"
+    },
+    {
+      "index": 4,
+      "alt": "Cross Process"
+    },
+    {
+      "index": 5,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 6,
+      "alt": "The Wizard of Oz 1939"
+    },
+    {
+      "index": 7,
+      "alt": "Stalker 1979"
+    },
+    {
+      "index": 8,
+      "alt": "Color Shift"
+    }
+  ]
+}

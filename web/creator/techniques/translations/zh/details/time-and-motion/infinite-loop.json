@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/infinite-loop",
+  "sourceHtmlSha256": "21380e06c2e49d97edf5f44ae37a5ac8886ab16cd5a147d68a126514bdb15a1b",
+  "description": "Infinite Loop 将最后一帧接回第一帧，使运动没有结尾；也可在叙事中重复一天，同时改变知识或选择。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "作为画面机制，设计终点与起点的位置、光线和姿势一致，让切点消失。"
+        },
+        {
+          "index": 1,
+          "text": "作为故事机制，重复事件序列，同时改变知识或一个决定；两者同名但属于相近用途。"
+        },
+        {
+          "index": 2,
+          "text": "不要混为一团。先前进后倒退的玩具式循环是 Boomerang；大部分静止、仅一处运动是 Cinemagraph。"
+        },
+        {
+          "index": 3,
+          "text": "每次循环一切都改变就没有基准；接缝闪烁只是一次剪切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视觉循环应匹配首尾并保持动作向前；叙事循环应建立重置提示与稳定基准，每轮只改变少数动作。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Infinite loop of [Subject], the last frame sewing to the first, a motion that never arrives."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "运动或一天不应结束时使用，如首尾衔接的步行循环或不断重置的早晨；需要 Boomerang 弹回时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Boomerang 倒放同一组帧；Cinemagraph 保持静帧并循环一处运动。"
+        },
+        {
+          "index": 1,
+          "text": "Reverse Motion 是方向而非接缝；《土拨鼠之日》式叙事循环在重复事件中改变行为。"
+        },
+        {
+          "index": 2,
+          "text": "视觉循环必须匹配首尾。"
+        },
+        {
+          "index": 3,
+          "text": "Boomerang\n把动作变成玩具。"
+        },
+        {
+          "index": 4,
+          "text": "Cinemagraph\n不愿停止的照片。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Boomerang"
+        },
+        {
+          "index": 2,
+          "alt": "Cinemagraph"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "GIF 与装置视频提供视觉语言：运动可以永远播放；《土拨鼠之日》让同一早晨返回，同时 Phil 的行为改变。"
+        },
+        {
+          "index": 1,
+          "text": "《罗拉快跑》重复尝试并改变行动和结果；《明日边缘》把重复变成训练。"
+        },
+        {
+          "index": 2,
+          "text": "Groundhog Day 1993\n同一早晨返回，Phil 的行为改变。"
+        },
+        {
+          "index": 3,
+          "text": "Run Lola Run 1998\n重复尝试改变行动与结果。"
+        },
+        {
+          "index": 4,
+          "text": "Edge of Tomorrow 2014\n重复经验带来学习与适应。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Boomerang：出现明显倒退，或重置时首尾帧不匹配。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：首尾匹配、保持方向一致，只改变有意改变的变量。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Infinite Loop 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将最后一帧接回第一帧使运动永不结束，或重复事件序列并改变知识或选择。"
+        },
+        {
+          "index": 2,
+          "text": "Infinite Loop 与 Boomerang 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Boomerang 沿同一路径先前进再倒退；视觉 Infinite Loop 通常保持向前，匹配首尾以隐藏接缝。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Infinite Loop？"
+        },
+        {
+          "index": 5,
+          "text": "持续时间不应向前推进时，如无缝循环，或重复一天以比较一次改变的决定。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Infinite Loop 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明无缝循环、终点匹配起点、无可见剪切；如指重复一天的故事，指定重置提示及每轮变化。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Infinite Loop 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Boomerang"
+    },
+    {
+      "index": 5,
+      "alt": "Cinemagraph"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Infinite Loop"
+    }
+  ]
+}

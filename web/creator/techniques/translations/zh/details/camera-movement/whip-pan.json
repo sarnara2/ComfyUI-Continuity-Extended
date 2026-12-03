@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/whip-pan",
+  "sourceHtmlSha256": "d3c8eb6b5d46c536acc3de29d02c1f85f2a363aa4681f032e1e8403d9fb33564",
+  "description": "Whip Pan 以极快速度水平摇摄，使画面变成横向拖影，然后迅速停在新构图；可在方向一致的模糊中连接两个镜头，仿佛一次快速转向。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "运动可作为转场、笑点或突然转移注意力，将能量传到可能并不相邻的空间。"
+        },
+        {
+          "index": 1,
+          "text": "模糊匹配时，普通地点变化也能像喜剧般突然；需要看清壁画全程或运动路径时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "终点不清晰时，甩镜只剩模糊。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "如果在模糊中剪切，应匹配方向、亮度、时长和加速度；生成两侧之前先设计清晰终点。"
+        },
+        {
+          "index": 1,
+          "text": "相反摇摄方向或亮度不匹配会暴露接缝。提示猛烈甩离主体、水平运动模糊划过世界，然后在下一个重点迅速清晰停住。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合转场、笑点或突然注意力转移，例如看向画外、模糊后进入已经发生动作的新房间。"
+        },
+        {
+          "index": 1,
+          "text": "不要甩过观众必须阅读的信息。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pan Left 或 Pan Right 保持可读；Whip Tilt 是俯仰轴上的同类手法。"
+        },
+        {
+          "index": 1,
+          "text": "Crash Zoom In 通过改变焦距产生径向模糊，而非水平旋转；Whip Pan 横向快到不可辨认，然后硬停。"
+        },
+        {
+          "index": 2,
+          "text": "Whip Tilt\n垂直冲击而非水平甩动。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n强调打击、顿悟或喜剧突转。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间位置地增强压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Whip Tilt"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《僵尸肖恩》用快速视觉接合压缩日常和旅程；《热血警探》用类似甩镜的动作加快说明。"
+        },
+        {
+          "index": 1,
+          "text": "《极盗车神》和《爆裂鼓手》让模糊与音乐和打击同步；借鉴匹配拖影与终点，不复制歌单。"
+        },
+        {
+          "index": 2,
+          "text": "Shaun of the Dead 2004\n快速视觉转场压缩日常与旅程。"
+        },
+        {
+          "index": 3,
+          "text": "Hot Fuzz 2007\n甩镜式运动和突然视觉接合加快说明。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是没有模糊的快速 Pan Right 或 Crash Zoom In：途中细节仍可读、出现径向变焦模糊，或接缝两侧模糊方向相反。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：让中途确实不可辨认、匹配接合、终点清晰停住。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Whip Pan 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "快到画面成为水平运动模糊的摇摄，常用于隐藏剪切或突然强调新构图。"
+        },
+        {
+          "index": 2,
+          "text": "Whip Pan 与 Crash Zoom In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In 改变焦距并产生径向模糊；Whip Pan 水平旋转摄影机，形成侧向模糊后在新方向清晰。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Whip Pan？"
+        },
+        {
+          "index": 5,
+          "text": "需要突然转移注意力或隐藏两个机位间接合时使用；不适合展示需要看清的风景。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Whip Pan 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求极快水平摇摄、强烈运动模糊，然后在指定终点清晰停住；用于剪切时匹配两侧模糊方向。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Whip Pan 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Whip Tilt"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Whip Pan"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/side-lighting",
+  "sourceHtmlSha256": "b0b153e9872c689b5a2c9ebe44c6f2a2a14b2cffdc1064515d96c5e7ab8a0121",
+  "description": "측광은 카메라와 피사체를 잇는 선에서 약 90도인 한쪽 방향의 주광으로 형태와 질감을 강조한다. 피사체의 한쪽은 빛나고 반대쪽은 그림자로 향한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "얼굴이나 풍경이 조각처럼 보인다. 비스듬한 빛으로 땀, 나뭇결과 광대뼈가 드러난다."
+        },
+        {
+          "index": 1,
+          "text": "액션과 범죄 장면은 몸의 면을 드러내고 인물상은 얼굴이 깎인 듯 보일 때 사용한다. 증명사진처럼 명확한 주인공이나 부드럽게 감싸는 뷰티 조명에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "방에 측광을 쓴다고 자동으로 Split Lighting이 되는 것은 아니다. Split은 얼굴 중앙을 거의 감싸지 않고 나누는 무늬다."
+        },
+        {
+          "index": 3,
+          "text": "측광은 어깨, 말 또는 벽도 스칠 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "주광을 약 90도 옆에 두고 얼굴은 눈높이, 땅의 질감은 낮은 태양처럼 장면에 맞는 높이를 선택한다. 보통 질감을 위해 강한 빛을 쓰지만 옆 벽의 큰 창문처럼 부드러운 측광도 가능하다."
+        },
+        {
+          "index": 1,
+          "text": "색은 광원에 맞춘다. 정확한 스플릿이 필요하면 플래그로 감싸는 빛을 제한한다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]에 90도의 측광, 밝은 한쪽과 어두운 한쪽, 질감과 양면성을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "얼굴이나 몸을 조각처럼 만들고 사막의 사선광이나 땀이 보이는 싸움에 사용한다. 두 사람을 모두 밝게 보여 줘야 하는 투 샷의 기본 조명으로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Split Lighting은 이 방향을 얼굴에 강하게 적용한 무느다. Cross Lighting은 반대쪽의 두 주광을 쓴다."
+        },
+        {
+          "index": 1,
+          "text": "Kicker는 주광이 아닌 옆뒤의 강조다. Short와 Broad Lighting은 반드시 90도가 아니라 카메라에 대한 머리 방향에 따른다."
+        },
+        {
+          "index": 2,
+          "text": "Split Lighting\n양면성을 직접적으로 드러낸다."
+        },
+        {
+          "index": 3,
+          "text": "Cross Lighting\n무대, 땀 또는 대립하는 두 광원."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Split Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Cross Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Apocalypse Now는 어둠 속 얼굴을 강한 측광으로 비춘다. Sicario는 사선 태양과 측광으로 풍경과 얼굴의 질감을 드러낸다."
+        },
+        {
+          "index": 1,
+          "text": "막연한 분위기보다 90도 사선광의 역할을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "너무 정면인 Rembrandt나 두 번째 주광이 있는 Cross Lighting이 될 수 있다. 뺨의 삼각형이나 양쪽 윤곽광이 있는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "주광 하나를 90도에 두고 반대쪽 광원을 없앤다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Side Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "약 90도 옆에서 비추어 형태와 질감을 강조하는 조명입니다. 피사체의 한쪽이 밝고 다른 쪽은 그림자로 향합니다."
+        },
+        {
+          "index": 2,
+          "text": "Side Lighting과 Split Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Side Lighting은 얼굴, 몸과 방에 쓸 수 있는 방향입니다. Split Lighting은 얼굴을 수직으로 강하게 나누고 빛이 거의 감싸지 않는 무늬입니다."
+        },
+        {
+          "index": 4,
+          "text": "Side Lighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "질감과 양면성을 조각하듯 드러낼 때 사용합니다. 공개적인 대화에서 두 눈을 모두 밝게 비춰야 한다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Side Lighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "주광 하나를 90도에 두고 형태의 한쪽은 밝고 다른 쪽은 어둡게 지정하세요. 강하거나 부드러운 빛을 밝히고 반대쪽 두 번째 주광은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Side Lighting example"
+    },
+    {
+      "index": 1,
+      "alt": "Split Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Cross Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Side Lighting"
+    }
+  ]
+}

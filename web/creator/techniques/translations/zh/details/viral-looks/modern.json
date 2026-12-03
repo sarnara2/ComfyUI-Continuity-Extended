@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/modern",
+  "sourceHtmlSha256": "bf81f5bae15886281c8e954dfea6146cf335eaf176669ed1be2e5f8b1350c0f0",
+  "description": "Modern 将现代建筑作为主体：玻璃平面、设计过的留白及其中渺小的人物，强调空间设计而非时尚服饰。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合疏离、财富或展示厅般的对话：大平面、如刀锋的日光、少量物件、两种灰和可选暖木色。"
+        },
+        {
+          "index": 1,
+          "text": "建筑是另一位演员；杂乱厨房或过多物件不适合。"
+        },
+        {
+          "index": 2,
+          "text": "留白是有意设计，普通杂乱公寓不能替代。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定建筑摄影机，眼平或略高，35mm，一个人物。"
+        },
+        {
+          "index": 1,
+          "text": "日光穿过玻璃形成刀锋般的光，物件很少。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Modern architecture around [Subject], glass planes, a designed void, the room as the thesis."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合疏离、财富或展示厅对话；避免杂物和串灯。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Negative Space 指构图中的空白；Symmetry 指对称轴。"
+        },
+        {
+          "index": 1,
+          "text": "Modern 是经常使用两者的建筑规则：玻璃、平面和设计过的留白；房间杂乱即使居中也不符合。"
+        },
+        {
+          "index": 2,
+          "text": "Negative Space\n孤独需要空间。"
+        },
+        {
+          "index": 3,
+          "text": "Symmetry\n世界仿佛经过设计。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 2,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《玩乐时间》让现代建筑成为另一位演员，以设计过的空间吞没人物；建筑影片和《跨国银行》的玻璃银行可作语法参考。"
+        },
+        {
+          "index": 1,
+          "text": "建筑本身承担叙事，而非普通阁楼图库照。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通公寓、串灯或过多物件；杂乱是明显迹象。"
+        },
+        {
+          "index": 1,
+          "text": "有意留空，使用玻璃平面、一个人物和刀锋般日光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Modern 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "玻璃平面、设计过的留白和渺小人物构成的建筑外观，而非普通现代时尚或杂乱阁楼。"
+        },
+        {
+          "index": 2,
+          "text": "Modern 与 Negative Space 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space 是画面空白；Modern 是通过玻璃与平面产生这种空白的建筑规则。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Modern？"
+        },
+        {
+          "index": 5,
+          "text": "表现疏离、财富或展示厅对话时；杂乱厨房和串灯不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Modern 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "一个人物、少量物件，再写 Modern architecture around [Subject], glass planes, a designed void, the room as the thesis；使用刀锋日光并固定摄影机。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Modern 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 3,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "Modern"
+    }
+  ]
+}

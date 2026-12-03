@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/cross-process",
+  "sourceHtmlSha256": "64075708f65278ed92cb1281ae7af21e0d3663139c455dec15e2c8d82ecf7d4e",
+  "description": "Cross Process 模拟胶片用错误化学药水冲洗，例如反转片使用彩色负片显影，使原色偏离真实位置；反差常升高，青色阴影、品红或黄色肤色等化学意外成为色板。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "有意使用错误化学。1990 年代时尚片与音乐视频将意外作为风格：天空怪异、阴影偏青或绿、皮肤偏品红或黄疸。"
+        },
+        {
+          "index": 1,
+          "text": "世界像被保留下来的实验室错误；只想让真实色相更响亮时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "那是 Hyper-Saturation；需要保护肤色的设计互补分离则是 Teal and Orange。"
+        },
+        {
+          "index": 3,
+          "text": "Vaporwave 可借偏移原色作为类型装扮；Cross Process 是化学依据，而非怀旧组合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "偏移原色关系：阴影推向青或绿，高光依胶片故事偏黄、品红或红，提高反差；除非单独隔离，否则皮肤不会像商业广告那样调色，而隔离会削弱此效果。"
+        },
+        {
+          "index": 1,
+          "text": "不要每镜随机分配色相；选择一种意外并保持。提示词：Cross-processed look on [Subject], skewed primaries, cyan shadows, magenta skin shift, music-video chemical accident."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合保留的实验室错误，如 1990 年代时尚片、音乐视频或不可信的夜晚；真实但更响的色彩不适合，也不要与青橙分离混同。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hyper-Saturation 加强正确色相；Teal and Orange 是受控互补调色。"
+        },
+        {
+          "index": 1,
+          "text": "Vaporwave 是类型色板；Color Shift 是随时间或跨越阈值的颜色状态变化。"
+        },
+        {
+          "index": 2,
+          "text": "Cross Process 从开始就改变原色关系。"
+        },
+        {
+          "index": 3,
+          "text": "Hyper-Saturation\n情绪比事实更响。"
+        },
+        {
+          "index": 4,
+          "text": "Vaporwave\n怀念从未推出的未来。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hyper-Saturation"
+        },
+        {
+          "index": 1,
+          "alt": "Vaporwave"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "1990 年代时尚片与音乐视频提供化学意外作为风格的参考类别，而非某一部唯一经典影片；叙事电影借用时，标志是原色偏移而非单纯鲜红。"
+        },
+        {
+          "index": 1,
+          "text": "将这些短片作为参考类别。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Hyper-Saturation 或 Teal and Orange：红色只是更响，或青街配桃色面孔形成影棚式分离。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：色相滑向错误邻色、具有反差的意外、皮肤不作商业式保护。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cross Process 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "胶片用错误化学药水冲洗的外观或数字模拟：原色偏移、反差常升高，皮肤与阴影呈不自然相邻色。"
+        },
+        {
+          "index": 2,
+          "text": "Cross Process 与 Hyper-Saturation 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Hyper-Saturation 让真实色相更强；Cross Process 将色相放错位置，如青阴影、品红皮肤和黄色高光。响亮不等于错误。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Cross Process？"
+        },
+        {
+          "index": 5,
+          "text": "适合保留的化学意外，如时尚、音乐视频或不可信色彩；色相应真实或需要青橙分离时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cross Process 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Cross-processed look on [Subject], skewed primaries, cyan shadows, magenta skin shift, music-video chemical accident. 禁止仅仅鲜艳的正确原色及被保护的桃色皮肤。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cross Process 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Hyper-Saturation"
+    },
+    {
+      "index": 2,
+      "alt": "Vaporwave"
+    },
+    {
+      "index": 3,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 4,
+      "alt": "Cross Process"
+    }
+  ]
+}

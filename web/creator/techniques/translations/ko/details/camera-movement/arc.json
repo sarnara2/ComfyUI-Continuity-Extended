@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/arc",
+  "sourceHtmlSha256": "32ef843078eed698486770e438e38890c90872cbfc4cbc73fed00f3566811b03",
+  "description": "아크 촬영은 렌즈를 피사체에 향한 채 카메라가 원의 일부를 따라 움직인다. 4분의 1이나 반 바퀴만으로 컷 없이 장면의 축이 바뀌고 배경이 지나간다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "장면의 방향을 다시 잡는다. 부스, 키스 또는 대치 장면이 컷 없이 정면에서 측면이나 반대편으로 바뀌며 시차로 관계를 새롭게 표현한다."
+        },
+        {
+          "index": 1,
+          "text": "피사체는 가만히 있고 주변 세계가 도는 듯 보일 수 있다. 완전한 360도 회전은 다른 약속이다."
+        },
+        {
+          "index": 2,
+          "text": "새로운 시선만 필요하다면 4분의 1 원이 더 깔끔하다. 방 안의 위치 관계가 중요하지 않다면 아크는 의미 없는 장식이 된다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "곡선 레일이나 원형 돌리 또는 Steadicam으로 일정한 반지름의 곡선을 따라 이동하고 카메라는 안쪽을 향한다. 높이는 보통 눈이나 가슴 높이로 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "가까운 기둥, 의자 또는 엑스트라가 먼 벽보다 빨리 지나가게 한다. [Subject]를 바라보며 곡선을 따라 4분의 1 또는 반 바퀴 이동하고 배경이 지나간다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "컷 없이 축을 바꿀 때 사용한다. 예를 들어 테이블이 두 사람의 화면으로 바뀌거나 뒤에 서 있던 사람이 드러난다. 대사마다 180도 회전하지 않고 실제 권력 변화에 사용한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc Left와 Arc Right는 이동 방향을 나타낸다. 360-Degree Orbit은 원을 완성하며 보통 공간 속 인물을 전체적으로 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "Pan은 고정된 위치에서 회전만 하므로 배경에 같은 시차가 생기지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "Arc Left\n대화의 축을 바꾸거나 방의 다른 쪽을 드러낸다."
+        },
+        {
+          "index": 3,
+          "text": "Arc Right\nArc Left와 같은 방식으로 반대쪽을 돈다."
+        },
+        {
+          "index": 4,
+          "text": "360-Degree Orbit\n키스, 위협 또는 제품을 중심으로 시간이 모이는 느낌을 만든다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Arc Left"
+        },
+        {
+          "index": 2,
+          "alt": "Arc Right"
+        },
+        {
+          "index": 4,
+          "alt": "360-Degree Orbit"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Goodfellas는 관계가 바뀔 때 부스나 테이블 주위를 곡선으로 이동한다. Atonement는 긴 테이크 안에서 곡선 이동으로 컷 없이 장면의 방향을 바꾼다."
+        },
+        {
+          "index": 1,
+          "text": "구체적인 화면보다 축을 바꾸는 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "팬으로 잘못 표현될 수 있다. 카메라 본체는 움직이지 않고 헤드만 돌며 가까운 물체의 겹침이 바뀌지 않는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "곡선을 따라 실제 이동하면서 렌즈는 피사체를 향하고 배경이 지나가게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Arc란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "피사체를 바라보며 원의 일부를 따라 카메라를 움직여 배경이 지나가고 컷 없이 장면의 축이 바뀌는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Arc와 360-Degree Orbit의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Arc는 축을 바꾸기 위한 4분의 1 또는 반 원입니다. 360-Degree Orbit은 원을 완성하며 인물 주위를 한 바퀴 돕니다."
+        },
+        {
+          "index": 4,
+          "text": "Arc는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "테이블, 대치 또는 피사체 뒤의 인물을 컷 없이 새 방향에서 보여 줄 때 사용합니다. 4분의 1 회전이면 충분하다면 한 바퀴 돌지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Arc를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "항상 피사체를 바라보는 곡선 이동과 4분의 1 또는 반 바퀴를 지정하세요. 예: Arc around [Subject], camera traveling a curve while facing them, background sliding."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Arc 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Arc Left"
+    },
+    {
+      "index": 5,
+      "alt": "Arc Right"
+    },
+    {
+      "index": 7,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 9,
+      "alt": "Arc"
+    }
+  ]
+}

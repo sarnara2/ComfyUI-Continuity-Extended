@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/halation",
+  "sourceHtmlSha256": "5942c9b86b44a1c66535cfb62ef7fccd1bb9e57e816cbb28400135e426000931",
+  "description": "Halation 是强高光周围的红色或暖色光晕：光穿过乳剂、从胶片底反射并散射回图像。它是胶片特性，不是柔光滤镜或镜头内部眩光。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "灯、窗或蜡烛不再切成硬视频边缘，高光仿佛在呼吸。"
+        },
+        {
+          "index": 1,
+          "text": "明亮色调与较暗密度交界处形成薄红或琥珀色环；细节反差变柔，但面孔与房间仍可辨。"
+        },
+        {
+          "index": 2,
+          "text": "适合需要胶片冲洗感的画面：钨丝实景灯、Super 8 灯光或小公寓窗户。将光晕绑定具体光源，而非调色中每一个高光。"
+        },
+        {
+          "index": 3,
+          "text": "全画面均匀模糊并不等于模拟胶片；眼睛发白且高光边缘没有额外光晕，是柔化或失焦，不是 Halation。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "胶片中可减弱防光晕层，或选用能显示底层散射的胶片与格式，例如部分 Super 8 和 16 毫米。拍摄时高光明亮但不要削波；不要混同于镜头前的 Promist。"
+        },
+        {
+          "index": 1,
+          "text": "数字模拟只在最亮边缘扩散，常带暖色或红色边，同时保留颗粒结构和眼部纹理；提示灯光红边，而非整个布景加雾。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如雨窗旁人物的眼睛保持锐利，琥珀色实景灯呼吸，窗外霓虹出现暖光晕；不要磨白全画面并破坏高光信息。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lens Flare 是镜头玻璃内散射的鬼影与光幕，随光源进入镜头而变化；Halation 是图像中高光周围胶片层内的散射。"
+        },
+        {
+          "index": 1,
+          "text": "Film Grain 是银盐或染料的随机纹理，不是光晕。Vintage Cine Glass 可带来溢光和衰减，但 Halation 的物理原因是乳剂，而非只有旧镀膜。"
+        },
+        {
+          "index": 2,
+          "text": "Film Grain\n让画面像冲洗所得而非渲染。"
+        },
+        {
+          "index": 3,
+          "text": "Vintage Cine Glass\n以记忆、年代或美感优先于分辨率。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Film Grain"
+        },
+        {
+          "index": 2,
+          "alt": "Vintage Cine Glass"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《大师》让 65 毫米高光溢散而不把面孔变成雾；《巴里·林登》展示烛光保持明亮而非削波的色调。"
+        },
+        {
+          "index": 1,
+          "text": "《赎罪》在乡间宅邸周围使用柔和夏日窗光；借鉴高光表现，不复制画面。"
+        },
+        {
+          "index": 2,
+          "text": "Barry Lyndon 1975\n绘画般柔光和明亮烛光室内。"
+        },
+        {
+          "index": 3,
+          "text": "Atonement 2007\n乡间宅邸周围柔和明亮的夏日画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Barry Lyndon 1975"
+        },
+        {
+          "index": 1,
+          "alt": "Atonement 2007"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Promist、溢光滤镜或浅焦糊影：均匀模糊、没有红边、高光压成没有层次的白色。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：将光晕限制在明亮边缘，保留暖色细边和面孔纹理。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Halation 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "光从胶片底反射后在胶片层中散射，在高光周围形成暖色或红色光晕；这是乳剂物理，不是镜头滤镜。"
+        },
+        {
+          "index": 2,
+          "text": "Halation 与 Lens Flare 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Flare 是镜头内杂散光；Halation 是已拍入图像的高光周围胶片光晕，一个发生在玻璃，一个发生在胶片。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Halation？"
+        },
+        {
+          "index": 5,
+          "text": "希望灯与窗像胶片般溢散而非像视频般削波时使用；不要当作每帧的梦幻滤镜。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Halation 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求特定高光周围有红边或暖光晕，保留眼睛和胶片特性；禁止全局失焦和雾叠层。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Halation 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Film Grain"
+    },
+    {
+      "index": 5,
+      "alt": "Vintage Cine Glass"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Barry Lyndon 1975"
+    },
+    {
+      "index": 9,
+      "alt": "Atonement 2007"
+    },
+    {
+      "index": 10,
+      "alt": "Halation"
+    }
+  ]
+}

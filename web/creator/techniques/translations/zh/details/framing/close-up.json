@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/close-up",
+  "sourceHtmlSha256": "aa0698b78d24c2dbe06b9b964fcaeaebe674e9e2a6cd4068a928946a8b2ebc9a",
+  "description": "Close-Up 紧密框住面孔，通常包括头和上肩，使细节重于环境；人物仍是完整头部，而非单个局部。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "特写在脸上呈现新信息，适合重要对白的微表情、谎言或决定，同时保留人物整体。"
+        },
+        {
+          "index": 1,
+          "text": "肩膀让吞咽或衣领动作仍存在；信息是手、枪套或远处门时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "不要每句都用作美颜景别，否则覆盖会变成头部幻灯片；新景别应揭示此裁切无法证明的事实。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "下缘位于上胸或锁骨，上缘略高于头发并保留适量头顶空间；交谈距离常用 65mm 至 85mm，75mm 只是常见工作焦距。"
+        },
+        {
+          "index": 1,
+          "text": "Shallow Focus 可淡化房间，但景别由裁切而非虚化决定；对白反打应匹配景别。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Tight close-up of [Subject], head and upper shoulders."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "重要台词或决定不回答的一瞬需看微表情时使用；不要每句话都停留，也不要用于胸部以下信息。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Choker 裁掉肩膀，位于发际线至下巴；Medium Close-Up 从胸部开始，保留对白距离的身体语言。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Up 是面部局部；Close-Up 是头加上肩的肖像景别。"
+        },
+        {
+          "index": 2,
+          "text": "Medium Close-Up\n交谈但不丢失身体语言。"
+        },
+        {
+          "index": 3,
+          "text": "Choker Shot\n情绪无处隐藏。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Medium Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Choker Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《圣女贞德蒙难记》用仍可辨作头部的脸表现审判压力；《沉默的羔羊》访谈特写保留少量身体，让思想可见。"
+        },
+        {
+          "index": 1,
+          "text": "把面孔当作地点，同时保留足够肩膀以维持人物感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是胸部与房间过多的 Medium Close-Up，或没有肩膀的 Choker。"
+        },
+        {
+          "index": 1,
+          "text": "修正为仅头和上肩；不要把想要的 ECU 局部误称普通特写。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Close-Up 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "紧密框住脸或物件，使细节重于环境；人物通常展示头和上肩，仍是人而非孤立部位。"
+        },
+        {
+          "index": 2,
+          "text": "Close-Up 与 Medium Close-Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "MCU 从胸部开始，保留肩膀及部分手势；Close-Up 更紧，只留头和上肩，房间基本消失。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Close-Up？"
+        },
+        {
+          "index": 5,
+          "text": "重要台词或思想需要从脸上读出时；不要用于每一句或手、门等其他重点。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Close-Up 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Tight close-up of [Subject], head and upper shoulders. 可指定 75mm 肖像比例；视频中保持裁切，不要与胸部以上或发际至下巴混淆。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Close-Up 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Medium Close-Up"
+    },
+    {
+      "index": 2,
+      "alt": "Choker Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Close-Up (CU)"
+    }
+  ]
+}

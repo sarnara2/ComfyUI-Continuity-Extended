@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/dreamcore",
+  "sourceHtmlSha256": "fb127d9d6ff327a05e21d684e784e99adf87fed08442cd920ffa4198d08f21d9",
+  "description": "空の部屋、プール、郊外の廊下を柔らかく低コントラストで見せ、子ども時代の灯りが少し不自然に感じられる境界的な表現です。懐かしさはあっても安全ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "廊下が長すぎ、蛍光灯が少し緑に見えます。"
+        },
+        {
+          "index": 1,
+          "text": "窓は記憶のように白くにじみ、人物は小さいか存在しません。"
+        },
+        {
+          "index": 2,
+          "text": "何も飛び出さず、部屋から出られる場所として理解できないことが不安になります。"
+        },
+        {
+          "index": 3,
+          "text": "低解像度や字幕のWeirdcore、残像や色のずれによる知覚の乱れAltered Stateとは異なります。"
+        },
+        {
+          "index": 4,
+          "text": "通常の世界に一つの不可能な事実を置くMagical Realismとも異なり、Dreamcoreは記憶の部屋です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24〜35mmの広角を目線で使い、通常は固定します。蛍光灯、安い電球、白く飛んだ窓など柔らかい光を使います。"
+        },
+        {
+          "index": 1,
+          "text": "コントラストを低くし黒を少し薄くします。"
+        },
+        {
+          "index": 2,
+          "text": "1990年代の郊外のパステルやプールのシアンを少し不健康にし、中景を空にします。"
+        },
+        {
+          "index": 3,
+          "text": "境界的な部屋、柔らかな不安、少しおかしい子ども時代の光、終わらない記憶を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空の室内から懐かしさの安全を取り除きたい場合に。字幕付きのJPEGホラー、昼の現実の奇跡、知覚の歪みには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dreamcoreは柔らかいアナログ風の空間、Weirdcoreは劣化したデジタルと字幕です。"
+        },
+        {
+          "index": 1,
+          "text": "Altered Stateは画像自体を歪め、Magical Realismは通常の光と一つの不可能な事実を保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "低解像度のクリップアートを加えるとDreamcoreから離れます。"
+        },
+        {
+          "index": 3,
+          "text": "Weirdcore\n馴染みのあるものが不正確に描かれる。"
+        },
+        {
+          "index": 4,
+          "text": "Altered State\n意識が場所になる。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Weirdcore"
+        },
+        {
+          "index": 1,
+          "alt": "Altered State"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Synecdoche, New Yorkは複製され終わらない部屋を記憶の倉庫にします。Backroomsの文化は空の境界空間をインターネットの民話にします。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Weirdcoreの低解像度や字幕、Altered Stateの残像や歪みとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "解像度を保ち、光を柔らかくし、廊下を空にして、子ども時代に似た少し不自然な光を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDreamcoreとは？"
+        },
+        {
+          "index": 1,
+          "text": "空の部屋、少しおかしい子ども時代の灯り、低コントラスト、終わらない空間による柔らかい境界的な表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Weirdcoreとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcoreは柔らかいアナログ風の記憶の部屋、Weirdcoreは低解像度や字幕を使うデジタルの不安です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "空の室内を安全を失った記憶のように感じさせたい場合に。JPEGホラーや知覚の残像には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Dreamcore image of [Subject], liminal rooms, soft dread, childhood lighting gone wrong, low contrast, empty hall. 字幕、JPEGの粗さ、残像を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "ドリームコアの例"
+    },
+    {
+      "index": 1,
+      "alt": "Weirdcore"
+    },
+    {
+      "index": 2,
+      "alt": "Altered State"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Dreamcore"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "editing/match-split",
+  "sourceHtmlSha256": "5cce019b870ccacf7b454a1d2f59c6d26038331bd3a82827ccbfb58d56221b41",
+  "description": "Match Splitは分割画面の境界を越えて線や動きを連続させ、一つの輪郭を二つの世界に共有させる手法です。境界、地平線、身振りなどが視覚的に対応します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "1960年代の台所から現代の食堂へテーブルの端が続きます。顔の左半分は想像したパーティー、右半分は実際のパーティーです。"
+        },
+        {
+          "index": 1,
+          "text": "一本の線で二つの世界を結び、二台のテレビではなく一つの有機的な画面に見せます。"
+        },
+        {
+          "index": 2,
+          "text": "共通の輪郭がなく同時に映すだけなら通常のSplit Screenです。対応する全画面を順番に切り替える場合はMatch CutやGraphic Matchです。"
+        },
+        {
+          "index": 3,
+          "text": "境界は単なる傷ではなく、目で追えるよう設計された継ぎ目です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "線、視線、地平線、動きの方向が境界を越えて続くように両側を構図します。同じ人物の二つの姿がソファを共有する場合は頭の大きさも合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "光も一致させるのが狙いでない限り、各世界の照明に自然な理由を持たせます。プロンプト例：[Subject]のMatch Split、線や動きが別の空間へ続く視覚的な分割。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "双子、二重生活、期待と現実、異なる時間帯の道路などに使います。二つの空間を図形的につなぎたくない場合には向きません。"
+        },
+        {
+          "index": 1,
+          "text": "別々の部屋での電話なら、普通の分割画面で十分です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Split Screenは同時に二つを見せ、Match Splitはその形が対応または連続する分割です。Match Cutは全画面を別の全画面へ切り替えます。"
+        },
+        {
+          "index": 1,
+          "text": "Frame within Frameはセット内の窓などを使います。Graphic Matchは同時の境界ではなく時間をまたぐカットで形を対応させます。"
+        },
+        {
+          "index": 2,
+          "text": "Match Cut\n二つの映像を同じ発想でつなぎます。"
+        },
+        {
+          "index": 3,
+          "text": "Split Screen\n二つの部屋を同時に見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Graphic Match\n形を使って時間を越えてつなぎます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Match Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 4,
+          "alt": "Graphic Match"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ファミリー・ゲーム／双子の天使』は同じ少女の二つの姿を共有する画面に置き、分割を関係性として見せます。『（500）日のサマー』はパーティーを期待と現実に分け、境界を明確に見せます。"
+        },
+        {
+          "index": 1,
+          "text": "物語をコピーせず、連続する線を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは視線が合わない普通のSplit Screenや、順番につなぐMatch Cutです。共有する線のない二画面、または同時の境界ではなくカットになっていることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "境界を設計し、一つの輪郭を続け、二つの世界を同時に保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるMatch Splitとは？"
+        },
+        {
+          "index": 1,
+          "text": "線、動き、輪郭が一方の世界から他方へ続く分割画面です。両側が同時に見え、形として関係します。"
+        },
+        {
+          "index": 2,
+          "text": "Match SplitとSplit Screenの違い"
+        },
+        {
+          "index": 3,
+          "text": "Split Screenは二つを同時に見せます。Match Splitは境界を越えて線が対応または連続する分割です。"
+        },
+        {
+          "index": 4,
+          "text": "Match Splitはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "一つの輪郭を二つの世界に同時に属させたいときです。共通の形がない単純な電話画面には必要ありません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でMatch Splitを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "連続する線と両側の内容を指定します。例：[Subject]のMatch Split、線や動きが別の空間へ続く視覚的な分割。同時の二画面、モーフィングなし。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Match Splitの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 7,
+      "alt": "Graphic Match"
+    },
+    {
+      "index": 9,
+      "alt": "Match Split"
+    }
+  ]
+}

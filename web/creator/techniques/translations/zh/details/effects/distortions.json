@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/distortions",
+  "sourceHtmlSha256": "eb023613879094b42508ef64afbabe0e61a7a9813d7d0e11d3357393a5b404f6",
+  "description": "Distortions 用光学或透过物体使空间几何弯曲、拉伸或融化，包括桶形、枕形、胡须形、超广角拉伸，以及透镜、瓶子或雨水玻璃等物理扭曲；它改变几何，不是增加眩光。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "墙倾斜，面孔靠近镜头时膨胀。"
+        },
+        {
+          "index": 1,
+          "text": "走廊像在呼吸，空间不再可信。"
+        },
+        {
+          "index": 2,
+          "text": "原因可为超广角球面、鱼眼、变形镜头面部畸变、热浪或透过水杯拍摄；适合不安全或主观地点，如狂欢、猫眼或发烧。"
+        },
+        {
+          "index": 3,
+          "text": "选择一种与镜头一致的畸变类型；干净标准镜头主镜头、只有眩光没有弯曲、或万花筒镜面不适合。"
+        },
+        {
+          "index": 4,
+          "text": "只有彩边而线条不弯是 Chromatic Aberration；整个心智脱离现实可考虑包含畸变的 Altered State。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择镜头：14 毫米或鱼眼用于桶形，长焦用于枕形，变形镜头用于面部畸变与波浪，近摄透镜用于边缘融化。广角过近拍脸时，透视畸变会叠加光学畸变。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：optical distortion around [Subject], stretched edges, melted geometry, named wide or fisheye, not a flare overlay."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如紧张室内的人脸广角近景，边缘拉伸、房间弯曲、空间不可信；不要保留 50 毫米直线房间却贴上融化角落。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fisheye 是此类别中的极端桶形镜头，视场圆形或强烈弯曲；Lens Flare 是散射而非几何。"
+        },
+        {
+          "index": 1,
+          "text": "Chromatic Aberration 在边缘产生彩边；14mm Ultra-Wide 即使校正桶形，也因视角和距离产生透视拉伸。"
+        },
+        {
+          "index": 2,
+          "text": "Altered State 可同时包括畸变、时间与色彩变化。"
+        },
+        {
+          "index": 3,
+          "text": "Fisheye\n让心智扭曲，或让空间呈穹顶。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        },
+        {
+          "index": 5,
+          "text": "Anamorphic Flare\n让夜灯与车灯在镜头上留下条纹。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fisheye"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《发条橙》用极广角让房间和面孔的几何关系充满敌意；《恐惧拉斯维加斯》以融化空间表现沉醉。"
+        },
+        {
+          "index": 1,
+          "text": "效果来自镜头与距离，而不是普通镜头上固定的扭曲滤镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Lens Flare、没有场景的鱼眼圆形裁切，或墙仍笔直的迷幻色彩拖影：彩虹条纹、圆舷窗贴纸或直线房间上的融化叠层。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：选择镜头类型、弯曲线条、让近脸膨胀，并将扭曲绑定光学系统。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Lens Distortion 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "光学系统或透过扭曲表面拍摄造成的空间几何变形，直线弯曲或拉伸，房间地图不再真实。"
+        },
+        {
+          "index": 2,
+          "text": "Distortions 与 Fisheye 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Fisheye 是特定的极端桶形镜头；Distortions 是更大类别，包括桶形、枕形、变形波浪、热浪和水杯。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Distortions？"
+        },
+        {
+          "index": 5,
+          "text": "空间应显得不可信时使用；仍需建筑关系真实的覆盖镜头不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Distortions 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定镜头或表面，如超广角或鱼眼，描述弯线与拉伸边缘，禁止只有眩光或贴纸式扭曲。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Distortions 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Fisheye"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Distortions"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/slow-motion",
+  "sourceHtmlSha256": "d19d3766fb98323b0e4c4c07173a12a2cbb02522ec981bfb0ced5109531dc8d7",
+  "description": "Slow Motion 让动作在屏幕上持续的时间长于实际发生时间，通常以更高帧率拍摄再低帧率播放；额外采样能显示布料延迟、悬浮颗粒与冲击细节。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "当一秒已经包含一个场景时使用，如跌落、决定性的目光或需要看清机制的打击；延长瞬间可表现恐惧、悲伤或审视。"
+        },
+        {
+          "index": 1,
+          "text": "声音承担一半意义；拉长的现场噪音让世界显得沉重。"
+        },
+        {
+          "index": 2,
+          "text": "实时音频配慢画面可能像记忆或谎言；需要速度、喜剧节奏或围绕冻结姿势观察空间时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "摄影机围绕几乎停止的身体移动应选 Bullet Time；重复并拖影的帧更接近 Step Printing。"
+        },
+        {
+          "index": 4,
+          "text": "不要放慢每一次打击，否则速度变化失去意义。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "以高于播放帧率的速度拍摄，并规划快门，常用 180 度，例如 120 fps 时每帧约 1/240 秒；曝光更短，需要更多光。"
+        },
+        {
+          "index": 1,
+          "text": "额外帧中保持重力、接触与人体结构连续。生成画面应要求真实中间动作，而非插帧糊影。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Slow motion of [Subject] at 120 to 240 fps playback, dust hanging, fabric delayed, continuous gravity."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合普通速度会掩盖的决定性瞬间，如杯子离开服务员的手；不要作为整场打斗的默认效果。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "恒定慢动作不同于镜头中改变速度并恢复的 Speed Ramp，也不同于重复低帧率长曝光画面形成断续拖影的 Step Printing。"
+        },
+        {
+          "index": 1,
+          "text": "Bullet Time 将移动视角与近乎冻结的动作分离；Freeze Frame 则完全停止采样。"
+        },
+        {
+          "index": 2,
+          "text": "Fast Motion 和 Time-Lapse 压缩而非拉长时间。"
+        },
+        {
+          "index": 3,
+          "text": "Speed Ramp\n标记打斗或目光中的一个瞬间。"
+        },
+        {
+          "index": 4,
+          "text": "Step Printing\n无法以正常速度移动的渴望。"
+        },
+        {
+          "index": 5,
+          "text": "Fast Motion\n现实时间容不下的生活。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Speed Ramp"
+        },
+        {
+          "index": 2,
+          "alt": "Step Printing"
+        },
+        {
+          "index": 4,
+          "alt": "Fast Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《七武士》延长绑匪跌倒，使死亡占据比实际更长的时间；《日落黄沙》用多种慢动作视角分解枪战，让暴力成为持续过程。"
+        },
+        {
+          "index": 1,
+          "text": "《黑客帝国》的屋顶后仰更接近 Bullet Time；《花样年华》更接近 Step Printing，而非清晰高帧率慢动作。"
+        },
+        {
+          "index": 2,
+          "text": "Seven Samurai 1954\n绑匪以慢动作倒下。"
+        },
+        {
+          "index": 3,
+          "text": "The Wild Bunch 1969\n不同慢动作视角将暴力分解并延长。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Seven Samurai 1954"
+        },
+        {
+          "index": 1,
+          "alt": "The Wild Bunch 1969"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Bullet Time 或定格：身体停止而摄影机移动，或静帧没有新的动作。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：主体持续完成动作，人体与重力连续，指定 120 至 240 fps 播放，而非围绕雕塑移动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Slow Motion 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "高帧率拍摄或重定时使画面时长超过事件实际时间，让微小物理细节可辨。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Motion 与 Bullet Time 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motion 延长主体动作，摄影机可以保持简单；Bullet Time 让动作几乎冻结，视角围绕移动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Slow Motion？"
+        },
+        {
+          "index": 5,
+          "text": "当跌落、目光或冲击的一秒本身就是场景，需要更多时间表现机制或悲伤时使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Slow Motion 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 120 至 240 fps 播放、布料延迟、悬浮颗粒和连续人体动作；禁止主体冻结而摄影机绕行。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Slow Motion 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Speed Ramp"
+    },
+    {
+      "index": 5,
+      "alt": "Step Printing"
+    },
+    {
+      "index": 7,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Seven Samurai 1954"
+    },
+    {
+      "index": 10,
+      "alt": "The Wild Bunch 1969"
+    },
+    {
+      "index": 11,
+      "alt": "Slow Motion"
+    }
+  ]
+}

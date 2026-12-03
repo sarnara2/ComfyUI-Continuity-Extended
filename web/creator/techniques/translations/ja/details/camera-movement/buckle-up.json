@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/buckle-up",
+  "sourceHtmlSha256": "190d2dc585eabe2a7c7df583d446d00e717153b24724501def5599debdc6c097",
+  "description": "Buckle Upはカメラを人物とともに車内へ固定し、車両を三脚として加速を表現します。車内は明瞭に保ち、窓の外の世界を流します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "車が三脚で、観客は同乗者です。"
+        },
+        {
+          "index": 1,
+          "text": "高速での会話、逃走でもあるデート、車内からの追跡に。車内がセット、道路が天候です。座席にいなければ車の商品映像です。"
+        },
+        {
+          "index": 2,
+          "text": "窓の外が明瞭なら停車して見えます。Car Gripは外の車体にあり、こちらは人物と車内にいます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ダッシュボード、助手席側の固定具、車内バーにカメラを取り付け、顔と窓を収める広角にします。"
+        },
+        {
+          "index": 1,
+          "text": "車内を明瞭にし、外を速度によって流します。エンジンの振動は任意です。"
+        },
+        {
+          "index": 2,
+          "text": "周回しません。例: Buckle-up camera with [Subject] in a vehicle, the lens strapped to the cabin, acceleration as the grammar, road rushing past."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "車内からの追跡、夜のドライブ、高速での会話など走行中の車内に。停止がギャグでない限り停車中の会話には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Car Gripはボンネットやドアの外側に固定し、車体を手前に入れます。Road Rushは低いアスファルトを主題にします。"
+        },
+        {
+          "index": 1,
+          "text": "Locked-Onは動く物にカメラを固定する一般的な考え方。Buckle Upは特に車内です。"
+        },
+        {
+          "index": 2,
+          "text": "Car Grip\nカメラを車体に固定します。"
+        },
+        {
+          "index": 3,
+          "text": "Road Rush\n道路が主題です。"
+        },
+        {
+          "index": 4,
+          "text": "Locked-On\n動く世界の中で一つの物を唯一の安定点にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Car Grip"
+        },
+        {
+          "index": 2,
+          "alt": "Road Rush"
+        },
+        {
+          "index": 4,
+          "alt": "Locked-On"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ベイビー・ドライバー』は車内固定を音楽的な文法として使い、『ドライヴ』は顔を明瞭に保ちながら夜の窓を流します。"
+        },
+        {
+          "index": 1,
+          "text": "静止画でも窓の流れか、文字を読ませず速度が分かるダッシュボードを見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "美しい車の外観との混同。座席に入らない、または高速なのに窓の外が明瞭なのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "レンズを車内に固定し、顔を明瞭にして窓の外を流します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のBuckle Upとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物とともにカメラを車内へ固定する表現。車が三脚になり、窓の世界が流れます。"
+        },
+        {
+          "index": 2,
+          "text": "Buckle UpとCar Gripの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Car Gripは外の車体に固定。Buckle Upは車内で人物とともにあり、内部を明瞭にし道路を窓に流します。"
+        },
+        {
+          "index": 4,
+          "text": "Buckle Upを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "高速での車内の場面に。停車した車の商品写真には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "車内固定と流れる窓を指定。例: Buckle-up camera with [Subject] in a vehicle, the lens strapped to the cabin, acceleration as the grammar, road rushing past."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "車内固定の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Car Grip"
+    },
+    {
+      "index": 5,
+      "alt": "Road Rush"
+    },
+    {
+      "index": 7,
+      "alt": "Locked-On"
+    },
+    {
+      "index": 9,
+      "alt": "車内固定"
+    }
+  ]
+}

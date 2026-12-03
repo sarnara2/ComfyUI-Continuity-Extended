@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/central-framing",
+  "sourceHtmlSha256": "40cd13ae2096a5fa3c559d7ef025bf1ad8a591aebc88caeafcab30edab798320",
+  "description": "Central Framingは人物を光軸上、画面中央の照準に置く構図です。左右の重さを合わせることもありますが、まず人物の位置が重要です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物を中央に置くと構図が変わり、横の余白は視線だけのものではなくなります。"
+        },
+        {
+          "index": 1,
+          "text": "左右の空間が対等に付き従い、人物が軸を支配します。"
+        },
+        {
+          "index": 2,
+          "text": "他の人物は周辺に置かれます。追跡、逃走、盗み聞きの人物には向きません。"
+        },
+        {
+          "index": 3,
+          "text": "群衆の中のスパイを中央に置くとポスター風になります。一方、神、衣装の子ども、独裁者、固い表情の喜劇人物なら形式が明確になります。"
+        },
+        {
+          "index": 4,
+          "text": "雑然とした部屋でも顔を中央に置け、それはCentral Framingです。"
+        },
+        {
+          "index": 5,
+          "text": "建築まで整列する必要はありません。部屋全体が従えばCentered CompositionやSymmetryに近づきます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズの軸を胸骨か鼻筋に合わせ、ジョークや脅威のために傾ける場合を除き垂直線を保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "65〜85mm程度の長いレンズは中央の人物を孤立させ、広角は部屋も軸に沿っているか示します。"
+        },
+        {
+          "index": 2,
+          "text": "両耳の外側の余白が近いか確認し、それが目的か決めます。プロンプト例：[Subject]をCentral Framing、人物を光軸上に置き、左右の重さを整え、正式に提示する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "扉からの登場、正式な肖像、レンズへの喜劇的な視線など、人物を提示、判断、崇拝するときに使います。視線の前に余白が必要な場合には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Centered Compositionは画面全体を軸に整えます。Central Framingは身体を中央に置くだけでも成立します。"
+        },
+        {
+          "index": 1,
+          "text": "Symmetryは左右の塊を対応させます。非対称な街でも顔を中央に置けます。"
+        },
+        {
+          "index": 2,
+          "text": "Rule of Thirdsはここで破ることになる標準的な配置です。One-Point Perspectiveは同じ軸に消失点を置きます。"
+        },
+        {
+          "index": 3,
+          "text": "Centered Composition\n支配、儀式、喜劇、運命を表します。"
+        },
+        {
+          "index": 4,
+          "text": "Symmetry\n世界が設計された、またはそう見せかけた印象を作ります。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 2,
+          "alt": "Symmetry"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『グランド・ブダペスト・ホテル』はコンシェルジュや客を切手のように中央に置きます。『ムーンライズ・キングダム』も制服姿の子どもを正面中央に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "形式自体が喜劇と優しさを生みます。衣装をコピーせず原理を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは少しずれた三分割です。視線側の余白が頭の後ろより広いことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "左右の余白が合うまで人物を移すか、Lead Roomが必要だったと認めてずれを保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるCentral Framingとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物を画面中央の光軸上に置く構図です。左右の余白を等しくし、人物を三分割の一部ではなく正式に提示します。"
+        },
+        {
+          "index": 2,
+          "text": "Central FramingとCentered Compositionの違い"
+        },
+        {
+          "index": 3,
+          "text": "Central Framingは身体の位置、Centered Compositionは家具、壁、他の人物を含む画面全体の構成です。雑然とした部屋でも顔だけを中央に置けます。"
+        },
+        {
+          "index": 4,
+          "text": "Central Framingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "正式な登場、肖像、制服の子ども、机の独裁者などを提示、判断、喜劇的に見せるときです。視線に余白が必要な場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCentral Framingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "中央と光軸を明記します。例：[Subject]をCentral Framing、人物を光軸上に置き、左右の重さを整え、正式に提示する。カメラに正対すると指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Central Framingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 3,
+      "alt": "Symmetry"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Central Framing"
+    }
+  ]
+}

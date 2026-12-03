@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/cross-lighting",
+  "sourceHtmlSha256": "529b391aa18e2c752e4e6db5d93be3e74e445670e7d28ee130d1d63be7972b03",
+  "description": "Cross Lightingは被写体を反対側からの二つの主光で照らし、各人物や身体の両側に光と縁を作る照明です。会話、舞台、コンサートでよく使われます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "二つの対立する光源、または二人の顔を共に見せるために使います。ドラマーの汗、デュエット、戦いでは、一方の主光が他方の縁光にもなり両側に輪郭が出ます。"
+        },
+        {
+          "index": 1,
+          "text": "演劇的な勢いは煙だけでなく二つの縁光から生まれます。一つのランプだけが自然な室内や、顔の片側だけを明確に分ける場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "両方の主光が同じように正面寄りだと平坦になります。片側だけならSide Lightingです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "二つの主光をおおむね反対側に置き、それぞれカメラと被写体の軸から約70〜110度、少し後方にして主光と縁光を兼ねます。コンサートでは硬く、会話では柔らかくすることが多いです。"
+        },
+        {
+          "index": 1,
+          "text": "色を合わせることも、暖色と寒色のフィルターで二つの世界を示すこともできます。レンズへの漏れを遮ります。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]に反対方向の二つの主光によるCross Lighting、両側の縁光、演劇やコンサートの輪郭。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "舞台、汗のある演奏、相手側からそれぞれの顔を照らす二人の会話に使います。一灯の部屋をコンサートのように見せたい意図がなければ使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Side Lightingは一方向です。Rim Lightは細い後方の縁光で、第二の主光ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "Kickerは片側のアクセントです。Three-Point Lightingは主光、補助光、後方光であり、反対側の二つの主光ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Splitは一つの主光で一人の顔を分けます。"
+        },
+        {
+          "index": 3,
+          "text": "Rim Light\n輪郭を強調しつつ身体を少し見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Side Lighting\n顔を彫刻のように照らします。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rim Light"
+        },
+        {
+          "index": 1,
+          "alt": "Side Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『セッション』はバンドを交差する光で照らし、両側の縁と汗を見せます。コンサート映画や『アリー／スター誕生』の舞台場面も、対向する主光を演奏の表現として使います。"
+        },
+        {
+          "index": 1,
+          "text": "二つの光源と二つの輪郭が重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは片側だけの主光や、正面からの二つの補助光です。縁光が一つだけ、または両頬が平坦になることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "硬めから中程度の主光を反対側の少し後方に置き、それぞれが反対側に縁を作るようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるCross Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "反対側から照らし、一人の両側または二人に主光としばしば縁光を与える照明です。会話、舞台、コンサートで使われます。"
+        },
+        {
+          "index": 2,
+          "text": "Cross LightingとSide Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Side Lightingは一つの横方向の主光です。Cross Lightingは反対側の二つの主光を使い、身体の両側や二人に輪郭を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Cross Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "舞台、コンサート、二人の顔にそれぞれ主光が必要な撮影に使います。一灯だけが自然な場面には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCross Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "反対方向の二つの主光と両側の縁光を指定し、硬さと必要な色の違いを明記します。一方向だけの顔の分割にはしません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cross Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Rim Light"
+    },
+    {
+      "index": 2,
+      "alt": "Side Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Cross Lighting"
+    }
+  ]
+}

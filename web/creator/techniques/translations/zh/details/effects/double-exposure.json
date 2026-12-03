@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/double-exposure",
+  "sourceHtmlSha256": "9f664723de5d81a59b9678f5c02ac7a546597988b8f42c23134f285f580357fe",
+  "description": "Double Exposure 将两次或更多图像记录合在同一帧，可通过相机回卷、光学印片或数字叠加完成；除非遮罩完全隔开，否则画面共享同一胶片或文件。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "城市中的面孔，雨中的幽灵。"
+        },
+        {
+          "index": 1,
+          "text": "壁炉火焰叠在固定室内；两个时间共享密度。"
+        },
+        {
+          "index": 2,
+          "text": "可表现记忆、第二自我等抒情效果，也可实际加入首次拍摄无法得到的元素；适合让两个记录同时存在。"
+        },
+        {
+          "index": 3,
+          "text": "Superimposition 是所属类别，分屏遮罩演员分身只是其中一种应用。"
+        },
+        {
+          "index": 4,
+          "text": "需要两个实体互相遮挡、投接触阴影并传递物体时不适合；应使用 Duplication 或分割遮罩合成。"
+        },
+        {
+          "index": 5,
+          "text": "如果应从一个时间过渡到下一个时间而非叠加，应选 Dissolve。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "相机内先曝光、可遮住部分画幅或全画面叠加，再回卷并在匹配光线下二次曝光；光学方式可用双片或印片。"
+        },
+        {
+          "index": 1,
+          "text": "数字方式可用加法混合、滤色图层或双胞胎硬分割遮罩；除非两次拍摄共享运动控制，否则固定摄影机。"
+        },
+        {
+          "index": 2,
+          "text": "提示两个指定图像同帧共存、光学叠加，不是硬切或变形。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如面孔叠在雨湿屋顶上，使记忆与地点共存；双胞胎需要实体坐在一桌倒茶时，不要用半透明叠加。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dissolve 是镜头 A 向 B 的时间交叉渐变；Double Exposure 保持两者同时存在。"
+        },
+        {
+          "index": 1,
+          "text": "Duplication 通常用遮罩让同一身体的两次表演以实体共存；Morph 在形体间插值变形。"
+        },
+        {
+          "index": 2,
+          "text": "叠加不是变形；Match Cut 连接两个镜头。"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposure 不发生剪切。"
+        },
+        {
+          "index": 4,
+          "text": "Dissolve\n记忆、时间流逝或场景温和消逝。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两张图表达同一思想。"
+        },
+        {
+          "index": 6,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dissolve"
+        },
+        {
+          "index": 2,
+          "alt": "Match Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《假面》叠加面孔，使身份成为密度问题；《生命之树》将记忆叠在自然影像上。"
+        },
+        {
+          "index": 1,
+          "text": "《闪灵》通过单独曝光加入壁炉火焰；《天生一对》和《改编剧本》使用相关分割与分身以让两个实体共存，是相近而非相同的叠加。"
+        },
+        {
+          "index": 2,
+          "text": "The Parent Trap 1961\n同一演员在共同构图中扮演双胞胎。"
+        },
+        {
+          "index": 3,
+          "text": "Adaptation 2002\nCharlie 与 Donald 出现在同一场景。"
+        },
+        {
+          "index": 4,
+          "text": "The Shining 1980\n壁炉火焰通过单独曝光加入。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Dissolve、Morph 或双胞胎分身：一图淡出到下一图、两个实体没有共享密度，或面孔融成建筑。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：保留两张图同时可见，有意设置透明度或遮罩，并决定第二次曝光是幽灵还是实体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Double Exposure 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在相机、光学印片机或数字处理中把两次图像记录合在一帧，让不同时刻拍摄的元素同时出现。"
+        },
+        {
+          "index": 2,
+          "text": "Double Exposure 与 Dissolve 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dissolve 是从 A 到 B 的转场；Double Exposure 是叠加，两图在同一帧同时可见。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Double Exposure？"
+        },
+        {
+          "index": 5,
+          "text": "两个时间、两个自我或两个元素应占据同一画面时使用；需要两个实体互相遮挡时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Double Exposure 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定两张图，写明光学叠加或相机内双重曝光，并指定第二层是半透明还是遮罩实体；除非确有需要，否则禁止变形和硬分屏。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Double Exposure 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Dissolve"
+    },
+    {
+      "index": 3,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Double Exposure"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/dolly-in",
+  "sourceHtmlSha256": "c13c3615e32fcd7eb2dcd617de7a8193e33749e597831eb5b6e2ceda2b580960",
+  "description": "Dolly In 将整个摄影机放在轮式支架或轨道上，以稳定速度朝主体前进；随着实际机位改变，前景和背景产生视差，环境逐渐退出画面。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机占据新的空间，进入人物内心、房间或威胁；与切镜不同，观众连续经历注意力变化。"
+        },
+        {
+          "index": 1,
+          "text": "轻微推进可让一个念头显得重要，因为空间仿佛也在收拢；若只需不改变空间的光学压缩或瞬间惊吓，则不适合。"
+        },
+        {
+          "index": 2,
+          "text": "轨道移动比情绪节拍过长，镜头就会变成游览。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "铺设轨道或沿确定轴线推动摄影机；固定焦距，可使用约 40mm 的中等球面镜头。"
+        },
+        {
+          "index": 1,
+          "text": "除非叙事需要改变地位关系，否则保持眼平高度；抵达特写与演员思想变化对应。"
+        },
+        {
+          "index": 2,
+          "text": "前景应发生滑动。提示词：physical dolly in on track, camera body gliding forward, parallax shifting, no optical zoom."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合连续进入人物内心、房间或威胁。例如从中景双人镜头推进至一人脸上谎言成形。"
+        },
+        {
+          "index": 1,
+          "text": "不要把数字变焦称为 Dolly。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Zoom In 保持机位、只改变焦距，没有行走视差；Push In 指施压式靠近，可用短轨道、滑轨或稳定器，Dolly In 特指轮式路径。"
+        },
+        {
+          "index": 1,
+          "text": "Tracking Shot 跟随移动主体，而非靠近静止的思想。"
+        },
+        {
+          "index": 2,
+          "text": "Push In\n让念头落地，不必急促。"
+        },
+        {
+          "index": 3,
+          "text": "Slow Zoom In\n不改变空间地理而增加压力。"
+        },
+        {
+          "index": 4,
+          "text": "Tracking Shot\n陪伴行走的人。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Push In"
+        },
+        {
+          "index": 2,
+          "alt": "Slow Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Tracking Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《闪灵》在酒店中稳定前进，使房间如陷阱；《好家伙》常用移动摄影表现社交压力。"
+        },
+        {
+          "index": 1,
+          "text": "《老男孩》的走廊段多为横向跟拍，提醒我们向前推进与横向跟拍轴线不同；借鉴语法即可。"
+        },
+        {
+          "index": 2,
+          "text": "《大白鲨》（1975）\n印第安纳波利斯号独白中逐渐接近昆特；具体剪辑点及摄影机或变焦方式需核对版本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Jaws 1975"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Slow Zoom In 或裁切：墙壁变大，却没有相对滑动。"
+        },
+        {
+          "index": 1,
+          "text": "使用实体推进、固定焦距和眼平高度，并让终点对应人物思想变化。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dolly In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机沿轮式支架或轨道向主体实体前进，收紧画面并改变透视、产生视差。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly In 与 Slow Zoom In 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "慢变焦在固定机位放大；Dolly In 使摄影机前进，近物比远物移动更快，空间层次重新排列。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dolly In？"
+        },
+        {
+          "index": 5,
+          "text": "需要在连续空间进入一个念头、威胁或房间时；瞬间惊吓或仅需镜头光学放大时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dolly In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "注明 physical dolly in on track, fixed lens, forward body travel, visible foreground parallax, no optical zoom，并指定起始和结束景别。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dolly In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Push In"
+    },
+    {
+      "index": 5,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 9,
+      "alt": "Jaws 1975"
+    },
+    {
+      "index": 10,
+      "alt": "Dolly In"
+    }
+  ]
+}

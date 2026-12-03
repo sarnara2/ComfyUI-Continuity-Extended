@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/reverse-angle",
+  "sourceHtmlSha256": "d95ba7e722cbc117f1c00a985ba7caa7441f327860b57b4720deb28a187b3231",
+  "description": "Reverse Angleは視線、会話、対決という同じ空間関係を反対側から見せます。位置関係を反転させつつ180度の線を守り、画面上の方向を一致させます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "誰かが見る。反対側にはその視線の相手や対象がいます。"
+        },
+        {
+          "index": 1,
+          "text": "食堂では向かいの席、銃撃戦では相手のホルスターです。"
+        },
+        {
+          "index": 2,
+          "text": "大きさと高さを合わせれば別の場面のようなカットを避けられます。反対ショットは肩越しでも一人だけの画面でもよく、名前は手前の肩ではなく軸を示します。"
+        },
+        {
+          "index": 3,
+          "text": "反対ショットを見せないのは別の編集上の選択です。『ブレア・ウィッチ・プロジェクト』や『ローズマリーの赤ちゃん』は視線と反応だけを見せ対象を隠します。"
+        },
+        {
+          "index": 4,
+          "text": "Reverse Angleそのものは隠すことではなく応答するカメラです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "180度の線を守り、軸の反対側に移りつつ同じ側に留まります。座る人と立つ人、大人と子供など、新しい被写体の高さにレンズを合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "カットで強調する意図がなければ前の画面とサイズを合わせ、視線が同じ空間を横切るようにします。"
+        },
+        {
+          "index": 2,
+          "text": "例: reverse angle, opposing view of the dialogue or standoff, 180-line respected, geography flipping."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "視線、会話、対決の反対側を示す場面に。例えばテーブル越しの視線の後、同じサイズで相手を撮り反対方向の視線を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "見ている対象を隠すことが場面の力なら反対ショットを出しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder Coverageは手前の肩を含み反対ショットに使われることが多い構図ですが、Reverseは肩のない一人の画面にもできます。Point of Viewは見えるものを示し、顔とは限りません。"
+        },
+        {
+          "index": 1,
+          "text": "両側でEye Levelを合わせても、Reverseは高さではなく反対側のカメラ。横顔の二人組は反対の横顔へ切れます。"
+        },
+        {
+          "index": 2,
+          "text": "Over-the-Shoulder Coverage\n空間のつながりを保つ標準的な会話描写。"
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n弱さ、監視、部屋の地図。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Over-the-Shoulder Coverage"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 3,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ヒート』の食堂は三分の四の二人の単独画で反対方向を明確に保ち、『続・夕陽のガンマン』は墓地の対決を同じ軸上の応答する視点で作ります。"
+        },
+        {
+          "index": 1,
+          "text": "『シャイニング』の赤い浴室の会話は驚くような反対の空間視点を使い、『隣同士』（1920）は反対ショットで向きを保つ初期の例です。"
+        },
+        {
+          "index": 2,
+          "text": "The Blair Witch Project 1999\n反応と限定された記録映像で脅威の多くを隠します。"
+        },
+        {
+          "index": 3,
+          "text": "Rosemary’s Baby 1968\n部分的な視点と遅れた情報が観客に全容を知らせません。"
+        },
+        {
+          "index": 4,
+          "text": "Heat 1995\n食堂の対面で反対方向を明確に保ちます。"
+        },
+        {
+          "index": 5,
+          "text": "Neighbors 1920\n編集で動作の空間的な向きを保ちます。"
+        },
+        {
+          "index": 6,
+          "text": "The Shining 1980\n赤い浴室のグレイディとの会話で驚くような反対視点を使います。"
+        },
+        {
+          "index": 7,
+          "text": "Tokyo Story 1953\n通常のハリウッド式の軸の連続性とは異なる空間システムで会話を描きます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "線を越える新しい構図や理由のないサイズ変更との混同。両方の顔が同じ画面右を向く、または広角に極端な接写が応答するのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "反対の視線、合った高さとサイズ、180度の線を保ちます。人物が見ていた無人のドアは相手へのReverseではなくPOVです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のReverse Angleとは？"
+        },
+        {
+          "index": 1,
+          "text": "同じ空間関係を反対側から見せ、180度の線を保ちながら視線や会話の軸を完成させるショットです。"
+        },
+        {
+          "index": 2,
+          "text": "Reverse AngleとOver-the-Shoulderの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Reverseは軸上の反対側のカメラ。OTSは手前の肩を入れ、Reverseに使われることが多い構図です。Reverseは肩のない一人の画面にもできます。"
+        },
+        {
+          "index": 4,
+          "text": "Reverse Angleを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "視線、会話、対決の反対側を観客に見せる必要がある場合。視線の対象を隠すことが目的なら使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Reverse angle on [Subject], opposing view of the dialogue or standoff, 180-line respected, matching size, eyeline opposite the first shot. と指定。反転させる位置関係を明示します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "反対側の視点の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Over-the-Shoulder Coverage"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "High Angle"
+    },
+    {
+      "index": 8,
+      "alt": "反対側の視点"
+    }
+  ]
+}

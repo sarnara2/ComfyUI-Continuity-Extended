@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/broad-lighting",
+  "sourceHtmlSha256": "f28832b2ae83a385d8184bb6f3d776fc51895da9dbbf9073b919ec67e4f7a5b9",
+  "description": "Broad Lightingはカメラへ向いた顔の側を主光で照らし、手前の頬を明るく、影を奥側に置く照明です。開放的で公的な印象になり、謎を抑えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "演説、スタジオ喜劇、観客にはっきり見せたいスターなど、人物が自分を表に出す場面に使います。カメラ側の面が明るく、頬の質感や表情が読みやすくなります。"
+        },
+        {
+          "index": 1,
+          "text": "脅威、秘密、広い顔を細く彫刻的に見せたい場合には向きません。BroadはHigh-Keyと同義ではなく、暗い部屋でも使えます。"
+        },
+        {
+          "index": 2,
+          "text": "定義は手前の頬が明るいことです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔を回すか主光を動かし、カメラ側の頬に光を当てます。正面に近い軸から30〜45度程度が多く、補助光は多めにもできます。"
+        },
+        {
+          "index": 1,
+          "text": "ノワール風のShort Lightingより柔らかいことが多く、色は昼光、スタジオのタングステン、明るい実用光など場面に合わせます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]にBroad Lighting、カメラ側を主光で照らし、開放的で公的、手前の頬の影を抑える。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "開放的で読みやすい肖像、公的人物、コミカルな接写に使います。手前の頬を秘密として暗くしたい場合には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Short Lightingは逆で、奥の頬を照らし手前を暗くします。High-Keyは全体の明暗比であり、Broadと組み合わせることは多いですが別の役割です。"
+        },
+        {
+          "index": 1,
+          "text": "Butterfly Lightingは正面の軸上にあるため、片方の頬を優先しません。Loop Lightingは顔の向きによってBroadにもShortにもできます。"
+        },
+        {
+          "index": 2,
+          "text": "Short Lighting\n顔を彫刻的にし、カメラ側に謎を残します。"
+        },
+        {
+          "index": 3,
+          "text": "High-Key Lighting\n喜劇、天国、病院、甘い印象を表します。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Short Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "High-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ローマの休日』や『雨に唄えば』の開放的な顔など、古典的な人物撮影やスタジオ喜劇は手前の頬を照らして観客に人物を見せます。影がある場合は奥側に置かれます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはShort Lightingです。手前の頬が暗く、奥の細い面が明るいことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "主光をカメラ側へ向けるか、顔を主光の方向へ回します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるBroad Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラへ向いた顔の側を照らす方法です。手前の頬が明るく、影は奥側にあります。"
+        },
+        {
+          "index": 2,
+          "text": "Broad LightingとShort Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Broadは手前の頬を照らし開放的に見せます。Shortは奥の頬を照らし、カメラ側に謎を残します。"
+        },
+        {
+          "index": 4,
+          "text": "Broad Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "顔を公的で読みやすく見せたいときです。彫刻的な陰影や隠された情報が欲しい場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でBroad Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "カメラ側に主光を当て、手前の頬を開放的にし、カメラに近い面の影を抑えると指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Broad Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Short Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "High-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Broad Lighting"
+    }
+  ]
+}

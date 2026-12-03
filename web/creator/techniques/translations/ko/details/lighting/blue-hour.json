@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/blue-hour",
+  "sourceHtmlSha256": "3c16d2e6f8581a3fff62964fe479b56c08d537f5ecb1dc4f8b17c344618def60",
+  "description": "블루아워는 일출 전이나 일몰 후 태양은 지평선 아래 있지만 하늘이 여전히 빛나는 차가운 황혼이다. 강한 직사광 없이 하늘이 큰 차가운 광원이 되고 따뜻한 실용 조명이 켜지기 시작한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "낮은 끝났지만 하늘이 여전히 감싸는 빛을 준다. 도시는 코발트색 공기와 나트륨등, 텅스텐과 네온이 섞인다."
+        },
+        {
+          "index": 1,
+          "text": "얼굴은 차갑고 창문은 따뜻할 수 있어 범죄와 우울한 야외에 어울린다. 땅을 비스듬히 비추는 태양이 필요하다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "그것은 골든아워나 늦은 태양이다. 검은 밤에 파란 보정만 넣어도 블루아워가 아니다."
+        },
+        {
+          "index": 3,
+          "text": "하늘에 남은 밝기가 필요하다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "빛나는 하늘을 큰 부드러운 위쪽·측면 광원으로 노출한다. 가로등, 창문과 간판의 따뜻한 빛을 작은 강조로 더한다."
+        },
+        {
+          "index": 1,
+          "text": "하늘의 감싸는 빛은 부드럽고 설비의 빛은 각 광원에 따라 다르다. 차가운 주변광과 따뜻한 설비의 색 대비가 핵심이다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]를 감싸는 블루아워 빛, 여전히 빛나는 짙은 코발트 하늘과 켜지는 따뜻한 조명을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "태양은 졌지만 하늘이 남아 있는 도시 거리, 플랫폼 또는 옥상에 사용한다. 강한 일몰 역광이 필요할 때는 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Golden Hour는 여전히 방향성 있는 따뜻한 태양이 있다. 블루아워에는 네온 설비가 따뜻하거나 자홍색의 강조로 나타날 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "추가 조명이 없다면 이 시간의 Available Light가 된다. 차가운 파란색은 보정이고 Blue Hour는 실제 하늘 조건이다."
+        },
+        {
+          "index": 2,
+          "text": "Motivated Lighting은 큰 차가운 상부광과 따뜻한 조명으로 이를 모방할 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "Golden Hour\n짧은 시간 동안 낮은 태양을 활용한다."
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n도시의 간판이 광원이 된다."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Golden Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Heat와 Collateral은 로스앤젤레스의 황혼과 나트륨등·텅스텐이 섞인 코발트색 공기를 사용한다. Drive도 남은 하늘과 간판의 도시 색을 섞는다."
+        },
+        {
+          "index": 1,
+          "text": "하늘이 아직 보여야 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "골든아워나 완전히 검은 밤이 될 수 있다. 긴 따뜻한 태양 그림자가 있거나 하늘에 빛이 남지 않는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "태양을 없애고 감싸는 빛을 차갑게 하며 아직 밝은 하늘 아래 설비 조명을 켠다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Blue Hour란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "일출 전이나 일몰 후 태양은 내려갔지만 하늘은 여전히 빛나는 차가운 황혼입니다. 따뜻한 조명이 차가운 주변광과 대비되기도 합니다."
+        },
+        {
+          "index": 2,
+          "text": "Blue Hour와 Golden Hour의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Blue Hour는 강한 태양이 없고 하늘이 차갑습니다. Golden Hour는 지평선 위의 따뜻한 방향성 태양과 긴 그림자가 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Blue Hour는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "하늘이 아직 빛나고 조명이 켜지는 도시나 야외 황혼에 사용합니다. 사선의 태양빛이 필요하다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Blue Hour를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "여전히 빛나는 짙은 코발트 하늘, 태양 원반 없음과 켜지는 따뜻한 설비를 지정하세요. 부드러운 차가운 주변광과 작은 따뜻한 광원을 대비합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Blue Hour example"
+    },
+    {
+      "index": 1,
+      "alt": "Golden Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Blue Hour"
+    }
+  ]
+}

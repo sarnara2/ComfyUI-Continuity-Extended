@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/over-the-shoulder-frame",
+  "sourceHtmlSha256": "0184d71eff33ef80d681d4d03c163d8e2bbb4f6dcc11263896ed6ec79876905f",
+  "description": "Over-the-Shoulder Coverage（OTS）は手前の肩や頭を前景に置き、奥の人物の顔にピントを合わせる撮影です。対応する反対側の画で二人の空間的な関係を保ちます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "会話の基本的な撮影方法で、近い画でも相手が前景に存在し続け、空間のつながりを保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "肩の大きさや遮る量によって、見る側を支配的、親密、閉じ込められた存在として感じさせられます。相手が部屋から消えたように一人を孤立させる場合はClean Singleです。"
+        },
+        {
+          "index": 2,
+          "text": "二人の顔が同じように鮮明で完全に見える場合はTwo-Shotです。Over-the-Shoulderは構図の選択です。"
+        },
+        {
+          "index": 3,
+          "text": "Shot/Reverse Shotは編集パターンであり同義語ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人の身体の横にカメラを置き、ぼけた手前の肩越しに奥の顔を見ます。奥の人物はレンズではなく手前の肩に向かって相手を見ます。"
+        },
+        {
+          "index": 1,
+          "text": "反対側の画でも前景の身体の位置、頭の大きさ、視線を合わせます。180度の軸は二人を結ぶ線です。"
+        },
+        {
+          "index": 2,
+          "text": "OTSはその線の片側で撮影します。手前の肩が画面右なら奥の顔は画面右を向きます。"
+        },
+        {
+          "index": 3,
+          "text": "反対側のOTSでは前後の人物を入れ替えますが、軸の同じ側に留まり画面方向を反転させません。軸を越えると会話中の二人が同じ側に座っているように見えます。"
+        },
+        {
+          "index": 4,
+          "text": "話す顔にピントを合わせ手前の布を柔らかく見せます。プロンプト例：[Subject]のOver-the-Shoulder、手前の肩を柔らかく、奥の顔を鮮明にして肩へ視線を向け、180度の軸を保つ。"
+        },
+        {
+          "index": 5,
+          "text": "二人の間に軸を引き、カメラを一方の側に保ちます。奥の顔はレンズではなく手前の肩を見ます。反対側の画も同じ側で撮ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "食堂、証言、ガラス越しの面会など、会話中も関係を画面に残したいときに使います。反対側の画で肩の大きさを合わせ、Clean SingleをOTSと呼ばないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Two-Shotは両方の顔に画面を共有させます。Singleは前景の相手を外し、Dirty Singleは真の肩越しの基準にせず端に相手の一部を残せます。"
+        },
+        {
+          "index": 1,
+          "text": "Reaction ShotはOTSにもSingleにもできます。OTSは手前の身体の断片と、主役となる奥の顔です。"
+        },
+        {
+          "index": 2,
+          "text": "対応する二つの画を合わせます。"
+        },
+        {
+          "index": 3,
+          "text": "Two-Shot\n二人の関係自体を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Single\n同じ部屋に相手がいても一人を孤立させます。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Two-Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Single"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ソーシャル・ネットワーク』は対立する会話や証言でこの位置関係を使います。『ヒート』の食堂はTwo-Shotと近い画の間で共有空間と反対側の撮影を使います。"
+        },
+        {
+          "index": 1,
+          "text": "『羊たちの沈黙』の面会は肩、ガラス、顔の位置が重要です。『スタンダール・シンドローム』は人物と絵画を交互の視点でつなぎ、一方越しに他方を見る関連表現を使います。"
+        },
+        {
+          "index": 2,
+          "text": "関係を前景に残す表現です。"
+        },
+        {
+          "index": 3,
+          "text": "The Social Network 2010\n対立する会話と証言の撮影。"
+        },
+        {
+          "index": 4,
+          "text": "Heat 1995\n食堂の会話で共有空間と反対側の画を使います。"
+        },
+        {
+          "index": 5,
+          "text": "Heat 1995\nハナとマッコーリーの食堂での会話。"
+        },
+        {
+          "index": 6,
+          "text": "The Silence of the Lambs 1991\nクラリスとレクターの面会。"
+        },
+        {
+          "index": 7,
+          "text": "The Stendhal Syndrome 1996\nアンナと絵画が交互の視点で結び付けられます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Heat 1995"
+        },
+        {
+          "index": 1,
+          "alt": "The Silence of the Lambs 1991"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは両方の顔が完全に見えるTwo-Shotや、肩のないSingleです。二人が同じように鮮明、または一人のきれいな肖像であることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "さらに問題なのは180度の軸が破られ、奥の人物がレンズや手前の肩と反対を向くことです。ぼけた肩一つ、肩を見る鮮明な顔一つ、対応する反対画、同じ側の軸を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるOver-the-Shoulder Coverageとは？"
+        },
+        {
+          "index": 1,
+          "text": "手前の肩や頭を前景の基準にし、奥の人物を主役にする撮影です。二つの対応する画で、顔に近づいても二人の共有空間を保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "Over-the-ShoulderとSingleの違い"
+        },
+        {
+          "index": 3,
+          "text": "Singleは前景を相手に支配させず一人を主役にします。OTSは手前の肩や頭を空間の基準として残します。"
+        },
+        {
+          "index": 4,
+          "text": "Over-the-Shoulderはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "会話中も関係を物理的に画面に残したいときです。孤立が目的の場合は使わず、反対画との不一致を避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でOver-the-Shoulderを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]のOver-the-Shoulder、手前の肩を柔らかく、奥の顔を鮮明にして肩へ視線を向ける、と指定します。手前の人物を明記し、180度の軸を保ち、反対画も同じ側で別ショットとして作ります。"
+        },
+        {
+          "index": 8,
+          "text": "Over-the-Shoulderは180度ルールを破りますか？"
+        },
+        {
+          "index": 9,
+          "text": "正しいOTSは二人を結ぶ軸の片側にカメラを保ちます。奥の顔はレンズではなく手前の肩を見ます。軸を越えると画面方向が反転し、連続性の問題になります。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Over-the-Shoulder Coverageの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Two-Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Single"
+    },
+    {
+      "index": 6,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 8,
+      "alt": "Heat 1995"
+    },
+    {
+      "index": 9,
+      "alt": "The Silence of the Lambs 1991"
+    },
+    {
+      "index": 10,
+      "alt": "Over-the-Shoulder Coverage（OTS）"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/dust-storm",
+  "sourceHtmlSha256": "4103ba14ff6344b77446f1808e3578e35bb2f5694e062ed3e8eb2ddd0b662ff3",
+  "description": "風に運ばれた砂塵が太陽を鈍い円盤にし、人物をシルエットにする天候です。遠景だけでなく手前の空気も粒子で満たし、地平線を消します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "騎手は切り抜きのようになり、太陽は見つめられるほど鈍い円盤になります。"
+        },
+        {
+          "index": 1,
+          "text": "砂が金属や歯を覆います。詩的な遠景ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "大地が肺に入ります。国境の砂漠、車列、包囲戦など、環境を敵として見せる場合に使います。"
+        },
+        {
+          "index": 3,
+          "text": "手前を鮮明にして山だけを薄くするならAtmospheric Haze、静かな室内の粒ならDust Motesです。"
+        },
+        {
+          "index": 4,
+          "text": "嵐の中の太陽は茶色く濁ります。嵐が近づく前でなければ、白く鮮明な太陽と汚れのない顔は不自然です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "風で飛ぶ砂塵を手前と中景に満たし、近い距離でもコントラストを落とします。一定方向の強い風を保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "砂越しの逆光でシルエットを作り、肌や車の明るい部分に粒を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: dust or sandstorm wrapping [Subject], sun as a dull coin, silhouettes, grit in the highlights."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "待ち伏せ、横断、生き残りが困難な道に。静かな砂丘への暖色フィルターとして使いません。"
+        },
+        {
+          "index": 1,
+          "text": "旗が垂れ肌がきれいなら嵐ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Atmospheric Hazeは手前を鮮明に保つ遠距離の散乱です。Fogは水分で、強風は必須ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "Smokeは火の発生源を持ちます。Hard Lightは太陽光の性質で、嵐では光が濾過されます。"
+        },
+        {
+          "index": 2,
+          "text": "砂嵐は鉱物粒子、風、近距離が特徴です。"
+        },
+        {
+          "index": 3,
+          "text": "Atmospheric Haze\n数キロの距離を見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Hard Light\n荒さ、真昼、尋問。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Sicarioは砂塵で輪郭を消し昼を敵対的にします。Mad Max: Fury Roadは砂の壁と鈍い太陽を使います。"
+        },
+        {
+          "index": 1,
+          "text": "Lawrence of Arabiaも飛ぶ砂を攻撃として使います。茶色のLUTではなく風と近距離の不透明さを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "遠景だけが薄いHazeや茶色の色処理とは異なります。きれいな肌、動かない旗、白い太陽、鮮明な地平線は嵐に見えません。"
+        },
+        {
+          "index": 1,
+          "text": "風、手前の砂塵、シルエット、鈍い太陽、光る部分の粒を加えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDust and Sandとは？"
+        },
+        {
+          "index": 1,
+          "text": "風に運ばれる濃い砂塵が近距離の視界を遮り、人物をシルエットにし、太陽を鈍く見せる効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Atmospheric Hazeとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Hazeは遠景を薄くし被写体を鮮明に保ちます。砂嵐は風で手前を遮り、環境を敵対的にします。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "砂漠の横断、車列、包囲など大地を敵として見せるときに。静かな肖像の暖色フィルターにはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "風に運ばれる粒と鈍い太陽を指定します。例: dust or sandstorm wrapping [Subject], sun as a dull coin, silhouettes, grit in the highlights. 近くの空気の粒子も明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "砂塵と砂嵐の例"
+    },
+    {
+      "index": 1,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Dust and Sand"
+    }
+  ]
+}

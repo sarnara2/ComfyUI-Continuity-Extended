@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/low-shutter",
+  "sourceHtmlSha256": "3e17a7588b6f3a4940b1289b478996cceec3170c85a0b3921c14c66607c57231",
+  "description": "短いシャッター角度や短い露光で各フレームの動く輪郭を鮮明にし、通常速度の動きを断片的に見せる技法です。長時間露光のぼけとは逆です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雨粒や手足の位置、着地を鮮明にし、衝撃や感覚的な緊張を見せます。場面を加速するわけではありません。"
+        },
+        {
+          "index": 1,
+          "text": "動きの断片をつなぐ通常のぼけを減らします。戦闘やパニックに使えます。"
+        },
+        {
+          "index": 2,
+          "text": "夜の光の筋や詩的なにじみには不向きです。写真の低いシャッター速度は長い露光を指します。"
+        },
+        {
+          "index": 3,
+          "text": "映画の小さいシャッター角度は逆です。光が筋になるならMotion Blurです。"
+        },
+        {
+          "index": 4,
+          "text": "フレームを飛ばすこととも異なります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24fpsでは180度が約1/48秒、45度が約1/192秒となり、ぼけが減る一方で多くの光が必要です。"
+        },
+        {
+          "index": 1,
+          "text": "露出を補い、生成映像ではフレームの欠落でなく少ない動きぼけと鮮明な雨粒を指定します。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: Low-shutter (short shutter angle) of [Subject], reduced motion blur, crisp rain and limb edges, staccato cadence."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "着地、救助の走り、戦いなど通常速度の動作を鮮明な断片として見せたい場合に。光を筋にしたい場合には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ここでのLow ShutterはMotion Blurの逆です。Whip Panは速い回転でにじみを作ります。"
+        },
+        {
+          "index": 1,
+          "text": "Slow Motionも各露光が短く鮮明になる場合がありますが、時間は引き伸ばされます。Stutterはフレームを飛ばします。"
+        },
+        {
+          "index": 2,
+          "text": "短いシャッター、低フレームレート、フレームの欠落、速度変更は別の調整です。"
+        },
+        {
+          "index": 3,
+          "text": "Motion Blur\n速度や衝撃をにじませる。"
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan\n急な視線の移動。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Motion Blur"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Saving Private Ryanの上陸場面は鮮明で荒い断片的な動きを使います。Gladiatorも一部の戦いで強い断続的な動きを使います。"
+        },
+        {
+          "index": 1,
+          "text": "Cloverfieldの混乱は手持ちのにじみが多く、関連する別の表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Saving Private Ryan 1998\n上陸場面の鮮明で荒い断片的な動き。"
+        },
+        {
+          "index": 3,
+          "text": "Gladiator 2000\n一部の戦闘で攻撃的な断続的動きを使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Saving Private Ryan 1998"
+        },
+        {
+          "index": 1,
+          "alt": "Gladiator 2000"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Motion Blurや長い露光の低シャッター速度とは異なります。光の筋や読めない雨は違います。"
+        },
+        {
+          "index": 1,
+          "text": "短いシャッター角度、約1/200秒の露光、少ないぼけ、鮮明な縁を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のLow Shutterとは？"
+        },
+        {
+          "index": 1,
+          "text": "短いシャッター角度で各フレームの露光を短くし、動きのぼけを減らして鮮明な断片を作る技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Motion Blurとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Motion Blurは露光中の動きをにじませ、短いシャッター角度はそのぼけを減らします。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "通常速度の打撃、走り、着地を鮮明な断片として見せたい場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "短いシャッター角度、少ない動きぼけ、通常速度の鮮明な雨や手足を指定し、長時間露光の筋を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "短いシャッターの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Motion Blur"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Saving Private Ryan 1998"
+    },
+    {
+      "index": 10,
+      "alt": "Gladiator 2000"
+    },
+    {
+      "index": 11,
+      "alt": "Low Shutter"
+    }
+  ]
+}

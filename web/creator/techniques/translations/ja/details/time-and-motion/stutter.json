@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/stutter",
+  "sourceHtmlSha256": "634ad6a71f8b51c3f64e8000255aef2bef5add805adf0e279dee5e3bf51fa48d",
+  "description": "フレームを飛ばすか繰り返し、通常同じ構図のまま時間がつまずくように見せる編集です。Step Printingの詩的なにじみやJump Cutの空間の飛びとは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "執着、パニック、痛みなど思考自体が途切れる感覚に使います。構図は同じままフレームが欠けるか反復します。"
+        },
+        {
+          "index": 1,
+          "text": "リズム自体に意味があり、少しなら小さな痙攣です。"
+        },
+        {
+          "index": 2,
+          "text": "多すぎると激しい発作のようになります。詩的な雨、場所の飛ぶジャンプカット、人形のStop Motionには不向きです。"
+        },
+        {
+          "index": 3,
+          "text": "ロマンチックなにじみならStep Printing、角度や位置が飛ぶならJump Cutです。"
+        },
+        {
+          "index": 4,
+          "text": "ファイルの破損が物語でない限りコーデックのグリッチを加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "きれいな映像から不規則な計画に従ってフレームを除去または複製します。長い露光のにじみなしに低いサンプルレートで撮ることもできます。"
+        },
+        {
+          "index": 1,
+          "text": "人物と空間を連続させ、カットでなく時間のつまずきとして見せます。プロンプト: Stuttered motion of [Subject], frames dropping or repeating, a glitch in time, anxiety as rhythm."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔の瞬きが一定の時計に合わないなど、思考やパニックが飛ぶ場合に。詩的な街のにじみには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Step Printingは長い露光のフレームを反復し、Jump Cutは時間を省いて位置も飛ぶことがあります。"
+        },
+        {
+          "index": 1,
+          "text": "Stop Motionは姿勢を一つずつ作り、Datamoshは圧縮の破損です。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプトで区別します。"
+        },
+        {
+          "index": 3,
+          "text": "Step Printing\n通常の速度で動けない感覚。"
+        },
+        {
+          "index": 4,
+          "text": "Jump Cut\n省略を見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Step Printing"
+        },
+        {
+          "index": 2,
+          "alt": "Jump Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Piは断続的で高コントラストの飛びを使い、数字と痛みのリズムを作ります。音楽映像も仕草をリズムとして途切れさせます。"
+        },
+        {
+          "index": 1,
+          "text": "Requiemなどのモンタージュは関連しますが同じフレームの飛びではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Step PrintingやJump Cutとは異なります。詩的な長い露光の群衆や、編集として見える突然の位置変更は違います。"
+        },
+        {
+          "index": 1,
+          "text": "空間を連続させ、不規則なリズムと欠けたフレームを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のStutter / Stop-Stutterとは？"
+        },
+        {
+          "index": 1,
+          "text": "フレームを飛ばすか繰り返し、通常同じ構図で時間がつまずくように見せる編集です。"
+        },
+        {
+          "index": 2,
+          "text": "Step Printingとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Step Printingは長い露光のにじみを伴う遅れ、Stutterは必ずしもにじみを必要としない不安な飛びや反復です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "パニック、執着、痛みで思考が途切れるように見せたい場合に。同じ構図を保ちます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "同じカメラ構図でフレームが反復または欠落する不安なリズムを指定し、滑らかなスローモーションや詩的なにじみを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "スタッターの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Step Printing"
+    },
+    {
+      "index": 5,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Stutter / Stop-Stutter"
+    }
+  ]
+}

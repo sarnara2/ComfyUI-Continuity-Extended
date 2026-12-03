@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/handheld",
+  "sourceHtmlSha256": "beaa9d9e89ed23fbc347c3e2ad7a73bd8c0ba47edf43937adee6ae0526894d17",
+  "description": "Handheldはベストやジンバルを使わず身体でカメラを操作し、呼吸、微細な揺れ、重量を画面に残します。レールやモーターではなく重さを持つ人の神経が画面にあります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "緊迫感、記録映像の約束、落ち着かない心に。撮影者は室内の身体となり、逃げ道や弱さを実感させます。"
+        },
+        {
+          "index": 1,
+          "text": "適切な揺れはプラグインではなく注意と移動の結果です。形式的な固定ショットや三脚映像にランダムな揺れを追加する場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "設計された車内経路による襲撃を、普通の車内のSteadicamとして単純化しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肩、胸、下から支える位置でカメラを持ちます。歩行と呼吸を残し、安定化で消しません。"
+        },
+        {
+          "index": 1,
+          "text": "身体がカメラヘッドになるため露出とピントは難しくなります。手持ち、呼吸する微細な揺れ、記録映像の即時性、自然な震え、安定化なしを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "緊迫感、記録の真実、落ち着かない心に。例えば群衆の中の襲撃で撮影者がきれいな視界を得られない場面。"
+        },
+        {
+          "index": 1,
+          "text": "テーブルの静止した商品には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Steadicamは足の衝撃を機械的に分離し、Gimbalはモーターでロールと細かな揺れを消します。"
+        },
+        {
+          "index": 1,
+          "text": "Handheldは撮影者の身体を画面の神経に残します。Follow Shotは手持ちでも可能ですが、Followは支持方法ではなく位置です。"
+        },
+        {
+          "index": 2,
+          "text": "Gimbal Shot\nベストなしで機動的に滑らかに撮ります。"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n建築の中をつなぐ長い移動。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gimbal Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『アルジェの戦い』は街路の襲撃をニュース映像の即時性で見せ、『ロゼッタ』や『ハート・ロッカー』は撮影に身体と呼吸を残します。"
+        },
+        {
+          "index": 1,
+          "text": "『ボーン・アルティメイタム』は激しい手持ちを格闘の文法にします。『トゥモロー・ワールド』の車の襲撃は乗員間の設計された車内経路であり、単なる揺れのプリセットではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Children of Men 2006\n車の乗員の間を動く視点で道路の襲撃を見せます。"
+        },
+        {
+          "index": 3,
+          "text": "Children of Men 2006\n暴動の中でテオに伴走します。"
+        },
+        {
+          "index": 4,
+          "text": "The Battle of Algiers 1966\n街路の襲撃と群衆をニュース映像の即時性で見せます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Children of Men 2006"
+        },
+        {
+          "index": 1,
+          "alt": "Children of Men 2006"
+        },
+        {
+          "index": 2,
+          "alt": "The Battle of Algiers 1966"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Gimbalや固定映像に揺れプリセットを加えることとの混同。重みのない揺れや、完全に水平な地平上の偽の振動が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "撮影者が持つ重み、呼吸、注意、電子固定なしを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のHandheldとは？"
+        },
+        {
+          "index": 1,
+          "text": "安定装置なしで身体からカメラを操作し、撮影者の重み、呼吸、微細な震えを画面に残す方法です。"
+        },
+        {
+          "index": 2,
+          "text": "HandheldとSteadicamの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Steadicamは足の衝撃を分離して滑らかに歩き、Handheldは足運びと呼吸を画面に取り込みます。"
+        },
+        {
+          "index": 4,
+          "text": "Handheldを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "即時性、記録の姿勢、パニックを操作に表す場面に。固定したいショットに揺れを加えません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "手持ち、自然な撮影者の揺れ、呼吸する微細な震え、安定化とジンバルなしを指定。画面に保つ人物と空間を明示します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "手持ち撮影の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Gimbal Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Children of Men 2006"
+    },
+    {
+      "index": 10,
+      "alt": "Children of Men 2006"
+    },
+    {
+      "index": 11,
+      "alt": "The Battle of Algiers 1966"
+    },
+    {
+      "index": 12,
+      "alt": "手持ち撮影"
+    }
+  ]
+}

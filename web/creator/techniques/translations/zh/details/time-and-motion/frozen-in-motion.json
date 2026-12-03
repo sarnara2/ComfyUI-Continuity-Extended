@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/frozen-in-motion",
+  "sourceHtmlSha256": "41b5f51387c17b57fa2c723465aaab55e917be0d3d3d7445d754b129a5c579c3",
+  "description": "Frozen in Motion 停止环境和大多数人，同时允许指定人物、视点或两者继续移动；谁能动是效果核心。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "以此将意识与后果分开：超人感知、走出广场的愿望，或厨房瞬间被拉长成行走。"
+        },
+        {
+          "index": 1,
+          "text": "快银可在别人无法占据的时间中穿过房间；头发、天气、阴影和散物须遵守同一冻结规则。"
+        },
+        {
+          "index": 2,
+          "text": "整个画面停住是 Freeze Frame；环绕压缩事件是 Bullet Time；人群绕静止主角加速是 Timelapse Human。不要无意冻结英雄和街道两者。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "明确规则：群演停止，液体和碎片悬停，主体和／或摄影机可移动；简单场景可用静止群演及支撑，复杂悬浮可用 VFX 或 3D。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Frozen-in-motion of [Subject], the world stopped mid-gesture, particles hanging, [Subject] or the camera still allowed to move."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人穿过停止的街道或厨房，而鸽子与群演悬停时使用；不要冻结整个画面，也不要加速人群。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Freeze Frame 停止摄影机与世界；Bullet Time 围绕压缩事件旋转。"
+        },
+        {
+          "index": 1,
+          "text": "Timelapse Human 让人群加速、主角停留；Slow Motion 则让所有人仍缓慢前进。"
+        },
+        {
+          "index": 2,
+          "text": "明确列出谁有移动权限。"
+        },
+        {
+          "index": 3,
+          "text": "Bullet Time\n瞬间重要到成为建筑。"
+        },
+        {
+          "index": 4,
+          "text": "Freeze Frame\n结尾、笑点或证据。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bullet Time"
+        },
+        {
+          "index": 2,
+          "alt": "Freeze Frame"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《X战警：逆转未来》将快银的五角大楼厨房扩展成其他人无法共享的瞬间；《世界上最糟糕的人》让朱莉穿过其他人暂停的奥斯陆。"
+        },
+        {
+          "index": 1,
+          "text": "《黑客帝国》屋顶属于环绕的 Bullet Time，而非此处的移动权限分离。"
+        },
+        {
+          "index": 2,
+          "text": "《X战警：逆转未来》（2014）\n厨房段落扩展快银的主观瞬间。"
+        },
+        {
+          "index": 3,
+          "text": "《世界上最糟糕的人》（2021）\n朱莉穿过其他居民暂停的奥斯陆。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "X-Men: Days of Future Past 2014"
+        },
+        {
+          "index": 1,
+          "alt": "The Worst Person in the World 2021"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Freeze Frame、Bullet Time 或 Timelapse Human：全画面静止、绕雕像旋转或人群像烟。"
+        },
+        {
+          "index": 1,
+          "text": "明确冻结规则，让群演悬停，仅选定身体或摄影机继续。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Frozen in Motion 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "大部分世界停止，而指定人物和／或摄影机继续移动，使时间分离。"
+        },
+        {
+          "index": 2,
+          "text": "Frozen in Motion 与 Bullet Time 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Bullet Time 让摄影机绕近乎冻结的事件；Frozen in Motion 让角色进入停止的世界活动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Frozen in Motion？"
+        },
+        {
+          "index": 5,
+          "text": "一人的体验应脱离世界时钟，如跑过停止城市或在暂停厨房完成超人动作时。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Frozen in Motion 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定停止环境、悬浮粒子及谁允许移动；除非需要，否则避免全冻结、加速人群和阵列环绕。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Frozen in Motion 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Bullet Time"
+    },
+    {
+      "index": 5,
+      "alt": "Freeze Frame"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "X-Men: Days of Future Past 2014"
+    },
+    {
+      "index": 10,
+      "alt": "The Worst Person in the World 2021"
+    },
+    {
+      "index": 11,
+      "alt": "Frozen in Motion"
+    }
+  ]
+}

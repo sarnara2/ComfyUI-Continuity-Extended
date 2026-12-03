@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/x-ray",
+  "sourceHtmlSha256": "3e415ab80e748d5c1e38fbd2294631ac519e7f35809e172184dfa5a83ba070e3",
+  "description": "皮膚や表面を透過し、骨や配線など密度の高い内部構造を図のように見せる表現です。反射ではなく透過を扱います。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "皮膚が薄い幕になり、内部が主題になります。"
+        },
+        {
+          "index": 1,
+          "text": "医療、機械の視覚、鞄や胸の内部を見たい場合に使います。熱や近赤外線で白く見える葉とは異なります。"
+        },
+        {
+          "index": 2,
+          "text": "温度の疑似色はThermal、白い葉と暗い空はInfraredです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "透過として描画し、骨や金属など密度の高い部分を構造として見せます。反転するかにかかわらず、表面の化粧より内部を明瞭にします。"
+        },
+        {
+          "index": 1,
+          "text": "被写体の後ろから均一な硬い光を通すようにし、身体を発光のにじみではなく図として読めるようにします。"
+        },
+        {
+          "index": 2,
+          "text": "被写体の骨や配線など内部構造を図として指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物、壁、装置の内部を見る場面に。通常の肌への青緑の色処理には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Thermalは熱を疑似色にし、Infraredは近赤外線の反射であり骨格ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "X-Rayは物体を透過し構造を図として示します。"
+        },
+        {
+          "index": 2,
+          "text": "Thermal\n光ではなく温度を見る。"
+        },
+        {
+          "index": 3,
+          "text": "Infrared\n地球の風景を異なる波長で見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Thermal"
+        },
+        {
+          "index": 1,
+          "alt": "Infrared"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The AbyssのHUDや科学映画は内部を見る視点を装置の表示や実験映像として使います。スーパーヒーローの透視能力も同じ構造の大衆的な表現です。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず内部構造の使い方を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Thermalや幽霊のようなDouble Exposureとは異なります。熱の色、内部構造のない透明な人物は違います。"
+        },
+        {
+          "index": 1,
+          "text": "骨や配線を透過した図として見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のX-Rayとは？"
+        },
+        {
+          "index": 1,
+          "text": "表面を透過し骨や配線など内部構造を密度の図として見せる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Thermalとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Thermalは熱を示し、X-Rayは物質を透過した構造を示します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "身体、壁、機械の内部を見せる必要がある場合に。夜の熱検出や赤外線の葉には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "X-ray view of [Subject], interior structure, bones or wiring, a body as diagram. 透過と読める内部を指定し、熱の色を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "X線表現の例"
+    },
+    {
+      "index": 1,
+      "alt": "Thermal"
+    },
+    {
+      "index": 2,
+      "alt": "Infrared"
+    },
+    {
+      "index": 3,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 5,
+      "alt": "X-Ray"
+    }
+  ]
+}

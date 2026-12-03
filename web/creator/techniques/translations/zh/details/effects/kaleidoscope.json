@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/kaleidoscope",
+  "sourceHtmlSha256": "9b7b5e5ea1a537a3ffbfdc91034427c5cda6102ddc10ad5ef75f31eaaa6874ae",
+  "description": "Kaleidoscope 使用镜面或径向重复将主体分割并复制成对称图案，可由镜前棱镜或俯拍径向编舞实现。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一个碎片不断重复，脸、肢体或灯变成装饰。"
+        },
+        {
+          "index": 1,
+          "text": "巴斯比·伯克利用舞者和俯拍实现类似效果；镜头前的万花筒附件则使用镜面。"
+        },
+        {
+          "index": 2,
+          "text": "合唱舞者、珠宝或主观意识破裂：重点是复制而非拖影，适合音乐段落、珠宝盒空间或脸部的装饰性分裂。"
+        },
+        {
+          "index": 3,
+          "text": "星门式条纹、无重复的普通俯拍或撕纸拼贴不适合；没有镜面逻辑或径向重复只是杂乱。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "可使用万花筒棱镜、三面镜筒或镜面布景，也可俯拍径向编舞。"
+        },
+        {
+          "index": 1,
+          "text": "保持清楚的对称轴和重复碎片。提示词：kaleidoscopic fragmentation, mirrored shards, radial repeat of [Subject], not slit-scan streaks."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合红裙人物被复制为镜面碎片、呈现宝石般对称；不要把向消失点拉伸的隧道称为万花筒。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slit-Scan 将时间拖成走廊；Kaleidoscope 以镜面重复空间。"
+        },
+        {
+          "index": 1,
+          "text": "Repetition and Pattern 是普通摄影中窗户、士兵等重复；Kaleidoscope 是光学或调度形成的径向复制。"
+        },
+        {
+          "index": 2,
+          "text": "Bird’s-Eye View 是俯拍角度，没有镜面或径向设计时只是俯视。"
+        },
+        {
+          "index": 3,
+          "text": "Repetition and Pattern\n系统、军队、酒店、工厂。"
+        },
+        {
+          "index": 4,
+          "text": "Bird’s-Eye View\n把生活变成棋盘或仪式。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Repetition and Pattern"
+        },
+        {
+          "index": 1,
+          "alt": "Bird's-Eye View"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "巴斯比·伯克利的《第四十二街》《1933年淘金女郎》从上方将舞者变为万花筒几何；《2001太空漫游》星门部分也有宝石般径向碎片，与镜像相关而非仅为狭缝拖影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Slit-Scan、无重复俯拍或拼贴：出现消失点条纹、普通俯视或撕纸层。"
+        },
+        {
+          "index": 1,
+          "text": "建立明确镜轴、同一主体的重复碎片和宝石式对称。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Kaleidoscope 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通过镜面或径向调度复制主体，形成对称图案；它是空间重复而非时间拖影。"
+        },
+        {
+          "index": 2,
+          "text": "Kaleidoscope 与 Slit-Scan 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Slit-Scan 随时间积累成条纹；Kaleidoscope 将碎片绕轴反射，类似珠宝而非走廊。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Kaleidoscope？"
+        },
+        {
+          "index": 5,
+          "text": "装饰、音乐几何或镜像主观体验时；需要规则光隧道或纪实俯拍时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Kaleidoscope 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求 mirrored shards、radial symmetry 和 repeating subject；除非另有需要，禁止 slit-scan corridors 与 torn-collage edges。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Kaleidoscope 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Repetition and Pattern"
+    },
+    {
+      "index": 2,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Kaleidoscope"
+    }
+  ]
+}

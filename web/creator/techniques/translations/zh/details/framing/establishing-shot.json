@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/establishing-shot",
+  "sourceHtmlSha256": "bc1a715ef966a03d11a7fd53cb9ea203387ea1463bf9ce085c199fb380e5efe3",
+  "description": "Establishing Shot 在序列中引入或重新确认地点、地理、时间或社会环境；它是功能，不等同 Wide 或 Extreme Long Shot。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "覆盖开始前或场景空间变得不明确时，观众需要知道何时何地；建立镜头说明建筑、街道、时间、天气或阶层。"
+        },
+        {
+          "index": 1,
+          "text": "场景移动后可用重新建立镜头提醒相同地理；需要完整动作骨架时应使用 Master。"
+        },
+        {
+          "index": 2,
+          "text": "不要把它当空明信片填充；并非每个空房都是 Pillow Shot，位置和时长决定功能。"
+        },
+        {
+          "index": 3,
+          "text": "时钟、标志或门口也能建立；与下一镜无关的巨大景观不能。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择能说明门、城市方向及光线等空间关系的视点；常用 Wide 或 Extreme Long，也可用外立面、航拍或无人物间隔。"
+        },
+        {
+          "index": 1,
+          "text": "停留足够久以读出一天中的时间；即使提示静图，剪辑思考中也保留环境声。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Wide establishing shot of [Subject] and the location at once, time of day and spatial relations declared before coverage begins."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "开启场景或跳时后重新说明地点和时间时使用，如蓝调时刻酒店、晨雾中的陪审大楼；空间未变时不要每次反打都插入，也不要与承担完整动作的 Master 混淆。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Master Shot 覆盖场景的戏剧动作及调度；Establishing 说明时地，不必包含争论。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Long Shot 是常完成此功能的景别；Wide Shot 是场景内部环境优先覆盖，不自动是建立镜头。"
+        },
+        {
+          "index": 2,
+          "text": "Long Shot 将人物置于土地中，可能是也可能不是地点的第一画面。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Long Shot\n尺度就是情绪。"
+        },
+        {
+          "index": 4,
+          "text": "Master Shot\n保护场景，之后总可收近。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Master Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手》开场城市同时呈现时代及社会秩序；《闪灵》以接近酒店的路径在室内场景前建立地理。"
+        },
+        {
+          "index": 1,
+          "text": "《东京物语》和《晚春》以空室及街道间隔人事；《刀马旦》以更广视角重新建立聚会。"
+        },
+        {
+          "index": 2,
+          "text": "借用何时何地的语法，而非复制画面。"
+        },
+        {
+          "index": 3,
+          "text": "《东京物语》（1953）\n空房、街道和工业景观穿插家庭叙事。"
+        },
+        {
+          "index": 4,
+          "text": "《晚春》（1949）\n静物和室内影像打断或延续人物交流。"
+        },
+        {
+          "index": 5,
+          "text": "《刀马旦》（1986）\n开场聚会以广景引入并再次建立。"
+        },
+        {
+          "index": 6,
+          "text": "《十二怒汉》（1957）\n较广房间视角澄清陪审团座位变化。"
+        },
+        {
+          "index": 7,
+          "text": "《黑水仙》（1947）\n喜马拉雅修道院与令人眩晕的悬崖环境。"
+        },
+        {
+          "index": 8,
+          "text": "《星球大战》（1977）\n大型机库和空间站环境延伸至搭建布景之外。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是承担动作骨架的 Master，或与下一镜无关的漂亮 Extreme Long；纯风景明信片或拍完整场景却称建立镜头是信号。"
+        },
+        {
+          "index": 1,
+          "text": "镜头应回答何时何地，再开始场景覆盖。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Establishing Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "引入或重新建立地点、地理、时间或社会环境的剪辑功能；常用广景，但标志、时钟或建筑也可完成。"
+        },
+        {
+          "index": 2,
+          "text": "Establishing Shot 与 Master Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Master 覆盖完整戏剧动作和空间调度；Establishing 说明何时何地，不必包含争论，两者可连接，也可在空间已知时省略。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Establishing Shot？"
+        },
+        {
+          "index": 5,
+          "text": "开启场景或时间地点跳跃后重新建立时；不要作为每个反打的装饰，也不要代替需要覆盖动作的 Master。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Establishing Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Wide establishing shot of [Subject] and the location at once, time of day and spatial relations declared before coverage begins. 指定时地和空间关系，使下一镜地理相符。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Establishing Shot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Master Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Establishing Shot"
+    }
+  ]
+}

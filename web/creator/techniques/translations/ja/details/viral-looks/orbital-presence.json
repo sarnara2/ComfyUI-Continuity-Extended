@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/orbital-presence",
+  "sourceHtmlSha256": "5c5c10b5e12d4d9d8273135c078181e71cf3bb640b36e93ad7a1e17ead020048",
+  "description": "Orbital Presenceは惑星の上の真空に人物を浮かべ、遮られない硬い太陽光、空気の補助光のない深い黒、鋭い惑星の縁で人物を衛星のように見せます。俳優の背後にスタジオの地球儀を置く表現ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "畏怖、追放、神のような意識に。人物を意図的に小さく、宇宙を黒くし、惑星が下部か背景の三分の一を占めます。Earth Zoomは宇宙から近づきます。"
+        },
+        {
+          "index": 1,
+          "text": "こちらは軌道に留まります。街の場面を地球儀で代用できません。"
+        },
+        {
+          "index": 2,
+          "text": "大陸が顔へ迫る動きや、人物の周囲を大気が包む場合には不向き。ヘルメットは任意です。"
+        },
+        {
+          "index": 3,
+          "text": "HUDの文字は崩れるため入れません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "惑星の縁が読める広角、24〜35mm、固定。硬い太陽、深い黒、人物を包む大気光なし。"
+        },
+        {
+          "index": 1,
+          "text": "惑星は明瞭、人物は小さく。"
+        },
+        {
+          "index": 2,
+          "text": "例: Orbital presence of [Subject], a body hanging over a planet, scale of prayer or threat, the person as a satellite."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "真空での追放、神のような意識、世界の上の祈りに。地球のスタジオ背景や街へのズームには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Earth Zoomは軌道から顔へ迫る動き。Orbital Presenceは軌道に留まります。"
+        },
+        {
+          "index": 1,
+          "text": "Aerialには空気とカメラの下の地面があります。こちらは真空、惑星の縁、大気光に包まれない人物です。"
+        },
+        {
+          "index": 2,
+          "text": "Earth Zoom\n惑星から始めます。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial\n世界を開き、場所を人物より大きくします。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Earth Zoom"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ゼロ・グラビティ』は惑星の縁を背景に硬い太陽の下で身体を見せ、『アド・アストラ』は黒い空間で世界の上に人物を浮かべます。"
+        },
+        {
+          "index": 1,
+          "text": "意図的に身体を小さく見せる文法であり、船外活動の画面をコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "地球背景のスタジオ人物やEarth Zoomへの逸脱。大気の包み光と大きすぎる人物が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "真空、硬い太陽、小さな人物、本物らしい惑星の縁を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のOrbital Presenceとは？"
+        },
+        {
+          "index": 1,
+          "text": "惑星の上に浮かぶ身体、硬い太陽、大気の補助光のない真空で人物を衛星にする表現。ズームではなく縮尺と照明です。"
+        },
+        {
+          "index": 2,
+          "text": "Orbital PresenceとEarth Zoomの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Earth Zoomは惑星から街、顔へ迫り、Orbital Presenceは軌道に留まります。大陸がレンズへ迫るならEarth Zoomです。"
+        },
+        {
+          "index": 4,
+          "text": "Orbital Presenceを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "畏怖、追放、神のような意識に。街の場面やスタジオの地球儀には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "小さな人物、惑星の縁、硬い太陽と Orbital presence of [Subject], a body hanging over a planet, scale of prayer or threat, the person as a satellite. を指定。HUDと大気の包み光は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "軌道上の人物の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Earth Zoom"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "軌道上の人物"
+    }
+  ]
+}

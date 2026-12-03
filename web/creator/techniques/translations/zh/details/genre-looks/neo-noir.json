@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/neo-noir",
+  "sourceHtmlSha256": "18d0f22441a0bf6bdb31ba78b0891f4dbb43bfe36d9d4e5a9695941feb06ecaf",
+  "description": "Neo-Noir 保留黑色电影的硬主光与孤立调度，将银色夜景换成钠灯、霓虹及钨丝灯染色的雨水和皮肤，形成当代犯罪影像。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "城市仍是陷阱，但陷阱有了颜色；雨水承载品红与青色。"
+        },
+        {
+          "index": 1,
+          "text": "钠灯使雨衣泛黄，半张脸、湿街与被困在光池中的人物仍构成道德困境。"
+        },
+        {
+          "index": 2,
+          "text": "它不适合需要时代银盐影像、仅靠未来屏幕照光或糖果原色威胁的场景。"
+        },
+        {
+          "index": 3,
+          "text": "经典 Film Noir 没有可命名的霓虹色；Tech Noir 则将犯罪置于数字城市。"
+        },
+        {
+          "index": 4,
+          "text": "Vaporwave 虽有粉青色，却无需罪感和调查。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保留侧方 45 至 90 度硬主光，让雨中霓虹、钠灯或室内钨丝灯为湿路面提供彩色补光，保持高反差。"
+        },
+        {
+          "index": 1,
+          "text": "肤色可故意混合青色阴影与橙色高光；用 35mm 或 40mm 变形镜头，或 35mm 球面镜头，雨让夜景有体积。"
+        },
+        {
+          "index": 2,
+          "text": "固定广景、缓慢跟拍，偶尔推向面孔；明确霓虹来源及雨水。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合需要忧郁与雨的当代或彩色时代犯罪场景；没有硬主光和孤立调度的普通青橙调色不等于 Neo-Noir。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Neo-Noir 是彩色黑色电影，保留孤立结构并更换光源；Film Noir 是银色原型。"
+        },
+        {
+          "index": 1,
+          "text": "Tech Noir 加入科幻设计和屏幕光；Teal and Orange 是调色，不是类型。"
+        },
+        {
+          "index": 2,
+          "text": "Neon Practicals 是灯具；Neo-Noir 是灯具加犯罪构图。"
+        },
+        {
+          "index": 3,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n城市就是照明组。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n适度使用现代影棚色彩反差。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Film Noir"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《唐人街》以时代彩色、硬阳光与百叶室内塑造调查陷阱；《银翼杀手》让雨、烟和霓虹照亮侦探故事。"
+        },
+        {
+          "index": 1,
+          "text": "《亡命驾驶》使用粉青实用灯和固定夜景；学习语言，而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是得到黑白 Film Noir，或只有青橙调色却没有主光；夜景均匀、光色没有合理来源是信号。"
+        },
+        {
+          "index": 1,
+          "text": "指定霓虹或钠灯，保留硬光比并弄湿地面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Neo-Noir 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将黑色电影主题及调度置于彩色时代，以钠灯、霓虹和钨丝灯表现硬光、雨、孤立及犯罪。"
+        },
+        {
+          "index": 2,
+          "text": "Neo-Noir 与 Film Noir 的区别"
+        },
+        {
+          "index": 3,
+          "text": "前者以彩色实用灯隐藏信息，后者以黑白反差和钨丝遮片实现；孤立构图相同，色彩不同。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Neo-Noir？"
+        },
+        {
+          "index": 5,
+          "text": "彩色犯罪场景需要雨、霓虹和半张阴影脸时；银色 1940 年代、未来公司屏幕或粉彩怀旧可选其他风格。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Neo-Noir 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Neo-noir look on [Subject], neon practicals, rain, hard key, unfilled cheek, contemporary crime blocking. 指定青色或品红招牌，不要只调整青橙滑块。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Neo-Noir 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 4,
+      "alt": "Neo-Noir"
+    }
+  ]
+}

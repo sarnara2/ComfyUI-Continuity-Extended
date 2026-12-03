@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/screen-in-screen",
+  "sourceHtmlSha256": "f48063e6f5254058b6d1f1413a3c4bf907f09216c0bf364d76042c936eafd39e",
+  "description": "스크린 인 스크린은 모니터, 전화기, 텔레비전 또는 영화관 화면을 장면 안에 넣어 누군가 다른 사람의 영상을 보게 한다. 내부 화면의 자르기, 지연과 영상 특성까지 중첩된 시선의 일부다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "화면 속 화면은 주도권을 바꾼다. 내부 인물은 감독, 해커, 부모 또는 신처럼 다른 누군가가 이미 프레이밍했다."
+        },
+        {
+          "index": 1,
+          "text": "관찰자를 보거나 인터페이스가 바깥 화면을 차지하면 관찰자가 된다. 내부 화면이 알아볼 수 없는 빛일 뿐이라면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "글자, 얼굴이나 타이밍을 읽을 수 없다면 단순한 장식이다. 데스크톱 영화는 정확한 글자와 커서 움직임이 중요하다."
+        },
+        {
+          "index": 3,
+          "text": "두 현재 화면을 병렬로 놓는 Split Screen과 다르다."
+        },
+        {
+          "index": 4,
+          "text": "Screen-in-Screen은 권력 관계가 있는 중첩된 세계다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "실제 타임라인과 읽을 수 있는 내부 화면을 설계한다. 내부 영상을 별도 자산으로 촬영하거나 생성한 뒤 올바른 원근, 주사율과 반사를 가진 모니터에 넣는다."
+        },
+        {
+          "index": 1,
+          "text": "글자가 중요하다면 한 번의 생성으로 안정된 UI와 정확한 텍스트를 모두 기대하지 않는다. [Subject]의 모니터, 전화기나 영화관 화면이 장면 안에 있는 중첩 시선을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "보안 영상, 생방송, 노트북 검색, 영사실이나 관제실처럼 시선이 이미 매개될 때 사용한다. 관련 내용 없이 빛나는 TV를 넣지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frame은 보통 건축물의 경계이고 Screen-in-Screen은 자체 영상이 있는 디스플레이다."
+        },
+        {
+          "index": 1,
+          "text": "Split Screen은 한 화면이 다른 화면 속 장치가 아닌 여러 현재를 병렬로 놓는다. Windows는 건축물의 여러 창을 쌓는다."
+        },
+        {
+          "index": 2,
+          "text": "Voyeur는 화면을 볼 수 있지만 숨은 시선의 입장이다. 어두운 모니터에 얼굴이 비치면 Reflections와 결합할 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frame\n인물이 감시당하거나 갇히거나 그림처럼 보인다."
+        },
+        {
+          "index": 4,
+          "text": "Split Screen\n두 공간과 하나의 순간."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Truman Show는 세계를 화면으로 시청하는 제작물로 만든다. Videodrome은 화면을 통해 관찰자에게 영향을 미친다."
+        },
+        {
+          "index": 1,
+          "text": "Searching과 Unfriended는 글자와 타이밍이 중요한 인터페이스로 조사와 공포를 전개한다."
+        },
+        {
+          "index": 2,
+          "text": "Sherlock Jr.는 영사 기사가 내부 화면으로 들어간다. 모니터 벽지보다 중첩된 시선의 방식을 참고한다."
+        },
+        {
+          "index": 3,
+          "text": "Searching 2018\n화면, 통화와 디지털 활동으로 조사가 진행된다."
+        },
+        {
+          "index": 4,
+          "text": "Unfriended 2014\n컴퓨터 인터페이스와 단체 통화로 행동이 진행된다."
+        },
+        {
+          "index": 5,
+          "text": "Sherlock Jr. 1924\n영사 기사가 영화 화면 속 세계로 들어간다."
+        },
+        {
+          "index": 6,
+          "text": "The Stendhal Syndrome 1996\nAnna의 지각이 그를 그림 안으로 데려간다."
+        },
+        {
+          "index": 7,
+          "text": "Paprika 2006\n이미지와 화면이 꿈의 공간 사이 통로가 된다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "흐린 TV나 가짜 Split Screen이 될 수 있다. 읽을 수 없는 글자, 녹아내리는 UI 또는 장치 없이 병렬 배치된 두 화면인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "내부 영상을 정확한 글자가 있는 설계된 인서트로 만들고 물리적으로 가능한 모니터에 배치한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Screen-in-Screen이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "장면 안의 모니터, 전화기나 영화관 화면이 자체 영상을 보여 주는 구도입니다. 내부 자르기, 지연과 영상 특성도 표현의 일부입니다."
+        },
+        {
+          "index": 2,
+          "text": "Screen-in-Screen과 Split Screen의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Split Screen은 여러 현재를 그래픽으로 병렬 배치합니다. Screen-in-Screen은 한 화면 속 장치에 다른 영상이 들어가 매개와 권력 관계가 생깁니다."
+        },
+        {
+          "index": 4,
+          "text": "Screen-in-Screen은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "감시, 데스크톱 조사 또는 영화 속 영화처럼 시선이 방송·검색·영상으로 매개될 때 사용합니다. 내용 없는 빛나는 화면은 넣지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Screen-in-Screen을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]가 나오는 장치와 내부 내용을 지정하세요. UI 이야기는 글자를 결정적으로 제작하고 정확한 단어가 필요하다면 불안정한 전체 생성 영상에 맡기지 않습니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Screen in Screen example"
+    },
+    {
+      "index": 1,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Screen in Screen"
+    }
+  ]
+}

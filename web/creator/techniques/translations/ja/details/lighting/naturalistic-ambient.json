@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/naturalistic-ambient",
+  "sourceHtmlSha256": "6c8d2e67270163d553352cc8a34be3aa285b31368b8bf72913823697a343eede",
+  "description": "Naturalistic Ambientは室内や空から来るように見える柔らかく自然な光で被写体を包む照明です。照明を追加しても演出を感じさせず、影と方向をその空間に合うよう保ちます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "技術を感じさせない光です。台所、車、休暇用の部屋で、その空間に元からあるように見え、観客が照明を意識しなくなります。"
+        },
+        {
+          "index": 1,
+          "text": "静かなドラマでは感情を硬い一筋の光で強調しません。演劇的な影、Butterfly、コンサートの縁光が必要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "完全に包んで方向がなくなると部屋が平坦になります。自然な光でも窓側の方向は残します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実際の窓や天井灯を基準にし、同じ方向へ大きな柔らかい光源や反射光を加えます。明暗比は穏やかに保ち、4:1未満にすることも多いです。"
+        },
+        {
+          "index": 1,
+          "text": "光は柔らかく、色は窓越しの昼光や夕方の暖かいタングステンなど空間に合わせます。天井やランプから来ると考えられない髪の光や縁光を避けます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]にNaturalistic Ambient、柔らかな室内光、自然な影、窓を光源とし演劇的にしない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "照明したように見せたくない静かな現代劇や記憶に使います。図形的なノワールの影や華やかな美顔照明には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Available Lightは照明の追加を禁止しますが、この表現では追加できます。Soft Lightは使う光の質です。"
+        },
+        {
+          "index": 1,
+          "text": "Motivated Lightingは光源の理由、Naturalistic Ambientは全体の演出を感じさせない包む光です。Bounce Lightはよく使う方法です。"
+        },
+        {
+          "index": 2,
+          "text": "High-Keyは通常の生活空間より明るく均等です。"
+        },
+        {
+          "index": 3,
+          "text": "Soft Light\n美しさ、記憶、優しさを示します。"
+        },
+        {
+          "index": 4,
+          "text": "Available Light\nその時間に実際にある光を使います。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Available Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『aftersun／アフターサン』は休暇の部屋や空を自然に見せます。『マンチェスター・バイ・ザ・シー』はニューイングランドの室内と冬の昼光を自然な包む光で保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "照明を使っていても主光の位置を誇示しない表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはThree-Point Lightingや、真昼の未調整の自然光です。天井からは出ない縁光や、静かな場面に不釣り合いな硬い太陽が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "各光源を窓の方向に合わせ、穏やかな方向だけが残るまで柔らかくします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるNaturalistic Ambientとは？"
+        },
+        {
+          "index": 1,
+          "text": "普通の室内や空の光に見えるよう設計した包む光です。照明を追加しても、方向、硬さ、色を空間に合うようにします。"
+        },
+        {
+          "index": 2,
+          "text": "Naturalistic AmbientとAvailable Lightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Available Lightは現場にあるものだけを使います。Naturalistic Ambientはその見た目を模し、顔を見せるため照明を隠して加えることもあります。"
+        },
+        {
+          "index": 4,
+          "text": "Naturalistic Ambientはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "照明を感じさせたくない静かなドラマに使います。図形的な影や華やかさが目的の場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でNaturalistic Ambientを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "柔らかい室内の包む光、自然な影、窓を光源とする、と指定し、演劇的な髪の光や硬い縁光を避けます。窓の方向を明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Naturalistic Ambientの例"
+    },
+    {
+      "index": 1,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 2,
+      "alt": "Available Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Naturalistic Ambient"
+    }
+  ]
+}

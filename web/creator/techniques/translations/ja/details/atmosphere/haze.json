@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/haze",
+  "sourceHtmlSha256": "22ae88d7b89b4b88806e9e32249eed0caee91ed1b3de92afd351a44bb816d962",
+  "description": "遠距離の空気による散乱で遠い層ほど薄く、しばしば寒色寄りに見せる大気の霞です。近くの灯りを包む濃い霧ではなく、遠くの稜線で距離を示します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "城は手前の騎手より薄く、次の崖はさらに薄く見えます。"
+        },
+        {
+          "index": 1,
+          "text": "数メートルではなく数キロを見せます。被写体の足元の霧ではなく、天候が奥行きを作ります。"
+        },
+        {
+          "index": 2,
+          "text": "砂漠、都市、海など遠くまで続く景色に使います。近くの人物を消すFogや室内の光の筋Volumetric Lightとは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "Hazeは遠近による大気の効果です。手前が乳白色なら距離ではなくレンズが曇っています。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手前を比較的鮮明に保ち、遠い層ほど明るく低コントラストにし、空の色へ寄せます。"
+        },
+        {
+          "index": 1,
+          "text": "砂塵、湿度、汚染などを使うか、物理的な関係を保って色で再現します。霞の中の強い太陽は円盤状になります。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: atmospheric haze stacking distance around [Subject], aerial perspective, far planes paler, depth as weather."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "稜線、都市の輪郭、谷、広大な街に使います。廊下で怪物を隠すためには使いません。"
+        },
+        {
+          "index": 1,
+          "text": "恐怖の対象が室内にいるなら霧、煙、暗闇を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mistは人が歩く距離の局所的な水分の幕です。Fogは近くの濃い霧です。"
+        },
+        {
+          "index": 1,
+          "text": "Volumetric Lightは粒子によって見える光の筋です。Dust and Sandは風に運ばれ、手前も遮ります。"
+        },
+        {
+          "index": 2,
+          "text": "Hazeは被写体を鮮明に保ち、背景を遠ざけます。"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light\n被写体だけでなく空気を写す。"
+        },
+        {
+          "index": 4,
+          "text": "Mist\n霧より柔らかく詩的な謎。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 1,
+          "alt": "Mist"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lawrence of Arabiaは遠い砂漠を薄くし、軍勢を天候の一部のように見せます。Blade Runner 2049は橙色と薄い層を重ね都市の距離を示します。"
+        },
+        {
+          "index": 1,
+          "text": "近接画面全体を曇らせず、遠い稜線を段階的に薄くします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物の周りのFogや、すべての層を均一に低コントラストにした色処理とは異なります。顔が乳白色、遠い城が手前と同じ鮮明さなら不自然です。"
+        },
+        {
+          "index": 1,
+          "text": "手前を鮮明、遠方を薄くし、複数の距離の層を作ります。粒子は個別に見せません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のAtmospheric Hazeとは？"
+        },
+        {
+          "index": 1,
+          "text": "長距離の空気による散乱で、手前を読みやすく保ちながら遠景を薄く低コントラストにする効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Mistとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Mistは歩ける距離の局所的な水分の幕、Hazeは数キロ先までの大気遠近です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "砂漠、都市、海、谷など遠くへ続く景色に。部屋の人物を隠すためには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "被写体を鮮明に保ち、距離を薄くします。例: atmospheric haze stacking distance around [Subject], far planes paler. 稜線や街の層を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "大気の霞の例"
+    },
+    {
+      "index": 1,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 2,
+      "alt": "Mist"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Atmospheric Haze"
+    }
+  ]
+}

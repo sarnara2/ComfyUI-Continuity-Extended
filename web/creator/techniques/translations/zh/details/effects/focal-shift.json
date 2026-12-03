@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/focal-shift",
+  "sourceHtmlSha256": "ca2d7810e7e8c0f3c0c5aab1c34c689cd00081247a6670b4b05e1c58856c3dfc",
+  "description": "Focal Shift 在镜头进行中将清晰焦平面从一个主体或距离移到另一个，让注意力沿纵深移动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "前景人物主导画面，随后焦距环转动，房间中的另一张脸接过注意力，无需切镜。"
+        },
+        {
+          "index": 1,
+          "text": "模糊本身成为叙事；适合空间不变但重要人物改变。"
+        },
+        {
+          "index": 2,
+          "text": "两个平面必须同时清晰或只需静态浅景深肖像时不适合；两端都不清晰是失焦而非转焦。"
+        },
+        {
+          "index": 3,
+          "text": "那意味着失去了焦点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "标记两个距离，保持足够浅的景深使一次只有一个平面清晰，常用 50 至 85mm、约 T2。"
+        },
+        {
+          "index": 1,
+          "text": "使用跟焦器或电机从 A 移到 B；摄影机通常固定或缓慢移动，让转焦成为唯一事件。"
+        },
+        {
+          "index": 2,
+          "text": "镜片移动可能产生轻微呼吸效应。提示词：focal shift, the plane of sharpness traveling from one fact to another."
+        },
+        {
+          "index": 3,
+          "text": "视频可从前景物件转焦至主体或反向。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合前景杯子、枪或听者把画面交给需要回答的人；只有一张脸、没有第二平面时不应作为装饰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rack Focus 是标准双标记转焦，常约两秒且构图保持；Focal Shift 将移动的焦平面作为事件，可慢速、快速或多次转焦。"
+        },
+        {
+          "index": 1,
+          "text": "Shallow Focus 是一个平面已经清晰的状态；Shift 是状态之间的移动。"
+        },
+        {
+          "index": 2,
+          "text": "Rack Focus\n不切镜改变谁主导画面。"
+        },
+        {
+          "index": 3,
+          "text": "Shallow Focus\n其他部分不受关注。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rack Focus"
+        },
+        {
+          "index": 2,
+          "alt": "Shallow Focus"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《毕业生》通过选择性焦点组织本杰明与周围人物的注意力；《血色将至》在室内不切镜地改变谁在房间中清晰。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是切镜或转焦时细节变形：两个平面同时清晰，或脸随焦点移动而扭曲。"
+        },
+        {
+          "index": 1,
+          "text": "设置两个距离、浅景深和干净移动的焦平面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Focal Shift 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "镜头进行中将清晰平面从一个主体或距离移向另一个，无切镜改变注意力。"
+        },
+        {
+          "index": 2,
+          "text": "Focal Shift 与 Rack Focus 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Rack Focus 是标准双标记转焦；Focal Shift 更强调焦平面移动的事件，可慢速、快速或多次进行。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Focal Shift？"
+        },
+        {
+          "index": 5,
+          "text": "同一镜头中前景信息将注意力交给脸部或反向时；需要两平面同时清晰或没有第二主体时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Focal Shift 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定两个平面，说明清晰平面移动而摄影机机身不动；视频可从前景物体转至主体或反向。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Focal Shift 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Rack Focus"
+    },
+    {
+      "index": 5,
+      "alt": "Shallow Focus"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Focal Shift"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/worms-eye",
+  "sourceHtmlSha256": "baea5f0386e2dea0289406fd86a88368b862defe9216737fcf8d62b204219a26",
+  "description": "Worm's-Eye Viewは地面か被写体より下から鋭く見上げ、垂直線を内側へ収束させる極端なローアングルです。被写体は塔になり、カメラはほこりのように小さくなります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "少し背を高く見せる肖像ではありません。レンズは床面かその下にあり、ほぼ真上を向きます。鼻の穴、軒、船底、空全体のようになった天井が見えます。"
+        },
+        {
+          "index": 1,
+          "text": "驚きと恐怖は同じ幾何学を共有します。規模が観客の上へ伸びるしかないためです。話せる顔が必要ならLow Angleを使います。"
+        },
+        {
+          "index": 2,
+          "text": "土、ブーツ、引きずる裾が主役で、身体の上より地面に沿って見るならGround Level。Worm's-Eyeは天頂の消失点です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズを床、穴、地面の高さに置き、しばしば60度以上上へ向け、建築が画面上の一点へ収束するまで見上げます。"
+        },
+        {
+          "index": 1,
+          "text": "超広角は収束を強めます。頭一つ、足二本という自然な身体を保ち、前景に土、縁石、格子を入れても構いません。"
+        },
+        {
+          "index": 2,
+          "text": "例: worm's-eye from ground level looking straight up, extreme low, verticals collapsing inward."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "宇宙船の船底、裁判所、巨人など被写体が観客を圧倒する場面に。例えば船や塔の壁を真下から見上げ、人物を建築のようにします。"
+        },
+        {
+          "index": 1,
+          "text": "単純な二人の力関係にはLow Angleを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low Angleは目の下から見上げつつ肖像として成立します。Ground Levelは床の高さで、真上ではなくブーツに沿って見ることもできます。"
+        },
+        {
+          "index": 1,
+          "text": "Trunk Shotは縁のある容器の中から見上げます。High AngleとBird's-Eye Viewは反対の見下ろしです。"
+        },
+        {
+          "index": 2,
+          "text": "Low Angle\n力、記念碑性、威圧。"
+        },
+        {
+          "index": 3,
+          "text": "Ground Level\n土の高さから始めます。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Ground Level"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『市民ケーン』は一部の室内で通常のLow Angleを超えて穴から見上げ、天井が人物を圧迫します。『メッセージ』は草地から船体を見上げる人々を小さく見せます。"
+        },
+        {
+          "index": 1,
+          "text": "極端な見上げと垂直線の収束を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low Angleとの混同。ベルトの高さから顔が読め、少しの天井があり、収束がないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "地面から真上を向け、垂直線を内側へ収束させます。街路に沿うGround Levelではブーツの列と地平が見えます。"
+        },
+        {
+          "index": 2,
+          "text": "Worm's-Eyeには地平がほとんどなく天頂があります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のWorm's-Eye Viewとは？"
+        },
+        {
+          "index": 1,
+          "text": "地面か被写体より下から鋭く見上げる視点。垂直線が内側へ収束し、人物や建物がレンズの上の塔になります。"
+        },
+        {
+          "index": 2,
+          "text": "Worm's-Eye ViewとLow Angleの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Low Angleは目の下からの適度な見上げ。Worm's-Eyeは床や穴からほぼ真上を見て地平がほぼ消え、規模が脅威や驚きになります。"
+        },
+        {
+          "index": 4,
+          "text": "Worm's-Eye Viewを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "被写体を塔に、観客をほこりのように見せる場面に。普通の会話での力関係にはLow Angleを使います。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Worm's-eye view from ground level looking straight up at [Subject], extreme low, verticals collapsing inward. と指定。腰の高さではなく床か穴にレンズを置きます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "虫の目の視点の例"
+    },
+    {
+      "index": 1,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 3,
+      "alt": "Ground Level"
+    },
+    {
+      "index": 4,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 5,
+      "alt": "虫の目の視点"
+    }
+  ]
+}

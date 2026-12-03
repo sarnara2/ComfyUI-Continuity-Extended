@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/birds-eye",
+  "sourceHtmlSha256": "d02e49094dda4a86c5c3d6a954c9ff896c8c705d2d4edd4db52e09412e90b565",
+  "description": "버즈 아이 뷰는 매우 높은 곳에서 가파르게 또는 수직으로 내려다보아 사람과 가구가 지도처럼 보이게 한다. 단순한 거리보다 높은 고도가 핵심이며 삶이 위에서 보는 보드게임이나 의식처럼 읽힌다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "높은 곳에서 몸은 작은 말처럼 보인다. 사람의 동선과 집단, 안뜰이나 테이블의 형태가 중심이 된다."
+        },
+        {
+          "index": 1,
+          "text": "싸움, 저녁 식사 또는 거리를 당사자가 볼 수 없는 패턴으로 바꾼다. 바닥이 화면을 채울 만큼 높지만 가까운 Overhead Top-Down과 달리 높은 곳에서 내려다보는 깊이감이 남는다."
+        },
+        {
+          "index": 2,
+          "text": "얼굴, 대사 또는 방 안에서 인물이 작다는 정도만 보여 주려면 적합하지 않다. 마지막 목적에는 발코니의 High Angle이 충분할 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "카메라가 날아다니며 둘러본다면 정적인 시점을 벗어난 드론 이동이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라를 동작보다 훨씬 높은 천장 구석, 크레인, 옥상 또는 높은 그리드에 두고 약 70~90도로 가파르게 아래로 기울인다."
+        },
+        {
+          "index": 1,
+          "text": "몸이 단축되어 머리와 어깨가 원반처럼 보인다. 앉은 사람들의 화면에 팔이나 다리가 불필요하게 늘어나지 않도록 한다."
+        },
+        {
+          "index": 2,
+          "text": "위에서 비추는 빛은 평평하게 만들며 사선의 주광은 바닥에 그림자를 그린다. 높은 곳에서 수직으로 내려다보며 바닥이 지도처럼 보이고 추가 팔다리는 없다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "삶을 보드게임이나 의식처럼 보여 줄 때 사용한다. 예를 들어 천장에서 앉은 사람과 테이블을 바라보아 접시와 손이 이야기를 이끈다."
+        },
+        {
+          "index": 1,
+          "text": "인물이 중심인 순간을 관광 비행처럼 촬영하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "High Angle은 비스듬히 내려다보므로 얼굴이 얼굴로 남는다. Overhead Top-Down은 대개 더 가까운 90도 수직 구도로 탁자나 방의 평면을 도식처럼 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "Crane Over는 버즈 아이에 도착할 수 있는 이동 경로다. Aerial과 FPV Drone은 비행이 추가되지만 버즈 아이는 고정된 하향 시점일 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "Overhead Top-Down\n테이블, 범죄 현장 또는 춤의 대형을 보여 준다."
+        },
+        {
+          "index": 3,
+          "text": "High Angle\n취약함, 감시 또는 방의 배치를 보여 준다."
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n기본적인 수평 시선이다. 의도가 없으면 위나 아래로 기울이지 않는다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Overhead Top-Down"
+        },
+        {
+          "index": 2,
+          "alt": "High Angle"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Grand Budapest Hotel은 가파른 하향 시점으로 호텔, 책상과 의식을 설계된 도식처럼 보여 준다. Requiem for a Dream은 아파트와 몸을 습관의 패턴처럼 내려다본다."
+        },
+        {
+          "index": 1,
+          "text": "특정 로비를 복사하기보다 고도와 지도 같은 구도를 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "약한 High Angle이나 가까운 Overhead Top-Down으로 잘못 표현될 수 있다. 낮은 발판에서 찍은 일반 인물상이나 높이감 없이 책상만 가득한 화면인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "높은 곳에서 가파르게 내려다보고 신체는 단축되며 바닥은 지형처럼 보이게 한다. 앉은 집단의 여분 팔은 제외한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Bird's-Eye View란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "매우 높은 곳에서 가파르게 또는 수직으로 내려다보는 시점입니다. 사람과 가구가 지도처럼 보이며 고도가 시점의 핵심입니다."
+        },
+        {
+          "index": 2,
+          "text": "Bird's-Eye View와 Overhead의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Bird's-Eye는 높은 고도와 장소의 지도 같은 모습을 뜻합니다. Overhead Top-Down은 90도 수직 구도이며 테이블이나 춤 대형처럼 더 가까운 경우가 많습니다."
+        },
+        {
+          "index": 4,
+          "text": "Bird's-Eye View는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "얼굴보다 집단의 배치, 의식 또는 동선을 강조할 때 사용합니다. 대화나 탁자 위 제품을 보여 주는 데는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Bird's-Eye View를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "높은 곳에서 [Subject]를 수직으로 내려다보고 바닥은 지도처럼, 몸은 단축되며 추가 팔다리는 없다고 지정하세요. High Angle 인물상과 가까운 책상 플랫레이는 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Bird's-Eye View 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Overhead Top-Down"
+    },
+    {
+      "index": 5,
+      "alt": "High Angle"
+    },
+    {
+      "index": 7,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 8,
+      "alt": "Bird's-Eye View"
+    }
+  ]
+}

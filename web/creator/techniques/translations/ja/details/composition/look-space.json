@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/look-space",
+  "sourceHtmlSha256": "7b5c63ba508c016a0d809a609086cde1c7c9f9f12cbf68026e65faa62656a89d",
+  "description": "Look Spaceは人物の視線の前にある空間で、重要な対象が画面外にある場合によく使います。編集では視線と見られる対象の画をつなげることもできます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔と空いた空間だけで一つの場面になります。入ってくる人物、絵画、中庭の窓など対象を待たせます。"
+        },
+        {
+          "index": 1,
+          "text": "余白を占めるのは人物ではなく、まだ見えないものです。"
+        },
+        {
+          "index": 2,
+          "text": "視線がない場合には向きません。レンズを見つめる顔の横の空間はLook Spaceではなく余った余白です。"
+        },
+        {
+          "index": 3,
+          "text": "対象を画面内に見せる必要があるなら実際に置き、空間を謎として扱いません。"
+        },
+        {
+          "index": 4,
+          "text": "Look Spaceは構図で、POVへのカットがそれを完成させます。"
+        },
+        {
+          "index": 5,
+          "text": "対象を最後まで見せず視線だけを保つこともできます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Short Sidingを意図しない限り、頭の後ろより視線方向に広く空間を置きます。次のショットで対象を見せるなら視線の高さと方向を合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "横顔や斜め向きでは視線が占める空間が分かりやすくなります。視線の競合が目的でなければ、その領域に他の顔を置きません。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]に広いLook Space、画面外への視線が空間を占め、見えないものへの緊張を作る。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "観察者、画家、狙撃手、扉の恋人など、重要な対象が画面外にある、または入ってくるときに使います。カメラを見るインタビューの横に余った空間をLook Spaceと呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lead Roomは歩行など動く方向の余白を含みます。Look Spaceは特に画面外の対象へ向かう視線の領域です。"
+        },
+        {
+          "index": 1,
+          "text": "Point of Viewは見ているものの画で、Look Spaceは見ている人物の画です。"
+        },
+        {
+          "index": 2,
+          "text": "Short Sidingはこの空間を奪います。Reaction Shotは顔自体が重要なら余白がほとんどなくても成立します。"
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frameは窓の中に視線の対象を置けます。"
+        },
+        {
+          "index": 4,
+          "text": "Lead Room\n立っていても進行方向を感じさせます。"
+        },
+        {
+          "index": 5,
+          "text": "Point of View\n観客を人物の視点に置きます。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Lead Room"
+        },
+        {
+          "index": 1,
+          "alt": "Point of View"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『裏窓』はジェフの視線の後に中庭の出来事を見せます。『燃ゆる女の肖像』は画家とモデルの間の空間を使い、見ること自体を主題にします。"
+        },
+        {
+          "index": 1,
+          "text": "『スタンダール・シンドローム』はアンナの視線と美術館の絵をつなぎます。観光地の画をコピーせず視線の文法を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "Rear Window 1954\nジェフの視線の後に中庭の出来事が示されます。"
+        },
+        {
+          "index": 3,
+          "text": "The Stendhal Syndrome 1996\nアンナの視線が美術館の絵につながります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは余った壁や不一致な視線のカットです。空間が顔の反対側にある、または次のショットが視線の幾何学上届かない場所にあることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "余白を視線の方向に置き、対象の画へつなぐ場合は高さと角度を合わせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるLook Spaceとは？"
+        },
+        {
+          "index": 1,
+          "text": "通常は目の前にある、視線が占める画面の領域です。対象が画面外なら空間が緊張になり、編集で見られるものの画につなげられます。"
+        },
+        {
+          "index": 2,
+          "text": "Look SpaceとLead Roomの違い"
+        },
+        {
+          "index": 3,
+          "text": "Lead Roomは動く方向の余白で、静止した視線にも使います。Look Spaceは見える、または隠された対象との視線の関係に着目します。走者にはLead Room、中庭を見る人にはLook Spaceが必要です。"
+        },
+        {
+          "index": 4,
+          "text": "Look Spaceはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "重要なものが画面外やこれから入ってくる場所にあり、現在は見る顔を見せるときです。インタビューの余った余白とは区別します。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でLook Spaceを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "目の方向を決め、向いている側を空けます。例：[Subject]に広いLook Space、画面外への視線が空間を占め、見えないものへの緊張を作る。対象が画面外と明記し、動画では別のPOVショットも使えます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Look Spaceの例"
+    },
+    {
+      "index": 1,
+      "alt": "Lead Room"
+    },
+    {
+      "index": 2,
+      "alt": "Point of View"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Look Space"
+    }
+  ]
+}

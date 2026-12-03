@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/smoke",
+  "sourceHtmlSha256": "ce151514fc5d1667044b2b7a9fc3c7740837aea952515edaa579f0e7c19b30ef",
+  "description": "Smoke 是有源头和方向的燃烧颗粒，密度足以让光照出房间空气的体积。与天气雾不同，它来自烟囱、香烟、轮胎或战场，可用逆光刻出光束与旋涡。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "实景灯在灰色空气中形成楔形光，一口香烟写出细带。"
+        },
+        {
+          "index": 1,
+          "text": "拍摄房间的空气：墙壁一直存在，现在空气也有形。"
+        },
+        {
+          "index": 2,
+          "text": "适合室内可见体积、战场、烟囱或俱乐部等有源头的场景；没有火源的天气薄幕应选 Fog 或 Mist。"
+        },
+        {
+          "index": 3,
+          "text": "井盖因热水遇冷而升起的白雾是 Steam。没有主光或逆光，烟只能被闻到。"
+        },
+        {
+          "index": 4,
+          "text": "从正面填满未照亮的烟会让面孔变脏。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择源头和颗粒，如香烟、香、油或战场烟罐；控制气流使烟带有方向。"
+        },
+        {
+          "index": 1,
+          "text": "从侧面或后方照明以呈现体积；需要光束时用硬光（Volumetric Light），并保留通往面孔的干净视线。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：smoke around [Subject], cigarette, chimney, or battle, shafts of light catching it, volume in the room."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合公寓、寺庙、机房或事件之后；不要在阳光厨房默认加一层“气氛”。"
+        },
+        {
+          "index": 1,
+          "text": "封闭客厅的静止场景可能只需光束中的 Dust Motes。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "远处 Atmospheric Haze 是大气透视；舞台烟雾机产生的薄霾类似烟，但不一定有叙事源头，仍需照出体积。"
+        },
+        {
+          "index": 1,
+          "text": "Fog 是潮湿天气；Steam 是由热量产生、白色上升并凝结的水汽。"
+        },
+        {
+          "index": 2,
+          "text": "Dust Motes 是光束中独立颗粒，不是烟带。"
+        },
+        {
+          "index": 3,
+          "text": "Atmospheric Haze\n展示公里级距离。"
+        },
+        {
+          "index": 4,
+          "text": "Volumetric Light\n不仅拍主体，也要拍空气。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 1,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《花样年华》让香烟烟带占据狭小房间；《银翼杀手》填充室内空气，让光束与实景灯有所照射。"
+        },
+        {
+          "index": 1,
+          "text": "《现代启示录》让战场和丛林空气呈现体积；给烟源头与光，不要只加一层灰色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是没有源头的 Fog，或未照亮的填充烟弄脏皮肤：没有烟囱或香烟，灯没有光束，主光浑浊。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：可见源头、侧光或逆光，以及通往眼睛的清晰视线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Smoke 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "来自源头的空气中燃烧颗粒，密度足够让光在房间空气中形成体积；它有方向、旋涡和存在原因。"
+        },
+        {
+          "index": 2,
+          "text": "Smoke 与 Atmospheric Haze 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Haze 在数公里范围让远处层次变浅；Smoke 占据房间或战场，需要源头和塑形光。一个表现距离，一个表现可穿过的体积。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Smoke？"
+        },
+        {
+          "index": 5,
+          "text": "用于拍摄房间空气、烟囱、香烟或战场；不要当作天气，也不要用未照亮颗粒填满面孔。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Smoke 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定源头和光线。例如：smoke around [Subject], cigarette, chimney, or battle, shafts of light catching it. 要求面孔可辨和体积可见，不只是灰色调色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Smoke 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 2,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Smoke"
+    }
+  ]
+}

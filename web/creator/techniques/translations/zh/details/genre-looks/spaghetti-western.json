@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/spaghetti-western",
+  "sourceHtmlSha256": "3842477b63bba7da28e66d5f2e176bc12189b1ae722572967d3854609a9500f2",
+  "description": "Spaghetti Western 以 Techniscope 2.35 重塑西部：尘土赭色景观、硬太阳主光，以及 24mm 广场广景切到长焦眼睛极特写，拔枪前的停留承载道德暧昧。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "神话由泥土、汗和拒绝遮阴的地平线组成，太阳是武器。"
+        },
+        {
+          "index": 1,
+          "text": "Cowboy Shot 展示枪套，眼睛的 Extreme Close-Up 展示决定。"
+        },
+        {
+          "index": 2,
+          "text": "土地广阔，灵魂只有几毫米虹膜。"
+        },
+        {
+          "index": 3,
+          "text": "干净影棚西部或有雾的武侠不适合；美国传统西部常补亮面部并保持天空温和。"
+        },
+        {
+          "index": 4,
+          "text": "Wuxia 用丝绸、雾和吊威亚，不用赭色正午硬光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用 35mm 球面镜头组合：24mm 或 28mm 拍城镇山脊，75mm 至 135mm 或更长拍眼睛。"
+        },
+        {
+          "index": 1,
+          "text": "硬太阳作主光，极少或不补光，灰尘柔化；色彩为焦褐、漂白天空和干燥高光。"
+        },
+        {
+          "index": 2,
+          "text": "枪支使用髋部高度的牛仔景别，再歌剧式停留面部；提示 Techniscope 颗粒、赭色尘土和眼睛特写。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "对峙需要泥土、硬太阳和从风景切至虹膜时使用；精致日落骑行或武侠雾景不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Spaghetti Western 结合硬阳光、赭色、Techniscope 与眼部极特写；Cowboy Shot 只指大腿中部景别。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Up 只指眼睛景别；Hard Light 只指光质。"
+        },
+        {
+          "index": 2,
+          "text": "这些工具共同构成尘土和道德暧昧西部；Wuxia 也是景观神话，但天气相反。"
+        },
+        {
+          "index": 3,
+          "text": "Cowboy Shot\n不拍全身也能展示手、武器或姿态。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        },
+        {
+          "index": 5,
+          "text": "Hard Light\n粗粝、正午阳光或审讯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cowboy Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 3,
+          "alt": "Hard Light"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《黄金三镖客》将广场广景与眼部特写对照；《西部往事》以歌剧式停留让人物面孔成为风景。"
+        },
+        {
+          "index": 1,
+          "text": "学习语言，而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是精致冒险西部或 Wuxia：轮廓光马匹、温和天空或竹林雾；补亮的脸、青橙调色及无眼部极特写是信号。"
+        },
+        {
+          "index": 1,
+          "text": "去掉补光、漂白天空、加入尘土，从广场广景跳切至眼睛。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Spaghetti Western 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "意大利和西班牙塑造的西部风格：Techniscope 广景、硬太阳、赭色尘土、牛仔枪套景别和长焦眼睛，节奏歌剧化而道德暧昧。"
+        },
+        {
+          "index": 2,
+          "text": "Spaghetti Western 与 Wuxia 的区别"
+        },
+        {
+          "index": 3,
+          "text": "两者都将风景神话化；前者干燥、硬光、赭色及眼睛特写，后者使用雾、丝绸与威亚路径。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Spaghetti Western？"
+        },
+        {
+          "index": 5,
+          "text": "对峙或山脊登场需要尘土和无补光太阳时；武侠雾、干净大片或霓虹犯罪不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Spaghetti Western 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Spaghetti-western frame of [Subject], Techniscope grit, dusty ochre, hard sun, no fill, extreme close-up of eyes, cowboy-shot holster. 不要干净日落海报。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Spaghetti Western 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Cowboy Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 4,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 5,
+      "alt": "Spaghetti Western"
+    }
+  ]
+}

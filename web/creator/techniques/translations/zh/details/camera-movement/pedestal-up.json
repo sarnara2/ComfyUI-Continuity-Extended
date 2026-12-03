@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/pedestal-up",
+  "sourceHtmlSha256": "7f2adc2503b6580a9e7df2ef581cbe56307beecb813f4f0e2646fd98fd653110",
+  "description": "Pedestal Up 垂直升高整个摄影机而不改变俯仰；镜头沿立柱上升、视线提高，建筑因视差向下滑。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "高度改变却没有摇臂弧线的戏剧性：仍看向同一方向，只是机位更高，地位和地平线关系随之改变。"
+        },
+        {
+          "index": 1,
+          "text": "这种正式升高适合保持建筑空间准确；需要越过人群或上升同时后退时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "Pedestal 是直线，Crane 是弧线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用摄影棚升降支撑、立柱或虚拟 Y 轴平移，锁定俯仰，通常也锁定水平转向。"
+        },
+        {
+          "index": 1,
+          "text": "镜头节点升高产生垂直视差，近物比远处天际线下降更快。提示词：pedestal up, camera rising vertically on a column with no tilt change, eyeline climbing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合不带摇臂弧线地改变高度，例如从桌面升至站立讲话者，始终看向同一方向。"
+        },
+        {
+          "index": 1,
+          "text": "不要加入 Tilt Up 后仍称为 Pedestal。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Up 沿弧线移动，常同时后退；Tilt Up 只在固定高度旋转。"
+        },
+        {
+          "index": 1,
+          "text": "Jib 是短旋转臂，路径为弧线；Pedestal Down 是立柱上的反向运动。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Up\n结束场景或揭示城市。"
+        },
+        {
+          "index": 3,
+          "text": "Pedestal Down\n从高处回到人物高度。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Up"
+        },
+        {
+          "index": 2,
+          "alt": "Pedestal Down"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《2001太空漫游》将垂直机位作为飞船几何的一部分；摄影棚多机位戏剧常用立柱升降。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴锁定俯仰的高度语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Tilt Up 或 Crane Up：水平线俯仰或后退揭示城市。"
+        },
+        {
+          "index": 1,
+          "text": "沿 Y 轴直线上升，锁定俯仰，不走弧线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Pedestal Up 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "整个摄影机垂直上升且俯仰不变，从更高位置朝同一方向观看。"
+        },
+        {
+          "index": 2,
+          "text": "Pedestal Up 与 Crane Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crane 沿摇臂弧线上升并常后退；Pedestal 只改变高度，俯仰不变。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Pedestal Up？"
+        },
+        {
+          "index": 5,
+          "text": "建筑或摄影棚调度需要干净高度变化与稳定水平线时；需要向外摇臂揭示天际线时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Pedestal Up 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 camera rises straight up on a pedestal, no tilt change, no crane arc，并指定起始及结束高度。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Pedestal Up 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Up"
+    },
+    {
+      "index": 5,
+      "alt": "Pedestal Down"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Pedestal Up"
+    }
+  ]
+}

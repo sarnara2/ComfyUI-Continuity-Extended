@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/three-quarter",
+  "sourceHtmlSha256": "6f66735ae466c69cdf72efb0f784db8fed31a815a4fb535b81c368fa82e47cfe",
+  "description": "Three-Quarter Angle 使面部相对摄影机转约 45 度，两只眼睛仍可见，远侧脸颊后退；这是兼具立体感与叙事连接的常用肖像角度。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "大多数说话面孔的覆盖使用这一角度：双眼、鼻梁和后退的脸颊提供可照明的体积，也能读出倾听。"
+        },
+        {
+          "index": 1,
+          "text": "它既塑造头部，也能沿自然视线连接画外伙伴；需要硬币般侧面时用 Profile，向镜头忏悔时用 Fourth Wall。"
+        },
+        {
+          "index": 2,
+          "text": "它不是摄影机高度：可以结合 Eye Level、Low Angle 或 High Angle；名称指水平转向而非俯仰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机相对鼻子约 30 至 50 度，保留两只虹膜，远耳最多只隐藏一小部分。"
+        },
+        {
+          "index": 1,
+          "text": "50mm 至 85mm 可避免拉伸近眼；主光可从远侧或近侧塑造窄光或宽光，角度使面部平面显现。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：three-quarter angle, face turned about 45 degrees, both eyes, classic portrait dimensionality."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "面孔需要体积且仍属于场景时，可作为默认叙事肖像；例如餐馆单人镜头，身体转 45 度，视线看向左侧伙伴，双眼清晰。"
+        },
+        {
+          "index": 1,
+          "text": "刻意隐藏面部时转为 Profile。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Profile 约 90 度，只见一耳且远眼消失；Eye Level 指摄影机高度，Three-Quarter 指头部转向。"
+        },
+        {
+          "index": 1,
+          "text": "Over-the-Shoulder 常以近肩框住远处四分之三脸；正面直视镜头是 Fourth Wall 或 Interview 视线。"
+        },
+        {
+          "index": 2,
+          "text": "Profile\n雕像、秘密或鼻子成为建筑。"
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n脆弱、监视或房间地图。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Profile"
+        },
+        {
+          "index": 1,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 2,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《盗火线》餐馆会面以四分之三角度保留双方完整头部和清晰画面方向；经典影棚肖像也用相同转向塑造脸颊。"
+        },
+        {
+          "index": 1,
+          "text": "借用水平转向和双眼，而非复制卡座。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是过度转动变成 Profile，或太正面像证件照；远眼消失或双耳同样可见是信号。"
+        },
+        {
+          "index": 1,
+          "text": "改为约 45 度、双虹膜可见、一耳为主；另一个错误是把 Low Angle 称为 Three-Quarter。"
+        },
+        {
+          "index": 2,
+          "text": "俯仰不同于水平转向，两者应分别说明。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Three-Quarter Angle 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "面部相对摄影机转约 45 度，双眼可见、远侧脸颊后退，是常用叙事肖像角度。"
+        },
+        {
+          "index": 2,
+          "text": "Three-Quarter 与 Profile 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Three-Quarter 保留双眼；Profile 是约 90 度侧面，一只耳朵、鼻子成线、远眼隐藏。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Three-Quarter？"
+        },
+        {
+          "index": 5,
+          "text": "多数需要与画外伙伴连接的说话肖像；要隐藏则用 Profile，要承认观众则看镜头。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Three-Quarter 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Three-quarter angle on [Subject], face turned about 45 degrees, both eyes visible, far cheek receding. 另行指定摄影机高度，不要正侧面或直视镜头。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Three-Quarter Angle 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Profile"
+    },
+    {
+      "index": 2,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 3,
+      "alt": "High Angle"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Quarter Angle"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/motivated-lighting",
+  "sourceHtmlSha256": "43aa6cc66058202dcc0d3952c1b27c363ef97568f36bf09e42335ac1bc620478",
+  "description": "Motivated Lighting 让设计光线看似来自故事中可见或合理存在的窗、灯、招牌或天空；允许隐藏灯，但方向、硬度和颜色必须匹配。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "房间像世界而非影棚：酒店壁灯、厨房窗、钠灯街道或阴天可解释主光，即使窗外柔光布承担实际工作。"
+        },
+        {
+          "index": 1,
+          "text": "保留控制，隐藏舞台感；明确戏剧化的追光或房间无法解释的美颜蝴蝶光不适合。"
+        },
+        {
+          "index": 2,
+          "text": "Motivated 不等于只用已有光，那是 Available Light。"
+        },
+        {
+          "index": 3,
+          "text": "也不等于必须看到灯泡，那是 Practical。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先选故事光源，让摄影机所见方向与窗户或灯具一致。"
+        },
+        {
+          "index": 1,
+          "text": "匹配硬度：远太阳保持硬，薄帘成为大柔主光，裸灯泡保持小；匹配颜色：钨丝实景灯约 2800 至 3200K，日光窗接近 5600K，钠灯与霓虹依其本色。"
+        },
+        {
+          "index": 2,
+          "text": "沿同一轴线隐藏额外灯，并遮光以匹配照射范围。提示词：Motivated lighting on [Subject], every source justified by a window, lamp, or sign that could exist in the room."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合有控制的真实感，如酒店走廊、下午四点厨房或应显得被街灯照亮的夜间汽车；不要借此保留空间中没有来源的正面美颜光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Practical Lighting 是画中可见灯具；Motivated 可隐藏灯来增强或替代它。Available Light 不加设备。"
+        },
+        {
+          "index": 1,
+          "text": "Naturalistic Ambient 是隐藏制作痕迹的整体包裹光；Bounce 可用于模拟故事中已有的墙或天花板。"
+        },
+        {
+          "index": 2,
+          "text": "Rembrandt 和 Window Light 是常被选用的图案或来源，不是同义词。"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\n让布景照亮面孔。"
+        },
+        {
+          "index": 4,
+          "text": "Available Light\n接受现有时刻。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Available Light"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《闪灵》让灯和酒店灯具解释室内光线方向；《人类之子》以窗户、灯具和天空维持真实世界逻辑。"
+        },
+        {
+          "index": 1,
+          "text": "《银翼杀手 2049》和《花样年华》的房间让主光看似来自可见招牌、百叶窗和灯，即使有电影灯辅助。"
+        },
+        {
+          "index": 2,
+          "text": "Blazing Saddles 1974\n看似传统的配乐被揭示为沙漠中的乐队。"
+        },
+        {
+          "index": 3,
+          "text": "Birdman 2014\n可见打击乐表演改变鼓声配乐的来源理解。"
+        },
+        {
+          "index": 4,
+          "text": "Yi Yi 2000\n画面最终揭示先前钢琴声的来源。"
+        },
+        {
+          "index": 5,
+          "text": "The Shining 1980\n灯和酒店灯具解释大量室内光线。"
+        },
+        {
+          "index": 6,
+          "text": "Children of Men 2006\n窗、灯具和现有光维持真实世界感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 1,
+          "alt": "Children of Men 2006"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是没有依据的影棚三点布光，或描述电影灯却声称 Available Light；迹象是主光来自没有窗或灯具的墙。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：指定故事光源，让隐藏灯与其对齐。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Motivated Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "设计成看似来自合理故事光源的照明；可加灯，但必须匹配来源的方向、硬度和颜色。"
+        },
+        {
+          "index": 2,
+          "text": "Motivated Lighting 与 Practical Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Practical 是布景中可见灯具；Motivated 是来源逻辑，隐藏灯可模拟或增强画中灯或未入镜的窗。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Motivated Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "需要有控制但像真实房间的场景时使用；明确戏剧追光或房间无法解释的美颜布光不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Motivated Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定每个光源依据的窗、灯或招牌，使方向、硬度和颜色匹配，不要无依据的电影灯。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Motivated Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Available Light"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 6,
+      "alt": "Children of Men 2006"
+    },
+    {
+      "index": 7,
+      "alt": "Motivated Lighting"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/dolly-out",
+  "sourceHtmlSha256": "758eb0f870e1833c7959de54698ccf505fe084f22464bb58082b82f68c2bbffe",
+  "description": "Dolly Out 将整个摄影机沿轮式支撑或轨道后退；机位真实远离，画面因视差而展开，人物在建筑中显得越来越小。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先理解人物表情，再发现赋予其意义的社会处境或危险；摄影机后退，让人物真实地留在房间中。"
+        },
+        {
+          "index": 1,
+          "text": "只需抽离、平面的画面变宽时不适合；记忆中的后拉可能实际上是变焦，命名器材前先检查透视。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先构图近景与远景两个端点；后退时按预定顺序展现周围元素。"
+        },
+        {
+          "index": 1,
+          "text": "固定焦距，让大小变化来自距离；前景应从画面边缘进入。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：physical dolly out on track, true parallax, subject shrinking inside architecture, no zoom-out."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合留下人物或表现其在环境中的渺小。例如从坦白的近景后退，直到办公室吞没人。"
+        },
+        {
+          "index": 1,
+          "text": "不要把所有著名的后拉都称为 Dolly。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pull Out 泛指后退，可由虚拟摄影、稳定器或摇臂实现；Dolly Out 指人物高度上的轮式后退。Slow Zoom Out 则不移动机位。"
+        },
+        {
+          "index": 1,
+          "text": "Aerial Pullback 离开地面，从高处将场景交给地理空间。"
+        },
+        {
+          "index": 2,
+          "text": "Pull Out\n展现情绪周围的容器。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback\n结束章节，让地理空间占据主导。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pull Out"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《发条橙》从亚历克斯后退，露出牛奶酒吧；《教父》开场从博纳瑟拉后退，揭示办公室会面。"
+        },
+        {
+          "index": 1,
+          "text": "《楚门的世界》利用后退揭示生活的容器；将镜头归为轨道拍摄前应确认视差。"
+        },
+        {
+          "index": 2,
+          "text": "《发条橙》（1971）\n开场从亚历克斯后退并展现牛奶酒吧。"
+        },
+        {
+          "index": 3,
+          "text": "《教父》（1972）\n开场从博纳瑟拉后退，揭示办公室会面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "A Clockwork Orange 1971"
+        },
+        {
+          "index": 1,
+          "alt": "The Godfather 1972"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Slow Zoom Out：画面平面式扩大，家具没有新的遮挡关系。"
+        },
+        {
+          "index": 1,
+          "text": "让摄影机实体后退，保持焦距，并让前景物体依次从边缘进入。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dolly Out 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机沿轮式支架或轨道实体后退，以变化的透视和视差展开主体周围空间。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Out 与 Slow Zoom Out 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "慢变焦停在原位，只改变焦距；Dolly Out 使摄影机后退，房间各层滑动，人物留在真实空间中。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dolly Out？"
+        },
+        {
+          "index": 5,
+          "text": "需要通过实体后退表现孤立、遗弃或揭示系统时；仅需瞬间拉宽不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dolly Out 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 physical dolly backward on track, fixed focal length, parallax, subject shrinking in architecture，并禁止 optical zoom out。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dolly Out 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Pull Out"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "A Clockwork Orange 1971"
+    },
+    {
+      "index": 10,
+      "alt": "The Godfather 1972"
+    },
+    {
+      "index": 11,
+      "alt": "Dolly Out"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/ratio-switch",
+  "sourceHtmlSha256": "69e442bf8cda051bfde972a3f29af1e3d9e437859f6698cf3ff54316e937efd6",
+  "description": "物語の変化に合わせて画像の外側の境界を広げたり狭めたりする技法です。画像を引き伸ばさず、隠れていた領域を見せるか切り取ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "正方形の世界が横に広がり、横長の画面が高い枠になることもあります。"
+        },
+        {
+          "index": 1,
+          "text": "画面の枠そのものが役割を持ちます。時代、自由、制約を映画の境界として感じさせたい場合に使います。"
+        },
+        {
+          "index": 2,
+          "text": "ズームや画像内のマスクとは異なります。レンズだけが寄っても外枠は変わりません。"
+        },
+        {
+          "index": 3,
+          "text": "安定した16:9内の鍵穴はMaskingです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "両方の比率で見せる範囲を設計し、切り取りや左右のマットを動かします。"
+        },
+        {
+          "index": 1,
+          "text": "人物の形を保ち、新しい枠に合わせて押しつぶしません。"
+        },
+        {
+          "index": 2,
+          "text": "カメラは固定できます。変化するのは境界です。"
+        },
+        {
+          "index": 3,
+          "text": "被写体の画面枠自体が広がる、または閉じるよう指定します。動画では切り取りや新しい領域を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物が世界を開く瞬間や、時代ごとに異なる枠を使う場合に。ショットサイズだけを変えるズームアウトにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Maskingは安定した枠の内部を形で切り取り、Ratio Switchは外側の枠を変えます。"
+        },
+        {
+          "index": 1,
+          "text": "Wide Shotは既存の枠内のショットサイズです。比率変更はレンズを広くすることではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Masking\n見る行為を形で示す。"
+        },
+        {
+          "index": 3,
+          "text": "Wide Shot\nまだ被写体を分離しない。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Masking"
+        },
+        {
+          "index": 2,
+          "alt": "Wide Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "MommyはSteveが狭い画面を外側に開くように見せます。The Grand Budapest Hotelは物語の時代ごとに異なる画面形状を使います。"
+        },
+        {
+          "index": 1,
+          "text": "OzarkやXavier Dolanの他作品にも枠を出来事として使う表現があります。画面の複製ではなく文法を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "Mommy 2014\nSteveが狭い枠を外へ開くように見える。"
+        },
+        {
+          "index": 3,
+          "text": "The Grand Budapest Hotel 2014\n異なる時代に異なる画面形状を使う。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ズームや画像の引き伸ばしとは異なります。枠に合わせて身体が太る、マットが動かずレンズだけが寄る場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "形を保ったまま切り取るか、隠れていた画像を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のRatio Switchとは？"
+        },
+        {
+          "index": 1,
+          "text": "画像の外側の境界を広げたり閉じたりし、時間、視点、可能性の変化を示す手法です。画像は引き伸ばしません。"
+        },
+        {
+          "index": 2,
+          "text": "Maskingとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Maskingは画像内部の形、Ratio Switchは映画の外枠を変えます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "時代の変化、突然の自由、制約の解消など、枠が作用する場面に。単に広角や接写が必要なら使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Aspect-ratio switch on [Subject], the frame widening or closing. 両方の比率を指定し、ズームや身体の伸縮ではなく切り取りや領域の表示を求めます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "画面比率の変化の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Masking"
+    },
+    {
+      "index": 5,
+      "alt": "Wide Shot"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Ratio Switch"
+    }
+  ]
+}

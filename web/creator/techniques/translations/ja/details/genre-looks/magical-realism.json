@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/magical-realism",
+  "sourceHtmlSha256": "9e3f0a21375369c498ea2801329410eb66c3f263a199c845220eae43f3e8fcf3",
+  "description": "認識できる現実の世界で一つの不可能な出来事を、通常の窓の光や目線の撮影のまま天候のように扱う表現です。カメラや照明で奇跡を誇張しません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "少女が怪物を見ても露出は変わらず、台所に雪が降っても通常の灯りのままです。"
+        },
+        {
+          "index": 1,
+          "text": "驚異を特別な照明の合図にしません。光の筋、傾いた画角、霞を加えると表現が変わります。"
+        },
+        {
+          "index": 2,
+          "text": "終わらない記憶の部屋Dreamcoreや知覚の残像Altered Stateとは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "大規模な見せ場でもなく、世界は現実のままです。"
+        },
+        {
+          "index": 4,
+          "text": "一つの事実だけが不可能です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "窓、曇り空、家庭の電球など理由のある自然な光を使い、35mmや50mmを目線に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "奇跡をやかんと同じ大きさで演出し、特別な暗さ、傾き、光の筋を加えません。"
+        },
+        {
+          "index": 2,
+          "text": "通常の光と、天候のように扱う一つの不可能な事実を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "奇跡を大きな見せ場にしたくない場合に。幻覚、境界的な廊下、特殊効果の展示には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Magical Realismは通常の光と一つの不可能な事実を保ち、Dreamcoreは部屋を空にして柔らかくします。"
+        },
+        {
+          "index": 1,
+          "text": "Altered Stateは知覚を歪めます。Southern Gothicは奇妙な出来事を含めても熱と腐朽を重視します。"
+        },
+        {
+          "index": 2,
+          "text": "カメラが驚きを誇張すれば別の見せ場になります。"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcore\n安全を失った懐かしさ。"
+        },
+        {
+          "index": 4,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        },
+        {
+          "index": 5,
+          "text": "Neo-Noir\nカラー以降のノワール。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dreamcore"
+        },
+        {
+          "index": 1,
+          "alt": "Film Noir"
+        },
+        {
+          "index": 2,
+          "alt": "Neo-Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Spirit of the Beehiveは子どもの出会いを午後の自然な光で見せます。Beasts of the Southern Wildは湿った昼の現実の中に驚異を置きます。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dreamcoreの廊下、Altered Stateの残像、光の筋で飾った奇跡とは異なります。不可能な瞬間に照明が変わる場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "同じ光とレンズの高さを保ち、不可能な事実を天候のように演出します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMagical Realismとは？"
+        },
+        {
+          "index": 1,
+          "text": "現実的な配置と通常の光で不可能な出来事を扱い、奇跡のためにカメラの文法を変えない表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Dreamcoreとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcoreは不安な記憶の空間、Magical Realismは現実の家や街に一つの不可能な事実を置きます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "奇跡を大きな見せ場にしたくない場合に。幻覚、空の記憶の廊下、宇宙的な規模には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Magical-realist image of [Subject], ordinary light, one impossible fact treated as weather, 35mm eye level, no extra rim. 部屋と一つの不可能な事実を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "マジカルリアリズムの例"
+    },
+    {
+      "index": 1,
+      "alt": "Dreamcore"
+    },
+    {
+      "index": 2,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 3,
+      "alt": "Neo-Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Magical Realism"
+    }
+  ]
+}

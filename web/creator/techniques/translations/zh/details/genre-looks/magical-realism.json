@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/magical-realism",
+  "sourceHtmlSha256": "9e3f0a21375369c498ea2801329410eb66c3f263a199c845220eae43f3e8fcf3",
+  "description": "Magical Realism 在可辨认的现实世界中，把一个不可能事件当作天气般普通地呈现：窗光、35mm 覆盖和日常调度保持不变，摄影机不惊叹或扭曲。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "女孩看见怪物，曝光不变；厨房下雪，照明仍是厨房实用灯。"
+        },
+        {
+          "index": 1,
+          "text": "奇迹不是照明提示；加入光束、荷兰角与浓雾会破坏这一约定。"
+        },
+        {
+          "index": 2,
+          "text": "它不是阈限记忆房间的 Dreamcore，也不是知觉拖影的 Altered State。"
+        },
+        {
+          "index": 3,
+          "text": "它不是大片奇观，世界保持真实。"
+        },
+        {
+          "index": 4,
+          "text": "只有一个事实不真实。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用有依据的自然光：窗户、阴天或家用灯泡；35mm 或 50mm、平视，像没有不可能事件一样覆盖。"
+        },
+        {
+          "index": 1,
+          "text": "以拍水壶的规模呈现奇迹；不要为了奇迹增加下照光、倾斜或体积光奇观。"
+        },
+        {
+          "index": 2,
+          "text": "提示普通光和像天气一样被对待的一个不可能事实。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "奇迹不能成为特效大场面时使用；迷幻段落、阈限走廊或特效展示不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Magical Realism 保持普通光和一个不可能事实；Dreamcore 清空并柔化房间。"
+        },
+        {
+          "index": 1,
+          "text": "Altered State 扭曲知觉；Southern Gothic 可以出现怪事，但其光学重点是酷热与腐败。"
+        },
+        {
+          "index": 2,
+          "text": "摄影机惊叹时就成了奇观，而非此风格。"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcore\n失去安全感的怀旧。"
+        },
+        {
+          "index": 4,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        },
+        {
+          "index": 5,
+          "text": "Neo-Noir\n彩色时代的黑色电影。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dreamcore"
+        },
+        {
+          "index": 1,
+          "alt": "Film Noir"
+        },
+        {
+          "index": 2,
+          "alt": "Neo-Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《蜂巢幽灵》以蜜色自然光将儿童遭遇拍成普通午后；《南方野兽少女》将视听奇迹置于潮湿日光现实中。"
+        },
+        {
+          "index": 1,
+          "text": "学习语言，而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Dreamcore 走廊、Altered State 拖影或大片式体积光奇迹；不可能事件出现时照明改变是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持相同主光和镜头高度，把不可能事件当作天气调度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Magical Realism 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以普通、有依据的光和现实调度覆盖超常事件；世界仍可辨认，只有一个事实不可能。"
+        },
+        {
+          "index": 2,
+          "text": "Magical Realism 与 Dreamcore 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcore 是童年光出错的未解决阈限室内；Magical Realism 是真实城镇或房屋中像天气般呈现的一个不可能事实。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Magical Realism？"
+        },
+        {
+          "index": 5,
+          "text": "奇迹不应成为奇观时；迷幻扭曲、空记忆走廊、宇宙尺度或宣布奇迹的灯光变化不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Magical Realism 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Magical-realist image of [Subject], ordinary light, one impossible fact treated as weather, 35mm eye level, no extra rim. 指定房间和唯一不可能事实。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Magical Realism 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Dreamcore"
+    },
+    {
+      "index": 2,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 3,
+      "alt": "Neo-Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Magical Realism"
+    }
+  ]
+}

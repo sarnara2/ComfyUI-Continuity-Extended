@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/random-glow",
+  "sourceHtmlSha256": "25c1dad8f7b4d1c3d2f94cc63a0ed06ec43cc4522c60f09bf86cd3c3d9d2f20d",
+  "description": "Random Glowは光源の説明がつかない光球やアナログの光漏れで、画面に不安定な光が漂う表現です。均一な拡散光ではこの効果になりません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夢、夜遊び、傷んだフィルムの記憶に。光球を散らしつつ肌の一部を明瞭に保ちます。根拠のある照明とは逆の手法です。"
+        },
+        {
+          "index": 1,
+          "text": "手術ドラマに不規則な光は向きません。すべての光源を説明する場合や、画面全体が光で埋まり被写体が消える場合にも不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "ランダムとは不均一という意味です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定カメラ、35〜50mm。顔は明瞭に保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "不規則なブルーム、色付きの光球、アナログの光漏れを使い、画面全体は覆いません。例: Random glow on [Subject], unmotivated orbs and analog leaks, a frame haunted by lamps."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夢、夜遊び、アナログホラーの記憶に。手術ドラマや均一な光には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Light Leakは感光漏れによる特定の縁の光。Halationはフィルムの明部を囲む赤いにじみです。"
+        },
+        {
+          "index": 1,
+          "text": "Random Glowは理由のない光球と光漏れの組み合わせ。根拠のある実光源は逆の仕事です。"
+        },
+        {
+          "index": 2,
+          "text": "Light Leak\n記憶、傷んだ時間、アナログの偶然。"
+        },
+        {
+          "index": 3,
+          "text": "Halation\n明部を映像の白飛びではなくフィルムのようににじませます。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Light Leak"
+        },
+        {
+          "index": 1,
+          "alt": "Halation"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ミュージックビデオでは光学的な偶然を意図的に残し、アナログホラーのループでは存在しない光が画面に漂います。"
+        },
+        {
+          "index": 1,
+          "text": "残すべき偶然です。映像のコピーではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "均一な拡散や顔を消すほどの光。全体が一様に光るのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "不均一な光球と漏れ、明瞭な肌の一部を残し、被写体を判別できるようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のRandom Glowとは？"
+        },
+        {
+          "index": 1,
+          "text": "理由のない光球やアナログの光漏れを表現として残す手法。均一で美しい拡散光ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Random GlowとLight Leakの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Light Leakはフィルムの特定の感光漏れやフレア。Random Glowは光漏れと実光源のない光球を含みます。すべての光に根拠があれば動機づけられた照明です。"
+        },
+        {
+          "index": 4,
+          "text": "Random Glowを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "夢、夜遊び、アナログホラーの記憶に。手術の描写や均一な拡散光には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "顔を保ち Random glow on [Subject], unmotivated orbs and analog leaks, a frame haunted by lamps. と指定。不均一な光と明瞭な肌を求めます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ランダムな光の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Light Leak"
+    },
+    {
+      "index": 4,
+      "alt": "Halation"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "ランダムな光"
+    }
+  ]
+}

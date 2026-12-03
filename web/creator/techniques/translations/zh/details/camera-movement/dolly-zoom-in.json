@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/dolly-zoom-in",
+  "sourceHtmlSha256": "fe6e5ef0e3b33e1747b51168c665d3b8a3537ff36045817279466e66085fb260",
+  "description": "Dolly Zoom In 将摄影机实体推近并同时拉远变焦，使主体大小保持或增大，而背景透视向内扭曲。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "靠近时世界产生眩晕：人物保持大或变大，房间与街道伸展并后退。"
+        },
+        {
+          "index": 1,
+          "text": "普通 Push In 会保持自然透视。"
+        },
+        {
+          "index": 2,
+          "text": "普通 Zoom Out 会使人物变小；复合技法依赖二者相反。"
+        },
+        {
+          "index": 3,
+          "text": "缺少任一部分就不能产生同样的扭曲。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "沿镜头轴线 Dolly In，同时将焦距变广，协调速度使主体大小保持或增大；靠近时背景透视展开，呈现空间内缩或远去。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Dolly zoom in on [Subject], counter-zoom so the figure grows while the background warps inward, vertigo as approach."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合靠近过程中带来恶心感的顿悟或威胁；普通行走只需 Dolly 时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Zoom 是上位复合技法；Push In 不带反向变焦。"
+        },
+        {
+          "index": 1,
+          "text": "Dolly Zoom Out 反向组合：后退时变焦推近，空间向另一方向变化。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom\n地面不再稳定的顿悟。"
+        },
+        {
+          "index": 3,
+          "text": "Push In\n让念头落地，不必急促。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Zoom"
+        },
+        {
+          "index": 2,
+          "alt": "Push In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《大白鲨》的海滩惊吓让脸保持大而世界远去；《迷魂记》以空间扭曲命名这一效果。"
+        },
+        {
+          "index": 1,
+          "text": "《好家伙》的餐馆复合镜头像思想脚下的地面坍塌；核心是大小与空间相互矛盾。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是普通推进或变焦：人物和背景一起变大，或人物缩小。"
+        },
+        {
+          "index": 1,
+          "text": "同时 Dolly In 与 Zoom Out，保持或增大主体，扭曲背景透视。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dolly Zoom In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机朝主体推进，同时镜头拉远，使主体大小保持或增大而背景扭曲。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom In 与 Push In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Push In 以自然透视靠近；Dolly Zoom In 加入反向变焦，使主体保持大而世界变形。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dolly Zoom In？"
+        },
+        {
+          "index": 5,
+          "text": "需要靠近带来眩晕感、顿悟或威胁时；不要作为默认拍摄方式。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dolly Zoom In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 dolly in plus zoom out。例如：Dolly zoom in on [Subject], counter-zoom so the figure grows while the background warps inward."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dolly Zoom In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Zoom"
+    },
+    {
+      "index": 5,
+      "alt": "Push In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Dolly Zoom In"
+    }
+  ]
+}

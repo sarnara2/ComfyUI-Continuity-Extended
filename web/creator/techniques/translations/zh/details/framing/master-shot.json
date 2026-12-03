@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/master-shot",
+  "sourceHtmlSha256": "522b4efa8bab108730608f57940f4eed7273f2dff44402ff24f3a3e3d23a2667",
+  "description": "Master Shot 用一个机位覆盖场景完整戏剧动作与空间关系，是可完整播放、之后再切入近景的骨架。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主镜头保护场景：即使所有特写失效，仍可知道谁坐在哪里、谁能到门口，以及争论如何穿过房间。"
+        },
+        {
+          "index": 1,
+          "text": "通常足够宽以容纳调度，但不能宽到面孔和道具失去意义。只需从外面说明建筑位置时应选 Establishing Shot。"
+        },
+        {
+          "index": 2,
+          "text": "也不要拍一条无生气、从未打算使用的安全广景，同时靠不匹配的单人镜头完成表演；设计好调度和摄影机路径后，移动主镜头可承载整个情节。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "设置能看见所有关键调度的机位：座位、门、桌子和出口路径。常用 Wide Shot 或较松的 Two-Shot，但关键是覆盖动作而非特定裁切。"
+        },
+        {
+          "index": 1,
+          "text": "面孔与关键道具应足够可辨以供剪辑，标记 180 度轴线。"
+        },
+        {
+          "index": 2,
+          "text": "之后可切入近景或单人镜头。提示词：Wide master of [Subject] with all blocking visible, the skeleton of the scene in one continuous frame, coverage can cut in later."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合保护场景，如可一镜演完的陪审团争论或需要看清交叉路线的派对；不要跳过主镜头寄望单人镜头凭空创造空间，也不要把外景明信片当主镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Establishing Shot 交代何时何地；Master Shot 交代空间里发生什么；Wide Shot 是景别。"
+        },
+        {
+          "index": 1,
+          "text": "如果两人及其调度就是全部场景，Two-Shot 可以是主镜头；Group Shot 展示群体，只有覆盖完整动作才是主镜头。"
+        },
+        {
+          "index": 2,
+          "text": "可以切得更近，但未曾纳入骨架的门无法总在后期凭空创造。"
+        },
+        {
+          "index": 3,
+          "text": "Establishing Shot\n开启场景，交代何时何地。"
+        },
+        {
+          "index": 4,
+          "text": "Two-Shot\n关系就是镜头。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n让眼睛、嘴或扳机等细节成为场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Establishing Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Two-Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《十二怒汉》反复回到宽敞画面，说明陪审团座位变化，为单人镜头提供地图；《纳什维尔》的较宽覆盖将交叉行走和音乐置于同一空间。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：场景可以在这里完整演完。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是只展示地点没有动作的 Establishing Shot，或裁掉后续所需门的 Wide Shot；迹象是漂亮外景，或空到场景无法演出的广景。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：纳入所有重要路径与人物，并让该镜头能完整承载情节。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Master Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "覆盖场景完整戏剧动作与空间关系的机位；通常较宽，是可在后续切入近景的场景骨架。"
+        },
+        {
+          "index": 2,
+          "text": "Master Shot 与 Establishing Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Establishing Shot 介绍地点和时间；Master Shot 覆盖场景里的动作与人物路径。争论发生在厨房时，天际线不能作为主镜头。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Master Shot？"
+        },
+        {
+          "index": 5,
+          "text": "用于保护场景，使空间和调度保持一致；不要与外景交代镜头混淆，也不要拍不打算使用的无生气广景。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Master Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Wide master of [Subject] with all blocking visible, the skeleton of the scene in one continuous frame. 指定家具、门和人物位置；视频中让完整情节在该画面演完。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Master Shot 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Establishing Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Two-Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Master Shot"
+    }
+  ]
+}

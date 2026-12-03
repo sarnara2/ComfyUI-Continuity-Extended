@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/layered-depth",
+  "sourceHtmlSha256": "3f1e63d5abb4964a40d0bde03198ebdd92e387ae640e48d4fa28939f2f7bcd6b",
+  "description": "층진 깊이 구도는 전경, 중경과 배경 등 최소 두 거리에 중요한 행동을 배치한다. 깊이 배치는 공간 구성이고 얼마나 선명한지는 별도의 광학적 선택이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "사회적 관계를 동시에 보여 준다. 어른들이 가까운 방에서 소년의 미래를 결정하는 동안 소년은 먼 창밖에서 논다."
+        },
+        {
+          "index": 1,
+          "text": "전화 부스와 피아노가 바를 나누며 어느 공간층이 행동할 수 있는지가 주도권을 만든다."
+        },
+        {
+          "index": 2,
+          "text": "한 층에만 이야기가 있다면 적합하지 않다. 예쁜 벽지 세 겹은 층진 깊이가 아니다."
+        },
+        {
+          "index": 3,
+          "text": "가까운 물건에서 먼 문까지 걸어갈 수 없다면 콜라주다. 모든 깊이가 반드시 똑같이 선명해야 한다고 생각하지 않는다."
+        },
+        {
+          "index": 4,
+          "text": "두 행동을 유지하며 초점을 전환할 수도 있다. 배치는 구도다."
+        },
+        {
+          "index": 5,
+          "text": "조리개는 광학이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "의미 있는 사람이나 물체를 서로 다른 깊이에 두고 사이 공간을 읽을 수 있게 한다. 시선과 출입구를 막지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "자연스러운 깊이를 원하면 넓은 렌즈와 충분한 거리를 사용한다. 여러 층을 선명하게 유지하려면 조리개를 조이고 빛을 더한다."
+        },
+        {
+          "index": 2,
+          "text": "스플릿 디옵터는 별도의 방식이다. [Subject] 주변 전경, 중경과 깊은 배경이 모두 정보를 담는 세 층의 구도를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "거래와 아이, 춤과 통화 또는 경비와 포로처럼 두 관계를 한 화면에서 동시에 보여 줄 때 사용한다. 잡동사니를 세 구역에 쌓는 것만으로는 배치가 아니다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Deep Focus는 작은 조리개와 충분한 빛 또는 디지털 방식으로 여러 깊이를 선명하게 만드는 광학 결과다. Layered Depth는 선택적 초점이어도 가능하다."
+        },
+        {
+          "index": 1,
+          "text": "Foreground Interest는 가까운 층만 보장한다. Layered Depth는 먼 층도 역할을 해야 한다."
+        },
+        {
+          "index": 2,
+          "text": "Tableau는 깊거나 평면적일 수 있지만 컷보다 고정된 배치를 강조한다. One-Point Perspective는 걸어갈 수 있는 공간을 터널처럼 정리할 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "Deep Focus\n관객이 방 전체에서 이야기를 찾게 한다."
+        },
+        {
+          "index": 4,
+          "text": "Foreground Interest\n관객과 인물 사이에 거리와 장애물을 둔다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Deep Focus"
+        },
+        {
+          "index": 2,
+          "alt": "Foreground Interest"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Citizen Kane은 어른들이 실내에서 미래를 정하는 동안 소년이 창밖에서 노는 장면을 한 화면에 담는다. The Best Years of Our Lives는 바의 피아노와 전화 부스 사이에서 시선을 선택하게 한다."
+        },
+        {
+          "index": 1,
+          "text": "The Conformist는 파시즘의 건축물을 깊고 이동 가능한 정치적 공간으로 쓴다. 초점 설정이 아닌 배치 방식을 참고한다."
+        },
+        {
+          "index": 2,
+          "text": "Citizen Kane 1941\n어른들이 Kane의 미래를 정하는 동안 소년이 창밖에서 논다."
+        },
+        {
+          "index": 3,
+          "text": "The Best Years of Our Lives 1946\n바 장면이 피아노 구역과 전화 부스에 시선을 나눈다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Citizen Kane 1941"
+        },
+        {
+          "index": 1,
+          "alt": "The Best Years of Our Lives 1946"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "모두 선명하지만 행동은 하나뿐인 Deep Focus 벽지가 될 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "다른 깊이에 두 번째 이야기를 두거나 한 층의 인물상이 목적임을 인정하고 단순화한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Layered Depth란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "하나의 구도에서 중요한 행동을 서로 다른 거리에 배치하는 것입니다. 전경, 중경과 배경이 모두 정보를 담을 수 있으며 선명도와 무관하게 공간을 걸어갈 수 있어야 합니다."
+        },
+        {
+          "index": 2,
+          "text": "Layered Depth와 Deep Focus의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Layered Depth는 사람과 물체의 공간적 배치이고 Deep Focus는 얼마나 많은 깊이가 선명한지에 관한 광학적 선택입니다. 세 층을 배치하고 초점을 전환하거나 모두 선명하게 유지할 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Layered Depth는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "둘 이상의 관계를 컷 없이 동시에 보여 줘야 할 때 사용합니다. 한 층에만 역할이 있다면 예쁜 벽의 반복만으로 충분하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Layered Depth를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject] 주변 전경, 중경과 깊은 배경의 각 행동을 지정하고 초점 처리도 밝히세요. 깊이라고만 쓰면 배치 없이 흐림만 생길 수 있습니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Layered Depth 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Deep Focus"
+    },
+    {
+      "index": 5,
+      "alt": "Foreground Interest"
+    },
+    {
+      "index": 6,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 7,
+      "alt": "Citizen Kane 1941"
+    },
+    {
+      "index": 8,
+      "alt": "The Best Years of Our Lives 1946"
+    },
+    {
+      "index": 9,
+      "alt": "Layered Depth"
+    }
+  ]
+}

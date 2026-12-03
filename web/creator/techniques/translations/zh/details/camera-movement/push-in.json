@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/push-in",
+  "sourceHtmlSha256": "2e2b004ddd629787a3b1072d175dc915e9d5a047120a609e21b671f108c3a85e",
+  "description": "Push In 让摄影机实体或虚拟地靠近主体，因位置移动而使主体变大；这是短距离施压式前进，常缓慢到观众先感到空间收紧才注意到运动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一个想法落下，不要匆忙。"
+        },
+        {
+          "index": 1,
+          "text": "重点是顿悟、谎言或陷阱，不是展示摄影设备。即使只前进一米，机位变化仍会产生视差。"
+        },
+        {
+          "index": 2,
+          "text": "需要固定机身的光学压缩，或为展示房间地理而长距离进入时不适合；再加额外花招会破坏思绪。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用推轨、滑轨、Steadicam 或虚拟摄影机沿 Z 轴前进，通常从中景到中近景；固定焦距，确保靠距离而非变焦。"
+        },
+        {
+          "index": 1,
+          "text": "轻微视差是物理真实感。提示几乎难以察觉的缓慢推近，从中景到中近景，观众注意到运动之前墙壁仿佛已收紧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合顿悟落下而不应匆忙的时刻，例如听者意识到自己被困，六秒内从中景到中近景。"
+        },
+        {
+          "index": 1,
+          "text": "不要每句台词都推近。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly In 强调轮式支撑，常为展示空间移动更远；Slow Zoom In 不移动摄影机，因此没有视差。"
+        },
+        {
+          "index": 1,
+          "text": "Push In 是与思绪相关的短距离实体或虚拟施压；如果轨迹跨越整个房间，更接近 Dolly In。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly In\n进入内心、房间或威胁，摄影机移动改变空间关系。"
+        },
+        {
+          "index": 3,
+          "text": "Slow Zoom In\n不改变空间位置地增强压力。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom Out\n揭示画外环境、孤立或笑点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly In"
+        },
+        {
+          "index": 2,
+          "alt": "Slow Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom Out"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《沉默的羔羊》用缓慢实体靠近让对话成为陷阱；《闪灵》和《血色将至》让细微前进表现心理状态。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴耐心与视差，不克隆特定演员调度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Slow Zoom In：画面放大但前景不滑动。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：摄影机靠近、焦距固定、路径短、停在思绪落下处，不加额外运动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Push In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机朝主体短距离、通常缓慢地前进，由于镜头位置更近而使画面变紧。"
+        },
+        {
+          "index": 2,
+          "text": "Push In 与 Dolly In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly In 指轮式或轨道移动，可长距离进入空间；Push In 强调施压，通常更短、可为虚拟运动，并与顿悟相关。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Push In？"
+        },
+        {
+          "index": 5,
+          "text": "顿悟或陷阱应让面孔周围空气收紧时使用；不要作为每个特写的默认动作。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Push In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明非常缓慢地推近、摄影机走近、六秒内中景到中近景、无光学变焦，并提及轻微视差。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Push In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly In"
+    },
+    {
+      "index": 5,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom Out"
+    },
+    {
+      "index": 9,
+      "alt": "Push In"
+    }
+  ]
+}

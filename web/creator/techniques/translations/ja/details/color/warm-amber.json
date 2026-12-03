@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/warm-amber",
+  "sourceHtmlSha256": "a6c2f928f96122a59e8999165906ececf21a787816b8d738eb7a18df9f0ee471",
+  "description": "Warm Amberは中間調と明部をタングステンの蜂蜜色、ろうそく、実用光の輝きへ寄せる全体的な暖色グレードです。安心、家庭、懐かしさを伝え、冷たさより親しみを感じさせます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "室内が蜂蜜色になり、肌にランプの色が乗ります。"
+        },
+        {
+          "index": 1,
+          "text": "窓を比較的冷たく残すこともできますが、部屋自体は招き入れる雰囲気です。記憶の食事、おとぎ話のホテル、家庭の暖炉などに使えます。"
+        },
+        {
+          "index": 2,
+          "text": "調色した古いプリントのような過去を見せる場合は、彩度をほとんど失った茶金色のSepiaです。"
+        },
+        {
+          "index": 3,
+          "text": "3200Kの室内と5600Kの窓という実際の混合光の関係を示す場合は、単なるグレードではなくホワイトバランスのTungsten Balanceです。Golden Hourは実際の低い太陽の時間帯であり同義ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "中間調を2800〜4000K程度の暖かさへ寄せます。可能なら実用光やろうそくを主光にします。"
+        },
+        {
+          "index": 1,
+          "text": "露出過多が目的でなければ白を白飛びさせません。肌は血色を保ち、黄疸のようにせず、緑が不健康に見えたら抑えます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]にWarm Amberのグレード、タングステンの蜂蜜色、ろうそくと実用光の輝き、中間調に安心や懐かしさ。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜の台所や招き入れるホテルの廊下など、家庭、記憶、親しみに使います。Sepiaの代用にせず、冷酷さを保つべき犯罪現場を蜂蜜色にしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Sepiaはフルカラーではなく茶金色の階調です。Golden Hourは時間帯です。"
+        },
+        {
+          "index": 1,
+          "text": "Tungsten Balanceは約3200Kのホワイトバランスで、窓を青く写すことがあります。Teal and Orangeは肌を暖かくしつつ周囲を冷たくします。"
+        },
+        {
+          "index": 2,
+          "text": "Candlelightは光源、Warm Amberは全体的なグレードです。"
+        },
+        {
+          "index": 3,
+          "text": "Golden Hour\n低い太陽の短い時間を使います。"
+        },
+        {
+          "index": 4,
+          "text": "Candlelight\n時代物の夜や儀式を表します。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n現代的なスタジオの強さを、使いすぎに注意して表します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Golden Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Candlelight"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『アメリ』は暖かい実用光でパリの室内を家庭のように招き入れます。『グランド・ブダペスト・ホテル』は暖色とパステルでホテルの空間を設計します。"
+        },
+        {
+          "index": 1,
+          "text": "ロビーをコピーせず、中間調による親しみの表現を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはSepiaやTeal and Orangeです。色相が残らない、または肌だけが暖かく街がシアンになることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "全体をアンバー寄りにし、ランプを暖かい中心として、衣装と壁に色を残します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるWarm Amberとは？"
+        },
+        {
+          "index": 1,
+          "text": "中間調をタングステンの蜂蜜色、ろうそく、実用光の輝きへ寄せる全体的な暖色グレードです。色を残しつつ家庭や記憶の親しみを示します。"
+        },
+        {
+          "index": 2,
+          "text": "Warm AmberとSepiaの違い"
+        },
+        {
+          "index": 3,
+          "text": "Warm Amberはカラー画像を蜂蜜色に寄せます。Sepiaはグレースケールを茶金色に置き換え、現代的な彩度をほとんど失います。"
+        },
+        {
+          "index": 4,
+          "text": "Warm Amberはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "家庭、記憶、親しみを表すときです。冷酷な世界、調色プリント風の回想、ティールとオレンジの補色の夜には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でWarm Amberを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]にWarm Amberのグレード、タングステンの蜂蜜色、ろうそくと実用光の輝き、中間調に安心や懐かしさ、と指定します。Sepia調色や補色のティールの壁を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Warm Amberの例"
+    },
+    {
+      "index": 1,
+      "alt": "Golden Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Candlelight"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Warm Amber"
+    }
+  ]
+}

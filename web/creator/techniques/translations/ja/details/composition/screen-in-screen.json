@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/screen-in-screen",
+  "sourceHtmlSha256": "f48063e6f5254058b6d1f1413a3c4bf907f09216c0bf364d76042c936eafd39e",
+  "description": "モニター、電話、テレビ、映画館の画面を映像内に置き、誰かが別の人物の映像を見る構図です。内側の画面固有の切り取り、遅延、映像の乱れも意味を持ちます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映像の中の映像は視点の所有者を変えます。内側の人物は監督、ハッカー、親など別の誰かによってすでに枠付けされています。"
+        },
+        {
+          "index": 1,
+          "text": "私たちは見る人を見たり、画面全体がインターフェースになるとその人になったりします。内側の画面が読めない光だけでは成立しません。"
+        },
+        {
+          "index": 2,
+          "text": "文字、顔、時間を読み取れなければ単なるセットです。デスクトップ映画では正確な文章とカーソルの動きが重要です。"
+        },
+        {
+          "index": 3,
+          "text": "これはSplit Screenとは異なります。Split Screenは同時に存在する複数の画面を並べます。"
+        },
+        {
+          "index": 4,
+          "text": "Screen-in-Screenは見る権力関係を持つ入れ子の世界です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "時間経過と読める内画面を設計します。内側の映像を素材として作り、正しい遠近、走査、反射を伴うモニターに配置します。"
+        },
+        {
+          "index": 1,
+          "text": "文字が重要なら生成器に一度で安定したUIと正確な文字を作らせないようにします。プロンプト: Screen-in-screen of [Subject], a monitor, phone, or cinema inside the cinema, nested looking."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "監視、生放送、ノートPCの検索、映写室など、視線がすでに画面を介している場合に。無関係なテレビを加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frameは通常建築の枠です。Screen-in-Screenは独自の映像を持つ表示装置です。"
+        },
+        {
+          "index": 1,
+          "text": "Split Screenは同時の画面を並列し、Windowsは建築の窓を重ねます。"
+        },
+        {
+          "index": 2,
+          "text": "Voyeurは画面を見ることもありますが隠れている視点です。Reflectionsは暗いモニターに顔を重ねられます。"
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frame\n見られる、囲まれる人物を示す。"
+        },
+        {
+          "index": 4,
+          "text": "Split Screen\n二つの部屋、一つの瞬間。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Split Screen"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Truman Showは世界を画面で見られる番組にします。Videodromeは画面を通じて見る人に影響を与えます。"
+        },
+        {
+          "index": 1,
+          "text": "SearchingやUnfriendedは文字と時間が重要なインターフェースを通して物語を進めます。Sherlock Jr."
+        },
+        {
+          "index": 2,
+          "text": "では映写技師が画面の中へ入ります。単なるモニターの背景ではなく、入れ子の視線です。"
+        },
+        {
+          "index": 3,
+          "text": "Searching 2018\n画面、通話、デジタル活動を通して捜査を見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Unfriended 2014\nPCの画面とグループ通話で物語が進む。"
+        },
+        {
+          "index": 5,
+          "text": "Sherlock Jr. 1924\n映写技師が映画の画面の世界に入る。"
+        },
+        {
+          "index": 6,
+          "text": "The Stendhal Syndrome 1996\nAnnaの知覚が絵画へ入り込む。"
+        },
+        {
+          "index": 7,
+          "text": "Paprika 2006\n映像と画面が夢の空間をつなぐ。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ぼやけたテレビや、装置のない二画面の並置は別物です。読めない文字や崩れるUIが兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "内側の映像を正確な文字を持つ素材として設計し、現実的なモニターに配置します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のScreen-in-Screenとは？"
+        },
+        {
+          "index": 1,
+          "text": "画面内のモニター、電話、映画スクリーンが独自の映像を持つ構図です。内側の切り取り、遅延、乱れも意味を持ちます。"
+        },
+        {
+          "index": 2,
+          "text": "Split Screenとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Split Screenは複数の画面を並列します。Screen-in-Screenは一方の画面内の装置に別の映像を入れ、媒介と権力関係を示します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "監視、PC上の捜査、放送、劇中映画など、画面を介して見る行為が重要な場合に。内容のない光る画面は加えません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "装置と内側の内容を指定します。例: Screen-in-screen of [Subject], a monitor, phone, or cinema inside the cinema, nested looking. 正確な文字は安定した別素材として作ります。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "画面内に画面を置く構図の例"
+    },
+    {
+      "index": 1,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Split Screen"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Screen in Screen"
+    }
+  ]
+}

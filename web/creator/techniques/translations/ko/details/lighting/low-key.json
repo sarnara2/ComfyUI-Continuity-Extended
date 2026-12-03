@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/low-key",
+  "sourceHtmlSha256": "02953572f7f60e55866de70c38c4c205c2a8179c370d897f39fabb57693c1ebd",
+  "description": "로키 조명은 높은 대비, 선택적인 조명과 넓은 그림자로 화면 상당 부분을 검정 가까이에 둔다. 한 영역의 빛만으로 충분할 수 있으며 어둠은 노출 실수가 아닌 설계다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "관객이 방 전체를 볼 수 없어 미스터리, 범죄와 도덕적 어둠에 어울린다. 얼굴, 총이나 문에 빛을 주고 나머지는 숨긴다."
+        },
+        {
+          "index": 1,
+          "text": "누가 보이고 누가 보이지 않는지가 핵심이다. 두 눈이 필요한 코미디 타이밍이나 공간을 모두 읽어야 하는 장소에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "고르게 비춘 사무실 전체를 어둡게 낮추는 것은 Low-Key가 아니라 탁하고 어두운 방이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "그럴듯한 주광을 두고 플래그와 검은 천으로 반사를 차단하며 필을 몇 스톱 낮춘다. 보통 대비는 8:1 이상이다. 그림자 경계를 선명하게 하려면 강한 광원을 자주 쓰지만 큰 광원을 제한한 부드러운 로키도 가능하다."
+        },
+        {
+          "index": 1,
+          "text": "검은 방의 텅스텐이나 차가운 빛 한 줄을 쓸 수 있다. [Subject]와 화면 대부분의 깊은 그림자, 한 영역의 빛과 8:1 대비를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "범죄 클로즈업, 밤의 사무실 또는 조명 하나가 있는 복도에 사용한다. 고르게 비춘 방을 단순히 저노출로 만들고 로키라고 부르지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Chiaroscuro는 로키의 명암을 회화적으로 사용해 형태와 도덕적 대비를 만든다. 모든 로키가 키아로스쿠로는 아니다. Hard Light는 비율이 아닌 빛의 성질이다."
+        },
+        {
+          "index": 1,
+          "text": "High-Key는 반대다. Cameo는 환경을 완전히 지우지만 Low-Key는 어둠 속에 방을 암시할 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "Chiaroscuro\n빛과 어둠으로 판단과 형태를 만든다."
+        },
+        {
+          "index": 3,
+          "text": "Hard Light\n거친 질감, 한낮의 태양 또는 심문."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Chiaroscuro"
+        },
+        {
+          "index": 2,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Godfather는 밝은 야외 결혼식과 대비해 사무실을 선택적인 빛 안에 둔다. The Big Combo와 Se7en은 밝은 화면에 색보정만 얹는 것이 아니라 높은 대비의 밤을 실제 공간으로 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "노이즈 프리셋보다 빛의 영역과 차단 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "모든 것을 똑같이 어둡게 한 하이키나 얼굴까지 사라진 검정이 될 수 있다. 주광 방향이 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "광원 하나를 두고 새는 빛을 차단한 뒤 그 영역에 노출을 맞춘다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Low-Key Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "선택적인 조명과 넓은 그림자를 가진 높은 대비의 조명입니다. 단순한 저노출이 아니라 어둠의 형태를 설계합니다."
+        },
+        {
+          "index": 2,
+          "text": "Low-Key와 Chiaroscuro의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key는 대비 전략입니다. Chiaroscuro는 그 대비로 입체감과 종종 빛·어둠의 도덕적 대립을 표현합니다."
+        },
+        {
+          "index": 4,
+          "text": "Low-Key는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "미스터리, 범죄 또는 공간의 일부를 감춰야 하는 밤에 사용합니다. 방의 공간 관계가 농담이나 줄거리의 핵심이라면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Low-Key를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "화면 대부분의 깊은 그림자, 하나의 빛 영역과 8:1 같은 높은 대비를 지정하고 광원 하나를 밝히세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Low-Key Lighting example"
+    },
+    {
+      "index": 1,
+      "alt": "Chiaroscuro"
+    },
+    {
+      "index": 3,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Low-Key Lighting"
+    }
+  ]
+}

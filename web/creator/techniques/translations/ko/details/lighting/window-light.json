@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/window-light",
+  "sourceHtmlSha256": "d671880982d5b7c605697061ae3ddce15c78e61347be976e7928c32201403fda",
+  "description": "윈도 라이트는 창문으로 들어오는 것처럼 보이게 만든 방향성 조명이다. 방 안쪽으로 빛이 약해지며 창문과 건축물이 광원의 형태를 결정한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "스튜디오 조명처럼 보이지 않는 낮 실내에 적합하다. 인물의 한쪽이 유리를 향하고 먼 벽으로 갈수록 빛이 약해진다."
+        },
+        {
+          "index": 1,
+          "text": "회화적인 방, 시대극 주택과 조용한 드라마는 창문을 유일한 주광으로 사용해 시간을 읽게 한다. 유리 너머 달빛이 이야기의 일부인 경우가 아니라면 밤이나 강한 전구가 필요한 장면에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "창문이 자동으로 바운스는 아니다. 빛이 벽에 닿은 뒤 반사가 생긴다. 직사광이 들어오면 창문 빛도 강할 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "유리 밖의 실제 하늘이나 큰 광원을 쓰고 감싸는 빛이 필요하면 얇은 커튼을 더한다. 방향은 창문이 있는 쪽이다."
+        },
+        {
+          "index": 1,
+          "text": "흐린 하늘이나 북쪽 빛은 부드럽고 더러운 유리를 통과한 직사광은 강하며 빛의 무늬를 만들 수 있다. 색은 주광색이며 북쪽 하늘은 차갑고 늦은 시간에는 따뜻하다."
+        },
+        {
+          "index": 2,
+          "text": "거리와 플래그로 방 안쪽의 광량 감소를 만든다. [Subject]를 비추는 유일한 창문 주광, 큰 방향성 광원과 방 안쪽의 감쇠를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "거실이나 작업실처럼 스튜디오처럼 보이지 않아야 하는 낮 실내에 사용한다. 실제 창문 벽과 관계없는 정면 확산천을 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Soft Light는 북쪽 창문에서 흔한 빛의 성질이다. Motivated Lighting은 창밖에 광원을 숨길 수 있는 이야기상의 논리다."
+        },
+        {
+          "index": 1,
+          "text": "Bounce는 창문으로 들어온 빛이 벽에서 다시 반사되는 것이다. Available Light는 실제 창문 빛만 추가 없이 사용한다."
+        },
+        {
+          "index": 2,
+          "text": "창문을 통과하는 Golden Hour는 특정 색과 각도의 빛이다."
+        },
+        {
+          "index": 3,
+          "text": "Soft Light\n아름다움, 기억 또는 친절함."
+        },
+        {
+          "index": 4,
+          "text": "Motivated Lighting\n세계의 광원처럼 자연스럽게 조절한다."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Motivated Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Girl with a Pearl Earring 2003은 베르메르의 창문이 주광인 듯한 실내를 만든다. The Danish Girl은 방 안쪽으로 약해지는 큰 방향성 자연광을 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "그림을 복사하기보다 유리, 감쇠와 한쪽 방향의 원리를 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "창문 벽과 맞지 않는 정면 소프트 키나 부드러움을 요청했는데 블라인드의 강한 고보가 생길 수 있다. 빈 벽에서 주광이 오는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "유리 쪽을 밝게 하고 방 안쪽으로 빛이 약해지게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Window Light란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "창문으로 들어오는 것처럼 만든 크고 방향성 있는 빛입니다. 방 안쪽으로 약해지며 창문이 광원과 조명 변형기의 역할을 합니다."
+        },
+        {
+          "index": 2,
+          "text": "Window Light와 Bounce Light의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Window Light는 유리와 하늘을 통한 빛의 유입입니다. Bounce는 빛이 표면에서 다시 반사되는 방식으로 창문 빛이 벽에 닿은 뒤 생길 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Window Light는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "스튜디오보다 건축적인 느낌을 줘야 하는 낮 실내에 사용합니다. 밤의 전구가 주광인 이야기에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Window Light를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "유일한 창문 주광, 큰 방향성 광원과 방 안쪽의 감쇠를 지정하세요. 창문이 있는 벽과 하늘 상태도 밝힙니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Window Light example"
+    },
+    {
+      "index": 1,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 2,
+      "alt": "Motivated Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Window Light"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/hyper-saturation",
+  "sourceHtmlSha256": "b04eda63437d06cfbf494f9423cf80e80d83a4733eb6432b591d067d1badfd5f",
+  "description": "ハイパーサチュレーションは通常の記録を超えて色を強め、漆のつや、熱、夢のように見せる。事実より感情が強く響き、記録映像のパレットではなくなる。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "赤はぬれたエナメルのようになり、緑は毒やオペラを思わせる。"
+        },
+        {
+          "index": 1,
+          "text": "舞踊学校、武侠の砂漠、香港の廊下など、世界が塗られ、その絵の具自体が感情になる。差し色は隠れず、叫ぶ。"
+        },
+        {
+          "index": 2,
+          "text": "場所本来の色を信じさせたい場合には向かない。その場合はNatural Gradeを選ぶ。"
+        },
+        {
+          "index": 3,
+          "text": "自然な肌を残すTeal and Orangeの補色分離とも違う。基本色を本来からずらすCross Processの化学的な偶然でもない。Gialloはこの強度をよく使うが、彩度のつまみではなくジャンルの仕組みだ。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肌を見ながら、特に選んだ基本色の彩度を上げる。肌を分離して守っても、熱気に巻き込むように変えてもよい。"
+        },
+        {
+          "index": 1,
+          "text": "コントラストは高くても、お菓子のように平坦でもよい。彩度とは独立している。増幅する色を美術段階で用意しないと、グレーディングがプラスチック的な色を発明してしまう。"
+        },
+        {
+          "index": 2,
+          "text": "例：Hyper-saturated color on [Subject], Velvia intensity, reds like lacquer, a dream or a fever, not documentary."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "悪夢の廊下、何度も語り直された戦い、染料そのもののような恋愛など、感情が事実より強くあるべき場合に使う。記録的な真実を主張する映像には使わず、ティールとオレンジの強さとも混同しない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Teal and Orangeは、多くの場合中〜高彩度でも制御された補色の分離。Cross Processはシアンの影やマゼンタの肌など、色を本来と違う場所へ置く。"
+        },
+        {
+          "index": 1,
+          "text": "Gialloはこの強い色をよく含むジャンルの組み合わせ。Desaturationは彩度を反対方向へ動かす。"
+        },
+        {
+          "index": 2,
+          "text": "Giallo\nファッションでもあるホラー。"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        },
+        {
+          "index": 4,
+          "text": "Bleach Bypass\n戦争、犯罪、容赦のない世界。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Giallo"
+        },
+        {
+          "index": 1,
+          "alt": "Teal and Orange"
+        },
+        {
+          "index": 2,
+          "alt": "Bleach Bypass"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Suspiria（1977）は赤と青を最大限に響かせ、色を物理的な力として扱う。Heroは物語の異なる版を、彩度の高い布や砂漠の色面で整理する。"
+        },
+        {
+          "index": 1,
+          "text": "In the Mood for Loveは廊下やチャイナドレスの色を実生活以上に熱くする。ランプの静止画でなく、色の強度の表現原理を参考にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "制御した補色のTeal and Orangeや、基本色のずれたCross Processに化けやすい。シアンの影に桃色の肌、または本来と違う隣接色へずれた色相が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "本来の色相を実生活以上に強め、その色をすでに持つ美術を用意する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のHyper-Saturationとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "通常の記録を超えて色を強め、漆や熱を思わせる見た目にすることです。記録的な事実を主張する映像ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Hyper-SaturationとTeal and Orangeの違い"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orangeは暖かい肌を守る補色の組み合わせです。ハイパーサチュレーションはどんな色相にも使える彩度の音量つまみです。静かなティールとオレンジも、派手な赤と緑のオペラも作れます。"
+        },
+        {
+          "index": 4,
+          "text": "Hyper-Saturationはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "夢、熱、オペラ的なジャンルなど、感情を現実感より強めたいときに使います。場所をそのまま信じさせたいときには避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でHyper-Saturationをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Hyper-saturated color on [Subject], Velvia intensity, reds like lacquer, a dream or a fever, not documentaryと書き、強める色を明記します。自然な記録色や、代用のティールとオレンジを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Hyper-Saturationの例"
+    },
+    {
+      "index": 1,
+      "alt": "Giallo"
+    },
+    {
+      "index": 2,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 3,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 5,
+      "alt": "Hyper-Saturation"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/crash-zoom-in",
+  "sourceHtmlSha256": "e7d34daeff72cbd98ff98d54257dda5beb79f46cde90f5c31c1606f725be77a3",
+  "description": "Crash Zoom Inは通常カメラを固定し、広い画から細部へ焦点距離を急激に変える手法です。歩いて近づくより速く大きさが変わり、目立つ光学的な衝撃を作ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "衝撃、名前、武器、コミカルな決めを強調します。意図的に人工的に見せることが目的です。"
+        },
+        {
+          "index": 1,
+          "text": "観客が近づくのではなく、レンズによって一気に注意を向けさせます。数秒かけて考えを伝える場面や、空間を移動する場面には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "急な寄りの後は画を保ちます。ズームや揺れを続けると、アクセントが雑音になります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "被写体をズームの中心に置きます。制御された高速ズーム、または光学ズームらしい高解像度クロップを使い、画を歪ませないようにします。"
+        },
+        {
+          "index": 1,
+          "text": "寄る間は放射状のブレが生じ、最後のタイトな画で明確に止めます。オートフォーカスが迷わないようにします。"
+        },
+        {
+          "index": 2,
+          "text": "一秒未満の強い光学的な寄り、ズームブラー、その後の固定した接写、物理的なドリーなし、と指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "衝撃、気付き、コミカルな決めを強調するときに使います。たとえば名前が呼ばれた瞬間に顔へ一気に寄ります。"
+        },
+        {
+          "index": 1,
+          "text": "部屋の中を歩いて近づく動きの代わりには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Zoom Inは同じ光学ズームをゆっくり行います。Dolly Inは視差を伴い、人が近づくように感じられます。"
+        },
+        {
+          "index": 1,
+          "text": "Whip Panは焦点距離ではなく雲台の回転によってブレます。Crash Zoom Inはレンズを急に寄せて止めます。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom Out\n規模を衝撃的に明かす、または親密な瞬間を裏切ります。"
+        },
+        {
+          "index": 3,
+          "text": "Whip Pan\n場面転換、オチ、急な注意の移動に使います。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n空間内の位置を変えずに緊張感を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom Out"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ジャンゴ 繋がれざる者』は西部劇的な強調に急なズームを使い、『グランド・ブダペスト・ホテル』はコミカルな情報へ一気に寄ります。"
+        },
+        {
+          "index": 1,
+          "text": "『キル・ビル』や『ホット・ファズ』はクラッシュズームを目立たない技術ではなくジャンル表現として使います。衣装ではなく速度と静止を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "Django Unchained 2012\n急なズームが反応や西部劇風の対決を強調します。"
+        },
+        {
+          "index": 3,
+          "text": "The Grand Budapest Hotel 2014\n突然の構図変更がコミカルな情報を強調します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Django Unchained 2012"
+        },
+        {
+          "index": 1,
+          "alt": "The Grand Budapest Hotel 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは高速のDolly InやWhip Panです。放射状のズームブラーではなく、視差や水平方向のブレが出ることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "本体を固定し被写体を中心に置いて一気に寄り、タイトな画で止めます。無関係な手ブレは加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるCrash Zoom Inとは？"
+        },
+        {
+          "index": 1,
+          "text": "通常はカメラを固定したまま焦点距離を非常に速く伸ばし、広い画から細部へ一気に寄って止める手法です。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom InとDolly Inの違い"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Inはカメラが空間内を移動します。Crash Zoom Inはレンズだけを変え、放射状のブレを伴い、接近より句読点のように感じられます。"
+        },
+        {
+          "index": 4,
+          "text": "Crash Zoom Inはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "顔、銃、タイトル、ジョークなどを強く示したいときです。一つの場面の要点に使って止め、場所を巡るためには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCrash Zoom Inを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "一秒未満の急な光学ズーム、放射状ブラー、本体固定、明確な静止を指定し、ドリーや余分な揺れを禁止します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Crash Zoom Inの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom Out"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Django Unchained 2012"
+    },
+    {
+      "index": 10,
+      "alt": "The Grand Budapest Hotel 2014"
+    },
+    {
+      "index": 11,
+      "alt": "Crash Zoom In"
+    }
+  ]
+}

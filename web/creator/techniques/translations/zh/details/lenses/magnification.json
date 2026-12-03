@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/magnification",
+  "sourceHtmlSha256": "383f4ad67b70dd007203267ea5f6ffe0dd10b9c8b53d35b8c7ab9d060123acdb",
+  "description": "Magnification 是主体在传感器上的成像尺寸与真实尺寸之比。高倍率可让一厘米世界填满画面；它是比例数值，不是景别名称，也不自动等于微距镜头。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "刻意丢失尺度：蜱虫、火花或织物纤维成为地景。"
+        },
+        {
+          "index": 1,
+          "text": "Powers of Ten 像倍率阶梯，每一步改变何为地点；重点是真正光学上的接近，而非只裁切 4K 面孔。"
+        },
+        {
+          "index": 2,
+          "text": "如果只是从一米外拍演员 Close-Up，不适用；面孔填满画面也可能倍率很低。"
+        },
+        {
+          "index": 3,
+          "text": "如果重点是穿过微小空间的路径，应选 Probe Lens。Macro 常能达到 1:1，而 Magnification 是所需测量值。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "决定成像比例，如 1:2、1:1 或 2:1，选择能够实现它的微距、皮腔、探针或显微镜。按新尺度布光；表观运动和摄影机抖动也会随倍率放大。"
+        },
+        {
+          "index": 1,
+          "text": "景深急剧变浅。不要把数字裁切当光学放大：更多像素不等于更大成像比例。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Extreme magnification of [Subject], a world inside a centimeter, scale lost on purpose."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "当真实尺度必须比普通特写更近，例如一厘米内的世界时使用；不要把它作为紧裁人物肖像的同义词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Macro 是常能达到这些比例的近摄光学；Probe Lens 增加可进入微小世界的细长镜筒。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Close-Up 是局部景别，倍率可能仍低；Magnification 是尺度，不是 Insert Shot 的剪辑名称。"
+        },
+        {
+          "index": 2,
+          "text": "Macro\n故事发生在微观尺度。"
+        },
+        {
+          "index": 3,
+          "text": "Probe Lens\n进入摄影机机身无法到达的地方。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Macro"
+        },
+        {
+          "index": 2,
+          "alt": "Probe Lens"
+        },
+        {
+          "index": 3,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《微观世界》以真实高倍率呈现昆虫尺度的完整戏剧；Powers of Ten 以进出不同数量级的倍率作为结构。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴尺度语言，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Extreme Close-Up 或放大的 Close-Up：从肖像距离拍整只眼睛，景深仍较适中。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：传感器成像接近实物尺寸或更大、极浅焦点、一厘米地景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Magnification 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "主体在传感器上的成像尺寸与真实尺寸之比；高倍率让世界的微小部分填满画面。Close-Up 等景别名称不保证该比例。"
+        },
+        {
+          "index": 2,
+          "text": "Magnification 与 Macro 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Macro 是常可达到 1:1 的近摄镜头类别；Magnification 是得到的比例，探针和显微镜也能放大。面部肖像特写通常倍率较低。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Magnification？"
+        },
+        {
+          "index": 5,
+          "text": "需要将真实尺度缩小到一厘米或更少时使用；如果只需要紧裁人物则不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Magnification 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Extreme magnification of [Subject], a world inside a centimeter, scale lost on purpose. 指定物体，可能时写 1:1；禁止普通特写和简单数字裁切。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Magnification 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Macro"
+    },
+    {
+      "index": 3,
+      "alt": "Probe Lens"
+    },
+    {
+      "index": 4,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 5,
+      "alt": "Magnification"
+    }
+  ]
+}

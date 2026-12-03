@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/penguin-ride",
+  "sourceHtmlSha256": "ddcaf829c9b7e18cb545badd2b4771df0b670b163d3fa2f4e2909eaeca9435a8",
+  "description": "Penguin Rideはペンギンに乗る人物が氷、雪解け、場違いな街を進む不条理を真顔で描きます。動物が横に立つだけでは乗り物のギャグになりません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ギャグや夢の移動に。ドキュメンタリー風カメラ、正しい水平線、真剣な表情。空中の氷や街の雪解けを使います。"
+        },
+        {
+          "index": 1,
+          "text": "Dolphin Rideは明るい水、Skatedogは舗道のスポーツです。"
+        },
+        {
+          "index": 2,
+          "text": "飛べない鳥を乗り物にすること自体がギャグ。ペンギンを尊重する自然映画や、動物が画面内の伴侶にすぎない場合には向きません。"
+        },
+        {
+          "index": 3,
+          "text": "乗って、動いています。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "広角、乗り手の高さかやや下、24〜35mm。氷、雪、または不似合いな街路。"
+        },
+        {
+          "index": 1,
+          "text": "白い曇天か硬い極地の太陽。動物全体、騎乗した人物、空中の雪解けや氷の粒を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "静止画: Penguin-ride of [Subject], an absurd mount, ice gag, tourism of the wrong animal. 動画: [Subject] rides a penguin through ice or city, a straight-faced gag."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ギャグの通勤、氷上観光の夢、ありえない絵葉書に。野生動物の記録や人物の横にペンギンを置くだけの構図には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolphin Rideは海と水しぶき、Skatedogは低い舗道のスポーツです。"
+        },
+        {
+          "index": 1,
+          "text": "Puffin Rideは崖と飛べる海鳥。Penguin Rideは氷か場違いな街で飛べない鳥に乗る同じ絵葉書の規則です。"
+        },
+        {
+          "index": 2,
+          "text": "Dolphin Ride\n乗り物自体がギャグです。"
+        },
+        {
+          "index": 3,
+          "text": "Skatedog\n低い位置で馬鹿馬鹿しさを保ちます。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolphin Ride"
+        },
+        {
+          "index": 2,
+          "alt": "Skatedog"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ペンギン騎乗を代表する長編映画はありません。極地の記録から氷と身体の文法を借り、不可能な観光として演じます。"
+        },
+        {
+          "index": 1,
+          "text": "実際に起きたように見える絵葉書の規則です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物の横に立つペンギンやふざけた合図。騎乗していないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "動く鳥に人物を乗せ、氷や雪解けを空中に散らし、ドキュメンタリー風に撮ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPenguin Rideとは？"
+        },
+        {
+          "index": 1,
+          "text": "氷上や場違いな街でペンギンに乗るギャグを真顔で描く表現。動物が乗り物であり、横に立つだけではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Penguin RideとDolphin Rideの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dolphinは明るい水とクジラ類。Penguinは氷、雪解け、飛べない鳥。同じ記録風の絵葉書でも物理が異なります。"
+        },
+        {
+          "index": 4,
+          "text": "Penguin Rideを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "ギャグや夢の移動に。野生動物を尊重する自然映画には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "氷か街の広角、騎乗した人物と Penguin-ride of [Subject], an absurd mount, ice gag, tourism of the wrong animal. を指定。動画なら [Subject] rides a penguin through ice or city. とし、表情は真剣にします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ペンギン騎乗の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dolphin Ride"
+    },
+    {
+      "index": 5,
+      "alt": "Skatedog"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "ペンギンに乗る"
+    }
+  ]
+}

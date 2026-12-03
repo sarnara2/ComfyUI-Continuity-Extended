@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/shoulder-level",
+  "sourceHtmlSha256": "6c739974f2f71926497257812a70a9fa5eb08dfa244aae703b46376cdc189781",
+  "description": "숄더 레벨 카메라는 눈보다 약간 낮은 어깨 높이로 걷는 동행자의 시점에 놓인다. Eye Level보다 덜 정형적이고 Low Angle보다 덜 위압적이며 얼굴은 여전히 중심이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "혼란스러운 Handheld 표현 없이 움직이는 인물과 함께한다. 거리에서 나란히 걷는 다른 사람처럼 렌즈가 약간 낮은 위치에 있어 작은 흔들림을 받을 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "The Hurt Locker의 폭탄 처리 장면과 Goodfellas의 나이트클럽 접근은 사람이 함께 걷는 듯 이동하기 때문에 이 높이를 자주 사용한다. Over-the-Shoulder Coverage와는 다르다."
+        },
+        {
+          "index": 2,
+          "text": "OTS는 다른 사람의 어깨가 전경에 나온다. Shoulder Level은 가까운 어깨 없이 인물 단독 화면이나 Follow Shot일 수 있다."
+        },
+        {
+          "index": 3,
+          "text": "이 이름은 카메라 높이를 뜻한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라를 쇄골이나 어깨 높이, 보통 눈보다 5~20cm 아래에 둔다. 수평선은 거의 유지하고 아주 약한 올려다보기는 가능하지만 위압적인 기울기로 만들지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "35mm는 동행하는 시점에 자주 쓰인다. Steadicam이나 Gimbal Shot으로 높이를 유지하되 흔들림을 스타일로 추가하지 않을 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "눈보다 약간 낮은 어깨 높이와 걷는 동행자의 시점을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "방과 거리에서 움직이는 인물과 동행할 때 사용한다. 예를 들어 군인이나 진행자 옆 몇 피트 거리에서 어깨 높이로 걸으며 얼굴은 알아볼 수 있고 바닥은 화면을 지배하지 않게 한다."
+        },
+        {
+          "index": 1,
+          "text": "거친 핸드헬드를 대신하거나 단지 높이만 뜻하지 않는 OTS를 이 이름으로 부르지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Eye Level은 눈동자 높이로 동등한 인물상을 만든다. Hip Level은 허리띠까지 내려간다."
+        },
+        {
+          "index": 1,
+          "text": "Low Angle은 의도적으로 위로 기울인다. Over-the-Shoulder Coverage는 가까운 다른 사람의 어깨가 있지만 Shoulder Level에는 없어도 된다."
+        },
+        {
+          "index": 2,
+          "text": "Point of View는 동행자가 아닌 인물의 눈이 된다. Follow Shot은 이동 경로이고 Shoulder Level은 그 경로의 높이다."
+        },
+        {
+          "index": 3,
+          "text": "Eye Level\n기본적인 수평 시선이다. 의도가 없으면 위나 아래로 기울이지 않는다."
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n취약함, 감시 또는 방의 배치를 보여 준다."
+        },
+        {
+          "index": 5,
+          "text": "Low Angle\n권력, 기념비적 느낌 또는 위압감을 표현한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 1,
+          "alt": "High Angle"
+        },
+        {
+          "index": 3,
+          "alt": "Low Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Hurt Locker는 거리와 방에서 군인의 높이에 머물러 발코니에서 관찰하는 대신 함께 걷게 한다. Goodfellas의 Copacabana 접근은 부엌을 지나며 Henry의 눈이 아닌 동행자 높이에서 함께 도착한다."
+        },
+        {
+          "index": 1,
+          "text": "전체 이동 경로보다 카메라 높이를 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "너무 높고 정형적인 Eye Level이나 너무 기울어진 Low Angle로 잘못 표현될 수 있다. 눈동자 높이가 정확히 같거나 천장이 과하게 들어오는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "카메라를 어깨 높이에 두고 많아야 약간만 올려다보며 동행 거리를 유지한다. 다른 배우의 흐린 어깨가 화면을 차지하면 OTS다."
+        },
+        {
+          "index": 2,
+          "text": "인물의 손이 관객 자신의 손처럼 들어오면 First-Person이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Shoulder Level이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "피사체의 눈보다 약간 낮은 걷는 동행자 높이에 카메라를 두는 방식입니다. 보통 수평선을 거의 유지하는 높이 선택입니다."
+        },
+        {
+          "index": 2,
+          "text": "Shoulder Level과 Eye Level의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Eye Level은 눈동자 높이를 맞춘 동등하고 정형적인 구도입니다. Shoulder Level은 몇 인치 낮아 옆에서 함께 걷는 느낌이 납니다."
+        },
+        {
+          "index": 4,
+          "text": "Shoulder Level은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "위압적인 틸트나 정형적인 눈높이 고정 없이 움직이는 인물과 함께할 때 사용합니다. 동등한 정지 대화나 허리띠 높이 대치에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Shoulder Level을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 눈보다 약간 낮은 어깨 높이, 걷는 동행자 시점과 거의 수평인 수평선을 지정하세요. Eye Level과 Low Angle은 제외하고 영상에서는 그 높이로 따라갑니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Shoulder Level example"
+    },
+    {
+      "index": 1,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 2,
+      "alt": "High Angle"
+    },
+    {
+      "index": 4,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 6,
+      "alt": "Shoulder Level"
+    }
+  ]
+}

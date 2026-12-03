@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/ink-riot",
+  "sourceHtmlSha256": "dd30f7d462dabb6566629dff64c3216f261f37241cf340c4ad51713b3e06fbc5",
+  "description": "Ink Riotは、写真のように撮られた人物の周囲の空気を液体の書が占め、黒や色が広がり、垂れ、筆から爆発する表現です。インクは模様ではなく天候であり、カメラと判別できる顔を保ちます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "反撃するページのような画面。人物は保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "頬を越えるにじみ、出入口を隠す飛沫、まだ目に届かない黒い波など、インクに激しさを任せます。タイトル、音楽、内面が混乱した人物に向いています。"
+        },
+        {
+          "index": 2,
+          "text": "刑事ドラマの通常描写では、クレジット以外は難しいでしょう。位置関係、視線、明瞭なインサートが必要な場面には不向きです。"
+        },
+        {
+          "index": 3,
+          "text": "顔が埋もれれば、場面ではなく絵の具の素材動画です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定カメラか、飛沫を追わないわずかな手持ち。目線の高さ、35〜50mm、被写体にピントを合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "ナトリウム灯、窓、実光源などで人物に影を作ります。インクを空気中に広がり垂れる物質として指定します。"
+        },
+        {
+          "index": 2,
+          "text": "色は一つのパレットに絞り、目を見えるようにします。"
+        },
+        {
+          "index": 3,
+          "text": "例: Ink riot around [Subject], black and color blooming in liquid, calligraphy as explosion, a page that fights."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "タイトル、感情の崩壊、室内があふれ出す音楽の静止画に。会話で切り返す必要のある二人のショットには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Collageは乾いた切り紙と縁で、液体ではありません。Mixed Mediaは素材や手法を重ねます。"
+        },
+        {
+          "index": 1,
+          "text": "Akrillは世界に乗る厚い絵の具。Ink Riotは写真らしい顔の周囲を舞う書です。"
+        },
+        {
+          "index": 2,
+          "text": "Collage\n複数の画像を重ねます。"
+        },
+        {
+          "index": 3,
+          "text": "Mixed Media\n一つの媒体に真実を独占させません。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Collage"
+        },
+        {
+          "index": 1,
+          "alt": "Mixed Media"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "張芸謀の『HERO』は身体の周囲の天候として水中の墨を使い、『シン・シティ』のタイトルはインクを世界として扱います。"
+        },
+        {
+          "index": 1,
+          "text": "静止画も濡れたように見せます。借りるのは液体の原理であり、画面そのものではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物を埋めたり、Comicの網点と油絵を同時に加えたりすること。目が見えない、または全媒体が一画面にあるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "一つのインクパレット、写真らしい顔、固定カメラ、空気中の物質としてのインクを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のInk Riotとは？"
+        },
+        {
+          "index": 1,
+          "text": "写真らしい人物の周囲でインクが天候のように広がり、垂れる書の表現。カメラの位置と判別できる顔は保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "Ink RiotとCollageの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Collageは乾いた縁を持つ切り抜き。Ink Riotは空気中の液体です。層を剥がせそうならCollage、濡れて見せたいならInk Riotです。"
+        },
+        {
+          "index": 4,
+          "text": "Ink Riotを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "タイトル、音楽、内面があふれる人物に。刑事ドラマの通常描写や明瞭な視線が必要な場面には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "人物、固定カメラ、キーライトを指定し Ink riot around [Subject], black and color blooming in liquid, calligraphy as explosion, a page that fights. と書きます。目を保ち一つのパレットに絞ります。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Ink Riotの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Collage"
+    },
+    {
+      "index": 4,
+      "alt": "Mixed Media"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "飛び散るインク"
+    }
+  ]
+}

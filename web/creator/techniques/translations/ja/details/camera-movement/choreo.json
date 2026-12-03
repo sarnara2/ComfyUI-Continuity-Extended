@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/choreo",
+  "sourceHtmlSha256": "902d766d2ada8032ddd694de643576627adebf8adc6325d8c2892b68c15a4be8",
+  "description": "Choreoは身体とレンズを一つの動きのフレーズとして時間を合わせます。足運び、回転、カメラの支持が同じ拍を共有し、そのフレーズで終わります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "動きの配置が音楽です。ダンスフロア、ミュージカル、一部の格闘場面ではカメラは記録者ではなく相手になります。"
+        },
+        {
+          "index": 1,
+          "text": "持ち上げる、回る、止まるという一つのフレーズ。拍が終わった後の余計な飾りは別のショットに見えます。"
+        },
+        {
+          "index": 2,
+          "text": "通常の描写には向きません。台詞に肩越しが必要ならその台詞を撮ります。"
+        },
+        {
+          "index": 3,
+          "text": "踊り手から離れて漂うChoreoはデュエットではなく見学です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Steadicam、ドリー、ジブを使い、床の印と共通のテンポで俳優とカメラを一つのシステムとして練習します。高さは通常人間の範囲です。"
+        },
+        {
+          "index": 1,
+          "text": "相手やセットの視差を拍に合わせます。例: Choreographed camera with [Subject], bodies and lens timed together, one phrase of movement, dance-floor blocking."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ダンス、格闘、歩行が一つの音楽的な文章として書かれた場面に。共有のリズムがない場面を美しくするためには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Steadicamはフレーズを運べる安定装置であり考え方ではありません。Onerは長さの概念で、踊る場合も踊らない場合もあります。"
+        },
+        {
+          "index": 1,
+          "text": "Choreoは拍が短ければ短くても成立します。"
+        },
+        {
+          "index": 2,
+          "text": "Steadicam\n建築の中をつなぐ長い移動。"
+        },
+        {
+          "index": 3,
+          "text": "Oner\n場面そのものが移動になります。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 2,
+          "alt": "Oner"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ラ・ラ・ランド』はカメラと踊り手を同じ拍で配置し、『シェルブールの雨傘』は色、足運び、レンズを一つのフレーズとして扱います。"
+        },
+        {
+          "index": 1,
+          "text": "時間を合わせた動きの配置の文法として参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "漂うSteadicamとの混同。身体のフレーズが終わった後もカメラが進むのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "一つの拍、共有する停止、余計な移動なしを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のChoreoとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラが身体と拍を共有し、一つの動きのフレーズを作って止まる、踊りの相手のような表現です。"
+        },
+        {
+          "index": 2,
+          "text": "ChoreoとSteadicamの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Steadicamは安定装置。Choreoは身体の配置とレンズの時間を合わせる考え方で、装置、ドリー、ジブのどれでも使えます。"
+        },
+        {
+          "index": 4,
+          "text": "Choreoを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "一つの音楽的な文章として書かれたダンス、格闘、歩行に。標準的な会話描写には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "身体とレンズが一つのフレーズを共有して止まるよう指定。例: Choreographed camera with [Subject], bodies and lens timed together, one phrase of movement, dance-floor blocking."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "振付カメラの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 5,
+      "alt": "Oner"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "振付カメラ"
+    }
+  ]
+}

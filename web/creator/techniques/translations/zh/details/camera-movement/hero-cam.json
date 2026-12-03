@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/hero-cam",
+  "sourceHtmlSha256": "9524c53c7e4fae1ca774e21ac4d33dd562b7708a1f595de41fafe81e13b9a3f2",
+  "description": "Hero Cam 是带轮廓光的低位四分之三角度跟拍行走，以步行速度呈现漫画式英雄登场。关键是低机位、跟随移动和明确的边缘光，不是静态低角度。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让人物看起来势不可挡。适合登场、片头行走或胸有成竹的角色：摄影机在臀部或膝部高度，以四分之三角度跟拍慢走并加入轮廓光。"
+        },
+        {
+          "index": 1,
+          "text": "Glam 强调美感而不要求行走；站立人物的静态低角度不属于此镜头。"
+        },
+        {
+          "index": 2,
+          "text": "人物应当行走，摄影机也应移动。"
+        },
+        {
+          "index": 3,
+          "text": "不要使用急速变焦。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在臀部或膝部高度从前方四分之三角度沿一个方向跟拍。轮廓光或侧后光将人物与灰尘或城市背景分开。"
+        },
+        {
+          "index": 1,
+          "text": "默认步行而非冲刺，除非另有说明。提示词：Hero-cam on [Subject], low three-quarter, rim light, a walk that sells myth, comic-book arrival."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合显得势不可挡的登场行走，不适合坐着交谈。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low Angle 只是可固定的低机位；Tracking Shot 可在任意高度跟随，不要求轮廓光与步行组合。"
+        },
+        {
+          "index": 1,
+          "text": "Glam 是美颜布光而非移动路径；Hero Cam 结合行走、低位四分之三角度和轮廓光。"
+        },
+        {
+          "index": 2,
+          "text": "Low Angle\n表现力量、纪念碑感或威慑。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n陪伴行走者，镜头是一段旅程。"
+        },
+        {
+          "index": 4,
+          "text": "Glam\n突出面部美感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Glam"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《黑暗骑士》和《黑豹》的片头行走体现了这种视觉语言：步行速度、低位四分之三角度、边缘光。借鉴手法，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是静态低角度肖像：人物站着，摄影机不移动，也没有行走。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：在臀部或膝部高度以四分之三角度跟拍步行，并加入轮廓光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Hero Cam 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "带轮廓光的低位四分之三角度跟拍行走，结合机位高度、移动和边缘光，以步行速度表现登场。"
+        },
+        {
+          "index": 2,
+          "text": "Hero Cam 与 Low Angle 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Low Angle 可以是固定静帧；Hero Cam 需要人物行走、摄影机跟随，通常还需要轮廓光。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Hero Cam？"
+        },
+        {
+          "index": 5,
+          "text": "适合登场和片头行走，不适合坐着交谈。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Hero Cam 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明低位四分之三角度跟拍行走并加入轮廓光。例如：Hero-cam on [Subject], low three-quarter, rim light, a walk that sells myth, comic-book arrival."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Hero Cam 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Glam"
+    },
+    {
+      "index": 8,
+      "alt": "Hero Cam"
+    }
+  ]
+}

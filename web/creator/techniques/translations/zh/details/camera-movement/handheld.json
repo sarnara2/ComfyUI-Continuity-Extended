@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/handheld",
+  "sourceHtmlSha256": "beaa9d9e89ed23fbc347c3e2ad7a73bd8c0ba47edf43937adee6ae0526894d17",
+  "description": "Handheld 是不使用稳定背心或云台的持机拍摄，呼吸、细微晃动和器材重量留在画面中，体现操作者身体感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于紧迫感、纪录片式现场感或无法平静的心理；操作者仿佛置身现场，使逃生路线与脆弱感可感知。"
+        },
+        {
+          "index": 1,
+          "text": "好的晃动来自注意力和行动，不是套用插件；正式固定镜头或给三脚架素材随机加抖动时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "精心设计的车内袭击镜头不能简单描述为普通汽车里一个人拿稳定器。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将摄影机架在肩部、胸前或低位，保留步态和呼吸，不要全部稳定掉。"
+        },
+        {
+          "index": 1,
+          "text": "身体承担云台角色，曝光和对焦更难。提示词：handheld, breathing micro-shake, documentary immediacy, organic micro-tremors, no stabilization."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合紧迫感、纪录片现场感或焦躁心理，例如人群突袭中操作者无法获得干净视野。"
+        },
+        {
+          "index": 1,
+          "text": "静置桌面产品不适合手持。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Steadicam 机械隔离脚步；Gimbal Shot 通过电机抑制滚转与高频抖动。"
+        },
+        {
+          "index": 1,
+          "text": "Handheld 保留操作者身体感；Follow Shot 可以手持，但跟随是机位关系而非支撑方式。"
+        },
+        {
+          "index": 2,
+          "text": "Gimbal Shot\n无需稳定背心也能快速平稳拍摄。"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n穿过建筑的长连接运动。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gimbal Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《阿尔及尔之战》以新闻片般的现场感呈现街头袭击；《罗塞塔》和《拆弹部队》保留身体与呼吸。"
+        },
+        {
+          "index": 1,
+          "text": "《谍影重重3》以强烈手持作为打斗语法；《人类之子》的车内袭击是乘客之间精心设计的路径，不是随机抖动。"
+        },
+        {
+          "index": 2,
+          "text": "《人类之子》（2006）\n从车内乘客之间的移动视角观看公路袭击。"
+        },
+        {
+          "index": 3,
+          "text": "《人类之子》（2006）\n摄影机陪伴西奥穿越起义现场。"
+        },
+        {
+          "index": 4,
+          "text": "《阿尔及尔之战》（1966）\n街头袭击与人群具有新闻片般的现场感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Children of Men 2006"
+        },
+        {
+          "index": 1,
+          "alt": "Children of Men 2006"
+        },
+        {
+          "index": 2,
+          "alt": "The Battle of Algiers 1966"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是在云台或固定镜头上套用抖动预设；迹象是没有重量的摇晃或水平线完美却出现虚假抖动。"
+        },
+        {
+          "index": 1,
+          "text": "体现操作者持机重量、呼吸和注意力，不使用电子锁定。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Handheld 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机由身体持握而无稳定器，操作者的重量、呼吸和微小颤动保留在画面中。"
+        },
+        {
+          "index": 2,
+          "text": "Handheld 与 Steadicam 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam 隔离脚步实现平稳行走；Handheld 将脚步和呼吸留在画面中。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Handheld？"
+        },
+        {
+          "index": 5,
+          "text": "希望拍摄方式表现现场感、纪录片视角或惊慌时；需要固定镜头时不要添加抖动。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Handheld 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 handheld, natural operator shake, breathing micro-tremors, no stabilization, no gimbal，并指定画面中的人物及空间。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Handheld 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Gimbal Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Children of Men 2006"
+    },
+    {
+      "index": 10,
+      "alt": "Children of Men 2006"
+    },
+    {
+      "index": 11,
+      "alt": "The Battle of Algiers 1966"
+    },
+    {
+      "index": 12,
+      "alt": "Handheld"
+    }
+  ]
+}

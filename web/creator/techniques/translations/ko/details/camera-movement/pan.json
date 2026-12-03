@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/pan",
+  "sourceHtmlSha256": "476b527be839a21f6aeed9c30d02305e78cd56d7ca5ed934d3cab4b6d51c48b2",
+  "description": "팬은 고정된 위치에서 카메라를 수직축 기준으로 수평 회전하는 촬영법이다. 지지대는 이동하지 않고 화면이 주변을 훑는 동안 수평선을 유지한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "발을 옮기지 않고 두 정보를 연결한다. 시선, 풍경, 두 번째 인물을 드러내거나 따라가고 예고하거나 늦출 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "작은 팬은 화면 속 인물 배치와 힘의 관계가 바뀔 때 카메라가 거의 드러나지 않도록 구도를 조정한다. 이유 없는 지속적인 흔들림은 이런 변화를 약하게 만든다."
+        },
+        {
+          "index": 2,
+          "text": "새롭게 연결할 정보가 없다면 팬은 산만하다. 시차가 필요하다면 회전이 아닌 트럭이나 돌리를 사용한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "삼각대나 고정된 원격 헤드를 사용한다. 수직축을 중심으로 회전하며 의도적인 더치 각도가 아니라면 수평을 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "속도는 천천히, 대상을 따라가거나 휩처럼 빠르게 선택한다. 빠른 팬에서는 가까운 물체가 가장자리에서 흐려지지만 돌리처럼 서로 어긋나지는 않는다."
+        },
+        {
+          "index": 2,
+          "text": "프롬프트에는 고정된 지점에서 수직축을 중심으로 카메라를 회전하며 [Subject]를 수평으로 훑는다고 쓴다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "한 위치에서 총과 얼굴, 창문과 거리, 말하는 사람과 듣는 사람처럼 두 정보를 연결할 때 사용한다. 레일 이동을 대신해 공간 이동을 흉내 내지는 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pan Left와 Pan Right는 방향을 나타낸다. Whip Pan은 같은 축에서 연결부가 흐려질 정도로 빠른 팬이다."
+        },
+        {
+          "index": 1,
+          "text": "Tilt는 다른 축으로 상하 회전한다. Dolly는 본체가 움직여 시차가 생긴다."
+        },
+        {
+          "index": 2,
+          "text": "Pan Left\n지지대를 움직이지 않고 같은 공간의 두 대상을 연결한다."
+        },
+        {
+          "index": 3,
+          "text": "Pan Right\n반대 방향으로 팬하며 이야기의 핵심에서 멈춘다."
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan\n전환, 웃음의 핵심 또는 갑작스러운 시선 이동에 사용한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pan Left"
+        },
+        {
+          "index": 2,
+          "alt": "Pan Right"
+        },
+        {
+          "index": 4,
+          "alt": "Whip Pan"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Searchers와 There Will Be Blood는 고정된 위치에서 땅을 훑는다. Eyes Wide Shut은 춤추는 두 사람이 움직일 때 구도를 조정한다."
+        },
+        {
+          "index": 1,
+          "text": "12 Angry Men은 배심원의 관계가 바뀔 때 구도를 다시 잡는다. Rear Window는 안뜰을 살핀다."
+        },
+        {
+          "index": 2,
+          "text": "The Stendhal Syndrome은 박물관을 팬으로 훑는다."
+        },
+        {
+          "index": 3,
+          "text": "Eyes Wide Shut 1999\n무도회 장면에서 춤추는 상대의 움직임에 따라 구도를 조정한다."
+        },
+        {
+          "index": 4,
+          "text": "12 Angry Men 1957\n배심원들의 관계가 바뀌면서 집단의 위치도 변한다."
+        },
+        {
+          "index": 5,
+          "text": "Rear Window 1954\n도입부에서 안뜰과 아파트를 살핀다."
+        },
+        {
+          "index": 6,
+          "text": "The Stendhal Syndrome 1996\n박물관을 파노라마처럼 훑는다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Eyes Wide Shut 1999"
+        },
+        {
+          "index": 1,
+          "alt": "12 Angry Men 1957"
+        },
+        {
+          "index": 2,
+          "alt": "Rear Window 1954"
+        },
+        {
+          "index": 3,
+          "alt": "The Stendhal Syndrome 1996"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "트럭 이동으로 잘못 표현될 수 있다. 카메라가 이동한 것처럼 전경의 겹침이 달라지는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "위치를 고정하고 수평 회전만 하며 수평선을 유지한다. 공간 이동이 아니라 회전으로 연결한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Pan이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "고정된 위치에서 카메라를 수평으로 회전해 왼쪽이나 오른쪽의 정보를 연결하는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Pan과 Dolly의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Pan은 고정된 지지대에서 회전해 위치가 바뀌지 않습니다. Dolly는 카메라가 공간을 이동해 시차가 생깁니다."
+        },
+        {
+          "index": 4,
+          "text": "Pan은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "이동 없이 두 정보를 연결하거나 인물 배치에 맞춰 구도를 바꿀 때 사용합니다. 실제 공간 이동을 흉내 내는 데는 쓰지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Pan을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "삼각대와 수평선 유지, 본체 이동 없음을 지정하세요. 예: Pan across [Subject], camera rotating on its vertical axis from a fixed point, a horizontal sweep of the world."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Pan 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Pan Left"
+    },
+    {
+      "index": 5,
+      "alt": "Pan Right"
+    },
+    {
+      "index": 7,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 9,
+      "alt": "Eyes Wide Shut 1999"
+    },
+    {
+      "index": 10,
+      "alt": "12 Angry Men 1957"
+    },
+    {
+      "index": 11,
+      "alt": "Rear Window 1954"
+    },
+    {
+      "index": 12,
+      "alt": "The Stendhal Syndrome 1996"
+    },
+    {
+      "index": 13,
+      "alt": "Pan"
+    }
+  ]
+}

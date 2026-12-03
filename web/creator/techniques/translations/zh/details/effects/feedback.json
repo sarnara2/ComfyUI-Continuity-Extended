@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/feedback",
+  "sourceHtmlSha256": "40da0f2f9c1acb9aa21b8e47628be4fe0736c6eeb16eeea11039834098964f6a",
+  "description": "Video Feedback 将摄影机对准显示自身实时输出的屏幕，重复拍摄形成同一图像逐层缩小的递归走廊。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "媒介凝视自己：电子屏上的脸被反复拍摄，房间变成同一视线组成的走廊。"
+        },
+        {
+          "index": 1,
+          "text": "适合观看、广播或无法逃离信号的心智；普通动作循环不适合。"
+        },
+        {
+          "index": 2,
+          "text": "最后一帧仅接回第一帧是时间循环，并非摄影机吞噬自己的屏幕。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将镜头对准显示实时画面的屏幕，略微偏轴可形成走廊。"
+        },
+        {
+          "index": 1,
+          "text": "正对屏幕可形成矩形层层嵌套；增益、延迟及荧光或像素泛光控制隧道扩张。"
+        },
+        {
+          "index": 2,
+          "text": "主体通常靠近屏幕，使第一层清晰可辨。提示词：video feedback around the subject: camera looking into its own output, infinite corridor of the same face."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合人物被困在传播信号、片头或显示器之夜；需要清楚空间的普通对话不宜作为壁纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Kaleidoscope 将一幅图像镜像成对称碎片；Feedback 嵌套同一画面的多代拍摄。"
+        },
+        {
+          "index": 1,
+          "text": "Infinite Loop 在时间上连接最后一帧与第一帧；Feedback 是光学递归。"
+        },
+        {
+          "index": 2,
+          "text": "Kaleidoscope\n装饰或径向图案。"
+        },
+        {
+          "index": 3,
+          "text": "Infinite Loop\n没有进展的持续。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Kaleidoscope"
+        },
+        {
+          "index": 1,
+          "alt": "Infinite Loop"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "20 世纪 60 年代录像实验将摄影机对准监视器产生图像隧道；《神秘博士》的 howlaround 片头是著名广播例子。"
+        },
+        {
+          "index": 1,
+          "text": "音乐视频仍使用同样的递归走廊；借鉴语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Kaleidoscope 或简单视频循环：出现镜像楔形，或行走循环却没有嵌套屏幕。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机对准自己的输出，让不同代图像沿隧道缩小。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Feedback 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机对准自身实时输出，画面反复被拍摄并形成嵌套走廊，伴随泛光和延迟。"
+        },
+        {
+          "index": 2,
+          "text": "Feedback 与 Kaleidoscope 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Kaleidoscope 镜像同一图像形成对称碎片；Feedback 重拍监视器画面并堆叠多代。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Feedback？"
+        },
+        {
+          "index": 5,
+          "text": "故事涉及广播、催眠或困在信号里的脸时；普通动作循环不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Feedback 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 video feedback, camera looking into its own output, infinite corridor of the same face；动态画面自我吞噬形成隧道，第一层保持可辨。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Feedback 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Kaleidoscope"
+    },
+    {
+      "index": 4,
+      "alt": "Infinite Loop"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Feedback"
+    }
+  ]
+}

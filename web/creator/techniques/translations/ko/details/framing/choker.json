@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/choker",
+  "sourceHtmlSha256": "8030d4ab45ec7ab686572b7bf8af2e3f5cede236deed6e5537e6ce5120a1f705",
+  "description": "초커 샷 또는 빅 클로즈업(BCU)은 얼굴을 이마선부터 턱까지 매우 좁게 담는다. 머리 가장자리도 잘릴 수 있고 어깨와 배경은 거의 보이지 않는다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "인물을 자신의 얼굴 안에 가둔다. 몸짓을 할 공간이나 숨을 옷깃도, 화면 구석의 방도 없다."
+        },
+        {
+          "index": 1,
+          "text": "감정은 눈과 입, 주변의 작은 근육으로 표현된다. 침을 삼키는 목이나 어깨, 가슴 높이의 손이 필요하다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "한 부위의 모공만 필요하다면 더 좁은 세부 구도를 사용한다. 고백, 붕괴 또는 벗어날 수 없는 응시를 담고 증명사진처럼 느껴지기 전에 컷한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "위쪽을 이마선, 아래쪽을 턱에 맞춘다. 귀도 자주 잘린다."
+        },
+        {
+          "index": 1,
+          "text": "머리 위 여백은 거의 없다. 인물 촬영 거리의 75~100mm는 얼굴이 부풀어 보이는 것을 막는다. 가까운 광각은 머리를 왜곡한다."
+        },
+        {
+          "index": 2,
+          "text": "위압적인 기울기를 의도하지 않는다면 Eye Level에 두고 가까운 눈에 초점을 맞춘다."
+        },
+        {
+          "index": 3,
+          "text": "땀을 보이게 빛을 강하게 하거나 연기 자체가 중심이라면 부드럽게 감싼다. [Subject]의 이마선부터 턱까지와 거의 없는 배경을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "속삭이는 고백이나 감옥처럼 느껴지는 탁자 건너편의 응시처럼 감정이 숨을 곳 없을 때 사용한다. 상체의 몸짓이나 얼굴 전체가 아닌 눈·입 하나가 중요하다면 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Extreme Close-Up은 얼굴보다 좁은 한 부위다. Close-Up은 어깨 윗부분과 머리 주변의 약간의 여유를 포함한다."
+        },
+        {
+          "index": 1,
+          "text": "Choker 또는 BCU는 몸 없이 완전한 얼굴을 담는 중간 크기다. BCU와 ECU를 같은 뜻으로 취급하지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        },
+        {
+          "index": 3,
+          "text": "Close-Up\n중요한 대사의 미세한 표정을 읽는다."
+        },
+        {
+          "index": 4,
+          "text": "Medium Close-Up\n몸짓을 잃지 않고 대화한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 2,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 3,
+          "alt": "Medium Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Persona는 얼굴이 화면 전체를 차지해 정체성이 서로 바뀌기 시작할 정도로 가까이 간다. Black Swan은 연기에 더 이상 숨을 무대 뒤가 없을 때 이 거리를 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "인물의 외모를 복사하기보다 압박의 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "눈 하나만 보이는 Extreme Close-Up이나 어깨가 남은 Close-Up으로 잘못 표현될 수 있다. 턱이 없는 조각이나 옷깃과 머리 위 여백이 보이는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "이마선과 턱을 화면 경계로 두고 턱 아래는 제외한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Choker Shot이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "빅 클로즈업이라고도 하며 보통 이마선부터 턱까지 얼굴을 매우 좁게 담아 어깨와 배경이 거의 없는 구도입니다. 한 부위만 담는 ECU와 다릅니다."
+        },
+        {
+          "index": 2,
+          "text": "Choker Shot과 Close-Up의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up은 머리와 어깨 윗부분, 약간의 여유를 남깁니다. Choker는 이마선과 턱에서 잘라 얼굴 전체가 중심이 됩니다. 쇄골이나 옷깃이 보이면 Close-Up입니다."
+        },
+        {
+          "index": 4,
+          "text": "Choker Shot은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "고백, 공포 또는 응시처럼 얼굴이 숨을 곳 없어야 할 때 사용합니다. 일반 대화나 얼굴 전체가 아닌 한 부위가 중요할 때는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Choker Shot을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 이마선부터 턱까지, 배경은 거의 없고 어깨는 제외한다고 지정하세요. 영상에서는 고개를 끄덕여도 가슴이나 하늘이 들어오지 않게 구도를 유지합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Choker Shot example"
+    },
+    {
+      "index": 1,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 3,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 4,
+      "alt": "Medium Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Choker Shot (BCU)"
+    }
+  ]
+}

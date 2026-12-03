@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/dolly-right",
+  "sourceHtmlSha256": "f68fdbed28a0455b7d3393e1f9121aaae87abb4d7964247acad2bfec634249d5",
+  "description": "Dolly RightまたはTruck Rightはカメラ本体をパンせず右へ横移動します。画面の片側から新しい空間が入り反対側が去り、層ごとの視差が移動を示します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "方向は情報を見せる順序です。右へ横移動して、画面右の外にいた聞き手、ドア、脅威を見せられます。"
+        },
+        {
+          "index": 1,
+          "text": "地平は水平で世界だけが流れます。カメラを回してちらりと見る場合や数cmのスライダーで十分な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "装飾的な移動ではなく情報が現れる側を選びます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "平行なレールを使い、高さと上下の角度を一定にします。意図的に動きを組み合わせない限り補正のパンはせず、地平を固定します。"
+        },
+        {
+          "index": 1,
+          "text": "右への横ドリー、滑らかな移動、層ごとの視差、固定した地平を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Leftの逆として新情報が現れる方向を選びます。例えば車の横を右へ進み二人目の乗客を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "理由なく一つの映像で両方向に往復しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Leftは同じ物理の逆方向。Pan Rightは回転するだけです。"
+        },
+        {
+          "index": 1,
+          "text": "Tracking Shotは被写体も動くときにこの横軸を使い、Dolly Rightは静止した列を見渡すこともできます。Slider Shotは同じ直線の短い版です。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Left\n向きを変えず空間を見渡すか歩く人に伴走します。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n歩く人に伴走します。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Left"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『トゥモロー・ワールド』は固定位置から見るのではなく実際の街路をカメラが移動し、『ザ・プレイヤー』の撮影所の長い文章には振付の一部として横移動が含まれます。"
+        },
+        {
+          "index": 1,
+          "text": "横移動を参考にし長回し全体はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pan Rightや曲がり始める360-Degree Orbitとの混同。首振り、傾く地平、被写体との距離の変化が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "直線レール、右への移動、被写体を保つ場合は一定の距離を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDolly Rightとは？"
+        },
+        {
+          "index": 1,
+          "text": "レンズの向きを保ちながら車輪やレール上のカメラを右へ横移動し、背景に視差を生む動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly RightとPan Rightの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Pan Rightは固定支持からの回転。Dolly Rightは支持を移動し、近い物が遠い物より速く通過します。"
+        },
+        {
+          "index": 4,
+          "text": "Dolly Rightを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "必要な情報が画面右側にあり、移動して到達したい場合に。固定ショットの標準的な装飾には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "レール上を右へドリーし、パンなし、地平固定、層ごとの視差、被写体を画面内に保つと指定。右から入るものを明示します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "右ドリーの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Left"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "右ドリー"
+    }
+  ]
+}

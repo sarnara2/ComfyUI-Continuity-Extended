@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/cowboy-shot",
+  "sourceHtmlSha256": "b927b96daad5b1fa21ca8d2bbc66649cc0044c52e920b3f762ebd46c6c76370a",
+  "description": "카우보이 샷은 허벅지 중간이나 무릎부터 위를 담아 권총집 높이의 손을 남긴다. 아메리칸 샷 또는 니 샷이라고도 하며 허리 위 샷이나 완전한 전신과는 다르다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "총, 병, 주먹이나 허벅지의 옷자락처럼 손이 이야기를 이끌기 때문에 생긴 구도다. 자세 자체가 핵심이다."
+        },
+        {
+          "index": 1,
+          "text": "발과 바닥에 필요한 여백 없이 얼굴과 위협 또는 여유를 한 화면에 담는다. 걸음, 신발이나 의상 전체 실루엣이 중요하다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "탁자 대화에서 이유 없이 허벅지 중간을 자르기에도 적합하지 않다. 선 채로 대치하거나 무기와 자세를 보여 준 뒤 눈은 더 가깝게, 걸음은 더 넓게 담는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "화면 아래쪽을 허벅지 중간에 두고 권총집, 내려놓은 손과 옷자락을 보이게 한다."
+        },
+        {
+          "index": 1,
+          "text": "몇 걸음 떨어진 35~50mm가 흔하다. Hip Level과 결합하면 렌즈가 허리띠 근처에 오지만 그 높이는 구도 크기와 별개의 선택이다."
+        },
+        {
+          "index": 2,
+          "text": "눈높이에서도 촬영할 수 있다. [Subject]를 허벅지 중간부터 담고 권총집 높이의 손을 보여 준다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "허리띠 근처의 손, 들고 있는 병 또는 준비된 자세처럼 전신 없이 손과 무기, 자세가 중요할 때 사용한다. 발과 걸음 또는 얼굴만 중요할 때는 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Medium Shot은 허리에서 잘라 권총집과 내려놓은 손이 빠진다. Full Body는 머리부터 발끝과 약간의 바닥을 포함한다."
+        },
+        {
+          "index": 1,
+          "text": "Cowboy는 허벅지 중간을 담는 아메리칸 샷이며 허리 위나 완전한 전신이 아니다. 미디엄 롱 샷이라는 이름이 권총집 선의 중요성을 없애지는 않는다."
+        },
+        {
+          "index": 2,
+          "text": "Medium Shot\n많은 장면에 쓰이는 기본 구도."
+        },
+        {
+          "index": 3,
+          "text": "Full Body\n의상, 동선과 걸음이 중요할 때 사용한다."
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Medium Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Full Body"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Good, the Bad and the Ugly는 눈을 강조하기 전 선 인물의 총과 얼굴을 같은 화면에 담는다. Django Unchained도 이 크기에서 손과 무기를 읽을 수 있게 한다."
+        },
+        {
+          "index": 1,
+          "text": "풍경이나 허리 위 대화가 아닌 자세와 얼굴의 조합을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "허리에서 자른 Medium Shot이나 발이 보이는 Full Body로 잘못 표현될 수 있다. 허리띠만 보이거나 신발이 보이는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "허벅지에서 자르고 손은 넣되 발은 제외한다. 서부극이라는 이유로 앉은 미디엄 샷을 Cowboy라고 부르지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Cowboy Shot이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "허벅지 중간이나 무릎부터 위를 담아 권총집 높이의 손을 보여 주는 구도입니다. 아메리칸 샷이라고도 하며 미디엄이나 전신과는 다릅니다."
+        },
+        {
+          "index": 2,
+          "text": "Cowboy Shot과 Full Body의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Full Body는 발과 약간의 바닥을 포함합니다. Cowboy는 허벅지 중간에서 끝나 손은 보이지만 신발과 걸음은 빠집니다."
+        },
+        {
+          "index": 4,
+          "text": "Cowboy Shot은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "걸음은 필요 없고 손, 무기나 자세가 중요할 때 사용합니다. 탁자 대화나 발이 필요한 의상·걸음 장면에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Cowboy Shot을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]를 허벅지 중간부터 담고 권총집 높이의 손이 보이게 지정하세요. 필요하면 American shot을 추가하고 발이나 허리에서 자르는 구도는 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cowboy Shot example"
+    },
+    {
+      "index": 1,
+      "alt": "Medium Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Full Body"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Cowboy Shot"
+    }
+  ]
+}

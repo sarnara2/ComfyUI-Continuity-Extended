@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/dappled-light",
+  "sourceHtmlSha256": "4cde8e5f2d4de71bfd57d68f3dbe5fce1c092ca7341aa15d15d3c5f0f81b685d",
+  "description": "Dappled Light 是树叶、水、百叶窗或其他不规则遮挡物阻断硬光后形成的明暗斑块；图案自然且常随风或水移动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "树在外套上写字；丛林、果园与卧室百叶窗让人物变成斑点区域。"
+        },
+        {
+          "index": 1,
+          "text": "自然或建筑成为遮片，但不应像设计好的标志；干净美颜特写或图形化监狱栏杆不适合。"
+        },
+        {
+          "index": 2,
+          "text": "清晰标志或完全平行的板条更接近 Gobo Lighting；Dappled 需要不规则叶形或水波光斑。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要较硬太阳或灯，并在光源与主体之间放树叶、树、水面或脏玻璃；遮挡物到主体的距离决定光斑柔度。"
+        },
+        {
+          "index": 1,
+          "text": "颜色通常为日光，风或水让光斑移动。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Sun through leaves on [Subject], irregular patches of brightness and leaf-shaped shadows on coat and horse, a real tree overhead."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "自然或百叶窗应打断主光时使用，如森林行走或树下午睡；不要先用无遮挡干净主光，再在后期贴斑点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Gobo Lighting 是设计版：遮片、栏杆或百叶窗投出图形；Dappled 不规则且通常自然。"
+        },
+        {
+          "index": 1,
+          "text": "清晰斑块需要硬光；窗外树木过滤的 Window Light 也可产生斑驳。"
+        },
+        {
+          "index": 2,
+          "text": "Volumetric Light 展示空气中的光束；Dappled 展示表面斑块。"
+        },
+        {
+          "index": 3,
+          "text": "Gobo Lighting\n让房间的图案写在人物身上。"
+        },
+        {
+          "index": 4,
+          "text": "Hard Light\n表现粗粝、正午阳光或审讯。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gobo Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《细细的红线》让丛林树冠打散士兵身上的阳光；《月光男孩》使用破碎日光与夜间光源，使身体承载不规则斑块。"
+        },
+        {
+          "index": 1,
+          "text": "遮挡物真实存在，不是纹理叠层。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是干净主光或设计好的栏杆 Gobo：皮肤均匀，或板条完全平行。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：在硬光束中放真实树木、水或不规则叶片。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dappled Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "树叶、水或类似不规则遮挡物打断硬光后形成的明暗斑块，图案自然。"
+        },
+        {
+          "index": 2,
+          "text": "Dappled Light 与 Gobo Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dappled 不规则且常来自自然；Gobo 在光束中放设计过的遮挡物，如遮片、百叶窗或栏杆。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Dappled Light？"
+        },
+        {
+          "index": 5,
+          "text": "世界应打断主光时，如树下、水边或脏玻璃后；干净美颜或监狱栏杆图形不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dappled Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "在硬太阳光中放真实树木或不规则遮挡物，要求衣物与皮肤出现叶形或水波光斑，不要干净主光或平行栏杆。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Dappled Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Gobo Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Dappled Light"
+    }
+  ]
+}

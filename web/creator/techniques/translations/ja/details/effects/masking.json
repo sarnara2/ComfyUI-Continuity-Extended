@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/masking",
+  "sourceHtmlSha256": "90ea5bfc8c5fb7d394456b2a92861180e34b63cd6ed5278fa4f784a897fbe91b",
+  "description": "マットや双眼鏡、鍵穴などの形で画面を切り取り、見る行為そのものを見せる技法です。写真は穴の内側にだけ現れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "双眼鏡の円、戸口の隙間、カメラの枠を通して、観客に人物と同じ見方をさせます。"
+        },
+        {
+          "index": 1,
+          "text": "周囲は黒または図形で、写真は穴の中にあります。"
+        },
+        {
+          "index": 2,
+          "text": "単に接写したい場合や映画全体の画面比率を変える場合には不向きです。後者はRatio Switchです。"
+        },
+        {
+          "index": 3,
+          "text": "セット内の戸口だけならFrame within Frameです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズの前に双眼鏡や切り抜きなどの物理的なマスクを置くか、光学的なマットを加えます。穴の内側が映像になります。"
+        },
+        {
+          "index": 1,
+          "text": "周囲を不透明にし、センサー全体ではなく穴の形に合わせて構図を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "穴の中は実際の場面として照らし、マスク自体を照らす必要はありません。"
+        },
+        {
+          "index": 3,
+          "text": "双眼鏡、鍵穴、図形の窓など、画面を切る形を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "覗き見、監視、物体越しに見るタイトルに。見る行為が主題でない場面の装飾的な切り取りには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frameは部屋にある窓や扉を使います。Maskingは見る行為を示す形で画面を切ります。"
+        },
+        {
+          "index": 1,
+          "text": "Irisは円を開閉する切り替えです。双眼鏡のマスクはショット全体に留まれます。"
+        },
+        {
+          "index": 2,
+          "text": "Frame within Frame\n見られる、囲まれる人物を示す。"
+        },
+        {
+          "index": 3,
+          "text": "Iris\nマスク自体で視線を示す。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Iris"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Kill Billは棺の隙間や狭い形を通して見せます。The Grand Budapest Hotelは設計された窓として視線を囲みます。"
+        },
+        {
+          "index": 1,
+          "text": "画面の複製ではなく、見る行為を物体として示す文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "柔らかい周辺減光のWide ShotやRatio Switchとは異なります。ぼけた暗い縁や画面全体の拡大は違います。"
+        },
+        {
+          "index": 1,
+          "text": "硬い形と穴を作り、その穴に合わせて場面を構成します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMaskingとは？"
+        },
+        {
+          "index": 1,
+          "text": "双眼鏡、鍵穴、図形の窓などの形で画面を切り、穴の内側に映像を見せる技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Irisとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Irisは通常円を開閉する切り替え、Maskingは持続する視野の形です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "見る行為そのものを画面に示したい場合に。接写や画面比率の変更だけなら不要です。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Masked frame around [Subject], a shape cutting the picture. 双眼鏡や鍵穴などを指定し、周囲を不透明、内側を実際の映像にします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "マスキングの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 5,
+      "alt": "Iris"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Masking"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/overhead",
+  "sourceHtmlSha256": "e7f860c9c911aeea064d3485a75e9ae6ddbe68a7b6d7e6641ae0cc20bf3e1375",
+  "description": "Overhead Top-Downはほぼ90度で真下を見て、身体と空間を図形的な配置に平坦化します。顔よりシルエット、小道具、テーブルや部屋の平面図が物語を伝えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "犯罪現場、食卓の配置、ダンスの隊形、平面図のような街。人物はシステムの駒になります。"
+        },
+        {
+          "index": 1,
+          "text": "カメラが天井になるため影が面に描かれます。社交的な顔を取り除き、普通の儀式を奇妙にできます。"
+        },
+        {
+          "index": 2,
+          "text": "急なHigh Angleでも壁が遠近で見え、Bird's-Eye Viewには高度と落差があります。"
+        },
+        {
+          "index": 3,
+          "text": "Overheadはテーブルの長方形が長方形のままになる平面図を求めます。目が必要なら別の視点です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "真上のリグ、高い格子、仮想的な固定位置から世界のZ軸に沿って下を見ます。90度下へ向け、セットの長軸が画面に直角になるようロールを選びます。"
+        },
+        {
+          "index": 1,
+          "text": "頭、手、皿、チョークの輪郭などがシルエットで分かるよう配置。顔が見えにくいため衣装の色とコントラストで識別します。"
+        },
+        {
+          "index": 2,
+          "text": "例: overhead top-down at 90 degrees, flat-lay or room plan, shadows as drawing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "テーブル、犯罪現場、ダンスの隊形を図として見せる場面に。例えば四組の手が長いテーブルを整え、皿を渡し、木の長方形が画面を埋めます。"
+        },
+        {
+          "index": 1,
+          "text": "台詞が顔にある場合には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bird's-Eye Viewは高い位置からの急俯瞰。Overheadは90度の平面図でより近いことが多く、High Angleは斜めで顔が分かります。"
+        },
+        {
+          "index": 1,
+          "text": "Crane Overはこの視点で終われる移動。商品フラットレイは静物の近縁で、映画のOverheadには通常平面図の一部として身体が入ります。"
+        },
+        {
+          "index": 2,
+          "text": "Bird's-Eye View\n生活を盤上ゲームや儀式に変えます。"
+        },
+        {
+          "index": 3,
+          "text": "Crane Over\nカットせず場面を地図に変えます。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bird's-Eye View"
+        },
+        {
+          "index": 2,
+          "alt": "Crane Over"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ドッグヴィル』は街を上から平面図として露出させ、『グランド・ブダペスト・ホテル』は机や菓子を真上から図形的に配置します。"
+        },
+        {
+          "index": 1,
+          "text": "『オールド・ボーイ』の上からの廊下描写は身体を動く図にします。平面視点を参考にし壁紙はコピーしません。"
+        },
+        {
+          "index": 2,
+          "text": "Dogville 2003\n上から街の平面図のような配置を見せます。"
+        },
+        {
+          "index": 3,
+          "text": "The Grand Budapest Hotel 2014\n物や机の真上からの構図。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dogville 2003"
+        },
+        {
+          "index": 1,
+          "alt": "The Grand Budapest Hotel 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "壁と顔が遠近で残る急なHigh Angleとの混同。台形のテーブル、カメラへの視線、遠近のある部屋が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "90度、平面図の幾何学、明瞭なシルエットにします。台所のテーブルを求めたのに都市の鳥瞰にするのは縮尺の誤りです。"
+        },
+        {
+          "index": 2,
+          "text": "テーブル、ベッド、平面としての街路などの面と距離を明示します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のOverhead Top-Downとは？"
+        },
+        {
+          "index": 1,
+          "text": "ほぼ90度で真下を見るショット。身体と部屋が図形的な平面図になり、顔よりシルエットと配置が主役になります。"
+        },
+        {
+          "index": 2,
+          "text": "OverheadとBird's-Eye Viewの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Overheadはテーブル、身体、床を真下から描く比較的近い平面図。Bird's-Eyeは高所から落差を感じる場所の地図です。"
+        },
+        {
+          "index": 4,
+          "text": "Overheadを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "システム、証拠、振付を図として分かりやすくする場面に。話す顔には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Overhead top-down shot of [Subject] at 90 degrees, flat-lay or room plan, table or floor as a rectangle, shadows as drawing. と指定。斜めのHigh Angleを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "真上の視点の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 5,
+      "alt": "Crane Over"
+    },
+    {
+      "index": 7,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 8,
+      "alt": "Dogville 2003"
+    },
+    {
+      "index": 9,
+      "alt": "The Grand Budapest Hotel 2014"
+    },
+    {
+      "index": 10,
+      "alt": "真上の視点"
+    }
+  ]
+}

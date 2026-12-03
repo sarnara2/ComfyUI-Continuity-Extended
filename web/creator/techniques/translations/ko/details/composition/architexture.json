@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/architexture",
+  "sourceHtmlSha256": "aa2a5befc2fcce643b62e7317e6d225fabb1357f044abe1020067870f82933fd",
+  "description": "아키텍스처는 건축물을 중심으로 다루는 촬영의 별칭이다. 건물 정면, 격자와 재질이 화면을 채우고 사람은 건축물의 세부나 규모 기준이 된다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "세트가 중심이면 인간의 이야기는 방문객이 된다. 콘크리트, 유리, 카펫과 창문 띠가 이야기를 이끈다."
+        },
+        {
+          "index": 1,
+          "text": "인물은 규모를 알려 준 뒤 패턴 속에 섞인다. 거짓말하는 얼굴의 클로즈업이 장면의 핵심이라면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "건축물은 눈의 미세한 떨림을 전달할 수 없다. 대화를 건물 정면에 묻으면 건물을 찍고 대화라고 부르게 된다."
+        },
+        {
+          "index": 3,
+          "text": "일점 원근의 의식적인 구도가 자동으로 필요한 것은 아니다. 평평한 입면, 브루탈리즘의 처마나 반복되는 사무실 천장도 소실점 터널 없이 아키텍스처가 될 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "재질에 맞춰 노출한다. 요철에는 사선광, 그래픽 격자에는 평평한 빛을 사용한다. 긴 렌즈로 층을 압축하거나 벽에 가까운 광각으로 한 평면 앞의 몸을 작게 만든다."
+        },
+        {
+          "index": 1,
+          "text": "질감이 중요하면 조리개를 조여 벽돌과 이음새를 선명하게 한다. [Subject] 주변을 정면, 격자와 재질로 채워 사람이 건물의 세부가 되는 구도를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "도시의 첫 도착, 기계 속 노동자 또는 기념비를 비평하는 사람처럼 장소가 인물보다 중요할 때 사용한다. 친밀한 장면의 유일한 구도로 사용하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "One-Point Perspective는 공간을 터널로 만든다. Architexture는 평평하고 촉감이 느껴지는 벽일 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Repetition and Pattern은 단위를 센다. Architexture는 부어 만들고 얼룩진 불규칙한 재질일 수도 있다."
+        },
+        {
+          "index": 2,
+          "text": "Extreme Long Shot은 땅 속 인물을 작게 만들고 이 기법은 인공 건축물 속 인물을 작게 만든다."
+        },
+        {
+          "index": 3,
+          "text": "Windows는 개구부가 중심이다. Architexture는 그 안에 사람이 거의 없을 수도 있다."
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n하나의 소실점이 운명을 이끈다."
+        },
+        {
+          "index": 5,
+          "text": "Repetition and Pattern\n체계, 군대, 호텔과 공장."
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 2,
+          "alt": "Repetition and Pattern"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Playtime은 유리, 격자와 대기실의 질감으로 현대 파리가 방문객을 삼키는 코미디를 만든다. The Brutalist는 편안함보다 부어 만든 덩어리와 재질을 앞세운다."
+        },
+        {
+          "index": 1,
+          "text": "인물은 규모 기준으로 남는다. 관광 엽서보다 건축물의 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "유명 건물 앞의 인물상이 될 수 있다. 큰 얼굴 뒤에 건물 정면 일부만 보이는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "뒤로 가거나 긴 렌즈를 사용해 몸이 건축물의 반복 단위 중 하나가 되게 한다. 인물상이 목적이라면 아키텍스처라는 주장을 뺀다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Architexture란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "건축물 정면, 격자와 재질을 화면의 중심에 두는 구도입니다. 인물은 건물의 세부나 규모 기준으로 남고 세트가 공간을 차지합니다."
+        },
+        {
+          "index": 2,
+          "text": "Architexture와 One-Point Perspective의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "일점 원근은 평행선이 멀어지는 터널입니다. Architexture는 소실점 없이도 벽, 천장 격자나 부어 만든 재질을 중심으로 삼을 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Architexture는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "도착, 노동, 기념비 또는 방의 체계처럼 건물 자체가 이야기일 때 사용합니다. 얼굴을 읽어야 하는 장면의 유일한 화면으로 쓰지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Architexture를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]가 건물의 작은 세부가 될 만큼 정면, 격자와 재질로 화면을 채우세요. 콘크리트, 유리나 격자를 지정하고 인물상 크기는 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Architexture example"
+    },
+    {
+      "index": 1,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 3,
+      "alt": "Repetition and Pattern"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Architexture"
+    }
+  ]
+}

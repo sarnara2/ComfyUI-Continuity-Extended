@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/desaturation",
+  "sourceHtmlSha256": "001ef86bcfffaa9c9febb1c18237ccd71a503670fb2d2972a75d9ac1306e0757",
+  "description": "低彩度の映像は色相を残しながら色の強さを下げる。世界は冬やほこりを思わせ、残った差し色は語り続けるが、彩度は主張しなくなる。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "完全な白黒にせず世界の色を抜く。灰緑の英国、砂ぼこりの国境、灰色の道では、赤いテールランプや淡い顔など、残った色に感情を置く。"
+        },
+        {
+          "index": 1,
+          "text": "観客は色が抑えられていることを感じる。銀の濃度と硬いハイライトが必要なら別の技法だ。"
+        },
+        {
+          "index": 2,
+          "text": "その場合はBleach Bypassを使う。色相を完全に消すMonochromeや、事実より感情を強めるHyper-Saturationとも違う。"
+        },
+        {
+          "index": 3,
+          "text": "ティールとオレンジの分離は控えめな彩度とも併用できる。補色のグレーディングと色抜きを混同しない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "全体の彩度を下げ、実景照明、衣装、血など、どの差し色を残すか決める。コントラストは独立して扱う。低彩度が必ず高コントラストになるわけではない。"
+        },
+        {
+          "index": 1,
+          "text": "肌は静かにしつつ肌として識別できるようにする。例：Desaturated palette on [Subject], chroma pulled back, dusty, wintered, emotion in leftover color accents."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "避難民の道、冬の都市、道徳的な後味など、完全な白黒にせず世界の色を抜きたい場合に使う。ブリーチバイパスとは区別し、白黒が意図でなければ灰色しか残らないほど彩度を下げない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bleach Bypassは色抜きに銀のコントラストと金属的な中間調を加える。Monochromeは彩度がゼロだ。"
+        },
+        {
+          "index": 1,
+          "text": "Cool Blueは色相の系統なので、彩度が高い場合もある。Hyper-Saturationは彩度を逆方向へ動かす。"
+        },
+        {
+          "index": 2,
+          "text": "Bleach Bypass\n戦争、犯罪、容赦のない世界。"
+        },
+        {
+          "index": 3,
+          "text": "Cool Blue\n冷たい組織、夜、疎外感。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bleach Bypass"
+        },
+        {
+          "index": 2,
+          "alt": "Cool Blue"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Children of Menは近未来の英国を冬めかせ、残った色が痛く響くようにする。Sicarioは国境をほこりで覆うように扱い、彩度を配給品のように絞る。"
+        },
+        {
+          "index": 1,
+          "text": "The Roadはさらに灰に近づく。空を複製するのでなく、色を抑制する表現原理を参考にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bleach BypassやMonochromeに化けやすい。硬い粒状感と金属的に詰まった黒、または色相が完全に消えた状態が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "彩度を静かにし、残る色は識別できるようにし、コントラストは色抜きとは別に設定する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDesaturationとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "色相を残しながら色の強さを下げることです。映像はほこりや冬を思わせ、残った差し色が感情を担います。"
+        },
+        {
+          "index": 2,
+          "text": "DesaturationとBleach Bypassの違い"
+        },
+        {
+          "index": 3,
+          "text": "Desaturationは彩度の操作です。ブリーチバイパスは銀を残し、濃いコントラスト、金属的なハイライト、つぶれた色を一体として作ります。その濃度なしに穏やかに彩度を落とすこともできます。"
+        },
+        {
+          "index": 4,
+          "text": "Desaturationはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "灰色のインクで描くほどではなく、世界の色を抜きたいときに使います。容赦のない銀の処理や、鮮やかでつやのある色には別の技法を選びます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でDesaturationをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Desaturated palette on [Subject], chroma pulled back, dusty, wintered, emotion in leftover color accentsと書きます。完全な白黒とブリーチバイパスの金属感を避けるよう指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Desaturationの例"
+    },
+    {
+      "index": 1,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 3,
+      "alt": "Cool Blue"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Desaturation"
+    }
+  ]
+}

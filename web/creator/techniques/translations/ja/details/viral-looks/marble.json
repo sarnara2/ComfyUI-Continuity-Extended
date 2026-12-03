@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/marble",
+  "sourceHtmlSha256": "fe69b1a5efddeaa3e74574d37acc7e2cef9a8adc0dd63651b9d920bdde58f5d0",
+  "description": "マーブルは大理石を肌に見立て、白い石目と冷たい光沢で息づく彫像を表現します。石目のない青白い美肌では鉱物らしく見えません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "神話やファッション、既に記念碑となった人物に。美術館の冷気の中で体は彫刻のようになり、建築も同じ鉱物を共有します。3Dレンダーはコンピューターのプラスチックです。"
+        },
+        {
+          "index": 1,
+          "text": "マーブルは地質です。単に彩度を落とした美肌写真や、石目のない完璧なシェーダーには向きません。"
+        },
+        {
+          "index": 2,
+          "text": "石目と磨き、冷たさが必要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の高さ、50〜85mm、固定カメラ。柔らかな北窓光か美術館の天窓を使います。"
+        },
+        {
+          "index": 1,
+          "text": "石目、研磨、冷たさを指定します。例: Marble look on [Subject], veined stone as flesh, cold polish, a statue that still breathes."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "神話、ファッション、記念碑のような人物に。石目のない青白い美肌だけには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "3D Renderはシェーダー、GI、無限背景。Marbleは石目と光沢、美術館の冷たさを持つ鉱物です。"
+        },
+        {
+          "index": 1,
+          "text": "Dioramaは模型の縮尺。肌が計算されたプラスチックなら3D Renderです。"
+        },
+        {
+          "index": 2,
+          "text": "切り出した石ならMarbleです。"
+        },
+        {
+          "index": 3,
+          "text": "3D Render\n計算された見た目に。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        },
+        {
+          "index": 5,
+          "text": "Ink Riot\n画像からインクがあふれます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "3D Render"
+        },
+        {
+          "index": 1,
+          "alt": "Agamemnon"
+        },
+        {
+          "index": 2,
+          "alt": "Ink Riot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『グレート・ビューティー』はローマの石を身体を取り巻く道徳的な情景として使い、『建築家の腹』では大理石が建物と執着の両方を表します。"
+        },
+        {
+          "index": 1,
+          "text": "美術館の彫刻に見られる構図です。特定の彫像を複製せず、鉱物を化粧として使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "青白い美肌写真や3D Renderのプラスチックに寄る失敗。石目と冷たさがないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "石目、研磨、美術館の光と、彫刻のような体を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMarbleとは？"
+        },
+        {
+          "index": 1,
+          "text": "石目と冷たい光沢を備えた鉱物の肌、息づく彫像です。青白いLUTではなく肌としての地質です。"
+        },
+        {
+          "index": 2,
+          "text": "Marbleと3D Renderの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "3Dは計算されたGIと完璧すぎる肌。Marbleは石目、研磨、美術館の冷たさを持つ切り出した石です。"
+        },
+        {
+          "index": 4,
+          "text": "Marbleを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "神話、ファッション、記念碑的な人物に。石目のない美肌表現には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "美術館の天窓光とともに Marble look on [Subject], veined stone as flesh, cold polish, a statue that still breathes. と指定し、石目と顔の生命感を求めます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "マーブルの例"
+    },
+    {
+      "index": 1,
+      "alt": "3D Render"
+    },
+    {
+      "index": 2,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 3,
+      "alt": "Ink Riot"
+    },
+    {
+      "index": 5,
+      "alt": "マーブル"
+    }
+  ]
+}

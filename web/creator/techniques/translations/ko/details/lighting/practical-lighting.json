@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/practical-lighting",
+  "sourceHtmlSha256": "c43e375fefdd61ccdf03cb5a26911dbd23c644ec6885473c9ae69488a63c22f9",
+  "description": "프랙티컬 라이팅은 램프, 네온, 촛불이나 화면처럼 세트에 보이거나 존재하는 광원을 실제 조명으로 사용한다. 화면 속 설비나 그에 맞춘 조명이 얼굴을 비춘다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "세트가 조명 부서가 된다. 전경의 탁상등, TV 또는 식당 간판이 화면 속 광원으로 방의 현실감을 만든다."
+        },
+        {
+          "index": 1,
+          "text": "여러 색온도가 섞이는 것은 특징이다. 설비가 단순한 장식이고 근거 없는 정면 주광이 실제 조명을 대신한다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "꺼진 램프가 보이는데 카메라 쪽에서 얼굴을 비추면 설득력이 떨어진다. 광원이 화면 밖에서 암시되면 Motivated Lighting에 가까워진다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "작동하는 설비를 화면에 둔다. 카메라 노출을 위해 실제 거실보다 밝게 쓸 수 있으며 전구, 디머와 플래그로 조절한다."
+        },
+        {
+          "index": 1,
+          "text": "빛의 성질은 갓에 따라 다르다. 맨 전구는 강하고 천 갓은 부드럽다. 텅스텐 약 2700~3200K, 자홍색이나 청록색 네온, 차가운 화면처럼 색온도를 의도적으로 섞는다."
+        },
+        {
+          "index": 2,
+          "text": "같은 갓 안에 작은 보조 조명을 숨길 수도 있다. [Subject]를 화면 속 램프, 네온, 촛불이나 화면이 비추고 색온도가 섞인다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "밤의 아파트, 바 또는 자동차 계기판처럼 방의 설비가 얼굴을 비춰야 할 때 사용한다. 작동하지 않는 장식 조명만 두고 근거 없는 뷰티 키를 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Motivated Lighting은 광원에 맞는 숨은 조명을 사용할 수 있고 Practical은 화면에서 보이는 광원이다. Candlelight는 빠르게 약해지는 작은 따뜻한 불꽃이다."
+        },
+        {
+          "index": 1,
+          "text": "Neon Practicals는 간판과 색의 하위 범주다. Available Light는 기존 설비를 포함할 수 있지만 추가는 허용하지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "Window Light는 창문과 하늘을 건축적 광원으로 사용한다."
+        },
+        {
+          "index": 3,
+          "text": "Motivated Lighting\n세계의 광원처럼 자연스럽게 조절한다."
+        },
+        {
+          "index": 4,
+          "text": "Candlelight\n시대극의 밤이나 의식."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Motivated Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Candlelight"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Barry Lyndon은 불꽃을 화면에 두어 밤의 조명 근거를 만든다. In the Mood for Love와 Blade Runner 2049는 세트의 램프, 네온과 화면이 실제로 얼굴을 비추게 한다."
+        },
+        {
+          "index": 1,
+          "text": "설비는 줄거리뿐 아니라 구도의 일부다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "장식용 램프와 화면 밖 주광이 따로 존재할 수 있다. 어두운 갓과 카메라 쪽에서 밝아진 얼굴인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "실제 조명을 밝히거나 그 안에 맞는 보조광을 숨기고 근거 없는 정면광을 없앤다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Practical Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "램프, 네온, 촛불이나 화면처럼 세트에서 보이는 광원을 실제 조명으로 사용하는 방식입니다. 이야기 속 광원이 노출에 기여합니다."
+        },
+        {
+          "index": 2,
+          "text": "Practical Lighting과 Motivated Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Practical은 보이는 설비입니다. Motivated는 창문이나 램프를 모방하는 숨은 광원도 포함할 수 있는 조명의 논리입니다."
+        },
+        {
+          "index": 4,
+          "text": "Practical Lighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "방의 설비가 사람을 실제로 비춰야 할 때 사용합니다. 노출에 기여하지 않는 꺼진 장식 조명만 두지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Practical Lighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "보이는 램프, 네온, 촛불이나 화면을 광원으로 지정하고 어떤 설비가 얼굴을 비추는지와 섞인 색온도를 밝히세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Practical Lighting 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Motivated Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Candlelight"
+    },
+    {
+      "index": 6,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 7,
+      "alt": "Practical Lighting"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/conveyor",
+  "sourceHtmlSha256": "f48d4ad7424246d55ca3e8edfc267456f647270bbc07007cf6cfe829602a0b65",
+  "description": "Conveyor Camera 以恒定速度持续横向移动，把世界表现为工厂传送带或无限生产线。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "工业、流程和无法离开生产线：身体、箱子或脸以同一速度进出画面。"
+        },
+        {
+          "index": 1,
+          "text": "既可表现喜剧也可表现偏执；需要陪伴行走者时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "人物自主选择路径时应跟随；随情绪加减速的传送带不再恒定。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用横向轨道、滑轨或类似跑步机的布景，保持恒速，常用广角或中广角展示重复单元；前景机械比远墙更快经过。"
+        },
+        {
+          "index": 1,
+          "text": "可用硬实景灯、绿色或钠灯，不使用美容主光。提示词：Conveyor move past [Subject], the world sliding on a belt, factory or infinite product line, relentless lateral travel."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合工厂、脸部队列或不会停止的流程；随意街头对话不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Trucking 以人类速度陪伴行走者；Tracking Shot 跟随选择的路径。"
+        },
+        {
+          "index": 1,
+          "text": "Conveyor 是不在乎个人的生产线，横向且节拍恒定。"
+        },
+        {
+          "index": 2,
+          "text": "Tracking Shot\n陪伴行走者。"
+        },
+        {
+          "index": 3,
+          "text": "Trucking\n留在行走者身旁。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Trucking"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《摩登时代》将工厂变为身体无法离开的传送带；《视差》使用工业流程与测试影片几何构成陷阱。"
+        },
+        {
+          "index": 1,
+          "text": "语法：恒定横向速度、重复单元。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是陪伴散步者的 Trucking：人物闲逛，摄影机体贴跟随。"
+        },
+        {
+          "index": 1,
+          "text": "保持恒定横向速度和重复单元，让人物像生产线上的一件物品。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Conveyor 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机以不间断恒速横向移动，仿佛世界是一条工厂传送带。"
+        },
+        {
+          "index": 2,
+          "text": "Conveyor 与 Trucking 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Trucking 陪伴行走者；Conveyor 是恒速、重复单元和无法脱离的工业流程。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Conveyor？"
+        },
+        {
+          "index": 5,
+          "text": "表现工厂、流程和吞没人的系统时；随意边走边谈不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Conveyor 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定恒定横向速度与生产线。例如：Conveyor move past [Subject], the world sliding on a belt, factory or infinite product line, relentless lateral travel."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Conveyor 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Trucking"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Conveyor"
+    }
+  ]
+}

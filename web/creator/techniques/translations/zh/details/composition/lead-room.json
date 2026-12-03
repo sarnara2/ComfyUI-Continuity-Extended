@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/lead-room",
+  "sourceHtmlSha256": "8d6ff1e6c76f7821cfa5cb3bc4b57f400e20b8e7ba1b08337fe2c614cffcfcea",
+  "description": "Lead Room 又称鼻前空间或视线空间，是主体视线或移动方向前方的留白；行走或凝视前方的画面多于脑后，剩余空间成为路径。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "水平构图决定未来：鼻前空间可以是路径、另一人或门。"
+        },
+        {
+          "index": 1,
+          "text": "脑后的空间可代表过去或陷阱；经典覆盖默认提供前方空间。"
+        },
+        {
+          "index": 2,
+          "text": "人物无路可走时不适合：囚犯、被问题困住的说谎者、即将撞墙的车不需要这种礼貌。"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room 不自动等于三分法；行走者可有几乎像风景的巨大空间，特写也可只有适度窄带。"
+        },
+        {
+          "index": 4,
+          "text": "剩余空间的方向是定义。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让视线或移动朝向空白一侧；如果向画面左侧走，就在左侧留更多空间。"
+        },
+        {
+          "index": 1,
+          "text": "跟随行走者摇镜以保持余量；如果到达是重点，也可让人物走满该空间。侧面比四分之三角度需要更多前方空间。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Lead room in front of [Subject]'s look or walk, more space in the direction of attention than behind, forward narrative."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合行走、会得到回应的视线，以及需要向前感的覆盖；有意困住人物时不要给前方空间。"
+        },
+        {
+          "index": 1,
+          "text": "那是 Short Siding 的任务。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Short Siding 将视线压到所望边缘，空白留在脑后；Rule of Thirds 偏置面孔常顺带形成前方空间。"
+        },
+        {
+          "index": 1,
+          "text": "Look Space 指视线拥有的区域，尤其对象在画外时；Lead Room 也包含运动。"
+        },
+        {
+          "index": 2,
+          "text": "静态凝视可属于两者，奔跑首先是 Lead Room；Headroom 是垂直方向的近亲。"
+        },
+        {
+          "index": 3,
+          "text": "Short Siding\n剥夺人物前方空间。"
+        },
+        {
+          "index": 4,
+          "text": "Rule of Thirds\n动态平衡的基准，可有意打破。"
+        },
+        {
+          "index": 5,
+          "text": "Golden Ratio\n比三分法更隐秘的秩序。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Short Siding"
+        },
+        {
+          "index": 1,
+          "alt": "Rule of Thirds"
+        },
+        {
+          "index": 2,
+          "alt": "Golden Ratio"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典覆盖从影棚有声电影起默认在单人视线前留空间；西部片和公路片把它扩展为风景，让骑手有土地可以进入。"
+        },
+        {
+          "index": 1,
+          "text": "影片有意剥夺它时，观众会立刻感到未来被收走。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是无意 Short Siding：侧脸贴住所望边缘，头发后面却留下大片墙纸。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：朝视线方向摇镜，让余量移到前方，除非有意制造陷阱。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Lead Room 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "视线或运动方向的额外空间，鼻子前方多于脑后；剩余空间成为路径，是经典覆盖的常规做法。"
+        },
+        {
+          "index": 2,
+          "text": "Lead Room 与 Short Siding 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room 给人物向前看或走的空间；Short Siding 把脸压在所望边缘，空白留在身后，一个表示前进，一个表示困住或冲击。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Lead Room？"
+        },
+        {
+          "index": 5,
+          "text": "人物即使站着也像要前往某处时，如会切到对象的视线、行走或移动汽车；有意剥夺未来时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Lead Room 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定视线方向及余量。例如：Lead room in front of [Subject]'s look or walk, more space in the direction of attention than behind, forward narrative. 写明望向画面左侧、眼前留空。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Lead Room 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Short Siding"
+    },
+    {
+      "index": 2,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 3,
+      "alt": "Golden Ratio"
+    },
+    {
+      "index": 4,
+      "alt": "Lead Room"
+    }
+  ]
+}

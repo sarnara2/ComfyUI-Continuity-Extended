@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lenses/ultra-wide-14mm",
+  "sourceHtmlSha256": "eec08ec0dbf96f1b327de6a2daf793582b112d9a80bda6cd6a4979d4ddea9e8a",
+  "description": "近い位置から非常に広い画角を収め、手前と奥の大きさの差を強調する超広角です。誇張の主な原因は14mmの数値だけでなく近いカメラ位置です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物から腕一本の距離でも天井、廊下、背後の街まで収まり、近い物が大きく見えます。"
+        },
+        {
+          "index": 1,
+          "text": "遠い壁は離れ、空間は親密でありながら圧迫的になります。"
+        },
+        {
+          "index": 2,
+          "text": "顔を美しく見せる接写には不向きです。顔が端にあると耳や頬が伸びます。"
+        },
+        {
+          "index": 3,
+          "text": "人物と部屋を穏やかに見せるなら24mm、壁を曲げたいならFisheyeです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "まずカメラを近づけ、手、テーブル、顔に大きさを与え、14mmで周囲を含めます。"
+        },
+        {
+          "index": 1,
+          "text": "直線を保つ14mmは魚眼ほど壁を曲げず、主な伸びは近い視点によります。意図しない限り顔を画面の端に置きません。"
+        },
+        {
+          "index": 2,
+          "text": "建築はレンズの軸から広がります。プロンプト: 14mm ultra-wide on [Subject], exaggerated perspective, looming foreground, stretched architecture, slight heroic distortion."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔を近くに置きながらホテルの天井まで含め、空間を圧迫的に見せたい場合に。標準的な肖像レンズにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "24mmは人物と場所をより穏やかに見せ、Fisheyeは直線を曲げます。"
+        },
+        {
+          "index": 1,
+          "text": "同じ近い位置の50mmは部屋を切り取り、Forced Perspectiveは配置の技法です。"
+        },
+        {
+          "index": 2,
+          "text": "24mm Wide\n人物と場所を同じ重さで見せる。"
+        },
+        {
+          "index": 3,
+          "text": "Fisheye\n空間をドーム状に歪める。"
+        },
+        {
+          "index": 4,
+          "text": "35mm Moderate Wide\n会話と場所を自然に見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "24mm Wide"
+        },
+        {
+          "index": 2,
+          "alt": "Fisheye"
+        },
+        {
+          "index": 4,
+          "alt": "35mm Moderate Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Revenantは身体と木を近い広角で同じ空間に置きます。Birdmanは狭い室内を広く見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Fallen Angelsは都市を広げた近い顔を使い、Fear and Loathing in Las Vegasは近い広角で不安を強めます。"
+        },
+        {
+          "index": 2,
+          "text": "画像を複製せず位置と画角を参考にします。"
+        },
+        {
+          "index": 3,
+          "text": "Fallen Angels 1995\n都市空間を広げながら顔と身体を近くから撮る。"
+        },
+        {
+          "index": 4,
+          "text": "Fear and Loathing in Las Vegas 1998\n歪んだ近さで主観的な不安を強める。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fallen Angels 1995"
+        },
+        {
+          "index": 1,
+          "alt": "Fear and Loathing in Las Vegas 1998"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "壁が曲がるFisheyeや、遠くからの穏やかな24mmとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "近づき、線をほぼ直線に保ち、手前を大きくします。広角だけで顔が常に歪むわけではなく、位置が重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の14mm Ultra-Wideとは？"
+        },
+        {
+          "index": 1,
+          "text": "近い位置から広い範囲を含め、近い物と遠い物の差を強調する短い直線型レンズです。主な誇張は近い位置によります。"
+        },
+        {
+          "index": 2,
+          "text": "24mmとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "近い14mmは前景を大きくし部屋を遠ざけ、24mmは人物と場所をより穏やかに保ちます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "顔や物を近くに置き、周囲を圧迫的に含めたい場合に。通常の肖像や魚眼の曲がりには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "14mm ultra-wide on [Subject], exaggerated perspective, looming foreground, stretched architecture, slight heroic distortion. 近い位置を指定し魚眼の樽型歪みを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "14mm超広角の例"
+    },
+    {
+      "index": 1,
+      "alt": "24mm Wide"
+    },
+    {
+      "index": 3,
+      "alt": "Fisheye"
+    },
+    {
+      "index": 5,
+      "alt": "35mm Moderate Wide"
+    },
+    {
+      "index": 6,
+      "alt": "Fallen Angels 1995"
+    },
+    {
+      "index": 7,
+      "alt": "Fear and Loathing in Las Vegas 1998"
+    },
+    {
+      "index": 8,
+      "alt": "14mm Ultra-Wide"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/3d-rotation",
+  "sourceHtmlSha256": "e48abbf6af94f0a3e1789e62276ff00562d5ef93c1c6046b8285553db7c36ac5",
+  "description": "3D Rotationは人物を仮想空間の回転台上の彫刻として扱います。背景は無限背景や空間でもよく、街路での周回ではなく全方向を見せることが目的です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "全方向を見せます。検査、玩具、商品としての人物に、均一な照明かスタジオで人物をモデルとして扱います。"
+        },
+        {
+          "index": 1,
+          "text": "レンダリングされた感覚が必要なら計算された見た目と組み合わせます。追跡には回転台は不要です。"
+        },
+        {
+          "index": 2,
+          "text": "街路を360度歩くのはOrbitで、実際の室内では壁や通行人がずれます。こちらは商品を見せる空間です。"
+        },
+        {
+          "index": 3,
+          "text": "わずかな弧では不十分。背中がやがて見えると感じさせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "仮想カメラを円形か球形の経路に置き、被写体を固定します。通常はスタジオか空間で、転がす意図がなければ一軸です。"
+        },
+        {
+          "index": 1,
+          "text": "例: 3D rotation around [Subject], a turntable of space, the figure as a sculptural object in orbit."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物や小道具を物体として調べる場面に。追跡や実際の室内として保つべき会話には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360-Degree Orbitは実際の環境を回ります。Lazy Susanはカメラを固定し物体を回転台で回すことが多いです。"
+        },
+        {
+          "index": 1,
+          "text": "3D Rotationは空間の仮想回転台で、彫刻の文法、ときには静止した状態の回転です。"
+        },
+        {
+          "index": 2,
+          "text": "360-Degree Orbit\n一人の周囲で時間を凝縮します。"
+        },
+        {
+          "index": 3,
+          "text": "Lazy Susan\n物や衣装を全方向から見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 2,
+          "alt": "Lazy Susan"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "商品映像が本来の文法です。『マトリックス』の静止した回転は、計算された空間の彫刻として身体を扱う物語上の近縁です。"
+        },
+        {
+          "index": 1,
+          "text": "文法を参考にし、画面はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街路で少しだけ弧を描く動きとの混同。部屋がわずかにずれて背中が見えないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "全方向の回転台、彫刻としての被写体、スタジオか空間、背中が現れる動きを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の3D Rotationとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物をスタジオや空間の仮想回転台上の彫刻として扱い、全方向から見せる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "3D RotationとLazy Susanの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Lazy Susanはカメラを固定し実物を回すことが多い方法。3D Rotationは計算された空間やスタジオで人物をモデルとして仮想カメラが回ります。"
+        },
+        {
+          "index": 4,
+          "text": "3D Rotationを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "人物や小道具を物体として調べる場面に。追跡や実際の室内での会話には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "仮想回転台と彫刻としての人物を指定します。例: 3D rotation around [Subject], a turntable of space, the figure as a sculptural object in orbit."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "3D回転の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 5,
+      "alt": "Lazy Susan"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "3D回転"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/chiaroscuro",
+  "sourceHtmlSha256": "b34880cbe359678baf83457f2f31d31e7a00dca7dafd23a090b2ffb1b2d1de65",
+  "description": "키아로스쿠로 조명은 강한 명암 대비로 입체감과 도덕적·심리적 긴장을 만든다. 어둠은 숨기고 빛난 면이 장면에서 드러나는 부분을 결정한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "따뜻한 광원 하나와 빛으로 돌아가는 얼굴, 어두워지는 방으로 무엇이 보이는지가 인물의 성격을 설명한다. 테네브리즘은 팔이 닿는 곳 너머를 검게 만드는 극단적인 형태다."
+        },
+        {
+          "index": 1,
+          "text": "범죄, 시대극의 밤과 종교적 의심에 같은 물리를 사용한다. 건축물 전체를 설명해야 하는 와이드나 그림자 속 두 번째 얼굴이 필요한 코미디에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "고르게 비춘 방을 저노출로 만드는 것은 키아로스쿠로가 아니다. 주광을 배치하고 빛의 감소로 경계를 만들어야 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "창문, 램프 또는 촛불 같은 자연스러운 주광 하나를 두고 필과 새는 빛을 줄인다. 보통 따뜻하고 약간 높으며 빠르게 감쇠할 만큼 작은 광원을 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "얼굴의 면이 빠르게 바뀌도록 적당히 강한 빛을 쓸 수 있다. 빛 안의 눈과 손은 읽을 수 있게 분리한다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]에 따뜻한 광원 하나와 팔이 닿는 곳 너머가 검게 사라지는 키아로스쿠로를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "탁상등을 사이에 둔 고백처럼 빛과 어둠이 숨김이나 판단의 의미를 가질 때 사용한다. 낮 거리 전체에 일괄 색보정으로 적용하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low-Key는 더 넓은 대비 전략이고 Chiaroscuro는 어두운 화면뿐 아니라 입체감을 요구한다. Rembrandt Lighting은 그림자 쪽 뺨의 삼각형 빛이라는 특정 얼굴 무느다."
+        },
+        {
+          "index": 1,
+          "text": "Cameo Lighting은 빈 공간에 인물을 고립해 무대의 평면적인 형태가 될 수 있다. 빠른 감쇠가 있다면 Hard Light는 필수가 아니다."
+        },
+        {
+          "index": 2,
+          "text": "Low-Key Lighting\n미스터리, 범죄 또는 도덕적 어둠."
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt Lighting\n고전적인 극적 인물상."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Rembrandt Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Godfather는 밝은 야외 결혼식과 대비되는 어두운 사무실로 정보를 숨긴다. The Third Man은 빈의 밤에 인물이 나타났다 사라지도록 어둠을 설계한다."
+        },
+        {
+          "index": 1,
+          "text": "Barry Lyndon과 The Night of the Hunter는 하나의 광원이 얼굴을 입체적으로 만들고 방은 어두워지게 한다."
+        },
+        {
+          "index": 2,
+          "text": "The Godfather 1972\n어두운 사무실이 바깥 결혼식과 대비된다."
+        },
+        {
+          "index": 3,
+          "text": "The Third Man 1949\n빈의 밤거리와 숨은 인물."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Godfather 1972"
+        },
+        {
+          "index": 1,
+          "alt": "The Third Man 1949"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "탁한 저노출이 될 수 있다. 주광의 방향이 없고 검정에 세부가 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "따뜻한 광원 하나를 두고 반사광을 차단한 뒤 빛나는 면에 노출을 맞춘다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Chiaroscuro란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "강한 명암 대비로 입체감과 긴장을 만드는 조명입니다. 선택한 부분을 밝히고 상당 부분은 의도적으로 어둡게 둡니다."
+        },
+        {
+          "index": 2,
+          "text": "Chiaroscuro와 Rembrandt Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Chiaroscuro는 전체적인 명암 표현입니다. Rembrandt는 그림자 쪽 뺨에 삼각형 빛을 만드는 특정 인물 조명 무늬입니다."
+        },
+        {
+          "index": 4,
+          "text": "Chiaroscuro는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "고백, 범죄 또는 밤의 거래처럼 숨겨진 것이 보이는 것만큼 중요할 때 사용합니다. 방 전체를 읽어야 한다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Chiaroscuro를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "따뜻한 광원 하나로 얼굴의 입체감을 만들고 팔이 닿는 곳 너머는 검게 사라진다고 지정하세요. 추가 필과 고른 실내 조명은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Chiaroscuro 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Rembrandt Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 6,
+      "alt": "The Godfather 1972"
+    },
+    {
+      "index": 7,
+      "alt": "The Third Man 1949"
+    },
+    {
+      "index": 8,
+      "alt": "Chiaroscuro"
+    }
+  ]
+}

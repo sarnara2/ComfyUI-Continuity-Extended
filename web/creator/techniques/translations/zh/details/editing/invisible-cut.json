@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/invisible-cut",
+  "sourceHtmlSha256": "4977edd0911baa902f0757a83130c7fb741d332d842d5d28182943506404184f",
+  "description": "Invisible Cut 通过运动、黑暗、遮挡、模糊、匹配几何或数字拼接隐藏剪辑，使两侧像一个连续镜头。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "外套填满镜头，离开时房间已更晚、人物消失或街道改变。"
+        },
+        {
+          "index": 1,
+          "text": "观众不应感觉剪辑；早期停机替换以固定摄影机实现。"
+        },
+        {
+          "index": 2,
+          "text": "现代长镜可用甩镜、墙和拼接模拟连续走动、人物消失或时间变化。"
+        },
+        {
+          "index": 3,
+          "text": "Match Cut、Smash Cut 或 Wipe 需要剪接本身表达意义时不适合隐藏。"
+        },
+        {
+          "index": 4,
+          "text": "替换周围必须保持空间连续；未匹配的摄影机漂移会暴露跳跃。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "规划藏剪处：经过的人、暗墙、甩镜模糊、匹配门口或纹理上的数字拼接；替换素材需锁定曝光和照明。"
+        },
+        {
+          "index": 1,
+          "text": "停机替换时固定摄影机和演员、改变物件，在遮挡中剪接；模拟长镜时匹配甩镜模糊与颗粒。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：invisible cut hidden in [Subject]’s whip, a dark wall, or a passing body, the oner illusion."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "延长穿过剧场、战壕或街道的长镜，或让人物从椅子消失时使用；不要仅为避免编写场景变化。"
+        },
+        {
+          "index": 1,
+          "text": "地理在观看中实际变形可能属于 Set Transition，而非隐藏剪接。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Oner 是真实或模拟的长镜；Whip Pan 可覆盖接合。"
+        },
+        {
+          "index": 1,
+          "text": "Match on Action 在可读手势中隐藏剪接但有意换视角；Set Transition 让地点自行改写。"
+        },
+        {
+          "index": 2,
+          "text": "Morph 是可见插值，与隐形相反。"
+        },
+        {
+          "index": 3,
+          "text": "Oner\n场景是一段旅程。"
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan\n转场、笑点或突然转移注意力。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Oner"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《贵妇失踪》在画格间替换坐着的女人；《月球旅行记》让月球人消失。"
+        },
+        {
+          "index": 1,
+          "text": "《夺魂索》把接合藏在暗前景；《1917》和《鸟人》拼接行走，使战壕和剧场看似连续。"
+        },
+        {
+          "index": 2,
+          "text": "《007：幽灵党》开场将多个空间呈现为一镜；借用隐藏语法。"
+        },
+        {
+          "index": 3,
+          "text": "《贵妇失踪》（1896）\n坐着的女人似乎消失并被替换。"
+        },
+        {
+          "index": 4,
+          "text": "《月球旅行记》（1902）\n月球人被击中时突然消失。"
+        },
+        {
+          "index": 5,
+          "text": "《1917》（2019）\n战壕、废墟和空地呈现连续长段。"
+        },
+        {
+          "index": 6,
+          "text": "《鸟人》（2014）\n剧场及城市段落虽跨时间仍似连续。"
+        },
+        {
+          "index": 7,
+          "text": "《夺魂索》（1948）\n暗前景表面隐藏部分长镜接合。"
+        },
+        {
+          "index": 8,
+          "text": "《007：幽灵党》（2015）\n开场亡灵节段落把多个空间呈现为连续镜头。"
+        },
+        {
+          "index": 9,
+          "text": "《夺魂索》（1948）\n暗色前景身体帮助隐藏选定接合。"
+        },
+        {
+          "index": 10,
+          "text": "《1917》（2019）\n物体、黑暗和运动维持连续行进感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "1917 2019"
+        },
+        {
+          "index": 1,
+          "alt": "Birdman 2014"
+        },
+        {
+          "index": 2,
+          "alt": "Rope 1948"
+        },
+        {
+          "index": 3,
+          "alt": "Spectre 2015"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是未真正隐藏接合的 Whip Pan 或 Morph；颗粒突变、人群跳动或墙壁变形是信号。"
+        },
+        {
+          "index": 1,
+          "text": "使用填满画面的真实遮挡或模糊、匹配照明，并在覆盖内硬切，两侧运动连续。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Invisible Cut 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在运动、黑暗、遮挡、模糊、匹配几何或拼接中隐藏剪辑，使两侧像一镜。"
+        },
+        {
+          "index": 2,
+          "text": "Invisible Cut 与 Oner 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Oner 是长镜；Invisible Cut 是模拟或延长长镜的接缝方法，可藏在甩镜、墙或经过的人中。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Invisible Cut？"
+        },
+        {
+          "index": 5,
+          "text": "观众不应感觉剪辑，如消失魔术、拼接行走或连续路径中的时间跳跃；接合应表达意义时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Invisible Cut 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Invisible cut hidden in [Subject]’s whip, a dark wall, or a passing body. 指定藏处及两侧素材，要求匹配照明且无变形。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Invisible Cut 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Oner"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "1917 2019"
+    },
+    {
+      "index": 10,
+      "alt": "Birdman 2014"
+    },
+    {
+      "index": 11,
+      "alt": "Rope 1948"
+    },
+    {
+      "index": 12,
+      "alt": "Spectre 2015"
+    },
+    {
+      "index": 13,
+      "alt": "Invisible Cut"
+    }
+  ]
+}

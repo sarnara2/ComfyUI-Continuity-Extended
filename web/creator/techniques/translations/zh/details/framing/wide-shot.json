@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/wide-shot",
+  "sourceHtmlSha256": "556efee82951383b6dfb7e0631711ecb41af80287111e988872c7b2f72cdfb55",
+  "description": "Wide Shot 将主体置于完整环境中，人物足够小，使地点仍能表达信息；它是以环境为主的覆盖，暂不孤立人物。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "景别是一句话：广景说明谁能到门、街道通向哪里及天气如何作用。"
+        },
+        {
+          "index": 1,
+          "text": "人物提供地点尺度，但地点仍在说话；过早孤立会丢失场景地图。"
+        },
+        {
+          "index": 2,
+          "text": "面孔、枪套或从头到脚的服装肖像不适合；人物成为不可辨小点时是 Extreme Long Shot，单纯声明建筑则是 Establishing 的功能。"
+        },
+        {
+          "index": 3,
+          "text": "用广景保留空间，再在新信息需要时收紧景别。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保留足够建筑、街道或天气，使门、路径与气候可辨；人物不应像 Full Body 肖像一样占满高度。"
+        },
+        {
+          "index": 1,
+          "text": "室内 24mm 或隔广场长焦都可为广景；关键是地点仍在表达。提示词：Wide shot of [Subject] in full environment, bodies small enough that place still speaks."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "尚不能孤立人物时使用，例如谁能到门、站台多长、两组人能否互见；不要裁成全身时尚照，或拍与场景路径无关的空明信片。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Full Body 以完整人物为主体、环境为边界；Long Shot 是完整人物加大量空间，人仍可定位。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Long Shot 是小点尺度；Establishing Shot 是说明时地的功能，常用广景。"
+        },
+        {
+          "index": 2,
+          "text": "Master Shot 是动作骨架，可根据调度使用广景；Wide 是强调环境的覆盖方式。"
+        },
+        {
+          "index": 3,
+          "text": "Long Shot\n将人物置于可能无视他的世界。"
+        },
+        {
+          "index": 4,
+          "text": "Establishing Shot\n开启场景，说明何时何地。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Long Shot\n尺度就是情绪。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Establishing Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Long Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《西部往事》让车站和沙漠表达信息，人物足够小；《阿拉伯的劳伦斯》在地理仍是覆盖而非小点尺度时也可使用此范围。"
+        },
+        {
+          "index": 1,
+          "text": "保持地图感，不拍成肖像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是人物占满高度的 Full Body，或没有覆盖任务的 Long Shot；服装肖像或没有场景路径的点状风景是信号。"
+        },
+        {
+          "index": 1,
+          "text": "让地点继续表达，人物足够小，保留后续剪辑可用的地理关系。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Wide Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "展示完整环境并让人物足够小，使地点继续表达信息的环境优先覆盖；不等同 Full Body、Long Shot 或 Establishing Shot。"
+        },
+        {
+          "index": 2,
+          "text": "Wide Shot 与 Full Body 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Full Body 以从头到脚的人物为主体，环境是边界；Wide Shot 让门、街道和天气主导，人物不占满高度。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Wide Shot？"
+        },
+        {
+          "index": 5,
+          "text": "需要保留空间关系且不应过早孤立时；头到脚肖像或极小点尺度不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Wide Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Wide shot of [Subject] in full environment, bodies small enough that place still speaks. 指定建筑和天气，避免人物占满画面高度。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Wide Shot 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Long Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Establishing Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Wide Shot (WS)"
+    }
+  ]
+}

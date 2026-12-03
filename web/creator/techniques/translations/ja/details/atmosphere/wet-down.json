@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/wet-down",
+  "sourceHtmlSha256": "ffa63f23c028e7917c2eb935a3da228454f7ac8ae2ce6d4d551ba6c822e12621",
+  "description": "舗装、アスファルト、車を濡らし、夜の灯りを地面に反射させる処理です。空中に雨が降っている必要はありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街灯、ネオン、車のライトが黒い路面にもう一つの像を作り、夜の屋外を輝かせます。"
+        },
+        {
+          "index": 1,
+          "text": "乾いたアスファルトは光を吸うため、撮影現場では地面を濡らします。重要なのは反射であり嵐ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "夜の街や路地、高架下に灯りを反射させたいときに。落ちる筋や傘が必要ならRainを加えます。"
+        },
+        {
+          "index": 3,
+          "text": "乾いた床と壁のネオンだけならNeon Practicalsです。空中に水滴があれば雨も降っています。"
+        },
+        {
+          "index": 4,
+          "text": "空気が空で地面が鏡ならWet-Downだけです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "通路を水で濡らし、街灯、ネオン、店の窓が画面内に反射するように配置します。"
+        },
+        {
+          "index": 1,
+          "text": "鏡面が見える高さまでカメラを下げます。雨も降らせる場合を除き、空気の逆光は不要です。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: wet-down streets around [Subject], pavement sprayed for night, double the lights by reflection."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜の運転、歩道での待機、ネオン街に。物語上の理由なしに乾いた真昼の街を濡らしません。"
+        },
+        {
+          "index": 1,
+          "text": "強い日差しでは夜の演出より水をこぼしたように見えることがあります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rainは空中の水滴です。Neon Practicalsは光源の色で、Wet-Downはその色を地面に映します。"
+        },
+        {
+          "index": 1,
+          "text": "Fogは空気中で灯りをにじませ、Wet-Downは床に映します。"
+        },
+        {
+          "index": 2,
+          "text": "Atmospheric Hazeはアスファルトに反射を作りません。"
+        },
+        {
+          "index": 3,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n街自体が照明になる。"
+        },
+        {
+          "index": 5,
+          "text": "Fog\n地形を隠し、登場を遅らせる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rain"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Fog"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "DriveやCollateralは濡れたアスファルトと実際の灯りでロサンゼルスの夜を作ります。Who Framed Roger Rabbitも濡れた街に灯りを映します。"
+        },
+        {
+          "index": 1,
+          "text": "車の模倣ではなく反射を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空中に雨の筋があるRainや、乾いた路面への光沢処理とは異なります。地面を濡らし、反射する灯りを置き、雨が不要なら空気を空に保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のWet-Downとは？"
+        },
+        {
+          "index": 1,
+          "text": "路面などを濡らして夜の灯りを反射させる表面処理です。雨は必須ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Rainとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Rainは空中の天候、Wet-Downは地面の水による反射です。両方を使うこともあります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "夜の屋外の路面を輝かせたいときに。降雨の代わりにはせず、理由なく真昼を濡らしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "濡れた舗装と灯りの反射を指定します。例: wet-down streets around [Subject], pavement sprayed for night, double the lights by reflection. 雨が不要なら空中に雨粒がないことも指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "濡れた路面の例"
+    },
+    {
+      "index": 1,
+      "alt": "Rain"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Fog"
+    },
+    {
+      "index": 4,
+      "alt": "Wet-Down"
+    }
+  ]
+}

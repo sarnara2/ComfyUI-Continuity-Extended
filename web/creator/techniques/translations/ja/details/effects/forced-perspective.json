@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/forced-perspective",
+  "sourceHtmlSha256": "75b37fe928a41bb83b4a395ef99dc9e18510e0214fd447eb4503b5a9e4a1abeb",
+  "description": "カメラ位置、被写体までの距離、セットの形で見かけの大きさを変える手法です。特定の視点から成立し、視線、家具、接地を一致させる必要があります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小さな大人が通常サイズの主人と食卓を囲みます。テーブルは二つの尺度で作られています。"
+        },
+        {
+          "index": 1,
+          "text": "固定された一つのレンズからは同じ食事に見えますが、軸を外れると継ぎ目が見えます。"
+        },
+        {
+          "index": 2,
+          "text": "写真は普通に見えても、実際の寸法は異なります。"
+        },
+        {
+          "index": 3,
+          "text": "ホビットと人間、大きな子ども時代の台所の大人、実写の手前に合わせた模型の都市など、デジタル縮小なしで大きさを変える場合に使います。"
+        },
+        {
+          "index": 4,
+          "text": "幾何学を制御できない自由なカメラ移動には不向きです。世界全体の模型はDiorama、焦点面で模型らしく見せる方法はTilt-Shiftです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "最初に視点を決めます。小さく見せる人物を遠く、大きく見せる人物を近くに置き、接触するセットも尺度に合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "視線と地面への接触を合わせ、両方を同じ空間として照明します。"
+        },
+        {
+          "index": 2,
+          "text": "カメラを固定するか、位置関係を維持できる経路だけを動かします。プロンプト: in-camera scale by placement, shared table or floor, coherent eyelines, not a digital resize."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小さな客と通常の主人を固定カメラの一つの食卓に置き、手足が異なる尺度の家具に接触するようにします。周囲を自由に回り込みません。"
+        },
+        {
+          "index": 1,
+          "text": "別の角度では位置関係が崩れます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dioramaは大きな世界の代わりに実物の模型を撮り、Forced Perspectiveは通常距離の違う実際の人物を使います。"
+        },
+        {
+          "index": 1,
+          "text": "Tilt-Shiftは焦点面で実際の風景を模型らしく見せます。Deep Focusは両方の尺度を鮮明にして錯覚を支えます。"
+        },
+        {
+          "index": 2,
+          "text": "Duplicationは人物を複製し、Forced Perspectiveは大きさの関係を作ります。"
+        },
+        {
+          "index": 3,
+          "text": "Tilt-Shift\n街を模型のように見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Deep Focus\n部屋全体から観客が物語を見つける。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tilt-Shift"
+        },
+        {
+          "index": 2,
+          "alt": "Deep Focus"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Lord of the Rings: The Fellowship of the Ringは距離と異なる尺度の小道具で人間とホビットを同じ画面に置きます。Eternal Sunshine of the Spotless Mindは大きな室内にJoelを子どもの大きさで見せます。"
+        },
+        {
+          "index": 1,
+          "text": "画面の模倣ではなく視点に基づく構築を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "The Lord of the Rings: The Fellowship of the Ring 2001\n人間とホビットの大きさの関係。"
+        },
+        {
+          "index": 3,
+          "text": "Eternal Sunshine of the Spotless Mind 2004\n大きな子ども時代の空間でJoelが小さく見える。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt-Shiftや、接触影が合わない単純なデジタル縮小とは異なります。浮いた足、合わない視線、距離を暴くぼけ、自由な回り込みが兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "一つの軸、尺度の合う接触、同じ照明、両方を見せる深い焦点を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のForced Perspectiveとは？"
+        },
+        {
+          "index": 1,
+          "text": "距離、配置、セットの尺度で人物や物の見かけの大きさを変える視点の錯覚です。撮影カメラの視点から成立します。"
+        },
+        {
+          "index": 2,
+          "text": "Tilt-Shiftとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Forced Perspectiveは位置と幾何学で大きさを変え、Tilt-Shiftは焦点面で実際の風景を模型らしく見せます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "デジタル縮小なしで異なる大きさを一つの写真に収める場合に。設計した軸から自由に移動する必要がある場合は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "固定カメラ、二つの尺度、共有する家具や地面、一致する視線と接触影を指定し、自由な移動や単純な縮小を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "強制遠近法の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tilt-Shift"
+    },
+    {
+      "index": 5,
+      "alt": "Deep Focus"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Forced Perspective"
+    }
+  ]
+}

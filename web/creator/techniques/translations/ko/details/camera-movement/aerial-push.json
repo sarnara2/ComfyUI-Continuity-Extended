@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/aerial-push",
+  "sourceHtmlSha256": "fd03cc93f1fa1d14c76dd85ebf7d26ff723b6195b85c8c51e0f102ceb48e6da9",
+  "description": "에어리얼 푸시 인은 높은 공중에서 시작해 내려가거나 가까워지며 지도 같은 풍경 속 한 인물을 알아볼 수 있게 한다. 도시, 군중 또는 지형에서 한 사람을 찾아내는 이동이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "먼저 체계 전체를 보여 주고 그 안의 인물을 찾는다. 격자 형태의 도시, 차량 행렬이나 사막을 먼저 보여 주며 사람이 놓인 환경을 알게 한다."
+        },
+        {
+          "index": 1,
+          "text": "이미 눈높이에 있거나 옥상 높이의 크레인 하강만으로 얼굴에 닿을 수 있다면 적합하지 않다. 높은 출발점이 핵심이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "실제 항공 시점에서 시작해 방향을 알아볼 수 있게 유지하며 내려가거나 전진한다. 정지된 지도에 급격한 줌을 넣지 않고 카메라를 이동시킨다."
+        },
+        {
+          "index": 1,
+          "text": "높은 고도에서 출발하는 항공 푸시 인으로 지도 같은 전체 화면에서 사람으로 내려가며 좁혀진다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "거대한 체계에서 한 사람을 찾아낼 때 사용한다. 예를 들어 국경 사막에서 표시 없는 경찰 SUV를 거쳐 창문 속 얼굴을 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "이미 클로즈업인 화면에서 시작하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aerial Pullback은 사람에서 지도로 향하는 반대 경로다. Crane Down은 보통 수천 피트의 공중이 아닌 건물 높이의 팔에서 시작한다."
+        },
+        {
+          "index": 1,
+          "text": "Establishing Shot은 정지된 첫 화면일 수 있다. Aerial Push In은 지도에서 사람까지 이동한다."
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback\n한 장을 마무리하고 더 넓은 지형을 보여 준다."
+        },
+        {
+          "index": 3,
+          "text": "Crane Down\n높은 시점에서 인물에게 도착한다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 2,
+          "alt": "Crane Down"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Sicario는 공중에서 사막과 국경 시설 속 인물들을 찾아낸다. Children of Men은 높은 시점에서 지상으로 향하며 붕괴하는 공공 공간 속 인물을 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "정치적 배경을 장식으로 복사하기보다 인물을 찾아가는 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Down이나 정지된 와이드 화면의 Slow Zoom In으로 잘못 표현될 수 있다. 지브 정도의 높이에서 시작하거나 하강 없이 광학 확대만 하는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "높은 곳에서 시작해 아래와 안쪽으로 실제 이동하고 알아볼 수 있는 인물에 도착한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Aerial Push In이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "높은 카메라가 내려가거나 전진하여 풍경이나 도시 속 한 사람 또는 차량을 알아볼 수 있게 하는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Aerial Push In과 Crane Down의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Crane Down은 주변 높이에서 크레인 팔로 내려갑니다. Aerial Push In은 헬리콥터나 높은 드론의 실제 공중 시점에서 사람을 찾아갑니다."
+        },
+        {
+          "index": 4,
+          "text": "Aerial Push In은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "한 사람을 선택하기 전에 그를 둘러싼 체계 전체를 보여 주고 싶을 때 사용합니다. 이미 거리 높이의 전체 화면에 있다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Aerial Push In을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "높은 항공 시점에서 시작해 [Subject]를 향해 연속적으로 내려가며 접근하고 지도에서 사람으로 향하며 급격한 줌은 없다고 지정하세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Aerial Push In 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 5,
+      "alt": "Crane Down"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Aerial Push In"
+    }
+  ]
+}

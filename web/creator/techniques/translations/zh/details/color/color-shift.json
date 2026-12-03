@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/color-shift",
+  "sourceHtmlSha256": "2854c3bc1de79bf2ca9035a105ea8bd04338b20cb38707398a79820db8c4f035",
+  "description": "Color Shift 是观众应注意到的色彩状态变化：单色转彩色、一个世界转另一个，或镜头中温度变化；颜色本身是事件。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "多萝西打开门，世界获得颜色；区域、谎言或记忆的门槛可由剪切、门口或镜头内逐渐变化的调色表现。"
+        },
+        {
+          "index": 1,
+          "text": "观众与角色一同跨越；全局饱和度渐变不同于开门揭示彩色世界。"
+        },
+        {
+          "index": 2,
+          "text": "章节各有静态 Palette 时不适合；色彩转换是观众看见的变化。"
+        },
+        {
+          "index": 3,
+          "text": "静态 Cross Process 或 Split Toning 也不是转换；从第一帧就鲜艳应选 Hyper-Saturation 或固定色板。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择变化发生在切点、开口或画面内逐渐进行；匹配美术和曝光，使新颜色或温度有意到来。"
+        },
+        {
+          "index": 1,
+          "text": "从灰到彩时，灰色章节应为后续颜色留出空间。提示词：Color shift across [Subject], hues sliding mid-shot or mid-grade, a world that changes temperature in front of us."
+        },
+        {
+          "index": 2,
+          "text": "视频说明：The grade around [Subject] shifts hue during the shot, warmth turning cold or the reverse."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "开门进入新世界、谎言温度改变或区域跨越须以颜色可见时使用；随机色漂或两个静态章节色板不算转换。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Palette 给地点或线索分配稳定色系；Split Toning 是静态双色色调曲线。"
+        },
+        {
+          "index": 1,
+          "text": "Cross Process 是偏移原色风格；Monochrome 是可能离开的状态。"
+        },
+        {
+          "index": 2,
+          "text": "Color Shift 是转变本身。"
+        },
+        {
+          "index": 3,
+          "text": "Split Toning\n阴影和高光属于不同的神。"
+        },
+        {
+          "index": 4,
+          "text": "Cross Process\n故意使用错误化学处理。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n适度使用现代影棚色彩反差。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Split Toning"
+        },
+        {
+          "index": 1,
+          "alt": "Cross Process"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《绿野仙踪》通过农舍门进入彩色奥兹；《潜行者》在外界与区域之间改变视觉处理。"
+        },
+        {
+          "index": 1,
+          "text": "《英雄》以不同主色重述事件，部分是章节切换而非动态转换；《阴风阵阵》（2018）随故事改变色彩状态。"
+        },
+        {
+          "index": 2,
+          "text": "借用门槛语法。"
+        },
+        {
+          "index": 3,
+          "text": "《绿野仙踪》（1939）\n多萝西打开农舍门进入彩色奥兹。"
+        },
+        {
+          "index": 4,
+          "text": "《潜行者》（1979）\n外界与区域之间的视觉处理改变。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Wizard of Oz 1939"
+        },
+        {
+          "index": 1,
+          "alt": "Stalker 1979"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是静态 Palette、从不变化的 Split Toning 或无动机色漂；两个场景没有可见门槛也是信号。"
+        },
+        {
+          "index": 1,
+          "text": "定义前后状态，以及门、切点或移动调色等可见跨越。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Color Shift 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "观众可见的色彩状态变化，如灰转彩、暖转冷或一个世界色转另一个；变化本身是事件。"
+        },
+        {
+          "index": 2,
+          "text": "Color Shift 与 Split Toning 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Split Toning 是稳定的高光和阴影双色色系；Color Shift 是被观看的转变。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Color Shift？"
+        },
+        {
+          "index": 5,
+          "text": "跨越世界、谎言或记忆应以色彩可见时；章节各自静态色板不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Color Shift 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定前后状态和门槛；视频可写 the grade around [Subject] shifts hue during the shot，静帧可展示门或移动色带，避免静态 LUT。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Color Shift 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Split Toning"
+    },
+    {
+      "index": 4,
+      "alt": "Cross Process"
+    },
+    {
+      "index": 5,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 6,
+      "alt": "The Wizard of Oz 1939"
+    },
+    {
+      "index": 7,
+      "alt": "Stalker 1979"
+    },
+    {
+      "index": 8,
+      "alt": "Color Shift"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/diorama",
+  "sourceHtmlSha256": "e469c936aad75a49ed630ff289845ae99087e71153c1a83163cd52bd1e1a8d37",
+  "description": "実物の縮尺模型を大きな物や環境の代わりに撮影します。実際の光が模型に当たり、質感、動き、被写界深度で実物大に見せます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "都市、船、ホテルの模型を実物大として扱い、深い焦点、ゆっくりした動き、細かい窓、遠い硬い光を使います。"
+        },
+        {
+          "index": 1,
+          "text": "水、火、煙は縮尺どおりに動かないため難しい部分です。宇宙船、工業都市、物語風のホテルなど、手触りのある世界に使います。"
+        },
+        {
+          "index": 2,
+          "text": "小さな面に実際の光が当たることが魅力です。実際の街をTilt-Shiftで模型風にすることや、人物を距離で小さく見せることとは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "焦点が細い帯だけになると模型の大きさが露呈します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "パネル線、汚れ、小さな灯りなど縮尺に合う細部を作り、遠い太陽のような硬い光で照らします。"
+        },
+        {
+          "index": 1,
+          "text": "絞り、ゆっくり動かします。"
+        },
+        {
+          "index": 2,
+          "text": "水や火は高速撮影が役立つことがあります。プロンプト: miniature world photographed as full size, deep enough focus, tactile model surfaces, not tilt-shift toy blur."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "細かい窓を持つ貨物宇宙船の模型を、深い焦点でゆっくり撮ります。卓上の大きさを示す細い焦点帯は加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt-Shiftは実際の風景を焦点面で模型らしく見せます。Dioramaは実際の模型を通常深い焦点で大きく見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Forced Perspectiveは距離とセットを使い、Macroは小さい物を小さいまま接写します。"
+        },
+        {
+          "index": 2,
+          "text": "Dioramaは小さい物を大きく見せます。"
+        },
+        {
+          "index": 3,
+          "text": "Tilt-Shift\n街を模型のように見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Forced Perspective\n配置で大きさを変える。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tilt-Shift"
+        },
+        {
+          "index": 2,
+          "alt": "Forced Perspective"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blade Runnerは工業都市の模型、2001: A Space Odysseyは宇宙船や宇宙ステーションの模型を使います。"
+        },
+        {
+          "index": 1,
+          "text": "The Grand Budapest Hotelは物語風の模型世界を作ります。実際の街へのTilt-Shiftではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Blade Runner 1982\n工業都市と大きな建築の外観。"
+        },
+        {
+          "index": 3,
+          "text": "2001: A Space Odyssey 1968\n宇宙船と宇宙ステーション。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt-Shiftや卓上風に焦点の浅いデジタル都市とは異なります。細い焦点帯、玩具のような速い動き、粗い質感、不自然な液体が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "細かい質感、深い焦点、遅い移動、尺度に合う効果を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDioramaとは？"
+        },
+        {
+          "index": 1,
+          "text": "大きな物や場所の代わりに縮尺模型を撮り、光、焦点、速度、質感で実物大に見せる手法です。"
+        },
+        {
+          "index": 2,
+          "text": "Tilt-Shiftとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dioramaは実際の模型を大きく見せ、Tilt-Shiftは実際の風景を焦点で小さく見せます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "手で作った質感のある模型世界が必要な場合に。実際の街を玩具風にするだけの場合は異なります。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "実物の模型、細かい表面、深い焦点、遅いカメラを指定し、Tilt-Shiftの細い焦点帯を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "模型撮影の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tilt-Shift"
+    },
+    {
+      "index": 5,
+      "alt": "Forced Perspective"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Diorama"
+    }
+  ]
+}

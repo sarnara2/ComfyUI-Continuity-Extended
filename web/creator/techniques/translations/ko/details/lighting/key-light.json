@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/key-light",
+  "sourceHtmlSha256": "b561a3415e6f294abfc4c95ac560c906bca14364636cae8893c50e94a1203a62",
+  "description": "키 라이트는 피사체의 주된 빛 방향, 형태와 노출을 정하는 주요 광원이다. 그림자는 그 반대쪽에 생기며 다른 빛은 모두 이 광원과의 비율로 판단한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "주광을 정하는 것은 세계의 빛이 어디서 오는지 정하는 것이다. 창문, 맨 전구, 태양 또는 그 역할을 하는 숨은 조명이 시간과 노출되는 인물을 알려 준다."
+        },
+        {
+          "index": 1,
+          "text": "나머지 조명은 대비, 색과 다른 인물의 얼굴이 보이는지를 결정한다. 제품처럼 별도 효과로 생각하면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "완성된 화면 위에 주광을 덧붙이는 것이 아니다. 같은 밝기의 두 광원이 양쪽에서 경쟁하면 하나의 주광이 아니다."
+        },
+        {
+          "index": 3,
+          "text": "그것은 교차 조명이나 평평한 대치다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "하나의 광원과 방향을 정한다. 보통 인물 주광은 카메라에서 30~45도 옆과 눈높이 위에 두고, 스플릿은 90도, 버터플라이는 축 위의 높은 곳에 둔다."
+        },
+        {
+          "index": 1,
+          "text": "빛의 강한 정도는 겉보기 광원 크기에 달린다. 작고 먼 조명이나 한낮의 태양은 선명한 코 그림자를, 큰 확산천이나 반사광은 부드러운 빛을 만든다. 이야기 속 광원에 맞춰 대략 주광색 5600K, 텅스텐 3200K, 불꽃 1800K를 쓴다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]에 하나의 명확한 광원에서 오는 강한 방향성 주광과 구도로 놓인 그림자를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "사무실의 높은 실용 조명처럼 장면의 빛이 어느 방향에서 오는지 말해야 할 때 사용한다. 반대쪽 뺨에 같은 밝기의 두 번째 주광을 추가하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fill Light는 주광이 닿지 않는 부분을 밝힌다. Hard Light와 Soft Light는 주광이 가질 수 있는 성질이지 대체물이 아니다."
+        },
+        {
+          "index": 1,
+          "text": "Three-Point Lighting은 주광을 포함하는 체계다. Motivated Lighting은 그 주광이 방 안에서 그럴듯한지 결정한다."
+        },
+        {
+          "index": 2,
+          "text": "Fill Light\n어두운 부분을 얼마나 읽을지 조절한다."
+        },
+        {
+          "index": 3,
+          "text": "Hard Light\n거친 질감, 한낮의 태양 또는 심문."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fill Light"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Godfather는 높고 낮게 노출된 주광으로 눈을 깊은 그림자에 둔다. Apocalypse Now는 작고 강한 주광으로 얼굴을 비추어 정글의 밤을 검게 남긴다."
+        },
+        {
+          "index": 1,
+          "text": "세 조명을 동일하게 두기보다 주광을 중심으로 조명을 구성한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "필이 너무 밝아 두 번째 주광이 될 수 있다. 코의 하이라이트가 두 개이고 분명한 그림자 쪽이 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "하나의 방향이 노출을 지배할 때까지 필을 줄이거나 없앤다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Key Light란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "피사체의 주된 빛 방향, 형태와 노출을 정하는 주요 조명입니다. 다른 빛은 그에 대한 비율로 판단합니다."
+        },
+        {
+          "index": 2,
+          "text": "Key Light와 Fill Light의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Key는 그림자 패턴을 만들고 Fill은 두 번째 주된 방향을 만들지 않으면서 대비를 줄입니다."
+        },
+        {
+          "index": 4,
+          "text": "Key Light는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "조명된 장면의 가장 중요한 이야기상 광원을 먼저 정하고 이후 필, 역광과 색을 결정할 때 사용합니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Key Light를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "하나의 광원과 방향, 빛의 강한 정도와 색을 지정하세요. 예를 들어 카메라 왼쪽 45도의 강한 텅스텐 주광이며 두 번째 주광은 없다고 적습니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Key Light example"
+    },
+    {
+      "index": 1,
+      "alt": "Fill Light"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Key Light"
+    }
+  ]
+}

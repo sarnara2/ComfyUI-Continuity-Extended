@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/teal-orange",
+  "sourceHtmlSha256": "8e0e631bc7864088d4a294f7e8ae4f0ce15f66e584a481315577517a79e6f86b",
+  "description": "Teal and Orangeは暗部や空をシアン寄りのティールへ、肌と暖色の光源をオレンジ側へ寄せる補色のグレーディングです。肌を保護する色相分離であり、銀残しや全体を冷たくする処理ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肌を桃色や褐色に保ち、アスファルト、夜の空気、植物をティール寄りにします。"
+        },
+        {
+          "index": 1,
+          "text": "爆発、実用光、砂漠の砂はオレンジ側に置きます。補色の対比が現代的なアクションに力強さを与えつつ顔を見つけやすくします。"
+        },
+        {
+          "index": 2,
+          "text": "色を抜いた金属的で厳しい世界には向きません。Bleach Bypassは補色分離ではなく彩度を下げコントラストを高めます。"
+        },
+        {
+          "index": 3,
+          "text": "全体を蜂蜜色にするWarm Amberや鋼色にするCool Blueとも異なります。夜の外観をすべて同じティールにすると陳腐になるため加減が重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗部と肌以外の中間調をシアン寄りのティールへ動かします。肌を分離して暖かく保ち、場面に合う場合は明部や実用光をアンバーやオレンジへ寄せます。"
+        },
+        {
+          "index": 1,
+          "text": "実際に二つの光源がない限り顔の半分をティール、半分をオレンジに塗りません。これは銀残しではなく色相の関係です。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]にTeal and Orangeのグレード、肌を暖かく保ち、暗部と空をシアンへ寄せ、補色で分離する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "冷たい空気に暖かい肌を対置する夜の街路など、現代的なスタジオ風の強さに使います。疲弊した銀色の戦争・犯罪の世界には使わず、すべての影を自動的にティールにしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bleach Bypassは彩度を下げ濃度を高めます。Split Toningは明部と暗部の任意の色を分ける一般的な方法です。"
+        },
+        {
+          "index": 1,
+          "text": "Teal and Orangeは通常肌を保護する人気の補色の一例です。Warm Amberは全体を暖かくします。"
+        },
+        {
+          "index": 2,
+          "text": "Blockbuster Glossはこの分離を含むこともある、より広い仕上げです。"
+        },
+        {
+          "index": 3,
+          "text": "Blockbuster Gloss\n大画面の広告に耐える強い仕上げにします。"
+        },
+        {
+          "index": 4,
+          "text": "Warm Amber\n家庭、記憶、招待を表します。"
+        },
+        {
+          "index": 5,
+          "text": "Bleach Bypass\n戦争、犯罪、厳しい世界を表します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blockbuster Gloss"
+        },
+        {
+          "index": 1,
+          "alt": "Warm Amber"
+        },
+        {
+          "index": 2,
+          "alt": "Bleach Bypass"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『トランスフォーマー』時代のハリウッドはこの補色分離をアクションの定番にしました。『マッドマックス 怒りのデス・ロード』は炎や金属のオレンジと砂漠のティールの空気をより強く対置します。"
+        },
+        {
+          "index": 1,
+          "text": "トラックの画をコピーせず、色相の関係を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは色を抜いた金属的なBleach Bypassや、顔まで青緑にする全体のCool Blueです。灰緑の肌や、明部にオレンジが残らないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "肌を暖かく、暗部と空をシアンにし、補色の分離と読める顔を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるTeal and Orangeとは？"
+        },
+        {
+          "index": 1,
+          "text": "暗部や空をティールやシアンに寄せ、肌と暖色光源をオレンジに保つ補色のグレーディングです。顔を自然に保ちながら世界を分離します。"
+        },
+        {
+          "index": 2,
+          "text": "Teal and OrangeとBleach Bypassの違い"
+        },
+        {
+          "index": 3,
+          "text": "Teal and Orangeは暖かい肌を保つ色相分離です。Bleach Bypassは銀を残し、コントラストを高め、色を抜いて金属的な粒子感を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orangeはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "冷たい空気に暖かい肌を対置し、現代的なスタジオ風の強さが欲しいときです。厳しい銀色の世界や全体が暖かい家庭、顔を青緑にする仕上げには向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でTeal and Orangeを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]にTeal and Orangeのグレード、肌を暖かく保ち、暗部と空をシアンへ寄せ、補色で分離する、と指定します。Bleach Bypassの荒さや全体の青い色かぶりを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Teal and Orangeの例"
+    },
+    {
+      "index": 1,
+      "alt": "Blockbuster Gloss"
+    },
+    {
+      "index": 2,
+      "alt": "Warm Amber"
+    },
+    {
+      "index": 3,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 5,
+      "alt": "Teal and Orange"
+    }
+  ]
+}

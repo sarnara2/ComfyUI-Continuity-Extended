@@ -45,6 +45,7 @@ const disclosure = read('disclosure.js').replace(/^import .*;\r?\n/gm, '').repla
 const viewHelpers = read('viewprefs.js').replace(/^export /gm, '');
 const scrollbarHelpers = read('timeline-scrollbars.js').replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '');
 const code = `
+const techniqueActions = () => [];
 ${['el', 'svg', 'floatAbove', 'dismissable', 'placeNear'].map(name => fn(name)).join('\n')}
 const popoverOwners=new WeakMap(),popoverClosers=new Map();
 ${viewHelpers}

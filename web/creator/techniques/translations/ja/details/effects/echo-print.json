@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/echo-print",
+  "sourceHtmlSha256": "879201c80bcabfbb14d94415ac56050dc064db4ea5ceed128b0fafa3bd3a6043",
+  "description": "前の姿勢を時間や位置で少しずらした薄い残像として現在のフレームに残す効果です。二つの完全な画像の重ね合わせとは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "動作が終わっても現在から消えず、頭を回すと古い横顔が少し離れて残ります。"
+        },
+        {
+          "index": 1,
+          "text": "一歩の後に薄い身体が残り、時間が位置合わせの誤差として見えます。"
+        },
+        {
+          "index": 2,
+          "text": "二人の実体が会話する場面には不向きです。両方が同じ強さで鮮明ならSuperimpositionです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを固定または短い経路に保ち、前のフレームを動きに沿って少しずらし低い不透明度で重ねます。"
+        },
+        {
+          "index": 1,
+          "text": "光学プリントでは位置のずれ、映像では遅延を使います。"
+        },
+        {
+          "index": 2,
+          "text": "現在の身体は一つの光で照らし、残像に別の光源は加えません。"
+        },
+        {
+          "index": 3,
+          "text": "前のフレームが現在に残るよう時間または位置のずれを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "視線、打撃、退場の後に前の姿勢を痕跡として残したい場合に。部屋に実体として存在する双子には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Exposureは二つの完全な画像を重ね、Echo Printは同じ動作の薄い残像です。"
+        },
+        {
+          "index": 1,
+          "text": "Step Printingはフレームを反復して動きを遅くし、Echo Printは位置のずれた痕跡を残します。"
+        },
+        {
+          "index": 2,
+          "text": "Double Exposure\n二つの時間や自己を一画面に重ねる。"
+        },
+        {
+          "index": 3,
+          "text": "Step Printing\n通常の速度で動けない感覚。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 1,
+          "alt": "Step Printing"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実験的な光学プリントやタイトルでは文字や人物が自分自身の尾を残します。音楽映像のビデオエコーも遅延を使います。"
+        },
+        {
+          "index": 1,
+          "text": "画面の複製ではなく痕跡の表現を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Exposureとは異なります。同じ強さで鮮明な二つの身体と二つの照明は違います。"
+        },
+        {
+          "index": 1,
+          "text": "一つの現在の人物と、その姿勢の薄くずれたコピーを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のEcho Printとは？"
+        },
+        {
+          "index": 1,
+          "text": "前のフレームが現在に残るよう、時間や位置をずらした薄い残像を作る効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Double Exposureとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposureは二つの完全な画像、Echo Printは同じ動作の遅れた薄いコピーです。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "振り向き、打撃、退場などに動きの痕跡を残したい場合に。実体の二人には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "被写体と時間や位置のずれた薄い残像を指定し、前のフレームが現在に残り、現在の姿勢を追うようにします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "残像プリントの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 4,
+      "alt": "Step Printing"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Echo Print"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/speed-ramp",
+  "sourceHtmlSha256": "6b8875dae387c24a24e0cfc6675827c2b53941269ae5eca8fc4c0c0b77cd8acb",
+  "description": "一つのショットの中で再生速度を変え、衝撃や視線など一瞬を引き伸ばした後に速度を戻す技法です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "時間の接写として、通常速度で近づき、重要な瞬間を保持してから解放します。"
+        },
+        {
+          "index": 1,
+          "text": "戦い、受け止め、視線など動作を読めるまま一続きに保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "全体を遅く保つ場合や単なる拡大には不向きです。速度が戻らなければSlow Motionです。"
+        },
+        {
+          "index": 3,
+          "text": "焦点距離で画面を寄せるならCrash Zoomです。読めない振付を隠すためには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "速い部分と遅い部分の両方に十分なフレームを撮り、重要な瞬間と速度の曲線、動きぼけを設計します。"
+        },
+        {
+          "index": 1,
+          "text": "身体の動きは速度変更を通して連続させます。プロンプト: Speed ramp on [Subject], real time slamming into slow motion at the impact or glance, then releasing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ジャンプの頂点で板が離れる瞬間など、戦いや視線の中の一瞬に使います。すべてのカットに使うと強調が失われます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一定のSlow Motionは実時間に戻らず、Crash Zoom Inは時間ではなく焦点距離を変えます。"
+        },
+        {
+          "index": 1,
+          "text": "Freeze Frameは一枚を保持し、Bullet Timeはほぼ停止した瞬間の周囲をカメラが回ります。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n衝撃や気づきを強調する。"
+        },
+        {
+          "index": 4,
+          "text": "Fast Motion\n実時間では収まらない動き。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Fast Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "300は戦闘の速い動きと遅い打撃を切り替えます。Sherlock Holmes (2009)は予測する戦いの細部を見せた後に動作へ戻ります。"
+        },
+        {
+          "index": 1,
+          "text": "The Matrixも速度を変えますが、カメラの周回は別の技法です。"
+        },
+        {
+          "index": 2,
+          "text": "300 2006\n戦闘が速い動きと引き伸ばされた遅い動きを行き来する。"
+        },
+        {
+          "index": 3,
+          "text": "Sherlock Holmes 2009\n戦闘の細部を見せた後、動作に戻る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "300 2006"
+        },
+        {
+          "index": 1,
+          "alt": "Sherlock Holmes 2009"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "全体を遅くしたSlow Motionとは異なります。実時間へ戻らない、速度変更時に姿勢が飛ぶ場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "接近、保持、解放を設計し、身体の動きを連続させます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSpeed Rampとは？"
+        },
+        {
+          "index": 1,
+          "text": "一つのショット内で速度を変え、一瞬を強調した後に速度を戻す技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Motionとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motionは遅い速度を保ち、Speed Rampは重要な瞬間に入ってから出ます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "周囲の動きの勢いを失わず、一つの接触、認識、方向転換を見せたい場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "指定した瞬間に通常速度から遅くなり、その後戻るよう指定します。別の映像へのカットでなく連続した動作と合う動きぼけを保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "スピードランプの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 9,
+      "alt": "300 2006"
+    },
+    {
+      "index": 10,
+      "alt": "Sherlock Holmes 2009"
+    },
+    {
+      "index": 11,
+      "alt": "Speed Ramp"
+    }
+  ]
+}

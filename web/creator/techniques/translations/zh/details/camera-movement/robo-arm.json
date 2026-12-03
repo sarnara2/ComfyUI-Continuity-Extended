@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/robo-arm",
+  "sourceHtmlSha256": "e7ce21e41151ffaf037791091104663a815e147add3ac0af40275a8e39ac0fd9",
+  "description": "Robo Arm 使用机器人摄影臂执行可重复的程序化路径，适合产品几何、特效或特技匹配；没有操作者抖动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "每次拍摄必须沿完全相同路径：广告、预演、匹配 CGI 的瓶子或合成特技底片，机械臂不自行发挥。"
+        },
+        {
+          "index": 1,
+          "text": "人工轨道会有漂移，人工环绕会有呼吸感。"
+        },
+        {
+          "index": 2,
+          "text": "Bolt Cam 偏向冲击式投掷，除非投掷本身机械化；若需要误差和生命感，不宜使用机械臂。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用运动控制臂或六轴机器人，编程 XYZ 与水平、俯仰、滚转；速度可极平稳或极快。"
+        },
+        {
+          "index": 1,
+          "text": "适用于产品台、保护垫或可重复环绕。提示词：Robotic arm move around [Subject], programmed path, inhuman precision, product or stunt geometry."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合多次拍摄必须匹配的特效底片、产品或特技；需要人类漂移的场景不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360-Degree Orbit 可人工行走或轨道运行，有自然呼吸；Bolt Cam 针对冲击快速运动。"
+        },
+        {
+          "index": 1,
+          "text": "Robo Arm 强调可重复的任意形状程序路径和无抖动。"
+        },
+        {
+          "index": 2,
+          "text": "360-Degree Orbit\n时间围绕人物或产品汇聚。"
+        },
+        {
+          "index": 3,
+          "text": "Bolt Cam\n摄影机本身就是冲击。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 2,
+          "alt": "Bolt Cam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "广告和预演是典型应用：瓶子、汽车和需要合成匹配的特技几何；精确性本身就是风格。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是稳定器环绕：出现轻微摆动和人类加速。"
+        },
+        {
+          "index": 1,
+          "text": "明确程序路径、每次拍摄一致和没有操作者抖动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Robo Arm 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "机器人摄影机沿程序路径移动，每次拍摄可重复且没有人类抖动，常用于产品和特技。"
+        },
+        {
+          "index": 2,
+          "text": "Robo Arm 与 360-Degree Orbit 的区别"
+        },
+        {
+          "index": 3,
+          "text": "360 Orbit 可以人工行走或轨道运行；Robo Arm 也可环绕，但关键是每次匹配的程序路径。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Robo Arm？"
+        },
+        {
+          "index": 5,
+          "text": "特效底片、产品或特技需要相同路径时；希望保留人类误差时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Robo Arm 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明程序路径和无抖动。例如：Robotic arm move around [Subject], programmed path, inhuman precision, product or stunt geometry."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Robo Arm 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 5,
+      "alt": "Bolt Cam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Robo Arm"
+    }
+  ]
+}

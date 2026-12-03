@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/rembrandt",
+  "sourceHtmlSha256": "5fd265d0667c1ba3001154e5a41c26a4310bddd8107582188c88923342a64ddc",
+  "description": "Rembrandt Lightingは主光を高い位置で約45度横に置き、鼻の影を頬の影につなげ、暗い側の目の下に小さな光の三角形を残す人物照明です。その頬の残りは暗く保ちます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "明るい面と奥の目を示す小さな光の領域によって、顔を絵画のように立体的に見せます。Splitの明確な半分ずつの分割より穏やかに立体を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "高い窓やランプが主光になり得る時代物の室内や真剣な接写に使います。両頬を均等に見せる美顔や、完全に開放的な人物には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "鼻の影が頬の影につながらなければLoop Lightingです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "中程度からやや硬い主光を高い位置の約45度横に置き、鼻の影が下と横に伸びて頬の影に接するようにします。三角形は奥の目の下に小さく残し、頬全体へ広げません。"
+        },
+        {
+          "index": 1,
+          "text": "補助光は弱くするか使いません。色は暖かい室内や冷たい窓など光源に合わせます。"
+        },
+        {
+          "index": 2,
+          "text": "通常はShort Lightingと組み合わせます。プロンプト例：[Subject]に高い45度の主光、明るい頬と影側の頬に小さな光の三角形、その頬の残りは暗い。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "古典的な劇的肖像、時代物の接写、テーブル越しの交渉に使います。均一な美顔光や、文字どおり顔を半分に分ける場合には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Loop Lightingは鼻の小さな影が頬の影につながりません。Split Lightingは90度で顔を半分に分け、三角形を残しません。"
+        },
+        {
+          "index": 1,
+          "text": "Butterfly Lightingは中央の高い位置から鼻の下に影を作り、両頬を明るくします。Chiaroscuroはこのパターンを含むことが多い、より広い明暗の表現です。"
+        },
+        {
+          "index": 2,
+          "text": "大きなBounce Lightは三角形を包んで消します。高い45度の窓を理由とするMotivated LightingでRembrandtを作ることもできますが、光源の理由とパターンは別です。"
+        },
+        {
+          "index": 3,
+          "text": "Loop Lighting\n自然で立体感のある肖像を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Chiaroscuro\n光と暗さで人物の内面や道徳を示します。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Loop Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Chiaroscuro"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ファニーとアレクサンデル』は絵画的な窓の主光でこの三角形を作ることがあります。『ロード・トゥ・パーディション』の暗い室内の肖像にもRembrandtに近い顔があります。"
+        },
+        {
+          "index": 1,
+          "text": "静止画をコピーせず、頬の形を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはLoopやSplitです。頬につながらない鼻の小さな影、または三角形のない顔の中央分割が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "主光を上げて横に回し、影をつなげ、奥の目の下に小さな三角形を残します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるRembrandt Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "主光を高い約45度の位置に置き、影側の目の下に光の三角形を作る人物照明です。"
+        },
+        {
+          "index": 2,
+          "text": "Rembrandt LightingとLoop Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Loopでは鼻の影が頬の影に触れません。Rembrandtでは影がつながり、奥の頬に光の三角形を残します。"
+        },
+        {
+          "index": 4,
+          "text": "Rembrandt Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "両目を示しつつ一方を小さな光の中に置く、劇的な肖像に使います。均一な美顔や顔の明確な半分の分割には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でRembrandt Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "主光を高い45度の位置に置き、影側の頬に小さな光の三角形、頬の残りは暗く、鼻の影は頬の影につながると指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Rembrandt Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Loop Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Chiaroscuro"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Rembrandt Lighting"
+    }
+  ]
+}

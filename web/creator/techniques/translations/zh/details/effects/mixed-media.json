@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/mixed-media",
+  "sourceHtmlSha256": "927b819a2dc54ab297abca065e0998568d124e87bb4d9067681dec9e399f7fe2",
+  "description": "Mixed Media 将实拍、文字、插画和素材放在同一画面，让不同媒介碰撞，而非融合成单一照片。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "脸是照片，墙是绘画。"
+        },
+        {
+          "index": 1,
+          "text": "标题贴在玻璃上；适合故事本身由文档、广播和绘画构成，而平滑切镜会掩盖差异。"
+        },
+        {
+          "index": 2,
+          "text": "需要像一台摄影机拍出的统一合成时不适合；若只是同一张静图撕成碎片，更接近 Collage。"
+        },
+        {
+          "index": 3,
+          "text": "唯一额外层是作为物件的文字时更接近 Typography。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "拍摄或生成具有真实主光的实拍底片，加入插画、文字和素材等独立层，保留撕裂、抠像或拼接边缘。"
+        },
+        {
+          "index": 1,
+          "text": "不同媒介的光线不必完全一致，不匹配体现来源差异。"
+        },
+        {
+          "index": 2,
+          "text": "保留一个可辨主体作为碰撞中心。提示词：mixed media around the subject: live action, type, illustration, and stock colliding in one plane."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合新闻、记忆和身体无法归于单一媒介的时刻；需要统一胶片感的场景不应只加贴纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Collage 将静图和纹理叠成一幅图；Mixed Media 强调不同采集方式在同一画面碰撞。"
+        },
+        {
+          "index": 1,
+          "text": "Typography 将文字作为空间物件；Mixed Media 可包含文字，但它只是多种来源之一。"
+        },
+        {
+          "index": 2,
+          "text": "Collage\n叠加多个图像。"
+        },
+        {
+          "index": 3,
+          "text": "Typography\n文字存在于镜头世界中。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n强光进入镜头。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Collage"
+        },
+        {
+          "index": 1,
+          "alt": "Typography"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《天生杀人狂》碰撞广播、电影与图形插入；《瞬息全宇宙》让插画、素材和实拍共享画面，体现无法维持单一媒介的宇宙。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是一张调色实拍照片上加字体，或仅用一张照片制作拼贴：所有层具有相同纹理、颗粒和光线。"
+        },
+        {
+          "index": 1,
+          "text": "使用至少两种采集方式，保留边缘和一个可辨主体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Mixed Media 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在同一画面中组合实拍、文字、插画和素材，让不同媒介保留各自特征。"
+        },
+        {
+          "index": 2,
+          "text": "Mixed Media 与 Collage 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Collage 叠加静图和纹理；Mixed Media 强调照片、绘画、文字等不同采集方式的碰撞。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Mixed Media？"
+        },
+        {
+          "index": 5,
+          "text": "文档、广播和身体不能归为单一照片时；需要一台摄影机的统一真实感时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Mixed Media 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Mixed media around [Subject], live action, type, illustration, and stock colliding in one plane，指定媒介并保留边缘，不要融合成单一调色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Mixed Media 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Collage"
+    },
+    {
+      "index": 4,
+      "alt": "Typography"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Mixed Media"
+    }
+  ]
+}

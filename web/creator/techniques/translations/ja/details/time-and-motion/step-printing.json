@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/step-printing",
+  "sourceHtmlSha256": "dfd6da43fc2bb2ddad21b29951f64a3ed708aee155d3cf9f344c765714cb3179",
+  "description": "フレームを反復または省略して動きを段階的に進める技法です。低い撮影レートと長い露光を組み合わせると、各フレームのにじみと断続的な動きが生じます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雨の歩行、記憶のような追跡、街の流れから孤立する人物など、通常速度で動けない感覚に使います。にじみは各フレームの中にあります。"
+        },
+        {
+          "index": 1,
+          "text": "段階はフレーム間にあり、両方でデジタルのグリッチなしに不安定な記憶を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "衝撃の物理を鮮明に見せる場合や、不安によるフレームの飛びだけが必要な場合とは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "補間して滑らかにしすぎると技法が失われます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "低いレートと長めの露光で撮り、配信用のフレームレートに合わせてフレームを複製します。"
+        },
+        {
+          "index": 1,
+          "text": "灯りの色を保ち、孤独な人物を群衆より読みやすくします。プロンプト: Step-printed motion of [Subject], frames duplicated, stuttering lyric delay, long-exposure smear inside each frame."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雨の歩行や夜のカウンターで一人を街の速さから分離する場合に。打撃を高フレームレートで鮮明に観察する場合には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Motionは高密度のサンプルを滑らかに遅くし、Stutter / Stop-Stutterは長い露光のにじみを必要とせずフレームを飛ばします。"
+        },
+        {
+          "index": 1,
+          "text": "Motion Blurは通常のリズムでも起こり、Stop Motionはフレーム間で物を動かします。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        },
+        {
+          "index": 3,
+          "text": "Stutter / Stop-Stutter\n意識が飛ぶ。"
+        },
+        {
+          "index": 4,
+          "text": "Fast Motion\n実時間では収まらない動き。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 2,
+          "alt": "Stutter / Stop-Stutter"
+        },
+        {
+          "index": 4,
+          "alt": "Fast Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Chungking Expressは混雑した街の動きをにじみと段階的な時間で見せ、Fallen Angelsも都市の不規則な動きを使います。"
+        },
+        {
+          "index": 1,
+          "text": "In the Mood for Loveの遅さも滑らかな高フレームレートよりStep Printingの質感に近い例です。"
+        },
+        {
+          "index": 2,
+          "text": "Chungking Express 1994\n混雑した街と追跡ににじむ断続的な時間を使う。"
+        },
+        {
+          "index": 3,
+          "text": "Fallen Angels 1995\n都市の場面に不規則な動きとぼけを使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Chungking Express 1994"
+        },
+        {
+          "index": 1,
+          "alt": "Fallen Angels 1995"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "滑らかな高フレームレートのSlow MotionやDatamoshとは異なります。段階もにじみもない動きは違います。"
+        },
+        {
+          "index": 1,
+          "text": "低い撮影レート、長い露光、複製フレーム、数えられるリズムを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のStep Printingとは？"
+        },
+        {
+          "index": 1,
+          "text": "フレームを反復または省略し、しばしば長い露光のにじみと組み合わせて動きを段階的に見せる技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Motionとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Slow Motionは多くのサンプルを滑らかに再生し、Step Printingはフレームの反復で段階的なリズムを作ります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "歩行、追跡、夜の街を物理の観察より遅れた記憶のように見せたい場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "複製フレーム、断続的な遅れ、各フレーム内の長い露光のにじみを指定し、滑らかな高フレームレートや一般的なグリッチを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ステッププリントの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 5,
+      "alt": "Stutter / Stop-Stutter"
+    },
+    {
+      "index": 7,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Chungking Express 1994"
+    },
+    {
+      "index": 10,
+      "alt": "Fallen Angels 1995"
+    },
+    {
+      "index": 11,
+      "alt": "Step Printing"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/clean-frame",
+  "sourceHtmlSha256": "d72a8175e120eccf27d59afa63774ceb0d5124aea992cd3add5b464093187e60",
+  "description": "클린 프레임은 화면 가장자리에 우연히 들어온 물체를 없애 흐림이 아닌 정돈으로 피사체를 고립한다. 실제 거리에서도 모서리를 정리해 스튜디오 포스터 같은 선명함을 만든다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "불필요한 것은 없다. 화면에 남긴 대상이 공간을 차지한다."
+        },
+        {
+          "index": 1,
+          "text": "밤의 운전자, 단색 배경의 병 또는 정리된 홀의 무용수처럼 가장자리가 시선을 방해하지 않는다. 엿듣기나 다큐멘터리의 혼잡함에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "이야기 속에서 누군가 검사를 위해 정리한 상황이 아니라면 클린 프레임이 현실을 왜곡할 수 있다. 정돈과 빈 공간은 다르다."
+        },
+        {
+          "index": 3,
+          "text": "세트를 가득 꾸며도 조명, 화분이나 어깨가 네 가장자리에 우연히 걸리지 않으면 클린이다. Negative Space는 추가적인 빈 공간이다."
+        },
+        {
+          "index": 4,
+          "text": "클린은 더 엄격한 정리다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "근경을 정리하고 모니터의 네 가장자리를 모두 확인한다."
+        },
+        {
+          "index": 1,
+          "text": "긴 렌즈만이 아니라 플래그와 미술 작업도 사용한다. 긴 렌즈는 제외하기 쉽지만 넓은 공간 전체를 구성하면서도 가장자리를 정리한 와이드는 더 강한 선택이다."
+        },
+        {
+          "index": 2,
+          "text": "빈 벽을 선명히 유지하려면 조리개를 조인다. [Subject]의 깨끗한 프레임, 빈 가장자리, 우연한 물체 없음과 포스터 같은 선명함을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "제품, 의식, 포스터 인물상 또는 통제된 삶을 사는 인물에 사용한다. 훔쳐보는 듯해야 하는 화면을 정리하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frame은 가장자리를 차지하며 반대되는 시선이다."
+        },
+        {
+          "index": 1,
+          "text": "Negative Space는 빈 공간 자체에 무게를 준다. Clean Frame은 가장자리만 정돈되면 세트가 가득해도 된다. Centered Composition은 중심이 방해받지 않도록 정돈된 경계를 자주 원한다."
+        },
+        {
+          "index": 2,
+          "text": "Void는 세계를 지우지만 Clean은 정돈된 세계를 남긴다."
+        },
+        {
+          "index": 3,
+          "text": "Negative Space\n외로움에는 공간이 필요하다."
+        },
+        {
+          "index": 4,
+          "text": "Centered Composition\n통제, 의식, 웃음 또는 운명을 표현한다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 2,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Drive는 밤의 인물과 차를 정돈된 가장자리로 고립한다. 제품 촬영은 탁자를 치워 물건을 기념비처럼 보이게 한다."
+        },
+        {
+          "index": 1,
+          "text": "통제의 표현이며 그 통제의 흠집도 의도적이어야 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "정돈된 포스터를 가장하는 복잡한 거리나 조명을 꺼서 만든 Void가 될 수 있다. 우연한 어깨, 모서리 화분 또는 장소가 없는 검은 영역인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "가장자리를 정리하거나 의도적으로 차지한 Dirty Frame을 선택한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Clean Frame이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "가장자리에 우연한 물체가 없도록 정돈한 화면입니다. 훔쳐보는 작은 구멍이 아니라 허락된 시점처럼 보이며 정돈으로 고립을 만듭니다."
+        },
+        {
+          "index": 2,
+          "text": "Clean Frame과 Negative Space의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space는 이야기에서 역할을 하는 넓은 빈 영역입니다. Clean Frame은 우연한 가장자리 물체가 없다는 뜻이며 내부가 잘 구성된 많은 물체로 채워져도 됩니다."
+        },
+        {
+          "index": 4,
+          "text": "Clean Frame은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "통제, 제품, 의식 또는 포스터 같은 고립에 사용합니다. 훔쳐보는 시점이나 다큐멘터리의 혼잡함을 정리하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Clean Frame을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 빈 가장자리, 우연한 물체 없음과 정돈된 고립을 지정하세요. 가장자리의 전경 물체나 모서리 화분도 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Clean Frame example"
+    },
+    {
+      "index": 1,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 3,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Clean Frame"
+    }
+  ]
+}

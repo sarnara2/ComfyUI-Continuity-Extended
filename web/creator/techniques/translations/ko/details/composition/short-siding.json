@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/short-siding",
+  "sourceHtmlSha256": "345601a1dd9d9b5638db45b2c35b4ed8094012868e91e292a994413c30925d03",
+  "description": "쇼트 사이딩은 얼굴을 인물이 바라보는 쪽의 화면 가장자리 가까이에 두어 시선 공간을 줄이고 머리 뒤에 넓은 여백을 남긴다. 앞의 경계가 벽처럼 느껴져 화면 안의 미래를 빼앗는다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "시선 앞 공간을 빼앗아 더 가까운 렌즈 없이 장면을 압박한다. 심문자, 거짓말쟁이 또는 끔찍한 것을 본 인물은 거의 아무것도 없는 곳을 바라본다."
+        },
+        {
+          "index": 1,
+          "text": "뒤의 넓은 공간은 인물이 사용할 수 없는 땅처럼 남는다. 일상적인 촬영에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "실수로 쓰면 서투른 팬처럼 보이고 모든 클로즈업에 쓰면 함정의 의미가 사라진다."
+        },
+        {
+          "index": 3,
+          "text": "큰 빈 벽과 같은 뜻이 아니다. 인물이 넓은 공간을 바라본다면 시선 앞의 Negative Space다."
+        },
+        {
+          "index": 4,
+          "text": "Short Siding은 시선 앞 공간을 구체적으로 빼앗는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "눈을 바라보는 쪽 경계 가까이에 두고 더 넓은 영역은 머리 뒤에 남긴다."
+        },
+        {
+          "index": 1,
+          "text": "측면이나 강한 스리쿼터가 압박을 잘 보여 준다. 50mm나 75mm도 사용할 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "광각이 아닌 자르는 위치가 압박을 만든다. 팬으로 이를 자동 보정하지 않는다."
+        },
+        {
+          "index": 3,
+          "text": "[Subject]의 얼굴을 시선 방향의 가장자리 가까이 두고 시선 공간을 줄여 갇히거나 급박한 느낌을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "심문, 죄책감, 공포 또는 다음 일이 닿지 않을 듯해야 할 때 사용한다. 일반적인 인물상의 기본값으로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lead Room은 시선 앞에 공간을 주는 반대 방식이다. Negative Space는 시선을 압박하지 않고 작은 인물을 둘러쌀 수도 있다."
+        },
+        {
+          "index": 1,
+          "text": "머리 뒤의 넓은 빈 공간을 함정으로 사용하는 Negative Space와 함께 쓸 수 있다. Look Space는 여기서 빼앗는 영역이다."
+        },
+        {
+          "index": 2,
+          "text": "Close-Up은 압박을 키우지만 필수는 아니다."
+        },
+        {
+          "index": 3,
+          "text": "Lead Room\n서 있어도 향할 곳이 있다는 느낌을 준다."
+        },
+        {
+          "index": 4,
+          "text": "Negative Space\n외로움에는 공간이 필요하다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Lead Room"
+        },
+        {
+          "index": 1,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Silence of the Lambs는 미디엄에서도 얼굴을 시선 방향 경계에 두어 대화가 감옥처럼 느껴지게 한다. Prisoners도 머리를 바라보는 쪽 가장자리로 밀고 뒤에 빈 공간을 남긴다."
+        },
+        {
+          "index": 1,
+          "text": "필터가 아닌 거부의 구도로, 기본 자르기가 아닌 압박에 사용한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "실수로 잘못 촬영한 화면이 될 수 있다. 함정이 아닌 장면에서 급하게 팬해 얼굴이 시선 쪽 가장자리에 붙었는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "가두는 순간이 아니라면 Lead Room을 주고, 감금이 목적이면 압박을 유지하며 자동으로 균형을 맞추지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Short Siding이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "얼굴을 바라보는 화면 가장자리 가까이에 두어 시선 공간을 줄이고 사용하지 못하는 여백을 머리 뒤에 남기는 구도입니다."
+        },
+        {
+          "index": 2,
+          "text": "Short Siding과 Lead Room의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room은 시선이나 걸음 앞에 공간을 줍니다. Short Siding은 여백을 뒤에 두고 시선 앞을 압박합니다."
+        },
+        {
+          "index": 4,
+          "text": "Short Siding은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "심문, 불안 또는 응답받을 수 없는 시선처럼 인물이 갇히거나 길이 막힌 느낌이어야 할 때 사용합니다. 일상적인 싱글의 기본값으로 쓰지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Short Siding을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 얼굴을 바라보는 화면 가장자리 가까이에 두고 시선 공간은 거의 없으며 뒤에 여백이 있다고 지정하세요. 기본적인 앞 공간은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Short Siding example"
+    },
+    {
+      "index": 1,
+      "alt": "Lead Room"
+    },
+    {
+      "index": 2,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Short Siding"
+    }
+  ]
+}

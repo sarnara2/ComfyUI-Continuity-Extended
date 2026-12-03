@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/135mm-telephoto",
+  "sourceHtmlSha256": "cf84e9f363876f963078e717a9de6a678ee25f6214273e42a2fcd39f6f2005ed",
+  "description": "135mm Telephoto 从远处使用长焦裁切，使空间层次压叠、背景逼近人物，产生远距离窃听或监视感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "隔街、停车场或运动场使用 135mm 可让人物足够大，同时压缩其与背景的空气；车、人群和建筑成为墙。"
+        },
+        {
+          "index": 1,
+          "text": "接近似乎耗时很久；此处孤立不是温柔肖像，而是监视距离。"
+        },
+        {
+          "index": 2,
+          "text": "小房间无法退得足够远，强用会破坏调度。"
+        },
+        {
+          "index": 3,
+          "text": "温柔头肩对白可用 85mm；需要热浪和极端狙击距离则用 200mm。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先走远，135mm 再紧裁远距离视图。"
+        },
+        {
+          "index": 1,
+          "text": "透视压缩来自远站位，长焦决定保留多少画面；即使中等光圈景深也可能很浅，远距离可出现薄霾或热浪。"
+        },
+        {
+          "index": 2,
+          "text": "使用三脚架或豆袋优于手持。提示词：135mm telephoto on [Subject], stacked planes, eavesdropping compression, background crowding the figure."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合屋顶监视、运动或人物被人群背景压住的城市；餐桌覆盖或需要纵深地理的场景不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "85mm 是更近的肖像长焦，孤立但较少窃听感；200mm 更远、更强且更可能有热浪。"
+        },
+        {
+          "index": 1,
+          "text": "Telephoto Compression 指透视效果，135mm 常将其框出；Macro 则是相反的近距离尺度。"
+        },
+        {
+          "index": 2,
+          "text": "200mm Long Telephoto\n远在他方却仍看见毛孔。"
+        },
+        {
+          "index": 3,
+          "text": "85mm Portrait\n人物就是风景。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "200mm Long Telephoto"
+        },
+        {
+          "index": 1,
+          "alt": "85mm Portrait"
+        },
+        {
+          "index": 2,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《窃听大阴谋》让长焦成为倾听，人物在人群中又与之隔离；《盗火线》让城市与身体压叠。"
+        },
+        {
+          "index": 1,
+          "text": "借用距离及层次压叠，不复制静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是过近过温柔的 85mm，或标成 Telephoto 的广景；街道深度仍明显或背景像近距离交谈是信号。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机放远，让背景逼近身体并保持距离感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 135mm Telephoto 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从远处使用长焦，使纵深层面压叠、背景逼近主体，感觉像监视或体育拍摄而非近距离交谈。"
+        },
+        {
+          "index": 2,
+          "text": "135mm Telephoto 与 85mm Portrait 的区别"
+        },
+        {
+          "index": 3,
+          "text": "85mm 从肖像距离孤立脸；135mm 需要更远距离，空间压叠更强，像远处窃听。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 135mm Telephoto？"
+        },
+        {
+          "index": 5,
+          "text": "监视、体育或城市应压向人物时；小房间和普通交谈不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 135mm Telephoto 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：135mm telephoto on [Subject], stacked planes, eavesdropping compression, background crowding the figure. 指定远距离，避免广角拉伸和近站肖像。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "135mm Telephoto 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "200mm Long Telephoto"
+    },
+    {
+      "index": 4,
+      "alt": "85mm Portrait"
+    },
+    {
+      "index": 5,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 6,
+      "alt": "135mm Telephoto"
+    }
+  ]
+}

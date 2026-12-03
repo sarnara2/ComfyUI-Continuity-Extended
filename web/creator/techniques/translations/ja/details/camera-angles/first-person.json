@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/first-person",
+  "sourceHtmlSha256": "82ce8b989873e782d2e184331d4d8affef6569f21ab69d038b912250644025e4",
+  "description": "First-Personはレンズを人物の身体的な視点とし、手、呼吸、道具、歩行でその身体の存在を示します。一瞬の視点挿入ではなく、身体を伴う主観が続きます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "観客は一定時間その人物になります。『湖中の女』はこの方法で探偵物語を語ろうとしました。"
+        },
+        {
+          "index": 1,
+          "text": "『ハードコア』は行動する身体として使い、『エンター・ザ・ボイド』は部屋を移動する意識の内側にカメラを保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "手、ハンドル、銃、端で操作するドアなどは透明な観察者ではなく人物が見ていることを示します。Point of Viewは所有者の身体が見えない一回の視点カットでも成立します。"
+        },
+        {
+          "index": 3,
+          "text": "First-Personは所有者の身体を持続的に感じさせます。Object POVはカメラを小道具に結びつけます。"
+        },
+        {
+          "index": 4,
+          "text": "SnorriCamは胸から人物の顔を見るため、所有関係が逆です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを人物の頭か胸上部に結びつけ、人間らしい視野として球面24〜35mm程度を使います。作品内の機器でない限り極小のアクションカメラにはせず、手、端の肩、道具を入れます。"
+        },
+        {
+          "index": 1,
+          "text": "呼吸と足音によるカメラの動きは身体として自然な程度にし、鏡以外で本人の顔を見せません。"
+        },
+        {
+          "index": 2,
+          "text": "例: first-person camera as [Subject] would see, hands entering frame, breath, a body that owns the lens."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一瞬その人物の目で見るだけでなく、観客が人物の身体になる必要がある場面に。例えば濡れた高架を走り、手袋の手が手すりに触れ、冷たい息が見え、走者の顔は見えません。"
+        },
+        {
+          "index": 1,
+          "text": "二人の口論には使いません。聞き手を見失います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Point of Viewは見られる世界の一断面で、通常は視線の後の挿入カットとして所有者の身体を見せません。Object POVはボール、弾丸、電話、車両などの視点です。"
+        },
+        {
+          "index": 1,
+          "text": "Over-the-Shoulder Coverageは見える人物の背後に観客を置き、Fourth Wallは人物がこちらを見ます。"
+        },
+        {
+          "index": 2,
+          "text": "SnorriCamはカメラを胴体に固定して顔を見つめ、背景が流れます。"
+        },
+        {
+          "index": 3,
+          "text": "Point of View\n観客を人物に同一化させます。"
+        },
+        {
+          "index": 4,
+          "text": "SnorriCam\n逃れられない身体の中に観客を閉じ込めます。"
+        },
+        {
+          "index": 5,
+          "text": "Object POV\n小道具に目を与えます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Point of View"
+        },
+        {
+          "index": 2,
+          "alt": "SnorriCam"
+        },
+        {
+          "index": 4,
+          "alt": "Object POV"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ハードコア』は手、武器、衝撃でレンズ内に身体を保ちます。『エンター・ザ・ボイド』は身体を失った意識も移動する一人称の経路として空間を通ります。"
+        },
+        {
+          "index": 1,
+          "text": "『湖中の女』（1947）は長い一人称の探偵物語を試み、他の人物がレンズをマーロウとして扱います。身体化の文法として参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "手のないPoint of Viewの画面や俳優の背後を追うFollow Shotとの混同。後頭部や、身体の存在を感じない固定された室内が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "手か道具を画面に入れ、歩行や頭の回転として動かし、所有者の顔は見せません。車のボンネットに固定して部品が見えるならObject POVです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFirst-Personとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラを人物の身体にし、手、呼吸、道具を画面に入れてその人物の見方を持続させる表現。一瞬の視線だけではありません。"
+        },
+        {
+          "index": 2,
+          "text": "First-PersonとPOVの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "POVは人物が見るものの一画面で、所有者の身体を見せないことが多い表現。First-Personは手、移動、呼吸によってレンズを所有する身体を時間的に保ちます。"
+        },
+        {
+          "index": 4,
+          "text": "First-Personを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "行動や知覚の一続きの時間を観客に身体として体験させる場面に。普通の会話の切り返しには向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "First-person camera as [Subject] would see, hands entering frame, breath, a body that owns the lens. と指定。動画では人物とともに動き、道具を端に入れ、本人の顔を見せません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "一人称視点の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Point of View"
+    },
+    {
+      "index": 5,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 7,
+      "alt": "Object POV"
+    },
+    {
+      "index": 9,
+      "alt": "一人称視点"
+    }
+  ]
+}

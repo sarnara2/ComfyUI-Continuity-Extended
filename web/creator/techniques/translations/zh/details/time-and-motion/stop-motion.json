@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/stop-motion",
+  "sourceHtmlSha256": "052af1434c3aef55cb7e1deaf60f6c836b7c9e43bbc862b88901c6c4edade693",
+  "description": "Stop Motion 逐帧拍摄实体物件，曝光间调整姿势，使连续姿势形成略带顿挫的动作，并保留真实材料触感。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要运动看起来被手工制作时使用，如木偶、替换面孔、雕塑恐龙或毛皮是织物的狐狸；重量、纹理和细微不规则构成表演。"
+        },
+        {
+          "index": 1,
+          "text": "真人连续流畅运动不属于此世界；真实演员加卡顿滤镜或逐格复制街景也不同。"
+        },
+        {
+          "index": 2,
+          "text": "狐狸毛发若像真实动物般连续飘动，就失去手工感；生成的 Stop-Motion Look 是视觉风格。"
+        },
+        {
+          "index": 3,
+          "text": "逐帧制作是方法，应明确需要哪一种。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定摄影机并重复照明。"
+        },
+        {
+          "index": 1,
+          "text": "规划姿势间距，固定模型防漂移。"
+        },
+        {
+          "index": 2,
+          "text": "替换动画在帧间更换嘴、眼皮等部件；生成近似时指定一致材质、可见关节和有意递进。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Stop-motion of [Subject], stepped poses, tactile increment, time built by hand."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "木偶或物件应像被拍摄的雕塑般表演时使用，如狐狸在微缩桌上折纸；不要只给真人加抖动预设。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Stop Motion 不等于复制真人画格的 Step Printing；它是 Animation 的逐帧物件动画分支，包含替换动画。"
+        },
+        {
+          "index": 1,
+          "text": "Stutter 跳过活时间画格；Low Shutter 可让真人动作顿挫而不摆模型。"
+        },
+        {
+          "index": 2,
+          "text": "Step Printing\n无法正常速度移动的渴望。"
+        },
+        {
+          "index": 3,
+          "text": "Animation\n世界被构造，而非捕获。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Step Printing"
+        },
+        {
+          "index": 2,
+          "alt": "Animation"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《金刚》（1933）以实体模型动画化金刚与史前生物；《杰森与阿尔戈英雄》将哈里豪森骷髅与实拍结合。"
+        },
+        {
+          "index": 1,
+          "text": "《圣诞夜惊魂》和《鬼妈妈》以木偶与微缩布景表演；《了不起的狐狸爸爸》"
+        },
+        {
+          "index": 2,
+          "text": "以可触毛皮和手工递进作为世界规则。"
+        },
+        {
+          "index": 3,
+          "text": "《金刚》（1933）\n金刚和史前生物由实体模型动画化。"
+        },
+        {
+          "index": 4,
+          "text": "《杰森与阿尔戈英雄》（1963）\n骷髅战斗结合动画角色与实拍。"
+        },
+        {
+          "index": 5,
+          "text": "《鬼妈妈》（2009）\n木偶表演及微缩环境。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是真人抖动或 Step Printing；材料变形、纸张融化或头发持续流动是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持模型一致、有意改变姿势、固定摄影机并重复照明。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Stop Motion 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "逐帧拍摄并在曝光间调整物件或木偶，让连续姿势形成运动。"
+        },
+        {
+          "index": 2,
+          "text": "Stop Motion 与 Step Printing 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Step Printing 重新打印真人影像画格形成拖影和跳步；Stop Motion 通过移动实体或一致数字模型构造每帧。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Stop Motion？"
+        },
+        {
+          "index": 5,
+          "text": "木偶、微缩物和表演物件需要手工感时；只想让真人卡顿不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Stop Motion 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定递进姿势、可触材料、姿势到姿势节奏及稳定摄影机，避免流畅真人运动与卡顿滤镜捷径。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Stop Motion 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Step Printing"
+    },
+    {
+      "index": 5,
+      "alt": "Animation"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 8,
+      "alt": "Stop Motion"
+    }
+  ]
+}

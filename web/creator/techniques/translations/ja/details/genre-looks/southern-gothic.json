@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/southern-gothic",
+  "sourceHtmlSha256": "9712e8a867a6068eb0a39ec40da3482b0d9cc00f295689b61ada23967947bae7",
+  "description": "アメリカ南部の湿度、病的な夕方の金色、苔越しの斑光、玄関の灯り、剥がれた壁で、家族と歴史の腐朽を見せる表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "美しさが腐り、家の塗装が剥がれます。"
+        },
+        {
+          "index": 1,
+          "text": "肌には汗が残り、苔越しの太陽が動く模様を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "色は金、緑、たばこ色で、シアンのネオンではありません。玄関、教会、川、終わらない食卓をゆっくり配置します。"
+        },
+        {
+          "index": 3,
+          "text": "都市の夜の犯罪や宇宙的な尺度とは異なります。Film Noirは濡れた街です。"
+        },
+        {
+          "index": 4,
+          "text": "Cosmic Horrorは人間を小さくしますが、Southern Gothicは家族、説教壇、沼を近くに置きます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夕方の太陽を木や苔越しの斜めの主光にし、霞や湿気で黒を柔らかくします。"
+        },
+        {
+          "index": 1,
+          "text": "玄関や室内の電球は暖かく少し汚れた色にします。35mmや50mm、家全体には24mmも使います。"
+        },
+        {
+          "index": 2,
+          "text": "きれいな縁取りを避け、剥がれた塗装を光の中に残します。"
+        },
+        {
+          "index": 3,
+          "text": "湿った腐朽、苔、病的な夕方の金色をセットとして指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "熱、家族、腐朽を空気の中に見せる場合に。湿度のない冷たい石の城や都市のノワールにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Southern Gothicは湿った金と緑の腐朽、Dappled Lightは苔の模様だけです。"
+        },
+        {
+          "index": 1,
+          "text": "Atmospheric Hazeは空気だけ、Cosmic Horrorは異常な尺度と幾何学です。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noirは都市の銀色の夜、英国風ゴシックは冷たい灰色の石です。"
+        },
+        {
+          "index": 3,
+          "text": "熱を保ちます。"
+        },
+        {
+          "index": 4,
+          "text": "Dappled Light\n自然やブラインドの模様を使う。"
+        },
+        {
+          "index": 5,
+          "text": "Atmospheric Haze\n数キロの距離を見せる。"
+        },
+        {
+          "index": 6,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dappled Light"
+        },
+        {
+          "index": 1,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Night of the Hunterは川、月光、南部の寓話の硬い影を使います。Beasts of the Southern Wildは湿った昼と水、共同体を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "True Detective S1は病的な金色と工業地帯、家族の腐朽を使います。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "濡れた街のFilm Noirや冷たい城の一般的なゴシックとは異なります。湿度、苔の模様がなく青緑の夜になる場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "病的な夕日、霞、剥がれた表面、ゆっくりした玄関の配置を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSouthern Gothicとは？"
+        },
+        {
+          "index": 1,
+          "text": "アメリカ南部の熱、腐朽、社会の歴史を病的な金色、苔の模様、湿度、玄関の灯りで見せる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Cosmic Horrorとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Southern Gothicは家族や土地が近すぎる恐怖、Cosmic Horrorは異常な尺度の前で人間が小さくなる恐怖です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "熱、家族、玄関の下の不安を見せたい場合に。都市のノワールや湿度のない冷たい城には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Southern gothic air around [Subject], humid decay, moss, late-afternoon gold gone sickly, porch tungsten, peeling paint. 家と熱を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "サザンゴシックの例"
+    },
+    {
+      "index": 1,
+      "alt": "Dappled Light"
+    },
+    {
+      "index": 2,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Southern Gothic"
+    }
+  ]
+}

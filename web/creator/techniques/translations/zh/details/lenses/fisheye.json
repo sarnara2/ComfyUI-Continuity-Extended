@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/fisheye",
+  "sourceHtmlSha256": "4807779b1711bcd17a03aadda40e45bfedb32e99f67249556e0afab72326f86f",
+  "description": "Fisheye 是极广曲线投影，尤其在中心以外使直线弯曲；世界仿佛围绕镜头，建筑成为碗而非直线盒子。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "面孔居中时房间环绕人物；离开中心时头部沿桶形边缘拉伸。"
+        },
+        {
+          "index": 1,
+          "text": "投影可以是黑框中的圆形图像，也可以填满矩形；无论哪种，镜头心智被扭曲，或空间成为穹顶。"
+        },
+        {
+          "index": 2,
+          "text": "需要极宽视野但墙仍直，应选直线投影的 14mm Ultra-Wide。"
+        },
+        {
+          "index": 3,
+          "text": "随机摇晃的建筑是模型错误，不是鱼眼投影；只需略宽房间时，24mm Wide 已足够。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择圆形或全画幅鱼眼，除非有意拉伸边缘，否则将脸放在中心。畸变应系统地围绕稳定中心弯曲，而非随机波动。"
+        },
+        {
+          "index": 1,
+          "text": "天顶或穹顶镜头可将房间映射为球体。提示词：Fisheye on [Subject], circular or extreme barrel distortion, a world wrapping around a face, subjective unreality."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合心智扭曲或穹顶空间，如不对劲的宫殿、主观旋转或头盔镜头笑点；不要把它当作 14 毫米同义词，也不要随机扭曲。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "14mm Ultra-Wide 是直线投影：视野巨大，线条大致笔直，近距离造成拉伸；Fisheye 则有意弯曲。"
+        },
+        {
+          "index": 1,
+          "text": "24mm Wide 较温和；Kaleidoscope 复制碎片，Fisheye 是一个连续包裹空间。"
+        },
+        {
+          "index": 2,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        },
+        {
+          "index": 3,
+          "text": "24mm Wide\n人物与地点并重。"
+        },
+        {
+          "index": 4,
+          "text": "35mm Moderate Wide\n大多数叙事覆盖，人性化而非长焦。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "14mm Ultra-Wide"
+        },
+        {
+          "index": 1,
+          "alt": "24mm Wide"
+        },
+        {
+          "index": 3,
+          "alt": "35mm Moderate Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《宠儿》以明显宽阔的曲线视角弯曲宫殿室内；《可怜的东西》用高度畸变的广角保持世界陌生感。"
+        },
+        {
+          "index": 1,
+          "text": "《发条橙》和《成为约翰·马尔科维奇》使用极广包裹感造成主观压力；借鉴弯曲空间，而非滤镜预设。"
+        },
+        {
+          "index": 2,
+          "text": "The Favourite 2018\n宫殿室内在极广曲线视角中弯曲。"
+        },
+        {
+          "index": 3,
+          "text": "Poor Things 2023\n高度畸变广角强化陌生世界感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Favourite 2018"
+        },
+        {
+          "index": 1,
+          "alt": "Poor Things 2023"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是额外扭曲的 14mm Ultra-Wide 或波浪幻觉：本应弯曲的墙笔直，或画面不稳定波动。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：围绕明确中心的系统桶形畸变、弯曲地平线；除非有意拉伸，否则保护面孔。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Fisheye 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "曲线超广投影，使远离中心的直线弯曲，视场围绕镜头而非画成直线盒子。"
+        },
+        {
+          "index": 2,
+          "text": "Fisheye 与 14mm Ultra-Wide 的区别"
+        },
+        {
+          "index": 3,
+          "text": "14 毫米直线超广基本保持线条笔直并以近距离夸大尺度；鱼眼有意弯曲线条。宽不等于包裹。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Fisheye？"
+        },
+        {
+          "index": 5,
+          "text": "不真实、喜剧或穹顶空间是重点时使用；普通广景或需要直线 14 毫米侵入感时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Fisheye 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Fisheye on [Subject], circular or extreme barrel distortion, a world wrapping around a face, subjective unreality. 指定圆形或填满全画幅，禁止随机波动和直线 14 毫米。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Fisheye 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 4,
+      "alt": "24mm Wide"
+    },
+    {
+      "index": 6,
+      "alt": "35mm Moderate Wide"
+    },
+    {
+      "index": 7,
+      "alt": "The Favourite 2018"
+    },
+    {
+      "index": 8,
+      "alt": "Poor Things 2023"
+    },
+    {
+      "index": 9,
+      "alt": "Fisheye"
+    }
+  ]
+}

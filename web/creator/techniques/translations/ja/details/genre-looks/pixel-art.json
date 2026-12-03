@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/pixel-art",
+  "sourceHtmlSha256": "5512544ae73f96e58149456c55a6b3de9d8680642b6db87a2d7792e0206f58ca",
+  "description": "目に見えるタイルや低解像度の格子で画像を構築する表現です。世界は連続した粒子ではなく離散的な四角になります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界はタイルです。操作可能なゲームの視点が必要ならVideo Gameを選びます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pixel Artでは光、色、視点、配置を合わせます。プロンプト: Pixel-art treatment of the subject, chunky samples, limited palette, game-sprite cinema."
+        },
+        {
+          "index": 1,
+          "text": "開始状態、一つの変化、次のショットが引き継ぐ最終フレームを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界をタイルにしたい場合に。高価な仕上げに見せる目的には使いません。"
+        },
+        {
+          "index": 1,
+          "text": "操作可能な視点が必要ならVideo Gameを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pixel ArtはVideo GameやAnimationと混同しやすい表現です。世界の単位をタイルにしたい場合に使います。"
+        },
+        {
+          "index": 1,
+          "text": "操作可能な視点が主題ならVideo Gameを使います。"
+        },
+        {
+          "index": 2,
+          "text": "Video Game\n操作可能な世界。"
+        },
+        {
+          "index": 3,
+          "text": "Animation\n世界を撮影せず構築する。"
+        },
+        {
+          "index": 4,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Video Game"
+        },
+        {
+          "index": 2,
+          "alt": "Animation"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Wreck-It Ralphに近い表現やインディーゲームを参考に、著作物の一枚ではなく視点、光、被写体の関係を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pixel Artを指定してVideo Gameの視点だけになることがあります。両者は混同しやすい表現です。"
+        },
+        {
+          "index": 1,
+          "text": "世界をタイルにする場合にPixel Art、操作可能な視点が必要ならVideo Gameを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPixel Artとは？"
+        },
+        {
+          "index": 1,
+          "text": "見えるタイルや低解像度の格子で画像を作り、世界を離散的な四角で表す表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Video Gameとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Pixel Artは画像の格子、Video Gameは操作可能な空間とカメラの規則です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "世界をタイルとして見せたい場合に。高価な仕上げのためには使わず、操作可能な視点が必要ならVideo Gameを使います。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "人物の動作から始めます。Pixel-art treatment of the subject, chunky samples, limited palette, game-sprite cinema. 一つのクリップのカメラ移動を抑え、次へ続く最終フレームを指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "ピクセルアートの例"
+    },
+    {
+      "index": 1,
+      "alt": "Video Game"
+    },
+    {
+      "index": 3,
+      "alt": "Animation"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Pixel Art"
+    }
+  ]
+}

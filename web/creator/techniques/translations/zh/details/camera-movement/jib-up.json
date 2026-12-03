@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/jib-up",
+  "sourceHtmlSha256": "3082067ba4ca8057b49a633a19d13adbf44deb83a5d6a2e4ec5095160c7d6966",
+  "description": "Jib Up 使用短摇臂上升，从桌面或面孔逐渐展示房间，保持人物尺度；可以揭示房间里的其他人，不必升到城市天际线。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "离开面孔，但让建筑保持亲近尺度；适合谈话结尾、人物起身或揭示房间里的其他人。"
+        },
+        {
+          "index": 1,
+          "text": "这是亲密尺度的上升，不是城市级起重镜头。如果背景没有视差，可能只是摄影机上仰。"
+        },
+        {
+          "index": 2,
+          "text": "追寻天际线的 Technocrane 属于另一种尺度。沿一条轴线短距离上升，让近处物体产生相对位移。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用短摇臂，从主体开始，结束于房间全景。让桌沿、灯或肩膀等近处物体产生视差。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Jib up from [Subject], a short rising arm, the table or face giving the room back, human-scale lift."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于离开面孔并展示房间里的其他人；如果重点是人物逐渐变成城市景观，不适用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Up 可升向屋顶和城市地图，常同时缓慢后移；Jib Down 则进入房间。"
+        },
+        {
+          "index": 1,
+          "text": "Tilt Up 只是向上改变角度；Jib Up 是几英尺的实际摇臂上升。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Up\n结束场景、展示城市，或让人物融入风景。"
+        },
+        {
+          "index": 3,
+          "text": "Jib Down\n大型起重镜头过于强调城市时，用短摇臂进入谈话。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间位置地增强压力：世界保持不动，注意力逐渐收紧。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Up"
+        },
+        {
+          "index": 2,
+          "alt": "Jib Down"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "音乐视频和对话镜头常用这种较克制的上升：从人物面孔或桌面抬升，重新展示房间，而非天际线。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Tilt Up：只有角度改变，桌子或灯没有相对位移。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：让短摇臂上升，近处物体产生位移，最后呈现房间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Jib Up 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "短摇臂上升，从面孔或桌面逐渐展示房间；是人物尺度的抬升，而非升向城市。"
+        },
+        {
+          "index": 2,
+          "text": "Jib Up 与 Crane Up 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Crane Up 可以上升并后退，直到人物融入地景；Jib Up 只上升几英尺，用于展示房间内其他人。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Jib Up？"
+        },
+        {
+          "index": 5,
+          "text": "用于离开面孔、展示小空间的其余部分；如果需要城市天际线则不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Jib Up 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明短摇臂上升并展示房间。例如：Jib up from [Subject], a short rising arm, the table or face giving the room back, human-scale lift."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Jib Up 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Up"
+    },
+    {
+      "index": 5,
+      "alt": "Jib Down"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Jib Up"
+    }
+  ]
+}

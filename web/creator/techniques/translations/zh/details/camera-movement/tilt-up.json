@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/tilt-up",
+  "sourceHtmlSha256": "073340e69e117d43912e2f70d9df49da2a8e79a0a41066b854e6f427a69eb4f3",
+  "description": "Tilt Up 在固定位置向上俯仰旋转摄影机，从低处构图转向高处；三脚架不升高，视点高度不变。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "高度、敬畏感或人物脸部可延迟至画面最后揭示；地面线索与其来源连接起来。"
+        },
+        {
+          "index": 1,
+          "text": "观众被迫从原地向上看，尺度因此成为一种关系；若摄影机必须真实爬升到屋顶机位，此方法不适合。"
+        },
+        {
+          "index": 2,
+          "text": "若建筑必须因视差向画面下方滑动，应使用 Pedestal 或 Crane。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "设置稳定支点并构图低处与高处端点；包括明亮天空时注意曝光。"
+        },
+        {
+          "index": 1,
+          "text": "区分仰拍旋转与实际升高摄影机。提示词：slow tilt up, rotation on the horizontal axis, from ground detail to face or from face to towering architecture."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合最后揭示高度、敬畏感或脸部，例如先拍靴子、再拍步枪、最后拍脸。"
+        },
+        {
+          "index": 1,
+          "text": "不要把固定支架上的转动伪装为摇臂升起。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Up 和 Pedestal Up 实际升高机身并产生视差；Tilt Down 是相反方向的俯仰。"
+        },
+        {
+          "index": 1,
+          "text": "Low Angle 可以是静止终点，Tilt Up 是抵达终点的动作。"
+        },
+        {
+          "index": 2,
+          "text": "Tilt Down\n先建立上方尺度再落到人物或物体。"
+        },
+        {
+          "index": 3,
+          "text": "Crane Up\n结束场景、揭示城市或将人物融入风景。"
+        },
+        {
+          "index": 4,
+          "text": "Low Angle\n力量、纪念碑感或威慑。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tilt Down"
+        },
+        {
+          "index": 2,
+          "alt": "Crane Up"
+        },
+        {
+          "index": 4,
+          "alt": "Low Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《惊魂记》通过向上看将汽车旅馆与高处的房子联系起来；《围困》以垂直旋转连接房屋各层。"
+        },
+        {
+          "index": 1,
+          "text": "《侏罗纪公园》用向上摇摄让尺度随认知到来；具体恐龙镜头是否同时使用轨道需核实。"
+        },
+        {
+          "index": 2,
+          "text": "《围困》（1998）\n垂直摄影机运动连接房屋不同层级。"
+        },
+        {
+          "index": 3,
+          "text": "《惊魂记》（1960）\n将旅馆与上方房屋关联的画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Besieged 1998"
+        },
+        {
+          "index": 1,
+          "alt": "Psycho 1960"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Crane Up 或 Pedestal Up：视线高度改变，近物产生滑动视差。"
+        },
+        {
+          "index": 1,
+          "text": "固定三脚架高度，只向上旋转，让画面上方成为新信息。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Tilt Up 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "固定机位的摄影机向上旋转，不升高支撑即可揭示同一场景更高的部分。"
+        },
+        {
+          "index": 2,
+          "text": "Tilt Up 与 Crane Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crane Up 实际升高摄影机，常同时后退；Tilt Up 只旋转云台，从同一位置向上看。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Tilt Up？"
+        },
+        {
+          "index": 5,
+          "text": "高度或延迟揭示的脸是信息，且可留在一个机位时；不适合伪装升到屋顶。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Tilt Up 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 fixed position, tilt up, horizontal-axis rotation, no crane, no pedestal，并指定起点与终点。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Tilt Up 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Tilt Down"
+    },
+    {
+      "index": 5,
+      "alt": "Crane Up"
+    },
+    {
+      "index": 7,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 9,
+      "alt": "Besieged 1998"
+    },
+    {
+      "index": 10,
+      "alt": "Psycho 1960"
+    },
+    {
+      "index": 11,
+      "alt": "Tilt Up"
+    }
+  ]
+}

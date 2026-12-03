@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/85mm-portrait",
+  "sourceHtmlSha256": "36036d883fd0a1862acaf95e04afb56e65ce0e537158932c3c41bf1776ec3e7e",
+  "description": "85mm Portrait 从较远位置使用短长焦，使头肩仍然占据画面，而背景变大且退居次要；人物成为风景。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "后退直到 85mm 让脸填满画面，鼻子不再主导。"
+        },
+        {
+          "index": 1,
+          "text": "耳朵比例自然，后墙变成柔和层面而非可读房间。"
+        },
+        {
+          "index": 2,
+          "text": "任务是孤立人物，其他一切像天气；需要地理关系时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "小厨房通常无法退得足够远拍真实双人镜头，即使可以，空间也会压平；人物与地点共享应选 35mm 或 24mm。"
+        },
+        {
+          "index": 4,
+          "text": "隔街监视则更适合 135mm。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先退到比交谈更远的位置，再用 85mm 恢复主体大小。"
+        },
+        {
+          "index": 1,
+          "text": "远距离视点改变面部透视并放大背景，85mm 决定裁切；大光圈可使背景更快虚化，但浅景深是独立选择。"
+        },
+        {
+          "index": 2,
+          "text": "除非需要权力倾斜，摄影机平视。提示词：85mm portrait of [Subject], compressed background, rapid falloff, isolation, the face as the only country."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "面孔就是风景，如思考特写或浪漫单人镜头时使用；Master、群体地理或建筑必须共同表达时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "较近的 50mm Normal 保留自然房间；135mm 压叠更强且像窃听。"
+        },
+        {
+          "index": 1,
+          "text": "Shallow Focus 可由多种焦距实现；85mm 是站位加裁切，不等同模糊。Macro 用于近距离小物件。"
+        },
+        {
+          "index": 2,
+          "text": "135mm Telephoto\n监视、体育或压叠城市。"
+        },
+        {
+          "index": 3,
+          "text": "Shallow Focus\n不邀请其他内容。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "135mm Telephoto"
+        },
+        {
+          "index": 2,
+          "alt": "Shallow Focus"
+        },
+        {
+          "index": 4,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《她》常将面孔与柔和城市背景隔开，让人物成为唯一风景；肖像电影也常用较远站位、较大脸及平面背景。"
+        },
+        {
+          "index": 1,
+          "text": "借用距离与孤立，而非复制演员静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 50mm 或近距离广角特写；脸近而房间仍清晰，或短焦太近使额头鼻子拉伸。"
+        },
+        {
+          "index": 1,
+          "text": "后退，用 85mm，让脸大、背景压叠并退居次要。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 85mm Portrait 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从较远位置使用短长焦，让面孔保持大而背景放大、次要，人物像风景。"
+        },
+        {
+          "index": 2,
+          "text": "85mm Portrait 与 50mm Normal 的区别"
+        },
+        {
+          "index": 3,
+          "text": "交谈距离的 50mm 保留自然房间；更远的 85mm 可将房间压成平面并孤立脸，相同裁切下站位和空间不同。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 85mm Portrait？"
+        },
+        {
+          "index": 5,
+          "text": "脸就是场景且房间不应竞争时；地理、小房间双人或环境肖像不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 85mm Portrait 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：85mm portrait of [Subject], compressed background, rapid falloff, isolation, the face as the only country. 指定头肩，避免广角拉伸和清晰建筑。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "85mm Portrait 示例"
+    },
+    {
+      "index": 1,
+      "alt": "135mm Telephoto"
+    },
+    {
+      "index": 3,
+      "alt": "Shallow Focus"
+    },
+    {
+      "index": 5,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 6,
+      "alt": "85mm Portrait"
+    }
+  ]
+}

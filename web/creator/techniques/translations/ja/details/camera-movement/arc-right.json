@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/arc-right",
+  "sourceHtmlSha256": "578f85455dd9a8015989bb4ad9129ef2a3908d4eec0e932a8445741969b68680",
+  "description": "Arc Rightはレンズを被写体に向けたまま右へ部分的に周回し、通常は約四分の一回転します。視線と距離をおおむね保ち、背景を流します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc Leftと同じ規則の逆方向。右への曲線で銃、窓、第三者を隠したり見せたりできます。"
+        },
+        {
+          "index": 1,
+          "text": "新しい情報が現れる方向を選び、そこで止めます。歩く人を直線の横移動で追う場合や商品の全方向を調べる場合には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "曲線上を一定半径で移動し常に人物へ向けます。経路が直線のDolly Rightにならないようにします。"
+        },
+        {
+          "index": 1,
+          "text": "人物の周囲を右へ90度弧状に移動し、視線を人物に保つよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc Leftの逆側として使います。例えば話し手から右へ弧を描き、聞き手の顔を新しい窓の光で照らします。"
+        },
+        {
+          "index": 1,
+          "text": "回り続けません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc Leftは鏡像の曲線。360-Degree Orbitは完全な一周です。"
+        },
+        {
+          "index": 1,
+          "text": "Dolly RightはX方向の直線移動。Arc Rightは人物を中心に保つ短い方位変化です。"
+        },
+        {
+          "index": 2,
+          "text": "Arc Left\n会話の軸や部屋の見える側を変えます。"
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n一人の周囲で時間を凝縮します。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Arc Left"
+        },
+        {
+          "index": 2,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『トゥモロー・ワールド』は身体や車両の周囲を移動してカットせず新しい方向から危険を入れます。『グッドフェローズ』や『つぐない』の左への弧と同様、方向を選び壁を変え止まります。"
+        },
+        {
+          "index": 1,
+          "text": "車ではなく仕組みを参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Rightや360-Degree Orbitとの混同。距離が変わる直線移動や、新情報を通り越して回るのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "曲線、一定半径、新しい軸での停止を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のArc Rightとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラが人物を向いたまま右へ部分的に周回し、カットせず背景と顔の角度を変える動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Arc RightとDolly Rightの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Rightは直線の横移動。Arc Rightは曲線を進み、距離を保ちながら人物の周囲の方位を変えます。"
+        },
+        {
+          "index": 4,
+          "text": "Arc Rightを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "新しい壁、窓、聞き手が人物の右側にある場合に。一周が目的でなければ回りきりません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject] の周囲を右へ90度、常に人物を向き、一定半径で弧を描くよう指定。現れる新しい背景も明示します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "右への弧の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Arc Left"
+    },
+    {
+      "index": 5,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "右への弧"
+    }
+  ]
+}

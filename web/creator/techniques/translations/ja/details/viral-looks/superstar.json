@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/superstar",
+  "sourceHtmlSha256": "7ee2709a2732bc5637fc8119d3b8ab82a07f489b690b06b59ca267c2914b8742",
+  "description": "Superstarは美顔用キーライト、キャッチライト、暗示されたフラッシュの壁や群衆、豪華に写る衣装で表紙向けの顔を作ります。光が名声を示し、周囲はすでに注目しています。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "登場、舞台、見られることで勝つ人物に。視線を保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "名声が崩壊する場面を除き画面を汚しません。華やかさは後からの色調ではなく撮影設定にあります。"
+        },
+        {
+          "index": 2,
+          "text": "地下室のスパイには向かず、本人の承諾ではなく盗撮として注目される場合にも不適切です。"
+        },
+        {
+          "index": 3,
+          "text": "歩道のまぶしい光は2000s Paparazzi。画面内の誰も足を止めないならスーパースターではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の高さ、85mmまたは50mm、固定。大きな光源の美顔用キーライト、キャッチライト、少しの拡散、任意の輪郭光。"
+        },
+        {
+          "index": 1,
+          "text": "フラッシュの壁や群衆を読める文字ではなくハイライトで示唆し、豪華に見える衣装を使います。"
+        },
+        {
+          "index": 2,
+          "text": "例: Superstar treatment of [Subject], paparazzi bloom, flash wall, a face built for covers."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レッドカーペットの登場、舞台の静止画、観客が見に来た人物に。追われる歩道の顔や地下室のスパイには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Glamは照明の言語。Superstarは注目されるという社会的な状態を加えます。"
+        },
+        {
+          "index": 1,
+          "text": "2000s Paparazziは荒い盗撮フラッシュ。Magazineは誌名の余白を含む顔の周囲のページ構成です。"
+        },
+        {
+          "index": 2,
+          "text": "Glam\n顔の美しさを際立たせます。"
+        },
+        {
+          "index": 3,
+          "text": "2000s Paparazzi\n名声をストロボで表します。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Glam"
+        },
+        {
+          "index": 1,
+          "alt": "2000s Paparazzi"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『アリー／スター誕生』は顔の周囲の公的な天候として名声を照らし、『ドリームガールズ』は舞台のキーライトを運命として扱います。"
+        },
+        {
+          "index": 1,
+          "text": "観客がすでに見に来たように照らします。ポスターのコピーではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "神話性のない柔らかい美容写真や歩道の盗撮フラッシュへの逸脱。誰も足を止めない顔や偶然の赤目が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "キャッチライト、暗示されたフラッシュの壁、保たれた視線、承諾された光を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSuperstarとは？"
+        },
+        {
+          "index": 1,
+          "text": "美顔用キーライト、キャッチライト、暗示されたフラッシュの壁で、皆がすでに見ている顔を作る表現。通常は固定カメラで、盗撮ではなく承諾された光です。"
+        },
+        {
+          "index": 2,
+          "text": "Superstarと2000s Paparazziの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Superstarは承諾された表紙照明。2000s Paparazziはコンパクト機の直射フラッシュと無防備な顔。壁の影が荒く偶然なら後者です。"
+        },
+        {
+          "index": 4,
+          "text": "Superstarを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "登場、舞台、見られることで勝つ人物に。スパイ、地下室、追われる歩道には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "85mm、美顔用キーライト、キャッチライトと Superstar treatment of [Subject], paparazzi bloom, flash wall, a face built for covers. を指定。視線を保ち画面を汚しません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "スーパースター表現の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Glam"
+    },
+    {
+      "index": 4,
+      "alt": "2000s Paparazzi"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "スーパースター"
+    }
+  ]
+}

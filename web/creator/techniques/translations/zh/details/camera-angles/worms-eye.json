@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/worms-eye",
+  "sourceHtmlSha256": "baea5f0386e2dea0289406fd86a88368b862defe9216737fcf8d62b204219a26",
+  "description": "Worm’s-Eye 从地面或主体下方陡峭仰视，极低俯仰让垂直线向内汇聚，主体如高塔，摄影机如尘土。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "镜头在地面或以下近乎直看上方，可见鼻孔、檐口、船底或变成天空的天花板。"
+        },
+        {
+          "index": 1,
+          "text": "惊奇和恐惧共享同一几何：尺度只能高过观众；仍需能说话的脸时用 Low Angle。"
+        },
+        {
+          "index": 2,
+          "text": "地面、靴子和拖尾是主角时使用沿地面看的 Ground Level；Worm’s-Eye 的消失点在天顶。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将镜头放地板、坑内或地面，通常向上超过 60 度，让建筑向画面上方一点汇聚。"
+        },
+        {
+          "index": 1,
+          "text": "超广角增强收缩；保持人体合理（一个头、两只脚），前景可有泥土、路缘或格栅。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：worm’s-eye from ground level looking straight up, extreme low, verticals collapsing inward."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主体应淹没观众时使用，如飞船船体、法院或巨人；直看船壁或高塔，让人物像建筑。"
+        },
+        {
+          "index": 1,
+          "text": "普通权力双人镜头用 Low Angle。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low Angle 在眼睛下方仰视仍可拍肖像；Ground Level 只指定地面高度，可沿靴子看而非直上。"
+        },
+        {
+          "index": 1,
+          "text": "Trunk Shot 从有边缘的容器内部仰视；High Angle 和 Bird’s-Eye 是向下的反向家族。"
+        },
+        {
+          "index": 2,
+          "text": "Low Angle\n权力、纪念碑或威吓。"
+        },
+        {
+          "index": 3,
+          "text": "Ground Level\n从泥土开始。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Ground Level"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《公民凯恩》某些室内镜头深入坑底视角，天花板压迫人物；《降临》从草地仰视船体，使人类渺小。"
+        },
+        {
+          "index": 1,
+          "text": "借用极端仰视和垂直线汇聚。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Low Angle：腰部高度仍可读的站姿肖像、少量天花板、没有汇聚。"
+        },
+        {
+          "index": 1,
+          "text": "将摄影机放地面直看上方，让垂直线向内冲；沿街看一排靴子和地平线则是 Ground Level。"
+        },
+        {
+          "index": 2,
+          "text": "Worm’s-Eye 几乎没有地平线，只有天顶。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Worm’s-Eye 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从地面或主体下方陡峭向上看，垂直线向内汇聚，人物或建筑像镜头上的高塔。"
+        },
+        {
+          "index": 2,
+          "text": "Worm’s-Eye 与 Low Angle 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Low Angle 从眼睛下方适度仰视；Worm’s-Eye 从地面或坑内极端直看上方，几乎没有地平线。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Worm’s-Eye？"
+        },
+        {
+          "index": 5,
+          "text": "主体应如高塔、观众应如尘土时；普通对白权力关系使用 Low Angle。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Worm’s-Eye 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Worm’s-eye view from ground level looking straight up at [Subject], extreme low, verticals collapsing inward. 指定镜头在地面或坑内，而非腰部。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Worm's-Eye View 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 3,
+      "alt": "Ground Level"
+    },
+    {
+      "index": 4,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 5,
+      "alt": "Worm's-Eye View"
+    }
+  ]
+}

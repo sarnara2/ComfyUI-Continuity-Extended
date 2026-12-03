@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/low-angle",
+  "sourceHtmlSha256": "f052622d7546dcaaf43c00db52c6ffc904e5cd6a62b213f3becc508c3b863e15",
+  "description": "Low Angleは目線より下から被写体を見上げ、垂直線を収束させ、天井や空に重みを与えます。単にカメラが低いだけでなく、上向きの角度が記念碑性や威圧を生みます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "見上げると身体は建築になり、ドア枠、天井の梁、あごの下が画面に入ります。"
+        },
+        {
+          "index": 1,
+          "text": "ドアに立つ上司、彫像、脅威。被写体は画面上部を占め、観客は床にいます。『市民ケーン』は天井を作り、ときに穴を掘って見上げる視点に実際の上限を与えました。"
+        },
+        {
+          "index": 2,
+          "text": "低い位置でも水平を保つカメラとは違います。畳や座った高さから水平に見るのは座ったEye Levelに近い高さの選択です。"
+        },
+        {
+          "index": 3,
+          "text": "小津の室内は家族を塔にせず低い位置に置きます。そこで見上げれば意味が変わります。"
+        },
+        {
+          "index": 4,
+          "text": "対等な会話や高層ビルを真下から見る視点には不向き。適度な見上げは地位を伴う肖像です。"
+        },
+        {
+          "index": 5,
+          "text": "極端な見上げはWorm's-Eye Viewです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを被写体の目より下の胸、腰、床の穴などに置き、垂直線が画面上部へ収束するまで上を向けます。広角は収束を強調し、長いレンズは同じ高さでも伸びを抑えます。"
+        },
+        {
+          "index": 1,
+          "text": "天井の実光源を根拠のあるキーライトにできます。Dutch Angleを併用しない限りロールは水平に保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "例: low-angle looking up, converging verticals, ceiling or sky in frame, not camera on the dirt looking straight up."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "力、記念碑性、威圧を構図に入れる場面に。例えば座る聞き手から立つ人物を撮り、頭上に天井の梁を収めます。"
+        },
+        {
+          "index": 1,
+          "text": "すべての主人公を標準的に持ち上げるポスターには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Eye Levelは視線を水平にします。Worm's-Eye Viewは地面以下から急に見上げ、被写体を塔のようにし垂直線を強く収束させます。"
+        },
+        {
+          "index": 1,
+          "text": "Ground Levelは床の高さで、地面に沿って見ることもあります。High Angleは反対方向です。"
+        },
+        {
+          "index": 2,
+          "text": "Trunk Shotは容器の中から見上げる場所の選択で、単なる角度ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Worm's-Eye View\n被写体は塔、観客はほこりです。"
+        },
+        {
+          "index": 4,
+          "text": "High Angle\n弱さ、監視、部屋の地図。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Worm's-Eye View"
+        },
+        {
+          "index": 1,
+          "alt": "High Angle"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『市民ケーン』は低い位置から見上げ、天井と威圧的な身体を対決に入れます。『黒い罠』も同様にクインランの大きさを画面にします。"
+        },
+        {
+          "index": 1,
+          "text": "『ダークナイト』は衣装と建築を見上げて人物を構造物のように見せます。混同しやすい『東京物語』や『晩春』は低い座位でも多くが水平で、この見上げではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Tokyo Story 1953\n低く安定した視点で撮る家庭内の会話。"
+        },
+        {
+          "index": 3,
+          "text": "Late Spring 1949\n座った室内と丁寧に構成された家庭のやり取り。"
+        },
+        {
+          "index": 4,
+          "text": "Citizen Kane 1941\nローアングルの対決で天井と迫る身体を画面に入れます。"
+        },
+        {
+          "index": 5,
+          "text": "Touch of Evil 1958\nクインランを威圧的なローアングルで見せます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tokyo Story 1953"
+        },
+        {
+          "index": 1,
+          "alt": "Late Spring 1949"
+        },
+        {
+          "index": 2,
+          "alt": "Citizen Kane 1941"
+        },
+        {
+          "index": 3,
+          "alt": "Touch of Evil 1958"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Worm's-Eye Viewや地面のブーツだけのショットとの混同。鼻の穴と空の消失点だけ、または靴だけが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "目線より下から上を向け、目と口が分かり、天井を入れます。小津の低い水平カメラとの混同にも注意します。"
+        },
+        {
+          "index": 2,
+          "text": "ドアと床の線が直交したままなら上を向いていません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のLow Angleとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体の目線より下から見上げるショット。垂直線が収束し、天井や空の面積が増え、人物が目線の肖像より大きく見えます。"
+        },
+        {
+          "index": 2,
+          "text": "Low AngleとWorm's-Eye Viewの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Low Angleは顔として機能する適度な見上げ。Worm's-Eyeは地面以下から急に見上げ、垂直線が強く収束し、被写体が塔になります。"
+        },
+        {
+          "index": 4,
+          "text": "Low Angleを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "座る聞き手の上に立つ脅威やドアの人物など、力、記念碑性、威圧を構図に入れる場面に。標準的なお世辞としては使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Low-angle shot looking up at [Subject], camera below their eyes, converging verticals, ceiling in frame. と指定。Worm's-Eyeや床のブーツだけではないことを伝えます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ローアングルの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Worm's-Eye View"
+    },
+    {
+      "index": 4,
+      "alt": "High Angle"
+    },
+    {
+      "index": 6,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 7,
+      "alt": "Tokyo Story 1953"
+    },
+    {
+      "index": 8,
+      "alt": "Late Spring 1949"
+    },
+    {
+      "index": 9,
+      "alt": "Citizen Kane 1941"
+    },
+    {
+      "index": 10,
+      "alt": "Touch of Evil 1958"
+    },
+    {
+      "index": 11,
+      "alt": "ローアングル"
+    }
+  ]
+}

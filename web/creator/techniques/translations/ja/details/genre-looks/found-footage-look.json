@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/found-footage-look",
+  "sourceHtmlSha256": "7b207404fa7d1cefdafb99c855c9c12f9dcc86b26da78359193ee5a3ee4fe4c8",
+  "description": "物語の中の人物が撮影し、後に発見または編集された記録として映像を見せる表現です。機器、電池、時刻表示、自動焦点、素人の構図に物語上の理由があります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "撮影者が向けられる場所だけが見え、カメラが見逃したことも物語になります。"
+        },
+        {
+          "index": 1,
+          "text": "自動焦点が戸口を探し、画面の隅に時刻が表示されます。"
+        },
+        {
+          "index": 2,
+          "text": "撮影者も危険の中にいるため画面は遅れ、汚れ、不完全になります。手持ち映像だけではFound Footageではありません。"
+        },
+        {
+          "index": 3,
+          "text": "テープの架空の出所がなければHandheldやStylistic Suckです。撮影班のインタビューならDocumentaryです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Hi8、MiniDV、初期デジタル、スマートフォンなどの機器を選び、ズーム、自動露出、ローリングシャッター、焦点の迷いを合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "撮影者の位置と撮り続ける理由を保ちます。Night Visionは装置の一モードです。"
+        },
+        {
+          "index": 2,
+          "text": "撮影者が撮れないクレーンや美しい接写を加えず、機器、時刻、焦点の迷い、素人の構図と撮影者の恐怖を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "撮影者が出来事の中にいて、後に記録が見つかり得る場合に。揺れだけや物語内カメラのない全知の素人風映像にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Found Footageには物語内の記録装置が必要です。Handheldは通常の映画でも使える持ち方です。"
+        },
+        {
+          "index": 1,
+          "text": "Stylistic Suckは発見されたテープなしでも安っぽくできます。Cinéma Véritéは実生活の撮影者であり架空の人物のカメラではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Night Visionは装置の一モード、Documentaryは失われたテープではなくインタビューや観察を使います。"
+        },
+        {
+          "index": 3,
+          "text": "Handheld\n緊急性、記録性、落ち着かない意識。"
+        },
+        {
+          "index": 4,
+          "text": "Night Vision\n暗闇で狩る視点。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Handheld"
+        },
+        {
+          "index": 2,
+          "alt": "Night Vision"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Blair Witch Projectは行方不明の撮影者の記録として提示します。RECはテレビ撮影班のカメラに視界を制限します。"
+        },
+        {
+          "index": 1,
+          "text": "Cloverfieldは個人のビデオカメラで災害を見せます。画面を複製せず文法を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "The Blair Witch Project 1999\n行方不明の撮影者による記録として提示する。"
+        },
+        {
+          "index": 3,
+          "text": "REC 2007\nテレビ撮影班のカメラが出来事の記録を制限する。"
+        },
+        {
+          "index": 4,
+          "text": "Cloverfield 2008\n個人の記録で災害を見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Zelig 1983\n新しい映像をアーカイブ風の世界に組み込む。"
+        },
+        {
+          "index": 6,
+          "text": "The Battle of Algiers 1966\n演出された映像を報道映像のように見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Zelig 1983"
+        },
+        {
+          "index": 1,
+          "alt": "The Battle of Algiers 1966"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "撮影者のいないHandheldやStylistic Suckとは異なります。完璧な接写、クレーン、人物が撮れない視点が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "機器を選び撮影者の位置を保ち、焦点の迷いや動作の見逃しを許します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFound Footageとは？"
+        },
+        {
+          "index": 1,
+          "text": "架空の出来事の中の人物が撮影し、後に発見された記録として提示する形式です。機器の制限が表現になります。"
+        },
+        {
+          "index": 2,
+          "text": "Handheldとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Handheldは持ち方、Found Footageは誰の記録かという物語です。固定されたFound Footageもあります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "撮影者が場面の中におり、装置が見えるものと見えないものに物語が依存する場合に。全知の視点や撮影者が撮れないショットには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Found-footage camera on [Subject], consumer digital or Hi8, timestamp, autofocus hunt, amateur framing. 撮影者と撮り続ける理由を指定し、別角度やクレーンを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ファウンドフッテージの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Handheld"
+    },
+    {
+      "index": 5,
+      "alt": "Night Vision"
+    },
+    {
+      "index": 6,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 7,
+      "alt": "Zelig 1983"
+    },
+    {
+      "index": 8,
+      "alt": "The Battle of Algiers 1966"
+    },
+    {
+      "index": 9,
+      "alt": "Found Footage"
+    }
+  ]
+}

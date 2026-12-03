@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/golden-hour",
+  "sourceHtmlSha256": "c0c86693bc1ad1cd826b71e00689d382a04f1355bafe816b1bce261a28d8a73d",
+  "description": "Golden Hourは日の出直後や日没直前、太陽が地平線近くにあるときの低い角度の暖かい日光です。影が長く、方向性があり、使える時間は短いです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "太陽が昇る、または沈む短い時間に、普通の動作が一時的なものに見えます。顔を横から照らし、埃を浮かび上がらせ、空にはまだ明るさがあります。"
+        },
+        {
+          "index": 1,
+          "text": "農場、道、子ども時代の屋外などで、この長く続かない時間を待って撮影します。三時間にわたって光を合わせる必要がある場合や、日没後の冷たい時間を指す場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "真昼の太陽にオレンジ色のグレードをかけるだけではGolden Hourではありません。低い直射日光には影が残り、日没後の柔らかな光はBlue Hourや夕暮れの環境光です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "低い太陽の方向に合わせて場面を配置します。暖かい縁光とカメラ側へ伸びる影を作るBacklightが一般的ですが、正面や横からの光も使えます。"
+        },
+        {
+          "index": 1,
+          "text": "大気によって真昼より柔らかいものの影は明確です。色は真昼の約5600Kより暖かいアンバーです。"
+        },
+        {
+          "index": 2,
+          "text": "短い時間が来る前にリハーサルします。プロンプト例：[Subject]にGolden Hourの逆光、暖かいアンバーの低い太陽、長い影、横方向のフレア。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "太陽がまだ出ている朝や夕方の最後の散歩、野原、尾根などに使います。真昼にオレンジのLUTをかけてこの時間と呼ばないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blue Hourは日没後または日の出前の冷たい薄明で、被写体に硬い直射日光が当たりません。Available Lightは方法で、Golden Hourはその特定の状態です。"
+        },
+        {
+          "index": 1,
+          "text": "Backlightは太陽の一般的な配置です。Warm Amberは長い影を作らず色だけを模せるグレードです。"
+        },
+        {
+          "index": 2,
+          "text": "Blue Hour\n太陽が沈んでも空の光が残ります。"
+        },
+        {
+          "index": 3,
+          "text": "Available Light\nその時間に実際にある光を使います。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blue Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Available Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『天国の日々』は農場や草原で一日の光が変わる時間を待ちました。『ツリー・オブ・ライフ』は子ども時代の場面で低い太陽を使います。"
+        },
+        {
+          "index": 1,
+          "text": "『レヴェナント：蘇えりし者』や『君の名前で僕を呼んで』も朝夕の太陽をプリセットではなく予定された光源として扱います。"
+        },
+        {
+          "index": 2,
+          "text": "Days of Heaven 1978\n農場と草原を一日の光が低い時間に見せます。"
+        },
+        {
+          "index": 3,
+          "text": "The Tree of Life 2011\n子ども時代の自然光の場面に低い太陽の映像を含みます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Days of Heaven 1978"
+        },
+        {
+          "index": 1,
+          "alt": "The Tree of Life 2011"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはBlue Hourや真昼のオレンジ色のグレードです。太陽が高い、または冷たい空に長い影がないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "太陽を低くし、主光を暖かくして長い影を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるGolden Hourとは？"
+        },
+        {
+          "index": 1,
+          "text": "日の出直後や日没直前の低い角度の暖かい太陽光です。影が長く、使える時間が短いのが特徴です。"
+        },
+        {
+          "index": 2,
+          "text": "Golden HourとBlue Hourの違い"
+        },
+        {
+          "index": 3,
+          "text": "Golden Hourは地平線の上に暖かい方向性のある太陽があります。Blue Hourは太陽が沈んだ冷たい薄明で、硬い日光はありません。"
+        },
+        {
+          "index": 4,
+          "text": "Golden Hourはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "長い影と変化する光を受け入れられる朝夕の短い屋外に使います。その時間に予定を合わせられない場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でGolden Hourを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "地平線のすぐ上の暖かいアンバーの太陽、長い影、必要なら逆光を指定します。高い真昼の太陽にオレンジのグレードをかけるだけにはしません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Golden Hourの例"
+    },
+    {
+      "index": 1,
+      "alt": "Blue Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Available Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Days of Heaven 1978"
+    },
+    {
+      "index": 5,
+      "alt": "The Tree of Life 2011"
+    },
+    {
+      "index": 6,
+      "alt": "Golden Hour"
+    }
+  ]
+}

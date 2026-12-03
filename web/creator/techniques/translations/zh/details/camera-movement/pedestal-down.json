@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/pedestal-down",
+  "sourceHtmlSha256": "c2bffcd7b3be0eb90485cc1cdd7d213be04961bdfeaf693a2bff58f8540ea7cb",
+  "description": "Pedestal Down 在不改变俯仰角的情况下垂直降低整个摄影机；沿单轴平静下降，不是低头或摇臂俯冲。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从正式高视角返回人物高度，或降至孩子、桌面、伤口；俯仰不变，因此只是站得更低。"
+        },
+        {
+          "index": 1,
+          "text": "需要下降时同时往下看，或摇臂越过栏杆时不适合；俯仰变化就不再是纯 Pedestal。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "仅沿 Y 轴平移，保持俯仰，通常也保持水平朝向。"
+        },
+        {
+          "index": 1,
+          "text": "垂直视差与上升相反，建筑在画面中上升。提示词：pedestal down, camera lowering vertically, no tilt, a calm descent through the same axis."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合从高处回到人物高度，例如从吊灯高度降至一对舞伴，仍沿舞厅观看而非看地面。"
+        },
+        {
+          "index": 1,
+          "text": "通过改变高度构图，不要俯仰跟随。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Down 可沿弧线、前进并接续行走；Tilt Down 在固定高度向下旋转。"
+        },
+        {
+          "index": 1,
+          "text": "Pedestal Up 是立柱上的反方向，Pedestal Down 降低机身同时保持观看方向。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Down\n从俯瞰视角进入人物。"
+        },
+        {
+          "index": 3,
+          "text": "Pedestal Up\n不带摇臂弧线地升高。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Down"
+        },
+        {
+          "index": 2,
+          "alt": "Pedestal Up"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《巴里·林登》偏重正式、克制的高度与锁定几何；《2001太空漫游》将垂直机位视为布景的实体事实。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴俯仰锁定的下降语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Tilt Down 或 Crane Down：水平线点头或路径越过家具形成曲线。"
+        },
+        {
+          "index": 1,
+          "text": "直线下降，锁定俯仰，在新视线高度停稳。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Pedestal Down 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机垂直降低且俯仰不变，在较低机位保持原方向。"
+        },
+        {
+          "index": 2,
+          "text": "Pedestal Down 与 Crane Down 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crane 沿摇臂移动并常在抵达时改变角度；Pedestal 像立柱下降，俯仰不变。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Pedestal Down？"
+        },
+        {
+          "index": 5,
+          "text": "希望通过降低机身而非向下看改变地位或尺度时；不适合从屋顶俯冲至脸部。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Pedestal Down 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 camera lowers straight down on a pedestal, tilt constant, no arc，并指定起点高度与终点。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Pedestal Down 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Down"
+    },
+    {
+      "index": 5,
+      "alt": "Pedestal Up"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Pedestal Down"
+    }
+  ]
+}

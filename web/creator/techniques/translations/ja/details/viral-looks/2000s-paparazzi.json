@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/2000s-paparazzi",
+  "sourceHtmlSha256": "52cb4163c6ba4e9b6791ab6e46cd35f5465d30caa19b330feab9bc5a2cd2b5a6",
+  "description": "2000s Paparazziはコンパクトデジカメの直射フラッシュ、緑がかったホワイトバランス、壁の硬い影、歩道のまぶしさ、準備していない顔を描きます。盗撮の光で名声を表します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "スキャンダル、若さ、注目に追われる人物に。夜のクラブの入口、歩道、車のドア。動きのブレは許容します。"
+        },
+        {
+          "index": 1,
+          "text": "美顔照明は使いません。Superstarは本人が承諾した近縁の表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Magazineはページ。こちらは残すべき偶然です。"
+        },
+        {
+          "index": 3,
+          "text": "王室の肖像、美容表紙、計画されたファッション照明には不向き。赤目と壁の影が消えたらGlamです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "胸から目線の高さ、28〜50mm、群衆の中のコンパクトカメラのように。直射フラッシュ、壁の硬い影、コンパクト機の画質、歩道やクラブの入口を指定します。"
+        },
+        {
+          "index": 1,
+          "text": "顔を美顔照明にせず、誌名も入れません。"
+        },
+        {
+          "index": 2,
+          "text": "例: 2000s paparazzi of [Subject], on-camera flash, compact digital, sidewalk fame, a decade of glare."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "追われながらの退出、スキャンダル、注目の中の若さに。本人承諾の表紙や美容用ディッシュには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Superstarは承諾と表紙照明。Flash Cutは白いフレームの編集です。"
+        },
+        {
+          "index": 1,
+          "text": "2000s Paparazziは盗撮の静止画。コンパクト機の直射フラッシュと無防備な顔で、Glamとは逆です。"
+        },
+        {
+          "index": 2,
+          "text": "Superstar\n画面の中ですでに有名人です。"
+        },
+        {
+          "index": 3,
+          "text": "Flash Cut\n三フレームだけ続く思考。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Superstar"
+        },
+        {
+          "index": 2,
+          "alt": "Flash Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ブリングリング』は歩道の名声と荒いフラッシュを使い、『パパラッチ』（2004）はコンパクト機のストロボを武器として扱います。"
+        },
+        {
+          "index": 1,
+          "text": "クラブの出口を写した多くの写真が文法です。偶然撮られたように見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ファッション風の柔らかいフラッシュやSuperstarへの逸脱。壁の影とコンパクト機の画質がないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "直射フラッシュ、荒さ、偶然性、準備していない顔を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画の2000s Paparazziとは？"
+        },
+        {
+          "index": 1,
+          "text": "直射フラッシュ、コンパクトデジカメ、歩道のまぶしさ、無防備な顔による盗撮の照明。カメラ移動ではなく光とセンサーの表現です。"
+        },
+        {
+          "index": 2,
+          "text": "2000s PaparazziとSuperstarの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Superstarは承諾された表紙照明、2000s Paparazziは盗撮のストロボ。人物が光の中で準備万端で裕福に見えるならSuperstarです。"
+        },
+        {
+          "index": 4,
+          "text": "2000s Paparazziを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "スキャンダル、追われる退出、注目される若さに。王室の肖像や美容表紙には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "コンパクト機のフラッシュと歩道を指定し 2000s paparazzi of [Subject], on-camera flash, compact digital, sidewalk fame, a decade of glare. と書きます。壁の影を残し美顔照明を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "2000年代パパラッチの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Superstar"
+    },
+    {
+      "index": 5,
+      "alt": "Flash Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "2000年代パパラッチ"
+    }
+  ]
+}

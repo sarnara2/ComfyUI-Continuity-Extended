@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/night-vision",
+  "sourceHtmlSha256": "634f518e090d6bfaa77535f416a2971e2520f7f2d7ae498ead75de8673e907bd",
+  "description": "Night Vision 以设备放大残余光及可能的近红外照明，形成通常绿色、颗粒明显、灯光泛亮的荧光屏画面；不是普通夜景染绿。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "有人狩猎或躲藏，世界变成一根成像管。"
+        },
+        {
+          "index": 1,
+          "text": "镜面高光泛亮，分辨率较低。"
+        },
+        {
+          "index": 2,
+          "text": "颗粒来自增益，不是在看调色后的普通夜景。"
+        },
+        {
+          "index": 3,
+          "text": "观众通过使黑暗可用的设备观看，适合突袭、故事内摄影机或戴护目镜的地下室。"
+        },
+        {
+          "index": 4,
+          "text": "绿色或白色荧光是显示，不是正常传感器色调；月夜、红外白树林或热轮廓是其他方法。"
+        },
+        {
+          "index": 5,
+          "text": "白树黑天的清晰日景是 Infrared；身体温热、墙冷是 Thermal。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "为设备提供动机：护目镜、枪瞄或监控摄影机；加入高增益、闪烁噪点、高光泛亮、有限动态范围，可有圆形或双目遮罩及红外照明热点。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：green phosphor, grainy intensification, surveillance or military eye, blooming lamps, not a teal grade, not thermal."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "猎人通过护目镜观察雪地平台上的人物，画面绿色、有噪点且灯光泛亮时使用；不要只将普通夜景主镜头染绿。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Thermal 映射物体热量而非放大光；面孔成为温度。"
+        },
+        {
+          "index": 1,
+          "text": "Infrared 常拍日光树林的近红外反射；Found Footage 是设备可能所在的故事内录像框架。"
+        },
+        {
+          "index": 2,
+          "text": "Night Vision 是成像设备，Found Footage 是叙事来源。"
+        },
+        {
+          "index": 3,
+          "text": "Thermal\n看见温度而非光。"
+        },
+        {
+          "index": 4,
+          "text": "Found Footage\n操作者也身处危险。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Thermal"
+        },
+        {
+          "index": 1,
+          "alt": "Found Footage"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《拆弹部队》以增强成像表现战斗视点；《猎杀本·拉登》以护目镜和突袭画面表现行动视野。"
+        },
+        {
+          "index": 1,
+          "text": "《沉默的羔羊》让观众通过夜视护目镜看黑暗。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是绿色调色、Thermal 色板或红外树林；正常反差只变色、热色人物或无颗粒泛光是信号。"
+        },
+        {
+          "index": 1,
+          "text": "加入高增益噪声、荧光屏颜色、高光泛亮及故事内设备构图。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Night Vision 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将残余光放大到荧光屏的设备影像，常绿色、有颗粒，模拟护目镜、瞄具或黑暗摄影机。"
+        },
+        {
+          "index": 2,
+          "text": "Night Vision 与 Thermal 的区别"
+        },
+        {
+          "index": 3,
+          "text": "夜视放大光，会有灯光泛亮和颗粒；热成像映射温度，可不依赖可见灯。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Night Vision？"
+        },
+        {
+          "index": 5,
+          "text": "角色或摄影机通过设备在黑暗中搜寻或狩猎时；普通夜景仅加绿色覆盖不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Night Vision 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定绿色或白色荧光、颗粒、高光泛亮及护目镜或瞄具构图，避免热成像色板和普通夜景调色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Night Vision 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Thermal"
+    },
+    {
+      "index": 2,
+      "alt": "Found Footage"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Night Vision"
+    }
+  ]
+}

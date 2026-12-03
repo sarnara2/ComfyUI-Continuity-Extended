@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/leading-lines",
+  "sourceHtmlSha256": "7fde79794575a19c28a088592c5c2f44ed17731d8029b8d736ddb89b20652162",
+  "description": "리딩 라인은 모서리, 레일, 도로, 복도, 그림자 또는 몸짓으로 시선을 화면의 대상이나 경로로 이끈다. 중앙 얼굴을 장식하는 선이 아니라 구도의 방향 벡터다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "복도, 레일이나 카펫 무늬가 사람을 향하면 사람은 목적지이고 건축물은 길을 차지한다. 선이 사람 너머를 향하면 인물은 관문이 되고 먼 공간이 중심이 된다."
+        },
+        {
+          "index": 1,
+          "text": "장소에 실제 방향선이 없다면 적합하지 않다. 밋밋한 방에 암시적인 화살표를 그리는 것은 그래픽상의 거짓이다."
+        },
+        {
+          "index": 2,
+          "text": "얼굴만 필요한 클로즈업에 철도는 필요 없다. 선은 일점, 이점 또는 곡선일 수도 있다."
+        },
+        {
+          "index": 3,
+          "text": "시선이 얼굴, 문 또는 빈 먼 공간 중 어디에 도착해야 하는지 결정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "걸레받이, 레일, 도로 또는 강한 빛의 그림자처럼 세트의 실제 모서리를 찾는다. 원하는 대상에 선이 모이도록 카메라를 놓는다."
+        },
+        {
+          "index": 1,
+          "text": "24~35mm의 넓은 렌즈는 수렴을 강조한다. 긴 렌즈는 선을 겹쳐 평평하게 만들며 이는 방향 유도가 아닌 압축이다."
+        },
+        {
+          "index": 2,
+          "text": "선 자체가 더치 기울기가 아니라면 수평을 유지한다. [Subject]를 향해 레일, 복도, 도로나 그림자가 모이며 시선을 이끈다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "역, 호텔 복도, 고속도로, 참호 또는 성당의 회랑처럼 장소가 실제로 방향을 가리킬 수 있을 때 사용한다. 남은 가구만 모인 방에 억지 수렴을 만들지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vanishing Point는 평행선이 만나는 것처럼 보이는 곳이다. Leading Lines는 화면 안에서 만나지 않아도 된다."
+        },
+        {
+          "index": 1,
+          "text": "One-Point Perspective는 하나의 주된 소실점을 가진 축상의 전체 구도다. Leading Lines는 복잡한 방의 난간 하나일 수도 있다."
+        },
+        {
+          "index": 2,
+          "text": "Diagonal Composition은 수렴하지 않아도 대각선의 에너지를 사용한다. Architexture는 재질이 화면을 채워 방향 유도가 부차적이다."
+        },
+        {
+          "index": 3,
+          "text": "Vanishing Point\n아직 멀리 가야 한다는 느낌을 준다."
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n하나의 소실점이 운명을 이끈다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Vanishing Point"
+        },
+        {
+          "index": 1,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Shining은 카펫, 복도와 세발자전거의 길이 기다리는 대상을 향하게 한다. The Deer Hunter는 철강, 도로와 산업 시설의 모서리로 작업 공간을 따라 시선을 밀어 넣는다."
+        },
+        {
+          "index": 1,
+          "text": "선은 장식이 아닌 실제 지형이다. 미로를 복사하기보다 방향 유도 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "무작위 건축물이 있는 중앙 인물상이 될 수 있다. 얼굴은 가운데 있지만 벽이 그쪽을 가리키지 않는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "실제 모서리가 피사체에 닿을 때까지 카메라를 옮기거나 리딩 라인 주장을 빼고 깔끔한 인물상을 촬영한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Leading Lines란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "레일, 도로, 복도, 그림자나 몸짓처럼 시선을 화면의 대상이나 경로로 이끄는 실제 선입니다. 얼굴, 문 또는 먼 공간 중 도착점을 선택합니다."
+        },
+        {
+          "index": 2,
+          "text": "Leading Lines와 One-Point Perspective의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "One-Point Perspective는 평면에 정렬된 카메라와 하나의 소실점으로 이루어진 전체 구도입니다. Leading Lines는 방향을 가리키는 선으로 화면 안에서 만날 필요가 없습니다."
+        },
+        {
+          "index": 4,
+          "text": "Leading Lines는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "복도, 철로, 도로나 성당처럼 세트가 실제로 방향을 가리킬 수 있을 때 사용합니다. 얼굴만 필요한 클로즈업이나 대상에 향하는 선이 없는 방에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Leading Lines를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "선의 종류와 목적지를 지정하세요. [Subject]를 향해 레일, 복도, 도로나 그림자가 모인다고 쓰고 재질도 밝힙니다. 인물을 지나 더 멀리 이어져야 한다면 명시합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Leading Lines example"
+    },
+    {
+      "index": 1,
+      "alt": "Vanishing Point"
+    },
+    {
+      "index": 2,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Leading Lines"
+    }
+  ]
+}

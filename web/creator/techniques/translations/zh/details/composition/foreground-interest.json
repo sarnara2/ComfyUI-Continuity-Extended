@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/foreground-interest",
+  "sourceHtmlSha256": "5835151b585f0a286863adb2cd2d0ce8ec1017c042e4ee2957dfac2e5dab4363",
+  "description": "Foreground Interest 在镜头与主体之间放置突出近物，如花、栅栏、玻璃、桌子或身体，以制造纵深、尺度、视觉入口或部分遮挡。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机前方有了空间主人；床柱、肩膀或威士忌杯可占据近景，场景发生在其后。"
+        },
+        {
+          "index": 1,
+          "text": "观众感到身处现场，有时也感到不该在那里。"
+        },
+        {
+          "index": 2,
+          "text": "近物遮住关键表情或只是随机杂物时不适合；清晰植物挡住重要的嘴不是纵深。"
+        },
+        {
+          "index": 3,
+          "text": "这是错误。前景可以清晰，如桌上枪或《公民凯恩》的物件；也可柔和，如花朵面纱。"
+        },
+        {
+          "index": 4,
+          "text": "清晰近物可表达权力，柔和近物可表达偷听。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在镜头附近放真实物件，其平面应读作障碍；安排边缘与眼、手的关系，使遮挡有意。"
+        },
+        {
+          "index": 1,
+          "text": "24mm 至 40mm 广角或适度广角可夸大近物；希望柔化时开大光圈。"
+        },
+        {
+          "index": 2,
+          "text": "近物本身是信息时收光圈。提示词：Strong foreground object between lens and [Subject], dirty aperture of flowers, fence, or glass, layered depth."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "希望摄影机处于已有物件的房间、表达偷看，或让权力物件位于远人之前时使用；不要意外吞掉关键表情。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frame 特别占据外缘，常遍及四周；Foreground Interest 可只在画面下部放一件设计过的近物。"
+        },
+        {
+          "index": 1,
+          "text": "Layered Depth 要求中景和背景也承担动作；Frame within Frame 使用硬内框而非单个物件。"
+        },
+        {
+          "index": 2,
+          "text": "Voyeur 是常利用该层的隐藏立场。"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frame\n我们不该获得这个视角。"
+        },
+        {
+          "index": 4,
+          "text": "Layered Depth\n镜头应有可行走的空间。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dirty Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Layered Depth"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《公民凯恩》让近景桌与物件之前方发生交易；《毕业生》通过罗宾逊夫人的弯腿框住本杰明。"
+        },
+        {
+          "index": 1,
+          "text": "《花样年华》透过墙和缝隙观看；《荒野猎人》让灌木、呼吸和自然成为真实障碍。"
+        },
+        {
+          "index": 2,
+          "text": "近物应有意义，而非贴纸。"
+        },
+        {
+          "index": 3,
+          "text": "《花样年华》（2000）\n透过门口、墙和狭窄建筑缝隙看人物。"
+        },
+        {
+          "index": 4,
+          "text": "《毕业生》（1967）\n本杰明被罗宾逊夫人的弯腿框住。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "In the Mood for Love 2000"
+        },
+        {
+          "index": 1,
+          "alt": "The Graduate 1967"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是意外杂乱，如菜单或头部无缘由地切过嘴。"
+        },
+        {
+          "index": 1,
+          "text": "选择物件、安排边缘并有意决定焦点；随机前景不是有设计的遮挡观察。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Foreground Interest 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "镜头与主体之间的近物承担纵深、尺度、入口或遮挡功能，让摄影机处在具体地点。"
+        },
+        {
+          "index": 2,
+          "text": "Foreground Interest 与 Dirty Frame 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Foreground Interest 可只位于画面一处；Dirty Frame 特别用柔焦物质占据边缘，常环绕画面。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Foreground Interest？"
+        },
+        {
+          "index": 5,
+          "text": "需要感到身处现场、受阻或共谋时，如偷听、交易前的权力物件或人物前的自然；不要意外遮关键表情。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Foreground Interest 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Strong foreground object between lens and [Subject], dirty aperture of flowers, fence, or glass, layered depth. 指定实际物件及清晰或柔焦。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Foreground Interest 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Dirty Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Layered Depth"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "In the Mood for Love 2000"
+    },
+    {
+      "index": 7,
+      "alt": "The Graduate 1967"
+    },
+    {
+      "index": 8,
+      "alt": "Foreground Interest"
+    }
+  ]
+}

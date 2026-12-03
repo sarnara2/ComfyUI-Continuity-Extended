@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/trucking",
+  "sourceHtmlSha256": "6cbb07103e5f57ae1cdd304562a9abf95f0642e591e0ba3150958c444c9012ce",
+  "description": "Trucking 是摄影机在行走者身旁横向平移，匹配步速，使人物大小稳定而街道或走廊滑过。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "陪伴行走者：边走边说，城市或走廊成为移动布景。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机是侧方同行者，而非前方猎手或传送带；前方引导属于更广义的跟拍。"
+        },
+        {
+          "index": 2,
+          "text": "世界像不关心人物的工厂传送带时属于 Conveyor；Trucking 强调侧方陪伴。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "沿平行路径、眼平或胸部高度跟随步伐，常用 35 至 50mm。"
+        },
+        {
+          "index": 1,
+          "text": "前景柱子、群众或门框错动，远墙移动较慢。提示词：Trucking with [Subject], lateral dolly, the camera sliding sideways, a sidewalk or corridor peeling by."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合陪伴人物穿过街道或走廊；静态肖像只需小滑轨而不应强行横移。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Left 指轮式横向方向；Tracking Shot 更广，可在前后跟随。"
+        },
+        {
+          "index": 1,
+          "text": "Conveyor 以工业恒速将人物作为货物；固定三脚架摇摄则可能丢失行走者或产生拖影。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Left\n巡视空间或陪伴行走者。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n陪伴行走者。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Left"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《好家伙》Copacabana 长镜头包含通过服务区的侧向陪伴；《历劫佳人》随人物穿过城镇，让街道滑过。"
+        },
+        {
+          "index": 1,
+          "text": "语法：身旁、匹配速度、横向视差。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是固定机位摇摄行走者：主体大小变化，背景只是转动。"
+        },
+        {
+          "index": 1,
+          "text": "侧向平移、匹配步伐、保持大小，让人行道滑过。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Trucking 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机在行走者身旁横向平移，主体大小保持稳定，街道或走廊滑过。"
+        },
+        {
+          "index": 2,
+          "text": "Trucking 与 Tracking 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Tracking 泛指沿路径跟随，可从前或后；Trucking 特指侧向陪伴。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Trucking？"
+        },
+        {
+          "index": 5,
+          "text": "需要陪伴边走边说的人物时；固定肖像不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Trucking 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定匹配步速的 lateral dolly。例如：Trucking with [Subject], lateral dolly, the camera sliding sideways, a sidewalk or corridor peeling by."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Trucking 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Left"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Trucking"
+    }
+  ]
+}

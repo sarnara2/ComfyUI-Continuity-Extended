@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/trucking",
+  "sourceHtmlSha256": "6cbb07103e5f57ae1cdd304562a9abf95f0642e591e0ba3150958c444c9012ce",
+  "description": "Truckingは歩く人の横でカメラを横移動させるドリーです。人物の大きさを保ち、歩道や廊下が街路の軸に沿って視差で流れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "歩く人の横に留まります。会話と歩行の間、街や廊下が動くセットになります。"
+        },
+        {
+          "index": 1,
+          "text": "カメラは丁寧な伴侶で、前方の追跡者やコンベヤーベルトではありません。前から先導するならTrackingやFollowです。"
+        },
+        {
+          "index": 2,
+          "text": "人を気にしない工場の世界ならConveyor。Truckingは横の伴侶です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "歩行と平行に、目か胸の高さで、通常35〜50mmを使い、歩幅に速度を合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "手前の柱、通行人、ドアに視差を生み、遠い壁はゆっくり流します。例: Trucking with [Subject], lateral dolly, the camera sliding sideways, a sidewalk or corridor peeling by."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街路や廊下で歩く人の横に留まる場合に。静止した肖像では単なるスライダーの落ち着かない動きになります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Leftは車輪の横方向を示し、Tracking Shotは前後を含む経路に沿った広い追跡です。"
+        },
+        {
+          "index": 1,
+          "text": "Conveyorは人を荷物として扱う工業的な一定速度。固定位置のPanでは歩く人を見失うか流してしまいます。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Left\n向きを変えず空間を見渡すか歩く人に伴走します。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n歩く人に伴走します。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Left"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『グッドフェローズ』のコパカバーナの長回しは業務空間を横に伴走し、『黒い罠』は街を人物とともに進み街路を流します。"
+        },
+        {
+          "index": 1,
+          "text": "横に並び速度を合わせ、横の視差を生む文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "歩く人物を追うパンとの混同。人物の大きさが変わり背景が回るだけなのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "横へ移動し歩幅に合わせ、大きさを保って歩道を流します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTruckingとは？"
+        },
+        {
+          "index": 1,
+          "text": "歩く人の横でカメラを横移動させるドリー。人物の大きさを保ち、歩道や廊下が流れます。"
+        },
+        {
+          "index": 2,
+          "text": "TruckingとTrackingの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Trackingは前後も含む経路に沿った一般的な追跡。Truckingは特に横に並ぶ伴走です。"
+        },
+        {
+          "index": 4,
+          "text": "Truckingを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "歩きながら話す人の横に留まる場合に。固定した肖像には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "歩行速度に合わせた横ドリーを指定。例: Trucking with [Subject], lateral dolly, the camera sliding sideways, a sidewalk or corridor peeling by."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "横移動の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Left"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "横移動"
+    }
+  ]
+}

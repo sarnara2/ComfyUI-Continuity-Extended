@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/animation",
+  "sourceHtmlSha256": "e3bee05a363a04427817c69664c00fd8bcee720363479eb74d0d7245ed2e929e",
+  "description": "光と動きを実写で記録するのでなく、絵、彩色、CGの陰影などで設計するアニメーション表現です。レンズの物理は必要に応じて模倣します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "絵は残像を保持し、彩色した映画は実写のシャッター規則を無視できます。"
+        },
+        {
+          "index": 1,
+          "text": "Spider-Verseは動きを段階的にし網点を使い、Kaguyaは木炭の線を消すことができます。"
+        },
+        {
+          "index": 2,
+          "text": "カメラは構築された空間の視点です。ピクセルの格子であるPixel Artや実物の人形を動かすStop Motionとは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "Animationは二次元、三次元、混合による設計された光と動きの広い表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "二次元の形、図形的なCGシェーダー、混合などの方法を決め、光をデザインとして作ります。"
+        },
+        {
+          "index": 1,
+          "text": "残像、保持、段階的なフレームレート、毎秒24フレームなどを選び、必要がなければ写実的なレンズぼけにしません。"
+        },
+        {
+          "index": 2,
+          "text": "図形的な立体、設計された光、写真でなく絵としての動きを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界を撮影せず構築する必要がある場合に。実際のレンズの物理を保つ実写や、特定のピクセル、人形の手法とは区別します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Animationは設計された動きと光、Pixel Artは見える格子と限定した色です。"
+        },
+        {
+          "index": 1,
+          "text": "Stop Motionは実物を少しずつ動かし、Video Gameは操作可能なカメラやHUDの規則です。"
+        },
+        {
+          "index": 2,
+          "text": "写実的なCGも制作方法としてはアニメですが、この図形的な外観とは異なります。"
+        },
+        {
+          "index": 3,
+          "text": "Pixel Art\n世界が格子になる。"
+        },
+        {
+          "index": 4,
+          "text": "Stop Motion\n作られた動きを見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pixel Art"
+        },
+        {
+          "index": 1,
+          "alt": "Stop Motion"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Spider-Man: Into the Spider-Verseは段階的な動き、網点、設計された光を使います。The Tale of the Princess Kaguyaは木炭と水彩を映像表現にします。"
+        },
+        {
+          "index": 1,
+          "text": "画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "写実的な実写、Pixel Art、Stop Motionとは異なります。望まない実写のぼけ、粗いスプライト、人形の継ぎ目は違います。"
+        },
+        {
+          "index": 1,
+          "text": "媒体、描画やシェーダーによる光、残像や段階的な動きを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のAnimationとは？"
+        },
+        {
+          "index": 1,
+          "text": "描画、彩色、陰影などで光と動きを構築する表現です。レンズの模倣は意図して選びます。"
+        },
+        {
+          "index": 2,
+          "text": "Pixel Artとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Pixel Artは目に見える格子と限定した色を使います。Animationは木炭、セル、図形的な3Dなども含みます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "撮影した場所でなく構築された世界が必要な場合に。実写のレンズや特定の人形撮影とは区別します。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Animated treatment of [Subject], graphic volume, designed light, motion as drawing rather than photography. 木炭、セル、網点など媒体を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "アニメーション表現の例"
+    },
+    {
+      "index": 1,
+      "alt": "Pixel Art"
+    },
+    {
+      "index": 2,
+      "alt": "Stop Motion"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Animation"
+    }
+  ]
+}

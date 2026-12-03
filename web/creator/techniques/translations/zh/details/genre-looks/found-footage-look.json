@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/found-footage-look",
+  "sourceHtmlSha256": "7b207404fa7d1cefdafb99c855c9c12f9dcc86b26da78359193ee5a3ee4fe4c8",
+  "description": "Found Footage 将影像呈现为事件中人物录制、后来被发现或拼接的材料；摄像机是故事中的物件，设备、电池、时间戳和业余构图均构成限制。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观众只知道操作者能拍到的事，漏掉的部分也是叙事。"
+        },
+        {
+          "index": 1,
+          "text": "自动对焦在门口搜寻，时间戳位于角落。"
+        },
+        {
+          "index": 2,
+          "text": "持机人也身处危险，因此构图迟缓、脏乱、不完整；手持本身不等于 Found Footage。"
+        },
+        {
+          "index": 3,
+          "text": "没有录像的虚构来源就是 Handheld 或 Stylistic Suck；采访团队属于 Documentary 而非遗失录像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择 Hi8、MiniDV、早期数码或手机，匹配较广变焦、自动曝光波动、滚动快门与寻焦。"
+        },
+        {
+          "index": 1,
+          "text": "保持合理操作者位置，以及摄像机持续录制的理由；夜视是设备模式，不只是调色。"
+        },
+        {
+          "index": 2,
+          "text": "不要加入操作者拍不到的摇臂或精美特写；恐慌属于持机人，指定消费级设备、时间戳、寻焦和业余构图。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合操作者置身事件、录像后来可能被发现的故事；不要只依靠抖动，或在没有故事内摄影机时使用全知视角。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Found Footage 需要故事内的记录设备；Handheld 只是其他全知电影中的持机方式。"
+        },
+        {
+          "index": 1,
+          "text": "Stylistic Suck 可以廉价却不需要遗失录像；Cinéma Vérité 是创作者作为催化者进入真实生活。"
+        },
+        {
+          "index": 2,
+          "text": "Night Vision 是设备可能切换到的模式；Documentary 使用访谈和观察。"
+        },
+        {
+          "index": 3,
+          "text": "Handheld\n紧迫、纪实或无法静止的心理。"
+        },
+        {
+          "index": 4,
+          "text": "Night Vision\n有人在黑暗中狩猎。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Handheld"
+        },
+        {
+          "index": 2,
+          "alt": "Night Vision"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《女巫布莱尔》将画面呈现为失踪拍摄者的录像；《死亡录像》让电视摄制组的摄影机限制记录。"
+        },
+        {
+          "index": 1,
+          "text": "《科洛弗档案》用个人摄像机框定灾难；学习语言，不要照搬画面。"
+        },
+        {
+          "index": 2,
+          "text": "《女巫布莱尔》（1999）\n故事呈现为失踪拍摄者的录像。"
+        },
+        {
+          "index": 3,
+          "text": "《死亡录像》（2007）\n电视摄制组摄影机成为受限的事件记录。"
+        },
+        {
+          "index": 4,
+          "text": "《科洛弗档案》（2008）\n个人录像框定灾难体验。"
+        },
+        {
+          "index": 5,
+          "text": "《变色龙》（1983）\n新素材融入档案式纪录片世界。"
+        },
+        {
+          "index": 6,
+          "text": "《阿尔及尔之战》（1966）\n尽管经过表演，画面仍唤起新闻纪录片的即时感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Zelig 1983"
+        },
+        {
+          "index": 1,
+          "alt": "The Battle of Algiers 1966"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是没有操作者的手持抖动或廉价画面；完美特写、摇臂或角色拍不到的覆盖是信号。"
+        },
+        {
+          "index": 1,
+          "text": "选择设备并保持一个操作者位置，允许寻焦与错过动作。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Found Footage 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "影像被当作虚构事件中人物录制、常在事后发现的记录；时间戳、电池、自动对焦和业余构图是叙事规则。"
+        },
+        {
+          "index": 2,
+          "text": "Found Footage 与 Handheld 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Handheld 描述持机方式；Found Footage 关乎谁拥有录像。架上摄影机也可稳定拍摄；没有故事内录像设备的抖动不算。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Found Footage？"
+        },
+        {
+          "index": 5,
+          "text": "操作者在场且故事依赖设备能拍到与拍不到的内容时；全知廉价风、坐访或角色无法拍摄的镜头不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Found Footage 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Found-footage camera on [Subject], consumer digital or Hi8, timestamp, autofocus hunt, amateur framing. 指定操作者及持续录制的理由，不要要求第二机位或摇臂。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Found Footage 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Handheld"
+    },
+    {
+      "index": 5,
+      "alt": "Night Vision"
+    },
+    {
+      "index": 6,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 7,
+      "alt": "Zelig 1983"
+    },
+    {
+      "index": 8,
+      "alt": "The Battle of Algiers 1966"
+    },
+    {
+      "index": 9,
+      "alt": "Found Footage"
+    }
+  ]
+}

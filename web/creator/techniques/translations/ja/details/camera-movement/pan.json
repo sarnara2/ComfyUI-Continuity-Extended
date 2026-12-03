@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/pan",
+  "sourceHtmlSha256": "476b527be839a21f6aeed9c30d02305e78cd56d7ca5ed934d3cab4b6d51c48b2",
+  "description": "Panは固定位置からカメラを垂直軸の周囲に水平回転させます。支持台は移動せず、画面が世界を横切る間は地平を水平に保ちます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "足を動かさず二つの情報をつなぎます。視線、風景、二人目の人物を見せ、追い、先回りし、または遅らせます。"
+        },
+        {
+          "index": 1,
+          "text": "小さなパンは画面内の力関係が変わる間、カメラを目立たせず構図を調整できます。理由のない連続した漂いは変化を弱めます。"
+        },
+        {
+          "index": 2,
+          "text": "新たにつなぐものがなければ落ち着きのない動きです。首振りではなく視差が必要ならTruckやDollyを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "三脚か固定されたリモートヘッドで垂直軸の周囲を回します。Dutchを狙わない限り水平を保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "速度はゆっくり、追従、急速から選びます。速いパンでは端の物が流れますがドリーのような視差はありません。"
+        },
+        {
+          "index": 2,
+          "text": "例: Pan across [Subject], camera rotating on its vertical axis from a fixed point, a horizontal sweep of the world."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "銃と顔、窓と街路、話し手と聞き手など二つの情報を一つの位置からつなぐ場合に。レールの代わりには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pan LeftとPan Rightは方向を示し、Whip Panは接続部分がぼける速度の同じ軸です。"
+        },
+        {
+          "index": 1,
+          "text": "Tiltは別の軸で上下を向き、Dollyは本体が動き視差を生みます。"
+        },
+        {
+          "index": 2,
+          "text": "Pan Left\n支持位置を動かさず二つの情報をつなぎます。"
+        },
+        {
+          "index": 3,
+          "text": "Pan Right\n左パンの逆方向。物語上の要点で止めます。"
+        },
+        {
+          "index": 4,
+          "text": "Whip Pan\n転換、オチ、突然の注意の移動。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pan Left"
+        },
+        {
+          "index": 2,
+          "alt": "Pan Right"
+        },
+        {
+          "index": 4,
+          "alt": "Whip Pan"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『捜索者』や『ゼア・ウィル・ビー・ブラッド』は固定位置から土地を見渡し、『アイズ ワイド シャット』は踊る相手に合わせて構図を変えます。"
+        },
+        {
+          "index": 1,
+          "text": "『十二人の怒れる男』は陪審員の同盟の変化に合わせて構図を調整し、『裏窓』は中庭を見渡します。"
+        },
+        {
+          "index": 2,
+          "text": "『スタンダール・シンドローム』は美術館をパンで見渡します。"
+        },
+        {
+          "index": 3,
+          "text": "Eyes Wide Shut 1999\n舞踏室で相手の動きに合わせ構図を変えます。"
+        },
+        {
+          "index": 4,
+          "text": "12 Angry Men 1957\n陪審員の同盟に合わせ集団の位置が変わります。"
+        },
+        {
+          "index": 5,
+          "text": "Rear Window 1954\n冒頭で中庭とアパートを見渡します。"
+        },
+        {
+          "index": 6,
+          "text": "The Stendhal Syndrome 1996\n美術館を横に見渡します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Eyes Wide Shut 1999"
+        },
+        {
+          "index": 1,
+          "alt": "12 Angry Men 1957"
+        },
+        {
+          "index": 2,
+          "alt": "Rear Window 1954"
+        },
+        {
+          "index": 3,
+          "alt": "The Stendhal Syndrome 1996"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Truckとの混同。カメラが歩いたように手前に視差が生じるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "位置を固定し垂直軸だけで回り、地平を水平にして、空間移動ではなく角度でつなぎます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のPanとは？"
+        },
+        {
+          "index": 1,
+          "text": "固定位置からカメラを水平回転し、支持台を動かさず左右の情報をつなぐ動きです。"
+        },
+        {
+          "index": 2,
+          "text": "PanとDollyの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Panは三脚上で回り距離が移動で変わりません。Dollyは空間を移動し視差を生みます。"
+        },
+        {
+          "index": 4,
+          "text": "Panを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "歩かず二つの情報をつなぐ、人物の配置に合わせ構図を調整する場合に。偽の空間移動には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "三脚、水平な地平、本体移動なしを指定。例: Pan across [Subject], camera rotating on its vertical axis from a fixed point, a horizontal sweep of the world."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "パンの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Pan Left"
+    },
+    {
+      "index": 5,
+      "alt": "Pan Right"
+    },
+    {
+      "index": 7,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 9,
+      "alt": "Eyes Wide Shut 1999"
+    },
+    {
+      "index": 10,
+      "alt": "12 Angry Men 1957"
+    },
+    {
+      "index": 11,
+      "alt": "Rear Window 1954"
+    },
+    {
+      "index": 12,
+      "alt": "The Stendhal Syndrome 1996"
+    },
+    {
+      "index": 13,
+      "alt": "パン"
+    }
+  ]
+}

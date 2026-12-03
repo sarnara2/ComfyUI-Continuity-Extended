@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/diagonal-composition",
+  "sourceHtmlSha256": "d213648fd4893dbcba3a29e843593021b03b9626c288219d788a8b085f7d1933",
+  "description": "Diagonal Compositionは階段、銃、雨、斜めの身体、角から奥へ続く街路などの斜線や塊を使い、勢い、不安定さ、奥行きを作る構図です。セット自体が斜線を作るためカメラは水平でも構いません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暴動、階段の追跡、整わない街では静止した構図が場面に合いません。斜線は視線を押し、落ち着いた水平を拒みます。"
+        },
+        {
+          "index": 1,
+          "text": "正式な条約、秩序についてのジョーク、祭壇のように見せる顔には向きません。セットにない斜線を作るためカメラを回転させれば別の表現であるDutch Angleです。"
+        },
+        {
+          "index": 2,
+          "text": "手すり、影、銃など一つの強い斜線で十分な場合もあります。偶然の傾きを画面に詰めるだけでは構図になりません。"
+        },
+        {
+          "index": 3,
+          "text": "それは単に曲がったセットです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Angleを意図しない限りカメラを水平に保ち、人物配置や建築の斜線に対して被写体を置きます。"
+        },
+        {
+          "index": 1,
+          "text": "広角レンズは奥へ続く斜線の勢いを強めます。硬い光で斜めの影を第二の線として作れます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]を通るDiagonal Composition、斜線による勢いと不安定さ、雨や階段を線にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "階段、街角、雨、戦闘など、水平で落ち着いた図が場面に合わないときに使います。場所にない線を偽るためカメラを回転させません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Angleはカメラを回転させ地平線自体を傾けます。Diagonal Compositionは水平を保ちながら階段や身体を斜めに置けます。"
+        },
+        {
+          "index": 1,
+          "text": "Leading Linesは斜めにもできますが、正面の廊下のような直線でも成立します。One-Point Perspectiveは通常、正面からの儀式的な奥行きです。"
+        },
+        {
+          "index": 2,
+          "text": "Asymmetryは斜線がなくても塊を偏らせます。"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Angle\n世界を軸から傾けます。単なる装飾にはしません。"
+        },
+        {
+          "index": 4,
+          "text": "Leading Lines\n建築で視線を導きます。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Leading Lines"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『戦艦ポチョムキン』は銃、階段、群衆を斜めに動かし、惨事を静止させません。『第三の男』はウィーンの街路、階段、濡れた影を斜めの罠にします。"
+        },
+        {
+          "index": 1,
+          "text": "傾きのプリセットではなく、不安定さの構図を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはDutch Angleです。地平線が傾く一方で、建築自体に斜線がないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを水平にし、階段、角、身振りなど実際に画面を横切る線を探します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるDiagonal Compositionとは？"
+        },
+        {
+          "index": 1,
+          "text": "階段、街路、雨、身体、影などを斜線として配置し、勢いや不安定さを作る構図です。カメラは水平でも構いません。"
+        },
+        {
+          "index": 2,
+          "text": "Diagonal CompositionとDutch Angleの違い"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Angleはカメラを回し世界全体を傾けます。Diagonal Compositionは場面にある線を使います。併用もできますが、水平カメラの階段はDutchではありません。"
+        },
+        {
+          "index": 4,
+          "text": "Diagonal Compositionはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "追跡、階段、街路の暴力、斜めに降る雨など、落ち着いた構図が場面に合わないときです。静かな室内に標準の傾きとして使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でDiagonal Compositionを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "どの斜線を使いカメラが水平かを明記します。例：[Subject]を通るDiagonal Composition、斜線による勢い、不安定さ、雨や階段を線にする。不要なDutch Angleを避けるため水平な地平線も指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Diagonal Compositionの例"
+    },
+    {
+      "index": 1,
+      "alt": "Dutch Angle"
+    },
+    {
+      "index": 3,
+      "alt": "Leading Lines"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Diagonal Composition"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/bts",
+  "sourceHtmlSha256": "2754a7056c4f30b8e73ab161d150a4f6bab6f49cd5e0101ca2915228e3596605",
+  "description": "Behind the Scenes（BTS）将 C 型灯架、遮光板、布景边缘及工作人员与虚构场景同框，让制作过程暴露；工作灯与场景主光混合。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面承认设备存在，演员站在标记上。"
+        },
+        {
+          "index": 1,
+          "text": "吊杆伸入镜头，公寓没有第四面墙。"
+        },
+        {
+          "index": 2,
+          "text": "观众看到制造场景的工厂，这种泄露可以幽默、温柔或残酷。"
+        },
+        {
+          "index": 3,
+          "text": "它不是现实生活的 Cinéma Vérité；除非在片场安排坐访，否则也不是 Interview。"
+        },
+        {
+          "index": 4,
+          "text": "拍非影视主题的纪录片通常不会出现灯架与遮光板。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "同时展示场景主光照演员，以及未经美化的工作灯照工作人员和摄影棚；包括灯架、遮板、场记板或未完成布景边缘。"
+        },
+        {
+          "index": 1,
+          "text": "观察式手持或较宽的固定镜头让工作人员清晰可见，不要用电影轮廓光美化他们。"
+        },
+        {
+          "index": 2,
+          "text": "提示工作人员、灯架、布景边缘和虚构世界泄露，工作光照在搭建的世界上。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "制作过程本身必须可见时使用；没有片场的街头 Vérité 不适合，声称 BTS 却隐藏所有灯架也不合适。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "BTS 是工作人员可见的片场；Cinéma Vérité 是创作者面对真实生活。"
+        },
+        {
+          "index": 1,
+          "text": "Documentary 是广泛的证据叙事；Interview 可出现于 BTS，但不等于布景暴露。"
+        },
+        {
+          "index": 2,
+          "text": "没有拍摄装置就不是幕后。"
+        },
+        {
+          "index": 3,
+          "text": "Cinéma Vérité\n风格本身可能成为宣传。"
+        },
+        {
+          "index": 4,
+          "text": "Interview\n有人回答我们没有听到的问题。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cinéma Vérité"
+        },
+        {
+          "index": 1,
+          "alt": "Interview"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《日以作夜》以制作过程及片场工厂为主题；《生活在别处》将独立片场混乱作为喜剧。"
+        },
+        {
+          "index": 1,
+          "text": "学习视觉语言，而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是拍成街头 Vérité 或没有工作人员的干净剧照；完整第四面墙和没有灯架是信号。"
+        },
+        {
+          "index": 1,
+          "text": "展示缺失的墙、遮光板、持吊杆人员与混合工作光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 BTS 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "幕后记录：工作人员、灯架及未完成布景与虚构场景同框，用纪录式光线展示制作。"
+        },
+        {
+          "index": 2,
+          "text": "BTS 与 Cinéma Vérité 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Vérité 观察未摆拍生活，BTS 观察片场；两者可手持并混合色温，但 BTS 需要拍摄装置和布景边缘。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 BTS？"
+        },
+        {
+          "index": 5,
+          "text": "故事或静帧必须展示制作过程时；遗失录像恐怖、无片场街头纪录或隐藏设备的完成场景不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 BTS 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Behind-the-scenes look at [Subject], crew, C-stands, and the set edge visible, worklight mixed with the scene key. 指定遮光板或吊杆，不隐藏设备。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "BTS 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Cinéma Vérité"
+    },
+    {
+      "index": 2,
+      "alt": "Interview"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "BTS"
+    }
+  ]
+}

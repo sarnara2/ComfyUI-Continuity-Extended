@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/contrast-composition",
+  "sourceHtmlSha256": "fbe84bb35d0b5ecc020a6b78b988743e791321d3c41f479e2d82b4838e15d436",
+  "description": "Tonal Contrast 以最亮和最暗块面的冲突组织画面，让主体成为其中一极；图形冲击取代中灰混杂。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面像海报，目光无法错过主体：黑房白脸、白街黑衣、灯塔光束切开黑暗。"
+        },
+        {
+          "index": 1,
+          "text": "皮肤、食物或混合日光对话依赖中间调时不适合；压死中间调会失去汗水。"
+        },
+        {
+          "index": 2,
+          "text": "并非每幅图都应像木刻；Tonal Contrast 是构图，不自动等于 Low-Key Lighting。"
+        },
+        {
+          "index": 3,
+          "text": "正午硬阳和深影也可高反差；Low-Key 是照明比例。"
+        },
+        {
+          "index": 4,
+          "text": "对比构图关注块面位置。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "为获胜块面测光，有意让另一块面变暗或过曝。"
+        },
+        {
+          "index": 1,
+          "text": "硬光和黑旗有帮助，逆光轮廓可使暗背景中的暗人物可辨。"
+        },
+        {
+          "index": 2,
+          "text": "主体是亮块时为高光曝光；主体是亮背景上的暗块时可减少补光。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：High tonal contrast composition with [Subject] as the lightest or darkest mass, graphic punch, no mid-gray mush."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜间追猎、道德二元、图形标题或远处也须可读的场景适用；信息依赖中间调时不要压暗。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low-Key Lighting 以阴影主导；Tonal Contrast 也可为白墙黑人的明亮图形。"
+        },
+        {
+          "index": 1,
+          "text": "Silhouette 放弃内部细节；对比构图仍可保留眼睛。"
+        },
+        {
+          "index": 2,
+          "text": "Figure-Ground 更广，也可用颜色或焦点分离；Chiaroscuro 用明暗塑造形体，未必如海报般平面。"
+        },
+        {
+          "index": 3,
+          "text": "Void 删除背景；对比仍有两个块面。"
+        },
+        {
+          "index": 4,
+          "text": "Low-Key Lighting\n悬疑、犯罪或道德困境的夜晚。"
+        },
+        {
+          "index": 5,
+          "text": "Silhouette\n形状比身份更重要。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Silhouette"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《罪恶之城》让脸和街道像墨与纸；《灯塔》将盐、光束和身体磨成近乎木刻的明度。"
+        },
+        {
+          "index": 1,
+          "text": "两者先以明度构图，借用语法而非复制漫画画格。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是浑浊中灰：脸、墙和外套处于同一明度范围。"
+        },
+        {
+          "index": 1,
+          "text": "选择最亮或最暗的主体块面，以遮光、曝光或服装将其余分开。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Tonal Contrast 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以强烈明暗块面组织构图，主体是其中一极；减少混杂中灰，让画面以图形明度可读。"
+        },
+        {
+          "index": 2,
+          "text": "Tonal Contrast 与 Low-Key Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key 是少补光、阴影主导的照明比例；Tonal Contrast 是明暗形状的布局，正午硬光深影也可高反差。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Tonal Contrast？"
+        },
+        {
+          "index": 5,
+          "text": "夜景、道德分裂、图形标题或人物剪影需像海报般可读时；皮肤、食物和混合对话细节重要时不应压死中间调。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Tonal Contrast 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：High tonal contrast composition with [Subject] as the lightest or darkest mass, graphic punch, no mid-gray mush. 明确主体是哪一极，避免均匀照明。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Tonal Contrast 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Silhouette"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Tonal Contrast"
+    }
+  ]
+}

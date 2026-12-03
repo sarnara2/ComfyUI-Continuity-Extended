@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/three-shot",
+  "sourceHtmlSha256": "5e75c9b5921fa703fbd97d23898be153687e4279affed39ffd6bb78c48243419",
+  "description": "Three-Shot 将三位主要人物置于同一构图，通过调度表现联盟和被孤立者；它不是三个单人镜头的剪辑。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "三人关系有权力结构：二对一、中间的协调者，或打破一对关系的后来者；三角关系就是故事。"
+        },
+        {
+          "index": 1,
+          "text": "如果只交替剪单人镜头，观众看不见真实空间里谁被排除。四人以上作为单位或场景只剩两人时不适用。"
+        },
+        {
+          "index": 2,
+          "text": "三个头同高、同光排成一线也不自动产生戏剧性；应有人占据三角顶点，或被排除在外。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将三人按纵深或横向组成三角形，不要排成平面队列，除非故事就是行刑队。Triangular Composition 有帮助，但座位、高低和朝向等调度优先。"
+        },
+        {
+          "index": 1,
+          "text": "让三张脸或姿态足够清晰以供比较。提示词：Three-shot of [Subject] in a triangular group, alliances and the odd one out readable in blocking."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合三人的权力关系：三个枪手、三位等待判决的人或一对情侣加一位不该在场的人；不要拍成同等肖像，也不用于人群。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Two-Shot 是一对；加入第三位主要人物会改变关系。Group Shot 容纳多于三人的小型群体。"
+        },
+        {
+          "index": 1,
+          "text": "如果完整动作就是这三人，Master Shot 可以是 Three-Shot；不要把任何带群众演员的广景都叫 Three-Shot。"
+        },
+        {
+          "index": 2,
+          "text": "Two-Shot\n关系就是镜头。"
+        },
+        {
+          "index": 3,
+          "text": "Group Shot\n家庭、团队或陪审团。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n让眼睛、嘴或扳机等细节成为场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Two-Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Group Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《黄金三镖客》是经典三人关系：三个人、三个距离、墓地中的几何构图；眼睛特写之前，共同画面让三人关系可比较。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：三位主要人物、清晰的联盟。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Two-Shot 切掉第三人，或 Group Shot 让群众演员占满两侧；画面只剩两张脸和一个肩膀，或变成人群。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：三位主要人物、三角调度，其中一人略显孤立。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Three-Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "同一构图包含三位主要人物，让联盟、调度和被排除者可读；不是连续三个特写。"
+        },
+        {
+          "index": 2,
+          "text": "Three-Shot 与 Two-Shot 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Two-Shot 是两人及其间空间；Three-Shot 增加第三位主要人物，形成三角权力关系。如果第三人只是虚焦群众演员，仍是 Two-Shot。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Three-Shot？"
+        },
+        {
+          "index": 5,
+          "text": "适合三方权力关系、联盟或被孤立者；不要用于一对人物或代替更大群体。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Three-Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Three-shot of [Subject] in a triangular group, alliances and the odd one out readable in blocking. 指定被孤立者，让三人都可辨。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Three-Shot 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Two-Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Group Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 6,
+      "alt": "Three-Shot"
+    }
+  ]
+}

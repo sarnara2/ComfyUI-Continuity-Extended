@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/group-shot",
+  "sourceHtmlSha256": "3491178b9ae26d499b92a709a029a06fef66301bc0f28e9d581886f7090ee320",
+  "description": "Group Shot 将家庭、团队或陪审团等小型群体作为关系单位构图；位置、高度和光线表现归属与主导关系。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "群像不是人群静帧，而是共享餐桌、工作、犯罪或血缘的一组人。"
+        },
+        {
+          "index": 1,
+          "text": "观众应一眼看出谁坐着、谁站着、谁最亮、谁在边缘；如果只有两三名主要人物，或需要覆盖动作的全景而非群体肖像，则不适用。"
+        },
+        {
+          "index": 2,
+          "text": "所有人布光相同会像年鉴；可以让一张脸拥有主光，或用景深区分世代。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "分层调度：前景坐着、中景站着、后景有门口；考虑谁最高、居中、最近、最亮。"
+        },
+        {
+          "index": 1,
+          "text": "使用较广的 35 至 50 毫米镜头容纳群体而不使人物过小；希望压缩层次可使用更长焦段。提示词：Group shot containing [Subject] among several figures, ensemble blocking, who owns the frame by position and light."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合以家庭、团队或陪审团作为主体；若有人主导场面，不应人人同光。情节变成两人冲突时不适用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Three-Shot 专指三位主要人物。Master Shot 覆盖完整动作；Group Shot 可以是主镜头，也可以是场景中的摆拍群体。"
+        },
+        {
+          "index": 1,
+          "text": "Two-Shot 是一对人物；Group 强调群体关系，通常多于三人，但人数仍应少到能辨认每个人。"
+        },
+        {
+          "index": 2,
+          "text": "Three-Shot\n三人之间有权力关系。"
+        },
+        {
+          "index": 3,
+          "text": "Master Shot\n覆盖场景，之后总能切近。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n让眼睛、嘴或扳机等细节成为场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Three-Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Master Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《教父》用座位、光线和中心位置表现家族及团队等级；《寄生虫》也用家庭群体展示谁服务、谁坐着、谁站在门口。"
+        },
+        {
+          "index": 1,
+          "text": "视觉语言：有等级关系的群体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是将 Three-Shot 标成群像，或 Master Shot 太宽导致看不清面孔；表现为只有三人，或人群没有等级。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：小型群体、面孔可辨，让一人通过位置或主光占据主导。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Group Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将小型群体作为一个关系单位构图，通过调度与光线表现归属和主导；通常超过三人，但仍能辨认个体。"
+        },
+        {
+          "index": 2,
+          "text": "Group Shot 与 Three-Shot 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Three-Shot 是三位主要人物的三角关系；Group Shot 是家庭、团队或陪审团等更大的单位。只有三位具名人物时写 Three-Shot。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Group Shot？"
+        },
+        {
+          "index": 5,
+          "text": "当群体是主体且等级应可见时使用；不适合一对或三人，也不要用相同光线抹平关系。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Group Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Group shot containing [Subject] among several figures, ensemble blocking, who owns the frame by position and light. 指定人数及主导人物。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Group Shot 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Three-Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Master Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Group Shot"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/aerial-pullback",
+  "sourceHtmlSha256": "c52ca15d3425b28c2ba539193a77a6a485cc16370d429a86cca1df3c283675d6",
+  "description": "Aerial Pullbackはカメラが上昇しながら後退し、人物や建物を風景の小さな点に変えます。地上のクレーンではなくヘリや高いドローンの高度から、場面の主役を人物から地形へ渡します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "章を閉じ、地形を主役にします。"
+        },
+        {
+          "index": 1,
+          "text": "人物を連続性が分かる間は追えるようにし、その後、大地、街、軍隊が画面を占めます。タイミングによって解放にも消去にも感じられます。"
+        },
+        {
+          "index": 2,
+          "text": "まだ顔が必要な場面の冒頭や、地上クレーンの数十フィートで十分な場合には向きません。人間の高さの空間を離れなければクレーンです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ヘリ、高いドローン、仮想カメラを上昇し後退する経路に置き、縮尺が変わっても目印を追えるようにします。"
+        },
+        {
+          "index": 1,
+          "text": "地平は水平に保てます。人物が地形の点になるまで上昇し後退する、ヘリか高いドローンの空撮として指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "地形を主役にして章を閉じる場面に。例えば尾根の騎手が砂漠の点になります。"
+        },
+        {
+          "index": 1,
+          "text": "最後が同じ人物のミディアムフルのままなら後退しません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Upは地上のアームで人間の高さから始まり、広場を見せる程度で終わることがあります。Extreme Long Shotはその終点の静止画にもできます。"
+        },
+        {
+          "index": 1,
+          "text": "Aerial Push Inは地図から人物へ向かう逆の経路。Aerial Pullbackは高度と後退で土地が画面を支配します。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Up\n場面を終え、街を見せ、人物を風景に変えます。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Long Shot\n規模が感情になります。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crane Up"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『アラビアのロレンス』は砂漠の規模で人物を消しつつ定義し、『ロード・オブ・ザ・リング』は高い後退で集団を山脈や平原の点にします。"
+        },
+        {
+          "index": 1,
+          "text": "場面を土地へ渡す文法であり、山をコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane UpやExtreme Long Shotへのカットとの混同。小さなジブの上昇や縮尺の飛躍が目印です。"
+        },
+        {
+          "index": 1,
+          "text": "高い位置から連続して上昇・後退し、人物を追えるようにした後、最後は土地を主役にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のAerial Pullbackとは？"
+        },
+        {
+          "index": 1,
+          "text": "高いカメラが上昇し後退して人物や建物を風景の小さな点にし、場面を地形へ渡す動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial PullbackとCrane Upの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Crane Upは地上のアームで、街区や広場で終わることが多いです。Aerial Pullbackはヘリや高いドローンの高度から地図が主役になるまで動きます。"
+        },
+        {
+          "index": 4,
+          "text": "Aerial Pullbackを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "顔ではなく土地、軍隊、都市で章を終えたい場面に。装飾的なドローンの停止には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "カメラが [Subject] から上昇し後退して風景が支配するまで、ヘリか高いドローンで動き、人物を追えるまま最後に点にするよう指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "空からの上昇後退の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Crane Up"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 8,
+      "alt": "空からの上昇後退"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/single",
+  "sourceHtmlSha256": "3f6438a519f534eb4364d20c86f5d2557900fa804d65fc7933aa3f2d0da4669c",
+  "description": "Singleは一人の中心人物を収めるカバレッジショットであり、ワンテイクの場面とは別です。Clean Singleは他人を画面から外し、Dirty Singleは相手の身体の一部を端に少し残します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Singleは人物を孤立させます。相手が同じ部屋にいても、画面を共に支配しません。"
+        },
+        {
+          "index": 1,
+          "text": "会話中に一人を孤独に見せる、聞き手に私的な瞬間を与えるときに使えます。Onerや長回しは時間の長さを指す別の言葉です。"
+        },
+        {
+          "index": 2,
+          "text": "Singleは一人の中心人物という画面の占有を示します。相手の肩や二人の共有画面で関係を見せたい場合には向きません。"
+        },
+        {
+          "index": 3,
+          "text": "早くSingleに移りすぎると会話が切り返しの連続になります。適切な瞬間のClean Singleは、相手が消えたように感じさせられます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人を構図します。Clean Singleでは相手の身体を画面の端からも外します。"
+        },
+        {
+          "index": 1,
+          "text": "Dirty Singleでは相手の身体の一部を端に残せますが、構図された前景の肩にはしません。Close-UpやMedium Close-Upが多いものの、一人のMedium ShotでもSingleです。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]のClean Single、一人だけ、前景の肩なし、画面全体をその人物に与える。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "会話中や会話後に一人を孤立させるときに使います。Cleanを意図したのに相手の肩を残さず、一人が歩く長回しをSingleと呼ばないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulderは相手を前景の基準にし、Two-Shotは二人を残します。"
+        },
+        {
+          "index": 1,
+          "text": "Close-UpはSingleでよく使う大きさです。Onerは途切れない長回しで、別の言葉です。"
+        },
+        {
+          "index": 2,
+          "text": "Singleはショットの中心人物が一人であることを示します。"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up\n微表情を読み、重要な台詞を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Over-the-Shoulder Coverage\n空間のつながりを保つ会話の撮影です。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Over-the-Shoulder Coverage"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『羊たちの沈黙』は面会場面で正面からのClean Singleを使い、ガラスや相手を画面から消して顔に画面全体を与えます。孤立させる撮影上の選択です。"
+        },
+        {
+          "index": 1,
+          "text": "一人だけを見せ、関係の残りを画面外に置く表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは構図された手前の肩があるOver-the-ShoulderやTwo-Shotです。鮮明な二人目の顔や典型的な肩越し構図が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "OnerをSingleと呼ぶことも混同です。一人の中心人物を選び、CleanかDirtyか決め、人数と時間を区別します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるSingleとは？"
+        },
+        {
+          "index": 1,
+          "text": "一人の中心人物を収めるショットです。Cleanは他人を外し、Dirtyは相手の一部を画面の端に残します。ワンテイクの場面を意味する言葉ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "SingleとOver-the-Shoulderの違い"
+        },
+        {
+          "index": 3,
+          "text": "Over-the-Shoulderは手前の肩や頭を前景の基準として奥の顔を見ます。Singleはその基準を外し、一人に画面を与えます。Dirty Singleも、肩越しの視点として構図されない限りSingleです。"
+        },
+        {
+          "index": 4,
+          "text": "Singleはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "会話中や会話後に一人を孤立させたいときです。関係が画面に現れる前に急いで移らず、Onerとも混同しません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でSingleを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]のClean Single、一人だけ、前景の肩なし、と指定します。Dirtyなら他人の身体の一部を端に置くと明記し、二人目の顔は入れません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Singleの例"
+    },
+    {
+      "index": 1,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 2,
+      "alt": "Over-the-Shoulder Coverage"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 6,
+      "alt": "Single"
+    }
+  ]
+}

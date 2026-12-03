@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/sepia",
+  "sourceHtmlSha256": "e2df43b084d8d3082a2b6d452599c5a20851c7265438e6ead7f7361b9a2694fb",
+  "description": "Sepia 将灰阶映射成棕金色而非中性银色，使白色接近褪色纸张、黑色接近深褐；这是化学印片般的过去，不是完整彩色画面的暖调。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "已经发生的故事常呈棕色。照片、记忆插入和年代章节利用观众对蛋白印相和调色印片的熟悉感。"
+        },
+        {
+          "index": 1,
+          "text": "褪色白、烟草色中间调，没有真正的青色天空；需要保留完整色板、只是偏暖的现在场景不适合。"
+        },
+        {
+          "index": 2,
+          "text": "那应选 Warm Amber 或保留色相的 Filmic Faded；真正中性银色黑白也不适合。"
+        },
+        {
+          "index": 3,
+          "text": "如果整片灰黄棕但红绿仍鲜明，那是受限 Palette 或年代数字调色，不是 Sepia 调色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从黑白或低色度画面开始，让高光偏纸金、中间调偏棕、阴影偏深褐，避免青色和纯白。"
+        },
+        {
+          "index": 1,
+          "text": "颗粒可以像印片一样保留在中间调；不要在饱和现代调色上盖棕色贴纸就称为 Sepia。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Sepia tonality on [Subject], brown-gold memory, faded whites, the past as a color, not a filter sticker."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合已经发生的记忆、发现的照片或序章；不要把它作为所有暖色电影的同义词，也不要在棕色下面保留完整现代色度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Monochrome 是中性银色；Warm Amber 在蜂蜜色世界中保留完整色彩。"
+        },
+        {
+          "index": 1,
+          "text": "Filmic Faded 抬黑并柔化高光，通常保留色相；Vintage 是更广泛的年代化学效果，可包含 Sepia、染料褪色和 Halation。"
+        },
+        {
+          "index": 2,
+          "text": "Filmic Faded\n不是 HDR，而是印片。"
+        },
+        {
+          "index": 3,
+          "text": "Warm Amber\n家、记忆或邀请。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n现代影棚冲击感，适度使用。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Filmic Faded"
+        },
+        {
+          "index": 1,
+          "alt": "Warm Amber"
+        },
+        {
+          "index": 2,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《教父2》用较暖、老化的记忆色彩表现早年；O Brother, Where Art Thou?"
+        },
+        {
+          "index": 1,
+          "text": "使用灰黄棕的数字年代处理，常被称作 Sepia 的近亲；借鉴以色调表现过去，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是保留完整色相的 Warm Amber，或在彩色图像上加 Instagram 棕色：绿树和蓝牛仔裤仍在色层下保持原色。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：棕金灰阶、褪色白、几乎不保留现代色相。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Sepia 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "如化学印片般把灰阶调成棕金色，使过去成为一种颜色；不是简单给现代彩色画面加暖调。"
+        },
+        {
+          "index": 2,
+          "text": "Sepia 与 Warm Amber 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Warm Amber 在蜂蜜色世界里保留红色、肤色与灯光的完整色彩；Sepia 用棕金灰阶取代现代色度。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Sepia？"
+        },
+        {
+          "index": 5,
+          "text": "故事已发生且应像调色照片或记忆章节时使用；现代暖色室内不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Sepia 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：Sepia tonality on [Subject], brown-gold memory, faded whites, the past as a color, not a filter sticker. 禁止青色、饱和原色和完整彩色琥珀调。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Sepia 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Filmic Faded"
+    },
+    {
+      "index": 2,
+      "alt": "Warm Amber"
+    },
+    {
+      "index": 3,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 4,
+      "alt": "Sepia"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/documentary-look",
+  "sourceHtmlSha256": "7c5093577478ca70d087ea85d71c4a92550febdac97a700ccec505cbae0afe58",
+  "description": "Documentary 结合观察式拍摄、访谈和档案叙事：自然服装光、混合色温与寻找焦点的变焦镜头保持尊重而非美化；虚构作品也可借用其语言。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机声称提供证据，例如窗边访谈。"
+        },
+        {
+          "index": 1,
+          "text": "工作中的广景与仿佛证明陈述的切镜共同叙事。"
+        },
+        {
+          "index": 2,
+          "text": "喜剧和不安可来自证词与摄影机所见的差距；它比 Cinéma Vérité 更广。"
+        },
+        {
+          "index": 3,
+          "text": "Vérité 以变焦追踪并承认创作者的催化作用；纪录片也可使用稳定访谈、档案或虚构团队。"
+        },
+        {
+          "index": 4,
+          "text": "它通常有隐含摄制团队，不等于失落录像的 Found Footage。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保留混合色温；访谈使用窗光、35mm 至 50mm、平视，采访者常在画外。"
+        },
+        {
+          "index": 1,
+          "text": "观察式广景可用变焦；符合摄制团队逻辑时允许寻焦，除非现场本有轮廓灯，否则不加。"
+        },
+        {
+          "index": 2,
+          "text": "不完美镜头须符合制作情境；提示混合色温、自然服装光和无刻意美化的尊重。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合漂亮画面会失真的场景，或虚构作品中证言与观察之间的反差；不要只加随机抖动，也不要换成遗失录像叙事。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Documentary 是访谈、观察和档案的叙事方式；Cinéma Vérité 是使用现场光、参与和变焦寻找画面的具体方法。"
+        },
+        {
+          "index": 1,
+          "text": "Found Footage 需要故事内部的记录设备；Available Light 只指光源。"
+        },
+        {
+          "index": 2,
+          "text": "BTS 展示片场工作人员；Mockumentary 用纪录片语言描绘虚构人物。"
+        },
+        {
+          "index": 3,
+          "text": "这些概念不能互换。"
+        },
+        {
+          "index": 4,
+          "text": "Cinéma Vérité\n风格本身可能成为宣传。"
+        },
+        {
+          "index": 5,
+          "text": "Available Light\n忠于现有时刻的光。"
+        },
+        {
+          "index": 6,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cinéma Vérité"
+        },
+        {
+          "index": 1,
+          "alt": "Available Light"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《杀戮演绎》以重演和访谈构成证据；《蜂蜜之地》以耐心观察及混合自然光叙事。"
+        },
+        {
+          "index": 1,
+          "text": "《你愿意做我的邻居吗？》结合档案与坐访。"
+        },
+        {
+          "index": 2,
+          "text": "《摇滚万万岁》和《最佳秀》使用虚构摄制团队、访谈和观察；学习语言而非复制画面。"
+        },
+        {
+          "index": 3,
+          "text": "《摇滚万万岁》（1984）\n访谈、后台观察和演出构成虚构乐队故事。"
+        },
+        {
+          "index": 4,
+          "text": "《最佳秀》（2000）\n访谈与观察场景构建犬展群像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是拍成恐怖摄像机录像或精致访谈；时间戳或好莱坞式发光轮廓灯是信号。"
+        },
+        {
+          "index": 1,
+          "text": "选定摄制团队风格，混合色温，以变焦或窗光作为仅有的修饰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Documentary 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "一种结合观察广景、访谈、档案、混合色温和自然光的叙事方式；虚构作品也可借用而不变成遗失录像。"
+        },
+        {
+          "index": 2,
+          "text": "Documentary 与 Cinéma Vérité 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Vérité 是以现场参与、自然光和变焦寻找画面的纪录方法；Documentary 还包括稳定访谈和档案。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Documentary？"
+        },
+        {
+          "index": 5,
+          "text": "需要画面像证据或呈现证言与观察的差距时；遗失录像恐怖、纯 Vérité 催化或华丽轮廓灯应选其他方法。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Documentary 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Documentary look on [Subject], mixed color, unstyled wardrobe light, zoom finding focus, interview or observational coverage. 指定团队位置，不要加摄像机时间戳或发光轮廓灯。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Documentary 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Cinéma Vérité"
+    },
+    {
+      "index": 4,
+      "alt": "Available Light"
+    },
+    {
+      "index": 5,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 6,
+      "alt": "Documentary"
+    }
+  ]
+}

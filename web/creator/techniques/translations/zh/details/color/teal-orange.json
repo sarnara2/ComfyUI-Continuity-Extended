@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "color/teal-orange",
+  "sourceHtmlSha256": "8e0e631bc7864088d4a294f7e8ae4f0ce15f66e584a481315577517a79e6f86b",
+  "description": "Teal and Orange 将阴影及天空推向青绿，同时保护温暖肤色和暖光源，形成互补色分离；不是保银工艺或整体冷色覆盖。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肤色保持桃色或棕暖，沥青、夜空气和树叶偏青绿。"
+        },
+        {
+          "index": 1,
+          "text": "爆炸、实用灯和沙漠沙子位于橙色侧；互补色带来现代影棚动作的冲击，同时面孔可辨。"
+        },
+        {
+          "index": 2,
+          "text": "需要去饱和、金属且无情的世界应使用提高反差并抽色的 Bleach Bypass。"
+        },
+        {
+          "index": 3,
+          "text": "整体蜜色室内是 Warm Amber，钢色机构是 Cool Blue；每个夜景都同样青绿会变成陈词滥调。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将阴影及非皮肤中间调推向青绿，单独保护肤色；场景允许时让高光和实用灯偏琥珀或橙。"
+        },
+        {
+          "index": 1,
+          "text": "除非确实有两个不同光源，不要把半张脸涂青、半张涂橙；重点是色相关系而非银密度。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Teal-and-orange grade on [Subject], skin staying warm, shadows and skies pushed cyan, complementary split."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暖肤色对冷空气需要现代影棚冲击时使用；战争犯罪应呈疲惫银色或默认让所有阴影变青时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bleach Bypass 去饱和并增加密度，不强调暖肤对青空气；Split Toning 是任意高光色对阴影色的广义工具。"
+        },
+        {
+          "index": 1,
+          "text": "Teal-Orange 是常保护肤色的互补色特例；Warm Amber 是整体温暖世界。"
+        },
+        {
+          "index": 2,
+          "text": "Blockbuster Gloss 是更广的完成风格，常包含此分离。"
+        },
+        {
+          "index": 3,
+          "text": "Blockbuster Gloss\n镜头须在广告牌上可读。"
+        },
+        {
+          "index": 4,
+          "text": "Warm Amber\n家、记忆或邀请。"
+        },
+        {
+          "index": 5,
+          "text": "Bleach Bypass\n战争、犯罪或没有怜悯的世界。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blockbuster Gloss"
+        },
+        {
+          "index": 1,
+          "alt": "Warm Amber"
+        },
+        {
+          "index": 2,
+          "alt": "Bleach Bypass"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《变形金刚》时期的好莱坞将互补分离用于影棚动作；《疯狂的麦克斯：狂暴之路》以火和橙色金属对青绿沙漠空气形成更强近亲。"
+        },
+        {
+          "index": 1,
+          "text": "借用色相关系，不复制卡车静帧。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是去色金属的 Bleach Bypass，或让脸变青的整体 Cool Blue；灰绿肤色或高光无橙色是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持暖肤色、青色阴影和天空，使互补分离但面孔可辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Teal and Orange 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将阴影与天空推向青绿，同时让肤色及暖光源保持橙暖的互补色调色。"
+        },
+        {
+          "index": 2,
+          "text": "Teal and Orange 与 Bleach Bypass 的区别"
+        },
+        {
+          "index": 3,
+          "text": "前者是保护暖肤色的色相分离；后者保留银、提高反差并使画面金属化、颗粒化和去饱和。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Teal and Orange？"
+        },
+        {
+          "index": 5,
+          "text": "暖肤色需对照冷空气以产生现代影棚冲击时；无情银色世界、整体琥珀之家或会使脸变青的调色不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Teal and Orange 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Teal-and-orange grade on [Subject], skin staying warm, shadows and skies pushed cyan, complementary split. 排除保银粗粝和全画面蓝色覆盖。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Teal and Orange 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Blockbuster Gloss"
+    },
+    {
+      "index": 2,
+      "alt": "Warm Amber"
+    },
+    {
+      "index": 3,
+      "alt": "Bleach Bypass"
+    },
+    {
+      "index": 5,
+      "alt": "Teal and Orange"
+    }
+  ]
+}

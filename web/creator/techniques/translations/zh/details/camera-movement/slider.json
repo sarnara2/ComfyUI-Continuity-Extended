@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/slider",
+  "sourceHtmlSha256": "c86bc3975455f3562480e811008b7ed0b3c5f0e48fa057e52d4857915feb93f6",
+  "description": "Slider Shot 使用紧凑滑轨作短而精确的直线移动，常为 60 至 120 厘米，无需完整轨道便可为采访或产品增加视差。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "完整轨道过多时，几厘米移动即可证明深度：前景麦克风相对脸部滑动，瓶子相对窗户改变位置。"
+        },
+        {
+          "index": 1,
+          "text": "移动刻意保持短小，不适合街区追逐或围绕产品的曲线路径。"
+        },
+        {
+          "index": 2,
+          "text": "轨道长达数米则更像 Dolly；路径为圆形则是 Orbit。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定并调平短滑轨，选择稳定速度；采用横移或微小推进，不要暗含变焦。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：short slider move, 60 to 120 centimeters of lateral travel, product or interview parallax, precise and small."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定镜头需要少量视差而完整轨道过多时使用，例如六秒采访中前景灯具相对脸部滑动。"
+        },
+        {
+          "index": 1,
+          "text": "不要用滑轨拍追逐。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Left 是房间或街道尺度的同类直线运动；360-Degree Orbit 是较长的曲线运动。"
+        },
+        {
+          "index": 1,
+          "text": "Push In 可使用滑轨，但它描述纵深方向的叙事推进；Slider 指紧凑直线工具，不是穿越建筑的路径。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Left\n巡视空间或陪伴行走者。"
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n让时间围绕人物或产品汇聚。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Left"
+        },
+        {
+          "index": 2,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "这种语法更多见于商业和采访：桌面产品、纪录片人物访谈和电影中的小型桌面运动；借鉴 60 至 120 厘米的视差，不必复制广告。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是完整 Dolly Left 或微小 Orbit；迹象是移动数米或路径弯曲。"
+        },
+        {
+          "index": 1,
+          "text": "明确短滑轨、直线、轻微视差和同一房间内的终点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Slider Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "使用紧凑滑轨进行短距离直线移动，通常约 120 厘米以内，为静态场景增加小幅视差。"
+        },
+        {
+          "index": 2,
+          "text": "Slider Shot 与 Dolly Left 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Left 可穿过房间或街道；Slider 是采访、产品等场景中的紧凑版本。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Slider Shot？"
+        },
+        {
+          "index": 5,
+          "text": "固定画面需要一点空间感而完整轨道过多时；不能替代长距离行走跟拍。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Slider Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 short slider, 60 to 120 centimeters, lateral, subtle parallax, 6 seconds，禁止 long dolly 和 circular orbit。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Slider Shot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Left"
+    },
+    {
+      "index": 5,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Slider Shot"
+    }
+  ]
+}

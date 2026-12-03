@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "color/filmic-faded",
+  "sourceHtmlSha256": "f5446abc952f3006dfe517788e604b747abb2d6757075fc138a731cfc8c98e9c",
+  "description": "フィルミック・フェードはプリントを模した色調整。黒を完全なゼロから持ち上げ、ハイライトを動画のように切らず滑らかに圧縮し、感光処理を思わせるコントラストにする。HDRの強さとは違い、必ずしも時代物の外観ではない。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映写機を通したような像になり、影には空気が残る。"
+        },
+        {
+          "index": 1,
+          "text": "明るい窓はデジタル的に白く切れず、クリームのように柔らかくなる。表示の階調が許容的なので恋愛や記憶に使われるが、色相は現代的にはっきり残せる。"
+        },
+        {
+          "index": 2,
+          "text": "濃く容赦のない黒が必要なBleach Bypassや硬いデジタルコントラストには向かない。色素の退色や時代の化学処理を全体の衣装にしたいならVintageだ。"
+        },
+        {
+          "index": 3,
+          "text": "Vintage Cine Glassは撮影レンズのこと。現代のレンズで撮り、プリント調だけを薄くすることもできる。Film Grainは加えられる質感で、フェードそのものではない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "階調曲線のトーを上げ、黒を0でなく低い灰色に置く。ショルダーを寝かせ、ハイライトを硬く切らず圧縮する。"
+        },
+        {
+          "index": 1,
+          "text": "お菓子のような色が物語の狙いでなければ彩度は控えめにする。プリント模倣LUTは出発点にとどめ、肌と黒を確認し、偶然ミルク状の茶色になっていないかを見る。"
+        },
+        {
+          "index": 2,
+          "text": "例：Filmic faded grade on [Subject], lifted blacks, rolled-off highlights, print-emulation, slightly expired romance."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夏の記憶や少し時代を感じる現在など、HDRでなくプリントの表示を感じさせたい場合に使う。黒をつぶすべき見た目には使わず、古いレンズの代用にも考えない。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vintageは色素の退色や時代感を含め、過去を化学的に表す広い処理。Vintage Cine Glassはレンズだ。"
+        },
+        {
+          "index": 1,
+          "text": "Film Grainは粒状感。Bleach Bypassはトーを上げるのでなく濃度を詰める。"
+        },
+        {
+          "index": 2,
+          "text": "Natural Gradeはプリント風にもそれ以外にもできる。自然さは色相の忠実さであり、トーやショルダーとは別だ。"
+        },
+        {
+          "index": 3,
+          "text": "Film Grain\nレンダーでなく現像を経た像に感じさせる。"
+        },
+        {
+          "index": 4,
+          "text": "Vintage Cine Glass\n解像度より記憶、時代感、美しさを選ぶ。"
+        },
+        {
+          "index": 5,
+          "text": "Teal and Orange\n現代的なスタジオ作品の強い印象。加減して使う。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Film Grain"
+        },
+        {
+          "index": 2,
+          "alt": "Vintage Cine Glass"
+        },
+        {
+          "index": 3,
+          "alt": "Teal and Orange"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Masterは黒に空気があるプリント風のコントラストを使う。Call Me by Your Nameは夏のハイライトを、動画の硬さで刺すのでなく滑らかに圧縮する。"
+        },
+        {
+          "index": 1,
+          "text": "桃の静止画をまねるのでなく、トーとショルダーの表現原理を参考にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "濃く硬いBleach Bypassや、乳白色がかった茶色のかぶりになりやすい。黒がつぶれる、またはショルダーの圧縮がなく霧がかっただけの画が目印だ。"
+        },
+        {
+          "index": 1,
+          "text": "トーを上げ、ハイライトを圧縮し、色相を残してプリントのようなコントラストにする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFilmic Fadedとは何ですか？"
+        },
+        {
+          "index": 1,
+          "text": "黒を持ち上げ、ハイライトを滑らかに圧縮するプリント模倣のグレーディングです。HDR動画より感光処理された表示に近いコントラストとなり、色相も残せます。"
+        },
+        {
+          "index": 2,
+          "text": "Filmic FadedとVintage Cine Glassの違い"
+        },
+        {
+          "index": 3,
+          "text": "Vintage Cine Glassはコーティング、渦状のぼけ、光学的なにじみといった撮影レンズの特性です。フィルミック・フェードはプリントのトーとショルダーを模す階調曲線です。現代の単焦点でもフェードでき、古いレンズでも黒を上げずに撮れます。"
+        },
+        {
+          "index": 4,
+          "text": "Filmic Fadedはいつ使いますか？"
+        },
+        {
+          "index": 5,
+          "text": "HDRでなくプリントの像に感じさせたいときに使います。黒を濃く詰める場合や、必要なのが粒状感や古いレンズだけなら別の技法を選びます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でFilmic Fadedをどう指示しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Filmic faded grade on [Subject], lifted blacks, rolled-off highlights, print-emulation, slightly expired romanceと書きます。ブリーチバイパスのつぶれた黒とHDR的な白飛びを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Filmic Fadedの例"
+    },
+    {
+      "index": 1,
+      "alt": "Film Grain"
+    },
+    {
+      "index": 3,
+      "alt": "Vintage Cine Glass"
+    },
+    {
+      "index": 4,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 5,
+      "alt": "Filmic Faded"
+    }
+  ]
+}

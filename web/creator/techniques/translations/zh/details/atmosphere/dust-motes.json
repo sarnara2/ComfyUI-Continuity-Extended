@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/dust-motes",
+  "sourceHtmlSha256": "498aff2404d65a726697a5b46a6eba8eb875a11ef182f3bd3eb98c0599a630d2",
+  "description": "Dust Motes 是悬浮在光束中的独立微粒，缓慢到能让静止空气中的时间可见；它们几乎可以数清，位于光束内而不是整个房间的雾幕。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "窗户在封闭客厅中切出楔形光束，微粒漂浮、上升、下降。"
+        },
+        {
+          "index": 1,
+          "text": "静止仍有生命；房间封闭，空气中有颗粒使时间可见。"
+        },
+        {
+          "index": 2,
+          "text": "适合不应空洞的安静，如教堂、卧室或晚阳谷仓；香烟烟带应选 Smoke，遮住远墙的浓雾应选 Fog。"
+        },
+        {
+          "index": 3,
+          "text": "燃烧颗粒应选 Sparks and Embers；整个房间乳白表示填得太满。"
+        },
+        {
+          "index": 4,
+          "text": "微尘需要暗环境与硬光束。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用窗、板条或聚焦 HMI 创建光束，让束外空气较暗；加入细颗粒，如真实灰尘或少量氛围介质。"
+        },
+        {
+          "index": 1,
+          "text": "从后方或侧方照光束，使微粒向镜头散射；缓慢运动来自对流而非风。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：dust motes hanging in a shaft of light around [Subject], slow particles, a room that has been closed, time made visible."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合停顿、祈祷或有记忆的房子；狂风或夜店洗光不适合。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机快速移动时微尘会变成条纹或噪点；只有需要逐一观察颗粒时才搭配 Slow Motion。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Volumetric Light 是光束；Dust Motes 是束内可数的居民；Smoke 是连续体积。"
+        },
+        {
+          "index": 1,
+          "text": "Sparks and Embers 灼热且短暂；Atmospheric Haze 让远平面变浅。"
+        },
+        {
+          "index": 2,
+          "text": "微尘缓慢、独立、局限于光束。"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light\n不仅拍主体，也要拍空气。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 1,
+          "alt": "Slow Motion"
+        },
+        {
+          "index": 3,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《神枪手之死》让窗光使空气充满颗粒，令室内具有时间感；《生命之树》将微粒悬在家庭和宇宙般的光束中。"
+        },
+        {
+          "index": 1,
+          "text": "使用光束加微粒，不要在平光房间上套灰尘调色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是填满 Smoke，或只有 Volumetric Light 没有微粒：房间乳白、没有光束或出现火花。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：硬光束、束外暗、缓慢可数的颗粒、逆光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dust Motes 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "光束中可见的独立灰尘颗粒，让静止空气呈现物质与时间，而不把整个房间变成雾。"
+        },
+        {
+          "index": 2,
+          "text": "Dust Motes 与 Volumetric Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light 是可见光束；Dust Motes 是其中微粒。光束可有平滑薄霾，也可有可数微粒；此效果强调后者。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Dust Motes？"
+        },
+        {
+          "index": 5,
+          "text": "静止仍应有生命时，如封闭房间、晚阳和教堂；不要填满整个空间，也不要用火花代替。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dust Motes 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "把微粒放进光束而非填满房间。例如：dust motes hanging in a shaft of light around [Subject], slow particles, a room that has been closed. 周围暗、逆光、无雾填充。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Dust Motes 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 2,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 4,
+      "alt": "Rain"
+    },
+    {
+      "index": 5,
+      "alt": "Dust Motes"
+    }
+  ]
+}

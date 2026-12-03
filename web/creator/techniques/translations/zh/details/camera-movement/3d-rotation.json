@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/3d-rotation",
+  "sourceHtmlSha256": "e48abbf6af94f0a3e1789e62276ff00562d5ef93c1c6046b8285553db7c36ac5",
+  "description": "3D Rotation 将主体视作虚拟空间转台上的雕塑，摄影机环绕展示各个侧面，背景可为摄影棚或虚空。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "展示各个侧面：检查、玩具或将人物当作商品；光线可均匀，人物像模型。"
+        },
+        {
+          "index": 1,
+          "text": "若希望呈现计算渲染质感可组合相关风格；追逐不适合转台。"
+        },
+        {
+          "index": 2,
+          "text": "街道中的 360 度行走属于 Orbit，真实房间的墙和群众产生视差；此处是产品空间。"
+        },
+        {
+          "index": 3,
+          "text": "微小弧线不够，应能感受到背面即将出现。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "虚拟摄影机沿圆形或球形样条运动，主体固定，常使用摄影棚或虚空背景；除非需要翻滚，否则只绕一个轴。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：3D rotation around [Subject], a turntable of space, the figure as a sculptural object in orbit."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合将人物或道具作为物体检查；追逐或必须保持真实房间关系的对话不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "360-Degree Orbit 穿过真实环境；Lazy Susan 常旋转实体物件而摄影机固定。"
+        },
+        {
+          "index": 1,
+          "text": "3D Rotation 是虚拟空间转台，采用雕塑语法，有时结合时间冻结。"
+        },
+        {
+          "index": 2,
+          "text": "360-Degree Orbit\n时间围绕人物或产品汇聚。"
+        },
+        {
+          "index": 3,
+          "text": "Lazy Susan\n从各面展示物件或服装。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 2,
+          "alt": "Lazy Susan"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "产品影片是原生应用；《黑客帝国》的冻结环绕是叙事近亲：身体成为计算空间中的雕塑。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是在街道作轻微弧线：房间仅稍微错动，始终看不到背面。"
+        },
+        {
+          "index": 1,
+          "text": "呈现完整转台感，将主体视为雕塑，使用摄影棚或虚空背景并展示背面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 3D Rotation 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将人物视作虚拟空间转台上的雕塑，通常在摄影棚或虚空中展示每一侧。"
+        },
+        {
+          "index": 2,
+          "text": "3D Rotation 与 Lazy Susan 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Lazy Susan 常旋转实体物件、摄影机不动；3D Rotation 是虚拟摄影机围绕模型运动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 3D Rotation？"
+        },
+        {
+          "index": 5,
+          "text": "需要像物件一样检查人物或道具时；追逐或真实房间对话不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 3D Rotation 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明虚拟转台与雕塑般的主体。例如：3D rotation around [Subject], a turntable of space, the figure as a sculptural object in orbit."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "3D Rotation 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 5,
+      "alt": "Lazy Susan"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "3D Rotation"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/double-dolly",
+  "sourceHtmlSha256": "ae3eb538d3fb421e75aae134b156c84cef36311ae92ab77b0d7095bd0a4d387d",
+  "description": "Double Dolly 让表演者和摄影机共乘一个移动平台，彼此位置固定，人物仿佛滑行而非正常行走。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将内心状态外化：命运、恐惧或超脱带着人物穿过走廊，世界滑过。"
+        },
+        {
+          "index": 1,
+          "text": "与稳定器行走不同，这里有意去除正常脚步；演员正常走路或只有摄影机向静止演员推进时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "人物和摄影机必须共同移动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "隐藏承载演员与摄影机的平台或其虚拟等价物，协调速度，让背景视差体现移动。"
+        },
+        {
+          "index": 1,
+          "text": "生成时保持脚部不迈步、身体直立、环境掠过。提示词：subject and camera share one rolling platform, figure gliding, feet skating."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合用空间移动表现内心状态，例如持武器人物脚不迈步地滑过走廊；普通边走边谈不适合。"
+        },
+        {
+          "index": 1,
+          "text": "不要当成装饰性 Walk and Talk。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly In 只移动摄影机；Steadicam 可跟随正常行走的人。"
+        },
+        {
+          "index": 1,
+          "text": "Double Dolly 固定人物与摄影机关系并去除步行；脚部循环迈步会破坏漂浮感。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly In\n摄影机靠近并改变空间。"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n穿过建筑的平滑连接运动。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly In"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《为所应为》是这一漂浮语法的代表；《马尔科姆·艾克斯》以风格化靠近进入刺杀段落。"
+        },
+        {
+          "index": 1,
+          "text": "《黑色党徒》结尾人物持武器滑行；《局内人》在人质似乎被杀后使用漂浮反应镜头。"
+        },
+        {
+          "index": 2,
+          "text": "脚不迈步而世界经过是关键。"
+        },
+        {
+          "index": 3,
+          "text": "《黑色党徒》（2018）\n结尾持武器滑过走廊。"
+        },
+        {
+          "index": 4,
+          "text": "《马尔科姆·艾克斯》（1992）\n风格化接近刺杀段落。"
+        },
+        {
+          "index": 5,
+          "text": "《局内人》（2006）\n弗雷泽对人质似乎被杀的漂浮式反应。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "BlacKkKlansman 2018"
+        },
+        {
+          "index": 1,
+          "alt": "Malcolm X 1992"
+        },
+        {
+          "index": 2,
+          "alt": "Inside Man 2006"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是稳定器行走或单独 Dolly In：出现正常步态，或静止演员在画面中变大。"
+        },
+        {
+          "index": 1,
+          "text": "共用平台、脚不迈步、环境掠过、身体直立。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Double Dolly 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "演员和摄影机共乘移动平台，人物滑行而世界移动，画面中人物尺寸异常稳定。"
+        },
+        {
+          "index": 2,
+          "text": "Double Dolly 与 Steadicam 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam 跟随行走者；Double Dolly 同时承载双方并去除步行感。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Double Dolly？"
+        },
+        {
+          "index": 5,
+          "text": "希望心理状态仿佛带动身体穿越空间时；普通走廊对话不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Double Dolly 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 subject and camera on the same dolly, figure gliding, feet still, environment passing，禁止正常行走。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Double Dolly 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly In"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "BlacKkKlansman 2018"
+    },
+    {
+      "index": 10,
+      "alt": "Malcolm X 1992"
+    },
+    {
+      "index": 11,
+      "alt": "Inside Man 2006"
+    },
+    {
+      "index": 12,
+      "alt": "Double Dolly"
+    }
+  ]
+}

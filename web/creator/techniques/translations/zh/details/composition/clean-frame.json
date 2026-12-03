@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/clean-frame",
+  "sourceHtmlSha256": "d72a8175e120eccf27d59afa63774ceb0d5124aea992cd3add5b464093187e60",
+  "description": "Clean Frame 保持画面边缘没有无意闯入的物体，通过整洁而非虚化形成孤立感；即使在真实街道也能获得影棚海报般的清晰构图。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "没有多余内容；留下的人或物拥有画面空间。"
+        },
+        {
+          "index": 1,
+          "text": "夜间司机、无缝背景上的瓶子或清空大厅中的舞者：边缘不与主体争夺注意力。不适合偷看视角或拥挤纪录片。"
+        },
+        {
+          "index": 2,
+          "text": "如果故事中没有人为检查整理，过度整洁可能不真实；整洁不等于空旷。"
+        },
+        {
+          "index": 3,
+          "text": "布景丰富也可以整洁，只要灯、植物或肩膀没有碰到画面四边。Negative Space 强调更多空白。"
+        },
+        {
+          "index": 4,
+          "text": "整洁意味着更严格的控制。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "清理近景，在监视器上检查四边。"
+        },
+        {
+          "index": 1,
+          "text": "使用遮光与美术布置，不只依赖长焦。长焦有助排除物体，但广角下整个房间仍保持边缘整洁更能体现构图控制。"
+        },
+        {
+          "index": 2,
+          "text": "需要清晰空墙时可缩小光圈。提示词：Clean frame of [Subject], edges empty, no accidental objects, studio-poster clarity, isolation by tidiness."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合产品、仪式、海报肖像或生活在控制中的角色；不要清理本应像偷看到的视角。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frame 让物体占据边缘，是相反原则。"
+        },
+        {
+          "index": 1,
+          "text": "Negative Space 把空白作为视觉体量；Clean Frame 即使布景丰富，只要边缘整洁也成立。Centered Composition 常需要干净边缘。"
+        },
+        {
+          "index": 2,
+          "text": "Void 删除世界；Clean Frame 仍保留经过控制的世界。"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space\n孤独需要空间。"
+        },
+        {
+          "index": 4,
+          "text": "Centered Composition\n控制、仪式、喜剧或命运。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n动态平衡的基准，可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 2,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《亡命驾驶》以海报般的纪律孤立夜间人物和汽车，控制边缘、减少意外；产品影像清空桌面，让物体像纪念碑。"
+        },
+        {
+          "index": 1,
+          "text": "重点是控制，任何破坏控制的痕迹都应有意为之。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是杂乱街道假装海报，或关灯后得到 Void：边缘有多余肩膀、角落植物，或黑场没有地点感。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：清理边缘；如果确实需要被占据的边缘，应选择 Dirty Frame。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Clean Frame 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "边缘没有意外物体，每一处都经过选择；整洁带来孤立感，摄影机获得完整视野而非偷窥孔。"
+        },
+        {
+          "index": 2,
+          "text": "Clean Frame 与 Negative Space 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space 是参与叙事的大面积空白；Clean Frame 关注边缘无意外。精心设计的拥挤室内也可有整洁边缘，巨大天空中的小人也可被杂乱边缘包围。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Clean Frame？"
+        },
+        {
+          "index": 5,
+          "text": "适合控制、产品、仪式和海报式孤立；不要整理本应像偷看或纪录片拥挤的视角。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Clean Frame 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "禁止遮挡物。例如：Clean frame of [Subject], edges empty, no accidental objects, studio-poster clarity, isolation by tidiness. 明确禁止边缘前景物及角落植物。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Clean Frame 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 3,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Clean Frame"
+    }
+  ]
+}

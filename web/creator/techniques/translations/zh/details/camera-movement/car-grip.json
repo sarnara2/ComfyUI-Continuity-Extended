@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/car-grip",
+  "sourceHtmlSha256": "a9f480256849739ab67904556f650355669305ba6d77c4218589049a25f63493",
+  "description": "Car Grip 将摄影机固定在引擎盖、车门或保险杠，让车身占据近景，路面在下方滑过。镜头与车辆刚性相连，金属和道路形成稳定关系。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将摄影机固定在车辆上。适合产品展示、追车段落或以汽车为主角；镜头始终贴着同一辆车，可以有镜头污渍。"
+        },
+        {
+          "index": 1,
+          "text": "从另一辆车跟拍而看不见本车车身，不属于 Car Grip。Buckle Up 在车内；Car Grip 强调车外金属。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用吸盘或刚性支架固定在引擎盖、车门、保险杠或轮拱，使用广角。"
+        },
+        {
+          "index": 1,
+          "text": "让部分车身入镜，车轮或路面移动。提示词：Car-grip mount on [Subject]'s vehicle, hood or door as the rig, chrome and asphalt in one plane."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合车辆作为主角，或追车需要车身固定镜头；不适合车内对话。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Buckle Up 位于车内；Locked-On 是更广义的主体固定视角。"
+        },
+        {
+          "index": 1,
+          "text": "Low Angle 是可静止的低机位；Car Grip 因车身位置而低，车辆移动时路面也会滑过。"
+        },
+        {
+          "index": 2,
+          "text": "Buckle Up\n汽车就是三脚架。"
+        },
+        {
+          "index": 3,
+          "text": "Locked-On\n在移动世界中让一个对象保持稳定。"
+        },
+        {
+          "index": 4,
+          "text": "Low Angle\n表现力量、纪念碑感或威慑。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Buckle Up"
+        },
+        {
+          "index": 2,
+          "alt": "Locked-On"
+        },
+        {
+          "index": 4,
+          "alt": "Low Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《浪人》和《极盗车神》使用引擎盖和车门固定镜头，让车身保持近景而道路移动；重点是车身与路面的刚性关系。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是从另一辆车跟拍且画面中没有本车车身：只看到干净的汽车四分之三侧面，镜头像漂浮着。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：固定在这辆车上，让金属保持近景，道路滑过。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Car Grip 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "固定在车身上的摄影机；引擎盖、车门或保险杠保持近景，路面在下方滑过。"
+        },
+        {
+          "index": 2,
+          "text": "Car Grip 与 Buckle Up 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Buckle Up 在车厢内拍人；Car Grip 在车外固定于车身，同时表现金属和道路。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Car Grip？"
+        },
+        {
+          "index": 5,
+          "text": "当车辆是主体或追车需要车身固定镜头时使用，不适合车内对话。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Car Grip 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明固定于引擎盖或车门，并让车身入镜。例如：Car-grip mount on [Subject]'s vehicle, hood or door as the rig, chrome and asphalt in one plane."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Car Grip 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Buckle Up"
+    },
+    {
+      "index": 5,
+      "alt": "Locked-On"
+    },
+    {
+      "index": 7,
+      "alt": "Low Angle"
+    },
+    {
+      "index": 9,
+      "alt": "Car Grip"
+    }
+  ]
+}

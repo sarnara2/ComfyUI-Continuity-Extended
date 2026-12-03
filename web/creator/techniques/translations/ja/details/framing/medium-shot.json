@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/medium-shot",
+  "sourceHtmlSha256": "0f42734106b7ca511718445455abcccc6b68d64114cfd4fe1d42f5f79d70b3b4",
+  "description": "Medium Shotは人物をおよそ腰から上で捉え、顔と身振りを同じ画面に収める基本的なショットサイズです。ウエストショットとも呼ばれます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人は手でも話すため、多くの場面がこのサイズで成立します。グラス、電話、たばこ、机に叩きつけるノートなどが腰と顔の間に収まります。"
+        },
+        {
+          "index": 1,
+          "text": "座席、窓、扉など場所の情報を少し残しつつ、場所自体を主役にはしません。歩行、頭から足までの衣装、顔だけが重要な場面には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "常にこの大きさだけを使うと、人物の配置が頭と腰だけのラジオ劇のようになります。腰の画角に重要な情報が入らなくなったらサイズを変えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面の下端を腰かベルトに合わせ、自然に下ろした手が入るようにします。"
+        },
+        {
+          "index": 1,
+          "text": "会話する距離で40〜50mm程度を使うと自然な遠近感になります。50mmは目安であり絶対ではありません。高さは胸から目線程度が一般的です。"
+        },
+        {
+          "index": 2,
+          "text": "部屋全体の地図ではなく、セットの一部が読めるようにします。プロンプト例：[Subject]を腰から上のMedium Shot、身振りと顔を均衡させる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "会話、座席での対話、スーツケースの取っ手を持って待つ人物など、基本的な撮影に使います。腰より下のホルスター、足、より近い画が必要な微表情には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Medium Close-Upは胸から上で腰を含みません。Cowboy Shotは太ももの中央まで入れ、ホルスター付近の手を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Medium Shotは腰から上です。Close-Upでは身振りより顔が主役になります。"
+        },
+        {
+          "index": 2,
+          "text": "Cowboy Shot\n全身を見せずに手、武器、姿勢を示します。"
+        },
+        {
+          "index": 3,
+          "text": "Medium Close-Up\n身体表現を失わず会話を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cowboy Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Medium Close-Up"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ヒズ・ガール・フライデー』は会話と身振りをこの範囲に収め、重なる台詞の中でもたばこ、電話、机を見せます。『ロスト・イン・トランスレーション』はホテルやバーで腰から上の距離を使い、人物を肖像や全景にせず共存させます。"
+        },
+        {
+          "index": 1,
+          "text": "手を使った会話の表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは太ももや膝が入るCowboy Shot、またはベルトが見えないMedium Close-Upです。"
+        },
+        {
+          "index": 1,
+          "text": "腰で切るようにします。会話の画をすべてMedium Shotと呼ばず、胸から上かどうかも確認します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるMedium Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "通常は腰から上を映し、顔と身振りを同じ画面に収めるショットサイズです。会話場面などで広く使われます。"
+        },
+        {
+          "index": 2,
+          "text": "Medium ShotとCowboy Shotの違い"
+        },
+        {
+          "index": 3,
+          "text": "Cowboy Shotは太ももの中央や膝から上を映し、下ろした手やホルスターを残します。Medium Shotは腰で切るため、ベルトより下は入りません。"
+        },
+        {
+          "index": 4,
+          "text": "Medium Shotはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "机、電話、グラス、メモなど、会話と手の動きが重要なときです。足、ホルスター、全身の衣装、胴体を含まない顔の接写には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でMedium Shotを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]を腰から上のMedium Shot、会話距離、50mm、と指定し、手を画面に残します。Cowboy、全身、胸から上とは指定しません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Medium Shotの例"
+    },
+    {
+      "index": 1,
+      "alt": "Cowboy Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Medium Close-Up"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Medium Shot（MS）"
+    }
+  ]
+}

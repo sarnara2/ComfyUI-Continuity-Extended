@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/superstar",
+  "sourceHtmlSha256": "7ee2709a2732bc5637fc8119d3b8ab82a07f489b690b06b59ca267c2914b8742",
+  "description": "Superstar 用美容主光、眼神光、暗示的闪光墙或人群，以及富贵感服装，表现已被公众注视的明星。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合登场、舞台或靠被看见取胜的人物；保持视线稳定。"
+        },
+        {
+          "index": 1,
+          "text": "除非名声正在崩塌，否则不要弄脏画面；魅力来自布光而非事后调色。"
+        },
+        {
+          "index": 2,
+          "text": "地下室间谍或被偷偷拍摄的人不适合。"
+        },
+        {
+          "index": 3,
+          "text": "人行道抢拍眩光属于 2000s Paparazzi；如果场景中没有人会停下来观看，就缺少明星的社会事实。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "眼平 85mm 或 50mm 固定机位，大面积美容主光、眼神光、少量柔化，可加轮廓光。"
+        },
+        {
+          "index": 1,
+          "text": "高光暗示闪光墙或人群，不添加可读文字；服装应显得昂贵。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Superstar treatment of [Subject], paparazzi bloom, flash wall, a face built for covers."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合红毯、舞台静帧或观众已付费观看的人物；被追逐的人行道和地下室间谍不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Glam 是照明语言；Superstar 增加被社会注视的事实。"
+        },
+        {
+          "index": 1,
+          "text": "2000s Paparazzi 是未经允许的粗粝闪光；Magazine 是包括刊头空间的页面布局。"
+        },
+        {
+          "index": 2,
+          "text": "Glam\n突出脸部。"
+        },
+        {
+          "index": 3,
+          "text": "2000s Paparazzi\n名声化为频闪。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古老与宿命感。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Glam"
+        },
+        {
+          "index": 1,
+          "alt": "2000s Paparazzi"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《一个明星的诞生》以公众氛围照亮名声；《追梦女郎》用舞台主光表现命运。"
+        },
+        {
+          "index": 1,
+          "text": "像公众已经付费观看那样照明，不必复制海报。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "柔和美容光却没有明星神话，或滑向狗仔人行道眩光；迹象是没人会停下看的脸或被偷偷拍到的红眼。"
+        },
+        {
+          "index": 1,
+          "text": "使用眼神光、暗示闪光墙、稳定视线及经允许的照明。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Superstar 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "美容主光、眼神光、暗示的闪光墙及被公众注视的面孔构成的名声外观。"
+        },
+        {
+          "index": 2,
+          "text": "Superstar 与 2000s Paparazzi 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Superstar 是经允许的封面照明；Paparazzi 是便携机顶闪光下尚未准备好的脸。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Superstar？"
+        },
+        {
+          "index": 5,
+          "text": "登场、舞台或靠被看见取胜的人物；间谍、地下室和被追逐的人行道不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Superstar 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定 85mm、美容主光与眼神光，再写 Superstar treatment of [Subject], paparazzi bloom, flash wall, a face built for covers；保持视线，不弄脏画面。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Superstar 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Glam"
+    },
+    {
+      "index": 4,
+      "alt": "2000s Paparazzi"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Superstar"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/top-light",
+  "sourceHtmlSha256": "b7a609990e371e6b75253c3b8bb4381d024c1b4f061cb052106ddb057e60f8e0",
+  "description": "Top Lightは被写体の真上から照らし、額、鼻筋、肩に光を当て、目のくぼみと顎の下を影にする照明です。天井、設備、上方の実用光を使い、正面の美顔照明とは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "椅子の権力者や罪悪感を、頭の上に光のふたがあるように見せます。犯罪者のボス、尋問、夜の屋外では上からの光で目を奥に沈めます。"
+        },
+        {
+          "index": 1,
+          "text": "人物は人間であり、瞳を発光させません。華やかな美顔には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "光源を頭の前に移せばButterfly Lightingになります。キャッチライトが必要なら、上方光を正面まで下げる代わりに小さなEye Lightを加えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ランプや天井の実用光を真上に置き、正面から鼻を照らさないよう遮光します。裸電球の硬い光や、食堂のシェード付きペンダントの少し柔らかい光を使えます。"
+        },
+        {
+          "index": 1,
+          "text": "タングステンや冷たい工業的な色を使います。別の目の光を加えない限り、露出は目のくぼみではなく額に合わせます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]の真上にランプ、額と肩に光、目のくぼみは影、人間の目、瞳からの発光なし。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "椅子の権力者、食堂のペンダント、ガレージの電球の下で罪悪感を持つ顔に使います。美顔照明には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Underlightingは下からの反対方向です。Butterfly Lightingは高い位置ですが顔の前方にあります。"
+        },
+        {
+          "index": 1,
+          "text": "Low-Key LightingはTop Lightを使うことの多い明暗比です。Hair Lightは上後方から髪を照らし、額を照らす真上の主光ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Cameoは上からの光だまりを使うこともありますが、人物を暗闇から分離する役割です。"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n謎、犯罪、道徳的な暗さを表します。"
+        },
+        {
+          "index": 4,
+          "text": "Underlighting\n火、床の画面、怪物などを下から照らします。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Underlighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ゴッドファーザー』はオフィスで額と手を照らし、目を深い影に置く有名な例です。『THE BATMAN－ザ・バットマン－』は上方の雨や実用光によって顔を光のふたの下に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "目のくぼみを意図的に暗く保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはButterflyや発光する目です。目が開いたまま鼻の下に蝶形の影がある、または瞳がLEDのように光ることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "光源を真上に移し、目を暗い人間の表面として保ち、必要なら小さな反射だけを加えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるTop Lightとは？"
+        },
+        {
+          "index": 1,
+          "text": "真上から額や肩を照らし、目のくぼみを影にする光です。髪の縁光ではなく下向きの主光です。"
+        },
+        {
+          "index": 2,
+          "text": "Top LightとButterfly Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Butterflyは高い前方から当て、両目を開き鼻の下に小さな影を作ります。Top Lightは真上に近く、目のくぼみを暗くします。"
+        },
+        {
+          "index": 4,
+          "text": "Top Lightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "権力、罪悪感、テーブル上のペンダント、椅子のボスを見せるときです。華やかな美顔には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でTop Lightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "真上にランプ、額と肩に光、目のくぼみは影、人間の目、瞳からの発光なし、と指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Top Lightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Underlighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Top Light"
+    }
+  ]
+}

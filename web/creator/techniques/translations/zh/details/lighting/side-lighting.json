@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/side-lighting",
+  "sourceHtmlSha256": "b0b153e9872c689b5a2c9ebe44c6f2a2a14b2cffdc1064515d96c5e7ab8a0121",
+  "description": "Side Lighting 主要从主体一侧、约与摄影机轴线成 90 度照明，强调形状和纹理；形体一侧趋向亮，另一侧趋向暗。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "面孔或风景成为雕塑；掠射光让汗水、木纹与颧骨显现。"
+        },
+        {
+          "index": 1,
+          "text": "动作片和犯罪片借此让身体呈现平面，肖像用它让人物像被雕刻；需要证件照式开放英雄或美颜包裹光时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "侧光照亮房间不自动等于 Split Lighting；Split 是几乎没有包裹的面部中线切割。"
+        },
+        {
+          "index": 3,
+          "text": "侧光也可掠过肩膀、马或墙。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光放在约 90 度，高度符合故事，如脸部眼高、地面纹理用低位掠射太阳。常用硬光显示纹理；侧墙大窗也可产生柔侧光。"
+        },
+        {
+          "index": 1,
+          "text": "颜色随光源；需要更纯粹的 Split 时用遮光板控制包裹。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Pure side light at 90 degrees on [Subject], half the face brilliant, half gone, texture and duality."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合像雕塑般雕刻面孔或身体、掠射沙漠、汗水明亮的打斗；需要两人都开放可见的双人镜头不应默认使用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Split Lighting 是该方向用于面部的硬边版本；Cross Lighting 使用两个相对的侧主光。"
+        },
+        {
+          "index": 1,
+          "text": "Kicker 是后侧强调光而非主光；Short 和 Broad 取决于头部相对摄影机的转向，而非单纯 90 度。"
+        },
+        {
+          "index": 2,
+          "text": "Split Lighting\n让双重性变得具体。"
+        },
+        {
+          "index": 3,
+          "text": "Cross Lighting\n舞台、汗水或两个道德光源。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Split Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Cross Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《现代启示录》在黑暗中用硬侧光掠过面孔；《边境杀手》用掠射太阳和侧主光表现风景与面孔的纹理。"
+        },
+        {
+          "index": 1,
+          "text": "重点是 90 度掠射，而非情绪词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是过于正面的 Rembrandt，或有第二主光的 Cross Lighting：出现脸颊三角或两侧轮廓光。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：一个主光放在 90 度，关闭对侧灯。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Side Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "约 90 度方向的光强调形状与纹理；主体一侧明亮，另一侧渐暗。"
+        },
+        {
+          "index": 2,
+          "text": "Side Lighting 与 Split Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Side Lighting 是可用于脸、身体和房间的方向；Split Lighting 是面部垂直硬切且几乎无包裹的图案。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Side Lighting？"
+        },
+        {
+          "index": 5,
+          "text": "需要雕刻纹理和双重性时使用；公众对话需双眼开放受光时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Side Lighting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "单个主光放在 90 度，指定形体一半明亮、一半变暗，并说明硬或柔；远侧不要第二主光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Side Lighting 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Split Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Cross Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Side Lighting"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/one-er",
+  "sourceHtmlSha256": "33f375eaa2ee91d8fe452fbcaadcd77d6d4c7ed3e6dca62322bf1445107b7d69",
+  "description": "場面が見えるカットなしの一つのショットとして進むように設計された表現です。実際の一回の撮影でも、継ぎ目を隠した連結でも成立します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "舞台裏、塹壕、アパートからの脱出など、空間と動きが一息に続く必要がある場合に使います。継ぎ目を使うなら観客に見せません。"
+        },
+        {
+          "index": 1,
+          "text": "カメラと人物の配置が一つの仕組みになります。"
+        },
+        {
+          "index": 2,
+          "text": "倫理的に実際の連続撮影を主張する場合や、通常の全体撮影で十分な静かな会話には不向きです。実際のLong Takeは継ぎ目を使いません。"
+        },
+        {
+          "index": 3,
+          "text": "Onerは使える場合があります。三つの角度を滑らかに編集しただけではOnerではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実行可能な経路を振り付け、一回で撮れない場合に継ぎ目を隠す場所を決めます。Steadicam、クレーン、手持ちのいずれも使えます。"
+        },
+        {
+          "index": 1,
+          "text": "継ぎ目の前後で照明と視線を合わせます。プロンプト: Apparent oner of [Subject], a whole scene as one take, hidden cuts allowed only if invisible."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "舞台裏や塹壕を通る一続きの体験に。通常の撮影で十分な静かな会話には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Long Takeは実際の連続時間、Onerは一続きの体験を重視し隠れた継ぎ目を使えます。"
+        },
+        {
+          "index": 1,
+          "text": "Steadicamは支持方法、Invisible Cutは継ぎ目です。"
+        },
+        {
+          "index": 2,
+          "text": "Tracking ShotやFollow ShotはOner内で使えますが、すべての追跡がOnerではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Long Take\n観客を部屋に留める。"
+        },
+        {
+          "index": 4,
+          "text": "Steadicam\n建築の中を安定してつなぐ。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Long Take"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Birdmanは舞台裏の混乱を隠れた継ぎ目で一続きにし、1917は塹壕と野原をつなぎます。"
+        },
+        {
+          "index": 1,
+          "text": "Extractionはアパートと車の動作を一続きに設計します。実際の長編一回撮影であるRussian Arkと区別します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通の複数角度の撮影や、隠れたカットを実際のLong Takeと主張することとは異なります。呼吸の変化、人物位置の飛び、合わないパンが兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "一つの見える経路、継ぎ目を越える動きの一致、継ぎ目を見せる挿入なしを保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のOnerとは？"
+        },
+        {
+          "index": 1,
+          "text": "実際の一回の撮影か隠れた継ぎ目の連結かにかかわらず、見える編集なしの一つのショットに見せる設計です。"
+        },
+        {
+          "index": 2,
+          "text": "Long Takeとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Long Takeは実際の連続した記録時間、Onerは継ぎ目が見えない一続きの体験を重視します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "つながる場所と動作を一息で進み、通常の編集で勢いが失われる場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "被写体を追う一続きのOner、見えるカットなし、具体的な経路を指定します。隠れた継ぎ目は見えない場合のみ許します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ワンカット風の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Long Take"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Oner"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/tracking",
+  "sourceHtmlSha256": "7169e07faa7bbe0a84e51484c2f76db7bb9bc3a355a3822a76ed434a8bdca087",
+  "description": "Tracking Shotは動く被写体と一緒に横、前、後ろへ移動し、通常は平行な経路で速度を合わせます。人物の距離、高さ、大きさを保ち、前景、中景、背景が視差で流れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "歩く人に伴走します。人物の絵葉書ではなく、その経路で過ごす時間です。"
+        },
+        {
+          "index": 1,
+          "text": "横からの追跡は原因、距離、疲労を見せるため、廊下の戦いや長い歩行に使われます。座った告白や、固定三脚の望遠レンズでパンするだけの場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "前景が流れなければ追跡していません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ドリー、Steadicam、ジンバル、車両を動作と平行な経路に置き、速度を合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "物語の力関係が変わらない限り距離と肩の高さを一定にし、一方向へ進みます。"
+        },
+        {
+          "index": 2,
+          "text": "平行経路で速度を合わせる横向きのTracking Shot、肩の高さ、三層の視差を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "歩行、走行、戦いを空間内で連続して見せる場合に。例えば横から見る廊下の戦いで打撃と同じように疲労を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "静止した尋問には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Follow Shotは後頭部を前景にして後ろから追い、Walk and Talkは追跡を会話の描写に使います。"
+        },
+        {
+          "index": 1,
+          "text": "Steadicamは追跡を行う支持方法。Dolly Leftは静止した列も追えますが、Trackingの役割は被写体に合わせた移動です。"
+        },
+        {
+          "index": 2,
+          "text": "固定した望遠パンと混同しません。"
+        },
+        {
+          "index": 3,
+          "text": "Follow Shot\n追跡、つきまとい、人物とともに部屋へ入ります。"
+        },
+        {
+          "index": 4,
+          "text": "Steadicam\n建築の中をつなぐ長い移動。"
+        },
+        {
+          "index": 5,
+          "text": "Walk and Talk\n情報と位置関係が一緒に動きます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Follow Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Walk and Talk"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『黒い罠』は長い移動の文章で始まり、『トゥモロー・ワールド』や『1917 命をかけた伝令』は人物が動く間も空間を連続させます。"
+        },
+        {
+          "index": 1,
+          "text": "『オールド・ボーイ』のハンマーの戦いは狭い廊下を主に横から追い、『大人は判ってくれない』はアントワーヌの海への走りで終わります。"
+        },
+        {
+          "index": 2,
+          "text": "速度を合わせる文法であり、スタントをコピーしません。"
+        },
+        {
+          "index": 3,
+          "text": "Oldboy 2003\n狭い廊下のハンマーの戦い。"
+        },
+        {
+          "index": 4,
+          "text": "Oldboy 2003\n廊下の戦いを主に横から見ます。"
+        },
+        {
+          "index": 5,
+          "text": "The 400 Blows 1959\n終盤のアントワーヌの海への走り。"
+        },
+        {
+          "index": 6,
+          "text": "Elephant 2003\n学校の廊下で生徒の後ろを長く歩きます。"
+        },
+        {
+          "index": 7,
+          "text": "The Wrestler 2008\nランディの舞台裏と業務用廊下の歩行。"
+        },
+        {
+          "index": 8,
+          "text": "Contact 1997\n幼いエリーの階段の走りに先行して後退し、鏡を見せます。"
+        },
+        {
+          "index": 9,
+          "text": "The Shining 1980\n移動しながらの会話とホテルの探索。"
+        },
+        {
+          "index": 10,
+          "text": "Goodfellas 1990\nヘンリーがカレンを搬入口、厨房、クラブを通って席へ案内します。"
+        },
+        {
+          "index": 11,
+          "text": "Boogie Nights 1997\n冒頭でクラブに入り社会的な世界を紹介します。"
+        },
+        {
+          "index": 12,
+          "text": "The Shining 1980\nダニーがホテルの廊下を三輪車で進みます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Oldboy 2003"
+        },
+        {
+          "index": 1,
+          "alt": "Oldboy 2003"
+        },
+        {
+          "index": 2,
+          "alt": "The 400 Blows 1959"
+        },
+        {
+          "index": 3,
+          "alt": "Elephant 2003"
+        },
+        {
+          "index": 4,
+          "alt": "The Wrestler 2008"
+        },
+        {
+          "index": 5,
+          "alt": "Contact 1997"
+        },
+        {
+          "index": 6,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 7,
+          "alt": "Goodfellas 1990"
+        },
+        {
+          "index": 8,
+          "alt": "Boogie Nights 1997"
+        },
+        {
+          "index": 9,
+          "alt": "The Shining 1980"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定したPan Leftや大きさだけを変えるSlow Zoom Inとの混同。前景が流れないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "移動する支持台、同じ速度、通過する近くの物を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTracking Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体とともに移動し、通常は速度と距離を合わせ、世界が視差で流れるカメラの動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Tracking ShotとFollow Shotの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Followは通常後ろから後頭部を前景にします。Trackingはより広い役割で、横に並び動作を側面から見せることも多いです。"
+        },
+        {
+          "index": 4,
+          "text": "Tracking Shotを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "歩行、走行、戦いを空間の中で連続させる場合に。ゆっくりした接近だけが必要な座った場面には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "カメラが [Subject] の横を同じ速度、一定距離、肩の高さで進み、前景に視差を生むよう指定。一方向にし、三脚パンは避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "トラッキングの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Follow Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Walk and Talk"
+    },
+    {
+      "index": 9,
+      "alt": "Oldboy 2003"
+    },
+    {
+      "index": 10,
+      "alt": "Oldboy 2003"
+    },
+    {
+      "index": 11,
+      "alt": "The 400 Blows 1959"
+    },
+    {
+      "index": 12,
+      "alt": "Elephant 2003"
+    },
+    {
+      "index": 13,
+      "alt": "The Wrestler 2008"
+    },
+    {
+      "index": 14,
+      "alt": "Contact 1997"
+    },
+    {
+      "index": 15,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 16,
+      "alt": "Goodfellas 1990"
+    },
+    {
+      "index": 17,
+      "alt": "Boogie Nights 1997"
+    },
+    {
+      "index": 18,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 19,
+      "alt": "トラッキング"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/southern-gothic",
+  "sourceHtmlSha256": "9712e8a867a6068eb0a39ec40da3482b0d9cc00f295689b61ada23967947bae7",
+  "description": "Southern Gothic 以美国南方潮湿为视觉条件：病态的午后金光、苔藓斑驳光、门廊钨丝灯和薄霾包住热气；威胁来自家族、历史和腐朽。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "美正在腐烂，房屋剥落。"
+        },
+        {
+          "index": 1,
+          "text": "汗水留在皮肤上，苔藓下的太阳形成移动遮片。"
+        },
+        {
+          "index": 2,
+          "text": "色板是金绿和烟草色而非青色霓虹；门廊、教堂、河流和漫长饭桌的调度缓慢。"
+        },
+        {
+          "index": 3,
+          "text": "城市夜间犯罪或宇宙尺度不适合；Film Noir 是潮湿城市。"
+        },
+        {
+          "index": 4,
+          "text": "Cosmic Horror 让人在异常几何前无关紧要；Southern Gothic 让亲族、讲坛和沼泽过于接近。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "低角度晚阳穿过树或苔藓形成移动光斑，加入薄霾或真实湿气使黑位乳白。"
+        },
+        {
+          "index": 1,
+          "text": "门廊灯和室内实用灯偏暖、略脏；用 35mm 或 50mm 球面镜头，房屋对天空可用 24mm。"
+        },
+        {
+          "index": 2,
+          "text": "避免干净轮廓光，让剥落油漆出现在高光中。"
+        },
+        {
+          "index": 3,
+          "text": "提示潮湿腐朽、苔藓和病态午后金光，将腐烂的美落实在布景中而非口号。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "热、家庭和腐朽必须在空气中可见时使用；冷石维多利亚城堡的普通哥特雾或没有湿气的南方 Noir 不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Southern Gothic 是潮湿金绿腐朽；Dappled Light 只负责苔藓遮片。"
+        },
+        {
+          "index": 1,
+          "text": "Atmospheric Haze 只负责空气；Cosmic Horror 强调尺度和异常几何。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noir 是城市夜间银色；英国哥特通常是寒冷灰石。"
+        },
+        {
+          "index": 3,
+          "text": "保持热感。"
+        },
+        {
+          "index": 4,
+          "text": "Dappled Light\n以自然或百叶窗作遮片。"
+        },
+        {
+          "index": 5,
+          "text": "Atmospheric Haze\n展示公里而非仅仅米。"
+        },
+        {
+          "index": 6,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dappled Light"
+        },
+        {
+          "index": 1,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《猎人之夜》以河流、月光和硬影构成南方寓言；《南方野兽少女》展现潮湿日光与社区。"
+        },
+        {
+          "index": 1,
+          "text": "《真探》第一季使用病态金色、工业海岸和家族腐败；学习语言而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是湿银色城市 Noir 或寒冷城堡；没有湿气、苔藓纹理而有青色夜景是信号。"
+        },
+        {
+          "index": 1,
+          "text": "加入病态晚阳、薄霾、剥落表面及缓慢门廊调度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Southern Gothic 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "让美国南方热、腐朽和幽灵般社会历史可见：病态金光、苔藓光斑、湿气、门廊灯及缓慢家庭调度。"
+        },
+        {
+          "index": 2,
+          "text": "Southern Gothic 与 Cosmic Horror 的区别"
+        },
+        {
+          "index": 3,
+          "text": "前者让家族、门廊、讲坛和沼泽过近；后者以错误尺度和几何缩小人类。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Southern Gothic？"
+        },
+        {
+          "index": 5,
+          "text": "热、家庭和门廊下的秘密必须可见时；城市 Noir、未来雨夜或无湿气的冷石哥特不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Southern Gothic 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Southern gothic air around [Subject], humid decay, moss, late-afternoon gold gone sickly, porch tungsten, peeling paint. 指定房屋和热，不要湿城市或宇宙虚空。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Southern Gothic 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Dappled Light"
+    },
+    {
+      "index": 2,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Southern Gothic"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/dutch-roll",
+  "sourceHtmlSha256": "fe3211b513cb85d117139518880384f4c28b84dfa6a908c29f4e41cb576c566c",
+  "description": "Dutch Roll 随时间绕镜头轴旋转摄影机，使水平地平线变成倾斜构图；不安是一个动态过程。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观众看着世界倾斜，地位、重力和建筑的稳定关系随时间改变，而非一开始就是静态倾斜。"
+        },
+        {
+          "index": 1,
+          "text": "可停在 Dutch Angle，但技法是到达它的滚转；地面本已倾斜，或需要持续旋转到上下完全消失时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "缓慢滚至倾斜不等于旋转走廊。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "通常从固定节点绕光轴滚转，除非有意组合，否则不做水平或垂直摇摄。"
+        },
+        {
+          "index": 1,
+          "text": "停在可读的 Dutch Angle，或人物找回平衡时回到水平。提示词：slow roll on the lens axis, horizon rotating from level into a Dutch angle."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合不安感随时间到来，例如水平街景中人物发烧时地平线缓慢倾斜。"
+        },
+        {
+          "index": 1,
+          "text": "如果重点是变化过程，不要从第一帧就倾斜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Angle 是静态倾斜；Camera Roll 可持续旋转至重力失效，或使用旋转布景。"
+        },
+        {
+          "index": 1,
+          "text": "Dutch Roll 是进入或退出倾斜的滚转过程，不要与地形坡度混淆。"
+        },
+        {
+          "index": 2,
+          "text": "Dutch Angle\n世界偏离轴线，不应只是装饰。"
+        },
+        {
+          "index": 3,
+          "text": "Camera Roll\n上下方向变得不确定。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Camera Roll"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《第三人》的倾斜维也纳展示这种运动可达到的静态构图；《为所应为》在炎热街道中使用包含滚转和倾斜的活跃摄影姿态。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴动态地平线，而非复制倾斜门口。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是固定 Dutch Angle 或完整 Camera Roll：一开始就倾斜，或不停旋转超过 45 度。"
+        },
+        {
+          "index": 1,
+          "text": "从水平开始，随时间绕轴滚转，停在选择的倾角。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dutch Roll 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机随时间绕镜头轴滚转，将水平地平线转成 Dutch Angle 或恢复水平。"
+        },
+        {
+          "index": 2,
+          "text": "Dutch Roll 与 Dutch Angle 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Angle 是静态倾斜构图；Dutch Roll 是形成或解除倾斜的运动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dutch Roll？"
+        },
+        {
+          "index": 5,
+          "text": "需要不安感逐渐到来时；只需静态倾斜或完全失重旋转时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dutch Roll 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 camera slowly rolls on its lens axis, horizon from level into a Dutch angle around [Subject]；禁止 pan 和完整 360 度滚转。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dutch Roll 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dutch Angle"
+    },
+    {
+      "index": 5,
+      "alt": "Camera Roll"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Dutch Roll"
+    }
+  ]
+}

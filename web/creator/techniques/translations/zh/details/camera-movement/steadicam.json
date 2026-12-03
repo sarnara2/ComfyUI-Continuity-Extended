@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/steadicam",
+  "sourceHtmlSha256": "fd3516e1d0727589f1e701c67578bc43c7f2bcebdd699247b37215db2b17b81f",
+  "description": "Steadicam 使用稳定背心、机械臂和摄影机支架隔离脚步，让操作者行走时镜头平滑漂浮；其空间路径既非手持颤抖，也非轨道运行。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合穿越建筑的长连接运动；房间变化时，光线色温也随之改变。"
+        },
+        {
+          "index": 1,
+          "text": "操作者可转弯、爬楼、进入新的社交环境，无需在每道门铺轨；需要纪录片式抖动或直走廊轨道更简单时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "它也不等于云台：隔离来自机械臂和训练过的步态，而非单靠电机。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用背心、弹簧臂、支架和平衡好的摄影机，操作者沿排练过的路线行走，脚步被隔离。"
+        },
+        {
+          "index": 1,
+          "text": "机械臂仍可做小幅升降。提示词：Steadicam floating with the subject through connected spaces, preternatural smoothness, operator walking, no footfall shake."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合穿过建筑的长而平滑的连接镜头，例如经厨房、下楼梯进入俱乐部。"
+        },
+        {
+          "index": 1,
+          "text": "只需固定三脚架的镜头不必使用 Steadicam。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Gimbal Shot 依靠电动电子稳定，常不穿背心；Handheld 保留人体造成的微颤。"
+        },
+        {
+          "index": 1,
+          "text": "Tracking Shot 是跟随任务，Steadicam 是可执行跟随与 Walk and Talk 的支撑；Oner 可以用 Steadicam，但镜头时长不是稳定器。"
+        },
+        {
+          "index": 2,
+          "text": "Gimbal Shot\n无需稳定背心也能快速平稳拍摄。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n陪伴行走者。"
+        },
+        {
+          "index": 4,
+          "text": "Oner\n整个场景是一段旅程。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Gimbal Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Oner"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《闪灵》的走廊是经典 Steadicam 行走；《好家伙》的 Copa 入场以背心和机械臂穿过服务区到餐桌。"
+        },
+        {
+          "index": 1,
+          "text": "《不羁夜》连接房间与社交网络；语法是人体尺度上的平滑路径。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是加入手持抖动预设，或使用缺乏背心质感的云台；迹象为颤动或没有人类步态的失重电子漂移。"
+        },
+        {
+          "index": 1,
+          "text": "明确 Steadicam、操作者行走、隔离脚步和相连的建筑空间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Steadicam 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "操作者穿戴的机械稳定系统，通过背心、臂和支架让摄影机平稳走过难以铺轨的空间。"
+        },
+        {
+          "index": 2,
+          "text": "Steadicam 与 Gimbal Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "云台由电机稳定，常无需背心；Steadicam 依靠机械臂和训练过的步态隔离。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Steadicam？"
+        },
+        {
+          "index": 5,
+          "text": "需要平滑长距离穿过门与房间时；不要将它当作所有移动镜头的同义词。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Steadicam 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 Steadicam, operator walking, floating smoothness, no footfall shake, through connected rooms，并指定路径和终点房间。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Steadicam 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Gimbal Shot"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Oner"
+    },
+    {
+      "index": 9,
+      "alt": "Steadicam"
+    }
+  ]
+}

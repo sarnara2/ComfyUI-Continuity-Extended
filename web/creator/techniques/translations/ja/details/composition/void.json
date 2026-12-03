@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/void",
+  "sourceHtmlSha256": "988a410edfbe834f73c30006c51cc63099d7edc647ac7ed0e6bc31d04808cabd",
+  "description": "Voidは暗闇、白、一様な空白でセットを消し、人物を何もない場所に置く構図です。Negative Spaceが場所の中の空白であるのに対し、Voidは場所自体を消します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "セットを消すと社会的な世界も消えます。黒い部屋の女性、白い無の中の男性、壁のない光線では、空間を占める家具がなく人物と不在だけが残ります。"
+        },
+        {
+          "index": 1,
+          "text": "場所の位置関係が重要な場合には向きません。Voidでは扉、階級、天候を示せません。"
+        },
+        {
+          "index": 2,
+          "text": "台所を残す必要があるならNegative Spaceや実際の部屋でのCameo Lightingです。Cameoは環境を照らさずVoidを作ることもできます。"
+        },
+        {
+          "index": 3,
+          "text": "Voidは読める世界がないという構図の結果であり、単に雰囲気のある主光ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "周囲を消します。黒いベルベット、照らされない舞台、霧の白、白く飛んだ空などを使います。"
+        },
+        {
+          "index": 1,
+          "text": "人物だけを照らすか、何もない場所でSilhouetteにします。照明スタンドの脚や床からの反射が入り込まないようにします。"
+        },
+        {
+          "index": 2,
+          "text": "長いレンズは残ったセットを外すのに役立ちます。プロンプト例：[Subject]の周囲にVoid、暗闇や一様な空白が世界を消し、人物が何もない場所に立つ。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実存的な孤立、異星の室内、場所のない尋問、心の中に使います。部屋として見せる必要のある未装飾の場所を安く隠すためには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Negative Spaceは空、壁、海など世界の中の空いた塊を残します。Voidは世界自体を消します。"
+        },
+        {
+          "index": 1,
+          "text": "Cameo Lightingは人物の光だまりだけを残して暗いVoidを作ることの多い照明方法です。Clean Frameは整った場所を残せます。"
+        },
+        {
+          "index": 2,
+          "text": "Silhouetteは明るい背景の輪郭で、背景に特徴がなければVoidにもできます。Low-Key Lightingは影の中に部屋を残すこともあります。"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space\n孤独を空間で見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Cameo Lighting\n世界を消し人物を残します。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 2,
+          "alt": "Cameo Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『アンダー・ザ・スキン 種の捕食』は黒く特徴のない空間を場所ではない場所として使い、社会的な家具を持たない身体を見せます。『ライトハウス』は天候と暗闇で世界が飲み込まれたような孤立を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "偶然の露出不足ではなく、消去の表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは露出不足の部屋や壁が見えるNegative Spaceです。暗闇の幅木、植物、ざらついた壁紙が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "ベルベット、距離、遮光で周囲を実際に消すか、壁を意図した空白として使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるVoidとは？"
+        },
+        {
+          "index": 1,
+          "text": "セットを消し、人物を暗闇、白、一様な空白に置く構図です。空や壁ではなく、読める場所そのものがありません。"
+        },
+        {
+          "index": 2,
+          "text": "VoidとNegative Spaceの違い"
+        },
+        {
+          "index": 3,
+          "text": "Negative Spaceは砂漠、天井、海など世界内の空いた領域です。Voidは世界自体を消します。淡い教会の壁の下の修道女は前者、特徴のない黒の中の身体は後者です。"
+        },
+        {
+          "index": 4,
+          "text": "Voidはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "異星の室内、心の中、場所のない尋問、実存的な孤立など、場所を消したいときです。部屋として必要な未装飾セットを隠すためには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でVoidを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]の周囲にVoid、暗闇や一様な空白が世界を消し、人物が何もない場所に立つ、と指定します。環境や家具を禁止し、黒か白かを明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Voidの例"
+    },
+    {
+      "index": 1,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 3,
+      "alt": "Cameo Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Void"
+    }
+  ]
+}

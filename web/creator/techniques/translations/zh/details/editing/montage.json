@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/montage",
+  "sourceHtmlSha256": "507e58083aa357e976f0622d9553534a9913ca30ea8027b6f97adb3139cd9dae",
+  "description": "Montage 通过镜头的有序并置产生意义或压缩时间；每侧是完整图像，论点存在于顺序、碰撞或被压缩的时长中。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "工人之后接屠宰场，剪辑构成论点。"
+        },
+        {
+          "index": 1,
+          "text": "或汗水、绳子、台阶、呼吸与之后的楼梯压缩训练时间，让身体逐渐能爬上去。"
+        },
+        {
+          "index": 2,
+          "text": "需要一分钟表达数月，或两个图像之间产生新想法时使用；两条持续行动同时进行应使用 Cross-Cutting。"
+        },
+        {
+          "index": 3,
+          "text": "同一机位只跳过几秒应使用 Jump Cut；有表现力的类比不是事实证明。"
+        },
+        {
+          "index": 4,
+          "text": "不要让序列暗示没有依据的现实因果关系。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先确定预期推论或时间曲线，再选关系可读的图像，如类比几何、渐进训练或重复仪式。"
+        },
+        {
+          "index": 1,
+          "text": "控制时长，可向高潮缩短或以停留回报。提示词：montage sequence built around [Subject], time collapsed by images, training, travel, or a life in twenty shots."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "训练、以早餐表现婚姻消逝、城市到来或影像论说适用；能连续演出的场景不要仅用 Montage 覆盖。"
+        },
+        {
+          "index": 1,
+          "text": "观众须逐击跟随打斗时，应拍摄打斗。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cross-Cutting 交织继续发生的平行行动；Montage 常将每镜作为论点或人生压缩中的单位。"
+        },
+        {
+          "index": 1,
+          "text": "Jump Cut 在同一机位挖掉时间；Fragments 隐藏单一事件全貌，而 Montage 可并置完整画面。"
+        },
+        {
+          "index": 2,
+          "text": "Quick Cuts 是时长模式，顺序形成主张时才成为 Montage。"
+        },
+        {
+          "index": 3,
+          "text": "Cross-Cutting\n“与此同时”是动力。"
+        },
+        {
+          "index": 4,
+          "text": "Jump Cut\n不要抚平，展示跳跃。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cross-Cutting"
+        },
+        {
+          "index": 2,
+          "alt": "Jump Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《洛奇》和《龙威小子》将训练压缩为渐进劳动；《罢工》和《十月》以影像碰撞构建政治论点。"
+        },
+        {
+          "index": 1,
+          "text": "《公民凯恩》以早餐将婚姻压至沉默；《飞屋环游记》以片段浓缩一生。"
+        },
+        {
+          "index": 2,
+          "text": "借用压缩或论证功能，而非照搬配乐。"
+        },
+        {
+          "index": 3,
+          "text": "《罢工》（1925）\n镇压工人与屠宰场影像并置。"
+        },
+        {
+          "index": 4,
+          "text": "《十月》（1927）\n宗教图像组合形成明确视觉论点。"
+        },
+        {
+          "index": 5,
+          "text": "《一一》（2000）\n父亲与女儿的约会跨不同地点和体验关联。"
+        },
+        {
+          "index": 6,
+          "text": "《教父》（1972）\n洗礼段落并置宗教誓言与暴力。"
+        },
+        {
+          "index": 7,
+          "text": "《飞屋环游记》（2009）\n婚姻生活以选定片段浓缩多年。"
+        },
+        {
+          "index": 8,
+          "text": "《公民凯恩》（1941）\n早餐序列压缩婚姻变化。"
+        },
+        {
+          "index": 9,
+          "text": "《毒品网络》（2000）\n聚会片段省略时间并扰乱体验。"
+        },
+        {
+          "index": 10,
+          "text": "《洛奇》（1976）\n训练逐渐通向博物馆台阶奔跑。"
+        },
+        {
+          "index": 11,
+          "text": "《龙威小子》（1984）\n重复任务被重新理解为技能训练。"
+        },
+        {
+          "index": 12,
+          "text": "《梦之安魂曲》（2000）\n重复消费仪式压缩为极端细节片段。"
+        },
+        {
+          "index": 13,
+          "text": "《僵尸肖恩》（2004）\n日常准备通过强调性插镜加速。"
+        },
+        {
+          "index": 14,
+          "text": "《热血警探》（2007）\n旅行及行政程序变成快速视觉标点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是没有主张的 Quick Cuts 或单个移动摄影机；同样五秒的二十角度或变形拼贴是信号。"
+        },
+        {
+          "index": 1,
+          "text": "确定推论或时间跨度，选择不同图像，以顺序和剪接完成工作。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Montage 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通过镜头顺序、并置和碰撞产生意义或压缩时间；想法常存在于图像之间。"
+        },
+        {
+          "index": 2,
+          "text": "Montage 与 Cross-Cutting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Cross-Cutting 让多条行动暗示同时进行；Montage 压缩时长或以图像碰撞构建论点。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Montage？"
+        },
+        {
+          "index": 5,
+          "text": "一分钟表达数月或只存在于图像之间的想法时；不要堆叠同一场景未用覆盖。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Montage 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Montage sequence built around [Subject], time collapsed by images, training, travel, or a life in twenty shots. 列出镜头、顺序及主张，不要仅用单个移动长镜。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Montage 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Cross-Cutting"
+    },
+    {
+      "index": 5,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Montage"
+    }
+  ]
+}

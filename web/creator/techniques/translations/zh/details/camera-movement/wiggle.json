@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/wiggle",
+  "sourceHtmlSha256": "c203de7473c2e0f5c94f9f78365e900ad4258127cd93f2eeeb0c110c5a2573e4",
+  "description": "Wiggle 摄影机在两个相近视点间轻微摆动，以几厘米的立体摇晃赋予固定画面生命感，而不是进行推轨。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不必真正移动摄影机就能给固定画面注入活力。类似光栅照片、立体 GIF 或会呼吸的静态画面，用微小晃动呈现深度。"
+        },
+        {
+          "index": 1,
+          "text": "近处物体略有位移，远墙几乎不动。如果摄影机走动，呈现的就是沿路径变化的视差，而不是微晃。"
+        },
+        {
+          "index": 2,
+          "text": "完整的滑轨移动已经过大；重点是两个相近视点，不是游览场景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机平移几厘米，或让两张静态画面循环播放；主体大致保持静止。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：以 [Subject] 为主体使用 Wiggle cam，轻微立体摇摆，让明信片般的画面活起来，通过微晃表现深度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于唤醒静态画面而不引入明显运镜，不适合拍摄行走过程。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Wigglegram 是相关的光栅或立体 GIF，通常由两张静态画面构成。Parallax 是光学现象；Wiggle 则用微小摇摆呈现视差。"
+        },
+        {
+          "index": 1,
+          "text": "Slider Shot 行进约 60 至 120 厘米，已属于真正的摄影机移动。"
+        },
+        {
+          "index": 2,
+          "text": "Wigglegram\n以微晃表现深度。"
+        },
+        {
+          "index": 3,
+          "text": "Parallax\n表现空间的层次。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间位置地增强压力：世界保持不动，注意力逐渐收紧。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Wigglegram"
+        },
+        {
+          "index": 2,
+          "alt": "Parallax"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "光栅照片和 TikTok 立体影像体现了这种视觉语言：两个相近视点，让明信片般的画面活起来；它并非叙事推轨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是拍成滑轨或推轨：背景明显移动，行程达到一米。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：只在两个相近视点间轻微摆动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Wiggle 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在两个相近视点间进行几厘米的轻微立体摇摆，让固定画面像活的明信片。"
+        },
+        {
+          "index": 2,
+          "text": "Wiggle 与 Parallax 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Parallax 是摄影机平移时不同平面的相对运动；Wiggle 将它用于微小摇摆，而非沿路径移动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Wiggle？"
+        },
+        {
+          "index": 5,
+          "text": "适合为静态画面增添生命感，不适合呈现行走过程。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Wiggle 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明在两个相近视点间轻微立体摇摆。例如：以 [Subject] 为主体使用 Wiggle cam，轻微立体摇摆，让明信片般的画面活起来，通过微晃表现深度。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Wiggle 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Wigglegram"
+    },
+    {
+      "index": 5,
+      "alt": "Parallax"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Wiggle"
+    }
+  ]
+}

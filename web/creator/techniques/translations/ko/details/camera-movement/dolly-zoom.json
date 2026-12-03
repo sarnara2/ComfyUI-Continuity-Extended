@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/dolly-zoom",
+  "sourceHtmlSha256": "54d0dac6c7aabd90ead42ab192467053c698f73f3467ed8eadea65c8d1efdcdb",
+  "description": "돌리 줌은 카메라 이동과 반대 방향 줌을 결합해 피사체 크기를 유지하면서 주변 원근을 변화시킨다. 디지털 배경 확대만이 아니라 실제 이동과 초점 거리 변화가 서로 맞서야 한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "인물은 고정된 듯 보이지만 주변 세계는 불안정해진다. 깨달음, 공포와 현기증을 단순한 반응 클로즈업이 아닌 공간적 사건으로 만든다."
+        },
+        {
+          "index": 1,
+          "text": "한 번만 사용한다. 반복하면 극적인 불일치가 단순한 재주가 된다. 일반적인 접근이나 피사체 크기까지 바뀌어야 하는 장면에는 맞지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "화면 잘라내기만 커지면 줌이고 인물도 커지면서 방이 옆으로 움직이면 돌리다."
+        },
+        {
+          "index": 3,
+          "text": "서로 반대 방향인 두 동작이 모두 필요하다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "돌리 인과 줌 아웃 또는 돌리 아웃과 줌 인을 함께 연습한다. 시작과 끝에서 피사체 크기를 맞추고 초점도 조정한다."
+        },
+        {
+          "index": 1,
+          "text": "선택한 피사체는 크기를 유지하고 배경 원근이 늘어나거나 압축된다. 카메라 이동과 반대 방향 줌으로 인물 크기를 고정하면서 배경을 변형한다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "발밑이 불안정하다는 깨달음을 표현할 때 한 번 사용한다. 예를 들어 앉아 있는 관찰자가 물이 더 이상 안전하지 않다는 사실을 깨닫는 순간 몸의 크기는 유지되고 해변 배경이 변형된다."
+        },
+        {
+          "index": 1,
+          "text": "멋을 위한 일반적인 접근으로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly In은 인물 크기와 원근이 함께 바뀐다. Slow Zoom In은 이동 없이 크기를 바꾼다."
+        },
+        {
+          "index": 1,
+          "text": "Dolly Zoom은 크기를 유지하면서 원근을 바꾼다. 이 대조가 핵심이다."
+        },
+        {
+          "index": 2,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        },
+        {
+          "index": 3,
+          "text": "Dolly In\n인물의 내면이나 방, 위협으로 들어간다. 카메라가 이동해 공간 관계가 바뀐다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom Out\n주변 상황, 고립 또는 화면 밖의 농담을 드러낸다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Slow Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "Dolly In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom Out"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vertigo는 종탑 계단을 내려다보는 장면에서 공간이 휘는 듯 보인다. Jaws는 해변에서 Brody의 크기를 유지하면서 배경을 변형한다."
+        },
+        {
+          "index": 1,
+          "text": "Goodfellas는 후반 식당 대화를 늘어난 공간 속 덫처럼 표현한다. La Haine의 옥상 장면도 잘 알려진 유사 사례다."
+        },
+        {
+          "index": 2,
+          "text": "복사할 얼굴보다 공간의 기하학에 주목한다."
+        },
+        {
+          "index": 3,
+          "text": "Vertigo 1958\nScottie가 종탑 계단을 내려다본다."
+        },
+        {
+          "index": 4,
+          "text": "Jaws 1975\n해변에 앉은 Brody가 상어 공격에 반응한다."
+        },
+        {
+          "index": 5,
+          "text": "Goodfellas 1990\n후반에 Henry와 Jimmy가 식당에서 대화한다."
+        },
+        {
+          "index": 6,
+          "text": "La Haine 1995\n도시가 내려다보이는 옥상에서 원근이 변한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Vertigo 1958"
+        },
+        {
+          "index": 1,
+          "alt": "Jaws 1975"
+        },
+        {
+          "index": 2,
+          "alt": "Goodfellas 1990"
+        },
+        {
+          "index": 3,
+          "alt": "La Haine 1995"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Zoom In이나 후반 작업의 배경 변형으로 잘못 표현될 수 있다. 피사체 크기가 바뀌거나 카메라 이동 없이 배경만 늘어나는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "돌리와 줌을 반대 방향으로 움직이고 양 끝에서 피사체 크기를 맞추면서 원근을 실제로 바꾼다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Dolly Zoom이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라 이동과 반대 방향 줌을 동시에 사용해 피사체 크기를 거의 유지하면서 주변 원근을 늘리거나 압축하는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom과 Dolly In의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Dolly In은 가까워지면서 인물이 커집니다. Dolly Zoom은 이동과 반대 줌을 함께 사용해 인물을 유지하고 주변을 불안정하게 만듭니다."
+        },
+        {
+          "index": 4,
+          "text": "Dolly Zoom은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "공포나 깨달음이 공간 자체에서 일어나야 할 때 한 번 사용합니다. 기본적인 접근 효과로 반복하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Dolly Zoom을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "돌리 인과 줌 아웃 또는 그 반대를 지정하고 피사체 크기는 일정하게, 배경 원근은 변하게 하세요. 카메라 이동 없이 디지털로 배경만 늘리는 효과는 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Dolly Zoom 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "Dolly In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom Out"
+    },
+    {
+      "index": 9,
+      "alt": "Vertigo 1958"
+    },
+    {
+      "index": 10,
+      "alt": "Jaws 1975"
+    },
+    {
+      "index": 11,
+      "alt": "Goodfellas 1990"
+    },
+    {
+      "index": 12,
+      "alt": "La Haine 1995"
+    },
+    {
+      "index": 13,
+      "alt": "Dolly Zoom"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/anamorphic",
+  "sourceHtmlSha256": "59c61907617f34eea3fc8539db31567e9da2349488ab8fcf30f6266eda1720a2",
+  "description": "Anamorphic 在拍摄时压缩一个画面维度，通常横向 2 倍，再在呈现时展开；不同镜头可能产生椭圆散景、定向眩光和特殊边缘，宽画幅本身并不等于变形镜头。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "展开后的视野较宽，中等拍摄焦距也可让脸与风景同框，高光可能横向拉伸。"
+        },
+        {
+          "index": 1,
+          "text": "离焦灯光可成椭圆，光学特性本身宣告电影感，而非在球面画面贴黑边。"
+        },
+        {
+          "index": 2,
+          "text": "2.39:1 裁切球面 50mm 并加黑边只是画幅比例，不是此镜头。"
+        },
+        {
+          "index": 3,
+          "text": "需要临床般边缘和圆形散景时不适合；不同变形镜头的眩光不同，不应自动假定 Anamorphic Flare。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择合适变形倍率，或克制重现特定光学特征；展开后的几何必须正确，现实中的圆不能在最终画面仍被压扁。"
+        },
+        {
+          "index": 1,
+          "text": "呼吸效应和较薄的垂直拍摄视野较常见；椭圆散景来自柱面元件而非贴纸滤镜。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Anamorphic 2x on [Subject], oval bokeh, horizontal flares, widescreen squeeze character."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要变形宽银幕光学特征，如夜间椭圆灯光或宽城市中的脸时使用；不要把它当黑边同义词，也不要在所有球面镜头上撒蓝色光条。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Spherical 不压缩，散景通常圆形，边缘较直；Anamorphic Flare 是部分镜头的一个产物，不是整个系统。"
+        },
+        {
+          "index": 1,
+          "text": "Vintage Cine 可为球面或变形，复古指镀膜与反差而非压缩；16:9 上加黑边不是此技法。"
+        },
+        {
+          "index": 2,
+          "text": "Anamorphic Flare\n让夜灯和车灯在镜头上写字。"
+        },
+        {
+          "index": 3,
+          "text": "Spherical\n控制和锐度优先于浪漫。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Anamorphic Flare"
+        },
+        {
+          "index": 1,
+          "alt": "Spherical"
+        },
+        {
+          "index": 2,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手》以变形夜间室内和城市呈现宽银幕光学；《盗梦空间》的实拍大多采用变形宽银幕。"
+        },
+        {
+          "index": 1,
+          "text": "《爱乐之城》和《新蝙蝠侠》也运用椭圆高光与定向眩光；借用光学行为而非复制静帧。"
+        },
+        {
+          "index": 2,
+          "text": "《银翼杀手》（1982）\n宽银幕夜间室内与城市影像。"
+        },
+        {
+          "index": 3,
+          "text": "《盗梦空间》（2010）\n大部分实拍采用变形宽银幕方式。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Blade Runner 1982"
+        },
+        {
+          "index": 1,
+          "alt": "Inception 2010"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是球面影像加黑边，或只有眩光叠层却没有椭圆高光；圆灯和无压缩特征的遮幅 16:9 是信号。"
+        },
+        {
+          "index": 1,
+          "text": "按所选镜头使用椭圆散景、横向光条和正确展开几何；宽比例本身不足以证明变形。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Anamorphic 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "拍摄时压缩一个维度并在观看时展开的镜头系统，许多镜头可产生椭圆散景和定向眩光；宽画幅本身不等于它。"
+        },
+        {
+          "index": 2,
+          "text": "Anamorphic 与 Spherical 的区别"
+        },
+        {
+          "index": 3,
+          "text": "球面镜头不压缩，散景通常圆形；变形镜头压缩再展开，常使高光呈椭圆；球面加黑边不会转换镜头。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Anamorphic？"
+        },
+        {
+          "index": 5,
+          "text": "需要椭圆灯光、横向眩光及中等焦距获得宽视野等特定光学行为时；只想加黑边则不必。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Anamorphic 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Anamorphic 2x on [Subject], oval bokeh, horizontal flares, widescreen squeeze character. 要求正确展开几何，不要仅用圆散景加黑边。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Anamorphic 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 4,
+      "alt": "Spherical"
+    },
+    {
+      "index": 5,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 6,
+      "alt": "Blade Runner 1982"
+    },
+    {
+      "index": 7,
+      "alt": "Inception 2010"
+    },
+    {
+      "index": 8,
+      "alt": "Anamorphic"
+    }
+  ]
+}

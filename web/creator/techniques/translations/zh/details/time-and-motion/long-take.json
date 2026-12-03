@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/long-take",
+  "sourceHtmlSha256": "2be67af312158519774685035ff41ef70511f41daae915765b7cf7fc9e608df8",
+  "description": "Long Take 是异常延长且没有明显剪辑的镜头，保持表演、空间和时间连续，摄影机与调度共同构成一句话。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "相互矛盾的事实须在同一空间共存时使用，如无聊与危险、笑话与伤口、聊天人群旁后备箱中的炸弹。"
+        },
+        {
+          "index": 1,
+          "text": "时长本身产生张力，密集人群还不够。"
+        },
+        {
+          "index": 2,
+          "text": "各区域需要与摄影机同步的可理解动作；允许隐藏接合的炫技旅程或需孤立面孔的覆盖不适合。"
+        },
+        {
+          "index": 3,
+          "text": "Oner 被设计成看似一镜，可拼接；Long Take 的主张是连续时间。"
+        },
+        {
+          "index": 4,
+          "text": "不要把静态特写持续两分钟称作全景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在同一时间线上安排前、中、背景，给摄影机明确路线，可用斯坦尼康、摇臂、手持或轨道车，并保持人物锚点。"
+        },
+        {
+          "index": 1,
+          "text": "排练接触、视线及群演动作，使镜头可持续。提示词：Long take covering [Subject] without a cut, duration as tension, blocking and camera choreographed as one sentence."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "观众必须留在房间、不能从危险中切走时使用；纵深没有任何事件的走廊炫技不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Long Take 强调连续拍摄时长；Oner 设计成无可见剪辑，可隐藏拼接。"
+        },
+        {
+          "index": 1,
+          "text": "Steadicam 是支撑而非时长主张；Invisible Cut 可用于模拟 Oner。"
+        },
+        {
+          "index": 2,
+          "text": "Master Shot 覆盖动作供后续剪辑；Long Take 常本身就是场景。"
+        },
+        {
+          "index": 3,
+          "text": "Oner\n场景是一段旅程。"
+        },
+        {
+          "index": 4,
+          "text": "Steadicam\n穿过建筑的长连接运动，既非手持也非轨道车。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Oner"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《人类之子》让车内和分娩段落处于连续危险；《大玩家》开场在摄影棚内连续穿过不同交谈。"
+        },
+        {
+          "index": 1,
+          "text": "《历劫佳人》跟随炸弹车，附近人群不知情；《赎罪》敦刻尔克海滩穿过士兵和残骸。"
+        },
+        {
+          "index": 2,
+          "text": "《俄罗斯方舟》和《维多利亚》将挑战延伸至长片。"
+        },
+        {
+          "index": 3,
+          "text": "《赎罪》（2007）\n敦刻尔克海滩穿过士兵、残骸和滞留活动。"
+        },
+        {
+          "index": 4,
+          "text": "《大玩家》（1992）\n开场在摄影棚跨越多段交谈。"
+        },
+        {
+          "index": 5,
+          "text": "《历劫佳人》（1958）\n炸弹放入后备箱后镜头跟随车辆，附近人群不知情。"
+        },
+        {
+          "index": 6,
+          "text": "《俄罗斯方舟》（2002）\n穿过冬宫的旅程呈现为长片单一连续镜头。"
+        },
+        {
+          "index": 7,
+          "text": "《维多利亚》（2015）\n夜游及后续事件以长片连续镜头展开。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Atonement 2007"
+        },
+        {
+          "index": 1,
+          "alt": "The Player 1992"
+        },
+        {
+          "index": 2,
+          "alt": "Touch of Evil 1958"
+        },
+        {
+          "index": 3,
+          "alt": "Russian Ark 2002"
+        },
+        {
+          "index": 4,
+          "alt": "Victoria 2015"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是拼接 Oner 被称为真实未切，或拥挤广景没有定时动作；甩入黑暗、经过卡车或群演只是填空间是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持一次可见连续拍摄、纵深中不同动作、明确路线及人物锚点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Long Take 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "异常延长且无明显剪辑的镜头，使表演、空间和时长连续。"
+        },
+        {
+          "index": 2,
+          "text": "Long Take 与 Oner 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Long Take 主张连续拍摄时间；Oner 被设计成看似一镜，可有不可见拼接。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Long Take？"
+        },
+        {
+          "index": 5,
+          "text": "切出房间会泄漏张力，且纵深世界必须围绕人物持续运作时。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Long Take 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定无剪辑连续镜头、摄影机路线、前中背景独立动作和人物锚点。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Long Take 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Oner"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Atonement 2007"
+    },
+    {
+      "index": 10,
+      "alt": "The Player 1992"
+    },
+    {
+      "index": 11,
+      "alt": "Touch of Evil 1958"
+    },
+    {
+      "index": 12,
+      "alt": "Russian Ark 2002"
+    },
+    {
+      "index": 13,
+      "alt": "Victoria 2015"
+    },
+    {
+      "index": 14,
+      "alt": "Long Take"
+    }
+  ]
+}

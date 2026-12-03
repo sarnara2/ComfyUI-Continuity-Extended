@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/road-rush",
+  "sourceHtmlSha256": "009671f04d4ecedf82a1ce19cb7a4265104c4c437cf6cbcb2abf64739d95b0ab",
+  "description": "Road Rushはカメラをアスファルト近くに置き、速度を流れ、ヘッドライトと車線を武器として見せます。道路が主題で、車両はなくても成立します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "追跡の導入、夜の高速道路、運転の悪夢に。低く下げ舗装路で画面を埋めます。車線の点線が流れ、光が絵の具になります。"
+        },
+        {
+          "index": 1,
+          "text": "立った高さの車の広告ではありません。FPVは飛行、こちらは舗装路です。"
+        },
+        {
+          "index": 2,
+          "text": "意図的な終点でない限り美しい三分の四の商品撮影に上がりません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "バンパーの高さかそれ以下の低い固定位置、広角、光が流れるシャッターを使います。車線、道路鋲、濡れたアスファルトを入れます。"
+        },
+        {
+          "index": 1,
+          "text": "モーションブラーを絵の具として使います。例: Road-rush of [Subject], low to the asphalt, speed as smear, headlights and lane lines as weapons."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "道路そのものが出来事になる場合に。胸の高さの標準的な車の肖像には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Car Chasingは二台の機械による追跡、FPV Droneは地面を離れます。"
+        },
+        {
+          "index": 1,
+          "text": "Motion BlurはRoad Rushが文法に使うシャッターの事実。Road Rushは車を画面に入れなくても成立します。"
+        },
+        {
+          "index": 2,
+          "text": "Car Chasing\n二台の機械による対立。"
+        },
+        {
+          "index": 3,
+          "text": "FPV Drone\n不可能な接近と速度。レンズ付きのミサイル。"
+        },
+        {
+          "index": 4,
+          "text": "Motion Blur\n速度や衝撃。明瞭さは不自然です。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Car Chasing"
+        },
+        {
+          "index": 2,
+          "alt": "FPV Drone"
+        },
+        {
+          "index": 4,
+          "alt": "Motion Blur"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『トロン：レガシー』の道路は車線を光の武器として扱い、『デス・プルーフ』はアスファルトの低い位置にカメラを置いて脅威にします。"
+        },
+        {
+          "index": 1,
+          "text": "低く速く、舗装路を主題にする文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "立った高さの車の広告との混同。車全体が明瞭でアスファルトが細い帯になるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "舗装路まで下げ、車線を流し、道路を画面の主役にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のRoad Rushとは？"
+        },
+        {
+          "index": 1,
+          "text": "高速でアスファルト近くを進むカメラで、車線やヘッドライトを流し、道路を主題にする表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Road RushとCar Chasingの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Car Chasingは別の車両から追跡を描き、Road Rushは追跡者を無視して舗装路、車線、流れを出来事にできます。"
+        },
+        {
+          "index": 4,
+          "text": "Road Rushを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "夜の高速道路、追跡の導入、脅威としての運転に。立った高さの商品撮影には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "アスファルトに沿う低い高速移動と流れる車線を指定。例: Road-rush of [Subject], low to the asphalt, speed as smear, headlights and lane lines as weapons."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "道路上の高速移動の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Car Chasing"
+    },
+    {
+      "index": 5,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 7,
+      "alt": "Motion Blur"
+    },
+    {
+      "index": 9,
+      "alt": "道路上の高速移動"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/dolly-out",
+  "sourceHtmlSha256": "758eb0f870e1833c7959de54698ccf505fe084f22464bb58082b82f68c2bbffe",
+  "description": "돌리 아웃은 바퀴나 레일을 이용해 카메라 전체를 뒤로 움직인다. 실제 시차와 함께 공간이 넓어지고 인물은 건축물 속에서 작아진다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "먼저 표정을 보여 준 뒤 그 의미를 설명하는 사회적 상황이나 위험을 드러낸다. 카메라가 실제로 물러나므로 인물이 방 안에 남겨진다는 사실이 공간적으로 전달된다."
+        },
+        {
+          "index": 1,
+          "text": "평면적으로 화면을 넓히기만 하면 되거나 기억 속의 후퇴 장면이 사실 줌이었다면 적합하지 않다. 장비를 정하기 전에 원근 변화를 확인한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "좁은 시작 구도와 넓은 끝 구도를 먼저 정한다. 뒤로 이동하면서 주변 요소를 의도한 순서로 드러낸다."
+        },
+        {
+          "index": 1,
+          "text": "초점 거리는 고정해 거리 변화로 크기가 달라지게 한다. 전경 물체는 화면 가장자리에서 들어온다."
+        },
+        {
+          "index": 2,
+          "text": "레일을 따라 실제로 뒤로 이동하는 돌리, 실제 시차, 건물 속에서 작아지는 인물을 지정하고 줌 아웃은 제외한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "누군가를 남겨 두거나 거대한 체계 속에서 작아 보이게 할 때 사용한다. 예를 들어 고백하는 얼굴에서 뒤로 물러나 사무실 전체가 인물을 압도하게 한다."
+        },
+        {
+          "index": 1,
+          "text": "유명한 후퇴 장면을 모두 돌리라고 부르지는 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Pull Out은 실제 또는 가상의 후퇴를 통칭하며 Steadicam이나 크레인을 사용할 수도 있다. Dolly Out은 사람 높이에서 바퀴로 이동한다. Slow Zoom Out은 이동 없이 화면을 넓힌다."
+        },
+        {
+          "index": 1,
+          "text": "Aerial Pullback은 지면을 떠나 위에서 지형을 드러낸다."
+        },
+        {
+          "index": 2,
+          "text": "Pull Out\n감정을 둘러싼 공간을 보여 준다."
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback\n한 장을 마무리하고 더 넓은 지형을 보여 준다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Pull Out"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "A Clockwork Orange는 Alex에게서 물러나 Korova Milk Bar를 드러낸다. The Godfather는 Bonasera에게서 물러나 사무실의 만남 전체를 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "The Truman Show는 후퇴하며 삶을 둘러싼 공간을 드러낸다. 각 장면이 레일 촬영인지 판단하기 전에 실제 시차를 확인한다."
+        },
+        {
+          "index": 2,
+          "text": "A Clockwork Orange 1971\n도입부에서 Alex에게서 물러나 Korova Milk Bar를 드러낸다."
+        },
+        {
+          "index": 3,
+          "text": "The Godfather 1972\n도입부에서 Bonasera에게서 물러나 사무실의 만남을 보여 준다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "A Clockwork Orange 1971"
+        },
+        {
+          "index": 1,
+          "alt": "The Godfather 1972"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Zoom Out으로 잘못 표현될 수 있다. 가구의 겹침이 새로 바뀌지 않고 평면적으로 화면만 넓어지는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "렌즈를 고정하고 뒤로 이동하며 전경 물체가 가장자리에서 순서대로 나타나게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Dolly Out이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라를 바퀴나 레일로 실제로 뒤로 이동해 원근과 시차가 바뀌면서 피사체 주변 공간을 여는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Dolly Out과 Slow Zoom Out의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Slow Zoom Out은 카메라가 그대로이고 렌즈만 넓어집니다. Dolly Out은 뒤로 움직여 방의 층이 서로 다르게 움직입니다."
+        },
+        {
+          "index": 4,
+          "text": "Dolly Out은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "고립이나 버려짐, 인물을 둘러싼 체계를 실제 이동으로 보여 줄 때 사용합니다. 순간적인 강조를 위한 확대에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Dolly Out을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "레일을 따라 실제로 뒤로 이동하고 초점 거리는 고정하며 시차와 건물 속에서 작아지는 인물을 지정하세요. 광학 줌 아웃은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Dolly Out 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Pull Out"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "A Clockwork Orange 1971"
+    },
+    {
+      "index": 10,
+      "alt": "The Godfather 1972"
+    },
+    {
+      "index": 11,
+      "alt": "Dolly Out"
+    }
+  ]
+}

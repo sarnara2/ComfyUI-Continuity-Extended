@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/practical-lighting",
+  "sourceHtmlSha256": "c43e375fefdd61ccdf03cb5a26911dbd23c644ec6885473c9ae69488a63c22f9",
+  "description": "Practical Lightingはランプ、ネオン、ろうそく、画面など、セット内で見える、または存在が自然な光源を実際の照明として使う方法です。その器具や同じ色に合わせた照明が顔を照らします。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "セット自体が照明を担います。前景の卓上ランプ、テレビ、食堂の看板など、光源が画面にあることで部屋に説得力が生まれます。"
+        },
+        {
+          "index": 1,
+          "text": "異なる色温度の混合も表現になります。器具が単なる装飾で、理由のない正面光が顔を照らす場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "消えたランプが画面にあるのにカメラ側から顔が照らされると不自然です。光源が画面外にあり存在を暗示する場合はMotivated Lightingに近づきます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実際に点く器具を画面内に置き、撮影で露出できるよう普通の室内より明るくすることもあります。電球、調光器、フラッグで制御します。"
+        },
+        {
+          "index": 1,
+          "text": "硬さはシェードによって変わり、裸電球は硬く布のシェードは柔らかくなります。タングステン約2700〜3200K、マゼンタやシアンのネオン、冷たい画面などを意図的に混ぜます。"
+        },
+        {
+          "index": 2,
+          "text": "同じシェード内に小型照明を隠すこともできます。プロンプト例：[Subject]を画面内のランプ、ネオン、ろうそく、画面によるPractical Lightingで照らす、混合色温度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜の部屋、バー、車のダッシュボードなど、セットが人物を照らす場面に使います。消えた小道具を置き、別の美顔照明だけで顔を照らすことは避けます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Motivated Lightingは見える光源を模す隠れた照明を含められ、Practicalは見える器具自体です。Candlelightは減衰の速い小さな暖色光の一例です。"
+        },
+        {
+          "index": 1,
+          "text": "Neon Practicalsは色付き看板による一種です。Available Lightは既存の器具を含められますが、追加はできません。"
+        },
+        {
+          "index": 2,
+          "text": "Window Lightは窓という建築と空を光源にします。"
+        },
+        {
+          "index": 3,
+          "text": "Motivated Lighting\n世界の光を模しながら制御します。"
+        },
+        {
+          "index": 4,
+          "text": "Candlelight\n時代物の夜や儀式を表します。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Motivated Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Candlelight"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『バリー・リンドン』は炎を画面に置き夜の照明の理由にします。『花様年華』や『ブレードランナー 2049』はセットのランプ、ネオン、画面を顔に実際に作用させます。"
+        },
+        {
+          "index": 1,
+          "text": "照明器具は物語の小道具だけでなく構図の一部です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは飾りのランプと画面外の主光です。暗いシェードとカメラ側から照らされた顔が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "器具を明るくするか同じ位置の隠れた光を合わせ、理由のない正面光を消します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるPractical Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "ランプ、ネオン、ろうそく、画面など、セット内の見える器具を実際の光源として使う方法です。画面内の世界に存在する光が露出に寄与します。"
+        },
+        {
+          "index": 2,
+          "text": "Practical LightingとMotivated Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Practicalは見える器具自体です。Motivatedは窓やランプを模す隠れた照明も含む、光源に理由を持たせる考え方です。"
+        },
+        {
+          "index": 4,
+          "text": "Practical Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "部屋が人物を照らしていることを見せたいときです。光に寄与しない消えた飾りのランプだけにしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でPractical Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "見えるランプ、ネオン、ろうそく、画面を主光として指定し、色温度を混ぜ、どの器具が顔を照らすか明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Practical Lightingの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Motivated Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Candlelight"
+    },
+    {
+      "index": 6,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 7,
+      "alt": "Practical Lighting"
+    }
+  ]
+}

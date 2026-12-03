@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/axial-cut",
+  "sourceHtmlSha256": "c497f3395142ebe453cc5e1497ee3a15b8f487e32637d1fae5fdefb9347309d3",
+  "description": "Axial Cut 沿大致相同摄影机轴线向近或向远跳切，只改变景别而不改变角度；两个画面共享视点，距离瞬间改变。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "农舍厨房、同一厨房更近、突然占满画面的眼眶：认知通过一连串冲击而非行走到来。"
+        },
+        {
+          "index": 1,
+          "text": "用于逐级强调书中日期、伤口或突然填满世界的脸。"
+        },
+        {
+          "index": 2,
+          "text": "需要连续接近时不适合；Crash Zoom In 是随时间改变焦距。"
+        },
+        {
+          "index": 3,
+          "text": "Dolly-In 是走近，Axial Cut 是剪辑。"
+        },
+        {
+          "index": 4,
+          "text": "角度改变超过几度便更像普通覆盖；同一景别中跳过时间则是 Jump Cut。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在同轴捕捉或生成匹配的广、中、近构图，保持姿势、视线和背景对齐，使跳跃主要是尺度。"
+        },
+        {
+          "index": 1,
+          "text": "有意选择步进，例如同一轴上的远近机位或匹配近机位的裁切；需要瞬切时不要动画化变焦。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：axial cut jumping toward or away from [Subject] along the lens axis, punch-in without a zoom."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "日期、空洞眼睛或桌上枪须像重击般出现时使用；不要代替长镜中有动机的推进。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机需要走动时应实际移动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom In 是连续快速焦距变化；Axial Cut 是剪接。"
+        },
+        {
+          "index": 1,
+          "text": "Jump Cut 在相似景别跳时间；Axial Cut 在同轴跳距离。Match on Action 需要动作桥接，而 Axial Cut 可打在静止人物上。"
+        },
+        {
+          "index": 2,
+          "text": "推进有视差；从同一镜头裁切没有，是较便宜的近机位替代。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n强调击打、领悟或喜剧重击。"
+        },
+        {
+          "index": 4,
+          "text": "Jump Cut\n不要抚平，展示跳跃。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "Jump Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《群鸟》在发现死者时以同轴连续近景强调冲击；《闪灵》以轴向强调让房间与脸像陷阱。"
+        },
+        {
+          "index": 1,
+          "text": "《好家伙》以切近表现认知，而非礼貌变焦；借用瞬切，不复制厨房。"
+        },
+        {
+          "index": 2,
+          "text": "《群鸟》（1963）\n莉迪娅发现死者时以连续近景强调。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Crash Zoom 或把数字裁切当摄影机运动；镜头呼吸、角度离轴或主体变形放大是信号。"
+        },
+        {
+          "index": 1,
+          "text": "使用两三个同轴、姿势匹配的静态构图及硬切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Axial Cut 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "沿同一摄影机轴线向近或远跳切，两侧角度相同、景别瞬间改变。"
+        },
+        {
+          "index": 2,
+          "text": "Axial Cut 与 Crash Zoom In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom 是连续光学运动；Axial Cut 是同轴不同距离的剪辑。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Axial Cut？"
+        },
+        {
+          "index": 5,
+          "text": "需要不改角度而改变景别，使认知像重击时；希望摄影机行走或镜头连续变焦时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Axial Cut 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Axial cut jumping toward [Subject] along the lens axis, punch-in without a zoom. 指定同轴匹配广近画面和硬切，不做变焦动画。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Axial Cut 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Axial Cut"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/arc",
+  "sourceHtmlSha256": "32ef843078eed698486770e438e38890c90872cbfc4cbc73fed00f3566811b03",
+  "description": "Arc Shot 让摄影机沿部分圆弧绕主体移动并始终对准主体；四分之一或半圈即可无切镜改变场景轴线，背景随之滑动。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于重新定位：餐桌、接吻或对峙可不切镜地从正面转到侧面再到反面，关系因视差被重新书写。"
+        },
+        {
+          "index": 1,
+          "text": "主体可以不动，仿佛世界在转；完整 360 度意味着不同的表达。"
+        },
+        {
+          "index": 2,
+          "text": "只需新视线时四分之一圈更清楚；房间内人物位置不重要时弧线只是装饰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "铺圆弧轨道，或以稳定器沿固定半径曲线行走，镜头朝向圆心；高度通常保持眼部或胸部。"
+        },
+        {
+          "index": 1,
+          "text": "前景柱子、椅子或群众应比远墙滑动更快。提示词：Arc around [Subject], camera traveling a curve while facing them, background sliding, a quarter or half orbit."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不切镜改变轴线，例如餐桌构图变为双人镜头或揭示主体身后的人；不要每句台词都转半圈，应留给权力关系真正改变的时刻。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arc Left 和 Arc Right 指移动方向；360-Degree Orbit 完整绕圈，常用于检视主体。"
+        },
+        {
+          "index": 1,
+          "text": "Pan 只在固定位置旋转，背景不会以相同方式产生视差。"
+        },
+        {
+          "index": 2,
+          "text": "Arc Left\n改变对话轴线或揭示房间另一半。"
+        },
+        {
+          "index": 3,
+          "text": "Arc Right\n同样功能，方向相反。"
+        },
+        {
+          "index": 4,
+          "text": "360-Degree Orbit\n让时间围绕接吻、威胁或产品汇聚。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Arc Left"
+        },
+        {
+          "index": 2,
+          "alt": "Arc Right"
+        },
+        {
+          "index": 4,
+          "alt": "360-Degree Orbit"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《好家伙》常绕餐位或桌子移动以表现联盟变化；《赎罪》在长镜头中用曲线移动重新定位场景。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴改变轴线的语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是摇摄：摄影机不移动，只转动云台，近物没有相对错动。"
+        },
+        {
+          "index": 1,
+          "text": "让摄影机沿曲线移动、持续对准主体，让背景滑动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Arc 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机朝向主体沿部分圆弧移动，使背景滑动，无切镜改变场景轴线。"
+        },
+        {
+          "index": 2,
+          "text": "Arc 与 360-Degree Orbit 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Arc 常用四分之一或半圈改变轴线；360 Orbit 完成整圈，围绕主体观察空间。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Arc？"
+        },
+        {
+          "index": 5,
+          "text": "需要不切镜重新定位餐桌、对峙或主体身后的信息时；四分之一圈足够时不必完整旋转。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Arc 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定始终朝向主体的曲线路径和四分之一或半圈。例如：Arc around [Subject], camera traveling a curve while facing them, background sliding."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Arc 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Arc Left"
+    },
+    {
+      "index": 5,
+      "alt": "Arc Right"
+    },
+    {
+      "index": 7,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 9,
+      "alt": "Arc"
+    }
+  ]
+}

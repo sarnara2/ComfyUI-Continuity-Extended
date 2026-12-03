@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/compression",
+  "sourceHtmlSha256": "42f7f00c92d4cba898c08f4420ea5690522f0f8940fba7e198b6597ef647b9cd",
+  "description": "Telephoto Compression 是远摄影机位置造成的透视效果：不同深度平面的尺寸差缩小，城市或人群似乎紧贴人物；长焦负责紧裁远距离视图。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "后退到远建筑和近人物相对尺寸相近，再用 135mm 或 200mm 裁切，纵深逃离路线消失。"
+        },
+        {
+          "index": 1,
+          "text": "接近的骑手似乎迟迟不到；倒下的人与车像贴在一起。"
+        },
+        {
+          "index": 2,
+          "text": "即使地点巨大，空气也显得拥挤；需要空间后退时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "近距离广角使近物膨胀、远墙退开，效果相反；固定三脚架上变焦只是裁切。"
+        },
+        {
+          "index": 4,
+          "text": "先站位，再选镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "远离主体直到各层相对尺寸差缩小，再选择长焦恢复人物画面大小；薄霾、前景遮挡和焦点应符合该距离。"
+        },
+        {
+          "index": 1,
+          "text": "50 米外使用 200mm 可呈现压缩；从 3 米处拍 35mm 再裁切不能复制。提示词：Telephoto compression stacking [Subject] against a wall of background, distances collapsed, crowded air, no escape in depth."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "城市、军队或地形应紧贴人物背后，或接近似乎永不到达时使用；不要将其当作所有长焦的同义词或声称近站位自动压缩。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "200mm 和 135mm 是常用于框出该视点的焦距；Compression 来自站位而非毫米数。"
+        },
+        {
+          "index": 1,
+          "text": "85mm 肖像可开始压叠但仍像肖像距离；近距离 14mm 是反向效果，夸大尺寸差。"
+        },
+        {
+          "index": 2,
+          "text": "200mm Long Telephoto\n远在他方却仍看见毛孔。"
+        },
+        {
+          "index": 3,
+          "text": "135mm Telephoto\n监视、体育或压叠城市。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "200mm Long Telephoto"
+        },
+        {
+          "index": 1,
+          "alt": "135mm Telephoto"
+        },
+        {
+          "index": 3,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《阿拉伯的劳伦斯》中谢里夫·阿里穿过沙漠热浪的远方接近展示压缩距离；《危险人物》让倒地人物与汽车在纵深中紧贴。"
+        },
+        {
+          "index": 1,
+          "text": "《盗火线》和《重庆森林》压叠城市，使人物身后几乎没有空气；借用视点而非复制构图。"
+        },
+        {
+          "index": 2,
+          "text": "《阿拉伯的劳伦斯》（1962）\n谢里夫·阿里穿过沙漠热浪远远接近。"
+        },
+        {
+          "index": 3,
+          "text": "《危险人物》（1999）\n倒地人物和汽车在纵深中显得紧密。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Lawrence of Arabia 1962"
+        },
+        {
+          "index": 1,
+          "alt": "Payback 1999"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是在近站位画面标长焦，或广景仍明显后退；远近尺寸差大或只是裁切 35mm 透视是信号。"
+        },
+        {
+          "index": 1,
+          "text": "后退、使用长焦，使各层表观尺寸更接近、空气拥挤。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Telephoto Compression 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "远摄影机位置使不同深度层面的尺寸差缩小，长焦再紧裁该视图；固定站位单换镜头不会改变透视。"
+        },
+        {
+          "index": 2,
+          "text": "Telephoto Compression 与 200mm Long Telephoto 的区别"
+        },
+        {
+          "index": 3,
+          "text": "200mm 是焦距，Compression 是远站位对层面的效果；其他长焦在足够远时也可实现。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Telephoto Compression？"
+        },
+        {
+          "index": 5,
+          "text": "人群、城市或风景应压向人物，或接近看似永不到达时；空间需要后退时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Telephoto Compression 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Telephoto compression stacking [Subject] against a wall of background, distances collapsed, crowded air, no escape in depth. 指定远摄影机，避免近站广角透视。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Telephoto Compression 示例"
+    },
+    {
+      "index": 1,
+      "alt": "200mm Long Telephoto"
+    },
+    {
+      "index": 2,
+      "alt": "135mm Telephoto"
+    },
+    {
+      "index": 4,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 5,
+      "alt": "Lawrence of Arabia 1962"
+    },
+    {
+      "index": 6,
+      "alt": "Payback 1999"
+    },
+    {
+      "index": 7,
+      "alt": "Telephoto Compression"
+    }
+  ]
+}

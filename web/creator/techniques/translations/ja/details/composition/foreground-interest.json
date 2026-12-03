@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/foreground-interest",
+  "sourceHtmlSha256": "5835151b585f0a286863adb2cd2d0ce8ec1017c042e4ee2957dfac2e5dab4363",
+  "description": "花、柵、ガラス、テーブル、身体など目立つ前景物をレンズと被写体の間に置きます。奥行き、尺度、視線の入口、部分的な遮蔽を作ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラの前に物が存在します。ベッドの柱や肩、グラスが手前を占め、奥で場面が進みます。"
+        },
+        {
+          "index": 1,
+          "text": "その場にいる実感や、立ち入るべきでない場所を覗く感覚を生みます。"
+        },
+        {
+          "index": 2,
+          "text": "重要な顔を隠したり、無関係な物を置いたりする場面には不向きです。重要な口の前にピントの合った植物があるのは奥行きではなく失敗です。"
+        },
+        {
+          "index": 3,
+          "text": "前景は銃やKaneの所持品のように明瞭にも、花の幕のように柔らかくもできます。"
+        },
+        {
+          "index": 4,
+          "text": "明瞭な前景は力関係、柔らかな前景は盗み見を表せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズ近くに実物を置き、障害物として読める層を作ります。目や手に対する縁の位置を意図的に決めます。"
+        },
+        {
+          "index": 1,
+          "text": "広角〜中程度の広角（24〜40mm）は手前の大きさを強調します。柔らかくぼかしたい場合は絞りを開きます。"
+        },
+        {
+          "index": 2,
+          "text": "前景物に情報があるなら絞ります。プロンプト: Strong foreground object between lens and [Subject], dirty aperture of flowers, fence, or glass, layered depth."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "物のある部屋にカメラを置く感覚、盗み見、遠くの人物の前に力を象徴する物を示したい場合に。重要な表情を隠さないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frameは画面の縁を広く遮ります。Foreground Interestは縁が整った画面の下部など一部に配置できます。"
+        },
+        {
+          "index": 1,
+          "text": "Layered Depthは前景だけでなく中景・背景にも意味が必要です。Frame within Frameは物ではなく明確な内枠を使います。"
+        },
+        {
+          "index": 2,
+          "text": "Voyeurはこの層を使うことの多い隠れた視点です。"
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frame\n見えてはいけない視点。"
+        },
+        {
+          "index": 4,
+          "text": "Layered Depth\n歩いて入れるような奥行き。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n動きのある均衡を作る基本。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dirty Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Layered Depth"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Citizen Kaneは手前のテーブルや物を強調し、奥で交渉を見せます。The GraduateはBenjaminをMrs."
+        },
+        {
+          "index": 1,
+          "text": "Robinsonの曲げた脚越しに捉え、遮蔽と力関係を表します。In the Mood for Loveは壁や隙間越しに見せます。"
+        },
+        {
+          "index": 2,
+          "text": "The Revenantでは茂みや息、近くの自然が障害となります。"
+        },
+        {
+          "index": 3,
+          "text": "In the Mood for Love 2000\n戸口、壁、狭い建築の隙間越しに人物を捉える。"
+        },
+        {
+          "index": 4,
+          "text": "The Graduate 1967\nMrs. Robinsonの曲げた脚越しにBenjaminを囲む。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "In the Mood for Love 2000"
+        },
+        {
+          "index": 1,
+          "alt": "The Graduate 1967"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "偶然の写り込みは誤りです。場面と無関係な看板や頭が口を隠している場合が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "物とその縁、焦点を意図して選びます。無作為な前景は覗き見る構図ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のForeground Interestとは？"
+        },
+        {
+          "index": 1,
+          "text": "レンズと被写体の間に物を置き、奥行き、尺度、視線の入口、遮蔽を作る手法です。"
+        },
+        {
+          "index": 2,
+          "text": "Dirty Frameとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Foreground Interestは画面の一部に置けます。Dirty Frameは主に画面の縁を遮ります。整った画面の手前のグラスも前景のアクセントになります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "盗み見、交渉の手前の権力を示す物、人物の前の自然など、その場にいる感覚や障害を表したい場合に。重要な表情を隠さないようにします。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "物と焦点を指定します。例: Strong foreground object between lens and [Subject], dirty aperture of flowers, fence, or glass, layered depth. 実際の物に置き換え、明瞭かぼけているかも指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "前景を使った構図の例"
+    },
+    {
+      "index": 1,
+      "alt": "Dirty Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Layered Depth"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "In the Mood for Love 2000"
+    },
+    {
+      "index": 7,
+      "alt": "The Graduate 1967"
+    },
+    {
+      "index": 8,
+      "alt": "Foreground Interest"
+    }
+  ]
+}

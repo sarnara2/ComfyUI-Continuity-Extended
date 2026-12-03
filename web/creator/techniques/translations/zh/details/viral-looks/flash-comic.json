@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/flash-comic",
+  "sourceHtmlSha256": "045a1d88b865985d2e94cd3b927e15b28fc58958b6c31adb4e9f2789aac89d18",
+  "description": "Flash Comic 将漫画墨线与闪光结合：墨线边缘、半色调网点和强烈白色闪光，仿佛漫画格突然爆发。只有安静的漫画墨线而没有闪光，则是另一种相近风格。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合打击、揭示或仿佛被刊登与偷拍的笑点：主体处于动作中，保留一个局部颜色，不使用对话气泡。Comic 提供漫画页的视觉语言。"
+        },
+        {
+          "index": 1,
+          "text": "此风格加入白色闪光，像漫画格的光边框。不适合安静肖像；只有闪光照片而没有墨线也不够。"
+        },
+        {
+          "index": 2,
+          "text": "缺少印刷质感就是狗仔闪光照片；没有闪光则只是漫画。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视平机位，35 至 50 毫米镜头，固定摄影机，捕捉动作中途。使用墨线边缘、半色调网点、机顶硬闪和一个局部颜色。"
+        },
+        {
+          "index": 1,
+          "text": "不要对话气泡。提示词：Flash-comic of [Subject], inked edges plus a strobe bang, print and paparazzi in one hit."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合打击、揭示或仿佛被刊登的瞬间，不适合安静肖像，也不要加对话气泡。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Comic 有漫画页质感但没有闪光；2000s Paparazzi 有闪光但没有墨线。"
+        },
+        {
+          "index": 1,
+          "text": "Flash Comic 将两者合为一体。如果去掉闪光仍然成立，更接近 Comic。"
+        },
+        {
+          "index": 2,
+          "text": "Comic\n让世界呈现印刷质感。"
+        },
+        {
+          "index": 3,
+          "text": "2000s Paparazzi\n以闪光灯表现名望。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Comic"
+        },
+        {
+          "index": 2,
+          "alt": "2000s Paparazzi"
+        },
+        {
+          "index": 4,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《至尊神探》印刷般的面孔可以承接闪光效果；《蜘蛛侠：平行宇宙》提供可借鉴的印刷视觉语言，而非需要复制的画面。"
+        },
+        {
+          "index": 1,
+          "text": "静帧应该像爆发的漫画格。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见问题是只有漫画而没有闪光，或只有狗仔闪光而没有墨线，配方只完成一半。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：在动作中途同时使用墨线边缘和强烈白色闪光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Flash Comic 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "印刷视觉语言与闪光的结合：墨线边缘、半色调网点和强烈闪光，如同爆发的漫画格。"
+        },
+        {
+          "index": 2,
+          "text": "Flash Comic 与 Comic 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Comic 是带有印刷质感的真人画面；Flash Comic 额外加入狗仔式强闪。安静的墨线画面更接近 Comic。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Flash Comic？"
+        },
+        {
+          "index": 5,
+          "text": "适合打击、揭示或仿佛被刊登的瞬间；避免安静肖像和对话气泡。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Flash Comic 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "捕捉动作中途，然后写：Flash-comic of [Subject], inked edges plus a strobe bang, print and paparazzi in one hit. 保留一个局部颜色，不使用对话气泡。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Flash Comic 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Comic"
+    },
+    {
+      "index": 5,
+      "alt": "2000s Paparazzi"
+    },
+    {
+      "index": 7,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 8,
+      "alt": "Flash Comic"
+    }
+  ]
+}

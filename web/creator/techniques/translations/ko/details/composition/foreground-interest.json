@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/foreground-interest",
+  "sourceHtmlSha256": "5835151b585f0a286863adb2cd2d0ce8ec1017c042e4ee2957dfac2e5dab4363",
+  "description": "포그라운드 인터레스트는 꽃, 울타리, 유리, 테이블이나 몸처럼 눈에 띄는 가까운 물체를 렌즈와 피사체 사이에 둔다. 전경층으로 깊이, 규모, 시선의 진입 또는 부분적인 가림을 만든다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라 앞에 다른 것이 공간을 차지한다. 침대 기둥, 어깨나 위스키 잔이 가까운 영역을 차지하고 사건은 그 너머에서 진행된다."
+        },
+        {
+          "index": 1,
+          "text": "관객은 물리적인 위치를 느끼고 때로 원래 있어서는 안 될 곳에 있다고 느낀다."
+        },
+        {
+          "index": 2,
+          "text": "전경이 결정적인 얼굴을 가리거나 무작위 잡동사니일 때는 적합하지 않다. 중요한 입 앞의 선명한 화분은 깊이가 아니다."
+        },
+        {
+          "index": 3,
+          "text": "이는 실수다. 전경은 탁자 위의 총처럼 선명할 수도, 베일 같은 꽃처럼 흐릴 수도 있다."
+        },
+        {
+          "index": 4,
+          "text": "선명한 전경은 권력을, 흐린 전경은 엿듣는 시점을 표현한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "렌즈 가까이에 실제 물체를 두어 장애물로 읽히게 한다. 물체 경계와 눈·손의 위치를 맞춰 의도적으로 가린다."
+        },
+        {
+          "index": 1,
+          "text": "24~40mm의 넓거나 중간 광각은 가까운 덩어리를 강조한다. 층을 흐리게 하려면 조리개를 연다."
+        },
+        {
+          "index": 2,
+          "text": "전경 물체가 정보라면 조리개를 조인다. 렌즈와 [Subject] 사이의 강한 전경 물체, 꽃·울타리·유리와 층진 깊이를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "물건이 있는 방에 카메라를 위치시키거나 엿보거나 먼 사람 앞의 권력 물체를 보여 줄 때 사용한다. 보려던 결정적 표정을 전경으로 가리지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dirty Frame은 바깥 가장자리, 종종 전체 둘레를 가리는 관찰의 층이다. Foreground Interest는 가장자리를 가리지 않고 화면 아래의 한 물체일 수도 있다."
+        },
+        {
+          "index": 1,
+          "text": "Layered Depth는 전경뿐 아니라 중경과 배경도 행동을 담아야 한다. Frame within Frame은 물체가 아닌 명확한 내부 경계를 사용한다."
+        },
+        {
+          "index": 2,
+          "text": "Voyeur는 이런 층을 자주 사용하는 숨은 관찰자의 위치다."
+        },
+        {
+          "index": 3,
+          "text": "Dirty Frame\n원래 볼 수 없어야 할 장면을 보는 느낌."
+        },
+        {
+          "index": 4,
+          "text": "Layered Depth\n화면 속 공간을 걸어갈 수 있어야 한다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dirty Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Layered Depth"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Citizen Kane은 거래가 진행되는 화면 앞에 탁자와 물건을 둔다. The Graduate는 Mrs. Robinson의 구부러진 다리 사이로 Benjamin을 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "이는 가림과 권력의 농담이다. In the Mood for Love는 벽과 틈을 통해 관찰한다."
+        },
+        {
+          "index": 2,
+          "text": "The Revenant는 풀과 숨, 가까운 자연을 장식이 아닌 장애물로 사용한다."
+        },
+        {
+          "index": 3,
+          "text": "In the Mood for Love 2000\n문간, 벽과 좁은 건축물 틈 너머로 인물을 본다."
+        },
+        {
+          "index": 4,
+          "text": "The Graduate 1967\nMrs. Robinson의 구부러진 다리 사이로 Benjamin을 담는다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "In the Mood for Love 2000"
+        },
+        {
+          "index": 1,
+          "alt": "The Graduate 1967"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "우연한 잡동사니가 될 수 있다. 장면과 관계없이 메뉴판이나 머리가 입을 가르는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "물체와 경계, 초점을 의도적으로 선택한다. 무작위 전경은 가려진 관찰 시점이 아니다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Foreground Interest란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "렌즈와 피사체 사이의 가까운 물체가 깊이, 규모, 진입 또는 가림의 역할을 하는 구도입니다. 꽃, 울타리, 유리, 탁자나 몸이 카메라의 위치를 느끼게 합니다."
+        },
+        {
+          "index": 2,
+          "text": "Foreground Interest와 Dirty Frame의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Foreground Interest는 화면 한 영역에 놓인 눈에 띄는 가까운 층입니다. Dirty Frame은 흔히 전체 가장자리를 흐린 물체가 차지합니다. 깨끗한 화면의 위스키 잔도 전경 요소가 될 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Foreground Interest는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "엿듣기, 거래 앞의 권력 물체 또는 인물 앞의 자연처럼 위치와 가림을 느껴야 할 때 사용합니다. 중요한 표정을 우연히 가리지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Foreground Interest를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "렌즈와 [Subject] 사이의 실제 물체를 지정하고 꽃, 울타리 또는 유리로 층진 깊이를 만드세요. 전경이 선명한지 흐린지도 밝힙니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Foreground Interest example"
+    },
+    {
+      "index": 1,
+      "alt": "Dirty Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Layered Depth"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "In the Mood for Love 2000"
+    },
+    {
+      "index": 7,
+      "alt": "The Graduate 1967"
+    },
+    {
+      "index": 8,
+      "alt": "Foreground Interest"
+    }
+  ]
+}

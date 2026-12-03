@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/monet-muse",
+  "sourceHtmlSha256": "a7528877ede96ccbc03940bda8b40e21571ea67555e67b79b015fe55e8982b79",
+  "description": "Monet Muse 将摄影场景融入破碎色块：花园点笔、水面笔触和观者眼中的视觉混色。光线是主体，简单失焦无法替代笔触。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合田园、记忆或如画的野餐：高位阳光、花园或河流，面孔几乎融化但仍能辨认。Canvas 则显示笔触和画布纹理。"
+        },
+        {
+          "index": 1,
+          "text": "这里强调视觉混色；硬墨线属于 Comic。"
+        },
+        {
+          "index": 2,
+          "text": "夜间霓虹通常不适合，除非刻意制造冲突；单纯模糊照片也不够，需要点笔。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "在花园或水边以视平机位固定拍摄，35 至 85 毫米镜头。高位阳光或 Golden Hour 是真正的主体。"
+        },
+        {
+          "index": 1,
+          "text": "要求破碎色块、在观看距离混合的笔触，同时保留足够轮廓以辨认人物。提示词：Monet-muse image of [Subject], broken color, garden light, water as dabs, impression as grade."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合田园、破碎色彩的记忆和笔触表现的水面；不要只用模糊，也不要使用夜间霓虹，除非冲突就是目的。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Canvas 强调油画物体、画布和笔毛纹理；Monet Muse 强调视觉混色和光线。"
+        },
+        {
+          "index": 1,
+          "text": "Golden Hour 是没有点笔的阳光；Sketch 强调线条。"
+        },
+        {
+          "index": 2,
+          "text": "不要硬墨线，那属于 Comic。"
+        },
+        {
+          "index": 3,
+          "text": "Canvas\n世界由颜料构成。"
+        },
+        {
+          "index": 4,
+          "text": "Golden Hour\n短暂的真实光线。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Canvas"
+        },
+        {
+          "index": 1,
+          "alt": "Golden Hour"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《透纳先生》将水面与天空中的光作为劳动来观察。"
+        },
+        {
+          "index": 1,
+          "text": "《印象派》以时代重现表现破碎色彩；重点是光，而非清漆。"
+        },
+        {
+          "index": 2,
+          "text": "不要复制一幅画。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是照片模糊加绘画滤镜，或加入硬漫画墨线；迹象是只有失焦而没有点笔。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：破碎色块、花园或水面、视觉混色以及底层轮廓。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Monet Muse 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "破碎色彩的配方：以点笔表现花园或水面，让光成为主体，色块在眼中混合；模糊并不够。"
+        },
+        {
+          "index": 2,
+          "text": "Monet Muse 与 Canvas 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Canvas 显示画布和笔毛纹理；Monet Muse 把形体融入视觉混色的点笔。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Monet Muse？"
+        },
+        {
+          "index": 5,
+          "text": "适合田园、记忆和如画的野餐；避免夜间霓虹和只有模糊的滤镜。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Monet Muse 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "花园或水面、高位阳光，然后写：Monet-muse image of [Subject], broken color, garden light, water as dabs, impression as grade. 要求点笔，而非失焦。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Monet Muse 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Canvas"
+    },
+    {
+      "index": 2,
+      "alt": "Golden Hour"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Monet Muse"
+    }
+  ]
+}

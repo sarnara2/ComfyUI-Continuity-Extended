@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/silhouette",
+  "sourceHtmlSha256": "0e16ba893757e190e0b4e81b1ddf1820aa726ff27c27989f1aea478f3a31acd8",
+  "description": "Silhouette 将主体置于较亮背景前并保持暗色，使人物以形状而非立体面部细节可读；轮廓和姿态承担表达。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "身份不如象征重要：山脊骑手、月亮前自行车或门口人物，观众仅凭轮廓辨认动作。"
+        },
+        {
+          "index": 1,
+          "text": "两个形状合并会使表达丢失；台词需要看嘴，或需要外套毛孔与色彩时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "少量 Rim Light 不等于剪影；如果能看出眼睛颜色，人物曝光过高。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "按明亮背景曝光，如天空、门口、火或太阳；主体不打主光，或远低于背景。"
+        },
+        {
+          "index": 1,
+          "text": "背光可来自天空，但不作为面部主光；分开肢体、帽子和道具，使轮廓可辨。"
+        },
+        {
+          "index": 2,
+          "text": "背景可为硬阳光或明亮阴天，主体只需曝光不足。提示词：Silhouette of [Subject] as a dark shape against a bright ground, surface detail gone, mythic outline only."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "形状比身份重要时使用，如穿门离开或暮色中的人物；动作无法从轮廓辨认时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Backlight 按背景曝光可形成剪影，稍保留面部则可形成亮边；Rim Light 保留一线高光，Silhouette 通常不保留。"
+        },
+        {
+          "index": 1,
+          "text": "Cameo Lighting 相反，是黑背景上受光的人物；Low-Key Lighting 仍在光池中塑造部分细节。"
+        },
+        {
+          "index": 2,
+          "text": "Backlight\n让暗人物与暗背景分离。"
+        },
+        {
+          "index": 3,
+          "text": "Rim Light\n图形化轮廓，保留少量身体细节。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Backlight"
+        },
+        {
+          "index": 2,
+          "alt": "Rim Light"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《E.T. 外星人》让自行车与骑行者以剪影穿过月亮。"
+        },
+        {
+          "index": 1,
+          "text": "《搜索者》让人物孤立在明亮门口和风景前；《阿拉伯的劳伦斯》与《007：大破天幕杀机》用沙漠和太阳将身体变成象征。"
+        },
+        {
+          "index": 2,
+          "text": "E.T. the Extra-Terrestrial 1982\n自行车与骑行者以剪影穿过月亮。"
+        },
+        {
+          "index": 3,
+          "text": "The Searchers 1956\n人物孤立在明亮门口和风景前。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "E.T. the Extra-Terrestrial 1982"
+        },
+        {
+          "index": 1,
+          "alt": "The Searchers 1956"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是亮边肖像，或暗背景上的浑浊欠曝：眼睛可见，或黑人物处于黑背景。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：提高背景亮度、关掉身体主光，并分开肢体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Silhouette 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "主体在较亮背景前保持暗色，使轮廓与姿态而非面部细节可读。"
+        },
+        {
+          "index": 2,
+          "text": "Silhouette 与 Rim Light 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Silhouette 是亮背景上的未塑形暗影；Rim Light 在暗人物边缘保留一线高光，常位于暗背景。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Silhouette？"
+        },
+        {
+          "index": 5,
+          "text": "轮廓就是表达时，如离开、到达或象征；面孔必须说话时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Silhouette 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求亮背景前暗色形状、没有表面细节、肢体分开；按天空或门口曝光，而非按脸曝光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Silhouette 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Backlight"
+    },
+    {
+      "index": 5,
+      "alt": "Rim Light"
+    },
+    {
+      "index": 6,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 7,
+      "alt": "E.T. the Extra-Terrestrial 1982"
+    },
+    {
+      "index": 8,
+      "alt": "The Searchers 1956"
+    },
+    {
+      "index": 9,
+      "alt": "Silhouette"
+    }
+  ]
+}

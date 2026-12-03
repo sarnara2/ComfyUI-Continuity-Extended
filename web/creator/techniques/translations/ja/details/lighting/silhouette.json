@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/silhouette",
+  "sourceHtmlSha256": "0e16ba893757e190e0b4e81b1ddf1820aa726ff27c27989f1aea478f3a31acd8",
+  "description": "Silhouetteは明るい背景に対して被写体を暗く置き、顔の立体感ではなく形として見せるショットです。表面の細部を消し、身振りと輪郭で伝えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物の身元より象徴を優先します。尾根の騎手、月を横切る自転車、扉の人物など、輪郭だけで行動を認識できます。"
+        },
+        {
+          "index": 1,
+          "text": "二つの形が重なると意味が失われます。台詞のため口元が必要な場合や、コートの毛穴や色を残したい場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "少しの縁光だけではSilhouetteとは限りません。目の色が分かるなら人物が明るすぎます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空、扉、火、太陽など明るい背景に露出を合わせます。人物の主光を消すか背景より十分弱くします。"
+        },
+        {
+          "index": 1,
+          "text": "空などから後方光を使えますが、顔の主光にはしません。手足、帽子、小道具を分離し、輪郭を読みやすくします。"
+        },
+        {
+          "index": 2,
+          "text": "背景光は硬い太陽でも明るい曇天でも構いません。人物は露出不足にします。プロンプト例：[Subject]を明るい背景に対する暗いSilhouette、表面の細部なし、象徴的な輪郭のみ。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "扉から去る人物、夕暮れを背景にした人物など、身元より形が重要なときに使います。輪郭から動作が読めない場合には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Backlightは背景に露出を合わせればSilhouetteを、顔を少し見せればRimを作れます。Rim Lightは細いハイライトを残し、Silhouetteは通常残しません。"
+        },
+        {
+          "index": 1,
+          "text": "Cameo Lightingは逆に黒背景へ明るい人物を置きます。Low-Keyは光だまりの中に立体感を残します。"
+        },
+        {
+          "index": 2,
+          "text": "Backlight\n暗い世界から暗い人物を分離します。"
+        },
+        {
+          "index": 3,
+          "text": "Rim Light\n輪郭を強調しつつ身体を少し見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Backlight"
+        },
+        {
+          "index": 2,
+          "alt": "Rim Light"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『E.T.』は月の前を横切る自転車と乗り手をシルエットにします。"
+        },
+        {
+          "index": 1,
+          "text": "『捜索者』は明るい扉と風景に対して人物を分離します。『アラビアのロレンス』や『007 スカイフォール』も砂漠や太陽を明るい背景にし、身体を象徴的な形にします。"
+        },
+        {
+          "index": 2,
+          "text": "E.T. the Extra-Terrestrial 1982\n自転車と乗り手が月の前をシルエットで横切ります。"
+        },
+        {
+          "index": 3,
+          "text": "The Searchers 1956\n明るい扉と風景に対して人物が分離されます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "E.T. the Extra-Terrestrial 1982"
+        },
+        {
+          "index": 1,
+          "alt": "The Searchers 1956"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはRimの肖像や暗い背景での濁った露出不足です。目が見える、または黒い背景に黒い人物があることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "背景を明るくし、身体への主光を消し、手足を分離します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるSilhouetteとは？"
+        },
+        {
+          "index": 1,
+          "text": "明るい背景に対して被写体を暗く置き、顔の細部ではなく輪郭と身振りを示す手法です。"
+        },
+        {
+          "index": 2,
+          "text": "SilhouetteとRim Lightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Silhouetteは明るい背景に立体感のない暗い形を置きます。Rim Lightは暗い人物の端に細いハイライトを残し、背景も暗い場合があります。"
+        },
+        {
+          "index": 4,
+          "text": "Silhouetteはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "出発、到着、象徴など輪郭自体が意味を持つときです。顔で台詞を見せる必要がある場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でSilhouetteを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "明るい背景に暗い形、表面の細部なし、手足を分離、と指定します。顔ではなく空や扉に露出を合わせます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Silhouetteの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Backlight"
+    },
+    {
+      "index": 5,
+      "alt": "Rim Light"
+    },
+    {
+      "index": 6,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 7,
+      "alt": "E.T. the Extra-Terrestrial 1982"
+    },
+    {
+      "index": 8,
+      "alt": "The Searchers 1956"
+    },
+    {
+      "index": 9,
+      "alt": "Silhouette"
+    }
+  ]
+}

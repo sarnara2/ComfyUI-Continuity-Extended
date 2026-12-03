@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/high-key",
+  "sourceHtmlSha256": "ec017b14600f6755c116cf13480d8da70f7fec38f503a837cb57348c4990e169",
+  "description": "High-Key Lightingは比較的低いコントラスト、明るい露出、少ない深い影によって、画面を開放的で読みやすく保つ照明です。明暗比の設計であり、露出オーバーの指示ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "喜劇、天国、病院、菓子店などを安全、清潔、人工的に完璧な世界として見せます。強い色も使えますが、影は黒く落ちません。"
+        },
+        {
+          "index": 1,
+          "text": "明るさの中で不機嫌な演技を見せ、安心が偽りだと示すこともできます。犯罪、夜、隠れる場所が必要な場面には通常向きません。"
+        },
+        {
+          "index": 2,
+          "text": "明るいことと白飛びは異なります。すべてが同じ白になれば材質や顔の情報が失われます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "大きな光源、多めのFill、壁や天井からの反射を使い、明暗比を2:1程度またはそれ以下にします。主光の方向は残せます。"
+        },
+        {
+          "index": 1,
+          "text": "肌、菓子、壁の明部の細部を保ちます。昼光やパステルに合う色を使い、無機質な空間なら少し冷たく、甘い世界なら暖かくできます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]にHigh-Key Lighting、明るく均等な光、影を最小限に、3分の1段程度明るい開放的な露出、楽観または無機質な未来。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "喜劇の室内、ショールーム、病院、開放的なおもちゃの世界に使います。露出オーバーの同義語にせず、殺人現場では皮肉の意図がある場合を除き使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low-Keyは限定された光と大きな影を使う反対の明暗比です。Soft Lightは光の硬さで、柔らかいLow-Keyも可能です。"
+        },
+        {
+          "index": 1,
+          "text": "Glamは大きな主光で顔を魅力的に見せますが、部屋は高コントラストにもできます。Cameo Lightingは人物を黒背景に分離し、High-Keyの開放的な世界とは逆です。"
+        },
+        {
+          "index": 2,
+          "text": "Soft Light\n美しさ、記憶、優しさを示します。"
+        },
+        {
+          "index": 3,
+          "text": "Low-Key Lighting\n謎、犯罪、道徳的な暗さを表します。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『シェルブールの雨傘』は鮮やかな室内を明るく照らし、人工的で明確なロマンスを作ります。『バービー』は明部の細部を保った明るい世界を設計します。"
+        },
+        {
+          "index": 1,
+          "text": "『2001年宇宙の旅』はディスカバリー号の空間を明るく清潔に見せ、『マリー・アントワネット』も明るい部屋を多く使います。"
+        },
+        {
+          "index": 2,
+          "text": "The Umbrellas of Cherbourg 1964\n鮮やかな室内が人工的で明るいロマンスを支えます。"
+        },
+        {
+          "index": 3,
+          "text": "Barbie 2023\n慎重に制御された明るいバービーランド。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Umbrellas of Cherbourg 1964"
+        },
+        {
+          "index": 1,
+          "alt": "Barbie 2023"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは露出オーバーや、暗い部屋の柔らかい光です。白飛びした壁、または黒い背景の中だけ明るい顔が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "セット全体のコントラストを下げ、明部の細部を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるHigh-Key Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "低コントラストで明るく、深い影が少ない照明です。色や立体感を残せ、必ずしも露出オーバーではありません。"
+        },
+        {
+          "index": 2,
+          "text": "High-KeyとLow-Keyの違い"
+        },
+        {
+          "index": 3,
+          "text": "High-Keyは低い明暗比で画面を開放的に保ちます。Low-Keyは高コントラストで画面の大部分を影にします。"
+        },
+        {
+          "index": 4,
+          "text": "High-Key Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "喜劇、無機質な空間、ショールーム、菓子のように明るい世界に使います。暗さで情報を隠す場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でHigh-Key Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "明るく均等な照明、少ない影、大きな光源、明部の質感の保持を指定します。露出を上げる場合も3分の1段程度に抑えます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "High-Key Lightingの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 4,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 6,
+      "alt": "The Umbrellas of Cherbourg 1964"
+    },
+    {
+      "index": 7,
+      "alt": "Barbie 2023"
+    },
+    {
+      "index": 8,
+      "alt": "High-Key Lighting"
+    }
+  ]
+}

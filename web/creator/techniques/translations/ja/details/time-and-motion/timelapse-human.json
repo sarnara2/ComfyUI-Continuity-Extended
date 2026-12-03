@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/timelapse-human",
+  "sourceHtmlSha256": "f2573a99ac45b72c30cddc460155c058c2b63df656be5949147ca8ac268bb911",
+  "description": "一人をほぼ静止させ、その周囲の群衆を間隔撮影で速い流れにする表現です。人物と世界の時間の差で孤立を見せます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物が待ち、決断し、悲しむ間に街は数時間進み、通勤客が流れになります。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを固定して差を読みやすくし、人物のわずかな揺れは許せます。"
+        },
+        {
+          "index": 2,
+          "text": "人物が普通の速度で歩くと条件が変わります。世界が止まり人物が動くならFrozen in Motion、天候が主題ならTimelapse Landscapeです。"
+        },
+        {
+          "index": 3,
+          "text": "The Matrixのロビーは群衆の間隔撮影ではなくBullet Timeに近い例です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物の位置とカメラを固定し、通行人を長い間隔で撮るか、静かな演技を群衆のタイムラプスに合成します。"
+        },
+        {
+          "index": 1,
+          "text": "物語上の必要がなければ人物の影を一日分動かしません。プロンプト: Timelapse human of [Subject] frozen in a rushing crowd, people as smoke, one still will."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一人が駅や広場で静止し、群衆が流れになる場合に。止まった街の中を人物が歩く表現には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Time-Lapseを群衆に適用し、主役を保持します。Frozen in Motionは群衆を止めて人物やカメラを動かします。"
+        },
+        {
+          "index": 1,
+          "text": "Bullet Timeは止まった瞬間を周回し、Timelapse Landscapeは天候を速くします。"
+        },
+        {
+          "index": 2,
+          "text": "Fast Motionは主役も加速します。"
+        },
+        {
+          "index": 3,
+          "text": "Time-Lapse\n天候や朝への変化を見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Frozen in Motion\n世界を止め、一部を動かす。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Frozen in Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Koyaanisqatsiは群衆をシステムとして見せます。静止した人物の周りの速い群衆は広告や音楽映像で使われる関連表現です。"
+        },
+        {
+          "index": 1,
+          "text": "The Matrixのロビーの静止はBullet Timeに属します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frozen in MotionやBullet Timeとは異なります。群衆が止まり人物が歩く、停止した物の周囲をカメラが回る場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "人物を保持し、群衆を速くし、カメラを固定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTimelapse Humanとは？"
+        },
+        {
+          "index": 1,
+          "text": "一人をほぼ静止させ、間隔撮影した群衆を速く動かし、時間の差で孤立を見せる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Frozen in Motionとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Timelapse Humanは人物の周囲の世界を速くし、Frozen in Motionは世界を止めて人物やカメラを動かします。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "駅、ロビー、街が流れになる中、一人を静かな軸にしたい場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "静止した[Subject]の周囲の群衆がタイムラプスで流れ、カメラは固定されるよう指定します。止まった群衆を人物が歩く表現は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "人物と群衆のタイムラプスの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Frozen in Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Timelapse Human"
+    }
+  ]
+}

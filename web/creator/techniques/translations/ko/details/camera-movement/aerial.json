@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/aerial",
+  "sourceHtmlSha256": "fc2250c56472be3e0113b515663f1e2d578a9a9c04ac7cad97ab1f9a30c720d4",
+  "description": "에어리얼은 높은 비행 카메라로 넓은 지역을 내려다보아 지형이 지도처럼 읽히고 인물이나 차량이 작게 보이는 촬영이다. 헬리콥터, 드론 또는 가상 경로를 사용하며 고도와 안정적인 수평선이 핵심이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "세계의 규모를 연다. 높은 이동 시점이 작은 여행자나 차량과 넓은 환경의 관계를 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "대상을 따라가거나 앞지르거나 떠나며 풍경을 배경 그림이 아닌 힘으로 만든다. 얼굴을 보여 주는 장면에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "눈맞춤이나 속삭임이 중요하다면 내려온다. 기준 대상이 전혀 없는 항공 화면은 기상 영상처럼 보일 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "안전한 헬리콥터, 드론 또는 가상 경로를 계획한다. 수평선을 안정적으로 유지하고 나무, 산등성이, 탑 같은 전경이 지나가며 높이를 보여 주게 한다."
+        },
+        {
+          "index": 1,
+          "text": "눈에 보이는 피사체 기준점을 유지하고 비현실적인 고도 변화를 피한다. 오래된 헬리콥터 영상을 드론 촬영이라고 부르지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "높은 비행 카메라에서 [Subject]를 촬영하고 지형은 지도처럼, 인물은 도시나 땅 속에서 작게 보이며 규모를 우선한다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "산길의 자동차, 능선의 기수, 도시 격자처럼 장소가 사람보다 크게 느껴져야 할 때 사용한다. 거리 높이의 와이드로 공간 설명이 충분하면 기본 설정처럼 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aerial Pullback은 지형이 화면을 지배할 때까지 뒤로 물러난다. Aerial Push In은 공중에서 대상을 향해 내려가거나 다가간다."
+        },
+        {
+          "index": 1,
+          "text": "FPV Drone은 좁은 틈을 통과하는 주관적인 비행이다. 에어리얼은 터널보다 지도에 가깝다."
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback\n한 장을 마무리하고 더 넓은 지형을 보여 준다."
+        },
+        {
+          "index": 3,
+          "text": "Aerial Push In\n거대한 체계에서 한 사람을 찾아낸다."
+        },
+        {
+          "index": 4,
+          "text": "FPV Drone\n매우 가까운 거리와 빠른 속도. 크레인보다 렌즈가 달린 미사일에 가깝다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Push In"
+        },
+        {
+          "index": 4,
+          "alt": "FPV Drone"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Shining은 산길을 지나는 자동차를 항공 시점으로 추적하며 시작한다. Skyfall은 넓은 풍경과 이동을 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "Lawrence of Arabia와 Sicario는 사막과 국경을 단순한 배경이 아닌 적극적인 공간으로 다룬다."
+        },
+        {
+          "index": 2,
+          "text": "The Shining 1980\n도입부에서 산길의 자동차를 항공 시점으로 추적한다."
+        },
+        {
+          "index": 3,
+          "text": "Skyfall 2012\n넓은 풍경과 이동의 장면을 보여 준다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Shining 1980"
+        },
+        {
+          "index": 1,
+          "alt": "Skyfall 2012"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "창문 사이로 통과하는 FPV 비행으로 잘못 표현될 수 있다. 카메라가 건물 안에 있고 수평선이 심하게 돌아가는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "높이를 유지하고 인물이나 차량이 작은 기준점으로 읽히게 하며 지형이 지도처럼 남도록 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Aerial이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "높은 비행 시점에서 넓은 지역을 지도처럼 보여 주고 그 안의 인물이나 차량은 작게 표현하는 촬영입니다."
+        },
+        {
+          "index": 2,
+          "text": "Aerial과 FPV Drone의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Aerial은 땅이나 도시를 높은 지도처럼 보여 줍니다. FPV는 공간을 조종하며 종종 낮고 좁게 통과하는 비행입니다."
+        },
+        {
+          "index": 4,
+          "text": "Aerial은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "새로운 세계를 열거나 사람과 땅의 규모를 비교할 때 사용합니다. 얼굴이나 방이 중심인 장면에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Aerial을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "높은 비행 카메라, 안정적인 수평선, 읽기 쉬운 풍경 속 작은 피사체를 지정하세요. 예: Aerial of [Subject] from a high flying camera, geography readable as a map, scale first."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Aerial 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Push In"
+    },
+    {
+      "index": 7,
+      "alt": "FPV Drone"
+    },
+    {
+      "index": 9,
+      "alt": "The Shining 1980"
+    },
+    {
+      "index": 10,
+      "alt": "Skyfall 2012"
+    },
+    {
+      "index": 11,
+      "alt": "Aerial"
+    }
+  ]
+}

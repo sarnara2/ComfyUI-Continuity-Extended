@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/interview",
+  "sourceHtmlSha256": "76c35c875082e3cd79aeabf604b05ca5042a5111ab195f645502824d18aa76a2",
+  "description": "Interview 是稳定的访谈构图：视线略偏离镜头，暗示旁边有听者；人物通常回答观众没有听到的问题。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "访谈不只是 MCU，而是社会几何：人物对摄影机旁的人说话，视线空间朝向听者，观众旁听回答。"
+        },
+        {
+          "index": 1,
+          "text": "直视镜头是告白、主持或警告的不同约定；两名虚构角色同场应使用 OTS 或双人镜头。"
+        },
+        {
+          "index": 2,
+          "text": "若无意打破第四面墙，不应看镜头；保持景别稳定，围绕面孔搜寻会让证词像音乐视频。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常用 Medium Close-Up 或稍松的 Close-Up，摄影机平视。"
+        },
+        {
+          "index": 1,
+          "text": "视线偏离镜头几度朝向隐含采访者，在该侧保留视线空间。"
+        },
+        {
+          "index": 2,
+          "text": "使用有依据的简单主光及眼神光。提示词：Interview frame of [Subject], talking-head distance, eyeline just off lens, a listener implied."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "纪录证词、伪纪录片告白或剧情中的访谈插镜适用；除非直接对观众说话，否则不要直视镜头，也不要替代应使用 OTS 的双人场景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "MCU 只是裁切；Interview 还包含偏镜头视线和隐含听者。Eye Level 只指高度。"
+        },
+        {
+          "index": 1,
+          "text": "Over-the-Shoulder 会显示提问者；Video Portrait 常将脸当作研究对象，不一定有问答。"
+        },
+        {
+          "index": 2,
+          "text": "Interview 是证词的空间关系。"
+        },
+        {
+          "index": 3,
+          "text": "Medium Close-Up\n交谈但不丢失身体语言。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Medium Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《战争迷雾》以回答问题的面孔呈现政策；《监视资本主义：智能陷阱》等社会议题影片也用稳定景别、偏镜头视线和隐含听者。"
+        },
+        {
+          "index": 1,
+          "text": "重点是有人正在被提问。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是眼睛直视镜头的普通 MCU，或虚构场景的 OTS；主持人凝视或第二角色入画是信号。"
+        },
+        {
+          "index": 1,
+          "text": "使用偏镜头视线、隐含听者及稳定访谈景别。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Interview 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "人物回答画外提问者的访谈设置，景别稳定，视线略偏镜头，即使听者不出现也被暗示。"
+        },
+        {
+          "index": 2,
+          "text": "Interview 与 Medium Close-Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "MCU 只是胸部以上景别；Interview 是偏镜头视线、朝提问者的空间和证词任务，可略紧或略松。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Interview？"
+        },
+        {
+          "index": 5,
+          "text": "证词、纪录片访谈或借用此约定的剧情；需 OTS 的双人场景或无意直接讲话时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Interview 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Interview frame of [Subject], talking-head distance, eyeline just off lens, a listener implied. 加视线空间和平视；视频保持景别，不要游览房间。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Interview 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Medium Close-Up"
+    },
+    {
+      "index": 2,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Interview"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/insert",
+  "sourceHtmlSha256": "4a30bc3ecfedd3562022f6c53cc390bc1d8edcd51cab83a7603d5cb3ecafce11",
+  "description": "Insert Shot 紧拍与故事有关的物件、手部动作、屏幕或文字，以真实尺度指向将会重要的细节。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Insert 不是漂亮道具间歇，而是广景无法证明的事实：笔迹、门闩、开始颤动的水杯或掌心钥匙。"
+        },
+        {
+          "index": 1,
+          "text": "手应保持真实尺度，物件的主光应与场景匹配。"
+        },
+        {
+          "index": 2,
+          "text": "离开动作看墙钟或另一房间听者属于 Cutaway；发光商品英雄镜头也不是此功能。"
+        },
+        {
+          "index": 3,
+          "text": "即使物件机制没有回报、只是情节麦高芬，Insert 本身仍须拍成可读的物件。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "按物件选择景别，匹配场景主光方向和颜色，使剪辑属于同一空间。"
+        },
+        {
+          "index": 1,
+          "text": "只有细节很小时才用微距；信件可用 50mm 近裁，手保持真实尺度，避免巨大手指。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Tight close-up of an object that carries the plot near [Subject]: a glass, a letter, a latch. Hands at real scale."
+        },
+        {
+          "index": 3,
+          "text": "不要发光皮肤。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "钥匙、信、门闩或颤动水杯稍后重要时使用；不要插入从不回来的装饰物，也不要给杂乱房间中的物件打商品目录光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cutaway 离开主要动作拍环境或观察者；Extreme Close-Up 是景别，Insert 是功能，可同样紧。"
+        },
+        {
+          "index": 1,
+          "text": "Cut-In 切近广景已证明的物件，常同轴；Gesture 拍身体动作而非物件。"
+        },
+        {
+          "index": 2,
+          "text": "Product Lighting 将物件作为商业肖像，是不同任务。"
+        },
+        {
+          "index": 3,
+          "text": "Cutaway\n掩盖剪接、展示钟或让房间评论。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        },
+        {
+          "index": 5,
+          "text": "Choker Shot\n情绪无处隐藏。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cutaway"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        },
+        {
+          "index": 4,
+          "alt": "Choker Shot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《后窗》以光学细节作为情节事实；《十二宫》关注笔迹和纸张。"
+        },
+        {
+          "index": 1,
+          "text": "《美人计》让隐藏钥匙成为关键；《侏罗纪公园》用杯中水揭示逼近振动。"
+        },
+        {
+          "index": 2,
+          "text": "《马耳他之鹰》和《西北偏北》以物件组织追逐；Insert 是这些物件的画面。"
+        },
+        {
+          "index": 3,
+          "text": "《马耳他之鹰》（1941）\n被追寻的雕像组织相互竞争的忠诚。"
+        },
+        {
+          "index": 4,
+          "text": "《西北偏北》（1959）\n间谍材料主要因围绕它的追逐而重要。"
+        },
+        {
+          "index": 5,
+          "text": "《美人计》（1946）\n隐藏钥匙成为关键物件。"
+        },
+        {
+          "index": 6,
+          "text": "《公民凯恩》（1941）\n雪橇及其铭文在结尾重要。"
+        },
+        {
+          "index": 7,
+          "text": "《侏罗纪公园》（1993）\n杯中水揭示逼近的振动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是离开动作的 Cutaway 或商品目录式 Product；另一房间的钟或情节信件上的黑色背景反光是信号。"
+        },
+        {
+          "index": 1,
+          "text": "同场景、同光线、真实物件尺度，并有故事理由观看。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Insert Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "紧拍与故事有关的物件、手部动作、屏幕或文字，通常切入广景，手和物件保持真实尺度。"
+        },
+        {
+          "index": 2,
+          "text": "Insert Shot 与 Cutaway 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Insert 留在主要动作的信、门闩或杯子；Cutaway 离开动作看钟、街道或听者。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Insert Shot？"
+        },
+        {
+          "index": 5,
+          "text": "细节稍后重要而广景无法证明时；装饰或需要离开场景展示环境时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Insert Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Tight close-up of an object that carries the plot near [Subject]. 指定物件、真实手部尺度及匹配场景光线，不要商品目录光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Insert Shot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Cutaway"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Choker Shot"
+    },
+    {
+      "index": 8,
+      "alt": "Insert Shot"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/transformation",
+  "sourceHtmlSha256": "005d329144f2cfac13c5bd920b6903f42f9637846efc7dfc6ed5787eb7e2ce97",
+  "description": "Transformation 让身体、房间或物件在连续视野中变成其他状态；摄影机持续观看，稳定锚点使变化可读。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一个吻让餐厅变成记忆，一个人分阶段变成动物。"
+        },
+        {
+          "index": 1,
+          "text": "液体取得面孔；观众不能通过剪辑跳过变化时使用。"
+        },
+        {
+          "index": 2,
+          "text": "仅需两个轮廓间特征点变形，或新场景直接开始时不适合；两个对齐肖像可用 Morphing。"
+        },
+        {
+          "index": 3,
+          "text": "身体和世界同时随机融化会失去锚点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先决定什么保持稳定。主体稳定、世界变化时匹配姿势、接触和主光，通过运动、遮挡、投影、布景变化或跟踪合成替换背景。"
+        },
+        {
+          "index": 1,
+          "text": "身体变化可按顺序安排化妆、木偶或数字变化，保留重量和努力；新状态照明仍须符合皮肤上的光源。"
+        },
+        {
+          "index": 2,
+          "text": "提示主体 transformation：a body, room, or object becoming something else in continuous view."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "变化本身是动作时使用，如记忆房间、怪物阶段或物质形成面孔；未匹配静帧间的变形不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Morphing 在匹配轮廓间插值；Transformation 可为实拍、建筑变化或稳定人物周围换世界。"
+        },
+        {
+          "index": 1,
+          "text": "Morph 将变形作为剪辑接合；狼人等生物阶段也依赖表演和化妆，不只是变形。"
+        },
+        {
+          "index": 2,
+          "text": "Morphing\n变化本身可见。"
+        },
+        {
+          "index": 3,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        },
+        {
+          "index": 4,
+          "text": "Anamorphic Flare\n让夜灯和车灯在镜头上写字。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Morphing"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《迷魂记》的旋转吻让周围场景进入记忆；《暖暖内含光》让记忆空间围绕情侣变化。"
+        },
+        {
+          "index": 1,
+          "text": "《美国狼人在伦敦》和《变蝇人》将身体作为可见状态变化；《终结者2》和《深渊》也展示重组的形体。"
+        },
+        {
+          "index": 2,
+          "text": "借用变化语法。"
+        },
+        {
+          "index": 3,
+          "text": "《迷魂记》（1958）\n旋转吻使周围场景转向斯科蒂的记忆。"
+        },
+        {
+          "index": 4,
+          "text": "《暖暖内含光》（2004）\n记忆空间围绕人物变化或失去连续性。"
+        },
+        {
+          "index": 5,
+          "text": "《终结者2》（1991）\nT-1000 在场景中变形并重组。"
+        },
+        {
+          "index": 6,
+          "text": "《深渊》（1989）\n水形成的伪足取得一张脸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是一切都随意 Morph：脸和墙同时融化且没有锚点。"
+        },
+        {
+          "index": 1,
+          "text": "保持稳定感知中心，设计明确的状态变化。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Transformation 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "让身体、房间或物件在连续视野中变成其他状态；变化本身是场景，而非切到新状态。"
+        },
+        {
+          "index": 2,
+          "text": "Transformation 与 Morphing 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Morphing 是匹配形态的几何插值；Transformation 可通过化妆、移动布景或稳定主体周围交换世界实现。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Transformation？"
+        },
+        {
+          "index": 5,
+          "text": "观众必须看到变化过程，如记忆房间、生物阶段或物质形成面孔时；简单淡化或未匹配变形不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Transformation 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Transformation of [Subject], a body, room, or object becoming something else in continuous view. 指定锚点和新状态，视频中在整镜期间变化。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Transformation 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Morphing"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Transformation"
+    }
+  ]
+}

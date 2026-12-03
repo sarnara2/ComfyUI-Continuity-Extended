@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/cut-ins",
+  "sourceHtmlSha256": "0d73cbd007bb4c354e75845f860fa16254d0e96cfc5b2df11de3e6b47b905407",
+  "description": "Cut-inは同じ空間の広い画にすでに存在する対象の細部へ、通常は同じ軸に沿って近づくショットです。手、電話、傷など、広い画では確認できない情報を示します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Master Shotにすでにテーブルがあり、Cut-inで電話の文字、袖口の血、グラスを握る手を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "対象が広い画にあったため、観客は突然別の場所へ移ったとは感じず、情報を得たと感じます。"
+        },
+        {
+          "index": 2,
+          "text": "空間に存在しなかった手紙を突然出す場合や、別の壁の時計へ離れる場合には向きません。それぞれ新しい物のInsertやCutawayです。"
+        },
+        {
+          "index": 3,
+          "text": "Cut-inは同じ世界、同じ瞬間、しばしば同じレンズ軸上でより近く見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Master Shotなどの広い画から、すでに見えていた細部へ寄ります。画面方向とおおむね同じ軸を保ちます。Axial Cutは軸上で急に距離を変える編集です。"
+        },
+        {
+          "index": 1,
+          "text": "主光の方向を合わせます。プロンプト例：Masterにすでにある[Subject]の細部へCut-in、同じ軸でより近く、広い画では確認できない情報を示す。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "広い画ですでに場所が分かり、そこに含まれる手、電話、傷などの小さな情報が必要なときに使います。別の撮影設定に見えるほど軸を変えず、存在しなかった物にも寄りません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Insert Shotは物語上の物を接写で新たに紹介する場合もあります。Cut-inは広い画にすでにあるものに寄ります。Cutawayは主な行動を離れます。"
+        },
+        {
+          "index": 1,
+          "text": "Axial Cutは軸上の編集による飛躍で、Cut-inはその到達先の近い画です。Extreme Close-UpはCut-inの大きさとして使えますが、撮影上の役割ではなくサイズです。"
+        },
+        {
+          "index": 2,
+          "text": "Insert Shot\n後で重要になる物を示します。"
+        },
+        {
+          "index": 3,
+          "text": "Axial Cut\n角度を変えずにショットの大きさを変えます。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Insert Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Axial Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "古典的なカバレッジはMasterの後、広い画が暗示するだけだった動作に寄ります。会話の広い画から、テーブルを離れず手元へ切り替える場面などです。"
+        },
+        {
+          "index": 1,
+          "text": "特定の構図ではなく、この原理を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは主な行動を離れるCutawayや、新しい物のInsert Shotです。別の壁、新しい小道具、寄りのふりをした反対角度が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "同じ空間、同じ軸で、すでに存在した情報に近づきます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるCut-inとは？"
+        },
+        {
+          "index": 1,
+          "text": "同じ空間の広い画にすでにある細部を、しばしば同じ軸でより近く見せるショットです。手、電話、傷など広い画では確認できなかった情報を示します。"
+        },
+        {
+          "index": 2,
+          "text": "Cut-inとInsert Shotの違い"
+        },
+        {
+          "index": 3,
+          "text": "Insertは物語上の細部を接写で示し、Masterで読めたかどうかは問いません。Cut-inは広い画にすでにあるものへ寄ります。"
+        },
+        {
+          "index": 4,
+          "text": "Cut-inはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "広い画で場所が分かり、小さな情報が必要になったときです。場面を離れる、または存在しなかった小道具を紹介するためには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でCut-inを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "Masterにすでにある[Subject]の細部へCut-in、同じ軸でより近く、と書いて情報を明記します。広い画と同じ主光と空間を保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Cut-inの例"
+    },
+    {
+      "index": 1,
+      "alt": "Insert Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Axial Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 7,
+      "alt": "Cut-ins"
+    }
+  ]
+}

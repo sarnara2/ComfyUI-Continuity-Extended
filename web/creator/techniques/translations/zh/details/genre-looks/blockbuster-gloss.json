@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/blockbuster-gloss",
+  "sourceHtmlSha256": "2d47c27a2732d8396983e3dcced6fa70d0936783cd39ad016be8f502f4a44945",
+  "description": "Blockbuster Gloss 是高反差、海报尺寸仍清晰的冒险大片完成风格：干净或设计过的天空、英雄式发肩轮廓光、体积光，以及常见的青色阴影与暖肤色。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "冒险画面像能卖电影的静帧，面部经过塑形。"
+        },
+        {
+          "index": 1,
+          "text": "地平线干净，灰尘和薄霾承载光束而非隐藏信息。"
+        },
+        {
+          "index": 2,
+          "text": "常见 2.39 变形画幅，重点是昂贵反差而非空旷时长；思考需要空间或廉价感才是真实时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "Arthouse 留头顶空间并等待；Stylistic Suck 则与这里的精致约定相反。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange 只是调色；Gloss 是轮廓光、规模和干净画面的整体。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光加强逆光轮廓，利用薄霾形成体积光束。"
+        },
+        {
+          "index": 1,
+          "text": "天空应干净或刻意设计而非偶然染色；24mm 至 40mm 展示规模，大画幅面部可用较长焦距。"
+        },
+        {
+          "index": 2,
+          "text": "调色采用昂贵反差、常见青橙分离，保留明亮但柔和滚降的高光；提示英雄轮廓、干净天空和 IMAX 规模。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面须像投入充分的冒险海报时使用；安静空室、Vérité 访谈或腐朽门廊不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blockbuster Gloss 包含轮廓、规模和干净反差；Teal and Orange 只是调色。"
+        },
+        {
+          "index": 1,
+          "text": "Volumetric Light 只是光束；Arthouse 则强调耐心和空画面。"
+        },
+        {
+          "index": 2,
+          "text": "Maximalism 塞满图案；Gloss 可以简单但精致。"
+        },
+        {
+          "index": 3,
+          "text": "Dystopian 弄脏社会未来；Gloss 则抛光冒险。"
+        },
+        {
+          "index": 4,
+          "text": "Teal and Orange\n适度使用现代影棚色彩反差。"
+        },
+        {
+          "index": 5,
+          "text": "Volumetric Light\n不仅拍主体，也要拍空气。"
+        },
+        {
+          "index": 6,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Teal and Orange"
+        },
+        {
+          "index": 1,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 2,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《疯狂的麦克斯：狂暴之路》以硬阳光、轮廓和沙漠反差服务大银幕；《沙丘》（2021）使用体积光、宏大广景和受控薄霾。"
+        },
+        {
+          "index": 1,
+          "text": "《007：大破天幕杀机》呈现海报般清晰的动作空间；学习语言而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Arthouse 空旷，或仅对照明不佳的脸套青橙调色；缺少轮廓、意外污浊天空及缩小后不清晰是信号。"
+        },
+        {
+          "index": 1,
+          "text": "增加逆光轮廓、清理天空、提高反差，使小尺寸下剪影仍成立。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Blockbuster Gloss 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "大型冒险的精致完成风格：高反差、设计天空、英雄轮廓、体积光和远看仍可读的空间。"
+        },
+        {
+          "index": 2,
+          "text": "Blockbuster Gloss 与 Arthouse 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Gloss 以轮廓、反差和海报式地平线塑形；Arthouse 留空、异常头顶空间及时间。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Blockbuster Gloss？"
+        },
+        {
+          "index": 5,
+          "text": "需要投入充分的冒险静帧时；Vérité、腐朽潮湿、空旷艺术片或无轮廓的青橙调色不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Blockbuster Gloss 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Blockbuster gloss on [Subject], expensive contrast, clean skies, heroic rim, volumetric haze, IMAX-scale finish. 指定地平线，不要要求异常头顶空间或未经修饰的混合光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Blockbuster Gloss 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Teal and Orange"
+    },
+    {
+      "index": 2,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 3,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 4,
+      "alt": "Blockbuster Gloss"
+    }
+  ]
+}

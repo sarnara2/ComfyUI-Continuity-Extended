@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/slit-scan",
+  "sourceHtmlSha256": "bb454264e5c5326664c2445546075fb62d8cd0d3872306f997da0b0f1023c122",
+  "description": "細い隙間を通して移動する図案やカメラを時間をかけて露光し、空間を筋や回廊に引き伸ばす光学技法です。無作為な粒子ではなく規則的な幾何学を作ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "開いているのは細い隙間だけで、図案や光源がその隙間に対して移動します。"
+        },
+        {
+          "index": 1,
+          "text": "細い断片が蓄積し、消失点を持つ色の回廊になります。"
+        },
+        {
+          "index": 2,
+          "text": "撮影した街を進むのでなく、露光を通して進みます。"
+        },
+        {
+          "index": 3,
+          "text": "スターゲートや意識の変化など通常の空間ではない通過に使います。鏡の万華鏡、実際の街のタイムラプス、火花の星雲とは異なります。"
+        },
+        {
+          "index": 4,
+          "text": "無作為なネオン粒子ではSlit-Scanの幾何学になりません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "古典的な方法では隙間のマスク、照らした図案、制御した相対移動と長い露光を使います。デジタルでは安定した消失点、規則的な層、一軸の長時間露光風の筋を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "プロンプト: slit-scan streaking, time smeared along one axis, a corridor of light, ordered perspective, no random sparks."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Star Gateのように明るい層が中心へ収束する持続的な通過に。無秩序な粒子をSlit-Scanと呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Time-Lapseは実際の場面を一定間隔で撮り、世界は世界として残ります。"
+        },
+        {
+          "index": 1,
+          "text": "Slit-Scanは隙間から空間を再構成します。Kaleidoscopeは鏡で断片を繰り返します。"
+        },
+        {
+          "index": 2,
+          "text": "それは空間的な対称性であり、時間の筋ではありません。Motion Blurは通常の写真内の動く物を伸ばします。"
+        },
+        {
+          "index": 3,
+          "text": "Slit-Scanは隙間を通した露光です。"
+        },
+        {
+          "index": 4,
+          "text": "Time-Lapse\n天候や朝への変化を見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Kaleidoscope\n装飾や放射状の模様。"
+        },
+        {
+          "index": 6,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Kaleidoscope"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "2001: A Space OdysseyのDouglas TrumbullによるStar GateはSlit-Scanの光の回廊の代表です。後の作品もこの規則的なトンネルを参照します。"
+        },
+        {
+          "index": 1,
+          "text": "無作為な花火ではありません。"
+        },
+        {
+          "index": 2,
+          "text": "2001: A Space Odyssey 1968\nStar Gateの通過。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Kaleidoscope、星空、無作為な長時間露光の火花とは異なります。混沌とした粒子、軸や消失点の欠如、鏡の花は違います。"
+        },
+        {
+          "index": 1,
+          "text": "一つの引き伸ばし軸、反復する層、制御された収束を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSlit-Scanとは？"
+        },
+        {
+          "index": 1,
+          "text": "細い隙間を通して図案やカメラを動かし、時間を蓄積して筋や回廊を作る光学技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Kaleidoscopeとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Kaleidoscopeは鏡で断片を放射状に繰り返し、Slit-Scanは隙間を通した時間を筋にします。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "撮影した場所には見えない通過を表したいときに。火花、星雲、鏡の模様の代わりには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "規則的な光の回廊、一軸の筋、安定した消失点を指定し、無作為な粒子や万華鏡を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "スリットスキャンの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Kaleidoscope"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Slit-Scan"
+    }
+  ]
+}

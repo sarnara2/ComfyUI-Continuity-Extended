@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/low-key",
+  "sourceHtmlSha256": "02953572f7f60e55866de70c38c4c205c2a8179c370d897f39fabb57693c1ebd",
+  "description": "Low-Key Lightingは高いコントラスト、限定した照明、大きな影を使い、画面の大部分を暗く保つ照明です。一つの光だまりだけでも成立し、暗さを露出不足ではなく設計します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "観客が部屋全体を見られないため、謎、犯罪、道徳的な暗さに向いています。顔、銃、扉だけを照らし、残りを隠します。"
+        },
+        {
+          "index": 1,
+          "text": "誰が見え、誰が見えないかという明暗比が物語になります。両目が見えることが喜劇のタイミングに必要な場合や、場所の位置関係を明確に読む必要がある場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "均等に照らしたオフィス全体を暗くして濁らせるだけではLow-Keyではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "理由のある主光を置き、フラッグや黒い素材で反射を抑え、補助光を数段下げます。8:1以上の比率を使うこともあります。硬光なら影が図形的になりますが、大きな光源を限定して使う柔らかいLow-Keyも可能です。"
+        },
+        {
+          "index": 1,
+          "text": "黒い部屋のタングステン光や一筋の冷光などを使います。プロンプト例：[Subject]にLow-Key Lighting、画面の大部分を深い影に、一つの光だまり、8:1のコントラスト、暗さを設計された空間にする。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "犯罪の接写、夜のオフィス、一つの実用光がある廊下に使います。均等に照らした部屋を露出不足にするだけでLow-Keyとは呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ChiaroscuroはLow-Keyの対比で立体や道徳的な明暗を表す手法です。すべてのLow-KeyがChiaroscuroではありません。Hard Lightは光の質であり、明暗比ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "High-Keyは反対の戦略です。Cameo Lightingは環境を完全に消しますが、Low-Keyでは暗闇の中に部屋を暗示できます。"
+        },
+        {
+          "index": 2,
+          "text": "Chiaroscuro\n光と暗さで人物の内面や道徳を示します。"
+        },
+        {
+          "index": 3,
+          "text": "Hard Light\n荒々しさ、正午の太陽、尋問を表します。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Chiaroscuro"
+        },
+        {
+          "index": 2,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ゴッドファーザー』は明るい結婚式の外と対照的に、オフィスを限定した光だまりで見せます。『ビッグ・コンボ』や『セブン』は明るい画にフィルターを重ねるのではなく、高コントラストの夜を実際の空間として使います。"
+        },
+        {
+          "index": 1,
+          "text": "粒子プリセットではなく光だまりと遮光を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは全体を均等に暗くしたHigh-Keyや、顔が見えないほど黒をつぶした画です。主光の方向がないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "一つの光源を置いて漏れを遮り、その光だまりに露出を合わせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるLow-Key Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "限定した照明と大きな影を使う高コントラストの照明です。単に露出を下げるのではなく暗さを形作ります。"
+        },
+        {
+          "index": 2,
+          "text": "Low-Key LightingとChiaroscuroの違い"
+        },
+        {
+          "index": 3,
+          "text": "Low-Keyは明暗比の戦略です。Chiaroscuroはその対比で立体や道徳的な明暗を表します。"
+        },
+        {
+          "index": 4,
+          "text": "Low-Key Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "謎、犯罪、空間の一部を隠したい夜に使います。部屋の位置関係そのものが重要な場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でLow-Key Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "画面の大部分を深い影にし、一つの光だまり、8:1などの高い明暗比、単一の光源を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Low-Key Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Chiaroscuro"
+    },
+    {
+      "index": 3,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Low-Key Lighting"
+    }
+  ]
+}

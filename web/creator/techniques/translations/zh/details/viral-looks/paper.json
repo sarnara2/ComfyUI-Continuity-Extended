@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/paper",
+  "sourceHtmlSha256": "ae43088631090f14fd7a5f34cec2fdea5935fd79f2833d298d9e50be4b666e76",
+  "description": "Paper 风格将整个世界呈现为纸浆：撕裂的纸张、可见纤维，以及像页面剪纸般的人物。沿规则折线形成雕塑则属于 Origami。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合片头、纸张定格动画或从纸材中剪出的人物：用硬光或窗光照出纸边和撕裂处的纤维。Collage 则叠放多个碎片。"
+        },
+        {
+          "index": 1,
+          "text": "纸是整个世界的材质；整齐折叠的平面，或只是站在图书馆的人物，都不属于这种表现。"
+        },
+        {
+          "index": 2,
+          "text": "展现剪裁和纤维。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视平机位，35 至 50 毫米镜头，固定摄影机。用掠射光照出纸张纹理。"
+        },
+        {
+          "index": 1,
+          "text": "撕裂边缘、可见纤维和剪纸人物。提示词：Paper world of [Subject], torn stock, visible fibers, a person as a cut-out on pulp."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合片头静帧、剪纸人物和纸材构成的世界；不要拍成折纸，也不要只让人物手持一张纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Origami 强调规则折痕和平面雕塑；Collage 强调拼贴碎片。"
+        },
+        {
+          "index": 1,
+          "text": "Paper 以撕裂纸浆构成世界，让人物像纤维上的剪纸。折叠边缘更接近 Origami。"
+        },
+        {
+          "index": 2,
+          "text": "如果是粘合碎片，则更接近 Collage。"
+        },
+        {
+          "index": 3,
+          "text": "Origami\n世界可以折叠。"
+        },
+        {
+          "index": 4,
+          "text": "Collage\n一张图不够；将它们叠起来。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Origami"
+        },
+        {
+          "index": 1,
+          "alt": "Collage"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《辉夜姬物语》让纸与铅笔呈现生命力；纸张定格片头和剪纸短片也是常见用法。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴纤维与撕裂的视觉语言，不要复制片头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是人物只把纸当道具，或转向 Origami 折痕；迹象是没有撕裂和纤维。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：以剪纸、纸浆纹理和撕裂纸材构成整个世界。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Paper 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "纸浆材质风格：撕裂纸张、可见纤维、剪纸人物。整个世界是一张纸，而非手里的道具。"
+        },
+        {
+          "index": 2,
+          "text": "Paper 与 Origami 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Paper 强调撕裂与纤维；Origami 强调折痕与折面。沿规则线条折叠更接近 Origami。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Paper？"
+        },
+        {
+          "index": 5,
+          "text": "适合片头、剪纸世界和纸浆布景；避免整齐折痕或仅把书当道具的图书馆肖像。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Paper 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "使用掠射光，然后写：Paper world of [Subject], torn stock, visible fibers, a person as a cut-out on pulp. 明确要求纤维和撕裂，避免折纸折痕。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Paper 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Origami"
+    },
+    {
+      "index": 2,
+      "alt": "Collage"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Paper"
+    }
+  ]
+}

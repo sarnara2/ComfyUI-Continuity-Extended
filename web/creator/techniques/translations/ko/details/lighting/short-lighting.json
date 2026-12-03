@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/short-lighting",
+  "sourceHtmlSha256": "7f8578c917f8f2f5f02c89ce20468aeff380622c421600425d630a9d0d8ce16b",
+  "description": "쇼트 라이팅은 카메라에서 멀어진 얼굴 쪽을 주광으로 비추어 카메라에 가까운 뺨이 그림자로 향하게 한다. 얼굴이 더 가늘고 입체적으로 보인다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "신비감이 카메라 쪽에 놓인다. 관객은 어두운 면을 보며 먼 쪽의 밝은 뺨으로 인물을 짐작한다."
+        },
+        {
+          "index": 1,
+          "text": "누아르 인물상과 진지한 클로즈업은 얼굴을 증명사진처럼 제시하지 않고 조각한다. 코미디언이나 공인이 개방적으로 보여야 할 때는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "Short 자체는 그림자 무늬가 아니다. Rembrandt, Loop 또는 부드러운 빛으로도 만들 수 있으며 어느 뺨이 렌즈를 향하는지가 정의다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "얼굴을 돌려 먼 쪽 뺨이 주광을 받게 한다. 보통 카메라에서 45~90도 방향이다. 화면에서 더 많은 부분을 차지하는 가까운 뺨은 그림자로 둔다."
+        },
+        {
+          "index": 1,
+          "text": "누아르는 강한 빛, 드라마는 중간 성질의 빛을 쓸 수 있다. 색은 주광에 맞춘다."
+        },
+        {
+          "index": 2,
+          "text": "원하지 않는 한 가까운 눈이 사라지지 않도록 약한 필을 더할 수 있다. [Subject]의 카메라에서 먼 면은 밝고 가까운 면은 그림자인 입체적인 얼굴을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "사무실이나 밤의 바 클로즈업처럼 얼굴을 조각하고 카메라 쪽에 신비감을 둘 때 사용한다. 인물이 대중에게 개방적으로 자신을 제시할 때는 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Broad Lighting은 반대로 카메라 쪽 뺨을 비춘다. Rembrandt는 자주 Short로 촬영하는 삼각형 무늬지만 가까운 뺨의 삼각형이면 Broad도 가능하다."
+        },
+        {
+          "index": 1,
+          "text": "Split은 보통 어두운 쪽이 카메라를 향할 때 Short가 되는 90도 분할이다. Side Lighting은 어느 뺨이 카메라에 가까운지가 아닌 방향이다."
+        },
+        {
+          "index": 2,
+          "text": "Broad Lighting\n개방적이고 읽기 쉬우며 신비감이 적다."
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt Lighting\n고전적인 극적 인물상."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Broad Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Rembrandt Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "누아르 인물상과 The Godfather 계열의 클로즈업은 먼 뺨을 비춰 카메라 쪽에 그림자를 둔다. Road to Perdition도 어두운 실내에서 같은 입체감을 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "가까운 뺨이 어두우면 Short다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Broad나 정면 Butterfly가 될 수 있다. 화면을 채우는 가까운 뺨이 밝은지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "얼굴을 돌리거나 주광을 먼 쪽으로 옮긴다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Short Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "카메라에서 먼 얼굴 쪽을 비춰 가까운 뺨이 그림자로 향하게 하는 조명입니다. 얼굴이 가늘고 입체적으로 보입니다."
+        },
+        {
+          "index": 2,
+          "text": "Short Lighting과 Broad Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Short는 먼 뺨을 밝혀 카메라에 그림자가 더 많이 보입니다. Broad는 가까운 뺨을 밝혀 빛이 더 많이 보입니다."
+        },
+        {
+          "index": 4,
+          "text": "Short Lighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "얼굴을 조각하고 카메라 쪽에 신비감을 남길 때 사용합니다. 개방적인 코믹 인물상에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Short Lighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "카메라에서 먼 얼굴 쪽은 주광을 받고 가까운 뺨은 그림자로 향하는 입체적인 얼굴을 지정하세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Short Lighting example"
+    },
+    {
+      "index": 1,
+      "alt": "Broad Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Rembrandt Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Short Lighting"
+    }
+  ]
+}

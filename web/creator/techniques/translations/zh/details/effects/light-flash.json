@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/light-flash",
+  "sourceHtmlSha256": "49bc8909527191672fb3657a9d45f17344367c07740b79c631fec3c1eb3941de",
+  "description": "Light Flash 是画面短暂烧至白色或近白后恢复的时间事件，可由灯泡、爆炸或记忆触发，剪接常隐藏在峰值中。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "画面消失几帧，只剩过曝：灯泡、枪口、拍立得或创伤。"
+        },
+        {
+          "index": 1,
+          "text": "随后下一画面或同一房间恢复，闪光既是伤口也是接合。"
+        },
+        {
+          "index": 2,
+          "text": "需要记忆刺痛、爆炸、相机闪光或思绪跳顿时使用；白色本身成为剪辑。"
+        },
+        {
+          "index": 3,
+          "text": "持续跟随太阳或灯光的光斑是 Lens Flare；两个暗画面的硬切是 Smash Cut。"
+        },
+        {
+          "index": 4,
+          "text": "若跳场没有烧白，就是硬切而非 Light Flash。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让实用灯、频闪灯或枪口过曝至截断，或在切点加入白帧；恢复时可留短暂光幕。"
+        },
+        {
+          "index": 1,
+          "text": "机内可使用摄影闪光或打开通向日光的门。提示词：frame going to white then returning, bulb or explosion or memory sting, not a persistent source-linked flare."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "强光烧白脸后进入下一记忆等冲击切换适用；白光消失后不要留下装饰性镜头光条。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Smash Cut 是不要求烧白的突然剪辑；Light Flash 是可承载剪辑的白光。"
+        },
+        {
+          "index": 1,
+          "text": "Lens Flare 可随光源持续；Fade 慢慢进入黑白场作为章节标记。"
+        },
+        {
+          "index": 2,
+          "text": "Flash 短促，Iris 则以圆圈开合。"
+        },
+        {
+          "index": 3,
+          "text": "Iris 不会烧白整个画面。"
+        },
+        {
+          "index": 4,
+          "text": "Smash Cut\n下一画面应带来冲击。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        },
+        {
+          "index": 6,
+          "text": "Anamorphic Flare\n让夜灯和车灯在镜头上写字。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Smash Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《记忆碎片》用白闪在拍立得与当前之间表现记忆倾泻；《拯救大兵瑞恩》以枪口闪光和感官过载形成战斗冲击。"
+        },
+        {
+          "index": 1,
+          "text": "《愤怒的公牛》拳台上的摄影闪光是相同烧白的静态摄影版本。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是持续 Lens Flare 或没有曝光事件的 Smash Cut；彩虹光条从未烧白画面，或硬切仍完整显示细节是信号。"
+        },
+        {
+          "index": 1,
+          "text": "让画面数帧截断至白或近白再恢复；若是转场，将剪接藏在峰值。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Light Flash 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "画面短暂烧白后恢复，可作为冲击或剪辑；它是时间性的过曝，而非持续光学伪影。"
+        },
+        {
+          "index": 2,
+          "text": "Light Flash 与 Lens Flare 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Flare 是光源在镜头中时可持续的散射；Light Flash 是短暂扫白画面，常覆盖剪接。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Light Flash？"
+        },
+        {
+          "index": 5,
+          "text": "记忆、爆炸或摄影闪光需要像光的伤口般冲击时；安静 Master 的装饰不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Light Flash 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "视频描述烧白后恢复，并指定灯泡、枪口或记忆原因；静帧展示峰值或恢复，而非固定光条。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Light Flash 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Smash Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Light Flash"
+    }
+  ]
+}

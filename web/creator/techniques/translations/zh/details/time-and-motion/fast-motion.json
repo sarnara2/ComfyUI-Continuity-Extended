@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/fast-motion",
+  "sourceHtmlSha256": "0c0b020e4cb167711257084cd473106e039199c2be75f01fbb9ab0552441393e",
+  "description": "Fast Motion 通过低帧率拍摄或重定时压缩画面时长，使动作比实际发生更快；人群形成拖影、云加速，劳动可能显得荒诞高效。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合现实时间容不下镜头前生活：不停运转的工厂、过度高效的城市或危险来自持续不断的追逐。轻微加速可比卡通式加速更好笑或更压迫。"
+        },
+        {
+          "index": 1,
+          "text": "声音按自己的时间处理；变调脚步声常暴露手法。"
+        },
+        {
+          "index": 2,
+          "text": "天气、施工或夜转晨需要间隔采样，而非加速连续动作。"
+        },
+        {
+          "index": 3,
+          "text": "如果摄影机也分步穿过空间且数小时被压缩，应选 Hyperlapse；需要真实接触与重力的表演不要随意加速。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "低帧率拍摄并按较高帧率播放，或剪辑时按规划比例重定时；快门保持打开时，每帧更长曝光会增加运动模糊。"
+        },
+        {
+          "index": 1,
+          "text": "变速后检查双手、物体接触和步伐节奏。提示词：Undercranked fast motion of [Subject], crowds smearing, clouds racing, planned speed ratio, coherent contacts."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让收发室、流水线或人群显得过度高效，形成喜剧或宏观生活压力；不要替代日转夜天空。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fast Motion 加速连续动作；Time-Lapse 以长间隔采样，让阴影或人群系统等缓慢变化快速播放。"
+        },
+        {
+          "index": 1,
+          "text": "Hyperlapse 是摄影机穿越空间的延时；Slow Motion 是相反的时间拉长。"
+        },
+        {
+          "index": 2,
+          "text": "Speed Ramp 在单镜头内改变速度，而非恒定加速。"
+        },
+        {
+          "index": 3,
+          "text": "Time-Lapse\n展示天气、施工或夜晚变成早晨。"
+        },
+        {
+          "index": 4,
+          "text": "Hyperlapse\n将持续时间表现为速度。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Time-Lapse"
+        },
+        {
+          "index": 2,
+          "alt": "Hyperlapse"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《摩登时代》以工厂节奏让机械劳动像机器穿着人；《发条橙》对部分片段低帧率拍摄，让欲望与暴力显得荒诞高效。"
+        },
+        {
+          "index": 1,
+          "text": "《疯狂的麦克斯：狂暴之路》只改变选定动作节奏，而非整片卡通加速；《失衡生活》常被归于此类，但城市拥挤主要是间隔延时。"
+        },
+        {
+          "index": 2,
+          "text": "Modern Times 1936\n工厂节奏夸大机械劳动压力。"
+        },
+        {
+          "index": 3,
+          "text": "Mad Max: Fury Road 2015\n选定动作段落改变节奏与速度。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Modern Times 1936"
+        },
+        {
+          "index": 1,
+          "alt": "Mad Max: Fury Road 2015"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是 Time-Lapse：人群飞速移动而太阳阴影不动，或人物像瞬移而非迈步。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：保持连续动作和规划好的速度比例，并检查接触；若需压缩数小时，则改用间隔拍摄。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Fast Motion 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "低帧率拍摄或重定时的动作占据比实际更短的画面时间，因此运动看起来加速。"
+        },
+        {
+          "index": 2,
+          "text": "Fast Motion 与 Time-Lapse 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Fast Motion 加速连续拍摄；Time-Lapse 以较长间隔采集帧，使光线、天气或人流等缓慢过程在几秒内播放。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Fast Motion？"
+        },
+        {
+          "index": 5,
+          "text": "普通动作应显得过度高效、喜剧或持续不断，同时表演仍是连续动作时使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Fast Motion 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明低帧率拍摄或加速播放、人群与天气加快、接触关系连贯；除非确需延时，否则不要要求太阳数小时移动。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Fast Motion 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Time-Lapse"
+    },
+    {
+      "index": 5,
+      "alt": "Hyperlapse"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Modern Times 1936"
+    },
+    {
+      "index": 10,
+      "alt": "Mad Max: Fury Road 2015"
+    },
+    {
+      "index": 11,
+      "alt": "Fast Motion"
+    }
+  ]
+}

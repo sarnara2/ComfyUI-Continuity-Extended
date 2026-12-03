@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/symmetry",
+  "sourceHtmlSha256": "b944ec0bdf0252246747c494c79f53adff4547e13847534e76cfa9f9d4213a73",
+  "description": "대칭 구도는 보통 화면의 수직 중심축을 기준으로 시각적 무게를 균형 있게 배치해 왼쪽과 오른쪽이 대응하게 한다. 중앙에 사람이 있는지와 관계없이, 세계가 의도적으로 설계되었거나 그렇게 보이려는 느낌을 준다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "좌우가 거울처럼 대응하면 화면 한쪽에만 숨겨진 영역이 사라진다. 공간은 의례적인 성격을 띤다."
+        },
+        {
+          "index": 1,
+          "text": "삐뚤어진 넥타이, 빠진 조명, 중심축에서 한 발 벗어난 인물 같은 작은 어긋남이 사건 전체가 된다. 일상이 정돈되지 않은 느낌이어야 한다면 맞지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "주방의 다툼, 추격, 기록적인 거리 장면에 억지 대칭을 만들면 부자연스럽다. 전시장, 체제, 꿈처럼 그 인위성이 목적일 때는 예외다. 대칭은 단순히 얼굴을 가운데 놓는 것과 다르다."
+        },
+        {
+          "index": 3,
+          "text": "좌우가 대응하는 복도는 제 위치에 조금 늦게 도착한 인물을 삼켜 버릴 듯 보일 수 있다. 구도의 질서는 여전히 건축물이 지배한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라를 세트의 중심선에 놓는다. 실제 조명, 가구, 수직 요소가 서로 대응하게 배치한다."
+        },
+        {
+          "index": 1,
+          "text": "수평계를 사용한다. 일점 투시 구조가 도움이 되지만 필수는 아니다. 정면에서 본 건물 외벽도 깊은 소실점 통로 없이 좌우 대칭이 될 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "양쪽 공간을 모두 선명하게 보여야 한다면 조리개를 조인다. Perfect symmetry around [Subject], mirrored architecture, a central axis, obsessive order처럼 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "호텔, 예배당, 우주선, 법정, 인형의 집처럼 장소 자체가 질서의 장치일 때 사용한다. 중심축이 없는 장소에 장식처럼 억지로 적용하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Centered Composition은 피사체를 중심축 위에 놓는 구도다. 대칭은 피사체의 유무와 관계없이 화면 양쪽을 대응시킨다."
+        },
+        {
+          "index": 1,
+          "text": "One-Point Perspective는 원근 구조이며 대칭을 만들기 쉽지만, 깊은 통로 없이 평평하고 얕은 화면에서도 양쪽을 맞출 수 있다. Repetition and Pattern은 단위를 반복할 뿐 거울 같은 대응을 요구하지 않는다."
+        },
+        {
+          "index": 2,
+          "text": "Asymmetry는 이런 좌우 대응을 거부하는 구도다."
+        },
+        {
+          "index": 3,
+          "text": "Centered Composition\n통제, 의식, 코미디 또는 운명을 표현한다."
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n운명에 소실점을 부여한다."
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n역동적인 균형의 기본 구도다. 이후 의도적으로 깨뜨릴 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 2,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 4,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Grand Budapest Hotel은 호텔을 서비스 체계의 좌우 대칭 도식처럼 다룬다. 2001: A Space Odyssey는 중심축을 따르는 양쪽의 질서로 미래가 설계되었다는 인상을 준다."
+        },
+        {
+          "index": 1,
+          "text": "그 질서에 남은 작은 지문 같은 어긋남은 오류나 징조로 읽힌다. 단순한 필터가 아니라 구도의 표현 원리다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "흔한 오류는 좌우가 맞지 않는 방에 배우만 가운데 놓는 것이다. 얼굴은 정확히 중앙인데 창문은 왼쪽에만 있으면 이런 경우다."
+        },
+        {
+          "index": 1,
+          "text": "카메라를 건축물의 중심축으로 옮긴다. 아니면 대칭이라는 목표를 내려놓고 실제 균형 요소를 갖춘 Asymmetry로 촬영한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Symmetry란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "시각적 무게가 보통 수직 중심축을 기준으로 균형을 이루고 좌우가 대응하는 화면입니다. 세계가 설계된 것처럼 보입니다. 사람이 축 위에 있을 수도 있고 건축물 자체가 대칭의 대상일 수도 있습니다."
+        },
+        {
+          "index": 2,
+          "text": "Symmetry와 Centered Composition의 차이"
+        },
+        {
+          "index": 3,
+          "text": "중앙 구도는 피사체가 중심축에 있는지에 관한 것이고, 대칭은 시각적 무게의 좌우 대응에 관한 것입니다. 비대칭 방에도 사람을 가운데 놓을 수 있고, 대칭 복도에서 배우가 중심을 벗어날 수도 있습니다. 자주 함께 쓰지만 같은 구도는 아닙니다."
+        },
+        {
+          "index": 4,
+          "text": "Symmetry는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "의식, 통제에서 오는 코미디, 공상과학의 설계, 체제의 건축처럼 질서 자체가 의미일 때 사용합니다. 중심축이 없는 거리에 억지로 붙이지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상 프롬프트에 Symmetry를 어떻게 지정하나요?"
+        },
+        {
+          "index": 7,
+          "text": "좌우 대응과 중심축을 명시합니다. 예: Perfect symmetry around [Subject], mirrored architecture, a central axis, obsessive order. 조명을 서로 맞추고 카메라를 중심선에 두도록 지정합니다. 하나의 어긋남이 이야기의 핵심이라면 그것도 명시합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Symmetry 예시"
+    },
+    {
+      "index": 1,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 3,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Symmetry"
+    }
+  ]
+}

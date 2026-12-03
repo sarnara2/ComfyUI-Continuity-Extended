@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/french-new-wave",
+  "sourceHtmlSha256": "be6dce8ed461088b31ab8233bea69162ecf70872106f5a59ae13a389e74c90c7",
+  "description": "French New Wave 在实景拍摄虚构故事，使用街灯、手持 16mm 或 35mm 及跳切；咖啡馆、人行道和混合实用光的公寓构成坦然承认摄影机存在的生活。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "年轻而不耐烦于影棚精致，人物对着镜头说话。"
+        },
+        {
+          "index": 1,
+          "text": "行走先以手持捕捉，再用跳切略过无聊距离；窗户、咖啡馆与阴天街道形成城市现场光。"
+        },
+        {
+          "index": 2,
+          "text": "它不是 Cinéma Vérité：Vérité 关注纪录式在场。"
+        },
+        {
+          "index": 3,
+          "text": "新浪潮是借用纪录工具并加入跳切、定格、遮圈和直视镜头的作者虚构，也不是遗失录像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "实景室内使用现场光或小实用灯，Cameflex 级机身配 35mm 或 50mm，手持或轻三脚架；先拍行走，再在剪辑中跳切。"
+        },
+        {
+          "index": 1,
+          "text": "加入看镜头或突然插入镜头；街头日光和咖啡馆钨丝灯无需匹配逆光。"
+        },
+        {
+          "index": 2,
+          "text": "提示跳切、街光和跃入生活的构图，巴黎空气应体现为地点而非空泛情绪。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "年轻、躁动的虚构故事需要街道、跳切及反传统覆盖时使用；影棚三点精致或摄像机恐怖前提不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "French New Wave 是虚构、实景和跳切；Cinéma Vérité 是纪录式催化。"
+        },
+        {
+          "index": 1,
+          "text": "Handheld 只是持机方式；Documentary 可以使用访谈。"
+        },
+        {
+          "index": 2,
+          "text": "新浪潮人物仍表演故事；Arthouse 可更慢、更空且更少影迷式游戏。"
+        },
+        {
+          "index": 3,
+          "text": "新浪潮摄影机很匆忙。"
+        },
+        {
+          "index": 4,
+          "text": "Jump Cut\n不要抚平，展示跳跃。"
+        },
+        {
+          "index": 5,
+          "text": "Handheld\n紧迫、纪实或无法静止的心理。"
+        },
+        {
+          "index": 6,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Jump Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Handheld"
+        },
+        {
+          "index": 4,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《筋疲力尽》在街道和室内使用跳切与直视镜头；《四百击》拍实景童年、现场光和最后的奔跑。"
+        },
+        {
+          "index": 1,
+          "text": "《五至七时的克莱奥》以巴黎街道和室内表现实时流逝；学习语言而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是纪录主张的 Cinéma Vérité 或录像故事的 Found Footage；新闻时间戳、恐怖抖动或精致三点光是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持虚构、实景、手持或轻三脚架，让剪辑跳跃。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 French New Wave 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "源自 1950 年代末法国的虚构风格：实景、街道与实用灯、手持、跳切和自反的影迷语言，反对影棚精致。"
+        },
+        {
+          "index": 2,
+          "text": "French New Wave 与 Cinéma Vérité 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Vérité 记录真实人物并允许创作者介入；新浪潮借用相同摄影机和街道拍虚构故事，再跳切或回看镜头。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 French New Wave？"
+        },
+        {
+          "index": 5,
+          "text": "躁动虚构故事属于人行道或廉价公寓，传统覆盖显得太影棚时；遗失录像恐怖、Vérité 纪录或大片海报不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 French New Wave 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：French New Wave energy on [Subject], location street light, handheld 35mm, jump cuts implied, jump-into-life framing. 指定咖啡馆或人行道，不加影棚轮廓光或时间戳。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "French New Wave 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 3,
+      "alt": "Handheld"
+    },
+    {
+      "index": 5,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 6,
+      "alt": "French New Wave"
+    }
+  ]
+}

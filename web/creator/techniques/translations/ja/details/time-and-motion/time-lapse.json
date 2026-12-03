@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "time-and-motion/time-lapse",
+  "sourceHtmlSha256": "be4a8d9214b8b426a5497d79ad00cad72ad6ab834ab70bba0b6be9f11239a029",
+  "description": "長い間隔でフレームを撮影し、雲や影、群衆など遅い変化を短い時間の連続した動きとして見せる技法です。通常の映像の単純な加速とは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "天候、建設、交通、植物、街の変化など、じっと見続けられない長い過程の規則を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "人物は主役から流れの一部になり、カメラは通常固定して時間の変化を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "人物の動作を喜劇的に加速する場合や、速い群衆の中の静かな人物だけを見せる場合とは異なります。カメラが街を移動しながら長時間を縮めるならHyperlapseです。"
+        },
+        {
+          "index": 3,
+          "text": "太陽が動かず群衆だけ速い映像を一日の変化とは呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "撮影間隔、総時間、露出、安定を計画し、基本はカメラを固定します。"
+        },
+        {
+          "index": 1,
+          "text": "昼から夜では空が暗くなるにつれ露出を調整し、太陽と影を連続して動かします。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: Time-lapse of [Subject] or the world around them, hours in seconds, shadows sweeping, crowds as smoke."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定された視点で天候、建設、夜から朝への変化を見せる場合に。俳優の動きを単に速くする目的には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fast Motionは連続撮影を加速し、Hyperlapseは間隔撮影にカメラの大きな移動を加えます。"
+        },
+        {
+          "index": 1,
+          "text": "Timelapse Landscapeは天候と地形、Timelapse Humanは速い群衆の中の静かな人物です。"
+        },
+        {
+          "index": 2,
+          "text": "Timelapse Glamは同じ顔の衣装の変化を記録します。"
+        },
+        {
+          "index": 3,
+          "text": "Hyperlapse\n時間を移動として見せる。"
+        },
+        {
+          "index": 4,
+          "text": "Fast Motion\n実時間では収まらない動き。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒の中に場面を見せる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hyperlapse"
+        },
+        {
+          "index": 2,
+          "alt": "Fast Motion"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Koyaanisqatsiは交通と群衆を大きな規則として見せ、Barakaは都市と人間の活動を異なる時間で構成します。"
+        },
+        {
+          "index": 1,
+          "text": "画像を複製せず間隔撮影の文法を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "Koyaanisqatsi 1982\n交通、群衆、都市の循環を大きな規則として見せる。"
+        },
+        {
+          "index": 3,
+          "text": "Baraka 1992\n都市と人間の活動を異なる時間で構成する。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Koyaanisqatsi 1982"
+        },
+        {
+          "index": 1,
+          "alt": "Baraka 1992"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fast Motionとは異なります。太陽が動かず人だけ速い、建物の形が変わる場合は一日の変化ではありません。"
+        },
+        {
+          "index": 1,
+          "text": "固定カメラ、数時間を数秒にする時間、連続する影の移動を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTime-Lapseとは？"
+        },
+        {
+          "index": 1,
+          "text": "長い間隔で撮ったフレームを連続再生し、遅い過程を短い時間に見せる技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Fast Motionとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Fast Motionは連続撮影を加速し、Time-Lapseはフレーム間の長い時間を省きます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "天候、建設、群衆、夜明けなど実時間では遅い過程が物語の場合に。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "数時間を数秒にし、影が移動する固定視点を指定します。一日を示すなら太陽も動かします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "タイムラプスの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Hyperlapse"
+    },
+    {
+      "index": 5,
+      "alt": "Fast Motion"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Koyaanisqatsi 1982"
+    },
+    {
+      "index": 10,
+      "alt": "Baraka 1992"
+    },
+    {
+      "index": 11,
+      "alt": "Time-Lapse"
+    }
+  ]
+}

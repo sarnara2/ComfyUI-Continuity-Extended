@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/projection-mapping",
+  "sourceHtmlSha256": "ee9c916a9dc82795225078bb118d3bd2f1ee8014f8054e43a54068afc3ff2d71",
+  "description": "スクリーン、窓の後ろ、建築などの表面に映像を投影し、それをカメラで撮影する技法です。プロジェクターは光源であり、セットは画面でもあります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "岩の前景の背後に砂漠の映像を投影します。"
+        },
+        {
+          "index": 1,
+          "text": "車内の人物の背後のスクリーンに景色を映し、建物に動く顔を映すこともできます。"
+        },
+        {
+          "index": 2,
+          "text": "映像がセットになります。大きな環境を実写の前景と共存させる、建築を表示面にする場合に使います。"
+        },
+        {
+          "index": 3,
+          "text": "フロント投影とリア投影はカメラ内合成です。マッピングは三次元の表面に投影する同系統の技法です。"
+        },
+        {
+          "index": 4,
+          "text": "表面に当たらない二重露光やデジタル背景とは異なります。生成画像は外観を模倣できます。"
+        },
+        {
+          "index": 5,
+          "text": "外観だけで投影機の使用は証明できません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "フロント投影ではカメラと投影機を揃え、前景の光で背景映像が消えないようにします。リア投影では動作の背後に半透明スクリーンを置き、明るさを合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "マッピングでは投影機を建築に合わせて撮影します。プロンプト: projected imagery on walls or a screen behind [Subject], shared viewpoint, foreground lit to match, not a ghost overlay."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "岩の前景を砂漠の背景映像につなげ、人物の光を水平線に合わせます。山をカメラと無関係に動かしたり、幽霊のような顔を部屋に重ねたりしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Exposureは投影機なしで二つの画像を重ねます。Practical Lightingは場面内の光源です。"
+        },
+        {
+          "index": 1,
+          "text": "投影機も実用光源になれますが、投影は単なる照明でなく映像です。運転場面のリア投影と前方投影は、表面に映像を映して再撮影する同系統です。"
+        },
+        {
+          "index": 2,
+          "text": "Double Exposure\n二つの時間や自己を一画面に重ねる。"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\nセットの灯りで顔を照らす。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 1,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "2001: A Space Odysseyは人類の夜明けの背景にフロント投影を使います。To Catch a ThiefやVertigoは運転中の会話に背景投影を使います。"
+        },
+        {
+          "index": 1,
+          "text": "Blade Runner 2049やGhost in the Shellは建物規模の映像を建築として扱います。"
+        },
+        {
+          "index": 2,
+          "text": "2001: A Space Odyssey 1968\n前景の演技と投影された風景を組み合わせる。"
+        },
+        {
+          "index": 3,
+          "text": "To Catch a Thief 1955\n運転中の人物と動く背景を組み合わせる。"
+        },
+        {
+          "index": 4,
+          "text": "Vertigo 1958\n制御された前景と撮影済みの周囲を使う。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Exposureや表面のない浮遊するホログラムとは異なります。壁を無視する半透明の像、合わない消失点、前景とずれる地平線は不自然です。"
+        },
+        {
+          "index": 1,
+          "text": "共通の視点、指定した投影面、一致する照明、控えめな背景の動きを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のProjection Mappingとは？"
+        },
+        {
+          "index": 1,
+          "text": "スクリーンや建築に映像を投影し、その結果をカメラで撮影する技法です。フロント投影、リア投影、マッピングを含みます。"
+        },
+        {
+          "index": 2,
+          "text": "Double Exposureとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposureは画像を重ね、投影はセット内の実際の表面に映像を映します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "背景が投影映像、または建物が表示面で、前景の人物と光を共有する場合に。あらゆる合成の同義語にはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "スクリーン、壁、窓などの投影面と共通の視点を指定し、前景の光を背景に合わせ、幽霊状の重ね合わせを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "投影映像の例"
+    },
+    {
+      "index": 1,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 2,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Projections"
+    }
+  ]
+}

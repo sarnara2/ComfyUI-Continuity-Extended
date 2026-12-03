@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "framing/video-portraits",
+  "sourceHtmlSha256": "5fa25f5488b44d388368334e1570f6be51efe9f6fcc1f368f28b038baaab8894",
+  "description": "비디오 인물상은 한 사람을 안정된 크기로 오래 관찰하는 단순한 화면이다. 얼굴 자체가 사건이며 지속 시간이 친밀감을 만든다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "대사 한 줄 뒤 곧바로 벗어나는 클로즈업이 아니라 화면을 유지한다."
+        },
+        {
+          "index": 1,
+          "text": "눈 깜박임, 호흡, 침 삼킴과 얼굴의 작은 생기가 내용이 된다. 대화 구도보다 살아 움직일 수 있는 그림에 가깝다."
+        },
+        {
+          "index": 2,
+          "text": "샷과 리버스, 인서트 또는 방을 둘러보는 카메라가 필요하면 적합하지 않다. 하나만 반복하고 나머지를 얼린다면 Cinemagraph다."
+        },
+        {
+          "index": 3,
+          "text": "여기서는 사람이 작은 방식으로 살아 있고 시간이 핵심이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "카메라를 고정하고 Close-Up이나 Medium Close-Up의 크기를 정한다."
+        },
+        {
+          "index": 1,
+          "text": "단순하고 안정된 주광을 사용한다. 지속 시간이 느껴지도록 몇 초 또는 더 오래 유지한다."
+        },
+        {
+          "index": 2,
+          "text": "아주 작은 접근이 목적이 아니라면 동기 있는 이동을 추가하지 않는다. [Subject]의 고정된 얼굴과 지속 시간의 친밀감을 지정한다."
+        },
+        {
+          "index": 3,
+          "text": "움직임은 오래 유지되는 거의 정지된 인물상과 얼굴의 작은 생기로 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Screen Test나 호흡하는 거의 정지된 연구처럼 사람 자체만으로 충분할 때 사용한다. 주변을 둘러보거나 생각이 나타나는 순간 바로 컷하지 않는다. 유지 자체가 작품이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Close-Up은 장면의 크기로 보통 곧 벗어난다. Cinemagraph는 화면 대부분을 얼리고 한 움직임만 반복한다."
+        },
+        {
+          "index": 1,
+          "text": "Single은 장면에서 한 몸을 담는 점유다. 비디오 인물상은 지속 시간과 한 사람의 고요함 자체가 전체 사건이다."
+        },
+        {
+          "index": 2,
+          "text": "인터뷰 증언에는 질문자가 있지만 이 구도에는 없을 수도 있다."
+        },
+        {
+          "index": 3,
+          "text": "Close-Up\n중요한 대사의 미세한 표정을 읽는다."
+        },
+        {
+          "index": 4,
+          "text": "Cinemagraph\n살아 있는 듯한 사진."
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n눈, 입 또는 방아쇠처럼 세부가 장면의 중심이다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Cinemagraph"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Warhol의 Screen Tests는 사람 하나와 유지되는 화면, 시간 자체가 작동하는 기본적인 예다. The Irishman의 오래 유지되는 얼굴 클로즈업도 미술사적 맥락은 달라도 지속 시간 면에서 관련이 있다."
+        },
+        {
+          "index": 1,
+          "text": "사람을 화면에 유지하는 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "리버스를 필요로 하는 대화 클로즈업이나 몸은 얼리고 증기만 반복하는 Cinemagraph가 될 수 있다. 카메라 이동, 대사 중 컷 또는 완전한 정지인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "카메라를 고정하고 인물은 조금 살아 있게 유지한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Video Portrait란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "한 사람을 안정된 크기로 오래 관찰해 시간 자체로 친밀감을 만드는 화면입니다. 얼굴이나 인물이 전체 사건이며 작은 생기만 남습니다."
+        },
+        {
+          "index": 2,
+          "text": "Video Portrait와 Close-Up의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up은 대사나 반응을 전달한 뒤 떠나는 크기입니다. Video Portrait는 비슷한 크기에서 지속 시간 자체를 목적으로 머뭅니다."
+        },
+        {
+          "index": 4,
+          "text": "Video Portrait는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "한 사람 자체로 충분하고 유지하는 것이 작품일 때 사용합니다. 일반적인 샷·리버스나 반복 Cinemagraph로 바꾸지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Video Portrait를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]의 유지된 얼굴과 지속 시간의 친밀감을 지정하세요. 카메라는 고정하고 깜박임, 호흡 또는 침 삼킴만 허용합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Video Portraits 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 4,
+      "alt": "Cinemagraph"
+    },
+    {
+      "index": 6,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 8,
+      "alt": "Video Portraits"
+    }
+  ]
+}

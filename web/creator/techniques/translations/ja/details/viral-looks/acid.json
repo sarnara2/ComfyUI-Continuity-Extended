@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/acid",
+  "sourceHtmlSha256": "98449160d89b12f809fbb8f8cc11b4f6beb2a453d3e48d916434bc273ba3e14e",
+  "description": "Acidは焼けた彩度、溶ける縁、変色した銀、日光で傷んだ染料による損傷プリントの表現です。陽気な虹色のLUTは劣化ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "破綻した夜、ポスター、化学的に傷んだ記憶に。顔は読めるよう残し、縁を溶かし、マゼンタと黄色を焼きます。LSDは生々しく歪む知覚です。"
+        },
+        {
+          "index": 1,
+          "text": "Acidは日光にさらされた後のプリント。Cross Processは現像液による近い表現です。"
+        },
+        {
+          "index": 2,
+          "text": "日常の買い物の写実には向かず、軌跡を加えるならそれはLSDです。"
+        },
+        {
+          "index": 3,
+          "text": "損傷より華やかに見えるならパーティーフィルターです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定カメラ、35〜50mm、目線の高さ。顔が判別できるようにします。"
+        },
+        {
+          "index": 1,
+          "text": "溶ける縁、焼けたマゼンタと黄、変色した銀を指定。LSDも狙う場合を除き軌跡は加えません。"
+        },
+        {
+          "index": 2,
+          "text": "どちらか一つを選びます。例: Acid look on [Subject], burned chroma, melting edges, a print left in the sun too long."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "破綻した夜、ポスター、化学的に傷んだ記憶に。虹色のパーティー調や意図しない軌跡との混用は避けます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "LSDは残像や呼吸する壁などの知覚。Acidはプリントの損傷です。"
+        },
+        {
+          "index": 1,
+          "text": "Cross Processは特定の現像処理違いによる色変化。Acidは溶け、焼け、日光に傷んだ染料を表します。"
+        },
+        {
+          "index": 2,
+          "text": "陽気なLUTではありません。"
+        },
+        {
+          "index": 3,
+          "text": "LSD\n知覚がセットそのものになります。"
+        },
+        {
+          "index": 4,
+          "text": "Cross Process\n意図的な現像処理違い。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n古代の運命を感じさせます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "LSD"
+        },
+        {
+          "index": 2,
+          "alt": "Cross Process"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『エンター・ザ・ボイド』はLSDとも重なりますが、焼けた彩度の参考になります。『スプリング・ブレイカーズ』は痛いほど色を焼きます。"
+        },
+        {
+          "index": 1,
+          "text": "パーティーフィルターではなく化学的な表現です。画面のコピーはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "虹色LUTや溶けた画面にLSDの軌跡を重ねること。傷んだ印象より陽気に見えるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "溶けを見せ、染料を焼き、顔を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のAcidとは？"
+        },
+        {
+          "index": 1,
+          "text": "焼けた彩度、溶ける縁、日光にさらされた染料による損傷プリント。虹色の色調ではなく化学的な劣化です。"
+        },
+        {
+          "index": 2,
+          "text": "AcidとLSDの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "LSDは残像や呼吸する壁などの知覚。Acidは溶けて焼けたプリント。軌跡はLSD、損傷はAcidです。"
+        },
+        {
+          "index": 4,
+          "text": "Acidを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "破綻した夜、ポスター、化学的に傷んだ記憶に。日常の写実やパーティーの虹色には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "顔を保ち Acid look on [Subject], burned chroma, melting edges, a print left in the sun too long. と指定。LSDを狙うのでなければ軌跡を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Acidの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "LSD"
+    },
+    {
+      "index": 5,
+      "alt": "Cross Process"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "損傷プリント"
+    }
+  ]
+}

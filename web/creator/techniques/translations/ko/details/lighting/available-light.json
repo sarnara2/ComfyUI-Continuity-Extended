@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/available-light",
+  "sourceHtmlSha256": "2f4ada557e1ca1e5fc1ad01f428beb46717f7f8e59f19c401939ea8129b357df",
+  "description": "가용광은 촬영팀이 조명을 추가하거나 바꾸기 전 장소에 이미 있는 태양, 하늘 또는 실내 설비의 빛이다. 실제 시간대와 기존 대비를 그대로 받아들인다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "그날의 빛이 조명 감독이다. 천장등 하나가 있는 부엌이나 나트륨등이 있는 역에서 이미 있는 빛에 노출을 맞추고 배우를 배치한다."
+        },
+        {
+          "index": 1,
+          "text": "다큐멘터리와 일부 영화는 이런 제약 자체를 외형으로 삼는다. 밤 촬영을 정밀하게 제어하거나 태양이 유지하지 못하는 얼굴 무늬, 세 시간에 걸친 장면의 일치가 필요하면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "반사판을 더하면 순수한 가용광을 벗어나 작은 바운스나 자연스럽게 보이는 보정이 된다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "조명을 추가하지 않는다. 태양 각도, 날씨와 기존 조명 설비를 선택한다."
+        },
+        {
+          "index": 1,
+          "text": "빛의 성질은 태양과 날씨를 따른다. 맑으면 강하고 흐리면 부드럽다. 색온도는 실제 시간에 따라 한낮 약 5600K, 늦은 태양은 더 따뜻하며 실내는 기존 설비에 따른다."
+        },
+        {
+          "index": 2,
+          "text": "대비가 너무 크면 얼굴과 하늘 중 하나에 노출을 맞춘다. [Subject]에 태양, 하늘 또는 기존 실내 설비만 사용하고 추가 조명은 없다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "능선, 실제 부엌이나 이야기에 맞는 시간의 거리처럼 현재의 시간대를 받아들일 수 있을 때 사용한다. HMI 조명을 숨겨 추가하면서 가용광이라고 부르지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Motivated Lighting은 실제 세계를 모방하는 숨은 조명을 추가한다. Naturalistic Ambient는 자연스러워 보이도록 설계하며 조명이 포함될 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Golden Hour와 Blue Hour는 특정 가용광 조건이다. 기존 설비를 강화하지 않으면 Practical Lighting도 가용광일 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "Naturalistic Ambient\n보이지 않는 조명 설계."
+        },
+        {
+          "index": 3,
+          "text": "Motivated Lighting\n세계의 광원처럼 자연스럽게 조절한다."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Naturalistic Ambient"
+        },
+        {
+          "index": 1,
+          "alt": "Motivated Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Days of Heaven은 하루의 자연광이 낮아지는 시간을 기다렸다. The Revenant는 장소에 있는 태양, 흐린 하늘과 불에 맞춰 촬영했다."
+        },
+        {
+          "index": 1,
+          "text": "자연이라는 이름의 색 필터보다 기다림과 장소의 조건을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "실제로는 Motivated Lighting인데 가용광이라고 부를 수 있다. 한낮의 직사광 아래 그림자 쪽 뺨에 완벽한 필이 있는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "추가 광원을 제거하거나 자연스러운 동기 조명이라고 이름을 바꾼다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Available Light란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "촬영팀이 추가하거나 바꾸기 전 장소에 이미 있는 태양, 하늘 또는 기존 설비의 빛입니다."
+        },
+        {
+          "index": 2,
+          "text": "Available Light와 Naturalistic Ambient의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Available Light는 광원을 추가하지 않습니다. Naturalistic Ambient는 자연스러운 방이나 하늘처럼 보이도록 설계하며 숨은 조명이 포함될 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Available Light는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "실제 시간과 장소가 중요하고 그에 맞춰 일정을 잡을 수 있을 때 사용합니다. 연속성이나 특정 인물 조명을 고정해야 한다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Available Light를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "태양, 하늘 또는 기존 조명만 사용하고 추가 광원은 없다고 지정하세요. 시간대와 실제 광원의 방향도 밝힙니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Available Light example"
+    },
+    {
+      "index": 1,
+      "alt": "Naturalistic Ambient"
+    },
+    {
+      "index": 2,
+      "alt": "Motivated Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Available Light"
+    }
+  ]
+}

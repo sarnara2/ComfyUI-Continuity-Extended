@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/neon-practical",
+  "sourceHtmlSha256": "df6fae26aabfec17a13fcd0456cf5a7ef0f621830ccb9b9e64349ed42a95ee25",
+  "description": "Neon Practicals 是画面中可见的霓虹或类似灯管，实际作为主光或强强调光，以品红、青色等灯管颜色照亮主体，而非使用隐藏白光；城市灯具就是光源。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜街、酒店和雨：招牌不是装饰，湿路面把相同色相反射回来。"
+        },
+        {
+          "index": 1,
+          "text": "不同招牌颜色不一致，因此混合色片是合理的；最近灯管作为面部主光，下一盏可作为 Kicker。"
+        },
+        {
+          "index": 2,
+          "text": "日间办公室或没有灯管入镜的青橙调色不适合；霓虹只在背景而白主光照脸时只是布景装饰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让工作灯管入镜且足够近以参与曝光。长而细的光源沿灯管方向相对柔、横向较硬，可在眼睛与湿布上形成线状高光。"
+        },
+        {
+          "index": 1,
+          "text": "颜色来自气体和色片，如品红、青、红、绿，常混合使用；打湿地面有助反射。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Neon practicals coloring [Subject], magenta and cyan signs as real keys, wet bounce, mixed gels, night-city chromatics."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "城市成为灯光部门时使用，如湿街、汽车旅馆招牌或夜市；不要用白主光加霓虹墙纸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Practical Lighting 是上位类别；Motivated Lighting 可隐藏灯来匹配招牌色相。"
+        },
+        {
+          "index": 1,
+          "text": "Blue Hour 常与霓虹混合冷暖；Cool Blue 和 Warm Amber 是调色，霓虹是物理灯管。"
+        },
+        {
+          "index": 2,
+          "text": "两个相对招牌可形成 Cross Lighting。"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting\n让布景照亮面孔。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        },
+        {
+          "index": 5,
+          "text": "Key Light\n决定世界的光从哪里来，其他随之而定。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Practical Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Key Light"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手》用招牌和灯管作为室内与街道主光；《重庆森林》让香港霓虹以混合色相照脸。"
+        },
+        {
+          "index": 1,
+          "text": "《亡命驾驶》让品红与青色招牌真正照亮潮湿夜街。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是白主光加霓虹散景：彩色圆斑前的皮肤仍中性。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：让最近灯管成为主光，允许脸上有混合颜色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Neon Practical Lighting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "可见霓虹或类似招牌作为主体真实光源，灯管颜色成为主光或强强调，常伴湿地反射。"
+        },
+        {
+          "index": 2,
+          "text": "Neon Practicals 与 Practical Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Practical Lighting 包含任何可见灯具；Neon Practicals 是由气体灯管或类似招牌提供色相与曝光的子类。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Neon Practicals？"
+        },
+        {
+          "index": 5,
+          "text": "夜城人物应被招牌染色时使用；霓虹只是背景装饰时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Neon Practicals 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定品红与青招牌为真实主光、湿地反射、混合色片，面孔接受灯管颜色，不要隐藏白色电影主光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Neon Practicals 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Practical Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Key Light"
+    },
+    {
+      "index": 5,
+      "alt": "Neon Practicals"
+    }
+  ]
+}

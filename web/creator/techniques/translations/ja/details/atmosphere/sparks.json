@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/sparks",
+  "sourceHtmlSha256": "e1fb3c9353f748e76048aed591c3d04c25783980f792e03f90efce4822b100df",
+  "description": "溶接、火災、研磨、煙草から飛ぶ発光した粒です。熱を持ち短い軌道を描き、自ら光るため逆光は必須ではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "溶接は火花の噴水を作り、崩れた床から舞った残り火は漂って消えます。"
+        },
+        {
+          "index": 1,
+          "text": "空気に工業や破壊を表します。塵と違い、粒に熱と短い寿命があります。"
+        },
+        {
+          "index": 2,
+          "text": "鋳造所、燃える街、暗い席の煙草など、危険や工業を表す場合に。冷たい粒ならDust MotesやSnowです。"
+        },
+        {
+          "index": 3,
+          "text": "粒子のない顔への暖色光はCandlelightや火の光です。大きく遅い白い粒は雪に見えます。"
+        },
+        {
+          "index": 4,
+          "text": "落ちない粒は浮遊する塵に見えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "溶接、研磨機、木材、煙草などの発生源を与えます。重力で火花は落ちて跳ね、残り火は熱で浮遊できます。"
+        },
+        {
+          "index": 1,
+          "text": "粒子に露出を合わせつつ顔を残すか、シルエットを選びます。暗い周囲で粒が見えやすくなります。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: sparks or embers around [Subject], welding, fire, cigarettes, orange particles as weather."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜の火災、工場、廃墟、マッチに。火のない田園風景に橙色の粒を撒きません。"
+        },
+        {
+          "index": 1,
+          "text": "粒子には理由が必要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Candlelightは暖かく揺れる主光、Sparksは粒子です。"
+        },
+        {
+          "index": 1,
+          "text": "Volumetric Lightは光の筋で、火花が横切っても火花自体は光の筋ではありません。Dust Motesは冷たい遅い粒です。"
+        },
+        {
+          "index": 2,
+          "text": "Snowは冷たく積もり、火花は空中で消えます。"
+        },
+        {
+          "index": 3,
+          "text": "Candlelight\n時代物の夜や儀式。"
+        },
+        {
+          "index": 4,
+          "text": "Volumetric Light\n被写体だけでなく空気を写す。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Candlelight"
+        },
+        {
+          "index": 2,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 3,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blade Runner 2049は橙色の粒を工業的な空気として使います。The Dark Knight Risesは夜の動きに火と破片を加えます。"
+        },
+        {
+          "index": 1,
+          "text": "きれいな街への粒子の重ね合わせではなく、発生源と軌道を作ります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "橙色に染めたDust MotesやSnowと混同しがちです。粒が消えず漂い続ける、白く積もる、熱源がない場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "熱源、短い軌道、自ら光る粒、暗い空気を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSparks and Embersとは？"
+        },
+        {
+          "index": 1,
+          "text": "溶接、火、煙草から飛ぶ燃える粒です。自ら光り、短い軌道を描いて消えます。"
+        },
+        {
+          "index": 2,
+          "text": "Dust Motesとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dust Motesは光の筋の冷たい粒です。火花は熱源から出る発光粒子です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "溶接、崩壊、煙草の火など空気に熱を見せるときに。火のない場面に橙色の点を撒きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "熱源と軌道を指定します。例: sparks or embers around [Subject], welding, fire, cigarettes, orange particles as weather. 暗い周囲と重力を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "火花と残り火の例"
+    },
+    {
+      "index": 1,
+      "alt": "Candlelight"
+    },
+    {
+      "index": 3,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 4,
+      "alt": "Rain"
+    },
+    {
+      "index": 5,
+      "alt": "Sparks and Embers"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/choreo",
+  "sourceHtmlSha256": "902d766d2ada8032ddd694de643576627adebf8adc6325d8c2892b68c15a4be8",
+  "description": "Choreographed Camera 让人物和摄影机共享节拍，如一个动作乐句，动作结束后共同停下。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "调度就是音乐：舞池、歌舞和打斗需要摄影机成为搭档而非旁观记录。"
+        },
+        {
+          "index": 1,
+          "text": "一个乐句包含抬升、转身、停止；节拍后额外花式动作像另一个镜头。"
+        },
+        {
+          "index": 2,
+          "text": "普通对白覆盖不适合；需要过肩镜头时应直接拍台词。"
+        },
+        {
+          "index": 3,
+          "text": "摄影机离开舞者四处游览便不是双人舞。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将演员和摄影机作为一个系统排练，可使用稳定器、轨道或短臂，地面设标记、共享节奏，通常保持人物高度。"
+        },
+        {
+          "index": 1,
+          "text": "人物与布景视差应落在节拍上。提示词：Choreographed camera with [Subject], bodies and lens timed together, one phrase of movement, dance-floor blocking."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合舞蹈、打斗或行走被写成一个音乐乐句时；没有共同节奏的场景不应用它装饰。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Steadicam 是可承载动作的稳定设备；Oner 强调时长，长镜头不一定有舞蹈节拍。"
+        },
+        {
+          "index": 1,
+          "text": "节拍短时 Choreo 也可以很短。"
+        },
+        {
+          "index": 2,
+          "text": "Steadicam\n穿过建筑的平滑连接运动。"
+        },
+        {
+          "index": 3,
+          "text": "Oner\n场景成为一段旅程。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 2,
+          "alt": "Oner"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《爱乐之城》让摄影机与舞者共享节拍；《瑟堡的雨伞》让颜色、脚步和镜头形成共同乐句。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴有节拍的调度语法。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是游移的 Steadicam：人物动作结束后摄影机仍继续走。"
+        },
+        {
+          "index": 1,
+          "text": "使用共同节拍、共同停止，不额外移动。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Choreo 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机与人物共享节拍，完成一个动作乐句后停止，像舞伴一样运动。"
+        },
+        {
+          "index": 2,
+          "text": "Choreo 与 Steadicam 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam 是稳定设备；Choreo 是人物调度与镜头同步的理念，可用背心、轨道或短臂执行。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Choreo？"
+        },
+        {
+          "index": 5,
+          "text": "舞蹈、打斗或行走被写成一个音乐乐句时；普通覆盖不应默认使用。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Choreo 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定人物和镜头共享一个乐句后停止。例如：Choreographed camera with [Subject], bodies and lens timed together, one phrase of movement, dance-floor blocking."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Choreo 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 5,
+      "alt": "Oner"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Choreo"
+    }
+  ]
+}

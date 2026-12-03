@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/fog",
+  "sourceHtmlSha256": "94dc4c3ffe8b4e4f2087982bfd96d861f59d09f444a952f4bf39c3d5a5026ec8",
+  "description": "Fog 是局部浓密水滴悬浮层，会压缩纵深、使灯光形成光球，并延迟人物出现。空气在近景成为可见物质，空间要等人物靠近才显露。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "钠灯变成光球，站台尽头消失。"
+        },
+        {
+          "index": 1,
+          "text": "一件外套迟迟出现，仿佛世界只和手电照亮的范围一样大；隐藏空间。"
+        },
+        {
+          "index": 2,
+          "text": "延迟揭示，适合恐怖、码头、伦敦街道或需要隐去下一层空间的场景。"
+        },
+        {
+          "index": 3,
+          "text": "如果仍要看清数公里地景，应选 Atmospheric Haze；薄而抒情的雾应选 Mist。"
+        },
+        {
+          "index": 4,
+          "text": "有源头的燃烧云是 Smoke。如果三米外面孔清晰，只是画面变灰，那不是雾。"
+        },
+        {
+          "index": 5,
+          "text": "那只是 LUT。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "让密集水滴填满空间，使短距离内反差随距离下降；逆光或侧光让实景灯形成光球，正面光则会把画面压成乳白。"
+        },
+        {
+          "index": 1,
+          "text": "让实景灯处于雾中，而不只是镜头上加滤镜。提示词：dense fog around [Subject], depth collapsing, lamps becoming globes, figures appearing late, horror or London grammar."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合人物迟迟出现、道路尽头发白或房屋庭院消失；不要用于仍需清晰阅读的远景。"
+        },
+        {
+          "index": 1,
+          "text": "远处山脊必须保持可辨时，应选 Haze 或 Mist。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mist 更薄、有层次且可透视；Atmospheric Haze 在数公里范围叠加浅色层次，不是十米处的雾墙。"
+        },
+        {
+          "index": 1,
+          "text": "Smoke 有源头和方向，不是天气；Steam 从热源上升并冷却消散。"
+        },
+        {
+          "index": 2,
+          "text": "Fog 是局部浓密水雾。"
+        },
+        {
+          "index": 3,
+          "text": "Mist\n比雾更柔和的神秘感，偏抒情。"
+        },
+        {
+          "index": 4,
+          "text": "Atmospheric Haze\n展示公里级距离。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mist"
+        },
+        {
+          "index": 1,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《驱魔人》和《小岛惊魂》用雾隐藏房屋、灯光和人物；《边境杀手》让尘与类似雾的薄幕抹去沙漠边缘。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴延迟揭示与灯光光球，不复制墓地。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是远距离 Atmospheric Haze 或去饱和调色：街区外建筑仍锐利、灯没有光球、三十米外面孔完全清晰。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：短可见距离、逆光灯晕、人物靠近后才出现。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Fog 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "局部浓密水滴云隐藏纵深；灯形成光球，人物进入近景时才出现。"
+        },
+        {
+          "index": 2,
+          "text": "Fog 与 Mist 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Fog 浓到在短距离内压缩空间；Mist 更薄、更有层次，仍可看见下一层。一个隐藏，一个轻遮。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Fog？"
+        },
+        {
+          "index": 5,
+          "text": "用于隐藏空间并延迟揭示；需要清晰长距离风景时不适合，也不要用灰色 LUT 假装有雾。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Fog 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定浓雾与灯晕。例如：dense fog around [Subject], lamps becoming globes, figures appearing late. 指定短可见距离，禁止远处细节锐利。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Fog 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Mist"
+    },
+    {
+      "index": 2,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Fog"
+    }
+  ]
+}

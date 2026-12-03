@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/jump-cut",
+  "sourceHtmlSha256": "14ef43d03b20a387a7eaacd553f7a305fe5caec829d3e872d3480b502f740830",
+  "description": "Jump Cut 在相似机位内移除时间或略微改变构图，使不连续显而易见；前后画面足够接近，让缺失的时间被读成跳跃而非新镜头。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "车相同，道路相同。"
+        },
+        {
+          "index": 1,
+          "text": "说话者跳过了三句话和一英里；观众没有被安抚。"
+        },
+        {
+          "index": 2,
+          "text": "影片展示跳跃，适合不耐烦、不稳定、喜剧式压缩或公开承认剪辑的叙事声音。"
+        },
+        {
+          "index": 3,
+          "text": "需要不可见连续性时不适合；两帧景别或角度相差很大时，跳跃被隐藏，成为普通覆盖。"
+        },
+        {
+          "index": 4,
+          "text": "Jump Cut 不只是任何快速剪辑；相似机位中可见的断裂才是重点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从同一机位移除时间，或连接同一主体非常相近的视角；保留足够构图相似性，如镜头、角度和身体大小，使跳跃明显。"
+        },
+        {
+          "index": 1,
+          "text": "决定声音是用连续台词抚平跳跃，还是硬进硬出强调跳跃。提示词：time skipped inside a similar framing, same seat, missing frames, no morph."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合等待、冗长谈话、低落后的状态，或同时感觉太长又太短的驾驶；不要用它替代未拍摄的覆盖镜头。"
+        },
+        {
+          "index": 1,
+          "text": "观众不应注意剪辑时，使用 Match on Action 或 Invisible Cut。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Smash Cut 猛烈切入截然不同的图像；Jump Cut 保持相似构图并跳过时间。"
+        },
+        {
+          "index": 1,
+          "text": "Montage 通过多个镜头并置压缩或论证；Jump Cut 通常是在同一机位中挖去时间。Axial Cut 沿同一轴线跳变距离以强调，而非表现时间缺口。"
+        },
+        {
+          "index": 2,
+          "text": "Quick Cuts 是不断改变机位的短镜头节奏，而非同一构图中的跳跃。"
+        },
+        {
+          "index": 3,
+          "text": "Smash Cut\n下一个画面应产生冲击。"
+        },
+        {
+          "index": 4,
+          "text": "Montage\n把数月压缩到一分钟。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两张图表达同一思想。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Smash Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Montage"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《精疲力尽》让车程与谈话在相似构图内跳跃前进，成为现代范例；《黑暗中的舞者》用不连续剪辑打破平滑观察。"
+        },
+        {
+          "index": 1,
+          "text": "《梦之安魂曲》让重复仪式的跳切表现欲望；借鉴手法，不克隆外观。"
+        },
+        {
+          "index": 2,
+          "text": "Breathless 1960\n车程和谈话在相似构图内跳跃前进。"
+        },
+        {
+          "index": 3,
+          "text": "Dancer in the Dark 2000\n不连续剪辑打破平滑观察。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是把 Quick Cuts 或随机覆盖称为跳切：每一镜都是新角度，因此没有同一画面内部跳跃。"
+        },
+        {
+          "index": 1,
+          "text": "另一问题是模型让坐着的人从一个姿势变形成另一个；修正方法：构图基本不变、移除时间、让断裂可见。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Jump Cut 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "移除时间，同时保留足够相似的构图或主体，让断裂明显；两侧像同一镜头中被挖去一段。"
+        },
+        {
+          "index": 2,
+          "text": "Jump Cut 与 Smash Cut 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Jump Cut 在相似机位中跳过时间；Smash Cut 切到在图像、声音或尺度上截然不同的状态。一个显示缺口，另一个显示碰撞。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Jump Cut？"
+        },
+        {
+          "index": 5,
+          "text": "跳跃本身是意义时，如等待、紧张、喜剧速度或不假装剪辑不可见的旁白；不要用于隐藏缺少的覆盖镜头。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Jump Cut 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "保持同一构图并在其中跳过时间。例如：Jump cut on [Subject], time skipped inside a similar framing. 指定每次跳跃的变化并禁止变形。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Jump Cut 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Smash Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Montage"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Jump Cut"
+    }
+  ]
+}

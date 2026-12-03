@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/fog",
+  "sourceHtmlSha256": "94dc4c3ffe8b4e4f2087982bfd96d861f59d09f444a952f4bf39c3d5a5026ec8",
+  "description": "濃い水滴が近い距離の奥行きを隠し、灯りを丸くにじませ、人物が近づくまで姿を見せない効果です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街灯が光の球になり、ホームの先が見えなくなります。"
+        },
+        {
+          "index": 1,
+          "text": "コート姿の人物が遅れて現れ、世界が懐中電灯の届く範囲だけに感じられます。地形を隠します。"
+        },
+        {
+          "index": 2,
+          "text": "恐怖、港、ロンドンの街など、次の奥行きを見せたくない場面で登場を遅らせます。"
+        },
+        {
+          "index": 3,
+          "text": "遠くまで風景を見せるならAtmospheric Haze、薄く詩的な幕ならMistです。"
+        },
+        {
+          "index": 4,
+          "text": "発生源のある燃焼はSmokeです。近くの顔が鮮明で色だけ灰色なら霧ではなく色処理です。"
+        },
+        {
+          "index": 5,
+          "text": "それはLUTです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "濃い水滴で空間を満たし、短い距離でコントラストを落とします。逆光や横光で灯りの周囲をにじませます。正面光は乳白色に平坦化します。"
+        },
+        {
+          "index": 1,
+          "text": "照明を霧の中に置き、レンズのフィルターだけで済ませません。プロンプト: dense fog around [Subject], depth collapsing, lamps becoming globes, figures appearing late, horror or London grammar."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物が遅れて現れる、道が白に消える、家の庭が見えない場面に。遠景を読む必要がある景色には使いません。"
+        },
+        {
+          "index": 1,
+          "text": "遠くの稜線を見せるならHazeやMistを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Mistは薄く層が見えます。Atmospheric Hazeは数キロ先の複数の面を薄くし、近くに濃い壁を作りません。"
+        },
+        {
+          "index": 1,
+          "text": "Smokeは発生源と方向を持ち、Steamは熱で上昇して冷えると薄くなります。"
+        },
+        {
+          "index": 2,
+          "text": "Fogは局所的で濃い水滴の幕です。"
+        },
+        {
+          "index": 3,
+          "text": "Mist\n霧より柔らかく詩的な謎。"
+        },
+        {
+          "index": 4,
+          "text": "Atmospheric Haze\n数メートルでなく数キロの距離を見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mist"
+        },
+        {
+          "index": 1,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The ExorcistやThe Othersは霧で家、灯り、人物を隠します。Sicarioは砂塵などで砂漠の輪郭を消します。"
+        },
+        {
+          "index": 1,
+          "text": "墓地の模倣ではなく、遅れて現れる人物と灯りのにじみを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "遠景のHazeや彩度を下げた色処理とは異なります。遠い建物が鮮明で、灯りがにじまず、遠い顔が明瞭なら霧が弱い状態です。"
+        },
+        {
+          "index": 1,
+          "text": "見通し距離を短くし、逆光で灯りをにじませ、人物を遅れて現します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のFogとは？"
+        },
+        {
+          "index": 1,
+          "text": "近くの奥行きを隠す濃い水滴の霧です。灯りが丸くにじみ、人物は近づくと現れます。"
+        },
+        {
+          "index": 2,
+          "text": "Mistとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Fogは近距離の地形を隠す濃い霧、Mistはより薄く次の層を見せる霧です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "地形を隠し、登場を遅らせたい場面に。遠くの景色が必要なときは使わず、灰色のLUTだけで代用しません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "濃さと灯りのにじみを指定します。例: dense fog around [Subject], lamps becoming globes, figures appearing late. 短い視界を指定し、遠景を鮮明にしないようにします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "濃い霧の例"
+    },
+    {
+      "index": 1,
+      "alt": "Mist"
+    },
+    {
+      "index": 2,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Fog"
+    }
+  ]
+}

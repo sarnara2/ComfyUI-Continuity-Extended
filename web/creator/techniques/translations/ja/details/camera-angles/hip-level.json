@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/hip-level",
+  "sourceHtmlSha256": "df99343df7e04bd716a6cc23d03aee064bc788038d8b3fc8b13800e930c6a188",
+  "description": "Hip Levelはベルトやホルスターの高さにカメラを置き、手、歩き方、武器を同じ焦点面に入れます。通常は水平線を保つ高さの選択で、決断するのは手です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "西部劇は抜き撃ちがベルトの高さで起こるためこの視点を発展させました。顔は画面上部に残りますが、物語は指、バックル、手首のコートの裾にあります。"
+        },
+        {
+          "index": 1,
+          "text": "誰かが見上げる前に緊張が伝わります。犯罪映画も会話中に取り出されるかもしれない銃のためにこの高さを使いました。"
+        },
+        {
+          "index": 2,
+          "text": "Cowboy Shotは太ももの中央から上を切り取る画角で目線からも撮れます。また、上を向けない限りLow Angleではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Hip Levelは水平を保ちながらホルスターを画面の赤道にできます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "立つ大人のベルトの高さ約90〜110cmにカメラを置き、ロールを水平に保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "少し見上げても構いませんが、手を通して向かいの人物を見る構図が典型です。ホルスターと向かいの身体の両方を被写界深度に収めます。"
+        },
+        {
+          "index": 2,
+          "text": "広角では脚が伸び、長いレンズでは対決が圧縮されます。例: hip-level camera, gunbelt height, hands and holster in the plane of focus."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "対決、ポケットの武器、腰の高さで渡される鍵など、手が決断する場面に。例えば二人のベルトを一線に並べ、指が革の近くで静止します。"
+        },
+        {
+          "index": 1,
+          "text": "顔だけが主題ならShoulder LevelかEye Levelに上げます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Cowboy Shotは太もも中央で切る画角、Hip Levelはレンズの位置。Ground Levelは地面に置きブーツを優先します。"
+        },
+        {
+          "index": 1,
+          "text": "Low Angleは見上げて記念碑的にし、Shoulder Levelは顔に近い歩く伴侶の視点です。"
+        },
+        {
+          "index": 2,
+          "text": "Eye Levelはベルトを重視しません。"
+        },
+        {
+          "index": 3,
+          "text": "Cowboy Shot\n全身にせず手、武器、構えを見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Ground Level\n土の高さから始めます。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Cowboy Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Ground Level"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『続・夕陽のガンマン』は対決中、ホルスターと手をレンズの線上で生かし、『ノーカントリー』はベルトやポケットの高さでボルト式の銃を顔と同じほど存在感のあるものにします。"
+        },
+        {
+          "index": 1,
+          "text": "手の高さを参考にし、砂漠をコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "見上げるLow Angleの威圧や、立った目線からのCowboy Shotとの混同。鼻の穴と天井、または胸より上からの太もも中央の切り取りが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "カメラをベルトの高さにし、手を通して水平に見ます。ブーツだけに焦点が合えばGround Levelです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のHip Levelとは？"
+        },
+        {
+          "index": 1,
+          "text": "ベルトやホルスターの高さにカメラを置き、手、歩き方、武器を焦点面に収め、顔を画面上部に残すショットです。"
+        },
+        {
+          "index": 2,
+          "text": "Hip LevelとCowboy Shotの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Hip Levelはベルトの高さというカメラ位置。Cowboy Shotは太もも中央から上の画角。併用できますが、Cowboy Shotは目線からも撮れます。"
+        },
+        {
+          "index": 4,
+          "text": "Hip Levelを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "手や抜き撃ちの可能性が主題になる場面に。座った会話や顔が画面を埋める必要がある場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Hip-level camera on [Subject], gunbelt height, hands and holster in the plane of focus, horizon through the hands, not a low-angle tilt. と指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "腰の高さの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Cowboy Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Ground Level"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "腰の高さ"
+    }
+  ]
+}

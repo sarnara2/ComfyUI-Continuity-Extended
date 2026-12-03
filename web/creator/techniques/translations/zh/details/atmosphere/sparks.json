@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "atmosphere/sparks",
+  "sourceHtmlSha256": "e1fb3c9353f748e76048aed591c3d04c25783980f792e03f90efce4822b100df",
+  "description": "Sparks and Embers 是焊接、火、打磨或香烟抛出的灼热颗粒，有短暂轨迹，如橙色天气；它们自行发光，不一定需要逆光。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "焊工写出一片喷泉；倒塌地板抛出余烬，悬浮后熄灭。"
+        },
+        {
+          "index": 1,
+          "text": "工业或末世存在于空气中；不同于灰尘，这些颗粒有温度与短暂生命。"
+        },
+        {
+          "index": 2,
+          "text": "空气应危险或工业化时使用，如铸造厂、燃烧街道或暗卡座中的香烟余烬；冷颗粒应选 Dust Motes 或 Snow。"
+        },
+        {
+          "index": 3,
+          "text": "只有暖主光照脸而没有颗粒时是 Candlelight 或普通火光；颗粒巨大、缓慢且白色可能是雪。"
+        },
+        {
+          "index": 4,
+          "text": "如果永远不落下，则更像悬浮灰尘。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "指定源头，如焊机、角磨机、木材或香烟；让重力和热量决定轨迹：火花下落弹跳，余烬可上升漂移。"
+        },
+        {
+          "index": 1,
+          "text": "按颗粒曝光同时尽量保留面孔，或有意接受剪影；暗环境使颗粒可辨。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：sparks or embers around [Subject], welding, fire, cigarettes, orange particles as weather."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合夜间燃烧、工厂、废墟城市或火柴；没有火源的田园广景不要随机撒橙点。"
+        },
+        {
+          "index": 1,
+          "text": "颗粒需要原因。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Candlelight 是温暖闪烁主光；Sparks 是颗粒。"
+        },
+        {
+          "index": 1,
+          "text": "Volumetric Light 是光束，火花可穿过但不是光束；Dust Motes 是光束中缓慢冷颗粒。"
+        },
+        {
+          "index": 2,
+          "text": "Snow 冰冷并积累，火花在空中熄灭。"
+        },
+        {
+          "index": 3,
+          "text": "Candlelight\n年代夜景或仪式。"
+        },
+        {
+          "index": 4,
+          "text": "Volumetric Light\n不仅拍主体，也要拍空气。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n让空气可见、地面反光。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Candlelight"
+        },
+        {
+          "index": 2,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 3,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《银翼杀手 2049》将橙色颗粒作为工业天气；《蝙蝠侠：黑暗骑士崛起》在夜间动作中以火和碎片形成空中微粒。"
+        },
+        {
+          "index": 1,
+          "text": "使用源头与轨迹，不要在干净街道贴火花叠层。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是染橙的 Dust Motes 或 Snow：颗粒永远悬浮、以白色积在地面，或没有焊机与火源。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：高温源、短轨迹、自发光颗粒和暗空气。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Sparks and Embers 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "焊接、火或香烟抛出的空中燃烧颗粒，自行发光、沿短轨迹运动并熄灭。"
+        },
+        {
+          "index": 2,
+          "text": "Sparks and Embers 与 Dust Motes 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dust Motes 是光束中的冷颗粒；火花灼热且来自高温源，一个表现封闭房间的时间，另一个表现工业或火。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Sparks and Embers？"
+        },
+        {
+          "index": 5,
+          "text": "空气应承载热量时，如焊接、倒塌或香烟火星；无火场景不要撒橙点。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Sparks and Embers 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定高温源和轨迹。例如：sparks or embers around [Subject], welding, fire, cigarettes, orange particles as weather. 暗环境、重力、无雪。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Sparks and Embers 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Candlelight"
+    },
+    {
+      "index": 3,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 4,
+      "alt": "Rain"
+    },
+    {
+      "index": 5,
+      "alt": "Sparks and Embers"
+    }
+  ]
+}

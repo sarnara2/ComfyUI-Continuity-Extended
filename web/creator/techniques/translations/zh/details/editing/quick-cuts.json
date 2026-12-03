@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/quick-cuts",
+  "sourceHtmlSha256": "337cd06da804ae48a412abee16e8c6fe12f3e9d8c084504024d41ec4b86a7c51",
+  "description": "Quick Cuts 将短于一次呼吸的不同镜头串联，使时长本身成为节奏、压力或音乐；每个切口都是新视角，而非同一画面中跳时间。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "眼睛、手、器材、脸、房间、鼓棒，越来越快；最后一击前已感觉到释放即将到来。"
+        },
+        {
+          "index": 1,
+          "text": "速度就是意义；快速模式中的突然停留可成为高潮。"
+        },
+        {
+          "index": 2,
+          "text": "决斗从身体收紧到眼睛、突袭或训练变成惩罚时可用加速和节拍推动叙事；相似画面中丢失时间是 Jump Cut。"
+        },
+        {
+          "index": 3,
+          "text": "以碎片隐藏完整事件是 Fragments；更快不一定更紧张。"
+        },
+        {
+          "index": 4,
+          "text": "加速与停顿的对比常构成回报。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "设计时长曲线及景别推进，交替足够多角度，使每切都是新视图而非同一视图缺口。"
+        },
+        {
+          "index": 1,
+          "text": "有选择地使用音乐或身体重音，不必每切都落在节拍上。提示词：quick cuts around [Subject], shots shorter than a breath, rhythm as violence or music."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "决斗、表演或通过手和仪表盘的追逐需要加紧节奏时使用；需要呼吸空间的对白不适合。"
+        },
+        {
+          "index": 1,
+          "text": "若模式从不休息，最后一击就无处落下。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Jump Cut 在相似机位中跳时间；Crash Cut 是一次猛烈接合。"
+        },
+        {
+          "index": 1,
+          "text": "Montage 可用短镜但目的是意义碰撞或压缩数月；Quick Cuts 重点是速率。Fragments 隐藏整体，Quick Cuts 常用多个完整短视图展示动作。"
+        },
+        {
+          "index": 2,
+          "text": "Jump Cut\n不要抚平，展示跳跃。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Cut\n下一画面应带来冲击。"
+        },
+        {
+          "index": 4,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Jump Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《黄金三镖客》三人对峙从身体与位置收紧到脸和眼；《爆裂鼓手》让画面时长与压力、节奏相连。"
+        },
+        {
+          "index": 1,
+          "text": "《疯狂的麦克斯：狂暴之路》和《梦之安魂曲》以短镜形成脉冲；借用曲线而非复制覆盖。"
+        },
+        {
+          "index": 2,
+          "text": "《黄金三镖客》（1966）\n三人对峙从身体和位置收紧至脸与眼。"
+        },
+        {
+          "index": 3,
+          "text": "《爆裂鼓手》（2014）\n表演段落将画面时长与压力节奏相连。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是同一画面缺时间的 Jump Cut，或没有曲线的混乱；每镜同长同景别或轴线从不变化是信号。"
+        },
+        {
+          "index": 1,
+          "text": "提供新视角、缩短时长或设计中断，并给最后画面解决脉冲的空间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Quick Cuts 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "来自不同机位的一系列极短镜头，使时长本身形成节奏，每次剪接都是新视图。"
+        },
+        {
+          "index": 2,
+          "text": "Quick Cuts 与 Jump Cut 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Jump Cut 在相似构图中跳时间；Quick Cuts 每次改变角度、景别或主体，形成节拍模式。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Quick Cuts？"
+        },
+        {
+          "index": 5,
+          "text": "决斗、表演或追逐需要速度收紧时；不要作为默认覆盖，也不要与同画面跳时间混淆。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Quick Cuts 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Quick cuts around [Subject], shots shorter than a breath, rhythm as violence or music. 指定多个不同短镜、景别推进及时长曲线。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Quick Cuts 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Quick Cuts"
+    }
+  ]
+}

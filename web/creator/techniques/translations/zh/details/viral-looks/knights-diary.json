@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/knights-diary",
+  "sourceHtmlSha256": "b3c3be701780af28f6eaaddcafe21d2e616c9c05cb661e89f376f644cf7eacea",
+  "description": "Knight's Diary 将金箔般的高光、铁的重量、衣物上的泥与疲惫的人脸组合成一页仍有生命的中世纪手抄本。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合征途、忏悔或具有中世纪质感的现代人物：高光呈金色，锁甲或板甲有纹理，环境可为浅室内或湿地。Agamemnon 则是照在王者身上的古代日光。"
+        },
+        {
+          "index": 1,
+          "text": "这是一页战争之书；干净的角色扮演服、闪亮的剑和旅游城墙不适合。"
+        },
+        {
+          "index": 2,
+          "text": "没有泥与金，就只剩下中世纪这个词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "实现方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视平高度、35–50mm、固定机位；金箔作为高光而非滤镜。"
+        },
+        {
+          "index": 1,
+          "text": "使用硬光或半硬日光、泥污衣物、有重量的铁和一个清晰人物。"
+        },
+        {
+          "index": 2,
+          "text": "避免干净的道具钢，指定手抄本金色、铁、泥与征途中的一页。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于征途、忏悔或手抄本中仍然鲜活的脸；不要拍成游乐场上光鲜的骑士。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "相似技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Agamemnon 是青铜暮色与悲剧尺度；Knight's Diary 是金箔、铁与泥构成的活页。"
+        },
+        {
+          "index": 1,
+          "text": "Hard Light 只描述光源；这里是金色落在泥土上。"
+        },
+        {
+          "index": 2,
+          "text": "Agamemnon：古代与宿命。"
+        },
+        {
+          "index": 3,
+          "text": "Hard Light：粗粝、正午或审讯。"
+        },
+        {
+          "index": 4,
+          "text": "Ink Riot：画面向外泼洒。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Agamemnon"
+        },
+        {
+          "index": 1,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 2,
+          "alt": "Ink Riot"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "电影中的运用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Green Knight 将泥、金属与奇异金光围绕疲惫的行路人；A Knight's Tale 也有铁与仪式感的安静画面。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴纸页与泥土的关系，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英文提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见错误与解决方法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误区是闪亮宝剑的普通幻想图或 Agamemnon 式瘀色暮天；铬亮钢铁与无泥土是信号。"
+        },
+        {
+          "index": 1,
+          "text": "加入金箔、铁的重量、泥土和疲惫的人脸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Knight's Diary 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以手抄本金光、铁、泥和活着的脸构成中世纪材质，而非城堡远景。"
+        },
+        {
+          "index": 2,
+          "text": "与 Agamemnon 有何区别？"
+        },
+        {
+          "index": 3,
+          "text": "Agamemnon 是青铜日光与瘀色天空；Knight's Diary 是金箔和泥土的手抄本逻辑。"
+        },
+        {
+          "index": 4,
+          "text": "何时使用？"
+        },
+        {
+          "index": 5,
+          "text": "用于征途、忏悔和疲惫面孔的时代感；避免干净服装与亮剑。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频描述？"
+        },
+        {
+          "index": 7,
+          "text": "指定铁、泥与作为光的金色，固定机位，保留一个清晰人物。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Knight's Diary 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 2,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 3,
+      "alt": "Ink Riot"
+    },
+    {
+      "index": 5,
+      "alt": "Knight's Diary"
+    }
+  ]
+}

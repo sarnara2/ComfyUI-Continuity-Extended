@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/fragments",
+  "sourceHtmlSha256": "a33922611512b1f0a94da5139333e4bdb65bc0c74dbc0091a4ee5a25a0e07184",
+  "description": "Fragments 以局部视图构建事件，让观众推断比任何单镜更完整的动作；刀、嘴、排水口或迟来的手都是碎片，整体存在于空隙。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "没有完整 Master：只见袖子、未接住的物件、脸、已落地的陶瓷和画外撞击。"
+        },
+        {
+          "index": 1,
+          "text": "不展示整体，让观众自行拼合。"
+        },
+        {
+          "index": 2,
+          "text": "可在不明确展示接触时制造冲击，或表现无法拼合的夜晚；需要合法、连续可读演示时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "它不只是速度：Quick Cuts 可快速展示完整击打；Fragments 隐藏完整击打。"
+        },
+        {
+          "index": 4,
+          "text": "快速碎片不自动清楚，方向、因果顺序和声音须允许重建事件。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将事件拆成可安全拍摄的不同视觉元素：接近物、身体部位、反应和后果；保持画面方向及顺序。"
+        },
+        {
+          "index": 1,
+          "text": "用时机和声音连接，不要求危险接触实际在镜头前发生。提示词：fragments of [Subject], shattered coverage, pieces of a moment, the scene as shards."
+        },
+        {
+          "index": 2,
+          "text": "明确缺失的内容。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "浴室、以细节构建的楼梯暴力、恐慌或记忆适用；必须连续展示的演示不适合。"
+        },
+        {
+          "index": 1,
+          "text": "碎片无法按因果排序时更像 Collage 而非事件。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Quick Cuts 是速率模式，可展示完整动作；Montage 以完整图像碰撞构建观点或压缩时间。"
+        },
+        {
+          "index": 1,
+          "text": "Collage 是将碎片当作表面的拼贴；Jump Cut 在一个机位中挖掉时间。"
+        },
+        {
+          "index": 2,
+          "text": "Fragments 是一个动作的不完整视图，整体由观众推断。"
+        },
+        {
+          "index": 3,
+          "text": "Quick Cuts\n速度就是意义。"
+        },
+        {
+          "index": 4,
+          "text": "Collage\n一幅图不够，将它们叠加。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Quick Cuts"
+        },
+        {
+          "index": 2,
+          "alt": "Collage"
+        },
+        {
+          "index": 3,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《惊魂记》以短暂碎片、反应及声音构建浴室谋杀，而非连续明确展示；《战舰波将金号》以细节和反应构建敖德萨阶梯暴力。"
+        },
+        {
+          "index": 1,
+          "text": "《梦之安魂曲》和《记忆碎片》以碎片形成神经质或倒叙结构；借用推断而非复制刺击。"
+        },
+        {
+          "index": 2,
+          "text": "《惊魂记》（1960）\n浴室谋杀由短暂碎片、反应和声音构建。"
+        },
+        {
+          "index": 3,
+          "text": "《战舰波将金号》（1925）\n敖德萨阶梯以细节和反应构建暴力。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是同一个完整广景的 Quick Cuts 或 Collage 纹理；Master 已展示全部或碎片无方向是信号。"
+        },
+        {
+          "index": 1,
+          "text": "隐藏完整接触，保持因果线，让声音和顺序在观众脑中完成动作。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Fragments 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通过局部视图构建事件，让观众推断比任何单镜更完整的动作。"
+        },
+        {
+          "index": 2,
+          "text": "Fragments 与 Quick Cuts 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Quick Cuts 是短而完整的视图形成节奏；Fragments 是同一事件的不完整视图，关键是隐藏整体而非速度。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Fragments？"
+        },
+        {
+          "index": 5,
+          "text": "暴力、恐慌或无法拼合的夜晚需要推断时；必须连续展示的演示不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Fragments 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Fragments of [Subject], shattered coverage, pieces of a moment. 列出碎片及缺失内容，保持因果顺序与连接声音，避免完整接触 Master。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Fragments 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Quick Cuts"
+    },
+    {
+      "index": 5,
+      "alt": "Collage"
+    },
+    {
+      "index": 6,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 8,
+      "alt": "Fragments"
+    }
+  ]
+}

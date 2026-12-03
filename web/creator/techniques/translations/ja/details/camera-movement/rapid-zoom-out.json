@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/rapid-zoom-out",
+  "sourceHtmlSha256": "1ced2e52243fbb3f13b8e3533e7887be5dd965ce86ff5bf7d75fc8feb574008f",
+  "description": "Rapid Zoom Outは被写体から広い画角へ一気にズームアウトし、周囲を急に見せてから画を保つ手法です。驚きや笑いのための公開であり、カメラ本体は移動しません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "笑いや驚きとして状況を明かします。顔のクローズアップが、群衆、砂漠、散らかった場所といった巨大な問題の中の小さな人物へ変わります。"
+        },
+        {
+          "index": 1,
+          "text": "急激な切り替わりそのものが見せ場です。Pull Outは視差を伴ってカメラが後退します。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom Outは近い効果を持つ分かりやすい光学ズームです。Rapidは瞬間的な切り替わりに重きを置きます。"
+        },
+        {
+          "index": 3,
+          "text": "周囲が突然現れなければ、単に人物の画角が少し広がっただけです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラ本体を固定し、数フレームでズームを広角へ振ってから画を保ちます。タイトな画からワイドな画への変化です。"
+        },
+        {
+          "index": 1,
+          "text": "プロンプト例：[Subject]から急速にズームアウトし、周囲の環境が一瞬で画面に現れる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "規模や状況を驚きや笑いとして明かすときに使います。ゆっくりしたズームアウトをRapidと指定しないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom Outは同様の光学的な急速ズームです。Pull Outではカメラ自体が後退します。"
+        },
+        {
+          "index": 1,
+          "text": "Rapid Zoom Outは本体を固定したまま一気に広角へ切り替え、その画を保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom Out\n規模を衝撃的に明かす、または親密な瞬間を裏切るときに使います。"
+        },
+        {
+          "index": 3,
+          "text": "Pull Out\n感情を取り巻く空間を見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n空間内の位置を変えずに緊張感を高めます。世界は動かず、注意が絞られます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom Out"
+        },
+        {
+          "index": 2,
+          "alt": "Pull Out"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ショーン・オブ・ザ・デッド』は急なズームアウトで人物を問題の中に置きます。『スコット・ピルグリム VS. 邪悪な元カレ軍団』は急な引きを視覚的な句読点として使います。"
+        },
+        {
+          "index": 1,
+          "text": "周囲の環境が一気に現れる映像表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはPull Outです。カメラが後退し、照明などの位置関係が視差でずれることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "カメラ本体を固定し、レンズを一気に広角へ切り替え、新しい構図を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるRapid Zoom Outとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体から数フレームで一気に広角へ移り、周囲を見せてから画を保つ手法です。カメラ本体は移動しません。"
+        },
+        {
+          "index": 2,
+          "text": "Rapid Zoom OutとPull Outの違い"
+        },
+        {
+          "index": 3,
+          "text": "Pull Outはカメラが物理的に後退して視差を生みます。Rapid Zoom Outは焦点距離だけを急に変え、その後画を保ちます。"
+        },
+        {
+          "index": 4,
+          "text": "Rapid Zoom Outはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "状況を驚きや笑いとして明かすときです。ゆっくり始まる導入には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でRapid Zoom Outを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "広角へ一気に切り替えて画を保つ、と書きます。例：[Subject]から急速にズームアウトし、周囲の環境が一瞬で画面に現れる。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Rapid Zoom Outの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom Out"
+    },
+    {
+      "index": 5,
+      "alt": "Pull Out"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Rapid Zoom Out"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/200mm-long",
+  "sourceHtmlSha256": "4586b3839a31476bcf15b5e538aa6e9528ed15b053b11c85315c341d2773abc9",
+  "description": "200mm Long Telephoto 从极远位置裁切，使空间各层尺寸差近乎消失；空气热浪、压叠地形及远距离亲密感共同构成画面。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机常远到空气本身成为光学的一部分：热、尘与薄霾分层，行人似乎迟迟不接近。"
+        },
+        {
+          "index": 1,
+          "text": "面孔可大到看见毛孔，而沙漠、设施或人群像平墙贴在肩后；需要解释室内左右关系时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "普通肖像孤立用 85mm 即可，无需热浪和极远摄影机；城市街道压叠通常 135mm 足够。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "先站得很远，再用 200mm 恢复主体大小；必须支撑摄影机，因为角度抖动显著。"
+        },
+        {
+          "index": 1,
+          "text": "对焦容错很小，清晰范围薄；户外长距离常可见空气扰动。"
+        },
+        {
+          "index": 2,
+          "text": "不要与固定 50mm 站位的数字裁切混淆：未移动就没有同样的透视压缩。提示词：200mm long lens on [Subject], extreme compression, heat shimmer, isolated from a distance, sniper intimacy."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需远在他方仍看见面部细节时使用，如沙漠骑手、设施监视或隔峡谷看脸；对白和普通 85mm 肖像不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "135mm 是较近、较不极端的长焦；Telephoto Compression 指 200mm 常展示的远视点效果。"
+        },
+        {
+          "index": 1,
+          "text": "85mm 是肖像距离的亲密；Macro 则是几英寸而非数百米。"
+        },
+        {
+          "index": 2,
+          "text": "135mm Telephoto\n监视、体育或压叠城市。"
+        },
+        {
+          "index": 3,
+          "text": "Telephoto Compression\n城市或军队紧贴人物背后。"
+        },
+        {
+          "index": 4,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "135mm Telephoto"
+        },
+        {
+          "index": 2,
+          "alt": "Telephoto Compression"
+        },
+        {
+          "index": 3,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《阿拉伯的劳伦斯》以长焦热浪让远骑手久久才到达；《猎杀本·拉登》用长焦表现对设施和街道的观察距离。"
+        },
+        {
+          "index": 1,
+          "text": "借用距离与空气，而非剪影海报。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 135mm 或裁切后的 50mm 冒充 200mm；纵深过多或没有空气层次是信号。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机与主体之间建立真实距离，让平面贴近，户外可允许薄霾或热浪。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 200mm Long Telephoto 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "从极远站位使用的长焦，使层面高度压叠，空气或热浪常可见。"
+        },
+        {
+          "index": 2,
+          "text": "200mm Long Telephoto 与 135mm Telephoto 的区别"
+        },
+        {
+          "index": 3,
+          "text": "两者均从远处压叠空间；200mm 通常更远、更强，也更易出现热浪或狙击距离感。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 200mm Long Telephoto？"
+        },
+        {
+          "index": 5,
+          "text": "沙漠接近、设施监视或必须保持极远仍读出细节时；室内、交谈和普通肖像不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 200mm 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：200mm long lens on [Subject], extreme compression, heat shimmer, isolated from a distance, sniper intimacy. 指定巨大距离，避免广视野和近站面孔。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "200mm Long Telephoto 示例"
+    },
+    {
+      "index": 1,
+      "alt": "135mm Telephoto"
+    },
+    {
+      "index": 3,
+      "alt": "Telephoto Compression"
+    },
+    {
+      "index": 4,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 5,
+      "alt": "200mm Long Telephoto"
+    }
+  ]
+}

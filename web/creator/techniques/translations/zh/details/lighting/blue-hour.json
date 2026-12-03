@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/blue-hour",
+  "sourceHtmlSha256": "3c16d2e6f8581a3fff62964fe479b56c08d537f5ecb1dc4f8b17c344618def60",
+  "description": "Blue Hour 是日出前或日落后太阳位于地平线下、天空仍发光时的冷色暮光；没有硬阳光，天空成为大型冷光源，暖色实景灯常开始亮起。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "白天已逝，但天空仍提供包裹光；城市将钴蓝空气与钠灯、钨丝灯及霓虹混合。"
+        },
+        {
+          "index": 1,
+          "text": "犯罪和忧郁外景可让面孔偏冷、窗户偏暖；仍需要太阳光盘掠过地面时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "那是 Golden Hour 或晚阳；黑夜加蓝色调色不是 Blue Hour。"
+        },
+        {
+          "index": 3,
+          "text": "需要天空的残余亮度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "按发光天空曝光，把它视为从上方到侧面的大型柔和冷光源；加入街灯、窗户或招牌等小型暖色硬或半硬强调光。"
+        },
+        {
+          "index": 1,
+          "text": "包裹光柔和，灯具硬度依其自身而定；重点是冷环境与暖灯的色彩反差。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Blue hour wrap on [Subject], deep cobalt sky still glowing, warm practicals kicking in."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "太阳已落但天空仍亮时使用，如城市街道、站台或屋顶；硬日落背光不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Golden Hour 仍有方向性暖太阳；霓虹实景灯常在 Blue Hour 中作为暖色或品红点缀。"
+        },
+        {
+          "index": 1,
+          "text": "不加设备时该时段的 Available Light 正是此组合；Cool Blue 是调色，而 Blue Hour 是真实天空条件。"
+        },
+        {
+          "index": 2,
+          "text": "Motivated Lighting 可用大型冷色顶光加暖灯模拟。"
+        },
+        {
+          "index": 3,
+          "text": "Golden Hour\n短暂的真实光线。"
+        },
+        {
+          "index": 4,
+          "text": "Neon Practicals\n城市就是灯光部门。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Golden Hour"
+        },
+        {
+          "index": 1,
+          "alt": "Neon Practicals"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《盗火线》和《借刀杀人》使用洛杉矶暮光：适合数字摄影的钴蓝空气、钠灯和钨丝灯；《亡命驾驶》也使用残余天空与招牌的城市组合。"
+        },
+        {
+          "index": 1,
+          "text": "天空必须仍然发光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Golden Hour 或完全黑的夜景：出现长暖阳阴影，或天空没有亮度。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：去掉太阳、冷却包裹光，在仍明亮的天空下点亮实景灯。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Blue Hour 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "日出前或日落后的冷色暮光，太阳在地平线下但天空仍发光；暖色实景灯常与冷包裹光对比。"
+        },
+        {
+          "index": 2,
+          "text": "Blue Hour 与 Golden Hour 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Blue Hour 没有硬太阳、天空冷；Golden Hour 的太阳刚高于地平线，形成暖方向光与长阴影。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Blue Hour？"
+        },
+        {
+          "index": 5,
+          "text": "天空仍有效、灯开始亮起的城市或外景暮光；需要掠射太阳时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Blue Hour 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定深钴蓝天空仍发光、没有太阳光盘、暖实景灯开始亮起，使用柔和冷包裹光与小型暖灯。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Blue Hour 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Golden Hour"
+    },
+    {
+      "index": 2,
+      "alt": "Neon Practicals"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Blue Hour"
+    }
+  ]
+}

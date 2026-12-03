@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/butterfly-lighting",
+  "sourceHtmlSha256": "6ba9c4a31ced8b2e34ef1f3313066ea6bd4bef7f1075cec5b02fa5ca63f2f8e1",
+  "description": "Butterfly Lighting（Paramount Lighting）は主光をカメラ軸上の高い位置に置き、鼻の下の人中に小さな蝶形の影を作る照明です。両頬と両目を明るく保ちます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "頬骨を高く見せ、鼻に整った影を置き、顔を対称に保つ構造のある美顔照明です。古典的なスターの肖像では、カメラを見てもフラッシュのように平坦にならず立体感が残ります。"
+        },
+        {
+          "index": 1,
+          "text": "半分が影の嘘つき、傷ついた反英雄、非対称が重要な人物には向きません。主光を軸から横へ動かすと影はLoopになります。"
+        },
+        {
+          "index": 2,
+          "text": "天井まで上げて正面成分をなくすと、Top Lightの暗い目のくぼみになります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "中〜大型の光源をレンズの真上に置き、鼻の下に影ができる高さから顔へ向けます。高すぎて目のくぼみが暗くならないようにします。顎の下の反射板は必要に応じて使います。"
+        },
+        {
+          "index": 1,
+          "text": "肌を包む柔らかめから中程度の光を使い、タングステンや昼光の中立的な美顔色にします。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]の顔の高い中央に主光、人中の鼻の下に小さな影、両目は明るく、華やかな肖像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "華やかな接写、カメラを向く歌手、スタジオの美顔写真に使います。Short Lightingで秘密を残す犯罪劇の横顔には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Loop Lightingは主光を少し横へ移し、鼻の影を口角方向へ伸ばします。Rembrandt Lightingはさらに横と上へ置き、頬に三角形を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "Glamは拡散やキャッチライトを含む広い美顔照明で、Butterflyを使うこともあります。High-Keyは画面の明暗比であり鼻の影のパターンではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Top Lightは真上に近く目を暗くします。"
+        },
+        {
+          "index": 3,
+          "text": "Loop Lighting\n自然で立体感のある肖像を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "High-Key Lighting\n喜劇、天国、病院、甘い印象を表します。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Loop Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "High-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Paramount風の肖像や『ギルダ』『上海特急』など古典的なハリウッドの美顔撮影では、鼻の下に蝶形の影を置く高い正面光を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはLoopやTop Lightです。鼻の影が片側に傾く、または目のくぼみが暗いことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "主光を中央に置き、目が明るく鼻の下に蝶形ができる高さまで下げます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるButterfly Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "高い正面の主光で鼻の下に小さな蝶形の影を作る照明です。両頬と両目を明るく保ち、Paramount Lightingとも呼ばれます。"
+        },
+        {
+          "index": 2,
+          "text": "Butterfly LightingとLoop Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Butterflyは主光を中央に置き鼻の真下に影を作ります。Loopは少し横へずらし、鼻から口角方向の小さな影を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Butterfly Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "立体感のある華やかな正面の美顔に使います。秘密や顔の半分の影が必要な場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でButterfly Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "主光を高い中央に置き、鼻の下の人中に小さな影、両目と両頬を明るくすると指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Butterfly Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Loop Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "High-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Butterfly Lighting"
+    }
+  ]
+}

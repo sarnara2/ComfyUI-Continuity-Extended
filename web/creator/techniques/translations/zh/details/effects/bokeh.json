@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/bokeh",
+  "sourceHtmlSha256": "a73f736e7f047d0b07cc4edb3bcacbc7e5471df31a4368c4ab988c2a9486df19",
+  "description": "Bokeh 指失焦成像的美学特征：模糊光点的形状、边缘与平滑度，而非仅指浅景深。镜头决定光斑是圆形、椭圆、描边还是旋转。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "城市、实景灯串或湿街可变成光斑区域，圆形光圈形成圆斑。"
+        },
+        {
+          "index": 1,
+          "text": "变形宽银幕挤压形成椭圆；机械渐晕使画面边缘光斑呈猫眼形。"
+        },
+        {
+          "index": 2,
+          "text": "紧张、描边或洋葱圈光斑也属于 Bokeh，只是质感较不柔和。"
+        },
+        {
+          "index": 3,
+          "text": "当面孔前后世界应变成光而非信息时使用；一个平面保持真实清晰。"
+        },
+        {
+          "index": 4,
+          "text": "其余是镜头的笔迹；需要看清房间时不适合。"
+        },
+        {
+          "index": 5,
+          "text": "背景标志、视线或空间必须可读时，奶油般光斑会隐藏场景；没有光学光斑的遮罩剪影也不应称为 Bokeh。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "开大光圈、拉开主体与背景距离并选择镜头：球面圆斑、变形椭圆、Petzval 旋转、边缘猫眼。实景灯、反光和雨滴等点光源让光斑可见。"
+        },
+        {
+          "index": 1,
+          "text": "距离与焦距决定光斑大小。应提示光斑形状及高光来源，而不是只写背景模糊。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "狭小公寓中的近肖像，琥珀灯与品红霓虹变成圆形或椭圆光斑，近侧眼睛仍锐利；不要把仍需看清调度的广角主镜头完全融化。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Shallow Focus 指狭窄的清晰平面；Bokeh 指该平面之外模糊的外观。"
+        },
+        {
+          "index": 1,
+          "text": "Anamorphic 常产生椭圆光斑与条纹；Rack Focus 在镜头中移动清晰平面。"
+        },
+        {
+          "index": 2,
+          "text": "焦点移动时 Bokeh 可变化，但拉焦本身是另一种动作。"
+        },
+        {
+          "index": 3,
+          "text": "Shallow Focus\n其他内容都不受邀请。"
+        },
+        {
+          "index": 4,
+          "text": "Anamorphic\n让画面宣告电影感。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Shallow Focus"
+        },
+        {
+          "index": 2,
+          "alt": "Anamorphic"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《花样年华》让拥挤香港灯光成为面孔周围柔和圆斑；《她》用镜头特征而非涂抹背景，将人物与城市灯光隔离。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是遮罩剪影或没有光斑结构的普通浅焦：头发像贴纸边缘，缺少反光光斑，背景被替换而非光学模糊。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：保留光学光斑、大光圈时可用边缘猫眼，并保持真实层间距离。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Bokeh 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "失焦成像的外观，如圆形、椭圆、猫眼、旋转或洋葱圈；它描述模糊如何呈现，而非仅指有模糊。"
+        },
+        {
+          "index": 2,
+          "text": "Bokeh 与 Shallow Focus 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Shallow Focus 是狭窄景深；Bokeh 是模糊的光学笔迹。浅景深也可能有不美观的 Bokeh。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Bokeh？"
+        },
+        {
+          "index": 5,
+          "text": "只有一个平面需要清晰、其余应化为光时使用；背景仍需承载信息时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Bokeh 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定圆形或椭圆光斑、高光来源，保持主体清晰，禁止剪纸边缘或涂抹背景。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Bokeh 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Shallow Focus"
+    },
+    {
+      "index": 3,
+      "alt": "Anamorphic"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Bokeh"
+    }
+  ]
+}

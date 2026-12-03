@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/double-exposure",
+  "sourceHtmlSha256": "9f664723de5d81a59b9678f5c02ac7a546597988b8f42c23134f285f580357fe",
+  "description": "複数の映像を同じフレームに重ねる手法です。カメラ内の再露光、光学プリント、デジタル合成で作り、マットで完全に分けない限り画像が重なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "街に重なる顔、雨の中の幽霊。"
+        },
+        {
+          "index": 1,
+          "text": "固定された室内に重なる暖炉の炎。二つの時間が同じ画像を共有します。"
+        },
+        {
+          "index": 2,
+          "text": "記憶やもう一人の自分を詩的に示すことも、別撮りの素材を加えることもできます。"
+        },
+        {
+          "index": 3,
+          "text": "Superimpositionは重ね合わせ全般です。分割マットによる同一人物の複製はその応用の一つです。"
+        },
+        {
+          "index": 4,
+          "text": "二人の身体が互いを遮り、接触影を作り、物を受け渡す必要がある場合、半透明の重ね合わせではなくDuplicationや分割マットが適しています。"
+        },
+        {
+          "index": 5,
+          "text": "二つの時間を重ねず次へ移るならDissolveが適しています。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラ内では露光後に巻き戻して再露光し、必要に応じてマットで一部を遮ります。光学プリントも使えます。"
+        },
+        {
+          "index": 1,
+          "text": "デジタルでは加算やスクリーンの合成、双子には硬い分割マットを使います。両撮影で動きを合わせない限りカメラを固定します。"
+        },
+        {
+          "index": 2,
+          "text": "二つの画像を明記し、カットや変形ではなく同一画面の光学的な重なりを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "雨に濡れた屋根に顔を重ね、記憶と場所を一つの画面に置きます。双子が同じテーブルでお茶を注ぐ場合に半透明の重ね合わせは使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "DissolveはAからBへの時間的な移行、Double Exposureは両方を同時に保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "Duplicationは通常マットを使って同じ人物を実体として複製します。Morphは形を連続変化させます。"
+        },
+        {
+          "index": 2,
+          "text": "重ね合わせは変形ではありません。Match Cutは二つのショットをつなぎます。"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposureはカットせず重ねます。"
+        },
+        {
+          "index": 4,
+          "text": "Dissolve\n記憶や時間の移行。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n二つの映像に共通する考え。"
+        },
+        {
+          "index": 6,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dissolve"
+        },
+        {
+          "index": 2,
+          "alt": "Match Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Personaは顔を重ねて自己を問い、The Tree of Lifeは記憶と自然を重ねます。"
+        },
+        {
+          "index": 1,
+          "text": "The Shiningは暖炉の炎を別露光で加えます。The Parent TrapやAdaptationは二人の実体を共存させる関連手法を使います。"
+        },
+        {
+          "index": 2,
+          "text": "The Parent Trap 1961\n同じ俳優が双子として同じ構図に現れる。"
+        },
+        {
+          "index": 3,
+          "text": "Adaptation 2002\nCharlieとDonaldが同じ場面にいる。"
+        },
+        {
+          "index": 4,
+          "text": "The Shining 1980\n暖炉の炎を別露光で加えた。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dissolve、Morph、双子の複製とは異なります。一方が次へ消える、実体が二人だけ現れる、顔が建物に溶ける場合は別の手法です。"
+        },
+        {
+          "index": 1,
+          "text": "両方を同時に保ち、透明度やマットを決め、幽霊状か実体かを選びます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDouble Exposureとは？"
+        },
+        {
+          "index": 1,
+          "text": "別々に記録した二つの画像をカメラ内、光学プリント、デジタルで一つのフレームに重ねる手法です。"
+        },
+        {
+          "index": 2,
+          "text": "Dissolveとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "DissolveはAからBへの移行、Double Exposureは両方を同じ画面に保つ重なりです。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "二つの時間、自己、要素を一つの画像に置きたい場合に。互いを遮る二つの実体には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "二つの画像と光学的な重なりを指定し、半透明かマットで分けるかを決めます。変形や分割画面は必要な場合以外避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "二重露光の例"
+    },
+    {
+      "index": 1,
+      "alt": "Dissolve"
+    },
+    {
+      "index": 3,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Double Exposure"
+    }
+  ]
+}

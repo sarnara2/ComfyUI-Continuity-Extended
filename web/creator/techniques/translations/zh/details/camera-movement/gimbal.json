@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/gimbal",
+  "sourceHtmlSha256": "23576c92995e04101e8cca2dbf50b44a41a88db7e2e60abe53c10bd8335e9834",
+  "description": "Gimbal Shot 使用电动稳定设备平滑手持或车载运动；电子稳定抑制滚转和高频抖动，仍由人携带，比轨道自由、比原始手持平稳。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "无需 Steadicam 背心就能灵活平稳地拍摄，楼梯、人群和车辆所需空间更小。"
+        },
+        {
+          "index": 1,
+          "text": "由电机而非弹簧隔离，因此画面可能比背心系统更轻盈；需要纪录片式颤动或专门的背心长镜头时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "明确支撑方式；平滑并非只有一种。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用带惯性测量单元的三轴电动云台，操作者行走或乘车，水平线可锁定。"
+        },
+        {
+          "index": 1,
+          "text": "仍可通过手柄升降和旋转。提示词：gimbal move, electronically stabilized but still human-carried, smoother than handheld, freer than dolly."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合不穿稳定背心的灵活平稳拍摄，例如下楼、穿过人群进入汽车，水平线基本锁定。"
+        },
+        {
+          "index": 1,
+          "text": "希望有手持呼吸感时不应使用云台。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Steadicam 使用机械背心、臂和支架；Handheld 保留颤动。"
+        },
+        {
+          "index": 1,
+          "text": "云台依靠电机；三者都可跟随或追踪，区别在于如何隔离人体与镜头。"
+        },
+        {
+          "index": 2,
+          "text": "Steadicam\n穿过建筑的长连接运动。"
+        },
+        {
+          "index": 3,
+          "text": "Handheld\n紧迫感、纪录片现场感或焦躁心理。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 2,
+          "alt": "Handheld"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《1917》跨不同支撑组合长连接运动，部分段落体现云台式自由；《惊天营救》利用电动稳定穿过人群和车辆。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴电子锁定与人携带的感觉，不必复制战争。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见混淆是手持抖动或完整的 Steadicam 背心镜头；迹象是颤动，或将失重电机锁定误称 Steadicam。"
+        },
+        {
+          "index": 1,
+          "text": "明确云台、水平保持、人工携带和无脚步弹跳。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Gimbal Shot 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机由人携带或安装在设备上，通过电动稳定器抑制抖动的运动镜头。"
+        },
+        {
+          "index": 2,
+          "text": "Gimbal Shot 与 Steadicam 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam 用机械臂和背心隔离；云台使用电机，两者均可平滑但重量和步态感不同。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Gimbal Shot？"
+        },
+        {
+          "index": 5,
+          "text": "需要不铺轨、不穿背心地平稳行走或车载移动时；不要用来伪造手持能量。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Gimbal Shot 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 gimbal, electronically stabilized, human-carried, horizon mostly locked, no handheld tremor, no dolly track，并指定路径。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Gimbal Shot 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 5,
+      "alt": "Handheld"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Gimbal Shot"
+    }
+  ]
+}

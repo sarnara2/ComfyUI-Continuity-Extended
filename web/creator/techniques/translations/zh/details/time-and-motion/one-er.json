@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "time-and-motion/one-er",
+  "sourceHtmlSha256": "33f375eaa2ee91d8fe452fbcaadcd77d6d4c7ed3e6dca62322bf1445107b7d69",
+  "description": "Oner 被设计成看似一镜完成场景，没有可见剪辑；可是真正单次拍摄，也可将接合藏在甩镜、黑暗或经过的身体中。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空间、呼吸和编舞需成为连续推进时使用，如后台旋转、战壕或穿公寓撤离；隐藏剪切只有不可见才成立。"
+        },
+        {
+          "index": 1,
+          "text": "观众不应能指出接合，摄影机与调度是一台机器。"
+        },
+        {
+          "index": 2,
+          "text": "伦理或事实重点是未经剪辑时长，或安静双人对白只需 Master 时不适合；真实 Long Take 不允许拼接。"
+        },
+        {
+          "index": 3,
+          "text": "Oner 可以拼接；不要因剪辑流畅就把三个覆盖角度称为 Oner。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "编排可执行路径，若无法真正一镜，再决定哪里能藏接合；斯坦尼康、摇臂或手持均可，只要呼吸一致。"
+        },
+        {
+          "index": 1,
+          "text": "拼接处匹配照明与视线。提示词：Apparent oner of [Subject], a whole scene as one take, hidden cuts allowed only if invisible."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "后台旋转或战壕穿越等连贯动作需要一口气般体验时使用；只需覆盖的静态对白不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Long Take 强调真实未经剪辑时长；Oner 强调连续体验，可拼接。"
+        },
+        {
+          "index": 1,
+          "text": "Steadicam 常作支撑；Invisible Cut 是接合。"
+        },
+        {
+          "index": 2,
+          "text": "Tracking Shot 和 Follow Shot 可存在于 Oner 中，但不是每次跟踪都是 Oner。"
+        },
+        {
+          "index": 3,
+          "text": "Long Take\n不要让观众离开房间。"
+        },
+        {
+          "index": 4,
+          "text": "Steadicam\n穿过建筑的长连接运动，既非手持也非轨道车。"
+        },
+        {
+          "index": 5,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Long Take"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《鸟人》以隐藏拼接让后台恐慌像一口气；《1917》拼接战壕和田野为连续战争路径。"
+        },
+        {
+          "index": 1,
+          "text": "《惊天营救》将公寓和车辆动作设计为一镜段落；若重点是真实未切事实，可与真正长片单镜《俄罗斯方舟》比较。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是普通覆盖或暗中剪切却称真实 Long Take；呼吸改变、群演位置跳动或甩镜不匹配是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持一条可见路径、隐藏接合两侧能量匹配，不插入暴露剪接的镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Oner 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "被设计成没有可见剪辑的镜头，可是真实单镜，也可是接合不可见的拼接序列。"
+        },
+        {
+          "index": 2,
+          "text": "Oner 与 Long Take 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Long Take 是真实连续拍摄时长；Oner 是连续体验，可真实也可拼接，只要观众看不出切口。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Oner？"
+        },
+        {
+          "index": 5,
+          "text": "场景需一口气穿越相连空间和动作，普通覆盖会削弱体验时。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Oner 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定 continuous oner following [Subject] through connected actions with no visible cut，列出路径；隐藏剪切仅在不可见时允许。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Oner 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Long Take"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Oner"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/three-point-lighting",
+  "sourceHtmlSha256": "556f35e71a1e5b1342a3f4df69856d88367a0d710bbd169bacdd356db82a6182",
+  "description": "Three-Point LightingはKey、Fill、Backlightの三つの役割を使い、一方向の主光で顔を形作り、影を補い、背景から分離する基本的な照明です。主光が最も強く、残りはその比率で決まります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "観客が両目を読み、頬骨に光側と影側があり、髪が壁に溶けない、基本的な人物照明です。古典的なカバレッジでは反対側の画を合わせ、Masterと接写が同じ部屋に見えるようにします。"
+        },
+        {
+          "index": 1,
+          "text": "部屋に一つの自然な光源がある場合や、顔の半分を消したい場合には向きません。基本を学ぶことは有用です。"
+        },
+        {
+          "index": 2,
+          "text": "すべての夜の室内に隠れた三灯を置くと、犯罪現場が化粧品広告のようになります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光をカメラ軸から約45度横、目より30〜45度上に置きます。厳しい場面でなければ少し柔らかい大きさにし、影側の細部を残す弱いFillを使います。"
+        },
+        {
+          "index": 1,
+          "text": "Backlightを高い後方、しばしば主光と少し反対側に置き、暖色か白で髪や肩を縁取り、レンズへのフレアを遮ります。プロンプト例：[Subject]に古典的なThree-Point Lighting、45度の主光、影を開く柔らかいFill、暖かい後方の縁光、立体感。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔を場面全体で一貫して読めるようにする、基本的なトーキングヘッドやスタジオ接写に使います。一つのランプが支配すべき夜の室内をすべて同じ照明にしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Key Lightはこの方式の主光であり方式全体ではありません。Fill Lightは主光の影を開くだけで第三の方向を持ちません。"
+        },
+        {
+          "index": 1,
+          "text": "Backlightは人物を分離する後方光です。RembrandtやLoopは他の二つの光を残したまま主光で作れる顔のパターンです。"
+        },
+        {
+          "index": 2,
+          "text": "Key Light\n世界の主な光の方向を決めます。"
+        },
+        {
+          "index": 3,
+          "text": "Fill Light\n暗い部分をどこまで見せるか調整します。"
+        },
+        {
+          "index": 4,
+          "text": "Backlight\n暗い世界から暗い人物を分離します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Key Light"
+        },
+        {
+          "index": 1,
+          "alt": "Fill Light"
+        },
+        {
+          "index": 2,
+          "alt": "Backlight"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『カサブランカ』や『レベッカ』は主光、補助光、髪や後方の縁光を比率で保ち、スターに立体感を与える古典的な例です。ポスターをコピーせず原理を参考にします。"
+        },
+        {
+          "index": 1,
+          "text": "後の映画も、照明器具を実用光の中に隠しながら三つの役割を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは一つの正面の柔らかい光をThree-Pointと呼ぶことです。均等な頬、髪の縁の欠如、影のない鼻が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "主光を横へずらし、Fillを弱め、遮光した後方の縁光を加えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるThree-Point Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "Key、Fill、Backlightを使う標準的な配置です。Keyが方向と露出を決め、Fillが影を開き、Backlightが背景から分離します。"
+        },
+        {
+          "index": 2,
+          "text": "Three-Point LightingとKey Lightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Key Lightは一つの主光です。Three-Point Lightingはその主光に弱いFillと後方の分離光を加える三つの役割の方式です。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "複数の画を通じて顔を一貫して読めるようにしたいときです。一つの自然な光源が部屋を支配すべき場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でThree-Point Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "約45度のKey、反対の頬への柔らかいFill、暖色または白の後方の縁光を指定します。顔を平坦にしないよう主光の側を明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Three-Point Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Key Light"
+    },
+    {
+      "index": 2,
+      "alt": "Fill Light"
+    },
+    {
+      "index": 3,
+      "alt": "Backlight"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Point Lighting"
+    }
+  ]
+}

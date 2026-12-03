@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/crash-zoom-in",
+  "sourceHtmlSha256": "e7d34daeff72cbd98ff98d54257dda5beb79f46cde90f5c31c1606f725be77a3",
+  "description": "크래시 줌 인은 카메라를 대체로 고정한 채 넓은 구도에서 세부 대상까지 초점 거리를 급격히 좁힌다. 사람이 걸어가는 것보다 빠르게 크기가 변하는, 눈에 띄는 광학적 강조다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "타격, 이름, 무기 또는 웃음을 주는 순간을 강조한다. 일부러 인공적인 느낌을 드러내는 것이 핵심이다."
+        },
+        {
+          "index": 1,
+          "text": "관객이 천천히 접근하는 느낌보다는 렌즈가 순식간에 다가드는 충격을 준다. 몇 초에 걸쳐 전달해야 하는 생각이나 공간 구조를 보여 주는 데는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "빠른 확대가 끝나면 화면을 유지한다. 계속 확대하거나 흔들림을 더하면 강조가 소음처럼 느껴질 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "피사체를 줌의 중심에 두고 제어된 빠른 줌을 사용한다. 후반 작업에서 고해상도 이미지를 잘라낼 때도 화면이 왜곡되기보다 실제 광학 줌처럼 보이게 한다."
+        },
+        {
+          "index": 1,
+          "text": "순간적인 확대 중에는 방사형 모션 블러가 나타나고, 이후에는 좁은 구도를 확실하게 유지한다. 자동 초점이 앞뒤로 흔들리지 않게 한다."
+        },
+        {
+          "index": 2,
+          "text": "프롬프트에는 1초 미만의 강한 광학 줌 인, 줌 블러, 확대 후 고정된 클로즈업을 지정하고 물리적인 돌리 이동은 제외한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "타격, 깨달음 또는 웃음을 주는 순간을 강조할 때 쓴다. 예를 들어 이름이 불리는 순간 얼굴을 클로즈업한다."
+        },
+        {
+          "index": 1,
+          "text": "방 안으로 걸어 들어가며 가까워지는 움직임을 대신할 용도로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Slow Zoom In은 같은 광학 줌을 천천히 사용한다. Dolly In은 시차가 생기며 사람이 다가가는 듯하다."
+        },
+        {
+          "index": 1,
+          "text": "Whip Pan은 초점 거리를 바꾸지 않고 카메라를 회전시켜 블러를 만든다. Crash Zoom In은 렌즈를 빠르게 조절한 뒤 화면을 유지한다."
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom Out\n주변 규모를 충격적으로 드러내거나 친밀한 순간의 분위기를 뒤집는다."
+        },
+        {
+          "index": 3,
+          "text": "Whip Pan\n장면 전환, 웃음의 핵심 또는 갑작스러운 시선 이동에 사용한다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 바꾸지 않고 압박감을 높인다. 주변은 그대로이고 시선만 좁혀진다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom Out"
+        },
+        {
+          "index": 2,
+          "alt": "Whip Pan"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Django Unchained는 서부극의 강조 표현으로 급격한 줌을 사용한다. The Grand Budapest Hotel은 코믹한 정보를 갑자기 드러낸다."
+        },
+        {
+          "index": 1,
+          "text": "Kill Bill과 Hot Fuzz는 크래시 줌을 눈에 띄지 않는 촬영이 아닌 장르의 표현 방식으로 사용한다. 의상보다 속도와 확대 후 유지에 주목한다."
+        },
+        {
+          "index": 2,
+          "text": "Django Unchained 2012\n급격한 줌으로 반응과 서부극식 대결을 강조한다."
+        },
+        {
+          "index": 3,
+          "text": "The Grand Budapest Hotel 2014\n갑자기 구도를 바꿔 코믹한 정보를 강조한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Django Unchained 2012"
+        },
+        {
+          "index": 1,
+          "alt": "The Grand Budapest Hotel 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "빠른 Dolly In이나 Whip Pan으로 잘못 표현될 수 있다. 방사형 줌 블러 대신 시차나 가로 방향의 잔상이 생기는지 확인한다."
+        },
+        {
+          "index": 1,
+          "text": "카메라를 고정하고 피사체를 중심에 둔 채 빠르게 확대한 뒤 좁은 구도를 유지한다. 관계없는 카메라 흔들림은 추가하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Crash Zoom In이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "대체로 카메라를 고정하고 초점 거리를 매우 빠르게 늘려 넓은 구도에서 세부 대상으로 확대한 뒤 화면을 유지하는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom In과 Dolly In의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Dolly In은 카메라가 공간을 이동합니다. Crash Zoom In은 렌즈만 바꾸며 흔히 방사형 블러가 나타나고 접근보다 강조처럼 느껴집니다."
+        },
+        {
+          "index": 4,
+          "text": "Crash Zoom In은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "얼굴, 총, 제목이나 농담처럼 어떤 정보가 강하게 와닿아야 할 때 사용합니다. 한 동작마다 한 번 사용하고 화면을 유지하며 장소를 둘러보는 데는 쓰지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Crash Zoom In을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "1초 미만의 급격한 광학 줌 인, 방사형 줌 블러, 고정된 카메라와 확대 후 화면 유지를 지정하세요. 돌리와 추가 흔들림은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Crash Zoom In 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom Out"
+    },
+    {
+      "index": 5,
+      "alt": "Whip Pan"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Django Unchained 2012"
+    },
+    {
+      "index": 10,
+      "alt": "The Grand Budapest Hotel 2014"
+    },
+    {
+      "index": 11,
+      "alt": "Crash Zoom In"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/headroom",
+  "sourceHtmlSha256": "608a327289bd11628594dc44211b630ae51b8e46b46b7971a66e04db2a7fac58",
+  "description": "Headroom 是头顶与画面上边缘之间的空间；空间紧迫会施压，宽松则让空气、建筑或天空占据上方。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "垂直构图容易被忽略，直到出现错误：无意留太多头顶空间会让人物下沉。"
+        },
+        {
+          "index": 1,
+          "text": "太少会压迫思绪；有意多留白，如苍白墙下的修女或油井架下的人，会让空白成为伙伴。"
+        },
+        {
+          "index": 2,
+          "text": "不能永远靠把眼睛放在三分线上“修正”；有些脸需要被天花板压住。"
+        },
+        {
+          "index": 3,
+          "text": "有些则需要漂浮；三分法是眼睛的默认基准，不是上边缘的法律。"
+        },
+        {
+          "index": 4,
+          "text": "Headroom 与服装、建筑有关：高帽、光环灯或横梁都使上边缘成为角色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从头发量到画面边缘，而不是从眼睛量；标准特写留适度窄带，让点头不会被裁切。"
+        },
+        {
+          "index": 1,
+          "text": "需要压力时缩到贴近头发；需要天气或信仰感时把脸放在下三分区，让天花板或天空拥有其余空间。"
+        },
+        {
+          "index": 2,
+          "text": "俯仰和升降可在不换镜头时改变头顶空间。提示词：Deliberate headroom on [Subject], either tight to the hair (pressure) or generously open (air, God, sky)."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "房间像陷阱或思绪无空间时用紧头顶；土地、教堂或天空应压过人物时用宽松头顶。"
+        },
+        {
+          "index": 1,
+          "text": "不要因为忘记向下倾斜而留下额外天空。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Lead Room 是移动方向的水平空间；Headroom 是垂直空间。"
+        },
+        {
+          "index": 1,
+          "text": "Close-Up 是会放大头顶错误的景别；Negative Space 常存在于多余头顶空间中。"
+        },
+        {
+          "index": 2,
+          "text": "Short Siding 水平压缩视线；Void 可吞掉脸上方一切，直到没有天花板、只剩虚无。"
+        },
+        {
+          "index": 3,
+          "text": "Lead Room\n即使站着，人物也像要前往某处。"
+        },
+        {
+          "index": 4,
+          "text": "Close-Up\n阅读微表情，适合重要对话。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n动态平衡的基准，可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Lead Room"
+        },
+        {
+          "index": 1,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 2,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "经典覆盖保持适度头顶空间，使点头不被裁切；《修女艾达》有意将面孔放低，让墙与天空占据大片上方。"
+        },
+        {
+          "index": 1,
+          "text": "《血色将至》让油井架和空气压过头部；借鉴上边缘的语言，不套用裁切预设。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是摄影师未向下倾斜而让人物无意下沉：天花板没有作用，眼睛位置也未经决定。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：标准肖像向下倾斜；或有意把多余空间作为 Negative Space，将面孔构图在低处。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Headroom 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "头顶与画面上边缘之间的距离。小间隙制造压力，大间隙让空气、建筑或天气拥有上方；无意多留是错误，有意多留是构图。"
+        },
+        {
+          "index": 2,
+          "text": "Headroom 与 Lead Room 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Headroom 是头部上方的垂直空间；Lead Room 是行走或视线方向的水平空间；同一镜头可同时宽松前方、紧迫头顶。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Headroom？"
+        },
+        {
+          "index": 5,
+          "text": "始终应有意决定：需要压迫时收紧，天空或天花板应参与叙事时打开；不要因为漏掉倾斜而留空。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Headroom 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "说明紧或宽松，并指定上方内容。例如：Deliberate headroom on [Subject], either tight to the hair (pressure) or generously open (air, God, sky). 模型常默认留太多天空，应明确指定。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Headroom 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Lead Room"
+    },
+    {
+      "index": 2,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 3,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 4,
+      "alt": "Headroom"
+    }
+  ]
+}

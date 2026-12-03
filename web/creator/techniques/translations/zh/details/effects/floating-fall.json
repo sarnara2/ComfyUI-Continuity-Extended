@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/floating-fall",
+  "sourceHtmlSha256": "4045e094d88b0fe4129883cb766009a99996101b7aa5c00f687d9255909c3533",
+  "description": "Floating Fall 是身体在缓慢下落中像悬挂般运动，头发和衣服对重力反应延迟，但路径仍向地面。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物离开屋顶，外套迟缓张开。"
+        },
+        {
+          "index": 1,
+          "text": "头发悬垂，街道仍远。"
+        },
+        {
+          "index": 2,
+          "text": "推下之后的坠落需同时像赞歌和灾难时使用；悬停或实时摄影机下落不适合。"
+        },
+        {
+          "index": 3,
+          "text": "没有净下降是 Levitation；整个画面均匀高速拍摄则只是普通跌落的 Slow Motion。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "保持向下位移，让头发、外套和碎片比躯干更迟缓地受重力影响。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机固定时身体在稳定画面中下漂；摄影机也下降时，建筑或悬崖仍应产生掠过的视差。"
+        },
+        {
+          "index": 2,
+          "text": "侧主光使身体与虚空分离；指定高度及下方物体。"
+        },
+        {
+          "index": 3,
+          "text": "提示 floating fall：a body hanging in slow drop, delayed gravity；视频中 falls in slow, floating pieces, delayed gravity。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "离开边缘后的一瞬、下坠的梦或需要悬停感的特技适用；滑稽滚楼梯通常不适合，除非笑点是时间变软。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Levitation 没有净下降；Falling 保持实时重量和迅速逼近的地面。"
+        },
+        {
+          "index": 1,
+          "text": "Slow Motion 均匀放慢整镜；Floating Fall 让重力反应延迟，同时下降仍是情节。"
+        },
+        {
+          "index": 2,
+          "text": "Falling\n重力就是情节。"
+        },
+        {
+          "index": 3,
+          "text": "Levitation\n重量可有可无。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Motion\n一秒可以容纳一个场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Falling"
+        },
+        {
+          "index": 2,
+          "alt": "Levitation"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Motion"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《盗梦空间》的走廊物理让坠落变成穿过建筑的漂移；《黑客帝国》的屋顶和街道下落让身体停留在延迟时间里。"
+        },
+        {
+          "index": 1,
+          "text": "借用延迟重力语法，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是气球式 Levitation 或普通 Slow Motion；身体从不下降，或正常坠落只是整体减速是信号。"
+        },
+        {
+          "index": 1,
+          "text": "保持净向下位移、延迟衣物和可辨地面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Floating Fall 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "带延迟重力的缓慢下降，头发和外套反应迟缓，地面仍在下方；它是坠落而非悬停。"
+        },
+        {
+          "index": 2,
+          "text": "Floating Fall 与 Levitation 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Levitation 保持高度；Floating Fall 仍向下，地面逐渐接近。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Floating Fall？"
+        },
+        {
+          "index": 5,
+          "text": "推下之后需要坠落悬挂感时；真正悬停或实时摄影机下落不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Floating Fall 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Floating fall of [Subject], a body hanging in slow drop, hair and coat in delayed gravity. 指定高度和地面，视频路径仍向下。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Floating Fall 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Falling"
+    },
+    {
+      "index": 5,
+      "alt": "Levitation"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Motion"
+    },
+    {
+      "index": 9,
+      "alt": "Floating Fall"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "genre-looks/arthouse",
+  "sourceHtmlSha256": "2b54e52d7fba1e25f23c1f1c762d4e3801d7ff5d8da7d78e9e331dd7ef9874b8",
+  "description": "固定カメラ、少し不自然な頭上の余白、自然光や窓の光、空のままの画面で、考える時間を残す表現です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物が座り、部屋は部屋のまま続きます。"
+        },
+        {
+          "index": 1,
+          "text": "頭上の余白は少しずれ、光は窓から入り、人物を縁取るためではありません。"
+        },
+        {
+          "index": 2,
+          "text": "退屈できる時間が思考を生みます。余白は失敗ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "ポスターとして一目で伝える必要がある画面や、カメラが動きを探す場合には不向きです。Blockbuster Glossはすべての縁を整えます。"
+        },
+        {
+          "index": 4,
+          "text": "French New Waveは急いでジャンプカットし、Photographyは静止しても印刷物のように決定的な瞬間を配置します。"
+        },
+        {
+          "index": 5,
+          "text": "Arthouseは中心を外し、少し不格好で、長く続けられます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "三脚を固定し、35mmや50mmの球面レンズ、その場の光や窓の光、少ない補助光を使います。"
+        },
+        {
+          "index": 1,
+          "text": "不自然な頭上の余白やNegative Spaceを許し、部屋にない逆光を加えません。"
+        },
+        {
+          "index": 2,
+          "text": "色は混合したまま、または控えめに自然に保ちます。忍耐、余白、自然光、空の画面、時間の持続を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "強調より時間と空間が必要な場合に。アクションの位置関係や、完璧に中央配置された写真風の静止画とは区別します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Arthouseは空間と忍耐、少しずれた構図を使い、Blockbuster Glossは磨かれた仕上げを使います。"
+        },
+        {
+          "index": 1,
+          "text": "Negative Spaceは構図の道具、Static Locked-Offはカメラの固定です。"
+        },
+        {
+          "index": 2,
+          "text": "Photographyは決定的な瞬間の印刷物を目指せますが、Arthouseは決定的瞬間を避けて続けることもできます。"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space\n孤独を表す余白。"
+        },
+        {
+          "index": 4,
+          "text": "Static Locked-Off\n配置と時間に任せる。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪悪感、街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Negative Space"
+        },
+        {
+          "index": 2,
+          "alt": "Static Locked-Off"
+        },
+        {
+          "index": 4,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Toni Erdmannは飾らない光と社会的な時間を使います。Romaは画面が満ちていても長い白黒の時間を保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "Drive My Carは車、部屋、悲しみを保持します。画面を複製せず文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "縁取られたBlockbuster Glossや完璧にポーズしたPhotographyとは異なります。ヘアライト、中央の美しさ、空の時間がない場合は違います。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを固定し、頭上の余白を増やし、縁取りを消して部屋を部屋のままにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のArthouseとは？"
+        },
+        {
+          "index": 1,
+          "text": "固定カメラ、不自然な余白、自然光、空の画面を使い、ポスターの強調より思考と時間を残す表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Blockbuster Glossとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Arthouseは余白と時間を使い、Glossは縁取り、コントラスト、ポスターのような地平線を整えます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "強調より空間と時間が必要な場合に。アクションポスターや焦点を探す記録撮影には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Arthouse still of [Subject], patience, odd headroom, natural light, the frame willing to be empty, static camera. 空ける空間を指定し、英雄的な縁取りを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "アート映画風の例"
+    },
+    {
+      "index": 1,
+      "alt": "Negative Space"
+    },
+    {
+      "index": 3,
+      "alt": "Static Locked-Off"
+    },
+    {
+      "index": 5,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 6,
+      "alt": "Arthouse"
+    }
+  ]
+}

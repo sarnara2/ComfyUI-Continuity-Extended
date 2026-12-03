@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/super-dolly-in",
+  "sourceHtmlSha256": "7770d98c82145d0b36cc2cabaeb57c289b292578bb7411e09c2b51e104f07e30",
+  "description": "Super Dolly Inは長く激しい移動で部屋を食い尽くし、強い視差とともに顔が急に近づきます。位置関係が一度の動きでクローズアップに崩れるほどDolly Inを伸ばしたものです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通のドリーでは足りません。ランプ、家具、壁が激しくずれ、顔が突然近すぎる位置に来ます。"
+        },
+        {
+          "index": 1,
+          "text": "脅威、執着、肖像になる廊下に。Crash Zoomは視差なしの光学操作で同様の強調をします。"
+        },
+        {
+          "index": 2,
+          "text": "普通のDolly Inは穏やか。Superは長さ、速度、強い視差です。"
+        },
+        {
+          "index": 3,
+          "text": "経路が短ければ単なるPushです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズ軸に沿った長いレールかSteadicamの長い走行を使い、部屋を食い尽くせるよう最初は広角にします。高速で進みクローズアップで終えます。"
+        },
+        {
+          "index": 1,
+          "text": "例: Super dolly in on [Subject], a long aggressive travel that eats the room, parallax violent, the face arriving too fast."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "脅威、廊下、早すぎる顔など、接近を過剰に感じさせる場面に。穏やかな思考には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Inは同じ軸の穏やかな車輪移動。Crash Zoom Inは固定カメラのレンズを急変させます。"
+        },
+        {
+          "index": 1,
+          "text": "Super Dolly Inは部屋が消えるまで遠く速く移動します。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly In\n心、部屋、脅威へ入り位置関係を変えます。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n打撃、気づき、コミカルなアクセントを強調します。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly In"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『シャイニング』のホテルの長い接近は車輪かベストで人物へ空間を食い、『オールド・ボーイ』の廊下への進入は戦いと顔へ変わる長く激しい移動の文法です。"
+        },
+        {
+          "index": 1,
+          "text": "空間を食う接近を参考にし、画面はコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoomや短いPushとの混同。部屋の長い視差がない、または画面全体が拡大するだけなのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "長い物理経路、激しい視差、早すぎる顔の到来を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSuper Dolly Inとは？"
+        },
+        {
+          "index": 1,
+          "text": "長く速い物理的な接近で激しい視差とともに部屋を食い、突然顔に近づく動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Super Dolly InとDolly Inの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Inは制御された接近。Superは同じ軸を長く速く進み、位置関係をクローズアップへ崩します。"
+        },
+        {
+          "index": 4,
+          "text": "Super Dolly Inを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "穏やかな接近では足りない脅威、廊下、執着に。穏やかな思考には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "強い視差を伴う長く速い移動を指定。例: Super dolly in on [Subject], a long aggressive travel that eats the room, the face arriving too fast."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "超高速ドリー接近の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly In"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "長い激しいドリー接近"
+    }
+  ]
+}

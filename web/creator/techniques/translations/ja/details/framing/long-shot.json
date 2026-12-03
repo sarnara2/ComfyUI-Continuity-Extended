@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "framing/long-shot",
+  "sourceHtmlSha256": "90d8fc0e880b65b33c6ef8fc31e2376ebaee074b6060ee2d997f7229aa0f8439",
+  "description": "Long Shotは被写体の全身と広い環境を共に見せ、人物を大きな場所の中で小さく捉えるショットです。人物として識別できる一方、世界が画面の大部分を占めます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物がいなくても続くような世界の中に人を置きます。身体、歩行、馬は識別できますが、土地、街路、天候が画面の大部分を占めます。"
+        },
+        {
+          "index": 1,
+          "text": "人物の肖像ではなく、世界の中の人物を見せます。顔、ホルスター、画面の高さを占める全身が必要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "人物が識別できない小さな点になる場合も、さらに遠いサイズです。場所の中で身体を示し、決断には近い画を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "全身を読めるように残しつつ、人物が画面の高さを満たさないだけの建物や地形を入れます。離れた位置の24〜35mmでも、高台からの長いレンズでも成立し、画角がサイズを決めます。"
+        },
+        {
+          "index": 1,
+          "text": "場所を読める被写界深度を確保します。プロンプト例：[Subject]を広い環境の中で小さく見せるLong Shot、全身と地形。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "尾根の騎手、ホームに立つ人物、広場の身体など、人がいなくても続く大きな世界に人物を置くときに使います。まぶたの細部や全身の肖像には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Full Bodyは頭から足まで人物を大きく保ち、場所を余白にします。Wide Shotは場所を主役にして場面の地図を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "Extreme Long Shotは人物を小さな点にし、土地を主役にします。Long Shotは識別できる全身と広い場所の組み合わせです。"
+        },
+        {
+          "index": 2,
+          "text": "Establishing Shotは場所や時間を示す役割で、このサイズを使うこともあります。"
+        },
+        {
+          "index": 3,
+          "text": "Extreme Long Shot\n規模そのものを感情として見せます。"
+        },
+        {
+          "index": 4,
+          "text": "Establishing Shot\n場面を開き、場所と時間を示します。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n目、口、引き金など細部を場面の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Establishing Shot"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『アラビアのロレンス』は砂漠の広さを見せつつ騎手を人物として識別できます。『七人の侍』も村の土や畑に身体を置きます。"
+        },
+        {
+          "index": 1,
+          "text": "小さな点ではなく識別可能な人物と大きな世界の表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは人物が高さを満たすFull Bodyや、小さな点になるExtreme Long Shotです。ファッション写真のような全身、または人が識別できない風景が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "全身を見せ、世界を優勢にし、人物として識別できる大きさを保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるLong Shotとは？"
+        },
+        {
+          "index": 1,
+          "text": "全身と広い環境を見せ、人物を大きな場所の中で小さく、しかし識別可能にするショットです。必ずしもEstablishing Shotではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Long ShotとWide Shotの違い"
+        },
+        {
+          "index": 3,
+          "text": "Long Shotは全身と地形による世界の中の人物を示すサイズです。Wide Shotは場所自体を見せる撮影方針です。実際には重なる場合があります。"
+        },
+        {
+          "index": 4,
+          "text": "Long Shotはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "人物を、その人がいなくても続くような広い場所に置きたいときです。顔、全身の肖像、点になるほど遠い風景には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でLong Shotを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]を広い環境の中で小さく見せるLong Shot、全身と地形、と指定します。身体を識別可能に保ち、画面を満たす英雄的な全身や点にはしません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Long Shotの例"
+    },
+    {
+      "index": 1,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 2,
+      "alt": "Establishing Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 6,
+      "alt": "Long Shot（WS）"
+    }
+  ]
+}

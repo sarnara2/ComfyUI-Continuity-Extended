@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/fpv-drone",
+  "sourceHtmlSha256": "14419be09646fada225b571e22bcf8c729fc4263bf303c7b9b9b4e47cb8a791e",
+  "description": "FPV Drone 是第一人称无人机飞行镜头，以高速倾斜转弯、俯冲并穿过建筑；强调近距离与速度。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "高速下的不可能近距离：窗户、横梁和肩膀是飞行路径上的障碍，而非远处构图装饰。"
+        },
+        {
+          "index": 1,
+          "text": "飞行器倾斜转弯使地平线滚转；章节结束的空中后拉或对话双人镜头不适合。"
+        },
+        {
+          "index": 2,
+          "text": "如果无人机像三脚架般飞行，应选择其他航拍方式。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用第一人称小型四轴飞行器，镜头可固定或略作稳定；呈现倾斜转弯、快速加速、边缘动态模糊和贴近表面。"
+        },
+        {
+          "index": 1,
+          "text": "指定路线和终点构图。提示词：FPV drone racing past the subject, first-person flight, banking turns, proximity to architecture, motion blur on edges."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合表现极近距离与速度，例如穿过机库、掠过机身、飞出门口进入天空。"
+        },
+        {
+          "index": 1,
+          "text": "静态采访不适合 FPV。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Aerial Pullback 常从高空水平后退直到地理空间占主导；Crash Zoom In 是固定机位的光学快速变焦。"
+        },
+        {
+          "index": 1,
+          "text": "Crane Up 是地面摇臂而非高速飞行；FPV 可在六自由度空间飞行。"
+        },
+        {
+          "index": 2,
+          "text": "Aerial Pullback\n结束章节，让地理空间占主导。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n强调击打、顿悟或笑点。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《壮志凌云2》的高速近距离拍摄语法与音乐视频 FPV 都体现贴近障碍的飞行速度。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴倾斜路径和险些擦碰，不必复制特定战机。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是缓慢 Aerial Pullback 或 Crane Up：水平悬停，没有倾斜。"
+        },
+        {
+          "index": 1,
+          "text": "指定第一人称飞行、倾斜、速度、障碍物和实际终点构图。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 FPV Drone 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "第一人称视角无人机以高速倾斜穿过空间，摄影机像小型飞机飞行，而非像摇臂悬停。"
+        },
+        {
+          "index": 2,
+          "text": "FPV Drone 与 Aerial Pullback 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback 常在高处水平后退；FPV 靠近障碍、倾斜并把建筑当作飞行赛道。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 FPV Drone？"
+        },
+        {
+          "index": 5,
+          "text": "近距离和速度本身是信息时；温和揭示风景不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 FPV Drone 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 FPV drone, first-person flight, banking turns, proximity to structures, edge blur，并指定路线及终点，禁止 slow level crane。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "FPV Drone 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "FPV Drone"
+    }
+  ]
+}

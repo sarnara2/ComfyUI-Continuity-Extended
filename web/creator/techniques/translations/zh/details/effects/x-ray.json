@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/x-ray",
+  "sourceHtmlSha256": "3e415ab80e748d5c1e38fbd2294631ac519e7f35809e172184dfa5a83ba070e3",
+  "description": "X-ray 让画面仿佛穿透表面，显示骨骼、电线等内部结构，把身体呈现为图解；其物理基础是透射而非反射。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "皮肤成为薄幕，内部结构是主体。"
+        },
+        {
+          "index": 1,
+          "text": "适合医学视角、机器视觉、行李箱或胸腔等需要透视的场景；不适合表现热量，也不适合近红外发亮的植被。"
+        },
+        {
+          "index": 2,
+          "text": "虚假色彩表现温度应选 Thermal；叶子变浅、天空变暗应选 Infrared。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "以透射方式渲染或拍摄：骨骼、金属等较密物质阻挡更多射线并形成结构。可反相，但应保持清晰内部图形，减少表面修饰。"
+        },
+        {
+          "index": 1,
+          "text": "穿过主体的均匀硬背光有帮助；让身体像清晰图解，而不是模糊光团。"
+        },
+        {
+          "index": 2,
+          "text": "提示透视主体的 X-ray 视图：内部结构、骨骼或电线，身体如图解。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用于需要看穿人体、墙壁或设备的情节；不要仅在普通皮肤上加青绿色调。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Thermal 用假色映射温度；Infrared 是近红外反射，常改变植被与皮肤外观，但不显示骨架。"
+        },
+        {
+          "index": 1,
+          "text": "X-ray 透射物体，以图解方式呈现结构。"
+        },
+        {
+          "index": 2,
+          "text": "Thermal\n看温度，而不是可见光。"
+        },
+        {
+          "index": 3,
+          "text": "Infrared\n让地球像另一颗星球。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Thermal"
+        },
+        {
+          "index": 1,
+          "alt": "Infrared"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《深渊》的显示界面和科教片把透视表现为设备叠层或实验室影像；超级英雄的 X 光视觉是相同图解的流行表达。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴内部结构的用法，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Thermal 或幽灵般的双重曝光：出现热力颜色，或透明人物与正常房间而没有内部结构。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：让骨骼或电线成为清晰的透射图形。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 X-ray 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "透过表面显示内部结构、骨骼或电线，是密度图解而非皮肤照片。"
+        },
+        {
+          "index": 2,
+          "text": "X-ray 与 Thermal 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Thermal 显示温度；X-ray 显示物质的透射结构。一个以色彩表示温度，另一个以图像表示结构。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 X-ray？"
+        },
+        {
+          "index": 5,
+          "text": "故事需要看穿身体、墙壁或机器时使用；夜间追踪热源或红外植被效果应选其他手法。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 X-ray 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写：X-ray view of [Subject], interior structure, bones or wiring, a body as diagram. 指定透射和清晰内部结构，不要要求热力颜色。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "X-Ray 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Thermal"
+    },
+    {
+      "index": 2,
+      "alt": "Infrared"
+    },
+    {
+      "index": 3,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 5,
+      "alt": "X-Ray"
+    }
+  ]
+}

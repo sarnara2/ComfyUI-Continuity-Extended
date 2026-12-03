@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/lsd",
+  "sourceHtmlSha256": "50450888c903ac155bc85ef4e1073f611e38b61c6bd9ca7224f0d41c44e298fc",
+  "description": "LSDは光の軌跡、わずかな二重の輪郭、過飽和の実光源、ゆっくり呼吸する壁による知覚の状態です。薬物使用の場面や虹色LUTではなく知覚そのものがセットです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "変容した夜、音楽、崩壊に。動き続ける一つの街路や部屋と、人物と分かる人を残します。建築が呼吸します。"
+        },
+        {
+          "index": 1,
+          "text": "灯りが軌跡を引きます。Acidは焼けたプリントの近縁です。"
+        },
+        {
+          "index": 2,
+          "text": "こちらは生々しい知覚。法廷、手続き劇、真っすぐな壁が必要な場面には向きません。"
+        },
+        {
+          "index": 3,
+          "text": "灯りに軌跡がなく部屋が静止していればネオン・ノワールです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定かゆっくりした漂い、目線の高さ、35mm。一つの空間を維持します。"
+        },
+        {
+          "index": 1,
+          "text": "光の軌跡、軽い二重露光、過飽和の実光源、呼吸する壁を指定。薬物の小道具は使いません。"
+        },
+        {
+          "index": 2,
+          "text": "万華鏡の素材も不要。例: LSD look on [Subject], trails, breathing walls, too much chroma, a room that will not stay put."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "落ち着かない夜、音楽の静止画、崩壊に。法廷や薬物の小道具には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Acidは溶けた染料と日光で傷んだ縁を持つプリント。LSDは人物のいる部屋での生々しい知覚です。"
+        },
+        {
+          "index": 1,
+          "text": "Altered Stateはより広い光学表現の系統。Color Shiftは建築を呼吸させず色相を変えます。"
+        },
+        {
+          "index": 2,
+          "text": "Acid\n染料が予測不能に変化します。"
+        },
+        {
+          "index": 3,
+          "text": "Altered State\n心が場所になります。"
+        },
+        {
+          "index": 4,
+          "text": "Color Shift\n色そのものが出来事です。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Acid"
+        },
+        {
+          "index": 2,
+          "alt": "Altered State"
+        },
+        {
+          "index": 4,
+          "alt": "Color Shift"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『エンター・ザ・ボイド』は街路を軌跡と過飽和の知覚に変え、『白昼夢』（1967）は部屋を不安定な光学として扱います。"
+        },
+        {
+          "index": 1,
+          "text": "光学を参考にし、ポスターはコピーしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "虹色LUTやAcidの溶けと万華鏡素材との混合。まっすぐな建築と軌跡のない灯りが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "一つの部屋、軌跡、呼吸する壁を指定し顔を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のLSDとは？"
+        },
+        {
+          "index": 1,
+          "text": "軌跡、呼吸する壁、過剰な彩度、落ち着かない部屋による光学的な表現。使用場面ではなく知覚をセットにします。"
+        },
+        {
+          "index": 2,
+          "text": "LSDとAcidの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "LSDは軌跡と呼吸する建築を伴う生々しい知覚。Acidは焼けた彩度と溶ける縁を持つ日光にさらされたプリント。軌跡はLSD、損傷はAcidです。"
+        },
+        {
+          "index": 4,
+          "text": "LSDを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "変容した夜、音楽、崩壊に。法廷や安定した壁が必要な描写には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "一つの街路か部屋、判別できる人物と LSD look on [Subject], trails, breathing walls, too much chroma, a room that will not stay put. を指定。薬物の小道具や余分な素材は使いません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "変容した知覚の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Acid"
+    },
+    {
+      "index": 5,
+      "alt": "Altered State"
+    },
+    {
+      "index": 7,
+      "alt": "Color Shift"
+    },
+    {
+      "index": 9,
+      "alt": "変容した知覚"
+    }
+  ]
+}

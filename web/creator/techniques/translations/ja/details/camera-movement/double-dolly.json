@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/double-dolly",
+  "sourceHtmlSha256": "ae3eb538d3fb421e75aae134b156c84cef36311ae92ab77b0d7095bd0a4d387d",
+  "description": "Double Dollyは俳優とカメラを同じ移動台に乗せ、両者の相対位置を固定します。足が滑るようで体重移動がなく、歩くのではなく浮いて進むように見えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "内面を外へ表します。運命、恐怖、超越が人物を廊下へ運び、世界が流れます。"
+        },
+        {
+          "index": 1,
+          "text": "普通の歩行を意図的に消す点で、安定した歩行撮影と違います。俳優が普通に歩く場合や、静止した俳優へカメラだけが近づく場合には不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "両者が同じ乗り物に乗る必要があります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "俳優とカメラを運ぶ台、または仮想的な同等物を隠し、背景の視差だけが移動になるよう速度を合わせます。"
+        },
+        {
+          "index": 1,
+          "text": "生成では足を動かさず身体を直立させ、環境を通過させます。人物とカメラが同じ台に乗り、足を滑らせるDouble Dollyを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "考えに身体が運ばれるように内面を外へ表す場面に。例えば武装した人物が歩かず廊下を滑ります。"
+        },
+        {
+          "index": 1,
+          "text": "凝った歩きながらの会話には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Inはカメラだけが動き、Steadicamは両者が普通に歩けます。"
+        },
+        {
+          "index": 1,
+          "text": "Double Dollyは相対位置を固定して歩行を消します。足が歩けば浮遊感は失われます。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly In\n心、部屋、脅威へ入ります。"
+        },
+        {
+          "index": 3,
+          "text": "Steadicam\n建築の中をつなぐ長い移動。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly In"
+        },
+        {
+          "index": 2,
+          "alt": "Steadicam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ドゥ・ザ・ライト・シング』は浮遊の代表的な文法で、『マルコムX』は暗殺場面への接近を様式化します。"
+        },
+        {
+          "index": 1,
+          "text": "『ブラック・クランズマン』は武装して廊下を滑る場面で終わり、『インサイド・マン』は人質殺害と思われる出来事の後の反応を浮かせます。"
+        },
+        {
+          "index": 2,
+          "text": "足が止まり世界が流れることが目印です。"
+        },
+        {
+          "index": 3,
+          "text": "BlacKkKlansman 2018\n武装して廊下を滑る最後の場面。"
+        },
+        {
+          "index": 4,
+          "text": "Malcolm X 1992\n暗殺場面への様式化された接近。"
+        },
+        {
+          "index": 5,
+          "text": "Inside Man 2006\n人質殺害と思われる出来事の後のフレイジャーの浮遊する反応。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "BlacKkKlansman 2018"
+        },
+        {
+          "index": 1,
+          "alt": "Malcolm X 1992"
+        },
+        {
+          "index": 2,
+          "alt": "Inside Man 2006"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Steadicamの歩行やカメラだけのDolly Inとの混同。普通の歩き方、または静止した俳優が画面で大きくなるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "共有する台、歩かない足、流れる環境、直立した身体を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDouble Dollyとは？"
+        },
+        {
+          "index": 1,
+          "text": "俳優とカメラが同じ移動台に乗り、人物の画面内の大きさを不自然なほど一定に保ったまま、人物が滑り世界が流れるショットです。"
+        },
+        {
+          "index": 2,
+          "text": "Double DollyとSteadicamの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Steadicamは歩く人を追い、Double Dollyは両者を運んで歩行を抑え人物を浮かせます。"
+        },
+        {
+          "index": 4,
+          "text": "Double Dollyを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "精神状態が身体を空間へ運ぶ場面に。普通の廊下での会話には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "被写体とカメラが同じドリーに乗り、人物は足を止めて滑り、環境が通過するよう指定。普通の歩行は避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ダブルドリーの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly In"
+    },
+    {
+      "index": 5,
+      "alt": "Steadicam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "BlacKkKlansman 2018"
+    },
+    {
+      "index": 10,
+      "alt": "Malcolm X 1992"
+    },
+    {
+      "index": 11,
+      "alt": "Inside Man 2006"
+    },
+    {
+      "index": 12,
+      "alt": "ダブルドリー"
+    }
+  ]
+}

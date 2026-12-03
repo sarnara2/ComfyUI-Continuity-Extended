@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/loop-lighting",
+  "sourceHtmlSha256": "8f39b4444252247f8d3747a86f85e547d8a5c08fd114e3ca98f6d6bcca51d2a1",
+  "description": "Loop Lightingは少し横でやや高い主光により、鼻から口角へ向かう小さな影を作る照明です。鼻の影は頬の影につながらず、ButterflyとRembrandtの中間に位置します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔に立体感を与えつつ親しみやすく見せます。インタビュー、誠実な接写、信頼させたい人物に使い、頬の影と鼻の形を示しながら、絵画的な三角形や美顔の蝶形を避けます。"
+        },
+        {
+          "index": 1,
+          "text": "明暗の仮面や対称的なファッションの顔が必要な場合には向きません。鼻の影が頬の影につながるとRembrandtになります。"
+        },
+        {
+          "index": 2,
+          "text": "主光を中央に戻せばButterflyです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光を鼻から約30〜45度横、目線より少し高く置きます。中程度の柔らかさで、影をぼかしすぎず小さなコンマのようにします。反対側に2:1〜4:1程度の穏やかな補助光を使えます。"
+        },
+        {
+          "index": 1,
+          "text": "色は窓の昼光や柔らかいタングステンなど部屋に合わせます。影側の頬にも多少の光が残る点がRembrandtと異なります。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]にLoop Lighting、主光を少し横に、鼻から口角へ向かう小さな輪状の影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "自然で立体感のある肖像、インタビュー、照明を感じさせたくないTwo-Shotに使います。頬の三角形や顔の半分の分割が必要な場合には向きません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rembrandt Lightingは鼻と頬の影がつながって三角形を残します。Butterfly Lightingは中央の人中に蝶形の影を作ります。"
+        },
+        {
+          "index": 1,
+          "text": "Split Lightingは90度から照らし奥の頬を暗くします。Bounceが大きすぎるとLoopを包んで消します。"
+        },
+        {
+          "index": 2,
+          "text": "少し横の窓からMotivated LightingでLoopが生じることもありますが、パターンの幾何学と光源の理由は別です。"
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt Lighting\n古典的な劇的肖像を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Butterfly Lighting\n構造のある美顔照明を作ります。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rembrandt Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Butterfly Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "インタビューや『フロスト×ニクソン』のような報道に関わる作品では、両目を見せつつ顔の方向を残すLoopが使われます。『ソーシャル・ネットワーク』の証言風の画も、絵画的な三角形より少し横の主光を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはRembrandtやButterflyです。頬の影につながる三角形や、鼻の真下の対称的な蝶形が手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "主光を少し横にずらし、影がつながる前に止めます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるLoop Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "少し横の主光で鼻から口角へ小さな輪状の影を作り、その影が頬の影につながらない照明です。"
+        },
+        {
+          "index": 2,
+          "text": "Loop LightingとRembrandt Lightingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Loopは鼻と頬の影の間に隙間を残します。Rembrandtは影をつなげて奥の頬に光の三角形を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Loop Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "自然で立体感のある肖像やインタビューに使います。対称的な美顔や劇的な頬の三角形が必要な場合には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でLoop Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "主光を少し横に置き、鼻から口角へ向かう小さな影が頬の影とつながらないと指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Loop Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Rembrandt Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Butterfly Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Loop Lighting"
+    }
+  ]
+}

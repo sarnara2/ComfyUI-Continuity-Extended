@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-angles/fourth-wall",
+  "sourceHtmlSha256": "b3665fb015d9a6f202070b6a72944d8537a5c11d8b8b01bd3a7eb9a15a0b55b8",
+  "description": "Fourth Wall 让主体直视摄影镜头，使场景承认观众存在；摄影机不再是隐形观察者，而成为房间里的人或被角色纳入的观众。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "戏剧提出第四面墙；电影中费里斯向观众解释一天、《趣味游戏》的凶手确认观众是否共谋、艾尔维走出《安妮·霍尔》争辩，都是通过视线打破它。"
+        },
+        {
+          "index": 1,
+          "text": "其余画面可以自然写实；转折来自看入镜头。"
+        },
+        {
+          "index": 2,
+          "text": "它不是展示角色所见的 POV，也不是脸始终不看镜头时叠加的日记式旁白。"
+        },
+        {
+          "index": 3,
+          "text": "它接近 Interview，但访谈视线通常略偏镜头、看向听者；第四面墙把观众当作伙伴。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摄影机置于主体眼高，视线对准镜头中心或遮光斗标记；其他调度保持自然，使直视成为唯一断裂。"
+        },
+        {
+          "index": 1,
+          "text": "可从略侧的 Eye Level 转向镜头，将打破第四面墙呈现为决定。提示词：fourth-wall look, eyes into the lens, the scene admitting an audience."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "角色知道观众在场，需要解释计划、挑衅或向观众忏悔时使用，例如角色在房间停顿后找到镜头并继续说话。"
+        },
+        {
+          "index": 1,
+          "text": "不要随意眨眼；这一突破须改变场景与观众的关系。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "POV 进入角色看世界的视线；First-Person 是其身体观看，别人看镜头像看角色身体属于故事内对话，不一定打破第四面墙。"
+        },
+        {
+          "index": 1,
+          "text": "Interview 略偏镜头看画外提问者；Profile 看向一侧。"
+        },
+        {
+          "index": 2,
+          "text": "Reverse Angle 回应另一个角色而非观众。"
+        },
+        {
+          "index": 3,
+          "text": "Point of View\n强制认同，观众成为角色。"
+        },
+        {
+          "index": 4,
+          "text": "Interview\n有人回答我们没有听到的问题。"
+        },
+        {
+          "index": 5,
+          "text": "Eye Level\n默认平视；只有有意时才俯仰。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Point of View"
+        },
+        {
+          "index": 2,
+          "alt": "Interview"
+        },
+        {
+          "index": 3,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《春天不是读书天》让费里斯直接向观众评论自己的行为；《趣味游戏》以直视及其他手法让观众成为共谋。"
+        },
+        {
+          "index": 1,
+          "text": "《安妮·霍尔》让艾尔维直接对观众说话；《办公室》的镜头一瞥是较柔和的纪录式尴尬。"
+        },
+        {
+          "index": 2,
+          "text": "《出租车司机》（1976）\n特拉维斯日记式旁白框定他对城市的看法。"
+        },
+        {
+          "index": 3,
+          "text": "《穷山恶水》（1973）\n霍莉的旁白与画面事件拉开距离。"
+        },
+        {
+          "index": 4,
+          "text": "《春天不是读书天》（1986）\n费里斯直接向观众解释和评论自己的行为。"
+        },
+        {
+          "index": 5,
+          "text": "《安妮·霍尔》（1977）\n艾尔维对观众说话，走出普通场景现实。"
+        },
+        {
+          "index": 6,
+          "text": "《趣味游戏》（1997）\n直视与明显操纵让观众成为共谋。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是偏离镜头的 Interview，或角色看向第一人称身体的 POV；看过摄影机或展示其所见而非眼睛是信号。"
+        },
+        {
+          "index": 1,
+          "text": "让瞳孔对准镜头并向观众说话；只有旁白而无直视是叙述，不是此镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Fourth Wall 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "角色直视摄影镜头并承认观众；进入镜头的视线就是突破。"
+        },
+        {
+          "index": 2,
+          "text": "Fourth Wall 与 POV 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Fourth Wall 看观众；POV 展示角色在世界中的所见。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Fourth Wall？"
+        },
+        {
+          "index": 5,
+          "text": "场景需要纳入观众进行解释、挑衅或共谋时；无意义的随机眨眼不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Fourth Wall 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Fourth-wall look from [Subject], eyes into the lens, eye-level, the scene admitting an audience. 不要偏镜头访谈或景物 POV。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Fourth Wall 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Point of View"
+    },
+    {
+      "index": 5,
+      "alt": "Interview"
+    },
+    {
+      "index": 6,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 7,
+      "alt": "Fourth Wall"
+    }
+  ]
+}

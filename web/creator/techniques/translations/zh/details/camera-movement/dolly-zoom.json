@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/dolly-zoom",
+  "sourceHtmlSha256": "54d0dac6c7aabd90ead42ab192467053c698f73f3467ed8eadea65c8d1efdcdb",
+  "description": "Dolly Zoom 结合摄影机移动与反方向变焦，保持主体大小大致不变，同时改变周围透视；不是单纯数字拉伸背景。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物看似固定，世界却变得不可靠；顿悟、恐惧或眩晕成为空间事件。"
+        },
+        {
+          "index": 1,
+          "text": "应克制使用；普通靠近或主体尺寸也明显改变时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "只有画面裁切变大是变焦；人物变大且房间滑动是轨道推进。"
+        },
+        {
+          "index": 3,
+          "text": "反向移动与变焦必须同时存在。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "排练 dolly-in 加 zoom-out，或 dolly-out 加 zoom-in；匹配主体起终尺寸并协调对焦。"
+        },
+        {
+          "index": 1,
+          "text": "背景透视伸展或压缩，而主体大小保持。提示词：camera dollies while the lens counter-zooms so the figure stays the same size as the background warps."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合地面仿佛不再稳定的顿悟，例如海滩上的观看者发现水域不再安全，身体大小保持而背景变形。"
+        },
+        {
+          "index": 1,
+          "text": "不要作为普通时髦推进。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly In 同时改变主体大小和透视；Slow Zoom In 不移动机位，只改变画面大小。"
+        },
+        {
+          "index": 1,
+          "text": "Dolly Zoom 保持大小并改变透视，反向关系是核心。"
+        },
+        {
+          "index": 2,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        },
+        {
+          "index": 3,
+          "text": "Dolly In\n摄影机前进改变空间。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom Out\n揭示环境、孤立或画外笑点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Slow Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "Dolly In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom Out"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《迷魂记》钟楼楼梯向下看时空间扭曲；《大白鲨》中布罗迪在海滩保持大小而背景变形。"
+        },
+        {
+          "index": 1,
+          "text": "《好家伙》餐馆谈话将空间拉伸成陷阱；《怒火青春》也有著名屋顶近例。"
+        },
+        {
+          "index": 2,
+          "text": "借鉴几何关系，不必复制人物。"
+        },
+        {
+          "index": 3,
+          "text": "《迷魂记》（1958）\n斯科蒂向下看钟楼楼梯。"
+        },
+        {
+          "index": 4,
+          "text": "《大白鲨》（1975）\n布罗迪坐在海滩上对鲨鱼袭击作出反应。"
+        },
+        {
+          "index": 5,
+          "text": "《好家伙》（1990）\n亨利和吉米在餐馆谈话。"
+        },
+        {
+          "index": 6,
+          "text": "《怒火青春》（1995）\n屋顶俯瞰城市时的透视变化。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Vertigo 1958"
+        },
+        {
+          "index": 1,
+          "alt": "Jaws 1975"
+        },
+        {
+          "index": 2,
+          "alt": "Goodfellas 1990"
+        },
+        {
+          "index": 3,
+          "alt": "La Haine 1995"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是慢变焦或后期背景变形：主体大小变化，或只拉伸背景而摄影机不移动。"
+        },
+        {
+          "index": 1,
+          "text": "将移动与变焦反向配合，匹配主体尺寸，使透视实际变化。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Dolly Zoom 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机移动同时反方向变焦，使主体大小大致不变，而周围透视伸展或压缩。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom 与 Dolly In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly In 靠近时人物变大；Dolly Zoom 同时反向变焦，使人物大小保持而空间变得不稳定。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Dolly Zoom？"
+        },
+        {
+          "index": 5,
+          "text": "恐惧或顿悟应直接发生在空间中时；应克制使用，不要作为默认推进。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Dolly Zoom 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 dolly in while zooming out 或反向、subject size constant、background warping；禁止无摄影机移动的数字拉伸。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Dolly Zoom 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "Dolly In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom Out"
+    },
+    {
+      "index": 9,
+      "alt": "Vertigo 1958"
+    },
+    {
+      "index": 10,
+      "alt": "Jaws 1975"
+    },
+    {
+      "index": 11,
+      "alt": "Goodfellas 1990"
+    },
+    {
+      "index": 12,
+      "alt": "La Haine 1995"
+    },
+    {
+      "index": 13,
+      "alt": "Dolly Zoom"
+    }
+  ]
+}

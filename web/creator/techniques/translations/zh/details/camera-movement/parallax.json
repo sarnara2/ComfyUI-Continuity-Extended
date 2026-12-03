@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/parallax",
+  "sourceHtmlSha256": "83245aedb3f4db50fdbbecd8d44faee2561c8c3d47d0ba107278b5a85a0b37d8",
+  "description": "Parallax 是摄影机平移时远近物体的相对表观运动；近物移动较快、远物较慢，速度差体现空间层次。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "证明世界具有层次：前景栏杆、中景人物和远处山脊随摄影机移动而呈现不同速度；变焦不能制造同样的行走视差。"
+        },
+        {
+          "index": 1,
+          "text": "它更像适用于各类实体运动的检验，而非特定设备名称；只靠变焦声称空间深度会暴露问题。"
+        },
+        {
+          "index": 2,
+          "text": "需要平面图形效果可有意变焦；需要空气和家具的空间感则移动摄影机。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly、Tracking、Arc、Handheld 或 Aerial 的实体平移都可产生视差；在前景放置柱子、玻璃或树叶。"
+        },
+        {
+          "index": 1,
+          "text": "近景应比主体滑得快，主体比地平线快。提示词：Parallax around [Subject], near things racing, far things crawling, depth proven by relative speed."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让房间或土地具有厚度，例如经过柱子的人或驶过树木的车；不要给静帧添加虚假的 2.5D 摇晃后称为 Dolly。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly 是产生视差的轮式平移；Tracking Shot 沿路径移动也会产生视差。"
+        },
+        {
+          "index": 1,
+          "text": "Zoom 改变画面大小却不产生各层相对行走速度；Wiggle 是微小立体摇动，不是空间路径。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly\n让摄影机行走，改变空间。"
+        },
+        {
+          "index": 3,
+          "text": "Tracking Shot\n陪伴行走者。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly"
+        },
+        {
+          "index": 2,
+          "alt": "Tracking Shot"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《生命之树》用移动视角让近处自然相对远方天空错动；《地心引力》中碎片与脸部随摄影机移动产生速度差。"
+        },
+        {
+          "index": 1,
+          "text": "语法：相对运动证明深度。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是变焦：整幅画面像一张卡片同时放大。"
+        },
+        {
+          "index": 1,
+          "text": "移动摄影机，并保留比地平线滑动更快的前景物件。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Parallax 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机平移时远近物体的相对表观运动，近景滑动更快，速度差体现深度。"
+        },
+        {
+          "index": 2,
+          "text": "Parallax 与 Zoom 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Zoom 从固定机位缩放，各层没有行走造成的相对错动；Parallax 需要摄影机移动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Parallax？"
+        },
+        {
+          "index": 5,
+          "text": "希望穿过柱子、玻璃或树林的运动证明空间厚度时；不要用变焦冒充。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Parallax 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定实体移动摄影机和比远景滑动更快的近物。例如：Parallax around [Subject], near things racing, far things crawling, depth proven by relative speed."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Parallax 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly"
+    },
+    {
+      "index": 5,
+      "alt": "Tracking Shot"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Parallax"
+    }
+  ]
+}

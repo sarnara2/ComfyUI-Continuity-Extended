@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/pull-out",
+  "sourceHtmlSha256": "8221ab8480833230dcbb4c68bbb4253821f26808d073a38487af2b8a84685377",
+  "description": "Pull Out 让摄影机实体或虚拟地远离主体，使更多环境进入人物或细节周围，不改变焦距地将亲密感扩展为背景。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "展示情绪周围的容器：人物仍在，世界逐渐占据他们。"
+        },
+        {
+          "index": 1,
+          "text": "不同于变焦拉远，摄影机后退时家具与门框可从镜头边缘经过；需要高空航拍让土地占主导，或需要固定光学拉远的疏离感时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "明确后退代表谁的视点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用推轨、Steadicam 或虚拟摄影机向后移动，焦距固定。"
+        },
+        {
+          "index": 1,
+          "text": "设计广景终点，使新出现的墙壁有意义。提示缓慢 Pull Out，亲密画面扩展为环境，人物仍在而世界占据他们。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合展示情绪周围的空间，例如哭泣特写逐渐后退，直到空公寓成为重点。"
+        },
+        {
+          "index": 1,
+          "text": "不要拉到没有新信息的空天空。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Out 是人物高度的轮式后退；Aerial Pullback 离开地面。"
+        },
+        {
+          "index": 1,
+          "text": "Slow Zoom Out 不移动摄影机即可揭示背景；Pull Out 是实体或虚拟后退，因后退而显示周围空间。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Out\n留下某人，或显示其在系统中的渺小。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback\n结束章节，让地理空间获胜。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间位置地增强压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Out"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《楚门的世界》通过离开亲密画面揭示被构建的世界；《大玩家》将后退融入较长运动，揭示片场作为系统。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴空间容器的语言，不复制具体设置。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Slow Zoom Out：房间扩大但没有视差。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：摄影机远离、焦距固定，让新建筑从画面边缘经过。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Pull Out 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机后退，使主体周围空间展开；机位实际远离，而不只是镜头变宽。"
+        },
+        {
+          "index": 2,
+          "text": "Pull Out 与 Dolly Out 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly Out 指轮式路径；Pull Out 是更广泛的后退任务，可用 Steadicam、虚拟摄影机或轨道。两者都应有视差，光学拉远没有。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Pull Out？"
+        },
+        {
+          "index": 5,
+          "text": "情绪周围的房间、街道或系统成为下一个重点时使用；空中结束章节不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Pull Out 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明缓慢后拉、摄影机远离、环境进入画面、无光学变焦，并指定应出现的周围空间。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Pull Out 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Out"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Pull Out"
+    }
+  ]
+}

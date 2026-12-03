@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/dolly-zoom-in",
+  "sourceHtmlSha256": "fe6e5ef0e3b33e1747b51168c665d3b8a3537ff36045817279466e66085fb260",
+  "description": "돌리 줌 인은 카메라가 바퀴를 타고 접근하는 동안 렌즈를 줌 아웃해 인물 크기를 유지하거나 키우면서 배경 원근이 변하게 한다. 크기와 공간의 변화가 서로 어긋나는 것이 핵심이다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "다가가면서 주변이 불안하게 변한다. 인물은 크기를 유지하거나 커지고 방이나 거리는 늘어나며 멀어진다."
+        },
+        {
+          "index": 1,
+          "text": "접근하는 동안 현기증을 표현한다. 일반적인 Push In은 자연스러운 원근을 유지한다."
+        },
+        {
+          "index": 2,
+          "text": "일반적인 줌 아웃은 인물을 작게 만든다. 두 움직임의 불일치가 복합 기법의 핵심이다."
+        },
+        {
+          "index": 3,
+          "text": "둘 중 하나라도 빠지면 원근 변형 효과가 만들어지지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "렌즈 축을 따라 돌리 인하면서 더 넓은 화각으로 줌 아웃한다. 인물 크기가 유지되거나 커지도록 타이밍을 맞춘다. 가까워질수록 배경 원근이 넓어져 주변이 안쪽으로 일그러지거나 멀어지는 것처럼 보인다."
+        },
+        {
+          "index": 1,
+          "text": "프롬프트에 [Subject]를 향한 돌리 줌 인과 반대 방향의 줌을 지정해 인물은 커지고 배경은 안쪽으로 변형되게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "접근하는 동안 깨달음이 메스꺼움처럼 다가오게 할 때 사용한다. 평범한 돌리 이동만 필요한 장면에는 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Zoom은 상위 개념이다. Push In은 반대 방향 줌 없이 이동한다."
+        },
+        {
+          "index": 1,
+          "text": "Dolly Zoom Out은 뒤로 이동하며 줌 인해 공간을 반대로 늘린다."
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom\n발밑이 불안정하다는 깨달음을 표현한다. 한 번만 사용한다."
+        },
+        {
+          "index": 3,
+          "text": "Push In\n생각이나 깨달음이 도착한다. 서두르지 않는다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 바꾸지 않고 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Zoom"
+        },
+        {
+          "index": 2,
+          "alt": "Push In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Jaws는 해변의 충격을 인물 얼굴은 크게 유지하면서 주변이 멀어지는 접근으로 표현한다. Vertigo는 이 원근 변형을 대표한다."
+        },
+        {
+          "index": 1,
+          "text": "Goodfellas는 식당 장면에서 생각과 함께 발밑이 꺼지는 듯한 복합 효과를 사용한다. 크기와 공간이 서로 어긋나는 방식에 주목한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "일반 Push In이나 줌으로 잘못 표현될 수 있다. 인물과 배경이 함께 커지거나 인물이 작아지는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "돌리 인과 줌 아웃을 함께 사용해 인물 크기는 유지하거나 키우고 배경 원근은 변화시킨다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Dolly Zoom In이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "인물에게 돌리로 다가가면서 줌 아웃해 인물 크기를 유지하거나 키우고 배경을 변형하는 기법입니다."
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom In과 Push In의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Push In은 자연스러운 원근으로 다가갑니다. Dolly Zoom In은 반대 방향 줌을 더해 인물을 크게 유지하면서 주변을 변형합니다."
+        },
+        {
+          "index": 4,
+          "text": "Dolly Zoom In은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "다가오는 깨달음이나 위협이 불안하고 메스껍게 느껴져야 할 때 사용합니다. 기본 촬영 방식으로 반복하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Dolly Zoom In을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "돌리 인과 줌 아웃을 함께 지정하세요. 예: Dolly zoom in on [Subject], counter-zoom so the figure grows while the background warps inward."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Dolly Zoom In 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Zoom"
+    },
+    {
+      "index": 5,
+      "alt": "Push In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Dolly Zoom In"
+    }
+  ]
+}

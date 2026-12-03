@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/through-object-out",
+  "sourceHtmlSha256": "a19472c488d686772bd81b1ce18f2abfdfd3471b8ed197d84b511464df02da8e",
+  "description": "Through Object Out 让摄影机离开主体并通过一个物件进入更广空间，室内转为室外。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从物件离开：用于结尾、思想打开至城市，或通过窗户、瞳孔、栏杆让房间变为街道；缺席可成为戏剧中心。"
+        },
+        {
+          "index": 1,
+          "text": "重点是视点离开人物，而非仅经过障碍；没有进入物质的变焦拉远不属于此类。"
+        },
+        {
+          "index": 2,
+          "text": "物体必须像隧道一样占据画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将房间、物体和外部作为同一空间问题调度，可用可拆屏障、设备交接或合成。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机移开时，可用外部动作和画外声音承载事件。提示词：Through-object-out from [Subject], the camera exiting via an object into a wider world, the interior becoming exterior."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合通过物件离开人物进入更大空间；不要把普通后拉称为门户。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Through Object In 是进入；Aerial Pullback 通过上升离开，直至地理占主导，不需要道具隧道。"
+        },
+        {
+          "index": 1,
+          "text": "Through Object Out 需要物件作为出口。"
+        },
+        {
+          "index": 2,
+          "text": "Through Object In\n从物件进入。"
+        },
+        {
+          "index": 3,
+          "text": "Aerial Pullback\n结束章节，让地理占主导。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Through Object In"
+        },
+        {
+          "index": 2,
+          "alt": "Aerial Pullback"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《过客》后段酒店镜头向栏杆窗移动并穿出，然后回望房间；《超时空接触》和《生命之树》利用尺度和物质的出口揭示信息。"
+        },
+        {
+          "index": 1,
+          "text": "语法：通过物件离开，室内变为室外。"
+        },
+        {
+          "index": 2,
+          "text": "《过客》（1975）\n后段镜头穿过栏杆窗后回望房间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Passenger 1975"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是变焦拉远或摇臂上升：世界扩大，但没有物件占据画面形成通道。"
+        },
+        {
+          "index": 1,
+          "text": "让物件占据镜头，穿过它，再进入更大世界。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Through Object Out 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摄影机离开主体，通过物件进入更大空间，使室内转为室外。"
+        },
+        {
+          "index": 2,
+          "text": "Through Object Out 与 Through Object In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "In 通过道具进入并抵达人物；Out 通过道具离开，可把人物留在身后。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Through Object Out？"
+        },
+        {
+          "index": 5,
+          "text": "需要通过物件离开的结尾或尺度揭示时；无通道的普通后拉不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Through Object Out 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "从主体出发，穿过指定物件抵达更大空间。例如：Through-object-out from [Subject], the camera exiting via an object into a wider world."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Through Object Out 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Through Object In"
+    },
+    {
+      "index": 5,
+      "alt": "Aerial Pullback"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "The Passenger 1975"
+    },
+    {
+      "index": 10,
+      "alt": "Through Object Out"
+    }
+  ]
+}

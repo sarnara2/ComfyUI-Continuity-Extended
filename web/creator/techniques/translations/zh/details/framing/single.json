@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/single",
+  "sourceHtmlSha256": "3f6438a519f534eb4364d20c86f5d2557900fa804d65fc7933aa3f2d0da4669c",
+  "description": "Single 是只含一个主要角色的覆盖镜头，不是一镜到底；Clean Single 排除其他身体，Dirty Single 可在边缘留伙伴的一小片但不构成完整过肩。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Single 孤立人物；另一个人可仍在房间里，但不再主导画面。"
+        },
+        {
+          "index": 1,
+          "text": "它可让人物在对话中显得孤独，或给听者私人时刻；Oner 和 Long Take 讨论时长而非人数。"
+        },
+        {
+          "index": 2,
+          "text": "Single 讨论一个主要占位；关系必须以肩膀或双人镜头可见时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "过早切单人会让场景变成乒乓；恰当的 Clean Single 可让伙伴像被抹除。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "构图一个人；Clean Single 保持边缘没有伙伴。"
+        },
+        {
+          "index": 1,
+          "text": "Dirty Single 可让另一身体一小片侵入边缘，但不形成完整前景肩膀；常用 Close-Up 或 Medium Close-Up，也可用中景。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Clean single of [Subject], one person, no foreground shoulder, the frame belonging entirely to them."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "需要在对话中或之后孤立人物时使用；Clean 不应留下明显构图肩膀，也不要把连续长镜称作 Single。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Over-the-Shoulder 将伙伴作为前景锚点；Two-Shot 保留两个主要人物。"
+        },
+        {
+          "index": 1,
+          "text": "Close-Up 是 Single 常用景别；Oner 是连续长镜，术语不同。"
+        },
+        {
+          "index": 2,
+          "text": "Single 指镜头中一个主要人物。"
+        },
+        {
+          "index": 3,
+          "text": "Close-Up\n读取微表情，适合重要对白。"
+        },
+        {
+          "index": 4,
+          "text": "Over-the-Shoulder Coverage\n为对白提供空间连续感。"
+        },
+        {
+          "index": 5,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Over-the-Shoulder Coverage"
+        },
+        {
+          "index": 3,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《沉默的羔羊》访谈使用干净正面 Single，让玻璃与伙伴消失，面孔主导画面。"
+        },
+        {
+          "index": 1,
+          "text": "一个人入画，其余关系在画外。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是前景肩膀完整构图的 OTS 或 Two-Shot；清晰第二张脸是信号。"
+        },
+        {
+          "index": 1,
+          "text": "另一个错误是把 Oner 称 Single；选择一位主要人物并决定 Clean 或 Dirty，不混淆人数与时长。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Single 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "只含一个主要人物的镜头；Clean 排除其他身体，Dirty 可让伙伴一小片侵入边缘，不等于一镜到底。"
+        },
+        {
+          "index": 2,
+          "text": "Single 与 Over-the-Shoulder 的区别"
+        },
+        {
+          "index": 3,
+          "text": "OTS 用近肩或头作为构图前景观看远脸；Single 去掉该锚点，Dirty 的少量边缘身体仍不一定构成完整 OTS。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Single？"
+        },
+        {
+          "index": 5,
+          "text": "需要在对话中或之后孤立人物时；不要太早切到单人而让关系从未入画，也不要与 Oner 混淆。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Single 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Clean single of [Subject], one person, no foreground shoulder. 若需 Dirty，指定另一身体一小片在边缘，避免第二张脸。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Single 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 2,
+      "alt": "Over-the-Shoulder Coverage"
+    },
+    {
+      "index": 4,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 6,
+      "alt": "Single"
+    }
+  ]
+}

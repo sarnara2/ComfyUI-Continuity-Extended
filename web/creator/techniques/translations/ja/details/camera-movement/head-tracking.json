@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/head-tracking",
+  "sourceHtmlSha256": "29241b36092d8cadbaa42b20519be934b88aba494572b2a1c26c35ca49ed4947",
+  "description": "Head Trackingはレンズを頭に固定し、顔を画面に留めたまま背景を回します。頭蓋が三脚となり、振り向きで部屋に視差が生じます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔だけが安定点です。方向感覚の喪失、親密さ、部屋の変化に気づけない人物を、固定された肖像の周囲を世界が流れる形で表します。"
+        },
+        {
+          "index": 1,
+          "text": "遠くからパンして追うクローズアップは固定ではありません。SnorriCamは胸に固定して身体を見せ、Head Trackingは顔を固定します。"
+        },
+        {
+          "index": 2,
+          "text": "振り向きで背景が流れる必要があります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ヘルメットリグ、顔の固定具、頭蓋へのデジタル固定を使います。顔は明瞭にし、追加のズームはしません。"
+        },
+        {
+          "index": 1,
+          "text": "振り向くと部屋が回ります。例: Head-tracking camera on [Subject], the lens glued to the skull, background sliding as the face stays pinned."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔だけを保ち世界を天候のようにする場面に。長いレンズのパンで固定を偽りません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "SnorriCamは胸に取り付け、胴体と世界を見せることが多く、顔が端にあるか見えないこともあります。Locked-Onは身体、車、物など被写体に固定する一般的な概念です。"
+        },
+        {
+          "index": 1,
+          "text": "Head Trackingは頭蓋に限定されます。"
+        },
+        {
+          "index": 2,
+          "text": "Locked-On\n動く世界の中で一つの物を唯一の安定点にします。"
+        },
+        {
+          "index": 3,
+          "text": "SnorriCam\n逃れられない身体の中に観客を閉じ込めます。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Locked-On"
+        },
+        {
+          "index": 2,
+          "alt": "SnorriCam"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ゼロ・グラビティ』は顔を固定し頭の周囲に破片と宇宙ステーションの形を流し、『エンター・ザ・ボイド』は頭に固定した主観で世界を意識の周囲に回します。"
+        },
+        {
+          "index": 1,
+          "text": "頭蓋が三脚という文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "遠くからパンするクローズアップとの混同。顔が画面内で漂う、または振り向いても背景に視差がないのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "頭に固定し顔を留め、部屋を回します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のHead Trackingとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラを頭に固定し、人物が振り向くと背景が回り、顔は画面に留まる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Head TrackingとSnorriCamの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "SnorriCamは通常胸に固定して世界の中の身体を見せ、Head Trackingは頭を三脚として顔を固定します。"
+        },
+        {
+          "index": 4,
+          "text": "Head Trackingを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "顔だけが安定点になる方向感覚の喪失や親密さに。望遠のパンで偽りません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "頭に固定したカメラ、明瞭な顔、流れる世界を指定。例: Head-tracking camera on [Subject], the lens glued to the skull, background sliding as the face stays pinned."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "頭部追従の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Locked-On"
+    },
+    {
+      "index": 5,
+      "alt": "SnorriCam"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "頭部追従"
+    }
+  ]
+}

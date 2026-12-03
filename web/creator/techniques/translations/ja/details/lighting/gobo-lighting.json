@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/gobo-lighting",
+  "sourceHtmlSha256": "62bb7ccc2bbeb4f05951854297c51bad716568a3bf8814b353072da3431c5aec",
+  "description": "Gobo Lightingは光の経路に模様や物体を置き、顔、身体、壁に図形的な影を投影する照明です。部屋の形が人物の上に現れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ブラインド、格子、設計された枝、扇風機、通気口などで人物に建築の影を着せます。ノワールや政治的な室内では、台詞の前から人物が檻の中にいるように見せられます。"
+        },
+        {
+          "index": 1,
+          "text": "照明を感じさせない自然主義や、意図的な模様に見せたくない無作為な葉の影には向きません。不規則な木漏れ日ならDappled Lightです。"
+        },
+        {
+          "index": 2,
+          "text": "模様を読めるようにするには十分に硬い光源が必要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小さく硬い光をブラインド、切り抜いたクッキー、照明器具の金属製Goboなどに通します。模様と被写体の距離が影の鋭さに影響します。"
+        },
+        {
+          "index": 1,
+          "text": "主光の方向はランプの位置によって決まり、多くは高く斜めです。白い月光風の光や硬いタングステン光などを使います。"
+        },
+        {
+          "index": 2,
+          "text": "漏れ光を遮り模様が薄れないようにします。プロンプト例：[Subject]にGoboの模様、ブラインド、格子、枝が顔と壁に図形的な影を落とす。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "嘘をつく人物にブラインド、囚人に格子など、部屋の形を人物に刻みたいときに使います。すべての接写の標準的な質感にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dappled Lightは不規則で自然な光です。Hard LightはGoboの鋭い模様に必要な光の質です。"
+        },
+        {
+          "index": 1,
+          "text": "ブラインドを通るWindow Lightは光源に理由のあるGoboです。Split Lightingは模様のない顔の半分の分割です。"
+        },
+        {
+          "index": 2,
+          "text": "Film Noirはこの手法をよく使うジャンルの表現です。"
+        },
+        {
+          "index": 3,
+          "text": "Hard Light\n荒々しさ、正午の太陽、尋問を表します。"
+        },
+        {
+          "index": 4,
+          "text": "Dappled Light\n自然やブラインドによる光の模様を示します。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 1,
+          "alt": "Dappled Light"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『暗殺の森』は建築の格子と図形的な影を顔や壁に投影します。古典的なフィルム・ノワールはブラインドや格子を檻のように使います。"
+        },
+        {
+          "index": 1,
+          "text": "偶然の木漏れ日ではなく、配置された模様が重要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは不規則な葉の影や、模様を消す柔らかい光です。ぼけた斑点、または模様が全くないことが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "光源を硬くし、実際のスラットや切り抜いた板を光の経路に置きます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるGobo Lightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "光の経路に模様や物体を置き、人物やセットに図形的な影を落とす照明です。ブラインドや格子が代表例です。"
+        },
+        {
+          "index": 2,
+          "text": "Gobo LightingとDappled Lightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Goboは切り抜いた板、ブラインド、格子など設計された遮蔽物です。Dappled Lightは通常、葉や水による不規則な光です。"
+        },
+        {
+          "index": 4,
+          "text": "Gobo Lightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "ブラインド、格子、通気口など建築の影を顔に刻みたいときです。演出を感じさせない自然主義には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でGobo Lightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "硬い光の中にブラインド、格子、切り抜いた板を置き、顔と壁に図形的な影を作ると指定します。模様が鋭くなるだけの硬さを保ちます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Gobo Lightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 2,
+      "alt": "Dappled Light"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Gobo Lighting"
+    }
+  ]
+}

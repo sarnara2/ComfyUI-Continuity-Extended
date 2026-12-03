@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/collage",
+  "sourceHtmlSha256": "e770ab0f81c38945b1b6b6cd0b2f1cb5891f70324ccd8613a6379903abd9ad38",
+  "description": "Collage 将撕裂、剪裁或混合的不同图像与材料组合在同一平面，保留可见接缝；它是图形构造，而非平滑光学混合。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一张照片的头、另一张的建筑、报纸和手绘天空，让人看得见剪刀痕迹。"
+        },
+        {
+          "index": 1,
+          "text": "不同颗粒、不同反差，也许可见胶带；一张图不够，因此画面被组装。"
+        },
+        {
+          "index": 2,
+          "text": "适合片头、讽刺、剪贴簿记忆或拒绝摄影统一性的图形序列；两张照片应融合为密度时用 Double Exposure，真人与动画无撕边地共享拍摄空间也不必用拼贴。"
+        },
+        {
+          "index": 3,
+          "text": "Mixed Media 可以两者皆有；Collage 坚持可见剪裁。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "拍摄或收集素材，再剪裁。"
+        },
+        {
+          "index": 1,
+          "text": "保留边框、撕裂纤维、套印偏移和不同颗粒结构；用硬边或撕裂遮罩合成，而非滤色混合。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：torn layers, mixed stocks, cut paper and live action sharing one plane, visible joins, not a smooth double exposure."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "例如真人面孔、城市片段和报纸组成肖像，接缝可见；不要把相同元素叠化为幽灵影像后称作拼贴。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Exposure 是没有剪刀痕迹的光学或加法叠层；Mixed Media 是动画加真人、印刷加素材等更大的类别。"
+        },
+        {
+          "index": 1,
+          "text": "Collage 是该类别中的剪贴语言；Split Screen 以设计边界同时显示画面，通常为动态影像。"
+        },
+        {
+          "index": 2,
+          "text": "Collage 可以不共享时间基准。"
+        },
+        {
+          "index": 3,
+          "text": "Mixed Media\n没有单一媒介拥有真相。"
+        },
+        {
+          "index": 4,
+          "text": "Double Exposure\n两个时间或两个自我占据同一帧。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n让光强烈地侵入画面。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Mixed Media"
+        },
+        {
+          "index": 2,
+          "alt": "Double Exposure"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Terry Gilliam 在 Monty Python 中使用动态剪纸拼贴；《厄运》片头将文件和图像堆叠为图形平面。"
+        },
+        {
+          "index": 1,
+          "text": "Bruce Conner 的 A Movie 是以现成影像拼贴构成的电影；借鉴剪裁手法，不克隆外观。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Double Exposure 或干净分屏：半透明混合、各片颗粒完全相同，或只有硬边界而没有纸张和撕裂。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：不同素材、撕裂或剪裁边框、图形堆叠。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Collage 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将不同图像和材料的剪裁或撕裂片段组装成画面，并有意保留接缝；这是构造而非无缝合成。"
+        },
+        {
+          "index": 2,
+          "text": "Collage 与 Double Exposure 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Double Exposure 将记录按密度混合；Collage 保留剪刀、纸张和不同素材边缘，一个是光学堆叠，另一个是剪贴。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Collage？"
+        },
+        {
+          "index": 5,
+          "text": "一张照片不够且应看见素材来源时使用；幽灵记忆叠层或无缝双胞胎镜头不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Collage 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "要求撕裂层、不同胶片或纸材、真人与剪裁片段及可见接缝，禁止平滑双重曝光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Collage 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Mixed Media"
+    },
+    {
+      "index": 3,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 4,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 6,
+      "alt": "Collage"
+    }
+  ]
+}

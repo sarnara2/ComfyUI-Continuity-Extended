@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/mixed-media",
+  "sourceHtmlSha256": "927b819a2dc54ab297abca065e0998568d124e87bb4d9067681dec9e399f7fe2",
+  "description": "実写、文字、イラスト、素材映像など異なる媒体を一つの画面に組み合わせます。単一の写真に融合させず、媒体の違いを見せます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔は写真、壁は絵です。"
+        },
+        {
+          "index": 1,
+          "text": "見出しがガラスに置かれます。文書、放送、絵が積み重なる物語で、滑らかに一つにすると意味が失われる場合に使います。"
+        },
+        {
+          "index": 2,
+          "text": "一台のカメラで撮ったように見せる合成には不向きです。一枚の写真だけを裂いて重ねるならCollageに近くなります。"
+        },
+        {
+          "index": 3,
+          "text": "文字だけを物として加えるならTypographyに近くなります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実写の素材を撮影または生成し、イラスト、文字、素材映像を、裂けた縁や切り抜きなどを見せる別の層として加えます。"
+        },
+        {
+          "index": 1,
+          "text": "媒体ごとに照明を合わせる必要はありません。違いが別の出所を示します。"
+        },
+        {
+          "index": 2,
+          "text": "一人の被写体を読めるように保ち、実写、文字、絵、素材が一つの画面で衝突するよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ニュース、記憶、身体が一つの媒体に収まらない場面に。一つの写真の統一感が必要な場面のステッカーとして使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Collageは静止画像や質感を重ねます。Mixed Mediaは異なる撮影・制作方法を同じ画面に衝突させます。"
+        },
+        {
+          "index": 1,
+          "text": "Typographyは言葉を物として置きます。Mixed Mediaにも文字は含められますが、複数の素材の一つです。"
+        },
+        {
+          "index": 2,
+          "text": "Collage\n複数の画像を重ねる。"
+        },
+        {
+          "index": 3,
+          "text": "Typography\n言葉を場面の中に置く。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Collage"
+        },
+        {
+          "index": 1,
+          "alt": "Typography"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Natural Born Killersは放送、映画、図形を衝突させます。Everything Everywhere All at Onceはイラスト、素材、実写を同じ画面に置きます。"
+        },
+        {
+          "index": 1,
+          "text": "画面の複製ではなく文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実写の静止画に文字を載せただけ、または一枚の写真だけのCollageとは異なります。一種類の質感、粒子、照明だけなら不足です。"
+        },
+        {
+          "index": 1,
+          "text": "少なくとも二つの制作方法、見える縁、読み取れる被写体を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMixed Mediaとは？"
+        },
+        {
+          "index": 1,
+          "text": "実写、文字、イラスト、素材映像など複数の媒体を一つの画面に組み合わせる表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Collageとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Collageは画像や質感の層、Mixed Mediaは写真、絵、文字など異なる制作方法の衝突を重視します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "文書、放送、身体を一つの写真に収められない場合に。一台のカメラの統一感が必要な場合は避けます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Mixed media around [Subject], live action, type, illustration, and stock colliding in one plane. 媒体を指定し縁を残し、同じ色調に溶かしません。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ミクストメディアの時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Collage"
+    },
+    {
+      "index": 4,
+      "alt": "Typography"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Mixed Media"
+    }
+  ]
+}

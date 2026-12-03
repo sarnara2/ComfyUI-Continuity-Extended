@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/asymmetry",
+  "sourceHtmlSha256": "b5c21caf1bd22b4c84b187afeabffec94e705bcefb8d8ba8d5fa4cc80ea42e09",
+  "description": "Asymmetry 将主要视觉重量偏离中心，并以颜色、光、小面孔、暗空白或远门等不同重量回应；剩余空间成为配重而非镜像。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "空间归属不稳定：走廊中的女性只占一小条，红壁纸和灯占据其余。"
+        },
+        {
+          "index": 1,
+          "text": "司机占夜景三分之一，霓虹和道路占其余；重点是配重，而非站位失误后的空白。"
+        },
+        {
+          "index": 2,
+          "text": "秩序仪式需要左右呼应时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "人物应像祭坛被展示时不要藏在侧翼；不对称并不自动等于三分法。"
+        },
+        {
+          "index": 4,
+          "text": "三分法只是偏移的一种；角落人物可由亮点平衡，关键是视觉重量。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "将主体置于中心线外，寻找灯、第二人物、色块或窗作为配重。"
+        },
+        {
+          "index": 1,
+          "text": "先不用网格在监视器检查；画面倾倒时加重量或裁切。"
+        },
+        {
+          "index": 2,
+          "text": "32mm 至 40mm 轻广角可让空余空间仍是实际地点。提示词：Asymmetrical balance with [Subject] offset, counterweights of color or mass, tension instead of mirror."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "欲望、阶层、孤独或房间关系不公平的对话适用；无动机的杂乱不是平衡。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rule of Thirds 是具体偏移网格；Asymmetry 是更大范围。"
+        },
+        {
+          "index": 1,
+          "text": "Visual Weight 是不等画面保持平衡的货币；Symmetry 是相反主张。"
+        },
+        {
+          "index": 2,
+          "text": "Short Siding 以拒绝视线空间制造陷阱；Negative Space 可让空白本身成为另一重量。"
+        },
+        {
+          "index": 3,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        },
+        {
+          "index": 4,
+          "text": "Visual Weight\n视线应落在故事所在处。"
+        },
+        {
+          "index": 5,
+          "text": "Golden Ratio\n比三分法更隐秘的秩序。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rule of Thirds"
+        },
+        {
+          "index": 1,
+          "alt": "Visual Weight"
+        },
+        {
+          "index": 2,
+          "alt": "Golden Ratio"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《花样年华》让壁纸、灯和雨与走廊中的身体同样重要；《亡命驾驶》让夜、钢铁和霓虹压过静止司机。"
+        },
+        {
+          "index": 1,
+          "text": "画面稳定是因为偏移得到了回应；借用语法而非情绪板。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是失败的居中镜头：人物没站准，另一边没有回应。"
+        },
+        {
+          "index": 1,
+          "text": "增加真正配重、移动到三分交点，或重新居中并明确使用 Symmetry。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Asymmetry 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "不镜像的构图：主体偏轴，由光、颜色、小人物或空白等不同重量回应，通过张力保持平衡。"
+        },
+        {
+          "index": 2,
+          "text": "Asymmetry 与 Rule of Thirds 的区别"
+        },
+        {
+          "index": 3,
+          "text": "三分法是特定偏移配方；不对称还包括角落身体由亮点或空白平衡等其他结构。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Asymmetry？"
+        },
+        {
+          "index": 5,
+          "text": "欲望、阶层和孤独使空间关系不公平时；没有配重的剩余杂乱不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Asymmetry 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Asymmetrical balance with [Subject] offset, counterweights of color or mass, tension instead of mirror. 指定偏移方向和回应物件。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Asymmetry 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 2,
+      "alt": "Visual Weight"
+    },
+    {
+      "index": 3,
+      "alt": "Golden Ratio"
+    },
+    {
+      "index": 4,
+      "alt": "Asymmetry"
+    }
+  ]
+}

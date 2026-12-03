@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/tilt",
+  "sourceHtmlSha256": "771276b5f1d8832f4b79b5a987c5574b72fa9373c60d8041f98d3fb5b0a42e7f",
+  "description": "틸트는 고정된 삼각대에서 수평축을 중심으로 카메라를 위아래로 회전한다. 지지대를 들어 올리지 않고 각도 변화로 높이를 드러내거나 감춘다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "이동 없이 높이를 드러낸다. 신발에서 얼굴로, 건물 문에서 지붕으로, 공룡 발목에서 머리로 이어지는 정보가 하나의 수직선에 쌓인다."
+        },
+        {
+          "index": 1,
+          "text": "카메라 위치는 고정된다. 지지대가 올라가며 생기는 시차가 필요하다면 크레인이나 지브를 사용한다."
+        },
+        {
+          "index": 2,
+          "text": "올라가면서 전경이 옆으로 지나가야 한다면 붐 이동을, 단순히 위를 보려면 틸트를 쓴다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "삼각대와 플루이드 헤드로 수평축을 중심으로 회전한다. 시작과 끝 구도를 정하고 의도적인 개그가 아니라면 천장 너머로 지나치게 회전하지 않는다."
+        },
+        {
+          "index": 1,
+          "text": "광각 렌즈는 수직 방향의 늘어남을 강조하고 긴 초점 거리는 차분하게 보인다. 고정된 위치에서 수평축 회전으로 [Subject]를 위나 아래로 훑는다고 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "한 위치에서 동상, 탑 또는 사람의 발부터 얼굴까지 높이를 드러낼 때 사용한다. 가짜 크레인 상승을 만드는 데는 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tilt Up과 Tilt Down은 방향을 나타낸다. Crane Up은 카메라를 실제로 들어 올려 지붕과 거리의 시차가 변한다."
+        },
+        {
+          "index": 1,
+          "text": "Pedestal Up은 기울이지 않고 지지대를 수직으로 올린다. Pan은 수평 방향의 회전이다."
+        },
+        {
+          "index": 2,
+          "text": "Tilt Up\n높이, 경외감 또는 마지막에 얼굴을 드러낸다."
+        },
+        {
+          "index": 3,
+          "text": "Tilt Down\n위의 규모를 보여 준 뒤 인물이나 물체에 시선을 둔다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tilt Up"
+        },
+        {
+          "index": 2,
+          "alt": "Tilt Down"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Jurassic Park는 고정된 위치에서 인물과 문을 위로 훑으며 규모를 쌓는다. Citizen Kane은 수직 회전과 층진 구도를 통해 높이를 권력으로 표현한다."
+        },
+        {
+          "index": 1,
+          "text": "이동이 아닌 회전이라는 표현 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "크레인 상승으로 잘못 표현될 수 있다. 전경이 옆으로 이동하거나 지지대가 올라가고 인물이 지도처럼 작아지는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "위치를 고정하고 위아래 회전만 하여 각도로 높이를 드러낸다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Tilt란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "고정된 위치에서 카메라를 위아래로 회전해 높이를 드러내는 기법입니다. 삼각대는 이동하지 않습니다."
+        },
+        {
+          "index": 2,
+          "text": "Tilt와 Crane Up의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Tilt는 각도만 바꿉니다. Crane Up은 카메라가 실제로 이동해 시차와 공간 배치가 바뀔 수 있습니다."
+        },
+        {
+          "index": 4,
+          "text": "Tilt는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "이동 없이 높이를 보여 줄 때 사용합니다. 카메라가 도시 위로 올라가며 물러나야 할 때는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Tilt를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "고정된 삼각대와 수직 회전을 지정하세요. 예: Tilt on [Subject], camera rotating on its horizontal axis, climbing or descending the world from a fixed point."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Tilt 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Tilt Up"
+    },
+    {
+      "index": 5,
+      "alt": "Tilt Down"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Tilt"
+    }
+  ]
+}

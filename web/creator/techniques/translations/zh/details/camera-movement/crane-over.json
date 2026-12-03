@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/crane-over",
+  "sourceHtmlSha256": "8a5a7394ab75cee9d12b828ca1af6439b48ffa610ff35351825a674c205abf31",
+  "description": "Crane Over 使用摇臂上升并向前越过场景，同时改变角度直到俯视，地面逐渐成为地图。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "不切镜地把场景变成图示：摇臂升起并俯视，身体、桌子和街道变为平面布局。"
+        },
+        {
+          "index": 1,
+          "text": "观众经历视角地位变化，不是静态俯拍；已需要固定顶视或普通前望城市的 Crane Up 时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "从未达到向下角度就只是 Crane Up。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "摇臂上升并向前弧行，越过主体时遥控云台向下俯仰，结束于近乎垂直或陡峭高角度。"
+        },
+        {
+          "index": 1,
+          "text": "注意臂影遮住主体及转向新窗口时的主光变化。提示词：crane over, arm rising and arcing forward until the camera looks nearly straight down."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合不切镜地让场景变成地图，例如晚餐争论后餐桌变成棋盘；终点仍是正前方远景时不必使用。"
+        },
+        {
+          "index": 1,
+          "text": "终点保持前望远景时不要称为 Crane Over。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crane Up 通常升高时前望并略后退；Overhead Top-Down 可是没有运动的固定俯拍。"
+        },
+        {
+          "index": 1,
+          "text": "Jib Shot 可在桌上执行小幅类似弧线；Crane Over 持续上升进入向下视角。"
+        },
+        {
+          "index": 2,
+          "text": "Overhead Top-Down\n桌面、犯罪现场或舞蹈队形。"
+        },
+        {
+          "index": 3,
+          "text": "Crane Up\n结束场景或揭示城市。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Overhead Top-Down"
+        },
+        {
+          "index": 2,
+          "alt": "Crane Up"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《铁面无私》以车站楼梯上方摇臂将动作变成台阶与人物的图示；《鸟人》穿越剧场，让平面布局与面孔共处一路径。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴弧行至俯视的语法，不必复制服装。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是从未向下看的 Crane Up，或切到固定俯拍：终点仍是前方天际线，或角度突然跳变。"
+        },
+        {
+          "index": 1,
+          "text": "使用一条摇臂路径，以陡峭俯视结束，主体仍可作为地图辨认。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Crane Over 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "摇臂上升并弧行至俯视，在一条路径中同时改变高度与角度。"
+        },
+        {
+          "index": 2,
+          "text": "Crane Over 与 Crane Up 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Crane Up 通常略后退并前望；Crane Over 继续至向下观看，地面成为画面。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Crane Over？"
+        },
+        {
+          "index": 5,
+          "text": "需要不切镜让调度变成地图时；只需天际线或静态俯拍不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Crane Over 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明 crane up and over [Subject], finishing nearly straight down，一次连续摇臂运动，禁止切至俯拍。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Crane Over 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Overhead Top-Down"
+    },
+    {
+      "index": 5,
+      "alt": "Crane Up"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Crane Over"
+    }
+  ]
+}

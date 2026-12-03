@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/hair-light",
+  "sourceHtmlSha256": "11b440944b622808b4f988517247168049823c7de7662e4d70c74948bd1fcd22",
+  "description": "Hair Light 是主体后上方的小光源，仅以轮廓光照亮头顶头发，使纹理与背景分离；面孔仍由主光照亮或处于较冷阴影。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "黑发、黑衣、黑布景：没有发光，头部会变成黑洞。它是分离工具，不是美颜洗光。"
+        },
+        {
+          "index": 1,
+          "text": "影棚肖像和经典特写用它让发髻、波浪或湿头皮有高光边缘；重点是帽檐、希望秃头保持哑光，或需要背光包裹肩膀时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "灯降到脸颊高度就成为 Kicker。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小灯放在后上方、略偏主光对侧，使用束光筒或遮光板，使其只照头发和可能的肩顶；通常比主光硬，让发丝闪亮。"
+        },
+        {
+          "index": 1,
+          "text": "颜色常略暖于面孔或匹配主光，避免照进眼睛。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：A small lamp behind and above [Subject], lighting only the top of the hair as a rim. The face stays in cooler shadow."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "深色头发会融入暗墙时使用，如黑色室内的深发人物；不要作为扫过额头和鼻子的天花板洗光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Backlight 可包含头发，也可照肩膀和光幕；Rim Light 沿整个轮廓。"
+        },
+        {
+          "index": 1,
+          "text": "Kicker 轻触下颌而非头顶；Three-Point Lighting 常用发光作为背光点。"
+        },
+        {
+          "index": 2,
+          "text": "Glam 可包含头发亮边，但它是更广泛的正面美颜组合。"
+        },
+        {
+          "index": 3,
+          "text": "Backlight\n让暗人物与暗背景分离。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n可学习的肖像基础，再根据需要打破规则。"
+        },
+        {
+          "index": 5,
+          "text": "Key Light\n决定世界的光从哪里来，其他随之而定。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Backlight"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Key Light"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "影棚肖像和经典特写，包括《绅士爱美人》的金发与深发、以及《迷魂记》中精心构造的头发边缘，都用后上方小灯照发；面孔仍属于主光。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是完整 Backlight 或光环：头部周围出现发光椭圆，或上方光照亮额头。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：用束光限制在头发上，面孔仍由主光照明。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Hair Light 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "主体后上方的小灯，以轮廓光照出头发纹理，让深色头发与暗背景分离而不重新照亮脸。"
+        },
+        {
+          "index": 2,
+          "text": "Hair Light 与 Backlight 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Hair Light 是限制在头顶的背光；Backlight 可包裹整个后缘，包括肩膀与空气。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Hair Light？"
+        },
+        {
+          "index": 5,
+          "text": "黑发或深发将融入布景时使用；帽子、希望保持哑光的秃头或需要完整后方轮廓时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Hair Light 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "小灯放在后上方，仅照头顶，让面孔由主光照亮或保持较冷阴影。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Hair Light 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Backlight"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Key Light"
+    },
+    {
+      "index": 5,
+      "alt": "Hair Light"
+    }
+  ]
+}

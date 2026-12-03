@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/origami",
+  "sourceHtmlSha256": "58b86db76fea613192eaa1133906d3cde0da67ecfd3b173cd5613c423bb340af",
+  "description": "紙の折り目、平面の色、面の構造で人物や都市を折られた彫刻として見せる表現です。折り目のない裂けた紙とは異なります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "神話、タイトル、繊細な脅威に、見える折り目と硬い光、鮮明な縁を使います。人物自体が紙になるか折りの中に立てます。"
+        },
+        {
+          "index": 1,
+          "text": "人物が小道具として鶴を持つだけでは成立せず、泥の戦争や折り目のない裂けた繊維にも不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "折り目を線として使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "目線の35〜50mmを固定し、硬いスタジオ光や太陽を使います。"
+        },
+        {
+          "index": 1,
+          "text": "見える折り目、平面の色、折られた生物や都市、鮮明な縁を指定します。"
+        },
+        {
+          "index": 2,
+          "text": "紙に文字を付けません。プロンプト: Origami world of [Subject], lawful creases, planar color, a person or city becoming a fold."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "神話、タイトル、繊細な折られた脅威に。実際の部屋で鶴を持つだけ、または折り目のない裂けた紙にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Paperは裂けた紙や繊維、Dioramaは縮尺の空間です。"
+        },
+        {
+          "index": 1,
+          "text": "Origamiは折り目と平面の規則です。裂け目だけで面がなければPaperです。"
+        },
+        {
+          "index": 2,
+          "text": "Paper\n世界を紙の繊維にする。"
+        },
+        {
+          "index": 3,
+          "text": "Diorama\n大きな世界を模型にする。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代と運命を示す。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Paper"
+        },
+        {
+          "index": 1,
+          "alt": "Diorama"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Kubo and the Two Stringsは折り紙を生きた物として扱います。紙のストップモーションやタイトルも折り目を線として使います。"
+        },
+        {
+          "index": 1,
+          "text": "手芸の写真を複製せず折りの文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "鶴を持つ人物や裂けたPaperだけとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "世界自体を折り、規則的な折り目と平面の色を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のOrigamiとは？"
+        },
+        {
+          "index": 1,
+          "text": "紙を折り目と平面のある彫刻として使い、人物や都市を折られた世界にする表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Paperとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Paperは繊維と裂け目、Origamiは折り目と面です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "神話、タイトル、繊細な脅威に。泥の戦争や小道具の鶴だけには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Origami world of [Subject], lawful creases, planar color, a person or city becoming a fold. 硬い光と折り目を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "折り紙の例"
+    },
+    {
+      "index": 1,
+      "alt": "Paper"
+    },
+    {
+      "index": 2,
+      "alt": "Diorama"
+    },
+    {
+      "index": 4,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 5,
+      "alt": "Origami"
+    }
+  ]
+}

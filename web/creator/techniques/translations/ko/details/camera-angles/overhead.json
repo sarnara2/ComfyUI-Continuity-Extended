@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-angles/overhead",
+  "sourceHtmlSha256": "e7f860c9c911aeea064d3485a75e9ae6ddbe68a7b6d7e6641ae0cc20bf3e1375",
+  "description": "오버헤드 톱다운은 90도로 거의 수직 아래를 바라보아 몸과 공간을 평면적인 도형으로 만든다. 얼굴보다 실루엣, 소품과 탁자나 방의 배치가 이야기를 전한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "범죄 현장, 식탁 배치, 춤 대형 또는 평면도로 그린 마을처럼 사람을 체계의 일부로 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "카메라가 천장에 있어 그림자가 표면 위에 그려진다. 사회적 관계를 담는 얼굴을 없애 평범한 의식을 낯설게 만들 수도 있다."
+        },
+        {
+          "index": 2,
+          "text": "가파른 High Angle에는 여전히 원근이 있는 벽이 보인다. Bird's-Eye View에는 높은 고도와 낙차가 느껴진다."
+        },
+        {
+          "index": 3,
+          "text": "Overhead는 탁자 형태가 평면도처럼 직사각형으로 유지되어야 한다. 눈을 보여 줘야 한다면 다른 시점이 적합하다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "오버헤드 장치, 높은 그리드 또는 가상 카메라를 수직 아래로 향하게 한다. 90도로 기울이고 세트의 긴 축이 반듯하도록 회전 각도를 정한다."
+        },
+        {
+          "index": 1,
+          "text": "머리, 손, 접시, 분필 윤곽처럼 실루엣이 잘 보이게 배치한다. 얼굴이 잘 보이지 않으므로 의상 색과 대비로 인물을 구분한다."
+        },
+        {
+          "index": 2,
+          "text": "90도 오버헤드 톱다운, 플랫레이나 방의 평면도, 그림처럼 보이는 그림자를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "테이블, 범죄 현장 또는 춤 대형을 도식처럼 읽게 할 때 사용한다. 예를 들어 네 쌍의 손이 긴 탁자에서 접시를 옮기고 목재 직사각형이 화면을 채운다."
+        },
+        {
+          "index": 1,
+          "text": "대사하는 얼굴이 중요한 장면에는 사용하지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Bird's-Eye View는 매우 높은 곳에서 가파르게 내려다본다. Overhead는 대개 더 가까운 90도 평면 구도다. High Angle은 비스듬하여 얼굴을 알아볼 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "Crane Over는 이 시점에서 끝날 수 있는 이동이다. 제품 플랫레이는 정물에 가까우며 영화의 오버헤드는 보통 화면 구성 요소로 몸을 포함한다."
+        },
+        {
+          "index": 2,
+          "text": "Bird's-Eye View\n삶을 보드게임이나 의식처럼 보여 준다."
+        },
+        {
+          "index": 3,
+          "text": "Crane Over\n컷 없이 장면을 지도처럼 바꾼다."
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n기본적인 수평 시선이다. 의도가 없으면 위나 아래로 기울이지 않는다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Bird's-Eye View"
+        },
+        {
+          "index": 2,
+          "alt": "Crane Over"
+        },
+        {
+          "index": 4,
+          "alt": "Eye Level"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dogville은 마을을 위에서 내려다본 평면도 같은 배치로 드러낸다. The Grand Budapest Hotel은 책상, 과자와 물건을 그래픽 체계처럼 수직으로 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "Oldboy의 위쪽 복도 구도는 몸을 움직이는 도식처럼 만든다. 배경 무늬보다 평면 시점을 참고한다."
+        },
+        {
+          "index": 2,
+          "text": "Dogville 2003\n위에서 내려다보아 마을의 평면도 같은 배치를 드러낸다."
+        },
+        {
+          "index": 3,
+          "text": "The Grand Budapest Hotel 2014\n물건과 책상을 위에서 수직으로 구성한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dogville 2003"
+        },
+        {
+          "index": 1,
+          "alt": "The Grand Budapest Hotel 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "벽과 얼굴이 보이는 가파른 High Angle로 잘못 표현될 수 있다. 탁자가 사다리꼴이고 인물이 카메라를 바라보며 방에 원근이 남는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "90도 각도, 평면 기하와 명확한 실루엣을 사용한다. 부엌 탁자를 요청했는데 도시 규모의 Bird's-Eye가 나오는 것도 거리의 오류다."
+        },
+        {
+          "index": 2,
+          "text": "탁자, 침대 또는 거리처럼 표면과 거리를 명시한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Overhead Top-Down이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "거의 90도로 수직 아래를 보는 구도입니다. 몸과 방은 평면적인 도식이 되고 얼굴 대신 실루엣과 배치가 중심이 됩니다."
+        },
+        {
+          "index": 2,
+          "text": "Overhead와 Bird's-Eye View의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Overhead는 테이블이나 몸을 수직으로 보는 평면 구도이며 대개 더 가깝습니다. Bird's-Eye는 높은 곳에서 장소 전체를 내려다보며 낙차가 느껴집니다."
+        },
+        {
+          "index": 4,
+          "text": "Overhead Top-Down은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "체계, 증거 또는 동선을 도식처럼 명확히 보여 줄 때 사용합니다. 말하는 얼굴이 중심인 장면에는 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Overhead를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject]를 90도 수직으로 보는 오버헤드, 플랫레이나 방의 평면도, 직사각형인 탁자나 바닥과 그림처럼 보이는 그림자를 지정하고 비스듬한 High Angle은 제외하세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Overhead Top-Down 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Bird's-Eye View"
+    },
+    {
+      "index": 5,
+      "alt": "Crane Over"
+    },
+    {
+      "index": 7,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 8,
+      "alt": "Dogville 2003"
+    },
+    {
+      "index": 9,
+      "alt": "The Grand Budapest Hotel 2014"
+    },
+    {
+      "index": 10,
+      "alt": "Overhead Top-Down"
+    }
+  ]
+}

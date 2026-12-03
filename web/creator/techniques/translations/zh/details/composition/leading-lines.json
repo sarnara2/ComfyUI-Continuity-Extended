@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/leading-lines",
+  "sourceHtmlSha256": "7fde79794575a19c28a088592c5c2f44ed17731d8029b8d736ddb89b20652162",
+  "description": "Leading Lines 是边缘、铁轨、道路、走廊、阴影或姿态形成的方向线，引导视线朝向主体或穿过画面；它们是构图中的向量，不是居中面孔周围的装饰。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "走廊、铁轨或地毯人字纹指向人物时，人物拥有终点、建筑拥有路径；线条越过人物时，人物成为入口，远方拥有其余空间。"
+        },
+        {
+          "index": 1,
+          "text": "地点没有真实方向线时不适合；在平淡房间中凭空画暗示箭头属于图形化虚构。"
+        },
+        {
+          "index": 2,
+          "text": "只需要一张脸的特写不需要铁路；线可以是一点、两点甚至曲线。"
+        },
+        {
+          "index": 3,
+          "text": "任务始终是决定视线落在面孔、门还是消失的远方。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "寻找真实布景边缘，如踢脚线、铁轨、道路或硬光阴影；移动摄影机，让这些边缘汇聚到目标。"
+        },
+        {
+          "index": 1,
+          "text": "24 至 35 毫米较广镜头增强汇聚；长焦将线条压成层叠，是压缩而非指向。"
+        },
+        {
+          "index": 2,
+          "text": "除非斜线本身需要倾斜，否则地平线保持水平。提示词：Leading lines driving the eye to [Subject], rails, corridors, roads, or shadows converging on the figure."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合能真实指向目标的车站、酒店走廊、公路、战壕或教堂中殿；布景没有实际方向时不要凭空添加汇聚家具。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vanishing Point 是平行线看似相遇之处；Leading Lines 不一定在画面内相遇。"
+        },
+        {
+          "index": 1,
+          "text": "One-Point Perspective 是具有一个主要消失点的完整轴线构造；Leading Lines 可以只是一根穿过杂乱房间的栏杆。"
+        },
+        {
+          "index": 2,
+          "text": "Diagonal Composition 即使不汇聚也有斜向能量；Architexture 用材质填满画面，使指向退居其次。"
+        },
+        {
+          "index": 3,
+          "text": "Vanishing Point\n前方还有很长的路。"
+        },
+        {
+          "index": 4,
+          "text": "One-Point Perspective\n命运有一个消失点。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n动态平衡的基准，可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Vanishing Point"
+        },
+        {
+          "index": 1,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《闪灵》让地毯、走廊和三轮车路径指向等待之物；《猎鹿人》用钢铁、道路和工业边缘将注意力推过工作空间。"
+        },
+        {
+          "index": 1,
+          "text": "线条是空间本身，不是贴纸；借鉴语言，不克隆迷宫。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是居中肖像加随机建筑：面孔居中，墙却没有指向它。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：移动摄影机直到真实边缘指向主体，或放弃此概念改拍干净肖像。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Leading Lines 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "画面中的真实边缘，如铁轨、道路、走廊、阴影或姿态，引导视线朝向目标或穿过画面；终点可选择面孔、门或空旷远方。"
+        },
+        {
+          "index": 2,
+          "text": "Leading Lines 与 One-Point Perspective 的区别"
+        },
+        {
+          "index": 3,
+          "text": "One-Point Perspective 将摄影机对正平面，通常有一个轴线上的消失点；Leading Lines 是任何具有指向性的线，杂乱街道中的斜栏杆也可引导视线。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Leading Lines？"
+        },
+        {
+          "index": 5,
+          "text": "布景能真实指向目标时，如走廊、铁轨、公路或教堂；只需要面孔的特写或没有真实边缘的房间不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Leading Lines 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定线条和目标。例如：Leading lines driving the eye to [Subject], rails, corridors, roads, or shadows converging on the figure. 指定材质；线条要越过人物时明确写出。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Leading Lines 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Vanishing Point"
+    },
+    {
+      "index": 2,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Leading Lines"
+    }
+  ]
+}

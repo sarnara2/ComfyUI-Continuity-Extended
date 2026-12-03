@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-angles/dutch-angle",
+  "sourceHtmlSha256": "4880ef67d5a0877a1b6b9dbe54167dc311d7357d3e5ead47baabc03c1168419c",
+  "description": "Dutch Angleはレンズ軸の周りにカメラを傾け、垂直線と地平線を斜めにします。通常は静止した傾きで、重力の下方向が画面下と一致せず世界が軸から外れて見えます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "上下の首振りは見上げや見下ろし。ロールは床の水平を壊します。"
+        },
+        {
+          "index": 1,
+          "text": "Dutch Angleは高さによる力関係ではなく重力の選択です。病んだ都市、不公平な戦い、立てない精神など、世界の道徳や心がすでに傾いている場面に使います。"
+        },
+        {
+          "index": 2,
+          "text": "前後の水平なショットが傾きに意味を与えます。すべてが傾けば差が消えます。"
+        },
+        {
+          "index": 3,
+          "text": "Low Angleではありません。水平を保って見上げるのは別の軸です。"
+        },
+        {
+          "index": 4,
+          "text": "Dutch Rollでもありません。Dutch Rollはショット中に回転し、静止したDutch Angleは固定された判断です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズ軸の周りにカメラを回します。分かりやすい傾きは約15〜30度。45度を超えると単なるミスに見えることがあります。"
+        },
+        {
+          "index": 1,
+          "text": "階段の手すり、街路、傾く身体などの対角線を意図的に構成し、セット自体は変形させません。"
+        },
+        {
+          "index": 2,
+          "text": "感覚は歪んだ壁ではなく視点から生みます。対比のため反対側のショットを水平にするか決めます。"
+        },
+        {
+          "index": 3,
+          "text": "例: Dutch angle, camera rolled 20 to 30 degrees, diagonal horizon."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界が軸から外れた場面に。例えば階段の対決で手すりを対角線にし、両足は実際の段に着いたままにします。"
+        },
+        {
+          "index": 1,
+          "text": "すべての悪役や夜道の装飾としては使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "水平なEye Levelは対照条件。Inclineは数度の緩やかな傾きです。"
+        },
+        {
+          "index": 1,
+          "text": "Dutch RollとCamera Rollはこの軸上の動き。Low Angleは見上げ、High Angleは見下ろしです。"
+        },
+        {
+          "index": 2,
+          "text": "ロールを加えない限りDutch Angleではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Roll\n静止した傾きではなく時間とともに生じる不安。"
+        },
+        {
+          "index": 4,
+          "text": "Eye Level\n基本となる誠実な視点。"
+        },
+        {
+          "index": 5,
+          "text": "High Angle\n弱さ、監視、部屋の地図。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Roll"
+        },
+        {
+          "index": 2,
+          "alt": "Eye Level"
+        },
+        {
+          "index": 3,
+          "alt": "High Angle"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『第三の男』はウィーンの街路や出会いを傾け、戦後の都市が安定しないように見せます。『ドゥ・ザ・ライト・シング』は映画全体ではなく選んだ対決を傾けます。"
+        },
+        {
+          "index": 1,
+          "text": "『ミッション：インポッシブル』はプラハで傾いたショットを使い、後の回転する金庫室はセット自体が動く別の手法です。理由のある静止した傾きを参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "The Third Man 1949\n傾いたウィーンの街路と出会い。"
+        },
+        {
+          "index": 3,
+          "text": "Do the Right Thing 1989\n選んだ対決を傾いた構図で強調します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "見上げるLow Angleや動くDutch Rollへの混同。天井が見えて地平線が水平、または静止した傾きが必要なのにショット中に回転するのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "上下の向きを水平にし、20〜30度ロールして固定。すべてのショットに60度の装飾を使うのも失敗です。"
+        },
+        {
+          "index": 2,
+          "text": "次のショットも傾けば対比がなくなります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDutch Angleとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラをロールして地平線と垂直線を傾け、画面と重力の関係を意図的に壊す通常は静止した構図です。"
+        },
+        {
+          "index": 2,
+          "text": "Dutch AngleとLow Angleの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Low Angleは目線より下から上を向き、Dutch Angleはロールして床を傾けます。併用できますが軸は別です。"
+        },
+        {
+          "index": 4,
+          "text": "Dutch Angleを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "不均衡、攻撃性、様式化された病んだ世界を幾何学で示す場面に。夜や悪役の標準的な雰囲気には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "Dutch angle of [Subject], camera rolled 20 to 30 degrees, diagonal horizon, static cant, walls not warped. と指定。Low Angleや回転中のカメラではないことを伝えます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ダッチアングルの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dutch Roll"
+    },
+    {
+      "index": 5,
+      "alt": "Eye Level"
+    },
+    {
+      "index": 6,
+      "alt": "High Angle"
+    },
+    {
+      "index": 8,
+      "alt": "ダッチアングル"
+    }
+  ]
+}

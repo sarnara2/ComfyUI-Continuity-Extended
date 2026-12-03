@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/german-expressionism",
+  "sourceHtmlSha256": "4cc62ab1e1e4f5e829e4b7f71c9161d0eb604c881305e36eb9c72f00465607f6",
+  "description": "German Expressionism 将布景当作心理：强迫透视走廊、画出的影子和锯齿硬光替代自然建筑，摄影机常固定并略微倾斜。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "心理状态被建造出来：楼梯倾斜。"
+        },
+        {
+          "index": 1,
+          "text": "阴影大于身体，有时甚至是绘制的；脸如面具，因为房间本身就是心理诊断。"
+        },
+        {
+          "index": 2,
+          "text": "真实湿街或时尚室内不适合；Noir 保持可信城市，让硬光制造暴力。"
+        },
+        {
+          "index": 3,
+          "text": "Giallo 扭曲的是颜色而非木工；方正墙面加忧郁调色并非表现主义。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "搭建或绘制不可能建筑：会聚墙面、过大窗户、不遵守地平线的楼梯；无补光硬光让影子形成图形锐边。"
+        },
+        {
+          "index": 1,
+          "text": "默认轻微倾斜摄影机而非只作惊吓；采用正色片式或高反差黑白、35mm 球面镜头、戏剧调度，常固定。"
+        },
+        {
+          "index": 2,
+          "text": "提示绘制阴影、不可能建筑、锯齿光和作为布景的 Caligari 式心理。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "地点必须成为心理状态而非真实地址时使用；不要只给方正当代房间加一个荷兰角。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "German Expressionism 扭曲布景结构；Film Noir 以光扭曲真实街道。"
+        },
+        {
+          "index": 1,
+          "text": "Dutch Angle 只是倾斜地平线；表现主义涉及整套布景。Hard Light 只是光质。"
+        },
+        {
+          "index": 2,
+          "text": "Chiaroscuro 指光比；此处需要弯曲建筑，而不只是反差。"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Angle\n世界偏离轴线，不要仅当装饰。"
+        },
+        {
+          "index": 4,
+          "text": "Hard Light\n粗粝、正午阳光或审讯。"
+        },
+        {
+          "index": 5,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Angle"
+        },
+        {
+          "index": 2,
+          "alt": "Hard Light"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《卡里加里博士的小屋》将画出的阴影与倾斜城镇构成心理。"
+        },
+        {
+          "index": 1,
+          "text": "《大都会》以光束、规模和机器几何构成社会图；《诺斯费拉图》让身体也成为墙上的影子。"
+        },
+        {
+          "index": 2,
+          "text": "学习语言，而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Film Noir 湿巷，或普通房间中单独一个 Dutch Angle；方正建筑只加反差是信号。"
+        },
+        {
+          "index": 1,
+          "text": "倾斜布景或透视，绘制或投射图形阴影，并固定摄影机面对这一几何。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 German Expressionism 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "扭曲布景、绘制或图形阴影、无补光硬光和风格化调度，使地点成为心理图而非真实街道。"
+        },
+        {
+          "index": 2,
+          "text": "German Expressionism 与 Film Noir 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Noir 保留可信城市并用遮片切割；表现主义将城市重建为扭曲心灵。两者均可用硬光，只有后者扭曲楼梯结构。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 German Expressionism？"
+        },
+        {
+          "index": 5,
+          "text": "人物内心状态需要变成可行走建筑时；真实湿街犯罪、彩色时尚恐怖或只倾斜镜头不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 German Expressionism 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：German expressionist treatment of [Subject], painted shadows, impossible architecture, jagged hard light, dutch horizon. 指定不可能的墙或楼梯，不要只给普通房间加反差。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "German Expressionism 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Dutch Angle"
+    },
+    {
+      "index": 3,
+      "alt": "Hard Light"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "German Expressionism"
+    }
+  ]
+}

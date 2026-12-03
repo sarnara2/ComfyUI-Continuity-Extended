@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/super-dolly-in",
+  "sourceHtmlSha256": "7770d98c82145d0b36cc2cabaeb57c289b292578bb7411e09c2b51e104f07e30",
+  "description": "Super Dolly In 是长距离、快速而强烈的实体推进，以剧烈视差吞没房间，让脸突然逼近。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "普通轨道推进不够：灯具、家具和墙剧烈错动，脸突然太近。"
+        },
+        {
+          "index": 1,
+          "text": "适合威胁、执念或走廊化成肖像；Crash Zoom 只靠光学放大，没有行走视差。"
+        },
+        {
+          "index": 2,
+          "text": "与克制的 Dolly In 相比，它强调长度、速度和强烈视差。"
+        },
+        {
+          "index": 3,
+          "text": "路径太短只是普通 Push。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用长轨道或稳定器沿镜头轴线长距离快速前进，常从广角开始，终点为特写。"
+        },
+        {
+          "index": 1,
+          "text": "提示词：Super dolly in on [Subject], a long aggressive travel that eats the room, parallax violent, the face arriving too fast."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合让靠近显得过度强烈的威胁、走廊或突然逼近的脸；温柔念头不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly In 同轴但速度克制；Crash Zoom In 在固定机位快速改变焦距。"
+        },
+        {
+          "index": 1,
+          "text": "Super Dolly In 以长距离高速实体移动，让房间消失。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly In\n摄影机行走改变空间。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n强调击打、顿悟或笑点。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间而增加压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly In"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《闪灵》的酒店长距离靠近吞没人物周围空间；《老男孩》的走廊推进体现长距离强烈运动进入打斗与面孔。"
+        },
+        {
+          "index": 1,
+          "text": "借鉴吞没空间的语法，不必复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是快速变焦或短推进：房间没有长距离错动，或整幅画面仅同时放大。"
+        },
+        {
+          "index": 1,
+          "text": "使用长实体路径、强烈视差和过快抵达的脸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Super Dolly In 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "长距离快速实体靠近，以剧烈视差吞没房间，直到脸突然贴近。"
+        },
+        {
+          "index": 2,
+          "text": "Super Dolly In 与 Dolly In 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Dolly In 是受控靠近；Super Dolly In 在同一轴线上增加长度与速度，使空间收拢到特写。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Super Dolly In？"
+        },
+        {
+          "index": 5,
+          "text": "普通靠近不足以表现威胁、走廊或执念时；温柔念头不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Super Dolly In 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定长距离快速移动和强烈视差。例如：Super dolly in on [Subject], a long aggressive travel that eats the room, the face arriving too fast."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Super Dolly In 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly In"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Super Dolly In"
+    }
+  ]
+}

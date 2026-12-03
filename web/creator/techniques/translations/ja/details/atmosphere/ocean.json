@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/ocean",
+  "sourceHtmlSha256": "52e5e51ed23ef3ced0b764412ca1b1c40b6db007141c09b1d5ebc0d0207dd18b",
+  "description": "うねり、水平線、海霧、潮の光を持つ海を、人物に対するもう一人の役者として描きます。カメラは空中、船上、岩上にあり、水面下には入りません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "防波堤、船、身体は小さく、水平線は命に関わる境界になります。"
+        },
+        {
+          "index": 1,
+          "text": "うねりには周期があり、逆光の飛沫が天候を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "海はもう一人の役者です。追放、労働、畏怖、船上の戦争に使います。"
+        },
+        {
+          "index": 3,
+          "text": "水面下はUnderwaterです。静かな湖を人物の背景に使う構図とも異なります。"
+        },
+        {
+          "index": 4,
+          "text": "うねりと尺度がなければ海に見えません。浴槽、プール、波のない港は別の役割です。"
+        },
+        {
+          "index": 5,
+          "text": "うねりを指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "大きさを伝える画角で、周期のあるうねり、白波、長い波を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "飛沫を逆光で照らし、遠い海をAtmospheric Hazeで薄くします。"
+        },
+        {
+          "index": 2,
+          "text": "船べりの顔が主題でなければ人物や船を小さく置きます。レンズに実際の水がつくことはありますが、不自然に滑らかな海は避けます。"
+        },
+        {
+          "index": 3,
+          "text": "プロンプト: ocean world of [Subject], swell, horizon, salt light, a person against water that does not care."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "横断、灯台の岩、砲火の中の防波堤、潜水前の水面など、海が作用する場面に。鏡のような背景のファッション撮影には使いません。"
+        },
+        {
+          "index": 1,
+          "text": "カメラが水中に入ったら技法を切り替えます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Underwaterはレンズが水中に入ります。Atmospheric Hazeは水面上の大気遠近という補助要素です。"
+        },
+        {
+          "index": 1,
+          "text": "Rainは水面を打ちますが、うねりではありません。Oceanは水面の重力、水平線、尺度を示します。"
+        },
+        {
+          "index": 2,
+          "text": "濡れた街は海ではありません。"
+        },
+        {
+          "index": 3,
+          "text": "Underwater\n空気を離れる。"
+        },
+        {
+          "index": 4,
+          "text": "Atmospheric Haze\n数キロの距離を見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Underwater"
+        },
+        {
+          "index": 2,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 3,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Big Blueは水面を仕事場であり誘惑として描きます。The Lighthouseは人物を冷たい海と岩に対置します。"
+        },
+        {
+          "index": 1,
+          "text": "Dunkirkは防波堤、船体、うねりを敵対的な構造にします。ありきたりの海景ではなく重さと天候を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "静かな既成の海景や、乾いた浜に水中の光模様を加えることとは異なります。うねりがなく、人物が大きくポーズをとり、飛沫がないのが兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "人物を小さくし、波に周期を与え、飛沫を逆光で照らし、水平線を自然に保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のOceanとは？"
+        },
+        {
+          "index": 1,
+          "text": "人物や船をうねりと水平線、潮の光、飛沫に対置する表現です。海は背景ではなく役割を持ちます。"
+        },
+        {
+          "index": 2,
+          "text": "Underwaterとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Oceanは空、うねり、水平線のある水面上です。Underwaterはカメラが水中に入り、空の水平線がなくなります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "海が身体、船、岩に作用する場面に。静かな湖やプールで代用せず、水中に入ったら表現を切り替えます。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "うねり、水平線、尺度を指定します。例: ocean world of [Subject], swell, horizon, salt light, a person against water that does not care. 波の周期と飛沫の逆光を加えます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "海の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Underwater"
+    },
+    {
+      "index": 5,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 6,
+      "alt": "Rain"
+    },
+    {
+      "index": 7,
+      "alt": "Ocean"
+    }
+  ]
+}

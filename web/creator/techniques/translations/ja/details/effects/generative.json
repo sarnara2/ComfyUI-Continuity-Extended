@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/generative",
+  "sourceHtmlSha256": "5410c298b6b2c44edaa217ccc0f90485ca83bd51a16547f03ebeb69c7af68c32",
+  "description": "規則、粒子、反復によって形が成長し画像が作られる過程を見せる表現です。完成した写真だけでなく生成の仕組みを見せます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "身体、都市、雲は配置されるのでなく成長します。"
+        },
+        {
+          "index": 1,
+          "text": "細胞、粒、要素が反復して人物になります。何が描かれるかだけでなく、どう生まれるかが主題の場合に使います。"
+        },
+        {
+          "index": 2,
+          "text": "コーデックの破綻や人物が獣になる変化とは異なります。動きベクトルの破綻はDatamoshです。"
+        },
+        {
+          "index": 3,
+          "text": "身体が別の身体へ変わる場合はTransformationです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "形成する物質を照らせるものとして扱い、粒子、反復、成長する幾何学などの規則、粒の尺度、光の硬さを指定します。"
+        },
+        {
+          "index": 1,
+          "text": "カメラを固定し成長を動きにできます。仕組みが向かう対象を認識できるようにします。"
+        },
+        {
+          "index": 2,
+          "text": "規則、粒子、反復で形が成長する被写体を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界や顔がまだ組み上がっている瞬間に使います。規則が不要な完成した肖像への単なるスタイルにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Datamoshは圧縮の故障で、Generativeは規則による成長です。"
+        },
+        {
+          "index": 1,
+          "text": "Transformationは身体や部屋の変化、Generativeは画像を作る仕組みを見せます。"
+        },
+        {
+          "index": 2,
+          "text": "Datamosh\n映像ファイルを意図的に壊す。"
+        },
+        {
+          "index": 3,
+          "text": "Transformation\n変化そのものが場面になる。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Datamosh"
+        },
+        {
+          "index": 2,
+          "alt": "Transformation"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Koyaanisqatsiに近い過程を扱う映画は、仕組みと時間で画像を成長させます。音楽映像でも反復自体を出来事にします。"
+        },
+        {
+          "index": 1,
+          "text": "画面の複製ではなく過程の文法を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Datamoshや無規則な溶解とは異なります。ブロック状の圧縮破綻や、規則なく溶ける顔は違います。"
+        },
+        {
+          "index": 1,
+          "text": "反復の規則、数えられる粒、形成される対象を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のGenerativeとは？"
+        },
+        {
+          "index": 1,
+          "text": "規則、粒子、反復による形成過程を見せ、画像を作る仕組みを可視化する表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Datamoshとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Datamoshはファイルを壊し、Generativeは規則と反復で画像を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "都市が組み上がる、粒子から身体が育つなど規則による形成が主題の場合に。完成した静止画へのフィルターにはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Generative image of [Subject], forms grown by rule, particles, and iteration. 規則、粒の尺度、光、読める完成形を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "生成過程の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Datamosh"
+    },
+    {
+      "index": 5,
+      "alt": "Transformation"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Generative"
+    }
+  ]
+}

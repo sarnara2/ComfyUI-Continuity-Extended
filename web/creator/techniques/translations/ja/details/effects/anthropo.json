@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/anthropo",
+  "sourceHtmlSha256": "e12df9a05c0b7c89f3078a1d362710ae2dc07200de333c647bc7df705208e936",
+  "description": "物や動物を人間の俳優のように画面の大きさ、仕草、視線、反応で演出し、意志があるように見せる手法です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "赤い風船が待ち、ついてきて、拗ねます。ロボットがゴミの塊に首を傾げます。"
+        },
+        {
+          "index": 1,
+          "text": "物は静物の小道具ではなく、人物のように単独ショット、視線、間で撮られます。"
+        },
+        {
+          "index": 2,
+          "text": "意志は必ずしも描いた笑顔でなく配置や視線で示します。風船、機械、遺物、仲間として撮る動物に主体性を与えます。"
+        },
+        {
+          "index": 3,
+          "text": "場面の他の人物も存在として扱う必要があります。物の位置から撮るObject POVや人物を絵として配置するTableauとは異なります。"
+        },
+        {
+          "index": 4,
+          "text": "Anthropoは非人間の演技、Object POVはカメラの位置です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "視線の高さを決め、登場には広い画面、会話には中景、反応には接写など俳優と同じサイズで撮ります。"
+        },
+        {
+          "index": 1,
+          "text": "人間が相手として見つめ、操演、ワイヤー、アニメで仕草を与えます。"
+        },
+        {
+          "index": 2,
+          "text": "人間のような大きさ、仕草、視線を持つ物や動物として指定し、物の内部からのPOVと区別します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "頭の高さの風船を単独で撮り、子どもが返事を待つように見ます。風船にカメラを取り付けるのはAnthropoではありません。"
+        },
+        {
+          "index": 1,
+          "text": "それはObject POVです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Object POVは物の位置にカメラを置き、Anthropoは物を俳優として撮ります。"
+        },
+        {
+          "index": 1,
+          "text": "Tableauは人物を構図として配置し、Anthropoは意志のある動きを保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "Macroは視線を与えず物の質感を接写できます。"
+        },
+        {
+          "index": 3,
+          "text": "Object POV\n小道具に視点を与える。"
+        },
+        {
+          "index": 4,
+          "text": "Tableau\n配置を保つ。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Object POV"
+        },
+        {
+          "index": 2,
+          "alt": "Tableau"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Red Balloonは風船を待ち、ついてくる仲間として撮ります。WALL-Eは人間の顔がなくても機械に仕草と視線を与えます。"
+        },
+        {
+          "index": 1,
+          "text": "マスコットの複製ではなく撮影の選択を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Object POV、可愛い顔のステッカー、静物の挿入とは異なります。カメラが物に取り付けられている、または視線のない小道具のままなら違います。"
+        },
+        {
+          "index": 1,
+          "text": "視線、高さ、反応のショットを与え、周囲に相手として扱わせます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のAnthropoとは？"
+        },
+        {
+          "index": 1,
+          "text": "物や動物を大きさ、仕草、視線、反応で俳優のように演出する技法です。意志は配置で示せます。"
+        },
+        {
+          "index": 2,
+          "text": "Object POVとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Object POVは物の位置から撮り、Anthropoは物を俳優として撮ります。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "人間以外に意志を持たせたい場面に。単なる商品挿入や物の内部からのPOVには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "人間の尺度、明確な視線、仕草、俳優のような撮り方を指定し、物の内部からの視点を避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "擬人化の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Object POV"
+    },
+    {
+      "index": 5,
+      "alt": "Tableau"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Anthropo"
+    }
+  ]
+}

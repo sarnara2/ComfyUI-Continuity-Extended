@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "viral-looks/hand-paint",
+  "sourceHtmlSha256": "1cd80b14832c46a0bd490503cb006da01f739c02f7e44ba3c880a44476e722f2",
+  "description": "実写の画像の上に濡れた筆跡を動かし、塗る行為や画家の手を感じさせる表現です。完成した油絵ではなく制作の過程です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "作られつつある肖像や記憶に、写真の下地、動く色、読める顔を使います。完成した絵ならCanvasです。"
+        },
+        {
+          "index": 1,
+          "text": "乾いた絵画風の色処理では制作過程になりません。顔が抽象に溶ける場合にも不向きです。"
+        },
+        {
+          "index": 2,
+          "text": "濡れた絵具と、いま描かれた筆の方向を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肖像の距離の50mmを固定し、写真の下地の上に方向のある濡れた筆跡を置きます。筆や手は必要に応じて見せます。"
+        },
+        {
+          "index": 1,
+          "text": "動いている色を使います。プロンプト: Hand-paint over [Subject], wet strokes still moving, a painter's wrist in the picture."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肖像を作る過程、労働としての記憶に。乾いた絵画風の色処理や完成したCanvasにはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Canvasは静止した完成油絵、Akrillは表面に乗るプラスチック風の絵具です。"
+        },
+        {
+          "index": 1,
+          "text": "Hand Paintは濡れた筆跡や必要に応じた手によって行為を見せます。乾いていればCanvasです。"
+        },
+        {
+          "index": 2,
+          "text": "Canvas\n素材を絵具にする。"
+        },
+        {
+          "index": 3,
+          "text": "Akrill\n絵具が表面に乗る。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n古代と運命を示す。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Canvas"
+        },
+        {
+          "index": 1,
+          "alt": "Akrill"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Loving Vincentは完成した絵だけでなく描く労働も表します。絵画を使うタイトルも筆の動きを保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "完成絵の複製ではなく過程を画像にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "乾いた絵画風の色処理や濡れた行為のないCanvasとは異なります。"
+        },
+        {
+          "index": 1,
+          "text": "濡れた絵具、いま描かれた筆跡、読める顔を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のHand Paintとは？"
+        },
+        {
+          "index": 1,
+          "text": "生きた画像の上に濡れた筆跡を置き、画家の手や制作の行為を示す表現です。"
+        },
+        {
+          "index": 2,
+          "text": "Canvasとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Canvasは完成した油絵、Hand Paintは濡れた筆跡を描く行為です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "制作、記憶、作られつつある肖像に。乾いた処理や完成した絵には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Hand-paint over [Subject], wet strokes still moving, a painter's wrist in the picture. 写真の下地、濡れた筆跡、読める顔を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "手描きの制作過程の例"
+    },
+    {
+      "index": 1,
+      "alt": "Canvas"
+    },
+    {
+      "index": 2,
+      "alt": "Akrill"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Hand Paint"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/particles",
+  "sourceHtmlSha256": "631eb088230218d140c9ae1eabf193b812ddd32c5b853f64d4851f18a47b1bae",
+  "description": "塵、火花、花粉など、光を受ける数えられる粒子で空気を満たす効果です。一様な霧ではなく個々の粒を見せます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "光の筋に粒が現れ、残り火が漂います。"
+        },
+        {
+          "index": 1,
+          "text": "小麦粉が空中に残ります。空気を数えられる物質として、光の筋によって見せたいときに使います。"
+        },
+        {
+          "index": 2,
+          "text": "空気を見せない場合や、粒のない光の筋だけが必要な場合には不向きです。屈折する膜の球はBubblesです。"
+        },
+        {
+          "index": 3,
+          "text": "光の筋そのものはVolumetric Light、教会の塵だけならDust Motesで十分です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "粒子を逆光で照らし、硬い光で一つずつ光らせます。"
+        },
+        {
+          "index": 1,
+          "text": "塵、残り火、花粉、灰など種類を指定し、雲の中でも被写体を見えるようにします。"
+        },
+        {
+          "index": 2,
+          "text": "量は全体のフィルターではなく光の筋として見せ、カメラは固定できます。"
+        },
+        {
+          "index": 3,
+          "text": "粒子が動きます。被写体の周囲の塵、火花、花粉を一つずつ照らすよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "教会、納屋、戦闘後、小麦粉の舞う台所に。空気を透明にしたい場合には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dust Motesは光の筋の塵に限定され、Particlesは火花や花粉を含む広い概念です。"
+        },
+        {
+          "index": 1,
+          "text": "Volumetric Lightは散乱で見える光の筋、Particlesは数えられる散乱物です。"
+        },
+        {
+          "index": 2,
+          "text": "Dust Motes\n静けさに生命を与える。"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Light\n被写体だけでなく空気を写す。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dust Motes"
+        },
+        {
+          "index": 1,
+          "alt": "Volumetric Light"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Blade Runner 2049は粒や水滴を光で照らし空気を見せます。The Assassination of Jesse Jamesは逆光で塵を天候のように見せます。"
+        },
+        {
+          "index": 1,
+          "text": "画面ではなく数えられる空気の表現を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fogや薄霧の重ね合わせとは異なります。個別の粒がない一様な幕は別物です。"
+        },
+        {
+          "index": 1,
+          "text": "逆光、粒の種類、数えられる粒子を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のParticlesとは？"
+        },
+        {
+          "index": 1,
+          "text": "塵、火花、花粉など光を受ける個別の粒子で空気を見せる効果です。"
+        },
+        {
+          "index": 2,
+          "text": "Volumetric Lightとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Volumetric Lightは光の筋、Particlesはその光を散乱させる個々の粒です。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "空気を数えられる物質として見せたい場合に。透明な空気や粒のない光の筋だけが必要なら使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Particles around [Subject], dust, sparks, pollen, light catching each one. 粒の種類と逆光を指定し、一様な霧ではなく個々の粒を求めます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "粒子の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dust Motes"
+    },
+    {
+      "index": 4,
+      "alt": "Volumetric Light"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Particles"
+    }
+  ]
+}

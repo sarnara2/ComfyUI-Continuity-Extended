@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/loop-lighting",
+  "sourceHtmlSha256": "8f39b4444252247f8d3747a86f85e547d8a5c08fd114e3ca98f6d6bcca51d2a1",
+  "description": "루프 조명은 코 그림자가 입가 쪽으로 작은 고리처럼 내려가되 뺨 그림자와 연결되지 않게 한다. 약간 높은 축 밖의 주광으로 Butterfly와 Rembrandt 사이의 무늬를 만든다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "얼굴은 입체적이면서 친근하다. 인터뷰나 진지한 클로즈업에서 회화적인 삼각형이나 대칭적인 나비 그림자 없이 뺨의 그림자와 코를 드러낸다."
+        },
+        {
+          "index": 1,
+          "text": "빛과 어둠의 가면이나 대칭적인 패션 얼굴이 필요할 때는 적합하지 않다. 고리가 커져 뺨 그림자와 만나면 Rembrandt가 된다."
+        },
+        {
+          "index": 2,
+          "text": "주광을 중앙에 두면 Butterfly로 돌아간다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "주광을 코에서 약 30~45도 옆, 눈보다 약간 높게 두고 중간 정도로 부드럽게 해 고리가 번짐이 아닌 작은 쉼표처럼 보이게 한다. 반대쪽 필은 2:1~4:1의 부드러운 비율로 둘 수 있다."
+        },
+        {
+          "index": 1,
+          "text": "색은 창문 자연광이나 부드러운 텅스텐처럼 방에 맞춘다. 그림자 쪽 뺨에도 빛이 조금 남는 것이 Rembrandt와의 차이다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject]에 약간 축 밖의 주광과 코에서 입가를 향하는 작은 고리 그림자를 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "입체감은 유지하면서 자연스러워야 하는 인물상, 인터뷰 또는 조명한 티가 나지 않아야 하는 투 샷에 사용한다. 뺨의 삼각형이나 얼굴 반쪽 분할이 필요하면 적합하지 않다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rembrandt는 코와 뺨 그림자를 연결해 삼각형을 남긴다. Butterfly는 축 위의 주광으로 인중에 나비 그림자를 만든다."
+        },
+        {
+          "index": 1,
+          "text": "Split은 90도에서 먼 뺨을 어둡게 한다. Bounce는 광원이 너무 크면 고리를 감싸 없앨 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "약간 옆의 창문을 근거로 한 Motivated Lighting도 Loop를 만들 수 있지만 무늬와 광원의 근거는 다르다."
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt Lighting\n고전적인 극적 인물상."
+        },
+        {
+          "index": 4,
+          "text": "Butterfly Lighting\n구조가 있는 뷰티 조명."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rembrandt Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Butterfly Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "인터뷰 촬영과 Frost/Nixon 같은 뉴스 관련 영화는 두 눈을 밝게 유지하면서 얼굴 방향을 주기 위해 Loop를 사용한다. The Social Network의 토킹 헤드도 회화적 삼각형보다 약간 옆의 주광에 가깝다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rembrandt나 Butterfly가 될 수 있다. 뺨과 연결되어 삼각형이 생기거나 중앙 코 아래 나비 그림자가 되는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "주광을 약간 옆에 두고 그림자가 합쳐지기 전에 멈춘다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Loop Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "약간 축 밖의 주광으로 코에서 입가 쪽으로 작은 고리 그림자를 만드는 조명입니다. 그 그림자는 뺨 그림자와 연결되지 않습니다."
+        },
+        {
+          "index": 2,
+          "text": "Loop와 Rembrandt Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Loop는 코와 뺨 그림자 사이에 간격이 있습니다. Rembrandt는 둘이 연결되어 먼 뺨에 빛의 삼각형을 만듭니다."
+        },
+        {
+          "index": 4,
+          "text": "Loop Lighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "자연스러우면서 입체감 있는 인물상이나 인터뷰에 사용합니다. 글래머 대칭이나 극적인 뺨 삼각형이 필요하면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Loop Lighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "주광을 약간 축 밖에 두고 코에서 입가로 향하되 뺨 그림자와 연결되지 않는 작은 고리 그림자를 지정하세요."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Loop Lighting example"
+    },
+    {
+      "index": 1,
+      "alt": "Rembrandt Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Butterfly Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Loop Lighting"
+    }
+  ]
+}

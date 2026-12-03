@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/dolly-zoom-in",
+  "sourceHtmlSha256": "fe6e5ef0e3b33e1747b51168c665d3b8a3537ff36045817279466e66085fb260",
+  "description": "Dolly Zoom Inは車輪で被写体に接近しながらレンズをズームアウトし、人物の大きさを保つか大きくしつつ背景の遠近を歪めます。サイズと空間が食い違う逆方向のズームが要です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "世界を気持ち悪くする接近。人物は大きく保たれるか大きくなり、部屋や街路が伸びて遠ざかります。"
+        },
+        {
+          "index": 1,
+          "text": "近づくことで起こるめまい。普通のPush Inは遠近を自然に保ちます。"
+        },
+        {
+          "index": 2,
+          "text": "普通のZoom Outは人物を小さくします。組み合わせによる不一致が重要です。"
+        },
+        {
+          "index": 3,
+          "text": "どちらかが欠ければ歪みは生まれません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "レンズ軸に沿ってドリーインしながら焦点距離を広角側へズームし、人物の大きさを保つか大きくするよう時間を合わせます。接近とともに背景の遠近が広がり、世界が引き込まれるか遠ざかるように見えます。"
+        },
+        {
+          "index": 1,
+          "text": "例: Dolly zoom in on [Subject], counter-zoom so the figure grows while the background warps inward, vertigo as approach."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "接近しながら吐き気のように届く気づきに。単にドリーが必要な歩行には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dolly Zoomはこの組み合わせの親技法。Push Inは逆方向のズームなしで移動します。"
+        },
+        {
+          "index": 1,
+          "text": "Dolly Zoom Outは組み合わせを逆にし、後退しながらズームインして空間を反対方向に伸ばします。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom\n足元が安定していないという気づき。"
+        },
+        {
+          "index": 3,
+          "text": "Push In\n考えが届きます。急がせません。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dolly Zoom"
+        },
+        {
+          "index": 2,
+          "alt": "Push In"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ジョーズ』の浜辺の衝撃は大きく保たれた顔の周囲で世界が遠ざかる接近を使い、『めまい』はこの歪みに名を与えました。"
+        },
+        {
+          "index": 1,
+          "text": "『グッドフェローズ』の食堂も考えの下で地面が落ちるような組み合わせを使います。大きさと空間の不一致が文法です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Push Inやズームとの混同。人物と背景が同時に大きくなる、または人物が小さくなるのが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "ドリーインとズームアウトを組み合わせ、人物の大きさを保つか大きくし、背景の遠近を歪めます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のDolly Zoom Inとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体へドリーインしながらズームアウトし、人物を大きく保つか大きくしつつ背景を歪める動き。サイズと空間が食い違います。"
+        },
+        {
+          "index": 2,
+          "text": "Dolly Zoom InとPush Inの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Push Inは自然な遠近で接近し、Dolly Zoom Inは逆方向のズームで人物を大きく保ちながら世界を歪めます。"
+        },
+        {
+          "index": 4,
+          "text": "Dolly Zoom Inを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "気づきや迫る脅威を気分の悪い接近として見せる場面に。標準的な描写には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "ドリーインとズームアウトを指定。例: Dolly zoom in on [Subject], counter-zoom so the figure grows while the background warps inward."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "ドリーズーム接近の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dolly Zoom"
+    },
+    {
+      "index": 5,
+      "alt": "Push In"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "ドリーズーム接近"
+    }
+  ]
+}

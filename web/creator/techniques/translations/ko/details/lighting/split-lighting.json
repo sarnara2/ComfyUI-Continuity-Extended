@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/split-lighting",
+  "sourceHtmlSha256": "98788f4310a4d35284c2a34b629a9ce623930ff702fd2b045658022407d52ef6",
+  "description": "스플릿 조명은 주광을 얼굴 옆 약 90도에 두어 중앙선을 따라 한쪽은 밝고 다른 쪽은 그림자로 나눈다. 렘브란트 삼각형이나 루프 없이 먼 면이 대부분 사라진다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영웅과 거짓말쟁이, 경찰과 범죄자처럼 한 사람의 양면성을 기하로 표현한다. 관객은 한 눈은 빛에서, 다른 눈은 거의 어둠에서 본다."
+        },
+        {
+          "index": 1,
+          "text": "음악, 범죄와 도덕적 대립은 이 명확한 분할을 사용한다. 매력, 로맨스 또는 양쪽 뺨이 필요한 장면에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "필이 중앙선을 넘어가면 감싸는 측광이 된다. 주광을 높이고 앞으로 옮기면 렘브란트가 될 수 있다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "비교적 강한 주광을 얼굴에 대해 약 90도, 대략 눈높이에 두어 그림자 경계가 이마, 코와 턱의 중앙을 지나게 한다. 필은 거의 없다."
+        },
+        {
+          "index": 1,
+          "text": "강한 흰색이나 연극적인 색 필터를 쓸 수 있으며 예쁨보다 분할이 핵심이다. 필요하면 플래그로 코를 감싸는 빛을 막는다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject] 얼굴의 한쪽은 빛, 다른 쪽은 그림자인 수직 분할을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "인물이 두 가지 면을 동시에 가지거나 측면 스포트라이트를 받은 드러머처럼 양면성이 필요할 때 사용한다. 위협이 목적이 아니라면 첫 데이트 클로즈업에는 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Side Lighting은 몸과 방까지 감쌀 수 있는 더 넓은 90도 방향이다. Split은 얼굴의 선명한 중앙 분할이다."
+        },
+        {
+          "index": 1,
+          "text": "Rembrandt는 어두운 뺨에 삼각형이 남지만 Split은 없다. Loop는 훨씬 정면에 가깝다."
+        },
+        {
+          "index": 2,
+          "text": "Short Lighting은 어두운 뺨이 카메라 쪽이면 Split을 포함할 수 있지만 어느 뺨이 카메라를 향하느냐에 관한 개념이다. Butterfly는 양쪽 뺨을 밝힌다."
+        },
+        {
+          "index": 3,
+          "text": "Side Lighting\n얼굴을 조각처럼 빚는다."
+        },
+        {
+          "index": 4,
+          "text": "Short Lighting\n얼굴을 조각하고 카메라 쪽에 신비감을 준다."
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Side Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Short Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Godfather는 사무실의 반쪽 얼굴로 생각을 분할된 형태처럼 보여 준다. Whiplash는 강한 무대 측광으로 연주자의 얼굴을 자주 나눈다."
+        },
+        {
+          "index": 1,
+          "text": "분위기 단어가 아니라 중앙선의 무늬가 중요하다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rembrandt나 감싸는 측광이 될 수 있다. 어두운 뺨에 빛의 삼각형이 있거나 코를 넘어 부드럽게 감싸는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "주광을 90도로 옮기고 중앙선이 선명할 때까지 필을 줄인다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Split Lighting이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "약 90도 옆의 주광으로 얼굴 한쪽은 밝고 다른 쪽은 그림자로 만드는 조명입니다. 경계가 얼굴 중앙을 수직으로 지납니다."
+        },
+        {
+          "index": 2,
+          "text": "Split과 Rembrandt Lighting의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Split은 어두운 뺨에 삼각형이 없습니다. Rembrandt는 그림자 쪽 눈 아래에 작은 빛의 삼각형이 남습니다."
+        },
+        {
+          "index": 4,
+          "text": "Split Lighting은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "양면성, 심문 또는 연극적인 측면 스포트라이트에 사용합니다. 두 눈과 뺨이 모두 명확해야 한다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Split Lighting을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "주광을 90도에 두고 얼굴 한쪽은 빛, 다른 쪽은 그림자로 지정하세요. 필과 렘브란트 삼각형은 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Split Lighting example"
+    },
+    {
+      "index": 1,
+      "alt": "Side Lighting"
+    },
+    {
+      "index": 2,
+      "alt": "Short Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Split Lighting"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/window-light",
+  "sourceHtmlSha256": "d671880982d5b7c605697061ae3ddce15c78e61347be976e7928c32201403fda",
+  "description": "Window Lightは窓から入るように形作った、大きく方向性のある照明です。部屋の奥へ進むほど暗くなり、建築が光を形作ります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "スタジオ照明に見せず昼の室内を示します。人物は窓側を向き、光が部屋の奥へ弱まります。"
+        },
+        {
+          "index": 1,
+          "text": "絵画的な部屋、時代物の家、静かなドラマでは窓を唯一の主光にし、時刻を読めるようにします。窓からの月光が物語上必要な場合を除き、夜や硬い電球が必要な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "窓自体は自動的にBounceではなく、光が壁に当たった後に反射が起きます。直接の太陽が入れば窓の光も硬くなります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "実際の空か窓の外の大きな光源を使い、柔らかく包みたい場合は薄いカーテンを加えます。光の方向は窓の側です。"
+        },
+        {
+          "index": 1,
+          "text": "曇天や北側の空は柔らかく、汚れた窓越しの直射日光は硬く光の斑点を作ることがあります。色は昼光、北側なら冷たく夕方なら暖かくなります。"
+        },
+        {
+          "index": 2,
+          "text": "距離による減衰と遮光で部屋の奥を暗くします。プロンプト例：[Subject]を唯一の主光であるWindow Lightで照らす、大きく柔らかい方向光、室内への減衰、絵画的な室内。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "居間や作業場など、スタジオ照明に見せたくない昼の室内に使います。窓のある壁を無視した正面のディフューザーは使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Soft Lightは北向きの窓で一般的な光の質です。Motivated Lightingは窓の外に隠れた照明を置く理由を与えます。"
+        },
+        {
+          "index": 1,
+          "text": "Bounceは室内に入った光が壁などで反射することです。Available Lightは照明を追加せず実際の窓を使います。"
+        },
+        {
+          "index": 2,
+          "text": "窓越しのGolden Hourは特定の色と角度の例です。"
+        },
+        {
+          "index": 3,
+          "text": "Soft Light\n美しさ、記憶、優しさを示します。"
+        },
+        {
+          "index": 4,
+          "text": "Motivated Lighting\n世界の光を模しながら制御します。"
+        },
+        {
+          "index": 5,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Soft Light"
+        },
+        {
+          "index": 1,
+          "alt": "Motivated Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『真珠の耳飾りの少女』はフェルメールの窓が主光であるかのように室内を作ります。『リリーのすべて』も方向性のある大きな昼光と室内への減衰を使います。"
+        },
+        {
+          "index": 1,
+          "text": "絵画をコピーせず、窓、減衰、一方向という原理を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは窓の壁に合わない正面の柔らかい主光や、包む光を求めたのに硬いブラインド模様になる場合です。窓のない壁から主光が来ることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "窓側を明るくし、部屋の奥へ光を減衰させます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるWindow Lightとは？"
+        },
+        {
+          "index": 1,
+          "text": "窓から入るように形作った、大きく方向性があり部屋の奥へ減衰する光です。窓が光源と修飾の基準になります。"
+        },
+        {
+          "index": 2,
+          "text": "Window LightとBounce Lightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Window Lightは窓や空から入る光です。Bounceは表面からの反射で、窓の光が壁に当たって生じることもありますが窓自体ではありません。"
+        },
+        {
+          "index": 4,
+          "text": "Window Lightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "スタジオではなく建築の一部として感じさせたい昼の室内に使います。夜の電球が物語の光源なら向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でWindow Lightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "窓を唯一の主光、大きな方向光、部屋の奥への減衰、と指定し、窓のある壁と空の状態を明記します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Window Lightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Soft Light"
+    },
+    {
+      "index": 2,
+      "alt": "Motivated Lighting"
+    },
+    {
+      "index": 3,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Window Light"
+    }
+  ]
+}

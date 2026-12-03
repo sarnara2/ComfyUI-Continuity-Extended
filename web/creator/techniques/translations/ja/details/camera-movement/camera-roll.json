@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/camera-roll",
+  "sourceHtmlSha256": "bfa04f39476da9c56b4e87f474be903fef308c748b372b9771e3c487c1a5729f",
+  "description": "Camera Rollはレンズ軸の周囲に画面を回し、上方向が失われたように見せます。カメラを回す方法と、重みのある身体の周りで部屋を回す方法があり、小さなDutchの傾きより強い効果です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "見慣れた廊下が不安定な物理システムになります。身体に重みが残り面が固体のままであるほど効果的です。セットやカメラが上方向を書き換えることで人が壁を歩きます。"
+        },
+        {
+          "index": 1,
+          "text": "15度の不安や、質量感なく後処理で画像を傾けただけの場合には不向き。傾いた静止画は物理的に回る部屋ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "カメラを光軸の周囲に連続回転するか、回転セットを作ってカメラとの関係を設計します。実撮影には工学的なセット、物の固定、スタントの調整が必要です。"
+        },
+        {
+          "index": 1,
+          "text": "上方向を失ったように画面が回る完全なCamera Roll、または重みのある身体を伴う回転廊下を指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "重力が任意になる場面に。例えばホテルの廊下で床が壁になる戦い。"
+        },
+        {
+          "index": 1,
+          "text": "Dutchで十分な静かな会話を回転させません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Rollは水平から傾きへゆっくり移り、Dutch Angleは静止しています。"
+        },
+        {
+          "index": 1,
+          "text": "360-Degree Orbitは人物の周囲を水平に回って方位を変え、レンズ軸の周りに地平を回しません。Camera Rollは人の周回ではなく上下の入れ替えです。"
+        },
+        {
+          "index": 2,
+          "text": "Dutch Roll\n静止した傾きではなく時間とともに生じる不安。"
+        },
+        {
+          "index": 3,
+          "text": "360-Degree Orbit\n一人の周囲で時間を凝縮します。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dutch Roll"
+        },
+        {
+          "index": 2,
+          "alt": "360-Degree Orbit"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『インセプション』のホテル廊下の戦いは重みのある身体と回転セット。『2001年宇宙の旅』は円形の船内を進むことで下方向を再定義します。"
+        },
+        {
+          "index": 1,
+          "text": "回転する部屋と単なる傾いた色調を区別します。"
+        },
+        {
+          "index": 2,
+          "text": "Inception 2010\nアーサーが回転するホテルの廊下で戦います。"
+        },
+        {
+          "index": 3,
+          "text": "2001: A Space Odyssey 1968\n円形の宇宙船内部を移動します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Inception 2010"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dutch Angleや360-Degree Orbitとの混同。静止した傾きや、地平をほぼ水平に保って人物を回る動きが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "レンズ軸の周囲をロールするか部屋を回し、上方向が画面上部でなくなるまで動かします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のCamera Rollとは？"
+        },
+        {
+          "index": 1,
+          "text": "レンズ軸を中心とする回転、または回転セットによって地平を回し、上方向を不安定にする動きです。"
+        },
+        {
+          "index": 2,
+          "text": "Camera RollとDutch Rollの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Dutch Rollは水平な画面を傾きへ徐々に移し、Camera Rollは重力が疑わしくなるまで続け、ときに部屋そのものを回します。"
+        },
+        {
+          "index": 4,
+          "text": "Camera Rollを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "宇宙船、夢の建築、床を忘れたダンスフロアなど重力が外れた場面に。標準的な不安の表現には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "カメラがレンズ軸の周囲を連続回転するか、重みのある身体を伴う回転する部屋を指定。セットとカメラのどちらが回るか明示します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "カメラ回転の時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Dutch Roll"
+    },
+    {
+      "index": 5,
+      "alt": "360-Degree Orbit"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Inception 2010"
+    },
+    {
+      "index": 10,
+      "alt": "カメラ回転"
+    }
+  ]
+}

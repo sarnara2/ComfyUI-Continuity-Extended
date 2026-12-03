@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/windows",
+  "sourceHtmlSha256": "92e1cd6345c31f3726294762fe1a18e1f4943e16a317cb4e59048a5e78f06732",
+  "description": "Windows 将窗格作为主体：叠放的开口、矩形中的生活和一栋由画面组成的建筑；重点是多个可能画面的网格。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜间立面像他人房间的接触印样，庭院是窗户剧场。"
+        },
+        {
+          "index": 1,
+          "text": "每个矩形的空间归属不同：厨师、睡者、打斗者或空厨房；建筑成为不剪辑的蒙太奇。"
+        },
+        {
+          "index": 2,
+          "text": "只需一个框住相遇的内框时应使用 Frame within Frame。"
+        },
+        {
+          "index": 3,
+          "text": "其他窗格没有作用就只是拍房子；可从室内向外看雨与街，也可从外部看建筑。"
+        },
+        {
+          "index": 4,
+          "text": "决定摄影机位于玻璃哪侧，以及反射是否叠入第二世界。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "寻找庭院、公寓楼或办公立面的真实网格；长焦可将窗格压成矩形平面，室内跨庭院看多窗也可用广角。"
+        },
+        {
+          "index": 1,
+          "text": "曝光使多个室内可辨，或多数暗而只保留重要一格。提示词：Windows as the true subject around [Subject], stacked apertures, lives in rectangles, a building of frames."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "多人生活共享建筑，或一个生命只是众多窗格之一时使用；只拍肖像背后的漂亮雨窗而不承认其他房间不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frame 通常是一个内框；Windows 将其倍增。"
+        },
+        {
+          "index": 1,
+          "text": "Screen in Screen 嵌套电子画面，此处是建筑画面。"
+        },
+        {
+          "index": 2,
+          "text": "Voyeur 可隐藏观看一个窗格；Windows 也可展示公开的城市立面。"
+        },
+        {
+          "index": 3,
+          "text": "Repetition and Pattern 关注网格重复，此处每格内容也重要。"
+        },
+        {
+          "index": 4,
+          "text": "Reflections 可将街道写在同一玻璃上。"
+        },
+        {
+          "index": 5,
+          "text": "Frame within Frame\n有人被观看、困住或呈现。"
+        },
+        {
+          "index": 6,
+          "text": "Screen in Screen\n有人观看另一个人的画面。"
+        },
+        {
+          "index": 7,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Screen in Screen"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《后窗》将庭院窗户变成同时发生的短片；《时时刻刻》使用窗户作为室内生活与城市天气的门槛。"
+        },
+        {
+          "index": 1,
+          "text": "建筑成为可以停留观看的剪辑机；强调多个窗格而非一块漂亮雨玻璃。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是单个雨窗肖像或门框式 Frame within Frame；只有一张脸、一块玻璃且没有其他格子是信号。"
+        },
+        {
+          "index": 1,
+          "text": "展示多个开口，并让至少另一格也有生活，即使只是一盏灯和空椅。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Windows 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "窗格成为主体：叠放开口和矩形中的生活构成可能画面的建筑网格；主体可在一格，其余格子仍有作用。"
+        },
+        {
+          "index": 2,
+          "text": "Windows 与 Frame within Frame 的区别"
+        },
+        {
+          "index": 3,
+          "text": "后者通常以一个门或拱框住动作；Windows 倍增开口，让建筑成为一张画面表。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Windows？"
+        },
+        {
+          "index": 5,
+          "text": "公寓、办公室、夜庭院或街区中的多重生活共享玻璃时；只需一个门槛不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Windows 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Windows as the true subject around [Subject], stacked apertures, lives in rectangles, a building of frames. 指定立面或庭院及多个亮室，把主体放在一格。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Windows 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Screen in Screen"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Windows"
+    }
+  ]
+}

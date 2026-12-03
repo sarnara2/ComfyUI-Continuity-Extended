@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/steam",
+  "sourceHtmlSha256": "6e373905d7107024be07904b1b4a32755bc966e6f46e78198f9b58cfa68122d6",
+  "description": "列車、マンホール、シャワーなど、熱と冷たい空気の接点から生じる白い水蒸気です。上昇し、風で流れ、薄くなります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "蒸気機関車の柱状の蒸気がホームの風でちぎれ、マンホールが息をします。"
+        },
+        {
+          "index": 1,
+          "text": "シャワーの白い蒸気が身体を覆います。熱と冷気の出会いです。"
+        },
+        {
+          "index": 2,
+          "text": "工業的でも親密でも同じ物理です。冷たい場所に温水や熱い金属がある場面に使います。"
+        },
+        {
+          "index": 3,
+          "text": "燃焼の雲はSmoke、天候として漂う雲はFogです。煙は沈み汚れを残せますが、蒸気は上昇して消えます。"
+        },
+        {
+          "index": 4,
+          "text": "格子、やかん、列車、シャワーなどの熱源がなければ霧と見分けがつきません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "煙突、マンホール、シャワー、やかんなど発生源を見せ、蒸気を上昇させて風で流します。"
+        },
+        {
+          "index": 1,
+          "text": "逆光で白く半透明に照らします。ガラスや衣服の結露も水分を感じさせます。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト: steam billowing around [Subject], trains, manholes, showers, a white veil, industrial or intimate heat."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "冬のホーム、夜の街の格子、浴室、工場のプレスに。熱源のない路地の一般的な雰囲気には使いません。"
+        },
+        {
+          "index": 1,
+          "text": "燃えている路地はSmoke、濡れて寒いだけならFogやRainです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Smokeは燃焼による灰色などの煙、Fogは熱源のない大気中の水滴です。"
+        },
+        {
+          "index": 1,
+          "text": "Atmospheric Hazeは遠距離の散乱です。Steamは格子やシャワーなどから白く上昇する局所的な熱の現象です。"
+        },
+        {
+          "index": 2,
+          "text": "Smoke\n部屋の空気を写す。"
+        },
+        {
+          "index": 3,
+          "text": "Fog\n地形を隠し、登場を遅らせる。"
+        },
+        {
+          "index": 4,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Smoke"
+        },
+        {
+          "index": 1,
+          "alt": "Fog"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "冬の駅のスリラーでは機関車の蒸気が動く建築のようになります。The Untouchablesは列車の蒸気を白い幕にします。"
+        },
+        {
+          "index": 1,
+          "text": "Driveは夜の街の格子から蒸気を出し、Spirited Awayは浴場の湿った空気を見せます。"
+        },
+        {
+          "index": 2,
+          "text": "煙幕ではなく熱を示します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "色や発生源が異なるSmoke、熱による上昇のないFogと混同しがちです。熱源のない静止した灰色の雲が兆候です。"
+        },
+        {
+          "index": 1,
+          "text": "熱源、白い半透明の上昇、逆光、風による流れを使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のSteamとは？"
+        },
+        {
+          "index": 1,
+          "text": "熱と冷気の接点で、列車、マンホール、シャワー、やかんから上がる白く湿った蒸気です。"
+        },
+        {
+          "index": 2,
+          "text": "Smokeとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Smokeは燃焼粒子で灰色になり漂うこともあります。Steamは水分で明るく上昇し、熱源に結び付きます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "冬のホーム、格子、浴室、工場など熱と冷気がある場面に。発生源のない一般的な雲としては使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "熱源と白い上昇を指定します。例: steam billowing around [Subject], trains, manholes, showers, a white veil. 逆光で湿った印象にします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "蒸気の例"
+    },
+    {
+      "index": 1,
+      "alt": "Smoke"
+    },
+    {
+      "index": 2,
+      "alt": "Fog"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Steam"
+    }
+  ]
+}

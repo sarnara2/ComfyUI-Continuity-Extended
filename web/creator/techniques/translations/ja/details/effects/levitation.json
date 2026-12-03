@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/levitation",
+  "sourceHtmlSha256": "b89edea2680d08566ef86b8c5f899034047e54fca34c86946ca5fa8d2f2ebca3",
+  "description": "支えを隠すか除去し、人や物を通常の重力では不可能な静止した浮遊状態に保つショットです。足下の隙間が浮遊を示し、髪や布は下に垂れます。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物が床を離れて留まり、部屋は落ちません。"
+        },
+        {
+          "index": 1,
+          "text": "靴の下の空間が読めるようカメラを保ちます。離陸、頂点、着地など人間らしい動きを残して浮遊させたいときに使います。"
+        },
+        {
+          "index": 2,
+          "text": "落下には不向きです。ゆっくりでも下に進むならFloating Fallです。"
+        },
+        {
+          "index": 3,
+          "text": "カメラ自体が落ちる場合はFallingです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ワイヤー、クレーン、隠れた台で支え、背景素材を使って支えを除去します。横からの硬い光で足下の隙間を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "髪や布には重力が働くため下に垂らします。漠然と飛ぶのでなく離陸、軌道、頂点、着地を指定します。"
+        },
+        {
+          "index": 2,
+          "text": "被写体が支えなしで静かに浮くよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "部屋、屋上、街の上に人物が浮いたまま留まることが重要な場面に。地面へ落ちる災害の表現には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fallingはカメラや身体が重力で落下し、地面が近づきます。Bullet Timeは凍った姿勢の周囲を回ります。"
+        },
+        {
+          "index": 1,
+          "text": "Levitationは生きた演技を伴う持続的な浮遊です。Floating Fallは下へ進みます。"
+        },
+        {
+          "index": 2,
+          "text": "こちらは下へ進みません。"
+        },
+        {
+          "index": 3,
+          "text": "Falling\n重力が物語になる。"
+        },
+        {
+          "index": 4,
+          "text": "Bullet Time\n一瞬を空間として見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Falling"
+        },
+        {
+          "index": 2,
+          "alt": "Bullet Time"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crouching Tiger, Hidden Dragonは屋根や竹林の飛行に人間の努力を残します。The Matrixは戦闘の動きを浮かせます。"
+        },
+        {
+          "index": 1,
+          "text": "Mary Poppinsは空中に不可能な静止状態で現れます。画面の複製ではなく浮遊の文法を参考にします。"
+        },
+        {
+          "index": 2,
+          "text": "Crouching Tiger, Hidden Dragon 2000\n屋根の動きと竹林の決闘。"
+        },
+        {
+          "index": 3,
+          "text": "The Matrix 1999\n戦闘中の浮遊した延長動作。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "風船のような浮遊やスローモーションの落下とは異なります。離陸と着地がない、手足がゴムのよう、布が水中のように浮く場合は不自然です。"
+        },
+        {
+          "index": 1,
+          "text": "足下の隙間、下に垂れる布、人間らしい踏み切りや着地を見せます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のLevitationとは？"
+        },
+        {
+          "index": 1,
+          "text": "通常の跳躍では保てない浮遊状態に人や物を留め、支えを隠す効果です。髪や布は下に垂れます。"
+        },
+        {
+          "index": 2,
+          "text": "Floating Fallとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Levitationは空中に留まり、Floating Fallは髪や衣服に遅れがあっても下へ落ち続けます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "人物や物が静かに空中に留まることを見せたいときに。地面が迫る落下には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Levitation of [Subject], a quiet impossible hover, no visible support. 足下の隙間、下に垂れる布、離陸、頂点、着地を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "浮遊の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Falling"
+    },
+    {
+      "index": 5,
+      "alt": "Bullet Time"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Levitation"
+    }
+  ]
+}

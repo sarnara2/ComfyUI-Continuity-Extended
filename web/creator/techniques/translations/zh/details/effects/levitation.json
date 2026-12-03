@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/levitation",
+  "sourceHtmlSha256": "b89edea2680d08566ef86b8c5f899034047e54fca34c86946ca5fa8d2f2ebca3",
+  "description": "Levitation 让身体或物件安静悬浮，违反普通重力并隐藏支撑；头发和布料仍向下垂，脚下空隙是证据。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物离开地面并停留，房间没有向下远去。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机常停住以看清鞋下空气；起飞、最高点和落地应仍有人类表演感。"
+        },
+        {
+          "index": 2,
+          "text": "向下运动即使很慢也属于 Floating Fall。"
+        },
+        {
+          "index": 3,
+          "text": "摄影机自身下落则使用 Falling。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "用威亚、吊臂或隐藏平台支撑表演者，再用干净底片移除装置；侧向硬主光有助显示脚下空隙。"
+        },
+        {
+          "index": 1,
+          "text": "布料与头发仍向下垂；指定起飞、轨迹、最高点和落地，而非泛泛要求飞行。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：levitation of the subject: body or object refusing gravity, a quiet impossible hover, no visible support."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物在房间、屋顶或街道上空停留，悬浮本身是事实时使用；坠落仍需像灾难时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Falling 使摄影机或身体带真实重量下降；Bullet Time 围绕时间冻结的姿势运动。"
+        },
+        {
+          "index": 1,
+          "text": "Levitation 是持续悬停且表演仍活着；Floating Fall 仍向下。"
+        },
+        {
+          "index": 2,
+          "text": "此处不下降。"
+        },
+        {
+          "index": 3,
+          "text": "Falling\n重力就是情节。"
+        },
+        {
+          "index": 4,
+          "text": "Bullet Time\n瞬间重要到成为建筑。"
+        },
+        {
+          "index": 5,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Falling"
+        },
+        {
+          "index": 2,
+          "alt": "Bullet Time"
+        },
+        {
+          "index": 4,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《卧虎藏龙》在屋顶和竹林飞行中保留人的努力；《黑客帝国》让身体悬停并击打。"
+        },
+        {
+          "index": 1,
+          "text": "《欢乐满人间》以不可能的空中停留登场；借用悬浮语法。"
+        },
+        {
+          "index": 2,
+          "text": "《卧虎藏龙》（2000）\n屋顶运动和竹林决斗。"
+        },
+        {
+          "index": 3,
+          "text": "《黑客帝国》（1999）\n战斗中的悬浮及延长动作。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是气球般漂浮或慢动作坠落；缺少起飞与落地、橡胶肢体或布料像水下一样漂浮是信号。"
+        },
+        {
+          "index": 1,
+          "text": "显示清楚空隙、向下垂的织物以及人的蹬地或落定。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Levitation 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "身体或物件停留在普通跳跃无法持续的空中，支撑被隐藏或移除，头发和布料仍下垂。"
+        },
+        {
+          "index": 2,
+          "text": "Levitation 与 Floating Fall 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Levitation 保持高度；Floating Fall 仍下降，只是头发和衣服的重力感觉延迟。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Levitation？"
+        },
+        {
+          "index": 5,
+          "text": "人物或物件需安静悬空且有人类起落时；地面逼近才是故事时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Levitation 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Levitation of [Subject], a quiet impossible hover, no visible support. 要求脚下空隙、布料下垂；视频可缓慢漂移并指定起飞、最高点和落地。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Levitation 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Falling"
+    },
+    {
+      "index": 5,
+      "alt": "Bullet Time"
+    },
+    {
+      "index": 7,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 9,
+      "alt": "Levitation"
+    }
+  ]
+}

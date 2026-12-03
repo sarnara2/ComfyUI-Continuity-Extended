@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "atmosphere/mist",
+  "sourceHtmlSha256": "01e4a4bb6e443030df6e82325c76cb0c81ef30ea5487b2a6874104b90d69d9dc",
+  "description": "霧より薄い水滴が空気に層を作り、次の景色を読み取れる状態を保ちます。朝や山の息のような詩的な幕です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "稜線が薄い重なりになり、馬、次の稜線、さらに薄い稜線が見えます。"
+        },
+        {
+          "index": 1,
+          "text": "濃霧より柔らかく、怪物より詩的な謎です。"
+        },
+        {
+          "index": 2,
+          "text": "夜明け、川の谷、冷たい山の空気、消えずに光る中庭に使います。二メートルで殺人者が現れるような濃さはFogです。"
+        },
+        {
+          "index": 3,
+          "text": "遠い砂漠だけが薄くなるのはAtmospheric Hazeです。被写体が見えなければ濃霧になりすぎです。"
+        },
+        {
+          "index": 4,
+          "text": "すべての層が同じ鮮明さならMistになっていません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "薄い水滴や実際の逆転層を使い、逆光で近〜中距離の各層を分けます。"
+        },
+        {
+          "index": 1,
+          "text": "手前の被写体のコントラストを残し、奥ほど明るく彩度を落とします。プロンプト: light mist around [Subject], softer than fog, morning or mountain breath, layers of pale air."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "夜明けの狩り、山道、濡れた庭に。濃い恐怖の霧や、窓が開いた寒い朝以外の室内には使いません。"
+        },
+        {
+          "index": 1,
+          "text": "室内の粒子は通常Smokeや人工のHazeです。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Fogは景色を隠します。Atmospheric Hazeは長距離の散乱で、近くの水分を伴わないこともあります。"
+        },
+        {
+          "index": 1,
+          "text": "Smokeは発生源があり、Rainは降ります。"
+        },
+        {
+          "index": 2,
+          "text": "Mistは漂い、層を作り、近い距離では透けて見えます。"
+        },
+        {
+          "index": 3,
+          "text": "Fog\n地形を隠し、登場を遅らせる。"
+        },
+        {
+          "index": 4,
+          "text": "Atmospheric Haze\n数キロの距離を見せる。"
+        },
+        {
+          "index": 5,
+          "text": "Rain\n空気を見せ、地面を反射させる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Fog"
+        },
+        {
+          "index": 1,
+          "alt": "Atmospheric Haze"
+        },
+        {
+          "index": 2,
+          "alt": "Rain"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "The Revenantは朝と山の水分で人物の周囲に薄い層を作ります。Raise the Red Lanternは建築を消さずに中庭の空気を柔らかくします。"
+        },
+        {
+          "index": 1,
+          "text": "真っ白にせず、呼吸のような層を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "濃すぎるFogや、地平線だけが薄いAtmospheric Hazeと混同しがちです。人物が消える、または中景が硬いままなら違います。"
+        },
+        {
+          "index": 1,
+          "text": "被写体を読めるようにし、二〜三層を徐々に薄くして水分を逆光で照らします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のMistとは？"
+        },
+        {
+          "index": 1,
+          "text": "被写体を消さずに空気に層を作る薄い水滴の幕です。濃霧より薄い状態です。"
+        },
+        {
+          "index": 2,
+          "text": "Fogとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Fogは近距離の奥行きを消します。Mistは手前を見せ、薄い層を重ねます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "朝、山、人が歩く距離の詩的な奥行きに。恐怖のため地形を完全に隠す場合には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "薄い層と見える被写体を指定します。例: light mist around [Subject], softer than fog, morning or mountain breath. 逆光を指定し、真っ白にしないようにします。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "薄い霧の例"
+    },
+    {
+      "index": 1,
+      "alt": "Fog"
+    },
+    {
+      "index": 2,
+      "alt": "Atmospheric Haze"
+    },
+    {
+      "index": 3,
+      "alt": "Rain"
+    },
+    {
+      "index": 4,
+      "alt": "Mist"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/altered-state",
+  "sourceHtmlSha256": "2d1fa4a614f9ba3e303099fad3308593989a0cb04199cc6c4084791be687c916",
+  "description": "残像、色のずれ、時間の不安定さ、光学的な歪みや編集を使い、場所ではなく人物の意識を主観的に見せる複数の技法です。単一のフィルターではありません。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "輪郭が尾を引き、色が部屋から外れます。"
+        },
+        {
+          "index": 1,
+          "text": "顔が残像を残し、焦点と速度が不安定になります。"
+        },
+        {
+          "index": 2,
+          "text": "セットがアパートでも、画面は神経系を表します。"
+        },
+        {
+          "index": 3,
+          "text": "薬物、めまい、死、啓示など知覚が物語の中心の場合に使います。少数の特徴を選んで繰り返し、状態に規則を与えます。"
+        },
+        {
+          "index": 4,
+          "text": "残像と色のずれは一つの表現になります。すべてを同時に使うと雑音になります。"
+        },
+        {
+          "index": 5,
+          "text": "人物が普通に認識できる単一の魚眼やフレアとは異なります。映像圧縮の破綻はDatamoshです。"
+        },
+        {
+          "index": 6,
+          "text": "二つの時間の重なりはDouble Exposureです。これらを使う場合も意識の表現として理由が必要です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "長いシャッターの残像、反復プリント、意図的な色温度のずれ、残像、歪むレンズ、時折の重ね合わせなど少数を組み合わせます。人物が分かる程度に保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "プロンプト: perception bent, edges trailing, color unhooked from the room, as if consciousness is slipping, not a random glitch pack."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物の意識が揺らぐ室内で輪郭が尾を引き、色と時間が不安定になる場合に。街の位置関係を示す広い導入ショットには使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Dreamcoreは不安な境界空間や子ども時代の照明を使うジャンル表現です。Altered Stateは普通の場所でも起こる知覚の出来事です。"
+        },
+        {
+          "index": 1,
+          "text": "Datamoshは圧縮の破綻、Double Exposureは画像の重なりです。"
+        },
+        {
+          "index": 2,
+          "text": "Distortionsはレンズの形の歪みです。Altered Stateは歪みに色と時間の変化を加える場合があります。"
+        },
+        {
+          "index": 3,
+          "text": "Dreamcore\n安全を失った懐かしさ。"
+        },
+        {
+          "index": 4,
+          "text": "Datamosh\n映像ファイルを意図的に壊す。"
+        },
+        {
+          "index": 5,
+          "text": "Double Exposure\n二つの時間や自己を一画面に重ねる。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Dreamcore"
+        },
+        {
+          "index": 1,
+          "alt": "Datamosh"
+        },
+        {
+          "index": 3,
+          "alt": "Double Exposure"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Enter the Voidはカメラ、残像、色を身体に留まらない意識に結び付けます。Requiem for a Dreamは速度と接写、編集で酩酊と崩壊を表します。"
+        },
+        {
+          "index": 1,
+          "text": "Fear and Loathing in Las Vegasは広角と不自然な色を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "単一の魚眼、Datamosh、知覚の変化がないDreamcoreの部屋とは異なります。貼り付けた一つの効果、または完全に読めない画面は不十分です。"
+        },
+        {
+          "index": 1,
+          "text": "二〜三の特徴を理由を持って繰り返し、人物と部屋を認識できるように保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のAltered Stateとは？"
+        },
+        {
+          "index": 1,
+          "text": "残像、色、時間の乱れなどを組み合わせ、通常の部屋でなく人物の意識を表す主観的な映像です。"
+        },
+        {
+          "index": 2,
+          "text": "Distortionsとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Distortionsは光学的な形の歪みです。Altered Stateは歪みに色や時間を加えて意識を表します。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "意識そのものが場所になる場合に。位置関係を正確に示す場面の飾りにはしません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "残像、色のずれ、遅い時間など二〜三の特徴を指定し、人物を認識できるようにして無関係なグリッチを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "意識の変化の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Dreamcore"
+    },
+    {
+      "index": 4,
+      "alt": "Datamosh"
+    },
+    {
+      "index": 6,
+      "alt": "Double Exposure"
+    },
+    {
+      "index": 7,
+      "alt": "Altered State"
+    }
+  ]
+}

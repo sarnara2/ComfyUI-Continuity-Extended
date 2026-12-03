@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "effects/transformation",
+  "sourceHtmlSha256": "005d329144f2cfac13c5bd920b6903f42f9637846efc7dfc6ed5787eb7e2ce97",
+  "description": "身体、部屋、物が別のものになる過程を、安定した基準を残しながら連続した画面で見せる技法です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "キスの間にレストランが記憶へ変わり、人物が段階的に動物になります。"
+        },
+        {
+          "index": 1,
+          "text": "液体が顔になります。変化の過程をカットで省かず見せたい場合に使います。"
+        },
+        {
+          "index": 2,
+          "text": "対応する輪郭の幾何学的な変形だけが必要な場合や、新しい場面を始めるだけの場合には不向きです。二つの肖像の対応にはMorphingが適しています。"
+        },
+        {
+          "index": 3,
+          "text": "身体も世界も無作為に溶けると、変化を読む基準が失われます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "何を保つか決めます。人物を固定して世界を変える場合は、姿勢、接触、光を揃え、移動、遮蔽、投影、セット変更、合成で背景を交換します。"
+        },
+        {
+          "index": 1,
+          "text": "身体の変化はメイク、操り人形、デジタルの変化を順に配置し、重さと努力を見せます。新しい状態も自然な光源で照らします。"
+        },
+        {
+          "index": 2,
+          "text": "人物、部屋、物が連続した画面で別のものになるよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "記憶の部屋、生物、顔になる物質など、変化自体が動作の場合に。対応しない二枚の静止画の変形にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Morphingは対応する輪郭を補間します。Transformationは実用的な変化、建築、固定した人物の周囲の世界の交換も含みます。"
+        },
+        {
+          "index": 1,
+          "text": "編集のMorphは変形をショットの継ぎ目に使います。生物の変化は演技やメイクも含みます。"
+        },
+        {
+          "index": 2,
+          "text": "Morphing\n変わる過程を見せる。"
+        },
+        {
+          "index": 3,
+          "text": "Lens Flare\n強い光がレンズに入る。"
+        },
+        {
+          "index": 4,
+          "text": "Anamorphic Flare\n夜の灯りがレンズに筋を描く。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Morphing"
+        },
+        {
+          "index": 2,
+          "alt": "Lens Flare"
+        },
+        {
+          "index": 4,
+          "alt": "Anamorphic Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Vertigoの回転するキスは周囲を記憶へ変えます。Eternal Sunshine of the Spotless Mindは人物の周囲の記憶空間を変化させます。"
+        },
+        {
+          "index": 1,
+          "text": "An American Werewolf in LondonやThe Flyは身体の変化を段階的に見せます。Terminator 2やThe Abyssも形の変化を扱います。"
+        },
+        {
+          "index": 2,
+          "text": "画面を複製せず文法を参考にします。"
+        },
+        {
+          "index": 3,
+          "text": "Vertigo 1958\n回転するキスで周囲がScottieの記憶に変わる。"
+        },
+        {
+          "index": 4,
+          "text": "Eternal Sunshine of the Spotless Mind 2004\n人物の周囲の記憶空間が変化する。"
+        },
+        {
+          "index": 5,
+          "text": "Terminator 2: Judgment Day 1991\nT-1000が場面内で形を変え再形成する。"
+        },
+        {
+          "index": 6,
+          "text": "The Abyss 1989\n水の触手が顔になる。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "すべてが無作為に溶ける変形とは異なります。顔と壁が同時に溶け、基準がない場合は読めません。"
+        },
+        {
+          "index": 1,
+          "text": "安定した知覚の中心を保ち、状態の変化を設計します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のTransformationとは？"
+        },
+        {
+          "index": 1,
+          "text": "身体、部屋、物が別のものになる過程を連続した画面で見せる技法です。"
+        },
+        {
+          "index": 2,
+          "text": "Morphingとの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Morphingは対応する形の幾何学的補間です。Transformationはメイク、セット、安定した人物の周囲の世界の変化も含みます。"
+        },
+        {
+          "index": 4,
+          "text": "いつ使う？"
+        },
+        {
+          "index": 5,
+          "text": "記憶空間、生物、顔になる物質など、変わる過程を観客に見せたい場合に。単純なフェードには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像・動画ではどう指示する？"
+        },
+        {
+          "index": 7,
+          "text": "Transformation of [Subject], a body, room, or object becoming something else in continuous view. 安定する基準と新しい状態を指定します。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "変化の時間経過に伴う画面"
+    },
+    {
+      "index": 3,
+      "alt": "Morphing"
+    },
+    {
+      "index": 5,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 7,
+      "alt": "Anamorphic Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Transformation"
+    }
+  ]
+}

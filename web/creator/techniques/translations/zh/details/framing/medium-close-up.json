@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "framing/medium-close-up",
+  "sourceHtmlSha256": "7089547ba36bf2762afd7ea3870e94be3620d250baa50f81b0557ec3311d0c5e",
+  "description": "Medium Close-Up 通常从胸部或肩膀向上框住人物，保留对白距离；脸、肩及胸前抬起的手仍可辨。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "MCU 适合在乎身体语言的对话：可读出面部思想、轻微耸肩、举杯或香烟，不必退到腰部。"
+        },
+        {
+          "index": 1,
+          "text": "访谈和餐桌覆盖常用此景别，房间只剩一小片；枪套、步态或建筑是信息时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "若台词需要真正特写的面部事实，MCU 仍会显示肩膀与壁纸；对话结束后可换景别。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "下缘在胸部中段或胸骨，抬起的手可以进入画面。"
+        },
+        {
+          "index": 1,
+          "text": "坐谈距离常用 50mm 至 75mm，65 至 75mm 是工作范围而非品牌；肩后仍保留一条环境。"
+        },
+        {
+          "index": 2,
+          "text": "头顶空间正常而非压缩。提示词：Medium close-up of [Subject] from chest up, shoulders and hands still readable."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "对话需保留身体语言时使用，例如餐桌两人或空手参与的电话；需要腰部手势、枪带或无胸部的面部特写时不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Close-Up 是更紧的头和上肩；Medium Shot 从腰部开始，平衡手势和脸。"
+        },
+        {
+          "index": 1,
+          "text": "MCU 位于两者之间：胸部以上，交谈时保留肩膀；不要把腰部镜头称作 MCU。"
+        },
+        {
+          "index": 2,
+          "text": "Close-Up\n读取微表情，适合重要对白。"
+        },
+        {
+          "index": 3,
+          "text": "Medium Shot\n常用覆盖，许多场景在此景别展开。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Close-Up\n眼睛、嘴或扳机等细节就是场景。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Close-Up"
+        },
+        {
+          "index": 1,
+          "alt": "Medium Shot"
+        },
+        {
+          "index": 2,
+          "alt": "Extreme Close-Up"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《盗火线》餐馆在更紧的单人镜头之间保持肩与手；《黑道家族》用 MCU 保留一片房间和举杯。"
+        },
+        {
+          "index": 1,
+          "text": "强调对话距离而非美颜裁切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是没有躯干的 Close-Up 或露出腰部的 Medium Shot，表现为漂浮头或皮带扣。"
+        },
+        {
+          "index": 1,
+          "text": "在胸部裁切，允许手进入，保留一片房间。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Medium Close-Up 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "对话距离中从胸部或肩膀以上拍摄人物，脸为主要信息，肩膀和常见的手势仍可辨。"
+        },
+        {
+          "index": 2,
+          "text": "Medium Close-Up 与 Medium Shot 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Medium Shot 从腰部开始，包含自然下垂的手和腰带；MCU 从胸部开始，更紧。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Medium Close-Up？"
+        },
+        {
+          "index": 5,
+          "text": "人物交谈且不必退到腰部但仍需身体语言时；枪套、步态或需要更紧面部事实时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Medium Close-Up 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Medium close-up of [Subject] from chest up, dialogue distance, shoulders and hands still readable. 可指定 65 至 75mm，保持胸线入画。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Medium Close-Up 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Close-Up"
+    },
+    {
+      "index": 2,
+      "alt": "Medium Shot"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Close-Up"
+    },
+    {
+      "index": 5,
+      "alt": "Medium Close-Up (MCU)"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "lighting/kicker",
+  "sourceHtmlSha256": "1be9ce9a8c8165cea5e4c8578c0e78b12159a2972c81a4b93350f4ed2e63022f",
+  "description": "키커는 피사체 뒤쪽 옆에서 뺨, 턱, 어깨나 물체 가장자리에 주는 비교적 강한 성질의 부분 강조광이다. 전체를 감싸거나 머리카락만 비추는 윤곽광과 다르다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "먼 쪽 얼굴에 화려함이나 위협의 빛 한 줄이 생긴다. 누아르에서는 주광의 그림자 속 인물 턱에 가로등이 닿는 듯 표현한다."
+        },
+        {
+          "index": 1,
+          "text": "상업 인물상에서는 더 부드러운 색으로 뺨의 면을 보여 주는 같은 원리다. 고른 뷰티 빛이나 목에서 광선이 나오는 듯한 결과에는 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "키커는 하나다. 반대쪽에 같은 조명을 더하면 Cross Lighting이다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "작고 강한 광원을 피사체 뒤쪽 축에서 30~60도 옆, 대략 뺨 높이나 조금 위에 둔다. 플래그로 카메라와 코에 닿지 않게 한다."
+        },
+        {
+          "index": 1,
+          "text": "선명한 강조를 위해 주광보다 강한 성질을 사용한다. 차가운 주광에 따뜻한 텅스텐이나 호박색 설비를, 텅스텐에는 흰빛을 대비할 수 있다."
+        },
+        {
+          "index": 2,
+          "text": "[Subject] 뒤쪽 옆의 작은 따뜻한 램프가 먼 턱과 코트 어깨에만 얇게 닿으며 몸에서 빛줄기가 나오지 않게 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "밤 실내의 턱선처럼 주광이 얼굴을 지배하는 상태에서 먼 쪽에 화려함이나 위협을 더할 때 사용한다. 콘서트 효과가 목적이 아니라면 양쪽에 동시에 두지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rim Light는 뺨을 덜 밝히고 전체 윤곽을 따른다. Backlight는 더 직접적으로 뒤에 있다."
+        },
+        {
+          "index": 1,
+          "text": "Hair Light는 턱이 아닌 머리카락을 향한다. Side Lighting은 90도 측면의 주광이지만 Kicker는 주광이 아니다."
+        },
+        {
+          "index": 2,
+          "text": "Rim Light\n인물의 일부를 남기는 그래픽적인 윤곽."
+        },
+        {
+          "index": 3,
+          "text": "Backlight\n어두운 세계에서 어두운 인물을 분리한다."
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n기본 인물 조명에서 시작해 필요에 따라 변형한다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Rim Light"
+        },
+        {
+          "index": 1,
+          "alt": "Backlight"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Double Indemnity와 The Big Combo 계열의 누아르 인물상은 먼 턱과 어깨에 강한 키커를 사용한다. 상업 인물상은 부드러운 주광과 같은 강조를 결합한다."
+        },
+        {
+          "index": 1,
+          "text": "의상보다 광원 위치를 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "전체 윤곽광이나 목에서 나오는 광선이 될 수 있다. 닫힌 빛 선이나 어깨에서 자라는 빛줄기인지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "광원을 줄이고 플래그로 제어해 턱과 옷에만 하이라이트가 닿게 한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Kicker란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "뒤쪽 옆에 두어 뺨, 턱, 어깨나 물체 가장자리에 주는 비교적 강한 강조광입니다. 주광은 아닙니다."
+        },
+        {
+          "index": 2,
+          "text": "Kicker와 Rim Light의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Kicker는 피부와 옷의 국소적인 빛 조각입니다. Rim은 더 얇은 전체 윤곽으로 먼 뺨을 덜 밝힙니다."
+        },
+        {
+          "index": 4,
+          "text": "Kicker는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "주광이 얼굴을 지배하는 상태에서 먼 턱이나 어깨에 화려함이나 위협의 강한 강조가 필요할 때 사용합니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Kicker를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "작고 따뜻한 조명을 뒤쪽 한편에 두고 먼 턱과 어깨에만 빛을 제한하세요. 몸에서 나오는 빛줄기는 제외합니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Kicker example"
+    },
+    {
+      "index": 1,
+      "alt": "Rim Light"
+    },
+    {
+      "index": 2,
+      "alt": "Backlight"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Kicker"
+    }
+  ]
+}

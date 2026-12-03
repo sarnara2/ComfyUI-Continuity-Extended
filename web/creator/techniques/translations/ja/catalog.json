@@ -1,0 +1,1279 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "sourceCapturedAt": "2026-09-28T15:30:37.051936+00:00",
+  "items": {
+    "camera-movement/slow-zoom-in": {
+      "description": "Slow Zoom Inはカメラ本体を固定したまま焦点距離をゆっくり伸ばし、画を狭める撮影手法です。遠近関係は変わらず、世界は滑らずに拡大して見えます。"
+    },
+    "camera-movement/slow-zoom-out": {
+      "description": "Slow Zoom Outは支持台を固定し焦点距離を短くして徐々に画角を広げます。建築と余白が画面に入りますが、カメラは移動しないため真の視差は生じません。"
+    },
+    "camera-movement/crash-zoom-in": {
+      "description": "Crash Zoom Inは通常カメラを固定し、広い画から細部へ焦点距離を急激に変える手法です。歩いて近づくより速く大きさが変わり、目立つ光学的な衝撃を作ります。"
+    },
+    "camera-movement/crash-zoom-out": {
+      "description": "Crash Zoom Outは通常カメラを固定したまま狭い画から一気に広い画へ焦点距離を変え、被写体を周囲の環境に戻す手法です。"
+    },
+    "camera-movement/dolly-in": {
+      "description": "Dolly Inは、車輪付きの支持機材やレールでカメラ全体を動かし、一定のペースで被写体に近づく撮影技法です。カメラの光学的な基準点も移動するため、前景と背景の間に視差が生じ、周囲の空間が徐々に画面から外れていきます。"
+    },
+    "camera-movement/dolly-out": {
+      "description": "Dolly Outは、車輪やレールに載せたカメラ全体を空間内で後退させるショットです。撮影位置そのものが遠ざかるため、実際の視差を伴って世界が広がり、建物の中で被写体が小さく見えます。"
+    },
+    "camera-movement/dolly-left": {
+      "description": "Dolly LeftはTruck Leftとも呼ばれ、車輪やレール上のカメラ全体を左へ横移動します。被写体への向きを保ち、背景の層が視差でずれていきます。"
+    },
+    "camera-movement/dolly-right": {
+      "description": "Dolly RightまたはTruck Rightはカメラ本体をパンせず右へ横移動します。画面の片側から新しい空間が入り反対側が去り、層ごとの視差が移動を示します。"
+    },
+    "camera-movement/pan-left": {
+      "description": "Pan Leftは固定した三脚や雲台の上でカメラを垂直軸の周りに左へ回し、視界を左へ移す撮影手法です。支持台は移動せず、レンズの向きだけが変わります。"
+    },
+    "camera-movement/pan-right": {
+      "description": "Pan Rightは固定したカメラを右へ水平に回転させるショットです。一つの撮影位置から連続して向きを変え、同じ空間の二つの部分をつなぎます。"
+    },
+    "camera-movement/tilt-up": {
+      "description": "Tilt Upはカメラを固定位置で上下に回転させ、低い構図から高い構図へ視線を上げるショットです。三脚は上昇せず、レンズの角度だけが変わるため視点の高さは変わりません。"
+    },
+    "camera-movement/tilt-down": {
+      "description": "Tilt Downは固定位置のカメラを上下に回転させ、高い構図から低い構図へ視線を下げるショットです。三脚を動かさず、空や建物から人物や物体へ視線を移せます。"
+    },
+    "camera-movement/whip-pan": {
+      "description": "Whip Panは画面が水平方向の流れにぼけるほど高速にパンし、新しい構図で急停止します。同じ方向のブラーの中で二つのショットをつなぎ、一回の素早い方向転換に見せられます。"
+    },
+    "camera-movement/whip-tilt": {
+      "description": "Whip Tiltはカメラを上下に激しく回転させ、モーションブラーの後に急停止します。水平のWhip Panに対する上下版で、支持台の移動ではなく速度による衝撃です。"
+    },
+    "camera-movement/pedestal-up": {
+      "description": "Pedestal Upは上下の向きを変えずカメラ全体を垂直に上げます。支柱上でレンズが上昇し視線が上がり、上下の角度を保ったまま建築が画面を下へ流れます。"
+    },
+    "camera-movement/pedestal-down": {
+      "description": "Pedestal Downは上下の向きを変えずカメラ全体を垂直に下げます。一つの軸上を静かに下降し、首振りやクレーンの弧にはなりません。"
+    },
+    "camera-movement/crane-up": {
+      "description": "Crane Upはジブやクレーンでカメラを持ち上げ、人の高さからより広い場所の眺めへ移る手法です。少し後退することもあり、高さの変化と人物を画面内に保つ動きが特徴です。"
+    },
+    "camera-movement/crane-down": {
+      "description": "Crane Downは高い引きの視点からアームでカメラを下降させ、人の高さの構図へ到達する手法です。角度だけでなくレンズの高さが変わり、全景から顔へ連続して近づきます。"
+    },
+    "camera-movement/crane-over": {
+      "description": "Crane Overはジブやクレーンでカメラを持ち上げ弧を描き、上から場面を見下ろします。一回の動きで高さと角度を変え、床を地図にします。"
+    },
+    "camera-movement/jib": {
+      "description": "Jib Shotは短い支点付きアームでカメラを数フィート上げ、下げ、横へ振ります。テーブル、歩行、二人のショットの上で小さく高さを変えるコンパクトなクレーンです。"
+    },
+    "camera-movement/orbit-360": {
+      "description": "360-Degree Orbitは通常、一定半径で常に被写体へ向きながらカメラが一周します。人物を注目の中心に保ち、背景を連続した帯にします。"
+    },
+    "camera-movement/arc-left": {
+      "description": "Arc Leftは被写体を向いたまま周囲を左へ弧状に移動する部分的なドリーです。カットせず会話や部屋の軸を変え、通常は約四分の一周します。"
+    },
+    "camera-movement/arc-right": {
+      "description": "Arc Rightはレンズを被写体に向けたまま右へ部分的に周回し、通常は約四分の一回転します。視線と距離をおおむね保ち、背景を流します。"
+    },
+    "camera-movement/tracking": {
+      "description": "Tracking Shotは動く被写体と一緒に横、前、後ろへ移動し、通常は平行な経路で速度を合わせます。人物の距離、高さ、大きさを保ち、前景、中景、背景が視差で流れます。"
+    },
+    "camera-movement/follow": {
+      "description": "Follow Shotは通常、動く被写体の後ろから一定の距離を保って追います。後頭部が前景となり、前に世界が開くことで追跡、つきまとい、到着を空間へ歩いて入る体験にします。"
+    },
+    "camera-movement/steadicam": {
+      "description": "Steadicamはスレッド、アーム、ベストを用いる機械式の安定装置で、撮影者が歩きながらカメラを浮かせます。手持ちの震えやドリーのレールとは異なる滑らかさで部屋をつなぎます。"
+    },
+    "camera-movement/handheld": {
+      "description": "Handheldはベストやジンバルを使わず身体でカメラを操作し、呼吸、微細な揺れ、重量を画面に残します。レールやモーターではなく重さを持つ人の神経が画面にあります。"
+    },
+    "camera-movement/gimbal": {
+      "description": "Gimbal Shotは電動の安定装置で手持ちや車載の動きを滑らかにします。人がカメラを運びながらロールと細かな揺れを抑え、ドリーより自由で手持ちより安定します。"
+    },
+    "camera-movement/fpv-drone": {
+      "description": "FPV Droneは一人称視点の空中飛行で、カメラが高速で傾き、急降下し、建築の隙間を通り抜けます。ゆっくりしたクレーンや高所の静止空撮ではなく、レンズを持つ競技機の接近と速度です。"
+    },
+    "camera-movement/aerial-pullback": {
+      "description": "Aerial Pullbackはカメラが上昇しながら後退し、人物や建物を風景の小さな点に変えます。地上のクレーンではなくヘリや高いドローンの高度から、場面の主役を人物から地形へ渡します。"
+    },
+    "camera-movement/aerial-push": {
+      "description": "Aerial Push Inは高い位置から下降または接近し、地図の中の一人の人物が分かるまで画角を絞ります。都市、群衆、地形というシステムから一人を選び出します。"
+    },
+    "camera-movement/push-in": {
+      "description": "Push Inはカメラが物理的または仮想的に被写体へ近づき、距離が縮むことで人物が大きくなります。短い圧力の接近で、動きに気づく前に壁が迫るような遅さを使うこともあります。"
+    },
+    "camera-movement/pull-out": {
+      "description": "Pull Outは被写体からカメラを物理的または仮想的に後退させ、人物や細部の周囲に環境を見せる手法です。レンズを変えず、親密な画から状況を示す画へ広げます。"
+    },
+    "camera-movement/static": {
+      "description": "Static Locked-Offは重い三脚にカメラを固定し、一切動かさないショットです。構図、人物の配置、時間が働き、画面は見て回らない生きた絵になります。"
+    },
+    "camera-movement/dolly-zoom": {
+      "description": "Dolly Zoomはカメラ移動と逆方向のズームを組み合わせ、被写体の大きさをほぼ保ちながら背景の遠近感を変える手法です。単なるデジタル背景変形ではなく、移動と焦点距離の変化を対抗させます。"
+    },
+    "camera-movement/dutch-roll": {
+      "description": "Dutch Rollはレンズ軸の周囲でカメラを時間とともに回し、水平な地平を傾いたDutch Angleに変えます。不安が静止した傾きではなく動きとして到来します。"
+    },
+    "camera-movement/camera-roll": {
+      "description": "Camera Rollはレンズ軸の周囲に画面を回し、上方向が失われたように見せます。カメラを回す方法と、重みのある身体の周りで部屋を回す方法があり、小さなDutchの傾きより強い効果です。"
+    },
+    "camera-movement/double-dolly": {
+      "description": "Double Dollyは俳優とカメラを同じ移動台に乗せ、両者の相対位置を固定します。足が滑るようで体重移動がなく、歩くのではなく浮いて進むように見えます。"
+    },
+    "camera-movement/snorricam": {
+      "description": "SnorriCamはカメラを俳優の身体に固定し、装着者へ向けます。顔は画面に留まり、身体とカメラの関係を保ったまま周囲の世界が揺れます。"
+    },
+    "camera-movement/locked-on": {
+      "description": "Locked-Onは車両、落下する身体、回転セットにカメラを固定したように、一つの物や顔を画面に留めて世界を流します。被写体だけが安定点になります。"
+    },
+    "camera-movement/walk-and-talk": {
+      "description": "Walk and Talkは話しながら歩く人物をミディアムで先導するか横から伴走し、情報と位置関係を一緒に進めます。建築が流れる中、動く二人のショットや割り込みのある一人のショットで会話を伝えます。"
+    },
+    "camera-movement/hyperlapse": {
+      "description": "Hyperlapseは時間経過の圧縮と空間内の大きなカメラ移動を組み合わせます。段階的な移動が滑らかな経路になり、群衆や天候が実際の道に沿って速く流れます。"
+    },
+    "camera-movement/slider": {
+      "description": "Slider Shotは通常60〜120cmの小型レール上で行う短く精密な直線移動です。長いドリーレールなしでインタビュー、商品、固定ショットに視差を加えます。"
+    },
+    "camera-movement/lazy-susan": {
+      "description": "Lazy Susanはカメラを固定し被写体を電動回転台で回すか、商品を見せる一定距離でカメラが回ります。距離と大きさを保ち、台が回る場合は奥の壁の視差がほぼ生じません。"
+    },
+    "camera-movement/bolt-cam": {
+      "description": "Bolt Camは超高速カメラを衝突用リグで衝撃点へ投げ出し、接触で止めます。焦点距離の変更ではなく、レールや空圧による物理的な移動が打撃を生みます。"
+    },
+    "camera-movement/aerial": {
+      "description": "Aerialは高く飛ぶカメラから広い地域を見て、人物を大地や街の中の小さな存在にし、地形を地図のように見せます。ヘリ、ドローン、仮想経路を使い、高度と安定した地平が重要です。"
+    },
+    "camera-movement/arc": {
+      "description": "Arc Shotはレンズを被写体に向けたまま円の一部に沿ってカメラを移動します。四分の一か半周で十分で、カットせず場面の軸を変え背景を流します。"
+    },
+    "camera-movement/choreo": {
+      "description": "Choreoは身体とレンズを一つの動きのフレーズとして時間を合わせます。足運び、回転、カメラの支持が同じ拍を共有し、そのフレーズで終わります。"
+    },
+    "camera-movement/conveyor": {
+      "description": "Conveyorは世界をベルトのように扱い、工場や無限の生産ラインに沿って一定速度で横へ移動します。被写体は静止したまま、次の品目が画面を通過できます。"
+    },
+    "camera-movement/dolly": {
+      "description": "Dollyは車輪付きの台にカメラを置き、空間を物理的に移動します。節点が動くため手前、中景、背景に視差が生じ、ズームでは再現できません。"
+    },
+    "camera-movement/falling": {
+      "description": "Fallingは重みと風を伴ってレンズが空中を落ちる動きです。自由落下する身体か視点として、地面が迫り、空気が流れ、地平も安定しないことがあります。"
+    },
+    "camera-movement/fixed-cam": {
+      "description": "Fixed Camはカメラの位置と上下の角度を固定し、動きを被写体や周囲に任せる手法です。支持台はパン、チルト、移動をせず、人物の配置や動きでショットを成立させます。"
+    },
+    "camera-movement/omnidirectional": {
+      "description": "Omnidirectionalは360度カメラで球状の空間を記録し、観客がどの方向も見られるようにします。カメラの後ろがなく、画面外は隠れ場所になりません。"
+    },
+    "camera-movement/pan": {
+      "description": "Panは固定位置からカメラを垂直軸の周囲に水平回転させます。支持台は移動せず、画面が世界を横切る間は地平を水平に保ちます。"
+    },
+    "camera-movement/parallax": {
+      "description": "Parallaxはカメラが移動するとき近い物と遠い物の見かけの相対速度が異なる現象です。手前は速く奥は遅く流れ、その差が世界の層を示します。"
+    },
+    "camera-movement/pass-through": {
+      "description": "Pass Throughは壁、身体、窓を物質が障害にならないようにカメラが通過します。障壁の片側、厚み、次の空間をカットせず一続きに進みます。"
+    },
+    "camera-movement/tilt": {
+      "description": "Tiltは固定位置からカメラを水平軸の周囲に上下回転させます。三脚は動かず、支持台を上げるのではなく角度によって高さを見せたり隠したりします。"
+    },
+    "camera-movement/trucking": {
+      "description": "Truckingは歩く人の横でカメラを横移動させるドリーです。人物の大きさを保ち、歩道や廊下が街路の軸に沿って視差で流れます。"
+    },
+    "camera-movement/wandering": {
+      "description": "Wanderingは被写体の近くを好奇心で漂い、まだ対象を決めずに探すカメラです。既知の情報へ構図を変えるのではなく、何かを見つけるまで見ること自体が行動です。"
+    },
+    "camera-movement/zoom": {
+      "description": "Zoomはカメラを移動させず焦点距離を変える手法です。視差を生じず、近景と遠景が一緒に拡大・縮小し、空間が平坦になったり広がったり見えます。"
+    },
+    "camera-movement/eyes-in": {
+      "description": "Eyes Inは人物の視線へカメラが進み、虹彩が画面を占めるまで近づく手法です。顔の接写で止まらず、白目、虹彩、瞳の光が一つの空間になります。"
+    },
+    "camera-movement/mouth-in": {
+      "description": "Mouth Inは口元へ進み、唇や歯が画面の舞台になるまで近づくカメラ移動です。人物の肖像を越え、口の中を風景のように扱います。"
+    },
+    "camera-movement/eating-zoom": {
+      "description": "Eating Zoomは食べ物を口に運ぶ瞬間へ急激にズームし、箸やスプーンを最後の前景に置いて食欲を強調する手法です。短い光学ズームで、最後の画から料理が分かるようにします。"
+    },
+    "camera-movement/buckle-up": {
+      "description": "Buckle Upはカメラを人物とともに車内へ固定し、車両を三脚として加速を表現します。車内は明瞭に保ち、窓の外の世界を流します。"
+    },
+    "camera-movement/car-chasing": {
+      "description": "Car Chasingは別の車から速度を合わせて追跡を撮影し、道路を舞台に二台の位置関係を見せる手法です。固定された車内視点ではなく、追う側の視点です。"
+    },
+    "camera-movement/car-grip": {
+      "description": "Car Gripはボンネット、ドア、バンパーにカメラを固定し、車体を近景に置いたまま下を流れる路面を映す手法です。カメラが車体と一体になるため、金属と道路の関係を固定して捉えます。"
+    },
+    "camera-movement/road-rush": {
+      "description": "Road Rushはカメラをアスファルト近くに置き、速度を流れ、ヘッドライトと車線を武器として見せます。道路が主題で、車両はなくても成立します。"
+    },
+    "camera-movement/flying-cam-transition": {
+      "description": "Flying Cam Transitionは一続きの飛行で壁や窓を抜け、別の部屋に着地します。建築がトンネルになり、隠しカットではなく移動で空間をつなぎます。"
+    },
+    "camera-movement/through-object-in": {
+      "description": "Through Object Inはカップ、鍵穴、スピーカー、口などを扉としてカメラが入り、被写体へ到着します。物理カメラでは通れない一貫した3D経路で縮尺が変わることもあります。"
+    },
+    "camera-movement/through-object-out": {
+      "description": "Through Object Outは被写体から物を通り抜けて広い世界へ退出し、内部を外部に変えます。視点が人物を離れ、決定的な出来事を直接見ないこともできます。"
+    },
+    "camera-movement/super-dolly-in": {
+      "description": "Super Dolly Inは長く激しい移動で部屋を食い尽くし、強い視差とともに顔が急に近づきます。位置関係が一度の動きでクローズアップに崩れるほどDolly Inを伸ばしたものです。"
+    },
+    "camera-movement/super-dolly-out": {
+      "description": "Super Dolly Outは長い後退で人物を位置関係の中へ放り出し、部屋を一気に開きます。環境が画面を占め、人物は自分では埋められないシステムに残されます。"
+    },
+    "camera-movement/dolly-zoom-in": {
+      "description": "Dolly Zoom Inは車輪で被写体に接近しながらレンズをズームアウトし、人物の大きさを保つか大きくしつつ背景の遠近を歪めます。サイズと空間が食い違う逆方向のズームが要です。"
+    },
+    "camera-movement/dolly-zoom-out": {
+      "description": "Dolly Zoom Outは車輪で後退しながらレンズをズームインし、人物を保つかゆっくり小さくしながら空間を伸ばします。顔を残しつつ部屋が遠ざかります。"
+    },
+    "camera-movement/yoyo-zoom": {
+      "description": "YoYo Zoomはカメラを固定したまま同じ光軸上でズームインとズームアウトを続けて行い、強調と解放を一息で表現する手法です。"
+    },
+    "camera-movement/rapid-zoom-in": {
+      "description": "Rapid Zoom Inは焦点距離を数フレームで急激に変え、カットに近い速さで画を絞ってから保持する手法です。カメラ本体は移動しません。"
+    },
+    "camera-movement/rapid-zoom-out": {
+      "description": "Rapid Zoom Outは被写体から広い画角へ一気にズームアウトし、周囲を急に見せてから画を保つ手法です。驚きや笑いのための公開であり、カメラ本体は移動しません。"
+    },
+    "camera-movement/head-tracking": {
+      "description": "Head Trackingはレンズを頭に固定し、顔を画面に留めたまま背景を回します。頭蓋が三脚となり、振り向きで部屋に視差が生じます。"
+    },
+    "camera-movement/hero-cam": {
+      "description": "Hero Camは低い斜め前方から歩く人物を追い、縁を光で際立たせるコミック風の登場ショットです。高さ、移動、強い輪郭光の組み合わせであり、静止したローアングルではありません。"
+    },
+    "camera-movement/robo-arm": {
+      "description": "Robo Armはロボットカメラがプログラムされた経路を高精度で繰り返し、製品撮影やスタントの合成に同じ動きを使う手法です。人の手ブレがなく、経路自体が表現になります。"
+    },
+    "camera-movement/wiggle": {
+      "description": "Wiggleは近接する二つの視点の間を数センチだけ揺らし、固定画を動くポストカードのように見せる手法です。ドリーのような長い移動ではありません。"
+    },
+    "camera-movement/3d-rotation": {
+      "description": "3D Rotationは人物を仮想空間の回転台上の彫刻として扱います。背景は無限背景や空間でもよく、街路での周回ではなく全方向を見せることが目的です。"
+    },
+    "camera-movement/crane-over-the-head": {
+      "description": "Crane Over The Headはアームを上げ、カメラが人物をほぼ真下に見るまで移動します。終点は高い斜めではなく真上で、人物が地図になります。"
+    },
+    "camera-movement/earth-zoom": {
+      "description": "Earth Zoomは衛星の縮尺から大陸、街路、人物の顔へ、一続きか一続きに見える急速な移動です。入れ子の地理が一つの軸で縮み、滑らかなズームは実際の移動速度の証明ではありません。"
+    },
+    "camera-movement/jib-down": {
+      "description": "Jib Downは短いアームでカメラを数フィート下降させ、近くの前景を視差で滑らせながら親密に被写体へ近づく手法です。都市規模の大きな下降ではありません。"
+    },
+    "camera-movement/jib-up": {
+      "description": "Jib Upは短いアームでカメラを持ち上げ、顔やテーブルから部屋全体を見せる、人の生活空間に合った小規模な上昇です。その場にいる他の人々を見せられ、街並みまで映す必要はありません。"
+    },
+    "framing/extreme-close-up": {
+      "description": "Extreme Close-Up（ECU）は目、口、指先、引き金など一つの小さな特徴で画面を満たすショットです。顔全体より狭く、周囲の空間はほぼ消えます。"
+    },
+    "framing/choker": {
+      "description": "Choker ShotはBig Close-Up（BCU）とも呼ばれ、生え際から顎まで顔を極端に大きく捉えるショットです。頭の端が切れることも多く、肩と背景はほぼ入りません。"
+    },
+    "framing/close-up": {
+      "description": "Close-Upは、通常は頭と肩の上部を収め、周囲の空間よりも顔の細部を優先するショットサイズです。部屋は二次的なものになりますが、顔の一部分だけを切り取るのではなく、人物の頭として認識できる範囲を保ちます。"
+    },
+    "framing/medium-close-up": {
+      "description": "Medium Close-Up（MCU）は通常、人物を胸か肩から上で捉えるショットです。会話距離を保ち、顔、肩、胸の高さに上げた手などを読めます。"
+    },
+    "framing/medium-shot": {
+      "description": "Medium Shotは人物をおよそ腰から上で捉え、顔と身振りを同じ画面に収める基本的なショットサイズです。ウエストショットとも呼ばれます。"
+    },
+    "framing/cowboy-shot": {
+      "description": "Cowboy Shotは人物を太ももの中央か膝から上で捉え、ホルスター付近に下ろした手を画面に残すショットです。アメリカンショットとも呼ばれ、腰から上や全身の画とは異なります。"
+    },
+    "framing/full-body": {
+      "description": "Full Bodyは人物を頭から足先まで完全に収め、輪郭の周囲に少し環境を残すショットです。人物が主役で、場所は画面の縁にあります。"
+    },
+    "framing/long-shot": {
+      "description": "Long Shotは被写体の全身と広い環境を共に見せ、人物を大きな場所の中で小さく捉えるショットです。人物として識別できる一方、世界が画面の大部分を占めます。"
+    },
+    "framing/extreme-long-shot": {
+      "description": "Extreme Long Shot（ELS）は環境、規模、地形、孤立を個人の細部より優先するショットです。人物がいる場合は肖像ではなく、規模を示す小さな点になります。"
+    },
+    "framing/establishing-shot": {
+      "description": "Establishing Shotは場所、地理、時刻、社会的な状況を紹介または再確認するショットです。編集上の役割であり、Wide ShotやExtreme Long Shotの同義語ではありません。"
+    },
+    "framing/master-shot": {
+      "description": "Master Shotは場面の劇的な動作全体と空間の位置関係を一つの撮影設定で捉えるショットです。場面を通して再生できる骨格となり、後から近い画へ切り替えられます。"
+    },
+    "framing/two-shot": {
+      "description": "Two-Shotは二人の中心人物を一つの構図に収め、距離や姿勢を比較できるショットです。二人の間の空間も表現の一部です。"
+    },
+    "framing/three-shot": {
+      "description": "Three-Shotは三人の中心人物を一つの構図に収め、配置によって同盟関係や仲間外れを読み取れるようにするショットです。三つの単独の画を順番につなぐ手法ではありません。"
+    },
+    "framing/group-shot": {
+      "description": "Group Shotは家族、チーム、陪審員など小さな集団を一つの関係として捉えます。位置、高さ、光によって所属や主導権を示します。"
+    },
+    "framing/insert": {
+      "description": "Insert Shotは物語に関わる物、手の動作、画面、文字などを近くから示すショットです。後で重要になる情報を、実際の大きさを保って見せます。"
+    },
+    "framing/cutaway": {
+      "description": "Cutawayは主な行動から一時的に離れ、関連する細部、観察者、同じ世界の別の部分を見せるショットです。状況、反応、時間の圧縮、連続性の補修に使います。"
+    },
+    "framing/reaction-shot": {
+      "description": "Reaction Shotは出来事、台詞、画面外の刺激に対する人物の反応を示すショットです。重要な動作は見ることや受け取ることで、顔や身体がカットの中心になります。"
+    },
+    "framing/over-the-shoulder-frame": {
+      "description": "Over-the-Shoulder Coverage（OTS）は手前の肩や頭を前景に置き、奥の人物の顔にピントを合わせる撮影です。対応する反対側の画で二人の空間的な関係を保ちます。"
+    },
+    "framing/single": {
+      "description": "Singleは一人の中心人物を収めるカバレッジショットであり、ワンテイクの場面とは別です。Clean Singleは他人を画面から外し、Dirty Singleは相手の身体の一部を端に少し残します。"
+    },
+    "framing/cut-ins": {
+      "description": "Cut-inは同じ空間の広い画にすでに存在する対象の細部へ、通常は同じ軸に沿って近づくショットです。手、電話、傷など、広い画では確認できない情報を示します。"
+    },
+    "framing/gesture": {
+      "description": "Gestureは手、視線、重心移動など、一つの表現的な身体の動きに合わせて画の大きさと時間を決める撮影です。静止した物体ではなく動作に意味があります。"
+    },
+    "framing/interview": {
+      "description": "Interviewは安定した大きさで人物を捉え、視線をレンズの少し横に置き、画面外の聞き手を想定するトーキングヘッドの撮影です。聞こえない質問に人物が答えている構図です。"
+    },
+    "framing/product": {
+      "description": "Productは顔の肖像のように物体を主役として照明・構図する撮影です。魅力的な角度、カタログのような明瞭さ、制御した反射を使い、雑然とした部屋の物語上の挿入画とは区別します。"
+    },
+    "framing/video-portraits": {
+      "description": "Video Portraitは一人の人物を安定した大きさで、時間をかけてシンプルに観察する映像です。顔そのものを出来事とし、長く見つめる時間が親密さになります。"
+    },
+    "framing/wide-shot": {
+      "description": "Wide Shotは被写体を周囲の環境と共に広く捉え、人物を小さめにして場所自体が意味を持つようにするショットです。人物をまだ孤立させず、空間を優先します。"
+    },
+    "camera-angles/eye-level": {
+      "description": "アイレベルはカメラを被写体の目の高さに置き、視線と地平線を水平に保つショット。高さや傾きによる上下関係を付けず、対等な関係を示す基本の構図になる。"
+    },
+    "camera-angles/high-angle": {
+      "description": "ハイアングルは、被写体の目より高い位置から斜めに見下ろすショット。真下への撮影ではない。床が多く入り、人物の画面内の比率が小さくなり、上から観察する視点になる。"
+    },
+    "camera-angles/low-angle": {
+      "description": "Low Angleは目線より下から被写体を見上げ、垂直線を収束させ、天井や空に重みを与えます。単にカメラが低いだけでなく、上向きの角度が記念碑性や威圧を生みます。"
+    },
+    "camera-angles/birds-eye": {
+      "description": "Bird's-Eye Viewは高い位置から急角度または真下を見る俯瞰で、人物や家具を地図のように見せます。距離だけでなく高さが重要で、人生を盤上ゲームや儀式として捉えます。"
+    },
+    "camera-angles/worms-eye": {
+      "description": "Worm's-Eye Viewは地面か被写体より下から鋭く見上げ、垂直線を内側へ収束させる極端なローアングルです。被写体は塔になり、カメラはほこりのように小さくなります。"
+    },
+    "camera-angles/overhead": {
+      "description": "Overhead Top-Downはほぼ90度で真下を見て、身体と空間を図形的な配置に平坦化します。顔よりシルエット、小道具、テーブルや部屋の平面図が物語を伝えます。"
+    },
+    "camera-angles/ground-level": {
+      "description": "Ground Levelはレンズをほぼ床に置き、ブーツ、裾、車輪、土を主役にします。街路に沿って見ても急に見上げても、地面から始まる高さが重要です。"
+    },
+    "camera-angles/dutch-angle": {
+      "description": "Dutch Angleはレンズ軸の周りにカメラを傾け、垂直線と地平線を斜めにします。通常は静止した傾きで、重力の下方向が画面下と一致せず世界が軸から外れて見えます。"
+    },
+    "camera-angles/pov": {
+      "description": "POVはカメラを登場人物の目の高さの視覚的な視点とし、本人が見るものを見せます。本人の頭や肩を画面に入れず、背後に座るのではなく視線の中に入ります。"
+    },
+    "camera-angles/profile": {
+      "description": "Profileは頭に対して90度の位置にカメラを置き、片耳、顎、鼻を建築のように見せ、画面外へ視線を向けます。三分の四の顔ではなく、生きた頭の立体感を保つ真横です。"
+    },
+    "camera-angles/three-quarter": {
+      "description": "Three-Quarter Angleは顔をカメラに対して約45度回し、両目を見せたまま奥の頬を後退させます。真正面や真横ではなく立体感を持つ標準的な物語の肖像です。"
+    },
+    "camera-angles/reverse-angle": {
+      "description": "Reverse Angleは視線、会話、対決という同じ空間関係を反対側から見せます。位置関係を反転させつつ180度の線を守り、画面上の方向を一致させます。"
+    },
+    "camera-angles/trunk-shot": {
+      "description": "Trunk Shotは車のトランクや狭い穴の内部から、ふたを開けた人々を見上げます。ふたと縁が下を覗く顔を囲む、具体的な場所からの低い視点であり、駐車場での一般的な見上げではありません。"
+    },
+    "camera-angles/hip-level": {
+      "description": "Hip Levelはベルトやホルスターの高さにカメラを置き、手、歩き方、武器を同じ焦点面に入れます。通常は水平線を保つ高さの選択で、決断するのは手です。"
+    },
+    "camera-angles/shoulder-level": {
+      "description": "Shoulder Levelは目より少し下、歩く相手の肩の高さにカメラを置きます。Eye Levelより形式的でなくLow Angleほど威圧的でもなく、瞳ではなく肩の高さから顔を捉えます。"
+    },
+    "camera-angles/first-person": {
+      "description": "First-Personはレンズを人物の身体的な視点とし、手、呼吸、道具、歩行でその身体の存在を示します。一瞬の視点挿入ではなく、身体を伴う主観が続きます。"
+    },
+    "camera-angles/fourth-wall": {
+      "description": "Fourth Wallは人物の視線を撮影レンズに向け、場面が観客の存在を認めます。カメラは透明な観察者ではなく、部屋の相手や人物が会話に加えた観客になります。"
+    },
+    "camera-angles/object-pov": {
+      "description": "Object POVは道具、ボール、弾丸、電話、車両など小道具が目を持つ視点です。カメラは物に固定され、物は画面内で安定し、その周りの世界が動きます。"
+    },
+    "camera-angles/incline": {
+      "description": "Inclineはカメラをわずかにロールし、完全なDutch Angleではなく床を穏やかに傾けます。地平を数度ずらし、世界全体が倒れたほどではなく傾斜や不安を示唆します。"
+    },
+    "lighting/three-point-lighting": {
+      "description": "Three-Point LightingはKey、Fill、Backlightの三つの役割を使い、一方向の主光で顔を形作り、影を補い、背景から分離する基本的な照明です。主光が最も強く、残りはその比率で決まります。"
+    },
+    "lighting/key-light": {
+      "description": "Key Lightは被写体の主な光の方向、形、露出を決める中心光源です。影はその光から離れる方向に落ち、他の照明はそれに対する比率で決まります。"
+    },
+    "lighting/fill-light": {
+      "description": "Fill Lightは主光が届かない部分のコントラストを下げ、細部を見えるようにする補助光です。通常は反対側から主光より弱く当て、第二の太陽ではなく明暗比を調整します。"
+    },
+    "lighting/backlight": {
+      "description": "Backlightは被写体の後方からカメラ方向へ当たる光で、輪郭を描き背景から人物を分離します。細い縁光にも、煙の中で見える光線にもなります。"
+    },
+    "lighting/rim-light": {
+      "description": "Rim Lightは通常、後方光を遮光して作る細い縁の光で、顔を明るくせず被写体を背景から分離します。帽子のつば、髪、コートの端にハイライトが付きます。"
+    },
+    "lighting/kicker": {
+      "description": "Kickerは被写体の横後方から頬、顎、肩、物体の端に当てる比較的硬いアクセント光です。全体を包む光でも髪だけの縁光でもなく、一筋のハイライトを作ります。"
+    },
+    "lighting/hair-light": {
+      "description": "Hair Lightは被写体の上後方に置く小さな光源で、髪の上部だけを縁のように照らし、質感を背景から分離します。顔は主光か冷たい影のまま保ちます。"
+    },
+    "lighting/eye-light": {
+      "description": "Eye Lightは小さな正面光で虹彩にキャッチライトを作る、または目だけをわずかに明るくする照明です。顔全体の補助光にはせず、顔が暗くても自然な目を保ちます。"
+    },
+    "lighting/high-key": {
+      "description": "High-Key Lightingは比較的低いコントラスト、明るい露出、少ない深い影によって、画面を開放的で読みやすく保つ照明です。明暗比の設計であり、露出オーバーの指示ではありません。"
+    },
+    "lighting/low-key": {
+      "description": "Low-Key Lightingは高いコントラスト、限定した照明、大きな影を使い、画面の大部分を暗く保つ照明です。一つの光だまりだけでも成立し、暗さを露出不足ではなく設計します。"
+    },
+    "lighting/chiaroscuro": {
+      "description": "Chiaroscuroの照明は、強い明暗の対比で立体感を表し、道徳的、心理的、あるいは劇的な緊張を生み出します。暗闇が情報を隠し、光の当たる面だけが、その場面で観客に見せるものを明かします。"
+    },
+    "lighting/rembrandt": {
+      "description": "Rembrandt Lightingは主光を高い位置で約45度横に置き、鼻の影を頬の影につなげ、暗い側の目の下に小さな光の三角形を残す人物照明です。その頬の残りは暗く保ちます。"
+    },
+    "lighting/butterfly-lighting": {
+      "description": "Butterfly Lighting（Paramount Lighting）は主光をカメラ軸上の高い位置に置き、鼻の下の人中に小さな蝶形の影を作る照明です。両頬と両目を明るく保ちます。"
+    },
+    "lighting/loop-lighting": {
+      "description": "Loop Lightingは少し横でやや高い主光により、鼻から口角へ向かう小さな影を作る照明です。鼻の影は頬の影につながらず、ButterflyとRembrandtの中間に位置します。"
+    },
+    "lighting/split-lighting": {
+      "description": "Split Lightingは主光を鼻に対して約90度に置き、顔の中央を縦に分けて片側を明るく、反対側を影にする照明です。暗い頬のRembrandtの三角形やLoopは作りません。"
+    },
+    "lighting/short-lighting": {
+      "description": "Short Lightingはカメラから遠い側の頬を主光で照らし、カメラ側の頬を影にする人物照明です。顔を細く立体的に見せ、観客には光より影が多く見えます。"
+    },
+    "lighting/broad-lighting": {
+      "description": "Broad Lightingはカメラへ向いた顔の側を主光で照らし、手前の頬を明るく、影を奥側に置く照明です。開放的で公的な印象になり、謎を抑えます。"
+    },
+    "lighting/silhouette": {
+      "description": "Silhouetteは明るい背景に対して被写体を暗く置き、顔の立体感ではなく形として見せるショットです。表面の細部を消し、身振りと輪郭で伝えます。"
+    },
+    "lighting/motivated-lighting": {
+      "description": "Motivated Lightingは窓、ランプ、看板、空など、物語世界に存在するか自然に存在し得る光源から来るように設計した照明です。隠れた照明を使っても方向、硬さ、色をその光源に合わせます。"
+    },
+    "lighting/practical-lighting": {
+      "description": "Practical Lightingはランプ、ネオン、ろうそく、画面など、セット内で見える、または存在が自然な光源を実際の照明として使う方法です。その器具や同じ色に合わせた照明が顔を照らします。"
+    },
+    "lighting/available-light": {
+      "description": "Available Lightは撮影側が照明を追加・変更する前から現場にある太陽、空、既存の室内照明だけを使う手法です。その時間帯と元のコントラストを受け入れます。"
+    },
+    "lighting/naturalistic-ambient": {
+      "description": "Naturalistic Ambientは室内や空から来るように見える柔らかく自然な光で被写体を包む照明です。照明を追加しても演出を感じさせず、影と方向をその空間に合うよう保ちます。"
+    },
+    "lighting/bounce-light": {
+      "description": "Bounce Lightは光を壁、天井、反射板などに当て、その面から被写体へ反射させる照明です。面全体が大きな光源となり、方向を残しつつ影を柔らかく包みます。"
+    },
+    "lighting/hard-light": {
+      "description": "Hard Lightは被写体から見て小さな光源による照明で、肌、金属、壁に鋭い影と明確な反射を作ります。質感が強調され、光の減衰は距離によって変わります。"
+    },
+    "lighting/soft-light": {
+      "description": "Soft Lightは被写体から見て大きな光源による照明で、顔や身体を包み、影の境界を緩やかにします。ハイライトは広く弱くなり、質感が目立ちにくくなります。"
+    },
+    "lighting/side-lighting": {
+      "description": "Side Lightingはカメラと被写体を結ぶ線に対して約90度の横から主光を当て、形と質感を強調する照明です。片側が明るく、反対側が影になります。"
+    },
+    "lighting/top-light": {
+      "description": "Top Lightは被写体の真上から照らし、額、鼻筋、肩に光を当て、目のくぼみと顎の下を影にする照明です。天井、設備、上方の実用光を使い、正面の美顔照明とは異なります。"
+    },
+    "lighting/under-light": {
+      "description": "Underlightingは顔の下から光を当て、頬骨や目のくぼみに向かって影を上へ伸ばす照明です。通常の昼光と陰影が逆になり、不気味に感じられることが多いです。"
+    },
+    "lighting/cross-lighting": {
+      "description": "Cross Lightingは被写体を反対側からの二つの主光で照らし、各人物や身体の両側に光と縁を作る照明です。会話、舞台、コンサートでよく使われます。"
+    },
+    "lighting/window-light": {
+      "description": "Window Lightは窓から入るように形作った、大きく方向性のある照明です。部屋の奥へ進むほど暗くなり、建築が光を形作ります。"
+    },
+    "lighting/candlelight": {
+      "description": "Candlelightは小さく暖かい実際の炎またはその模擬光で、約1800Kの色、速い減衰、揺らぎを持つ照明です。炎の近くの顔を照らし、部屋の残りを暗くできます。"
+    },
+    "lighting/neon-practical": {
+      "description": "Neon Practicalsは画面に見えるネオンや類似の看板を実際の主光や強いアクセントとして使い、人物を管の色で照らす方法です。街の照明器具自体がランプになります。"
+    },
+    "lighting/golden-hour": {
+      "description": "Golden Hourは日の出直後や日没直前、太陽が地平線近くにあるときの低い角度の暖かい日光です。影が長く、方向性があり、使える時間は短いです。"
+    },
+    "lighting/blue-hour": {
+      "description": "Blue Hourは日の出前や日没後、太陽が地平線の下にありながら空がまだ光る冷たい薄明の時間です。硬い直射日光はなく、空が大きな冷光源となり、暖かい実用光が点き始めます。"
+    },
+    "lighting/dappled-light": {
+      "description": "Dappled Lightは葉、水、ブラインドなど不規則な遮蔽物が硬い光を分断して作る、まだらな光と影です。模様は有機的で、動くことも多いです。"
+    },
+    "lighting/gobo-lighting": {
+      "description": "Gobo Lightingは光の経路に模様や物体を置き、顔、身体、壁に図形的な影を投影する照明です。部屋の形が人物の上に現れます。"
+    },
+    "lighting/volumetric-light": {
+      "description": "Volumetric Lightはもや、霧、埃、煙などの粒子によって光線を可視化し、被写体だけでなく空気も写す照明です。光の筋が明確な場合はGod Raysなどとも呼ばれます。"
+    },
+    "lighting/cameo-lighting": {
+      "description": "Cameo Lightingは明るく立体的な被写体を暗い環境や黒背景から分離し、人物を光だまりの中に残す照明です。人物は見せ、周囲のセットは隠します。"
+    },
+    "lighting/epiphany": {
+      "description": "Epiphany Lightingは気付きの瞬間に合わせて光が変化し、人物を部屋の中で最も明るく読める存在にする照明です。静的な設定ではなく、理解と共に光が人物を見つけます。"
+    },
+    "lighting/spotlight": {
+      "description": "Spotlightは舞台照明などを集光して硬い境界の光だまりを作り、その周囲を暗くする照明です。人物をその円の中の演者として見せます。"
+    },
+    "lighting/glam": {
+      "description": "Glamは大きな美顔用主光、瞳のキャッチライト、肌への軽い拡散を組み合わせ、顔を魅力的に見せる照明です。光源の大きさ、正面寄りの位置、肌の扱いを含み、特定の鼻の影だけを指しません。"
+    },
+    "composition/rule-of-thirds": {
+      "description": "Rule of Thirdsは画面を九つの等しい区画に分け、重要なものを線や四つの交点に置く構図です。地平線を上下いずれかの三分割線に置き、人物を中央からずらして視線方向に広い余白を残すことが多いです。"
+    },
+    "composition/golden-ratio": {
+      "description": "黄金比構図は、約8対5の比率を持つグリッドや対数螺旋で画面を整理します。主な被写体を三分割線より中央寄りに置き、視線を副次的な要素の曲線に沿って導きます。"
+    },
+    "composition/central-framing": {
+      "description": "Central Framingは人物を光軸上、画面中央の照準に置く構図です。左右の重さを合わせることもありますが、まず人物の位置が重要です。"
+    },
+    "composition/centered-composition": {
+      "description": "Centered Compositionは主要な被写体を中央の垂直軸上またはその近くに置き、画面全体をその軸に沿って整える構図です。壁、家具、周囲の人物を前面からのタブローとして配置します。"
+    },
+    "composition/symmetry": {
+      "description": "対称構図は、通常は画面中央の垂直軸を基準に視覚的な重さをそろえ、左右を対応させる。中央に人物がいるかにかかわらず、世界が設計された、あるいはそう装っているように見える。"
+    },
+    "composition/asymmetry": {
+      "description": "Asymmetryは主要な要素を中央からずらし、色、光、小さな顔、暗い空間、遠い扉など異なる視覚的な重さで釣り合わせる構図です。左右を鏡のようにせず、余白を対抗する重みとして使います。"
+    },
+    "composition/leading-lines": {
+      "description": "Leading Linesは画面内の端、線路、道路、廊下、影、身振りなどを使い、視線を被写体や画面の奥へ導く構図です。中央の顔の飾りではなく、方向を持つ線として使います。"
+    },
+    "composition/frame-in-frame": {
+      "description": "画面内に戸口、窓、アーチ、鏡、隙間などの第二の枠を作り、被写体を囲みます。内側の開口部は境界であり、そこを越える動作に意味を持たせます。"
+    },
+    "composition/negative-space": {
+      "description": "Negative Spaceは被写体の周囲や横に大きく比較的空いた領域を残し、不在を一つの重みとして使う構図です。空、壁、雪、海など、その空白は世界の一部として残ります。"
+    },
+    "composition/foreground-interest": {
+      "description": "花、柵、ガラス、テーブル、身体など目立つ前景物をレンズと被写体の間に置きます。奥行き、尺度、視線の入口、部分的な遮蔽を作ります。"
+    },
+    "composition/layered-depth": {
+      "description": "前景、中景、背景など、少なくとも二つの距離に重要な動作を配置する構図です。奥行きの配置と、どの範囲にピントを合わせるかは別の選択です。"
+    },
+    "composition/diagonal-composition": {
+      "description": "Diagonal Compositionは階段、銃、雨、斜めの身体、角から奥へ続く街路などの斜線や塊を使い、勢い、不安定さ、奥行きを作る構図です。セット自体が斜線を作るためカメラは水平でも構いません。"
+    },
+    "composition/triangular-composition": {
+      "description": "Triangular Compositionは人物や視覚的な塊を三角形に配置し、三つの頂点で画面を支える構図です。頂点は権力、観察者、欲望の対象、底辺は支えや脅威を示すことが多いです。"
+    },
+    "composition/headroom": {
+      "description": "Headroomは頭頂と画面上端の間の余白です。狭ければ圧迫感を作り、広ければ上部を空気、建築、空に委ねます。"
+    },
+    "composition/lead-room": {
+      "description": "Lead Room（Nose Room、Looking Room）は人物が見る、または動く方向の余白です。頭の後ろより視線や進行方向に広く空間を残し、その余白を将来の道筋として使います。"
+    },
+    "composition/short-siding": {
+      "description": "Short Sidingは人物が見ている方向の画面端に顔を近づけ、視線の前の余白を狭め、頭の後ろに広い空間を残す構図です。向かう端が壁のようになり、画面内の未来を奪います。"
+    },
+    "composition/visual-weight": {
+      "description": "Visual Weightは大きさ、コントラスト、色、位置、ピント、顔、動きによって要素が視線を引く強さです。小さな明るい物が大きな暗い塊に匹敵することもあり、物の大きさと注意の大きさは同じではありません。"
+    },
+    "composition/repetition-pattern": {
+      "description": "形、色、線、位置、動作を繰り返し、柱、窓、兵士、ホテルの扉などの体系を見せます。反復の中の違いが物語になります。"
+    },
+    "composition/figure-ground": {
+      "description": "明暗、色、または焦点の差で被写体と背景を分け、一目で人物や物を認識できるようにします。明るさが同じだと被写体が背景に埋もれます。"
+    },
+    "composition/contrast-composition": {
+      "description": "最も明るい塊と最も暗い塊を対比させ、被写体をその一方に置く構図です。中間の灰色よりも明暗のグラフィックな強さを重視します。"
+    },
+    "composition/one-point-perspective": {
+      "description": "一点透視はカメラを面に正対させ、奥へ延びる平行線を通常中央にある一つの消失点へ集めます。廊下や聖堂が奥行きのトンネルや儀式的な秩序を作ります。"
+    },
+    "composition/vanishing-point": {
+      "description": "Vanishing Pointは遠近法で平行線が見かけ上集まる点です。線路、道路、柱廊の到達点となり、人物をその手前の通過点にも、建築が指す対象にもできます。"
+    },
+    "composition/dirty-frame": {
+      "description": "ぼけた肩、ガラス、葉、人混みなどを画面の縁に置き、カメラが人や物のある空間の中にいる感覚を作ります。"
+    },
+    "composition/clean-frame": {
+      "description": "画面の四辺から偶然の物を除き、ぼかしではなく整然とした配置で被写体を際立たせます。実際の街でもスタジオのポスターのような明瞭さを作れます。"
+    },
+    "composition/look-space": {
+      "description": "Look Spaceは人物の視線の前にある空間で、重要な対象が画面外にある場合によく使います。編集では視線と見られる対象の画をつなげることもできます。"
+    },
+    "composition/architexture": {
+      "description": "建築を主題とし、外壁、格子、素材で画面を満たす構図です。人物は建物の細部や大きさを示す存在になります。"
+    },
+    "composition/reflections": {
+      "description": "ガラス、水、金属、鏡の反射を使い、見る人と見られる人や二つの空間を一つの画面に重ねます。フィルターではなく光学的な反射が重なりを作ります。"
+    },
+    "composition/screen-in-screen": {
+      "description": "モニター、電話、テレビ、映画館の画面を映像内に置き、誰かが別の人物の映像を見る構図です。内側の画面固有の切り取り、遅延、映像の乱れも意味を持ちます。"
+    },
+    "composition/tableau": {
+      "description": "人物や物を配置し、ほぼ固定された画面の中で意味が展開する生きた絵画のような構図です。カットの代わりに持続時間で見せます。"
+    },
+    "composition/void": {
+      "description": "Voidは暗闇、白、一様な空白でセットを消し、人物を何もない場所に置く構図です。Negative Spaceが場所の中の空白であるのに対し、Voidは場所自体を消します。"
+    },
+    "composition/voyeur": {
+      "description": "葉、ガラス、格子、遠い窓などの隠れ場所から被写体を見せ、観客が立ち入ってはいけない視点を取る手法です。画面の縁を遮ることも多くあります。"
+    },
+    "composition/windows": {
+      "description": "窓を主題として、建物の複数の開口部にそれぞれの生活を見せる構図です。一人の顔を囲む一つの戸口ではなく、複数の画面の格子を作ります。"
+    },
+    "lenses/ultra-wide-14mm": {
+      "description": "近い位置から非常に広い画角を収め、手前と奥の大きさの差を強調する超広角です。誇張の主な原因は14mmの数値だけでなく近いカメラ位置です。"
+    },
+    "lenses/24mm-wide": {
+      "description": "人物と周囲の場所を極端に伸ばさず同じ画面に収める適度な広角レンズです。身体と建築の両方を見せます。"
+    },
+    "lenses/35mm-moderate": {
+      "description": "50mmより少し広い世界を見せながら自然な遠近を保ち、顔と部屋をともに収める物語撮影の標準的な広角です。"
+    },
+    "lenses/50mm-normal": {
+      "description": "通常の距離から近景を誇張せず遠景を強く圧縮しない、標準的な焦点距離です。遠近はカメラ位置によって決まります。"
+    },
+    "lenses/85mm-portrait": {
+      "description": "離れた位置から顔を大きく収め、背景を大きな面として重ねて人物を分離する短い望遠レンズです。"
+    },
+    "lenses/135mm-telephoto": {
+      "description": "遠くに置いたカメラから人物を大きく収め、奥行きの層を重ね背景が迫るように見せる望遠レンズです。離れた場所から盗み見る感覚を作ります。"
+    },
+    "lenses/200mm-long": {
+      "description": "非常に遠い位置から被写体を大きく収め、奥行きの層を強く重ねる長い望遠レンズです。距離による霞や熱の揺らぎが現れることもあります。"
+    },
+    "lenses/anamorphic": {
+      "description": "撮影時に画像の一方向を圧縮し、上映時に戻すレンズ方式です。レンズによって楕円のボケ、方向性のあるフレア、独特の周辺描写が生じます。横長の画面だけではアナモルフィックとは限りません。"
+    },
+    "lenses/spherical": {
+      "description": "回転対称のレンズ要素で撮影し、アナモルフィックの圧縮を行わない方式です。円い絞りでは円いボケになり、通常の広角の伸びを除き直線を保ちます。"
+    },
+    "lenses/fisheye": {
+      "description": "非常に広い曲線的な投影で、特に中心から離れた直線を曲げる魚眼レンズです。空間が箱ではなくレンズの周囲に包み込まれます。"
+    },
+    "lenses/tilt-shift": {
+      "description": "レンズを撮像面に対して傾けて焦点面を回転させ、必要に応じてレンズを平行移動して遠近を調整する方式です。高い視点と細い焦点面で実際の街を模型のように見せることもできます。"
+    },
+    "lenses/macro": {
+      "description": "小さな物や表面に近く焦点を合わせ、高い倍率で画面を満たす撮影です。質感や非常に浅い被写界深度が画面の中心になります。"
+    },
+    "lenses/probe-lens": {
+      "description": "長く細い接写レンズの小さな先端を狭い空間に入れ、被写体の内部から近距離の移動撮影を可能にする光学系です。"
+    },
+    "lenses/split-diopter": {
+      "description": "画面の一部に近接用の半レンズを置き、近い領域と遠い領域を同時に鮮明にする技法です。通常の深い焦点や二つの焦点距離とは異なります。"
+    },
+    "lenses/vintage-cine": {
+      "description": "古い映画用レンズのコーティングや収差による低いコントラスト、柔らかなハイライト、周辺の独特な描写です。色調整だけではありません。"
+    },
+    "lenses/compression": {
+      "description": "遠いカメラ位置によって奥行きの異なる物の見かけの大きさの差が小さくなり、背景が人物に迫るように見える遠近効果です。望遠レンズはその遠い視点を狭く切り取ります。"
+    },
+    "lenses/magnification": {
+      "description": "撮像面上の被写体の像と実物の大きさの比率です。高倍率は小さな世界を画面に満たし、単なる画面サイズやマクロレンズの名称とは異なります。"
+    },
+    "color/teal-orange": {
+      "description": "Teal and Orangeは暗部や空をシアン寄りのティールへ、肌と暖色の光源をオレンジ側へ寄せる補色のグレーディングです。肌を保護する色相分離であり、銀残しや全体を冷たくする処理ではありません。"
+    },
+    "color/bleach-bypass": {
+      "description": "ブリーチバイパスは現像時に銀を残す、またはその効果を再現し、色素の像に金属的な濃度を重ねる処理。コントラストと粒状感が増し、彩度は落ち、ハイライトは鮮やかさよりも硬さを帯びる。"
+    },
+    "color/monochrome": {
+      "description": "白黒撮影を含むモノクロームは色彩情報を取り除く、または最初から記録せず、明度、質感、形で像を作る。色相はなく、コントラスト、粒状感、輪郭が語る。"
+    },
+    "color/sepia": {
+      "description": "Sepiaはグレースケールを中立の銀色ではなく茶金色へ調色し、白を色あせた紙、黒を暗褐色に近づける仕上げです。全色を残した暖色グレードではなく、写真の化学的な調色を思わせます。"
+    },
+    "color/desaturation": {
+      "description": "低彩度の映像は色相を残しながら色の強さを下げる。世界は冬やほこりを思わせ、残った差し色は語り続けるが、彩度は主張しなくなる。"
+    },
+    "color/hyper-saturation": {
+      "description": "ハイパーサチュレーションは通常の記録を超えて色を強め、漆のつや、熱、夢のように見せる。事実より感情が強く響き、記録映像のパレットではなくなる。"
+    },
+    "color/cool-blue": {
+      "description": "クールブルーは、暗部から多くの場合中間調まで、画面全体を鋼色、シアン、月光の青に寄せる寒色のグレーディング。暖かさを残すなら、物語上救いたい実景照明や顔に限定する。"
+    },
+    "color/warm-amber": {
+      "description": "Warm Amberは中間調と明部をタングステンの蜂蜜色、ろうそく、実用光の輝きへ寄せる全体的な暖色グレードです。安心、家庭、懐かしさを伝え、冷たさより親しみを感じさせます。"
+    },
+    "color/filmic-faded": {
+      "description": "フィルミック・フェードはプリントを模した色調整。黒を完全なゼロから持ち上げ、ハイライトを動画のように切らず滑らかに圧縮し、感光処理を思わせるコントラストにする。HDRの強さとは違い、必ずしも時代物の外観ではない。"
+    },
+    "color/cross-process": {
+      "description": "クロスプロセスは、リバーサルフィルムをカラーネガ用現像液で処理するなど、異なる薬品での現像を模倣し、基本色を本来の色からずらす見た目。コントラストが増し、シアンの影やマゼンタ・黄色へ寄る肌などの化学的な偶然がパレットになる。"
+    },
+    "color/day-for-night": {
+      "description": "デイ・フォー・ナイトは、実際の夜では隠れる地形を見せながら、昼間の撮影を夜に見せる手法。露出、空、ハイライトの制御で偽装するのであり、青く染めるだけでは成立しない。"
+    },
+    "color/tungsten-balance": {
+      "description": "Tungsten Balanceはカメラやフィルムを約3200Kに合わせ、タングステンの実用光をほぼ中立か少し暖かく、昼光などの冷たい光源を青く写す設定です。異なる光源の色を一つの白に揃えず、その違いを残します。"
+    },
+    "color/moonlight-gel": {
+      "description": "月光用ジェルは、月の代わりにシアンや鋼色がかった緑などの寒色の主光源を置く照明。通常は上方や木々越しの大きな光源を使う。方向、縁の光、深い暗部で夜の立体感を保ち、単なる青い色調整にはしない。"
+    },
+    "color/split-tone": {
+      "description": "Split Toningはハイライトとシャドウに異なる色相を割り当て、階調全体を二色の世界として仕上げる方法です。色の組み合わせは自由で、Teal and Orangeは一例にすぎません。"
+    },
+    "color/natural-grade": {
+      "description": "ナチュラルグレードは肌色を忠実に保ち、彩度を抑え、場所本来の色を基準にする。様式的な色分離、銀の硬さ、熱に浮かされた色を避け、色相への主張を控える仕上げだ。"
+    },
+    "color/color-shift": {
+      "description": "カラーシフトは、白黒から有彩色、別世界への移行、ショット内の色温度の変化など、観客に気付かせる色の状態変化。見えないLUTではなく、色の変化そのものが出来事になる。"
+    },
+    "color/vintage": {
+      "description": "Vintageは色あせた染料、必要に応じたHalation、柔らかなコントラスト、変化した時代の色を使い、画像全体を過去のフィルム化学のように見せる処理です。古いレンズやプリント曲線だけではありません。"
+    },
+    "color/palette": {
+      "description": "カラーパレットは、セット、衣装、光、グレーディングを通して限られた色相を規則にする。多すぎる色を雑音と考え、選んだ少数の色に役割を担わせ、場所、時代、物語の状態を区別できる。"
+    },
+    "color/overexposed": {
+      "description": "オーバー露出は、ハイライトを意図的に白く切る、またはにじませ、明るい側の情報を失わせる表現。明るくても細部を保てるハイキー照明とは違い、階調の上端を捨てる選択になる。"
+    },
+    "time-and-motion/slow-motion": {
+      "description": "通常より高いフレームレートで撮影するなどして、実際の出来事より長い時間をかけて再生する技法です。布、粒子、衝撃の細部が見えるようになります。"
+    },
+    "time-and-motion/fast-motion": {
+      "description": "低いフレームレートで撮影する、または速度を変更して、連続した動作を実際より短い時間で再生する技法です。"
+    },
+    "time-and-motion/speed-ramp": {
+      "description": "一つのショットの中で再生速度を変え、衝撃や視線など一瞬を引き伸ばした後に速度を戻す技法です。"
+    },
+    "time-and-motion/freeze-frame": {
+      "description": "動いていた映像から一枚のフレームを保持し、カメラ、人物、世界のすべてを停止させる技法です。結末、冗談、証拠として使えます。"
+    },
+    "time-and-motion/time-lapse": {
+      "description": "長い間隔でフレームを撮影し、雲や影、群衆など遅い変化を短い時間の連続した動きとして見せる技法です。通常の映像の単純な加速とは異なります。"
+    },
+    "time-and-motion/step-printing": {
+      "description": "フレームを反復または省略して動きを段階的に進める技法です。低い撮影レートと長い露光を組み合わせると、各フレームのにじみと断続的な動きが生じます。"
+    },
+    "time-and-motion/reverse-motion": {
+      "description": "記録した動作を逆再生し、雨が上昇し、煙が吸い込まれ、壊れた物が戻るように見せる技法です。場面の順序を逆に語ることとは異なります。"
+    },
+    "time-and-motion/bullet-time": {
+      "description": "動作を停止または極端に遅くしながら、その周囲を視点が移動する技法です。カメラと被写体の時間を分け、瞬間を空間として見せます。"
+    },
+    "time-and-motion/long-take": {
+      "description": "明白なカットを入れず、演技、空間、動作、時間を長く連続させるショットです。人物の配置とカメラが一つの流れを作ります。"
+    },
+    "time-and-motion/one-er": {
+      "description": "場面が見えるカットなしの一つのショットとして進むように設計された表現です。実際の一回の撮影でも、継ぎ目を隠した連結でも成立します。"
+    },
+    "time-and-motion/motion-blur": {
+      "description": "露光中の人物やカメラの動きによって輪郭が伸びたり柔らかくなったりする現象です。動きに対して露光が長いほど筋が強くなります。"
+    },
+    "time-and-motion/stutter": {
+      "description": "フレームを飛ばすか繰り返し、通常同じ構図のまま時間がつまずくように見せる編集です。Step Printingの詩的なにじみやJump Cutの空間の飛びとは異なります。"
+    },
+    "time-and-motion/boomerang": {
+      "description": "短い動作を同じフレームで順再生してから逆再生し、往復を繰り返す効果です。一方向だけの逆再生とは異なります。"
+    },
+    "time-and-motion/infinite-loop": {
+      "description": "最後のフレームを最初につなぎ動きが終わらないようにする、または同じ出来事を選択や知識を変えながら繰り返す表現です。"
+    },
+    "time-and-motion/stop-motion": {
+      "description": "実物の人形や物を撮影のたびに少しずつ動かし、連続する姿勢で動きを作る技法です。手触りのある素材と段階的な動きが特徴です。"
+    },
+    "time-and-motion/low-shutter": {
+      "description": "短いシャッター角度や短い露光で各フレームの動く輪郭を鮮明にし、通常速度の動きを断片的に見せる技法です。長時間露光のぼけとは逆です。"
+    },
+    "time-and-motion/timelapse-glam": {
+      "description": "顔と同一性を保ちながら、衣装、髪、メイクが速く変わる準備の過程を間隔撮影する表現です。"
+    },
+    "time-and-motion/timelapse-human": {
+      "description": "一人をほぼ静止させ、その周囲の群衆を間隔撮影で速い流れにする表現です。人物と世界の時間の差で孤立を見せます。"
+    },
+    "time-and-motion/timelapse-landscape": {
+      "description": "場所の光と天候を間隔撮影し、雲や影の数時間の変化を数秒にする表現です。地形が主題で、人物は尺度を示します。"
+    },
+    "time-and-motion/frozen-in-motion": {
+      "description": "環境や周囲の人々の大半を停止させ、選んだ人物、カメラ、または両方だけを動かす効果です。誰が動けるかという規則が中心です。"
+    },
+    "time-and-motion/moonwalk": {
+      "description": "上体を保ち、片足を滑らせもう一方で押して後方へ移動するダンスです。通常の歩行の逆再生ではありません。"
+    },
+    "effects/lens-flare": {
+      "description": "レンズのガラスや内部で散乱した光がゴースト、筋、画面を覆う霞を生む効果です。光源の角度に追従し、遮られると弱まります。"
+    },
+    "effects/anamorphic-flare": {
+      "description": "明るい点光源がアナモルフィックレンズの円筒形要素に当たり生じる水平の光の筋です。同じレンズによる楕円のボケを伴うことが多くあります。"
+    },
+    "effects/halation": {
+      "description": "明るい光がフィルムの乳剤を通って裏面で反射し、画像内に戻ることでハイライトの周囲に赤や暖色のにじみを作る現象です。レンズフレアや拡散フィルターとは異なります。"
+    },
+    "effects/film-grain": {
+      "description": "フィルム乳剤の銀粒子や色素雲、またはそのデジタル再現によるランダムな質感です。画像の上に貼り付く静止した粒子ではありません。"
+    },
+    "effects/bokeh": {
+      "description": "焦点外の点光源が円、楕円、縁取り、渦などどのように描写されるかという、ぼけの質です。浅い被写界深度そのものではなく、レンズの描写を指します。"
+    },
+    "effects/double-exposure": {
+      "description": "複数の映像を同じフレームに重ねる手法です。カメラ内の再露光、光学プリント、デジタル合成で作り、マットで完全に分けない限り画像が重なります。"
+    },
+    "effects/rack-focus": {
+      "description": "Rack Focusは、一つの連続したショットの中で構図をほぼ保ちながら、ピントの合う面を別の被写体や距離へ移す技法です。注目先が変わるのは、カットやカメラ移動によってではなく、レンズのピント調整機構を回して合焦位置を変えるためです。"
+    },
+    "effects/shallow-focus": {
+      "description": "狭い距離範囲だけを鮮明にし、前景や背景をぼかします。絞り、焦点距離、カメラと被写体の距離を組み合わせる光学的な選択です。"
+    },
+    "effects/deep-focus": {
+      "description": "一つの画像で近景から遠景まで複数の距離を連続して鮮明に見せる手法です。奥行きに動作を配置することと、焦点が全体に合うことは別です。"
+    },
+    "effects/forced-perspective": {
+      "description": "カメラ位置、被写体までの距離、セットの形で見かけの大きさを変える手法です。特定の視点から成立し、視線、家具、接地を一致させる必要があります。"
+    },
+    "effects/light-leak": {
+      "description": "レンズを通らずカメラ本体などの隙間からフィルムやセンサーに入った光による漏光です。通常は画面端から橙色や赤にかぶります。"
+    },
+    "effects/vignette": {
+      "description": "レンズの光量低下、鏡筒、フィルター、色調整などによって画面の端ほど暗くなったり彩度やコントラストが下がったりする効果です。自然な光学的減衰と後処理の楕円は異なります。"
+    },
+    "effects/chromatic-aberration": {
+      "description": "波長ごとの焦点や倍率の違いで輪郭に色の縁が生じる収差です。画面端ほど強い赤とシアンなどの縁や、焦点面の前後で異なる色のぼけが現れます。"
+    },
+    "effects/infrared": {
+      "description": "近赤外線（約700〜900nm）の反射を撮影する方法で、熱を写すものではありません。葉は白く、空は暗く、肌は蝋のように見えることがあります。"
+    },
+    "effects/night-vision": {
+      "description": "残存する光や近赤外線照明を増幅して表示する暗視装置の表現です。通常は緑色、粒子、灯りのにじみ、ゴーグルや照準器の視野を伴います。"
+    },
+    "effects/thermal": {
+      "description": "放射される長波長赤外線を温度として記録し、白熱、黒熱、アイアンボウなどの表示色に変える熱画像です。反射光を写す通常のカメラとは異なります。"
+    },
+    "effects/slit-scan": {
+      "description": "細い隙間を通して移動する図案やカメラを時間をかけて露光し、空間を筋や回廊に引き伸ばす光学技法です。無作為な粒子ではなく規則的な幾何学を作ります。"
+    },
+    "effects/kaleidoscope": {
+      "description": "鏡や放射状の配置で一つの被写体を繰り返し、対称的な模様にする技法です。レンズ前の鏡、または上から見た人物の配置で作れます。"
+    },
+    "effects/light-flash": {
+      "description": "電球、爆発、記憶などで数フレーム画面が白または白に近く飛び、その後戻る時間的な効果です。頂点にカットを隠すこともあります。"
+    },
+    "effects/projection-mapping": {
+      "description": "スクリーン、窓の後ろ、建築などの表面に映像を投影し、それをカメラで撮影する技法です。プロジェクターは光源であり、セットは画面でもあります。"
+    },
+    "effects/match-morph": {
+      "description": "対応する形状を時間とともに補間し、画像、顔、物体を別の形へ連続的に変える効果です。透明度のフェードや画像の重ね合わせとは異なります。"
+    },
+    "effects/altered-state": {
+      "description": "残像、色のずれ、時間の不安定さ、光学的な歪みや編集を使い、場所ではなく人物の意識を主観的に見せる複数の技法です。単一のフィルターではありません。"
+    },
+    "effects/anthropo": {
+      "description": "物や動物を人間の俳優のように画面の大きさ、仕草、視線、反応で演出し、意志があるように見せる手法です。"
+    },
+    "effects/cinemagraph": {
+      "description": "静止写真の一部分だけがループして動き、残りは静止する表現です。全体の静止画や、ショット全体のループとは異なります。"
+    },
+    "effects/collage": {
+      "description": "切った紙、印刷物、異なるフィルム、実写などの断片を一つの画面に組み合わせ、継ぎ目を意図的に見せる構成です。滑らかな光学的な融合ではありません。"
+    },
+    "effects/datamosh": {
+      "description": "キーフレームを除去・破損させ、フレーム間予測によって前の画像が次の画像へ流れ込む、意図的な映像コーデックの破綻です。レンズの誤差ではありません。"
+    },
+    "effects/diorama": {
+      "description": "実物の縮尺模型を大きな物や環境の代わりに撮影します。実際の光が模型に当たり、質感、動き、被写界深度で実物大に見せます。"
+    },
+    "effects/distortions": {
+      "description": "レンズやガラスなどによって直線を曲げ、伸ばし、空間の形を歪める光学的な効果です。樽型、糸巻き型、超広角、特殊なガラスなどを含みます。"
+    },
+    "effects/duplication": {
+      "description": "同じ俳優を一つの画面に複数の実体として登場させる効果です。通常はマットやモーションコントロール、固定カメラの合成を使い、半透明の二重露光とは異なります。"
+    },
+    "effects/echo-print": {
+      "description": "前の姿勢を時間や位置で少しずらした薄い残像として現在のフレームに残す効果です。二つの完全な画像の重ね合わせとは異なります。"
+    },
+    "effects/feedback": {
+      "description": "カメラを自身のライブ映像を表示するモニターへ向け、同じ映像が繰り返し撮影されて縮小する画面の回廊を作るビデオフィードバックです。"
+    },
+    "effects/floating-ui": {
+      "description": "HUD、注釈、データのパネルを物理的な画面だけでなく場面の三次元空間に浮かべる表現です。情報が空間内に存在します。"
+    },
+    "effects/focal-shift": {
+      "description": "一つのショットの中で鮮明な焦点面を別の人物や距離へ移し、カットなしに視線を移動させます。カメラ本体は固定でき、焦点だけが奥行きを移ります。"
+    },
+    "effects/generative": {
+      "description": "規則、粒子、反復によって形が成長し画像が作られる過程を見せる表現です。完成した写真だけでなく生成の仕組みを見せます。"
+    },
+    "effects/levitation": {
+      "description": "支えを隠すか除去し、人や物を通常の重力では不可能な静止した浮遊状態に保つショットです。足下の隙間が浮遊を示し、髪や布は下に垂れます。"
+    },
+    "effects/masking": {
+      "description": "マットや双眼鏡、鍵穴などの形で画面を切り取り、見る行為そのものを見せる技法です。写真は穴の内側にだけ現れます。"
+    },
+    "effects/mixed-media": {
+      "description": "実写、文字、イラスト、素材映像など異なる媒体を一つの画面に組み合わせます。単一の写真に融合させず、媒体の違いを見せます。"
+    },
+    "effects/morphing": {
+      "description": "画像の透明度だけを変えるのではなく、形状を補間して一つの形や画像を別の形へ連続的に変える手法です。"
+    },
+    "effects/object-portal": {
+      "description": "鞄、画面、戸口などの小道具が本来つながらない別の空間への入口になる効果です。物そのものが場面の継ぎ目になります。"
+    },
+    "effects/photogrammetry": {
+      "description": "重なり合う複数の写真から三次元の形状と質感を再構成し、実際の場所をスキャンしたメッシュのように見せる表現です。伸びた質感、欠けた面、わずかな誤差が特徴です。"
+    },
+    "effects/ratio-switch": {
+      "description": "物語の変化に合わせて画像の外側の境界を広げたり狭めたりする技法です。画像を引き伸ばさず、隠れていた領域を見せるか切り取ります。"
+    },
+    "effects/scale-shift": {
+      "description": "同じ部屋に対する身体の大きさを変え、人物が巨人や小人になったように見せる効果です。家具、影、接触も新しい尺度に合わせます。"
+    },
+    "effects/shadow-box": {
+      "description": "人物や建築を塗りつぶした切り絵として複数の層に置き、逆光で影絵の奥行きを作る技法です。"
+    },
+    "effects/transformation": {
+      "description": "身体、部屋、物が別のものになる過程を、安定した基準を残しながら連続した画面で見せる技法です。"
+    },
+    "effects/typography": {
+      "description": "言葉やタイトルを字幕として固定するのでなく、大きさ、視差、表面を持つ物として場面内に置く動くタイポグラフィです。"
+    },
+    "effects/wigglegram": {
+      "description": "数センチ離れた二〜三の視点の画像を短く往復させ、立体感を小刻みな揺れとして見せる表現です。連続したカメラ移動ではありません。"
+    },
+    "effects/x-ray": {
+      "description": "皮膚や表面を透過し、骨や配線など密度の高い内部構造を図のように見せる表現です。反射ではなく透過を扱います。"
+    },
+    "effects/zoetrope": {
+      "description": "回転や反復する動作をストロボのような鮮明な姿勢の断片として見せ、運動がフレームの連続であることを示す表現です。"
+    },
+    "effects/focus-change": {
+      "description": "一つのショットで焦点面を新しい対象へ素早く移す手法です。途中のぼけを短くし、新しい対象がすぐ画面の主役になります。"
+    },
+    "effects/floating-fall": {
+      "description": "身体がゆっくり下へ落ち続けながら、髪やコートに働く重力が遅れて見える落下です。浮遊していても進行方向は地面です。"
+    },
+    "effects/smash-and-grab": {
+      "description": "ガラスの破壊、奪取、手持ちカメラの混乱で、犯罪の現場に近すぎ、遅すぎる視点を作る表現です。"
+    },
+    "effects/cyclope": {
+      "description": "カメラを近すぎる巨大な一つの目として扱い、魚眼の歪みや円形の穴で怪物や機械の視線を作る表現です。"
+    },
+    "effects/particles": {
+      "description": "塵、火花、花粉など、光を受ける数えられる粒子で空気を満たす効果です。一様な霧ではなく個々の粒を見せます。"
+    },
+    "effects/argus": {
+      "description": "身体の多数の瞳、視点の群れ、目に覆われた生物や都市など、見る器官やカメラを画面に増やす表現です。"
+    },
+    "effects/sticker-peel": {
+      "description": "画像が台紙から剥がれるシールのように持ち上がる効果です。厚み、巻き上がる縁、接着面の光、下の層を見せます。"
+    },
+    "effects/selfie-twin": {
+      "description": "スマートフォンを腕で持つ距離の広角画面に、同じ顔を二つ置く表現です。隠れたスタジオカメラではなく自撮りの視点を使います。"
+    },
+    "effects/bubbles": {
+      "description": "シャボン膜の虹色の縁や濡れたハイライトで被写体を屈折させる小さな球を空中に置きます。各泡はぼけた光の円ではなく小さな光学系です。"
+    },
+    "editing/match-cut": {
+      "description": "Match Cutは、つなぎ目で観客が読み取れる視覚的、空間的、音響的、または概念的な共通点によって、二つのショットを結びつける編集技法です。前のショットの終わりと次のショットの始まりが、形、動き、物の種類、あるいは考えを共有することで、単に見え方を切り替えるのではなく、両者の関係を示します。"
+    },
+    "editing/graphic-match": {
+      "description": "Graphic Matchは形、線、色、位置、動きのパターンが似た二つの映像をつなぐカットです。場所や時間が変わっても、共通する輪郭が画面内の同じ位置にあり、形が継ぎ目を越えて観客を導きます。"
+    },
+    "editing/match-action": {
+      "description": "Match on Actionは一続きの動作の途中でカットし、その動きで二つのカメラ位置をつなぐ編集です。前の画で始めた身振りを次の画で終えるため、大きさや角度が変わっても途切れにくくなります。"
+    },
+    "editing/jump-cut": {
+      "description": "Jump Cutは似た構図のまま時間を省略したり画角をわずかに変えたりして、不連続を目立たせる編集です。前後の画が似ているため、別のショットではなく時間の飛躍として感じられます。"
+    },
+    "editing/smash-cut": {
+      "description": "Smash Cutは映像、音、調子、大きさ、時間の強い対比を使った突然の切り替えです。前の場面で作った静けさや終結を、次の映像が混合なしに裏切ります。"
+    },
+    "editing/dissolve": {
+      "description": "Dissolveは前のショットを徐々に薄くしながら次のショットを重ね、一定時間二つの映像を同じ画面に見せる場面転換です。中間では二つの像が重なります。"
+    },
+    "editing/fade": {
+      "description": "Fade In / Fade Outは映像を黒や色の一様な画面へ消す、またはそこから映像を現す切り替えです。別の場面を直接重ねず、場面と空白をつなぎます。"
+    },
+    "editing/wipe": {
+      "description": "Wipeは画面を移動する境界線によって、一つの映像を次の映像へ置き換える手法です。境界の片側には前の場面、反対側には次の場面が見え、境界自体が見える編集になります。"
+    },
+    "editing/iris": {
+      "description": "Irisは円形や任意の形のマスクを動かし、映像を現したり隠したりする場面転換です。マスクの中心で顔や細部を指し示し、画面を開閉します。"
+    },
+    "editing/cross-cut": {
+      "description": "Cross-Cuttingは二つ以上の場所や行動を交互に見せ、しばしば同時進行を示す編集です。それぞれの流れを保ち、「その間に」という関係で時間を競わせます。"
+    },
+    "editing/split-screen": {
+      "description": "Split Screenは二つ以上の映像を同じ画面に同時に表示し、別々の場所や異なる視点を一つの瞬間に共存させる手法です。次のカットを待たず両側が見えます。"
+    },
+    "editing/montage": {
+      "description": "Montageはショットを順序立てて並べ、その組み合わせによって意味や時間の圧縮を作る編集です。各画は独立した映像で、順序、衝突、短時間に凝縮された年月が主張を生みます。"
+    },
+    "editing/axial-cut": {
+      "description": "Axial Cutはほぼ同じカメラ軸上で近い画や遠い画へ切り替え、角度を変えずにショットの大きさを急変させる編集です。前後の視点は共通で、距離だけが飛びます。"
+    },
+    "editing/invisible-cut": {
+      "description": "Invisible Cutは動き、暗闇、遮蔽、ブレ、形の一致、デジタル合成などに編集点を隠す手法です。前後を一続きのショットに見せ、観客に継ぎ目を感じさせません。"
+    },
+    "editing/l-cut-visual": {
+      "description": "J-Cut / L-Cutの映像準備は、カットを越えて音が映像より先に始まる、または後まで続くよう設計した画です。顔、部屋、聞き手を保ちながら別の空間の音を重ねます。"
+    },
+    "editing/crash-cut": {
+      "description": "Crash Cutは二つの映像を混ぜずに激しくつなぎ、継ぎ目自体を衝撃にする編集です。静けさを破るSmash Cutと異なり、出来事の途中から始めたり最初から打撃のように見せたりします。"
+    },
+    "editing/flash-cut": {
+      "description": "Flash Cutは進行中の映像に別の映像を数フレームだけ挿入し、観客が詳しく見る前に戻る、または先へ進む編集です。思考、未来、傷などが稲妻のように一瞬現れます。"
+    },
+    "editing/match-motion": {
+      "description": "Match Motionはカットの前後で動きの方向と速度を連続させ、場所、時間、現実が変わっても一つの動きに乗ってつなぐ編集です。前の動作を次の世界が引き継ぎます。"
+    },
+    "editing/match-split": {
+      "description": "Match Splitは分割画面の境界を越えて線や動きを連続させ、一つの輪郭を二つの世界に共有させる手法です。境界、地平線、身振りなどが視覚的に対応します。"
+    },
+    "editing/quick-cuts": {
+      "description": "Quick Cutsは一呼吸より短いショットを異なる構図で連ね、時間の長さ自体をリズムや圧力にする編集です。同じ画面内の飛躍ではなく、切り替わる速度が意味を作ります。"
+    },
+    "editing/set-transition": {
+      "description": "Set Transitionは壁や建築が変わり、一つの場所が別の場所へ変化する様子を連続したカメラ移動の中で見せる手法です。明確なカットを使わず、セット自体が編集の役割を果たします。"
+    },
+    "editing/transitions": {
+      "description": "Transitionsは場面の継ぎ目を、連続性のために隠すのではなく、観客に見せる動きとして設計した切り替えです。前後を一組として計画し、AからBへどう移るかを表現にします。"
+    },
+    "editing/fragments": {
+      "description": "Fragmentsは出来事を部分的な画の断片から組み立て、どの一つのショットにも映らない全体の動作を観客に推測させる編集です。刃、口、排水口、遅れた手などをつなぎ、全体を画の間に作ります。"
+    },
+    "atmosphere/rain": {
+      "description": "降る水を逆光の筋として見せ、濡れた地面を鏡のように反射させます。逆光がなければ雨粒は消え、地面を濡らさなければ不自然になります。"
+    },
+    "atmosphere/fog": {
+      "description": "濃い水滴が近い距離の奥行きを隠し、灯りを丸くにじませ、人物が近づくまで姿を見せない効果です。"
+    },
+    "atmosphere/mist": {
+      "description": "霧より薄い水滴が空気に層を作り、次の景色を読み取れる状態を保ちます。朝や山の息のような詩的な幕です。"
+    },
+    "atmosphere/haze": {
+      "description": "遠距離の空気による散乱で遠い層ほど薄く、しばしば寒色寄りに見せる大気の霞です。近くの灯りを包む濃い霧ではなく、遠くの稜線で距離を示します。"
+    },
+    "atmosphere/smoke": {
+      "description": "煙草、煙突、タイヤ、戦場などの発生源と方向を持つ燃焼粒子です。光が室内の煙を照らし、筋や渦として空気の量を見せます。"
+    },
+    "atmosphere/dust-motes": {
+      "description": "光の筋の中に浮かぶ個々の塵です。静かな空気の中をゆっくり漂い、部屋全体を覆う霧ではなく光の中で時間を感じさせます。"
+    },
+    "atmosphere/steam": {
+      "description": "列車、マンホール、シャワーなど、熱と冷たい空気の接点から生じる白い水蒸気です。上昇し、風で流れ、薄くなります。"
+    },
+    "atmosphere/snow": {
+      "description": "雪は空中を落ちて地面に積もる氷です。逆光の大きな雪片、静かな空気、通過した人の足跡を作ります。"
+    },
+    "atmosphere/wet-down": {
+      "description": "舗装、アスファルト、車を濡らし、夜の灯りを地面に反射させる処理です。空中に雨が降っている必要はありません。"
+    },
+    "atmosphere/sparks": {
+      "description": "溶接、火災、研磨、煙草から飛ぶ発光した粒です。熱を持ち短い軌道を描き、自ら光るため逆光は必須ではありません。"
+    },
+    "atmosphere/dust-storm": {
+      "description": "風に運ばれた砂塵が太陽を鈍い円盤にし、人物をシルエットにする天候です。遠景だけでなく手前の空気も粒子で満たし、地平線を消します。"
+    },
+    "atmosphere/underwater": {
+      "description": "カメラを水中に置き、光の模様、浮力、粒子、地平線の消失で空気中とは異なる世界を作ります。髪や衣服は水の抵抗でゆっくり動きます。"
+    },
+    "atmosphere/ocean": {
+      "description": "うねり、水平線、海霧、潮の光を持つ海を、人物に対するもう一人の役者として描きます。カメラは空中、船上、岩上にあり、水面下には入りません。"
+    },
+    "genre-looks/film-noir": {
+      "description": "硬い主光と暗い影、ブラインドや街灯の模様、濡れた路面の反射を使う低照度・高コントラストの犯罪映画風の表現です。35mmや50mmの球面レンズと実際の灯りを使い、人物を戸口や路地の光に孤立させます。"
+    },
+    "genre-looks/neo-noir": {
+      "description": "ノワールの硬い光と孤立した人物配置を保ちつつ、銀色の夜をナトリウム灯、ネオン、タングステンなどの色で置き換える現代的な犯罪映画の表現です。"
+    },
+    "genre-looks/german-expressionism": {
+      "description": "歪んだ廊下、描かれた影、硬い光、傾いた建築で、セット自体を人物の心理のように見せる表現です。"
+    },
+    "genre-looks/giallo-look": {
+      "description": "窓やガラスを通す強い原色、ファッション風の室内、脅威へのズームや傾いた画角を使うイタリアのミステリー・ホラー表現です。"
+    },
+    "genre-looks/spaghetti-western": {
+      "description": "乾いた黄土色の風景、補助光の少ない硬い太陽、広い町の画面から望遠の目の極端な接写への切り替えを使う西部劇の表現です。"
+    },
+    "genre-looks/found-footage-look": {
+      "description": "物語の中の人物が撮影し、後に発見または編集された記録として映像を見せる表現です。機器、電池、時刻表示、自動焦点、素人の構図に物語上の理由があります。"
+    },
+    "genre-looks/cinema-verite": {
+      "description": "その場の光、ズームで瞬間を探す構図、撮影者の存在を通して、作り込まれていない出来事を記録するドキュメンタリーの方法です。"
+    },
+    "genre-looks/french-new-wave": {
+      "description": "街や実際の室内、その場の光、手持ちのカメラ、ジャンプカットを使い、磨かれたスタジオ撮影を避けるフランス発のフィクションの表現です。"
+    },
+    "genre-looks/wuxia-look": {
+      "description": "霧の竹林や絹の砂漠、広い風景、ワイヤーによる軽やかな動きで武侠を描く表現です。色は衣装や霧が担います。"
+    },
+    "genre-looks/tech-noir": {
+      "description": "硬い光、雨、孤立した犯罪映画の構図に、画面、LED、企業の高層ビルなどSFの光源と都市を組み合わせる表現です。"
+    },
+    "genre-looks/southern-gothic": {
+      "description": "アメリカ南部の湿度、病的な夕方の金色、苔越しの斑光、玄関の灯り、剥がれた壁で、家族と歴史の腐朽を見せる表現です。"
+    },
+    "genre-looks/cosmic-horror-look": {
+      "description": "極端に広い画面、不自然な幾何学、下からの光、見えすぎる明るさで人間の小ささと理解できない脅威を示す表現です。"
+    },
+    "genre-looks/vaporwave-look": {
+      "description": "ピンクとシアンのグラデーション、大理石、ヤシ、商業施設の蛍光灯、VHSの色にじみを使う低コントラストのパステル表現です。"
+    },
+    "genre-looks/documentary-look": {
+      "description": "観察、インタビュー、アーカイブを組み合わせ、混合した色温度、飾らない照明、焦点を探すズームで証拠のように見せる表現です。架空の作品もこの形式を使えます。"
+    },
+    "genre-looks/blockbuster-gloss": {
+      "description": "高いコントラスト、整えた空や天候、人物の逆光の縁取り、光の筋で、大画面やポスターでも読める冒険映像の仕上げです。"
+    },
+    "genre-looks/arthouse": {
+      "description": "固定カメラ、少し不自然な頭上の余白、自然光や窓の光、空のままの画面で、考える時間を残す表現です。"
+    },
+    "genre-looks/animation": {
+      "description": "光と動きを実写で記録するのでなく、絵、彩色、CGの陰影などで設計するアニメーション表現です。レンズの物理は必要に応じて模倣します。"
+    },
+    "genre-looks/bts": {
+      "description": "撮影班、スタンド、遮光板、未完成のセットを物語の人物と同じ画面に見せ、作品が作られる過程を示す舞台裏の撮影です。"
+    },
+    "genre-looks/dreamcore": {
+      "description": "空の部屋、プール、郊外の廊下を柔らかく低コントラストで見せ、子ども時代の灯りが少し不自然に感じられる境界的な表現です。懐かしさはあっても安全ではありません。"
+    },
+    "genre-looks/dystopian": {
+      "description": "古びた建築、霞、階級、看板によって社会の制度自体を敵として見せる表現です。未来は輝くのでなく、昼でも夜でも使い古され冷たく見えます。"
+    },
+    "genre-looks/magical-realism": {
+      "description": "認識できる現実の世界で一つの不可能な出来事を、通常の窓の光や目線の撮影のまま天候のように扱う表現です。カメラや照明で奇跡を誇張しません。"
+    },
+    "genre-looks/maximalism": {
+      "description": "画面の各領域に色、模様、装飾を詰め込み、混雑を読めるよう照らすことで豊かさ自体を主題にする表現です。"
+    },
+    "genre-looks/photography": {
+      "description": "映画を一枚の写真のプリントのように扱い、決定的な構図と整えた光を重視する表現です。動きは可能ですが、一枚として成立することが基準です。"
+    },
+    "genre-looks/pixel-art": {
+      "description": "目に見えるタイルや低解像度の格子で画像を構築する表現です。世界は連続した粒子ではなく離散的な四角になります。"
+    },
+    "genre-looks/stylistic-suck": {
+      "description": "焦点を探すズーム、安価な映像、意図的に間違えた色温度、白飛びで、作品自身が素人のような不格好さを選ぶ表現です。発見されたテープは必須ではありません。"
+    },
+    "genre-looks/video-game": {
+      "description": "追従カメラ、アイソメトリック、FPSの視線など操作可能なゲームのカメラ規則を使い、空間をレベルとして見せる表現です。"
+    },
+    "genre-looks/weirdcore": {
+      "description": "低解像度、初期ウェブの圧縮、ずれた切り取り、字幕によって馴染みのあるものを不正確に表現し、冗談と脅威を同時に感じさせる表現です。"
+    },
+    "viral-looks/agamemnon": {
+      "description": "Agamemnonは硬い太陽、青銅色の反射、あざ色の夕空で生きた体を古代の金属のように見せる色調です。ショット名ではなく、カメラの高さ、レンズ、人物は別に決めます。"
+    },
+    "viral-looks/ink-riot": {
+      "description": "Ink Riotは、写真のように撮られた人物の周囲の空気を液体の書が占め、黒や色が広がり、垂れ、筆から爆発する表現です。インクは模様ではなく天候であり、カメラと判別できる顔を保ちます。"
+    },
+    "viral-looks/fallen-angel": {
+      "description": "Fallen Angelは墜落後の聖なる光を表します。汚れた教会の空気を通る光、暗い肌、布や影で暗示される傷んだ翼。顔が祭壇となり、衣装は任意です。"
+    },
+    "viral-looks/fairytale-castle": {
+      "description": "Fairytale Castleは絵本の石と現実にはありえない尖塔を小さな人物の周囲に置き、夕暮れを挿絵のように扱います。人物より場所が主役で、カメラ移動ではなく場所の規則です。"
+    },
+    "viral-looks/comic": {
+      "description": "実写の人物とレンズを保ちつつ、硬いインクの輪郭、影の網点、限定した色を加えて印刷された漫画のように見せる表現です。"
+    },
+    "viral-looks/cold-vision": {
+      "description": "Cold Visionは世界を温度として捉えます。吐息と氷のある極寒の色調か、熱の輪郭を示すサーモグラフィーの疑似色を選び、同じ視覚原理を維持します。"
+    },
+    "viral-looks/casual-monster-slayer": {
+      "description": "Casual Monster Slayerは普段着の人物が不可能な怪物退治を淡々と行い、人物と怪物を同じ自然な光で撮る表現です。日常と非日常の衝突がギャグであり、カメラはポスターより通勤の記録に近くします。"
+    },
+    "viral-looks/mighty-fighter": {
+      "description": "Mighty Fighterは大きな構え、硬い輪郭光、玩具箱の色、背後に小さく見える街で、生きたチャンピオンをゲーム筐体の絵のように配置します。固定した勝利ポーズであり、カメラ移動やモーションブラーではありません。"
+    },
+    "viral-looks/canvas": {
+      "description": "実写の人物の構造を保ちながら、筆跡、キャンバスの織り、明るい部分の厚い油絵具を見せる完成した油絵の表現です。"
+    },
+    "viral-looks/pigeons": {
+      "description": "Pigeonsは静止した人物の周りで鳩の群れが紙吹雪のように飛び立ち、翼で空気を埋めてから落ち着く都市の動きです。群れが動き、人物は画面の基準となります。"
+    },
+    "viral-looks/superstar": {
+      "description": "Superstarは美顔用キーライト、キャッチライト、暗示されたフラッシュの壁や群衆、豪華に写る衣装で表紙向けの顔を作ります。光が名声を示し、周囲はすでに注目しています。"
+    },
+    "viral-looks/pearl-earring": {
+      "description": "Pearl Earringは北向きの窓一つ、暗い土色の背景、描かれた光のような肌、宝石の小さな反射でオランダの室内画を表現します。著作物の絵画を複製するものではありません。"
+    },
+    "viral-looks/lsd": {
+      "description": "LSDは光の軌跡、わずかな二重の輪郭、過飽和の実光源、ゆっくり呼吸する壁による知覚の状態です。薬物使用の場面や虹色LUTではなく知覚そのものがセットです。"
+    },
+    "viral-looks/blue-depth": {
+      "description": "Blue Depthはシアンの層を重ね、距離を青のグラデーションで表現します。水中、夜のガラス、濃い空気などで遠方ほど深い青にします。単なる寒色のホワイトバランスではありません。"
+    },
+    "viral-looks/knights-diary": {
+      "description": "Knight's Diaryは金箔の光、鉄の質感、布の泥、外を歩いた聖人のように疲れた顔で、泥のついた装飾写本のページとして画面を扱います。プラスチックの城祭りではなく時代の物質感です。"
+    },
+    "viral-looks/2000s-paparazzi": {
+      "description": "2000s Paparazziはコンパクトデジカメの直射フラッシュ、緑がかったホワイトバランス、壁の硬い影、歩道のまぶしさ、準備していない顔を描きます。盗撮の光で名声を表します。"
+    },
+    "viral-looks/dolphin-ride": {
+      "description": "Dolphin Rideは人物がイルカに乗り、明るい水面を進む不可能な観光を真顔で描きます。正しい水平線と見える水しぶきが必要で、近くを泳ぐだけではありません。"
+    },
+    "viral-looks/multiverse": {
+      "description": "Multiverseは同じ人物を異なる部屋、色調、衣装の並行世界に同時に置きます。各バージョンを区別できなければならず、混ざった二重露光ではありません。"
+    },
+    "viral-looks/skatedog": {
+      "description": "Skatedogはデッキや足元近くのカメラ、広角レンズ、手前のアスファルトで、動物や乗り手のストリートスポーツをギャグとして描きます。大人の立ち高さではなく低く撮ります。"
+    },
+    "viral-looks/sketch": {
+      "description": "探るような輪郭、影のハッチング、明部に残した紙を使い、人物が読める未完成の線画として見せる表現です。"
+    },
+    "viral-looks/monet-muse": {
+      "description": "Monet Museは写真の場面を分割された色の筆触へ溶かし、庭や水を点描で表します。見る人の目で色が混ざり、光が主題になります。単なるぼかしとは異なります。"
+    },
+    "viral-looks/akrill": {
+      "description": "Akrillは厚い盛り上がり、ポスターの輪郭、鮮やかな色、濡れた光沢で、アクリル絵の具を世界の上に乗るプラスチックの皮膜として描きます。染み込んだ色はウォッシュです。"
+    },
+    "viral-looks/magazine": {
+      "description": "Magazineは描画しない誌名のための余白、ファッション照明、小さく見ても分かる衣装を備えた表紙風の肖像です。レイアウトを優先し、文字化けする偽の見出しは描きません。"
+    },
+    "viral-looks/lost-in-a-book": {
+      "description": "Lost in a Bookは開いた本を扉にします。手前の紙、境界となる綴じ目、ページから出てくる挿絵や天候、覗き込むか落ち込む読者。ソファで読書するだけではありません。"
+    },
+    "viral-looks/penguin-ride": {
+      "description": "Penguin Rideはペンギンに乗る人物が氷、雪解け、場違いな街を進む不条理を真顔で描きます。動物が横に立つだけでは乗り物のギャグになりません。"
+    },
+    "viral-looks/3d-render": {
+      "description": "人物を商品ビジュアライゼーションのように、均一な肌のシェーダー、きれいな大域照明、無限背景、整った接地影で計算された存在として見せる表現です。"
+    },
+    "viral-looks/action-figure": {
+      "description": "Action Figureは人物をプラスチックの関節、塗装された衣装、ブリスターパック風の照明を持つ商品にします。素材と縮尺が重要で、衣装を着た実在の俳優だけでは足りません。"
+    },
+    "viral-looks/orbital-presence": {
+      "description": "Orbital Presenceは惑星の上の真空に人物を浮かべ、遮られない硬い太陽光、空気の補助光のない深い黒、鋭い惑星の縁で人物を衛星のように見せます。俳優の背後にスタジオの地球儀を置く表現ではありません。"
+    },
+    "viral-looks/acid": {
+      "description": "Acidは焼けた彩度、溶ける縁、変色した銀、日光で傷んだ染料による損傷プリントの表現です。陽気な虹色のLUTは劣化ではありません。"
+    },
+    "viral-looks/noir": {
+      "description": "Noirは濡れた街路、ブラインド状のゴボ、光の中に潜む犯罪を表します。根拠のある硬いキーライトと深い黒で顔を半分隠し、青緑の暗い写真とは区別します。"
+    },
+    "viral-looks/race-track": {
+      "description": "Race Trackは楕円、縁石の塗装、防護フェンス、観客席で人物や車両をサーキットの幾何学に固定します。速度は閉じた周回であり、普通の高速道路とは異なります。"
+    },
+    "viral-looks/flash-comic": {
+      "description": "Flash Comicは漫画のインク線と網点に強い白いストロボを組み合わせ、印刷画面とパパラッチの閃光を一度に表現します。閃光のない静かな漫画表現とは異なります。"
+    },
+    "viral-looks/paper": {
+      "description": "裂けた紙、見える繊維、紙から切り抜いた人物で世界全体を紙の素材として見せる表現です。折り目のある彫刻はOrigamiです。"
+    },
+    "viral-looks/random-glow": {
+      "description": "Random Glowは光源の説明がつかない光球やアナログの光漏れで、画面に不安定な光が漂う表現です。均一な拡散光ではこの効果になりません。"
+    },
+    "viral-looks/toxic": {
+      "description": "Toxicは空気を汚染物として描きます。病的な緑、黄色いもや、逆光に浮かぶ煙で危険な空気を表現し、粒子のない青緑の色調だけでは毒になりません。"
+    },
+    "viral-looks/broken-mirror": {
+      "description": "Broken Mirrorは割れた鏡の破片ごとに同じ顔を異なる角度や時間で映し、一致しない自己を表現します。一枚の顔にひびを重ねるだけでは足りません。"
+    },
+    "viral-looks/hand-paint": {
+      "description": "実写の画像の上に濡れた筆跡を動かし、塗る行為や画家の手を感じさせる表現です。完成した油絵ではなく制作の過程です。"
+    },
+    "viral-looks/lava": {
+      "description": "Lavaは黒い地殻、オレンジ色の裂け目、下からの熱をキーライト、揺らぐ空気として描く溶融した光です。普通の街路をオレンジに染めても地質にはなりません。"
+    },
+    "viral-looks/marble": {
+      "description": "マーブルは大理石を肌に見立て、白い石目と冷たい光沢で息づく彫像を表現します。石目のない青白い美肌では鉱物らしく見えません。"
+    },
+    "viral-looks/modern": {
+      "description": "Modernはガラスの面、設計された空白、ミースや安藤の幾何学の中の小さな人物で、部屋自体を主題にします。美術設計が先であり、電飾付きのロフトとは異なります。"
+    },
+    "viral-looks/puffin-ride": {
+      "description": "Puffin Rideは人物がパフィンに乗り、崖と水しぶきを背景に真顔で移動する不条理です。オレンジ色のくちばしを見せ、登山者の横に鳥がいるだけの構図とは区別します。"
+    },
+    "viral-looks/origami": {
+      "description": "紙の折り目、平面の色、面の構造で人物や都市を折られた彫刻として見せる表現です。折り目のない裂けた紙とは異なります。"
+    },
+    "viral-looks/two-color": {
+      "description": "Two Colorは二色だけで画面を描くデュオトーンの規則です。印刷を映像に持ち込みます。多数の色が残るティール＆オレンジとは異なります。"
+    },
+    "viral-looks/ultraviolet": {
+      "description": "Ultravioletはブラックライトの映像です。UVランプが白を強く発光させ、その光の下だけの色を作ります。昼光に紫のLUTをかけてもブラックライトにはなりません。"
+    }
+  }
+}

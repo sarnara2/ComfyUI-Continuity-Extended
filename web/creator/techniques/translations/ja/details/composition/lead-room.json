@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "composition/lead-room",
+  "sourceHtmlSha256": "8d6ff1e6c76f7821cfa5cb3bc4b57f400e20b8e7ba1b08337fe2c614cffcfcea",
+  "description": "Lead Room（Nose Room、Looking Room）は人物が見る、または動く方向の余白です。頭の後ろより視線や進行方向に広く空間を残し、その余白を将来の道筋として使います。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "水平の構図が未来を割り当てます。鼻の前の余白は進路、相手、扉になります。"
+        },
+        {
+          "index": 1,
+          "text": "頭の後ろの余白は過去や罠になり、古典的な撮影では通常、前方の余白を確保します。"
+        },
+        {
+          "index": 2,
+          "text": "囚人、質問に追い詰められた嘘つき、壁に衝突しそうな車など、行き場がない人物に余白を与えると場面の圧迫感が弱まります。"
+        },
+        {
+          "index": 3,
+          "text": "Lead Roomは三分割と同義ではありません。歩く人物の前に風景のように広く取ることも、接写で控えめに取ることもできます。"
+        },
+        {
+          "index": 4,
+          "text": "余白が向く方向が定義です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "視線や動きを空いている側へ向けます。画面左へ歩くなら左に広い余白を残します。"
+        },
+        {
+          "index": 1,
+          "text": "歩く人物をパンで追って余白を保つか、到着が目的なら人物に余白を横切らせます。横顔には斜め向きより多めの余白が必要です。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]の視線や歩行の前にLead Room、頭の後ろより注意の方向に広い空間、前方へ進む表現。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "歩行、後で対象へ切り替わる視線、前へ進む印象の撮影に使います。人物を閉じ込めたい場合は余白を与えません。"
+        },
+        {
+          "index": 1,
+          "text": "その場合はShort Sidingが適しています。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Short Sidingは見る方向の画面端に顔を押し付け、余白を頭の後ろに置きます。Rule of Thirdsは顔をずらす結果としてLead Roomを生むことがあります。"
+        },
+        {
+          "index": 1,
+          "text": "Look Spaceは特に画面外の対象を見る視線の領域です。Lead Roomは移動も含みます。"
+        },
+        {
+          "index": 2,
+          "text": "静止した視線はどちらでも表せますが、走る動きにはLead Roomが優先されます。Headroomは垂直方向の余白です。"
+        },
+        {
+          "index": 3,
+          "text": "Short Siding\n人物の前の余白を奪います。"
+        },
+        {
+          "index": 4,
+          "text": "Rule of Thirds\n動きのある均衡の目安として使い、必要なら意図的に崩します。"
+        },
+        {
+          "index": 5,
+          "text": "Golden Ratio\n三分割より目立たない秩序を作ります。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Short Siding"
+        },
+        {
+          "index": 1,
+          "alt": "Rule of Thirds"
+        },
+        {
+          "index": 2,
+          "alt": "Golden Ratio"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "古典的な映画の単独画では視線の前に余白を置くのが標準的な表現です。西部劇やロードムービーではその余白を風景へ広げ、騎手が進む国を見せます。"
+        },
+        {
+          "index": 1,
+          "text": "余白を意図的に奪うと、未来が閉ざされる感覚が生まれます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは意図しないShort Sidingです。横顔が視線方向の端に接し、髪の後ろに広い壁が残ることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "閉じ込める意図がなければ、余白が視線の前に来るまでパンします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるLead Roomとは？"
+        },
+        {
+          "index": 1,
+          "text": "視線や動きの方向に残す余分な空間です。鼻の前を頭の後ろより広く取り、余白を進路として使います。"
+        },
+        {
+          "index": 2,
+          "text": "Lead RoomとShort Sidingの違い"
+        },
+        {
+          "index": 3,
+          "text": "Lead Roomは見る、歩く方向に余白を与えます。Short Sidingは顔を向いている端に置き、余白を後ろに残して圧迫感を作ります。"
+        },
+        {
+          "index": 4,
+          "text": "Lead Roomはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "対象へ向かう視線、歩行、走る車など、立っていても先があると感じさせたいときです。未来を奪いたい場面には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でLead Roomを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "視線の方向と前方の余白を指定します。例：[Subject]の視線や歩行の前にLead Room、後ろより注意の方向に広い空間。画面左を見るなら目の前の左側を空けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Lead Roomの例"
+    },
+    {
+      "index": 1,
+      "alt": "Short Siding"
+    },
+    {
+      "index": 2,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 3,
+      "alt": "Golden Ratio"
+    },
+    {
+      "index": 4,
+      "alt": "Lead Room"
+    }
+  ]
+}

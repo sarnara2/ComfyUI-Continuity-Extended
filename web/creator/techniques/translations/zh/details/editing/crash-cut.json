@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/crash-cut",
+  "sourceHtmlSha256": "eb6f78bf3a4adf8ca1046f31c0a1b3a94ff6a8549bf3f3cb6089624b6c605ac8",
+  "description": "Crash Cut 让两幅完整图像无混合地猛烈相撞，接合本身造成刺痛；常从事件中途开始或从第一帧像鼓点般击打。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "后备箱、人物、已出现的刀，之后故事才解释如何到达这里；或钹、脸和排练直接开始，没有礼貌建立广景。"
+        },
+        {
+          "index": 1,
+          "text": "下一画面必须立即造成冲击，可用于打击节奏、从事件中途开始或拒绝柔和开场。"
+        },
+        {
+          "index": 2,
+          "text": "刚建立的宁静应被背叛时更接近 Smash Cut；同一机位跳时间是 Jump Cut。"
+        },
+        {
+          "index": 3,
+          "text": "仅几帧打断是 Flash Cut；不要以故事无法合理支持的刺激开场。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "A 到 B 硬切，在景别、亮度或内容冲击上形成巨大差异，不混合；B 常已在动作中。"
+        },
+        {
+          "index": 1,
+          "text": "后续时间重置应以标题或年轻发型等清楚标记，使冲击成为结构而非事故。提示词：crash cut on [Subject], two images colliding with no polite blend, a hard join that should sting."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "从结果开场、击中强拍或拒绝建立镜头礼节时使用；相似广景之间不适合。"
+        },
+        {
+          "index": 1,
+          "text": "A 是长祈祷可考虑 Smash；B 只持续三帧可考虑 Flash。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Smash Cut 打破已建立的宁静或结束状态；Crash Cut 强调碰撞本身，常在状态建立前发生。"
+        },
+        {
+          "index": 1,
+          "text": "Jump Cut 保持相似画面；Flash Cut 太短，不能成为新场景。"
+        },
+        {
+          "index": 2,
+          "text": "Quick Cuts 是一串短镜，Crash 是一次猛烈剪接。"
+        },
+        {
+          "index": 3,
+          "text": "Smash Cut\n下一画面应带来冲击。"
+        },
+        {
+          "index": 4,
+          "text": "Jump Cut\n不要抚平，展示跳跃。"
+        },
+        {
+          "index": 5,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Smash Cut"
+        },
+        {
+          "index": 2,
+          "alt": "Jump Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《好家伙》从后备箱开始，后来补充导致这一刻的人生；《搏击俱乐部》从危机开始再回溯路径。"
+        },
+        {
+          "index": 1,
+          "text": "《爆裂鼓手》和《梦之安魂曲》以硬切形成节奏打击；借用冲击和延迟解释。"
+        },
+        {
+          "index": 2,
+          "text": "《好家伙》（1990）\n后备箱场景先于亨利早年生活的叙述。"
+        },
+        {
+          "index": 3,
+          "text": "《搏击俱乐部》（1999）\n开场危机之后呈现导致它的路径。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是宁静后的 Smash Cut 或几帧的 Flash Cut；长安静铺垫或 B 太短不足以成为场景是信号。"
+        },
+        {
+          "index": 1,
+          "text": "碰撞两个完整画面，若结构需要从事件内部开始，使用硬切。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Crash Cut 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "两幅完整图像无混合地硬切碰撞，接合造成冲击，常从事件内部开始或像鼓点。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Cut 与 Smash Cut 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Smash 打破建立好的宁静或结束；Crash 强调碰撞本身，常从场景第一帧拒绝建立状态。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Crash Cut？"
+        },
+        {
+          "index": 5,
+          "text": "下一画面须立即造成冲击或故事从结果内部开始时；同一相似构图中跳时间不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Crash Cut 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Crash cut on [Subject], two images colliding with no polite blend, a hard join that should sting. 指定两图，无混合，必要时让 B 已在动作中。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Crash Cut 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Smash Cut"
+    },
+    {
+      "index": 5,
+      "alt": "Jump Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Crash Cut"
+    }
+  ]
+}

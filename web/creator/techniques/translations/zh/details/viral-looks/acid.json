@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/acid",
+  "sourceHtmlSha256": "98449160d89b12f809fbb8f8cc11b4f6beb2a453d3e48d916434bc273ba3e14e",
+  "description": "Acid 是受损底片般的视觉风格：烧灼的色彩、融化边缘、偏移的银色和长时间暴晒的染料。节庆彩虹 LUT 并不能体现损坏。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合失控的夜晚、海报或化学受损的记忆：面孔仍清晰，边缘融化，品红和黄色过曝。LSD 则强调湿润的感知变化。"
+        },
+        {
+          "index": 1,
+          "text": "Acid 是晒坏后的印片；Cross Process 是相近的化学冲洗错误。"
+        },
+        {
+          "index": 2,
+          "text": "不适合超市般的真实场景，也不要加入拖影；拖影属于 LSD。"
+        },
+        {
+          "index": 3,
+          "text": "如果看起来喜庆而非受损，就成了派对滤镜。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "视平机位，35 至 50 毫米镜头，固定拍摄。保持面孔可辨。"
+        },
+        {
+          "index": 1,
+          "text": "要求融化边缘、过饱和品红和黄色及偏移的银色；除非同时想要 LSD，否则不要加入拖影。"
+        },
+        {
+          "index": 2,
+          "text": "选择一种重点。提示词：Acid look on [Subject], burned chroma, melting edges, a print left in the sun too long."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合化学失控的夜晚、海报或受损记忆；不要做成彩虹派对调色，也不要无意中加入 LSD 拖影。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "LSD 是湿润拖影和呼吸般变化的墙壁；Acid 是印片损坏。"
+        },
+        {
+          "index": 1,
+          "text": "Cross Process 是特定冲洗失误造成的色相偏移；Acid 是融化、烧灼和日晒受损染料的整体效果。"
+        },
+        {
+          "index": 2,
+          "text": "不是喜庆 LUT。"
+        },
+        {
+          "index": 3,
+          "text": "LSD\n感知本身成为场景。"
+        },
+        {
+          "index": 4,
+          "text": "Cross Process\n有意使用错误化学处理。"
+        },
+        {
+          "index": 5,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "LSD"
+        },
+        {
+          "index": 2,
+          "alt": "Cross Process"
+        },
+        {
+          "index": 3,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《遁入虚无》可能与 LSD 重叠，但其染料效果也可作为烧灼色彩参考；《春假》将色彩推向刺痛感。"
+        },
+        {
+          "index": 1,
+          "text": "重点是化学受损，不是派对滤镜；借鉴手法，不复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见问题是彩虹 LUT，或在融化效果上叠加 LSD 拖影；结果看起来喜庆而非受损。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：呈现融化、烧灼染料，并保持面孔可辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Acid 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "受损印片风格：烧灼色彩、融化边缘和暴晒染料；属于化学损伤而非彩虹调色。"
+        },
+        {
+          "index": 2,
+          "text": "Acid 与 LSD 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "LSD 是拖影和呼吸般变化的墙壁；Acid 是印片的融化与烧灼。拖影属于 LSD，损坏属于 Acid。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Acid？"
+        },
+        {
+          "index": 5,
+          "text": "适合失控夜晚、海报和化学受损记忆；避免日常超市真实感和派对彩虹色。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Acid 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "保持面孔可辨，然后写：Acid look on [Subject], burned chroma, melting edges, a print left in the sun too long. 除非想要 LSD，否则禁止拖影。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Acid 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "LSD"
+    },
+    {
+      "index": 5,
+      "alt": "Cross Process"
+    },
+    {
+      "index": 6,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 7,
+      "alt": "Acid"
+    }
+  ]
+}

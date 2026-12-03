@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "effects/scale-shift",
+  "sourceHtmlSha256": "f16f130161efd39e73c76ef6ccebc741415c381ce325cac5d20f944cab93d037",
+  "description": "Scale Shift 让身体相对于同一房间突然变大或变小；家具、阴影与接触必须符合新的比例。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人物在厨房中，桌子成为风景；或一只手变成建筑。"
+        },
+        {
+          "index": 1,
+          "text": "地理没有切换，改变的是尺度。"
+        },
+        {
+          "index": 2,
+          "text": "相对大小就是镜头情节时使用；同名术语有时也指《敦刻尔克》的不同叙事时长。"
+        },
+        {
+          "index": 3,
+          "text": "那是剪辑时间尺度而非光学大小，不应混在一个提示词中。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定房间素材，以超大家具、微缩物、分尺度合成或在同一建筑中重印不同身高的人物实现。"
+        },
+        {
+          "index": 1,
+          "text": "阴影及接触须匹配新大小：巨人在相同主光下投出更大影子；Forced Perspective 可帮助静态对齐。"
+        },
+        {
+          "index": 2,
+          "text": "提示主体尺度变化：the body suddenly giant or tiny against the same room."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "人在熟悉走廊变成玩具，或在娃娃屋变成怪物时使用；仅放大细节而不改变身体与房间比例的 Close-Up 不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Forced Perspective 以静态位置对齐不同实际尺度，使其形成预期关系；Scale Shift 强调这一关系的改变。"
+        },
+        {
+          "index": 1,
+          "text": "Magnification 更靠近细节，不会让整个身体在房间里变小。"
+        },
+        {
+          "index": 2,
+          "text": "Forced Perspective\n不靠数字特效改变表观大小。"
+        },
+        {
+          "index": 3,
+          "text": "Magnification\n比特写更靠近。"
+        },
+        {
+          "index": 4,
+          "text": "Lens Flare\n光强得不再礼貌。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Forced Perspective"
+        },
+        {
+          "index": 2,
+          "alt": "Magnification"
+        },
+        {
+          "index": 3,
+          "alt": "Lens Flare"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《亲爱的，我把孩子缩小了》和《蚁人》将身体与错误尺度的家具、草地并置；《敦刻尔克》和《盗梦空间》则是不同叙事时钟的时间尺度近亲。"
+        },
+        {
+          "index": 1,
+          "text": "前两者用于光学尺寸，后两者用于剪辑时间。"
+        },
+        {
+          "index": 2,
+          "text": "《敦刻尔克》（2017）\n陆、海、空线索持续时间不同后汇合。"
+        },
+        {
+          "index": 3,
+          "text": "《盗梦空间》（2010）\n不同梦境层级以不同表观速率展开。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Close-Up 或变焦：脸很大但房间比例正常，或镜头切近却家具尺度不变。"
+        },
+        {
+          "index": 1,
+          "text": "保持相同建筑，改变身体与房间的比例，并匹配接触。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Scale Shift 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "身体在相同房间中突然成为巨大或微小的光学事件；另有独立的不同叙事时长含义。"
+        },
+        {
+          "index": 2,
+          "text": "Scale Shift 与 Forced Perspective 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Forced Perspective 通过静态摆位形成表观尺度关系；Scale Shift 强调已知房间中身体尺寸关系发生变化。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Scale Shift？"
+        },
+        {
+          "index": 5,
+          "text": "已知空间中的大小本身是笑点或威胁时；只需更近镜头或交替不同时间线不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Scale Shift 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Scale shift of [Subject], the body suddenly giant or tiny against the same room. 保持建筑，匹配阴影并指定新尺寸。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Scale Shift 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Forced Perspective"
+    },
+    {
+      "index": 5,
+      "alt": "Magnification"
+    },
+    {
+      "index": 6,
+      "alt": "Lens Flare"
+    },
+    {
+      "index": 8,
+      "alt": "Scale Shift"
+    }
+  ]
+}

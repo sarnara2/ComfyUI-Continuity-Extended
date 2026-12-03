@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/eating-zoom",
+  "sourceHtmlSha256": "56844b411a03d629de19dae08801a8db5bd0b1c2695be5503f8f35ed617bf71b",
+  "description": "Eating Zoomは食べ物を口に運ぶ瞬間へ急激にズームし、箸やスプーンを最後の前景に置いて食欲を強調する手法です。短い光学ズームで、最後の画から料理が分かるようにします。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一口を場面の中心にします。麺、初デート、食事を楽しむ悪役など、食べ物が口に届く瞬間へ一気に寄ります。"
+        },
+        {
+          "index": 1,
+          "text": "光の当て方によってコミカルにも官能的にもなります。食卓全体を見せる引きの画には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "最後まで店内が見えるなら急速な寄りになっていません。食べ物が映らなければMouth Inになります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一秒未満の急なズームで一口に寄り、その画を保つと指定します。"
+        },
+        {
+          "index": 1,
+          "text": "ドリー移動は使いません。湯気、照り、滴りなどで食べ物らしさを示します。"
+        },
+        {
+          "index": 2,
+          "text": "顔は一部だけでも構いません。プロンプト例：[Subject]にEating Zoom、一口へ急接近、箸かスプーンを最後の前景に置き、食欲を強調する。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "食べる一口そのものが出来事である場合に使います。空の皿や食卓全体には使いません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom Inは何にでも着地できますが、Eating Zoomは食べ物が口に届く瞬間に寄ります。Mouth Inは料理がなくても口の中へ移動します。"
+        },
+        {
+          "index": 1,
+          "text": "Macroは大きさの指定であり、多くは固定画で急なズームではありません。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom In\n衝撃、気付き、コミカルな決めを強調します。"
+        },
+        {
+          "index": 3,
+          "text": "Mouth In\n発話や食欲を場面の中心にします。"
+        },
+        {
+          "index": 4,
+          "text": "Macro\n微細な対象を物語の中心にします。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "Mouth In"
+        },
+        {
+          "index": 4,
+          "alt": "Macro"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『タンポポ』は一口を場面の中心として扱います。ASMRの食卓動画は同様の表現を穏やかに使っています。"
+        },
+        {
+          "index": 1,
+          "text": "静止した最終画から料理が分かるようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはMouth Inや店内全体の引きの画です。最後の画に食べ物がない、または食堂全体がまだ見えることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "一口へ一気にズームし、食器を最後の前景に置いて画を保ちます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるEating Zoomとは？"
+        },
+        {
+          "index": 1,
+          "text": "一口へ急速にズームし、食べ物や食器を最後の前景に置く手法です。食欲を強調します。"
+        },
+        {
+          "index": 2,
+          "text": "Eating ZoomとMouth Inの違い"
+        },
+        {
+          "index": 3,
+          "text": "Mouth Inは口の中へ移動します。Eating Zoomは食べ物を中心にした光学ズームで、一口の瞬間で終わります。"
+        },
+        {
+          "index": 4,
+          "text": "Eating Zoomはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "一口が場面の出来事であるときです。食卓全体を見せる撮影には使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でEating Zoomを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "食べ物が口に届く瞬間へ急に寄ると指定します。例：[Subject]にEating Zoom、一口へ急接近、箸かスプーンを最後の前景に置く。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Eating Zoomの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "Mouth In"
+    },
+    {
+      "index": 7,
+      "alt": "Macro"
+    },
+    {
+      "index": 9,
+      "alt": "Eating Zoom"
+    }
+  ]
+}

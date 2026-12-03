@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "editing/cross-cut",
+  "sourceHtmlSha256": "72f662e2cf6f45f20d985bb19cb41c91440743304402bb5e876db6fe5d6a408a",
+  "description": "Cross-Cutting 在两个以上地点或动作线之间交替，通常暗示同时发生；每条线都是完整行动，剪辑表达“与此同时”。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "一个房间里洗礼，其他房间里杀戮。"
+        },
+        {
+          "index": 1,
+          "text": "电影不等一边结束，而交织仪式和谋杀，使两者处于同一时态。"
+        },
+        {
+          "index": 2,
+          "text": "也可在不同门口的行动间切换，让观众推断即将相遇，再揭示地理误判；同时性、对比或误导是动力。"
+        },
+        {
+          "index": 3,
+          "text": "需要从不同图像压缩成一个想法时用 Montage；两个房间必须同时可见时用 Split Screen。"
+        },
+        {
+          "index": 4,
+          "text": "公平误导依赖推断，不应先展示相同门牌却事后宣称不同门。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "分别拍摄可被打断的行动线，保持清晰地理、可读时间或时钟；若设计误门惊喜，细节应相容但不矛盾。逐渐缩短交替可让时钟竞速。"
+        },
+        {
+          "index": 1,
+          "text": "钟声或誓言可跨画面延续连接行动线。提示词：cross-cutting between [Subject] and a simultaneous other line, suspense by alternation, two clocks racing."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "突袭对门铃、仪式对犯罪或多个梦境层级须共同计时适用；不要只堆一场戏未用覆盖。"
+        },
+        {
+          "index": 1,
+          "text": "没有第二条时间线就只是普通剪辑。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Montage 以图像碰撞形成论点或压缩数月；Cross-Cutting 保持平行行动。Smash Cut 只是一次对比剪接。"
+        },
+        {
+          "index": 1,
+          "text": "Split Screen 同时展示双方而非交替；L-Cut 可在另一地点画面上延续声音。"
+        },
+        {
+          "index": 2,
+          "text": "Montage\n需要把数月放进一分钟。"
+        },
+        {
+          "index": 3,
+          "text": "Smash Cut\n下一画面应带来冲击。"
+        },
+        {
+          "index": 4,
+          "text": "Match Cut\n两个影像表达同一想法。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Montage"
+        },
+        {
+          "index": 2,
+          "alt": "Smash Cut"
+        },
+        {
+          "index": 4,
+          "alt": "Match Cut"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《教父》将洗礼与竞争对手遇害交叉；《沉默的羔羊》交替 FBI 突袭和门铃，随后揭示地理误判。"
+        },
+        {
+          "index": 1,
+          "text": "《盗梦空间》交替梦境层级，使时钟相互施压；借用交织而非复制调度。"
+        },
+        {
+          "index": 2,
+          "text": "《沉默的羔羊》（1991）\nFBI 突袭与凶手门铃交叉，随后揭示地理。"
+        },
+        {
+          "index": 3,
+          "text": "《教父》（1972）\n洗礼与迈克尔对手遇害交叉。"
+        },
+        {
+          "index": 4,
+          "text": "《盗梦空间》（2010）\n高潮交替梦境层级。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Montage 式概念碰撞或 Split Screen 同时显示；第二条线没有时间动力，或两条线显然是同一走廊是信号。"
+        },
+        {
+          "index": 1,
+          "text": "建立两个地理空间、暗示同时性；若误导门的位置，应提供公平揭示。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Cross-Cutting 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "在两个以上地点或动作线之间交替，通常暗示同时发生，各线保持独立行动。"
+        },
+        {
+          "index": 2,
+          "text": "Cross-Cutting 与 Montage 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Montage 并置图像以压缩时间或形成想法；Cross-Cutting 交织持续进行的平行行动。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Cross-Cutting？"
+        },
+        {
+          "index": 5,
+          "text": "突袭与门铃、誓言与谋杀或两场逃脱须共同计时时；单室未用镜头堆叠不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Cross-Cutting 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Cross-cutting between [Subject] and a simultaneous other line, two clocks racing. 指定两个空间及竞速，保持地理独立与相遇假设清晰。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Cross-Cutting 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Montage"
+    },
+    {
+      "index": 5,
+      "alt": "Smash Cut"
+    },
+    {
+      "index": 7,
+      "alt": "Match Cut"
+    },
+    {
+      "index": 9,
+      "alt": "Cross-Cutting"
+    }
+  ]
+}

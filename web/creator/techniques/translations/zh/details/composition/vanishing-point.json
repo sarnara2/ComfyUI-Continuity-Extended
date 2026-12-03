@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/vanishing-point",
+  "sourceHtmlSha256": "81da6dc3173098b2a54c4becb9517302f9b608c37a5bd98e7d6ef59beb74c793",
+  "description": "Vanishing Point 是透视中平行线看似相交的位置，为铁轨、公路或柱廊提供目的地；人物可挡在其前或占据汇聚点。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "消失点在人物后方时，前路漫长，空间拥有未来。"
+        },
+        {
+          "index": 1,
+          "text": "身体是门槛而非祭坛；消失点在脸上时，建筑像武器或祝福般指向人物。"
+        },
+        {
+          "index": 2,
+          "text": "平面立面没有后退平行线时不适合；不汇聚的绘制背景无法提供消失点。"
+        },
+        {
+          "index": 3,
+          "text": "一点、两点和三点透视都有消失点。"
+        },
+        {
+          "index": 4,
+          "text": "构图选择在于把点放在哪里，以及人物挡住、占据或被其忽略。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "站在铁轨、公路或柱廊等真实平行线后退的位置；眼高影响点的位置，低摄影机可将其抬高。"
+        },
+        {
+          "index": 1,
+          "text": "人物可位于点上、点前或偏离；广角可加强吸向远方的感觉。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Deep vanishing point beyond [Subject], rails or road sucking the eye to infinity, the person as a gate."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "道路、车站、着陆点或尚未走完的人生需要距离成为意义时使用；浅平房间没有后退边缘时不应声称消失点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "One-Point Perspective 是摄影机正对平面、通常轴线上单个消失点的特例；Vanishing Point 构图也可在两点街角偏向一侧。"
+        },
+        {
+          "index": 1,
+          "text": "Leading Lines 可引导视线但不必在画内汇聚；Extreme Long Shot 常包含远点。"
+        },
+        {
+          "index": 2,
+          "text": "点是图示中的位置，不是景别。"
+        },
+        {
+          "index": 3,
+          "text": "One-Point Perspective\n命运有一个消失点。"
+        },
+        {
+          "index": 4,
+          "text": "Leading Lines\n建筑应有所指向。"
+        },
+        {
+          "index": 5,
+          "text": "Rule of Thirds\n默认动态平衡，之后可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "One-Point Perspective"
+        },
+        {
+          "index": 2,
+          "alt": "Leading Lines"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《巴黎，德州》让公路与铁轨指向人物停下后仍延伸的地平线；《第三类接触》将着陆点透视变成与远方到来之物的相遇。"
+        },
+        {
+          "index": 1,
+          "text": "车站、码头和沙漠公路共享此语法：无穷成为角色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是居中人物却没有汇聚线，如平地中间一个人加 vanishing 提示。"
+        },
+        {
+          "index": 1,
+          "text": "加入真正后退的平行线，或改用 Centered Composition。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Vanishing Point 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "平行线在画面中看似相交的点，是道路、铁轨或大厅的目的地，可位于人物后方、人物身上或一侧。"
+        },
+        {
+          "index": 2,
+          "text": "Vanishing Point 与 One-Point Perspective 的区别"
+        },
+        {
+          "index": 3,
+          "text": "One-Point 是摄影机正对平面并使用一个消失点的结构；两点透视也有消失点，后者是相交位置本身。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Vanishing Point？"
+        },
+        {
+          "index": 5,
+          "text": "道路、铁轨或教堂需要距离发挥作用时；没有后退边缘的浅平房间不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Vanishing Point 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Deep vanishing point beyond [Subject], rails or road sucking the eye to infinity, the person as a gate. 指定平行线及汇聚点；若在身体上则明确说明。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Vanishing Point 示例"
+    },
+    {
+      "index": 1,
+      "alt": "One-Point Perspective"
+    },
+    {
+      "index": 3,
+      "alt": "Leading Lines"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Vanishing Point"
+    }
+  ]
+}

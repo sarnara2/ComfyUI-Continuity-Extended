@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/static",
+  "sourceHtmlSha256": "ce25358337ab15aeeb5a45d2a6414acad73e0f4774c1e08f8888d4d1201ca9e2",
+  "description": "Static Locked-Offは重い三脚にカメラを固定し、一切動かさないショットです。構図、人物の配置、時間が働き、画面は見て回らない生きた絵になります。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "配置と時間に任せます。カメラの移動はノイズになります。"
+        },
+        {
+          "index": 1,
+          "text": "コメディ、儀式、恐怖に使えます。何かが枠内に入る、または入らないとき、パンで観客を救えないためです。移動で地理を発見する場合や、生き生きさせるためにスライダーを加えて静止の約束を壊す場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "カメラヘッドの静止は動作との関係であり、音声ファイルの停止ではありません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "重い三脚、固定したヘッド、水平を確認し、合図の後は触れません。俳優や空気は動いてよく、カメラは動きません。"
+        },
+        {
+          "index": 1,
+          "text": "完全に固定されたショット、重い三脚、カメラの動きゼロ、構図が役割を果たすよう指定します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "配置と時間が場面を支え、動きがノイズになる場合に。例えば固定構図で家事を捉え、行為の意味が変わるまで保ちます。"
+        },
+        {
+          "index": 1,
+          "text": "漂わせません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Tableauは近い静止画で、より提示的な場合が多いです。Long Takeは静止も移動も可能で、長さは固定とは別です。"
+        },
+        {
+          "index": 1,
+          "text": "ドリー、パン、ズームを使えばこの系統から外れます。Staticはカメラ経路がゼロです。"
+        },
+        {
+          "index": 2,
+          "text": "Tableau\n配置を保ちます。"
+        },
+        {
+          "index": 3,
+          "text": "Long Take\n観客を部屋から出させません。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n位置関係を変えず注意を狭め圧力を高めます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tableau"
+        },
+        {
+          "index": 1,
+          "alt": "Long Take"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ジャンヌ・ディエルマン』は家事を固定構図で捉え、『東京物語』は部屋と座る行為に動きを任せます。"
+        },
+        {
+          "index": 1,
+          "text": "『グランド・ブダペスト・ホテル』は固定画を図として使い、『2001年宇宙の旅』は宇宙船の一部の視点を静かな幾何学にします。"
+        },
+        {
+          "index": 2,
+          "text": "四角い画面の文法であり、台所をコピーしません。"
+        },
+        {
+          "index": 3,
+          "text": "2001: A Space Odyssey 1968\n宇宙の外側の空虚さと機器や人の視点を通して聞く音を区別します。"
+        },
+        {
+          "index": 4,
+          "text": "A Quiet Place 2018\n静けさ、小さな音、主観的な聴覚が緊張の構造になります。"
+        },
+        {
+          "index": 5,
+          "text": "Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles 1975\n家事が固定構図の中で進みます。"
+        },
+        {
+          "index": 6,
+          "text": "Caché 2005\n冒頭は家を監視するような固定視点。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles 1975"
+        },
+        {
+          "index": 1,
+          "alt": "Caché 2005"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "小さなSlider Shotや呼吸するHandheldとの混同。わずかな視差やパンが目印です。"
+        },
+        {
+          "index": 1,
+          "text": "ヘッドを固定し、仮想的な漂いをなくし、静止画面の内部で動作を行います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画のStatic Locked-Offとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラの動きがなく支持が固定され、構図の中では世界や俳優だけが動けるショットです。"
+        },
+        {
+          "index": 2,
+          "text": "Static Locked-OffとLong Takeの違いは？"
+        },
+        {
+          "index": 3,
+          "text": "Long Takeは時間の長さで移動することもあります。Staticは3秒でも3分でもカメラが固定されることを指します。"
+        },
+        {
+          "index": 4,
+          "text": "Static Locked-Offを使う場面は？"
+        },
+        {
+          "index": 5,
+          "text": "決めた画面の中で配置、コメディ、恐怖を起こす場合に。静止が約束なら生気を出すための横移動は不要です。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画ではどう指定しますか？"
+        },
+        {
+          "index": 7,
+          "text": "完全に固定したカメラ、重い三脚、動きゼロを指定。人物の呼吸は許し、パン、ドリー、ズーム、漂いを避けます。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "固定ショットの時間変化"
+    },
+    {
+      "index": 3,
+      "alt": "Tableau"
+    },
+    {
+      "index": 4,
+      "alt": "Long Take"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 8,
+      "alt": "Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles 1975"
+    },
+    {
+      "index": 9,
+      "alt": "Caché 2005"
+    },
+    {
+      "index": 10,
+      "alt": "固定ショット"
+    }
+  ]
+}

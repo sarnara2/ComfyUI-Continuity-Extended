@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "camera-movement/crash-zoom-out",
+  "sourceHtmlSha256": "b3de63e5edbe1dc6a0661fd71d059409c471536ea868e9398f1ac1b3e6aa513e",
+  "description": "Crash Zoom Out 从紧构图突然快速变宽，通常机身不动，在不到一秒内把主体重新放回广阔环境。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "规模、危险或笑点瞬间出现；世界本来就如此巨大，镜头揭示这一点，从而打破亲密瞬间。"
+        },
+        {
+          "index": 1,
+          "text": "迅速拉远本身产生喜剧或恐怖，而非礼貌揭示；需要摄影机实际穿过家具后退，或空间层次从镜头旁滑过时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "光学快速拉远不是实体撤退。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "固定机身，让主体位于变焦中心，避免横向拖影。"
+        },
+        {
+          "index": 1,
+          "text": "一秒内从紧构图快速拉到预先设计的广景并保持；变化时使用径向模糊而非手持弹跳。"
+        },
+        {
+          "index": 2,
+          "text": "提示突然 Crash Zoom Out、环境瞬间出现，然后固定广景。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合震惊式揭示规模或打破亲密瞬间，例如亲密双人镜头突然拉远到满是目击者的停车场。"
+        },
+        {
+          "index": 1,
+          "text": "摄影机必须实体离开主体时不适用。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom In 向相反方向冲到细节；Pull Out 让摄影机实体后退并产生视差。"
+        },
+        {
+          "index": 1,
+          "text": "Slow Zoom Out 以较缓慢方式扩大视野；Crash Zoom Out 是快速拉远然后保持。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom In\n强调打击、顿悟或喜剧突转。"
+        },
+        {
+          "index": 3,
+          "text": "Pull Out\n展示情绪周围的空间。"
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n不改变空间位置地增强压力。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "Pull Out"
+        },
+        {
+          "index": 4,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《僵尸肖恩》从面孔迅速拉到更宽的喜剧空间；《鬼玩人》用猛烈光学拉远制造惊吓。"
+        },
+        {
+          "index": 1,
+          "text": "《热血警探》双向使用相同手法；借鉴快速变化和保持，不复制笑点。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是 Dolly Out，或方向错误的 Crash Zoom In：前景滑动，或画面变紧而非变宽。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：固定机身、预先构图广景终点、快速拉远并保持。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Crash Zoom Out 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "通常机身不动，极快降低焦距，使紧画面瞬间变宽，然后保持广景。"
+        },
+        {
+          "index": 2,
+          "text": "Crash Zoom Out 与 Pull Out 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Pull Out 实体移开摄影机，空间以视差展开；Crash Zoom Out 只改变焦距，摄影机位置不变。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Crash Zoom Out？"
+        },
+        {
+          "index": 5,
+          "text": "需要瞬间规模笑点、揭示近脸周围威胁或突然打破氛围时使用；不适合缓慢退出。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Crash Zoom Out 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "写明一秒内快速光学拉远、机身不动、环境同时出现、广景保持；禁止实体后退。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Crash Zoom Out 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "Pull Out"
+    },
+    {
+      "index": 7,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 9,
+      "alt": "Crash Zoom Out"
+    }
+  ]
+}

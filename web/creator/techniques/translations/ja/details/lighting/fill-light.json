@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/fill-light",
+  "sourceHtmlSha256": "6630d6dfea22234b99fd2e43957944fe3ba2164bb4797419cc39fcc6c43f0324",
+  "description": "Fill Lightは主光が届かない部分のコントラストを下げ、細部を見えるようにする補助光です。通常は反対側から主光より弱く当て、第二の太陽ではなく明暗比を調整します。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "暗い側の目、壁、膝の上の手など、どこまで読めるかを決めます。主光に近い強いFillは開放的で公的な印象になります。"
+        },
+        {
+          "index": 1,
+          "text": "弱いFillは顔を切り抜きのように真っ黒にせず、神秘性を保ちます。完全に黒い図形的な影が欲しい場合や、部屋の反射光で十分な場合には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "モニターのノイズが気になるからと正面からFillを足すと、時間をかけて作った主光が平坦になります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "主光の反対側に、競合する鼻の影を作らないよう大きく柔らかい光を置きます。距離、減光材、調光で制御し、人物照明では約2:1から8:1の比率を使うことがあります。"
+        },
+        {
+          "index": 1,
+          "text": "暖かい主光に対してFillを中立か少し冷たくし、影側がオレンジになりすぎないようにします。壁からの反射を使えば追加ランプは不要です。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]の影側を柔らかなFill Lightで開き、平坦にせず、弱い比率で目を生き生きと保つ。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "硬い窓の主光を使ったインタビューなど、暗い側の虹彩や頬の細部も必要な接写に使います。両頬が同じ明るさになるまでFillを加えません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Key Lightが方向を決め、Fillはそれに応じます。Bounce LightはFillによく使う方法です。"
+        },
+        {
+          "index": 1,
+          "text": "High-Key Lightingは一方の頬だけではなく画面全体に多くのFillを使います。Eye Lightはさらに小さく、影全体ではなく瞳の光を作ります。"
+        },
+        {
+          "index": 2,
+          "text": "Key Light\n世界の主な光の方向を決めます。"
+        },
+        {
+          "index": 3,
+          "text": "High-Key Lighting\n喜劇、天国、病院、甘い印象を表します。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Key Light"
+        },
+        {
+          "index": 1,
+          "alt": "High-Key Lighting"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『カサブランカ』を含む古典的な人物照明は、主光を消さず両目が見えるだけのFillを保ちます。『エイジ・オブ・イノセンス』はランプを光源として感じさせつつ、柔らかな室内Fillで部屋を読めるようにします。"
+        },
+        {
+          "index": 1,
+          "text": "壁紙ではなく明暗比を参考にします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは別方向からの第二の主光です。鼻に二本目の影が出る、または顔から影が消えることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "Fillをより大きく暗く影が出ないようにするか、反射光を使います。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるFill Lightとは？"
+        },
+        {
+          "index": 1,
+          "text": "主光が届かない部分のコントラストを下げ、細部を見せる光です。通常は主光より弱く柔らかいです。"
+        },
+        {
+          "index": 2,
+          "text": "Fill LightとBounce Lightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Fillは影を開く役割、Bounceは光を面で反射させる方法で、Fillによく使われます。"
+        },
+        {
+          "index": 4,
+          "text": "Fill Lightはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "主光の影側も読める必要があるときです。深く明確な影が必要なら使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でFill Lightを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "影側と弱い比率を指定します。例：画面右から柔らかいFill、主光より2段暗く、目は見えるが両頬を同じ明るさにしない。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Fill Lightの例"
+    },
+    {
+      "index": 1,
+      "alt": "Key Light"
+    },
+    {
+      "index": 2,
+      "alt": "High-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Fill Light"
+    }
+  ]
+}

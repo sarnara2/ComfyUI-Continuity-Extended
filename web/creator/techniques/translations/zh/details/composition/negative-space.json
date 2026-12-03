@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "composition/negative-space",
+  "sourceHtmlSha256": "1dcc662509e1ebffd883a588bbbb082acaef9528f886612c26f0449b730c862d",
+  "description": "Negative Space 在主体周围或一侧保留大面积相对空白，让缺席具有重量；空白仍属于天空、墙、雪或海等世界，主体占据较小或不寻常位置。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "孤独需要空间，恐惧与等待也一样。"
+        },
+        {
+          "index": 1,
+          "text": "建筑下方低处的脸、沙漠中渺小的人或以空墙为伴的人：空白区域成为另一个角色；场景充满叙事物件时不适合。"
+        },
+        {
+          "index": 2,
+          "text": "如果空墙只是没有布光的布景，那只是曝光不足；空白不自动有意义。"
+        },
+        {
+          "index": 3,
+          "text": "不平衡构图和 Short Siding 是相近概念但不是同义词。空白可在头顶、视线旁或小人物四周，分别表现天气、未来或世界的冷漠。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "拉宽前先决定空白意味着什么，控制视线、头顶空间和背景细节。"
+        },
+        {
+          "index": 1,
+          "text": "长焦可将小人物隔离在简单背景上；广角可让空间真正显得巨大。"
+        },
+        {
+          "index": 2,
+          "text": "不要自动重新平衡；需要空旷天气保留纹理可缩光圈，需要融成色调可开光圈。"
+        },
+        {
+          "index": 3,
+          "text": "提示词：Vast negative space around [Subject], the figure small, absence as weight, Antonioni emptiness."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "当孤立、等待或土地应压过人物时使用，如天空下的人、天花板下的脸或浅墙边缘的身体；不要把普通空背景误当设计过的空白，也不要自动平衡刻意的不平衡。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Extreme Long Shot 常产生这种空间；Negative Space 也可让天花板压在近脸上方。"
+        },
+        {
+          "index": 1,
+          "text": "Short Siding 专门剥夺视线空间；Negative Space 可在任何方向。"
+        },
+        {
+          "index": 2,
+          "text": "Void 将布景消除为虚无；Negative Space 仍属于一个世界。"
+        },
+        {
+          "index": 3,
+          "text": "Clean Frame 整理边缘但不要求主体很小；Headroom 是该概念的垂直部分。"
+        },
+        {
+          "index": 4,
+          "text": "Extreme Long Shot\n尺度就是情绪。"
+        },
+        {
+          "index": 5,
+          "text": "Short Siding\n剥夺人物前方空间。"
+        },
+        {
+          "index": 6,
+          "text": "Rule of Thirds\n动态平衡的基准，可有意打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Extreme Long Shot"
+        },
+        {
+          "index": 1,
+          "alt": "Short Siding"
+        },
+        {
+          "index": 2,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《修女艾达》把脸放在建筑与天空大片空间的低处；《奇遇》让岛屿和空海岸压过寻找者。"
+        },
+        {
+          "index": 1,
+          "text": "《她》使用浅色室内与城市空气陪伴小人物；"
+        },
+        {
+          "index": 2,
+          "text": "《透纳先生》让人物服从天气，《老无所依》让地景拒绝安慰。"
+        },
+        {
+          "index": 3,
+          "text": "借鉴缺席的视觉语言，不是套用沙漠素材。"
+        },
+        {
+          "index": 4,
+          "text": "Ida 2013\n面孔位于建筑与天空大片空间下方。"
+        },
+        {
+          "index": 5,
+          "text": "Mr. Turner 2014\n人物可被大空间与氛围压低。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Ida 2013"
+        },
+        {
+          "index": 1,
+          "alt": "Mr. Turner 2014"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是地平线繁忙的 Extreme Long Shot：小人物与杂乱细节竞争。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：简化空间，或承认杂乱并选择 Architexture，而非声称空旷。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Negative Space 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "主体周围或一侧的大面积空白仍可读作天空、墙、雪或海等世界；空白有重量，人物不自动主导画面。"
+        },
+        {
+          "index": 2,
+          "text": "Negative Space 与 Void 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Negative Space 是地点中的空白；Void 将地点抹去，使人物处于黑、白或虚无。两者都可孤立人物，但前者仍有地理空间。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Negative Space？"
+        },
+        {
+          "index": 5,
+          "text": "缺席应参与叙事时，如孤立、等待或冷漠的土地；不要把忘记布置的暗墙当空白，要让不平衡与场景压力相关。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Negative Space 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定人物和空白区域。例如：Vast negative space around [Subject], the figure small, absence as weight, Antonioni emptiness. 指明画面低处或远侧，禁止空白中出现额外道具。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Negative Space 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Extreme Long Shot"
+    },
+    {
+      "index": 4,
+      "alt": "Short Siding"
+    },
+    {
+      "index": 5,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 6,
+      "alt": "Ida 2013"
+    },
+    {
+      "index": 7,
+      "alt": "Mr. Turner 2014"
+    },
+    {
+      "index": 8,
+      "alt": "Negative Space"
+    }
+  ]
+}

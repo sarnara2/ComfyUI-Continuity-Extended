@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "camera-movement/fixed-cam",
+  "sourceHtmlSha256": "d08f069e93e15a5b288c4a7928abdb92114888cfa131e1d56a58b659aba6f85d",
+  "description": "고정 카메라는 위치와 기울기를 잠가 모든 움직임이 카메라가 아닌 화면 속 세계에서 일어나게 한다. 지지대는 팬, 틸트 또는 이동하지 않으므로 인물의 동선이 화면을 완성한다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "인물의 동선을 믿는다. 부엌, 복도 또는 무대에서 사람들이 들어와 일하고 떠나는 동안 화면은 고정된다."
+        },
+        {
+          "index": 1,
+          "text": "카메라가 도와주지 않기 때문에 지속 시간이 드러난다. 시선이나 일어서는 동작에 맞춰 구도를 바꿔야 힘의 관계가 읽힌다면 적합하지 않다."
+        },
+        {
+          "index": 2,
+          "text": "인물을 돕기 위해 카메라가 서서히 움직이면 고정 카메라가 아니라 소극적인 팬이 된다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "삼각대, 벽 고정 장치 또는 숨겨진 고정대를 사용한다. 높이는 눈높이나 가슴 높이, 렌즈는 방을 담는 35~50mm 등을 선택한다."
+        },
+        {
+          "index": 1,
+          "text": "여러 깊이에서 일어나는 행동을 읽을 수 있을 만큼 충분한 초점을 확보한다. [Subject]를 향한 고정 카메라, 고정된 위치와 기울기, 카메라가 아닌 세계의 움직임을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "집안일, 의식 또는 와이드 화면에서 일어나는 농담처럼 인물 동선이 장면을 이끌 때 사용한다. 대사를 쫓으려고 헤드를 풀지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Static Locked-Off는 움직임이 없는 고정 화면이다. Tableau는 화면을 그림처럼 읽게 배치하는 연출 개념이다."
+        },
+        {
+          "index": 1,
+          "text": "Fixed Cam은 지지대가 참여하지 않는다는 카메라 움직임의 규칙이다. 조금이라도 조정하는 팬은 이미 다른 방식이다."
+        },
+        {
+          "index": 2,
+          "text": "Static Locked-Off\n인물 동선과 지속 시간을 믿는다. 움직임은 오히려 방해가 된다."
+        },
+        {
+          "index": 3,
+          "text": "Tableau\n화면의 배치를 유지한다."
+        },
+        {
+          "index": 4,
+          "text": "Slow Zoom In\n공간 배치를 유지하면서 압박감을 높인다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Static Locked-Off"
+        },
+        {
+          "index": 2,
+          "alt": "Tableau"
+        },
+        {
+          "index": 3,
+          "alt": "Slow Zoom In"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Jeanne Dielman은 집안일 자체가 영화가 될 때까지 방을 고정해 보여 준다. Rope는 롱테이크 사례로 자주 언급되지만 카메라가 이동하므로 진정한 고정 카메라는 아니다."
+        },
+        {
+          "index": 1,
+          "text": "Akerman의 고정 화면 방식을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "느리게 떠돌거나 동기에 따라 팬하는 화면으로 잘못 표현될 수 있다. 얼굴을 중앙에 유지하려고 구도가 움직이는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "구도를 정하고 팬과 틸트를 잠근 뒤 필요하면 인물이 화면 밖으로 나가게 둔다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Fixed Cam이란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "위치와 기울기가 고정된 카메라입니다. 사람과 날씨는 움직일 수 있지만 카메라 조작자는 움직이지 않습니다."
+        },
+        {
+          "index": 2,
+          "text": "Fixed Cam과 Tableau의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Tableau는 그림처럼 읽히는 배치 방식입니다. Fixed Cam은 지지대가 팬, 틸트 또는 이동하지 않는다는 기계적 규칙입니다. 함께 쓰일 수 있지만 같은 뜻은 아닙니다."
+        },
+        {
+          "index": 4,
+          "text": "Fixed Cam은 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "방, 의식 또는 와이드 화면의 농담처럼 인물 동선만으로 장면을 이끌 수 있을 때 사용합니다. 대사를 쫓으려고 헤드를 움직이지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Fixed Cam을 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "위치와 기울기 고정을 지정하세요. 예: Fixed camera on [Subject], locked position and tilt, all motion belonging to the world, not the operator."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "시간에 따른 Fixed Cam 프레임"
+    },
+    {
+      "index": 3,
+      "alt": "Static Locked-Off"
+    },
+    {
+      "index": 5,
+      "alt": "Tableau"
+    },
+    {
+      "index": 6,
+      "alt": "Slow Zoom In"
+    },
+    {
+      "index": 8,
+      "alt": "Fixed Cam"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "viral-looks/sketch",
+  "sourceHtmlSha256": "dd4533174659a817c5cbab13649f4b135bce504e57a62f4067922edc82bbc484",
+  "description": "Sketch 是绘画之前的纸上线条：探索性的轮廓、阴影中的排线和高光处保留的纸白。画面应保持未完成感，而非干净的矢量肖像。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合表现过程、记忆或正在构思的故事：手和眼睛可以比房间更精细，底层保留摄影结构，使画面仍像人物镜头。"
+        },
+        {
+          "index": 1,
+          "text": "Canvas 是颜料；Sketch 是上色前的步骤。"
+        },
+        {
+          "index": 2,
+          "text": "不适合成品油画、奢侈广告的精致效果或完整动画；没有探索线条就更像插画。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "肖像距离，50 至 85 毫米镜头，固定摄影机。以纸白作为高光，用石墨或墨线表现轮廓，阴影用排线。"
+        },
+        {
+          "index": 1,
+          "text": "不要完成为干净插画。提示词：Sketch treatment of [Subject], line, paper tooth, unfinished hatching, a drawing that still looks."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "适合过程画面、正在绘制的记忆或尚未完成的故事；不适合干净的矢量封面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Canvas 是有笔触与画布纹理的油画；Animation 可以通过绘制构成整个动态画面。"
+        },
+        {
+          "index": 1,
+          "text": "Sketch 是纸上未完成线条并保留摄影结构；Hand Paint 强调正在绘制的湿润色彩。"
+        },
+        {
+          "index": 2,
+          "text": "Canvas\n世界由颜料构成。"
+        },
+        {
+          "index": 3,
+          "text": "Animation\n世界是被构建的，而非拍摄所得。"
+        },
+        {
+          "index": 4,
+          "text": "Agamemnon\n呈现古老而注定毁灭的气质。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Canvas"
+        },
+        {
+          "index": 1,
+          "alt": "Animation"
+        },
+        {
+          "index": 2,
+          "alt": "Agamemnon"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《和巴什尔跳华尔兹》使用绘制线条表现动态画面；《至爱梵高》的习作展示了油画前的步骤。"
+        },
+        {
+          "index": 1,
+          "text": "重点是未完成感：借鉴视觉语言，不要复制画页。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见误用是干净矢量肖像或完成的 Canvas，缺少探索性线条。"
+        },
+        {
+          "index": 1,
+          "text": "修正方法：加入排线、纸白、未完成轮廓，同时让面孔依然清晰可辨。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Sketch 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "上色前的视觉配方：线条、纸张纹理和未完成排线，画面仍能辨认出人物，关键是未完成感。"
+        },
+        {
+          "index": 2,
+          "text": "Sketch 与 Canvas 有什么区别？"
+        },
+        {
+          "index": 3,
+          "text": "Canvas 是完成的油画；Sketch 停留在线条和排线阶段。笔触与湿润高光更接近 Canvas。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候适合使用 Sketch？"
+        },
+        {
+          "index": 5,
+          "text": "适合过程、记忆与构思，不适合奢侈品封面或完成的画廊作品。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Sketch 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "固定肖像机位，然后写：Sketch treatment of [Subject], line, paper tooth, unfinished hatching, a drawing that still looks. 明确要求探索线条与保留的纸白。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Sketch 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Canvas"
+    },
+    {
+      "index": 2,
+      "alt": "Animation"
+    },
+    {
+      "index": 3,
+      "alt": "Agamemnon"
+    },
+    {
+      "index": 4,
+      "alt": "Sketch"
+    }
+  ]
+}

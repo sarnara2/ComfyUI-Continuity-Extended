@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "genre-looks/photography",
+  "sourceHtmlSha256": "0ad3cafb825cc91ef77d0ef92b4be948703aae80bc134a79b4a300c84dc29843",
+  "description": "Photography 将电影视作一张可悬挂的照片：决定性构图、摆拍或现场光，常用居中或 Tableau 调度；可以有运动，但静帧是核心。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "停住，这就是照片。"
+        },
+        {
+          "index": 1,
+          "text": "烛光房间像绘画般安排，河景静帧为天空曝光。"
+        },
+        {
+          "index": 2,
+          "text": "人物占据画面，仿佛快门而非场景即将结束；它与 Arthouse 的耐心相近但不同。"
+        },
+        {
+          "index": 3,
+          "text": "Arthouse 可以空旷、略丑且漫长；Photography 要求选定时刻、塑形光及脱离时间仍成立的构图。"
+        },
+        {
+          "index": 4,
+          "text": "摄影机开始搜寻就离开了静帧语言。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "三脚架，一个画面。"
+        },
+        {
+          "index": 1,
+          "text": "摆放人物或等待静止动作；像静态摄影师一样使用窗、蜡烛或单一塑形主光，而非移动电视式补光。"
+        },
+        {
+          "index": 2,
+          "text": "使用 35mm 至 85mm，或用变焦作静态裁切；提示静态摄影、决定性画面、摆拍光和电影如照片。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "情节重点是一幅图而非经过时使用；需要剪辑覆盖或拒绝构图的空旷长时间画面不适合。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Photography 是照片式语言；Tableau 是摆置的群体构图。"
+        },
+        {
+          "index": 1,
+          "text": "Centered Composition 是位置规则；Arthouse 可拒绝决定性时刻。"
+        },
+        {
+          "index": 2,
+          "text": "Static Locked-Off 只指固定摄影机；运动镜头若每帧都像照片仍可属于此风格。"
+        },
+        {
+          "index": 3,
+          "text": "空旷、留白奇异的固定长镜首先偏向 Arthouse。"
+        },
+        {
+          "index": 4,
+          "text": "Tableau\n保持布置。"
+        },
+        {
+          "index": 5,
+          "text": "Centered Composition\n控制、仪式、喜剧或命运。"
+        },
+        {
+          "index": 6,
+          "text": "Film Noir\n犯罪、罪感和街灯。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Tableau"
+        },
+        {
+          "index": 1,
+          "alt": "Centered Composition"
+        },
+        {
+          "index": 3,
+          "alt": "Film Noir"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《巴里·林登》用烛光静帧和画家式变焦裁切；《新世界》以自然光创造像曝光底片的画面。"
+        },
+        {
+          "index": 1,
+          "text": "学习语言，而非复制画面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是 Arthouse 的空旷或运动覆盖：无用途留白、走路对话、静帧无法成立或摄影机搜寻。"
+        },
+        {
+          "index": 1,
+          "text": "固定摄影机，按照片构图，并塑造一个光源。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Photography 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "将运动影像当作照片：决定性构图、摆拍或现场静态光，常用 Tableau 或居中构图。"
+        },
+        {
+          "index": 2,
+          "text": "Photography 与 Arthouse 的区别"
+        },
+        {
+          "index": 3,
+          "text": "两者可固定摄影机；Arthouse 重视时长和空白，即使静帧不完美；Photography 重视可悬挂的照片与选定时刻。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Photography？"
+        },
+        {
+          "index": 5,
+          "text": "肖像、风景静帧或烛光 Tableau 等画面即主题时；寻焦纪录、跳切街景或拒绝构图的空镜不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Photography 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Still-photography grammar on [Subject], a single decisive frame, posed light, tripod, the movie pretending to be a print. 指定照片类型，不加搜寻镜头。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Photography 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Tableau"
+    },
+    {
+      "index": 2,
+      "alt": "Centered Composition"
+    },
+    {
+      "index": 4,
+      "alt": "Film Noir"
+    },
+    {
+      "index": 5,
+      "alt": "Photography"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "camera-movement/yoyo-zoom",
+  "sourceHtmlSha256": "67c35b946102a9c0503f2c0f8f6727d8d1c028dedc3d38601c1f2838e7cec07f",
+  "description": "YoYo Zoomはカメラを固定したまま同じ光軸上でズームインとズームアウトを続けて行い、強調と解放を一息で表現する手法です。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "同じ軸で二度の強調を作ります。考えが浮かんでは消える瞬間、決め、ジョークなどを、急に寄ってから引く一連の動きで表します。"
+        },
+        {
+          "index": 1,
+          "text": "両端で長く止まらない動きです。葬儀のような場面には適さない場合があります。"
+        },
+        {
+          "index": 2,
+          "text": "ゆっくり迷うズームはYoYoではありません。Crash Zoom Inが一方向の強調なのに対し、これは強調してから解放します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "本体を固定し、ズームレンズを使います。同じ軸上で短時間に寄ってから引く、または引いてから寄ります。"
+        },
+        {
+          "index": 1,
+          "text": "速度によってコミカルにも激しくも見えます。プロンプト例：[Subject]にYoYo Zoom、同じ軸で寄ってから引き、強調して解放する光学的な呼吸。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "同じ光軸上で決めやジョークを強調するときに使います。ゆっくり対象を探す動きをYoYoとは呼びません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Crash Zoom Inは一方向に寄り、Crash Zoom Outは一方向に引きます。"
+        },
+        {
+          "index": 1,
+          "text": "ズームは焦点距離を変える手法の総称で、YoYoは往復を一息で行います。"
+        },
+        {
+          "index": 2,
+          "text": "Rapid Zoom Inは一気に寄って画を保ちます。"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom In\n衝撃、気付き、コミカルな決めを強調します。"
+        },
+        {
+          "index": 4,
+          "text": "Crash Zoom Out\n規模を衝撃的に明かす、または親密な瞬間を裏切ります。"
+        },
+        {
+          "index": 5,
+          "text": "Zoom\nカメラを移動させずに大きさを変えます。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Crash Zoom In"
+        },
+        {
+          "index": 2,
+          "alt": "Crash Zoom Out"
+        },
+        {
+          "index": 4,
+          "alt": "Zoom"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "『ショーン・オブ・ザ・デッド』は往復するズームも含め、急なズームをコメディの文法として使います。ミュージックビデオでは光学的な呼吸を打楽器のように扱うことがあります。"
+        },
+        {
+          "index": 1,
+          "text": "本体は固定し、強調してから解放する映像表現です。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのは遅いズームや一方向だけのクラッシュズームです。戻らない、または動きが遅すぎることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "本体を固定したまま両方向へ一気に動かし、カメラを移動させないようにします。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるYoYo Zoomとは？"
+        },
+        {
+          "index": 1,
+          "text": "カメラ本体を固定したまま、光軸上で寄ってから引く、または引いてから寄る動きを一息で行う手法です。"
+        },
+        {
+          "index": 2,
+          "text": "YoYo ZoomとCrash Zoom Inの違い"
+        },
+        {
+          "index": 3,
+          "text": "Crash Zoom Inは一方向に寄って止まります。YoYo Zoomは同じ軸上を一息で戻ります。"
+        },
+        {
+          "index": 4,
+          "text": "YoYo Zoomはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "決め、ジョーク、浮かんでは消える考えを表すときです。ゆっくり対象を探す動きには使いません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でYoYo Zoomを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "本体固定、同じ軸で寄ってから引く、と指定します。例：[Subject]にYoYo Zoom、同じ軸で寄ってから引き、強調して解放する光学的な呼吸。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "YoYo Zoomの時間経過に沿ったフレーム"
+    },
+    {
+      "index": 3,
+      "alt": "Crash Zoom In"
+    },
+    {
+      "index": 5,
+      "alt": "Crash Zoom Out"
+    },
+    {
+      "index": 7,
+      "alt": "Zoom"
+    },
+    {
+      "index": 9,
+      "alt": "YoYo Zoom"
+    }
+  ]
+}

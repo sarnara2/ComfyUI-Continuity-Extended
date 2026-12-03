@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "id": "composition/windows",
+  "sourceHtmlSha256": "92e1cd6345c31f3726294762fe1a18e1f4943e16a317cb4e59048a5e78f06732",
+  "description": "윈도스 구도는 창문을 하나의 얼굴을 감싸는 틀이 아닌 여러 사각형의 삶과 겹친 개구부 자체로 다룬다. 건물이 가능한 화면들의 격자가 된다.",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "서사적 역할",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "밤의 건물 정면은 다른 사람들의 방을 모은 사진첩이고 안뜰은 창문의 극장이 된다."
+        },
+        {
+          "index": 1,
+          "text": "요리하는 사람, 잠자는 사람, 싸우는 사람 또는 빈 부엌처럼 각 사각형마다 공간의 주인이 바뀐다. 건물 자체가 컷 없는 몽타주다."
+        },
+        {
+          "index": 2,
+          "text": "하나의 만남을 감싸는 틀만 필요하다면 적합하지 않다. 그것은 하나의 Frame within Frame이다."
+        },
+        {
+          "index": 3,
+          "text": "다른 창이 아무 역할을 하지 않으면 단지 집을 찍은 것이다. 창문은 내부에서 비와 얼굴·거리를 보거나 밖에서 Rear Window처럼 건물을 바라볼 수 있다."
+        },
+        {
+          "index": 4,
+          "text": "유리의 어느 쪽에 관객이 있는지와 반사로 두 번째 세계를 겹칠지 정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "작동 원리",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "안뜰, 아파트 동이나 사무실 정면 같은 실제 격자를 찾는다. 긴 렌즈는 창문을 사각형 시트처럼 압축하고 광각은 한 방에서 안뜰 건너 여러 창을 보여 준다."
+        },
+        {
+          "index": 1,
+          "text": "여러 실내가 읽히거나 중요한 하나를 제외하고 대부분 어둡게 보이도록 노출한다. [Subject] 주변의 겹친 창문과 사각형 속 여러 삶을 지정한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "활용 시점",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "아파트, 사무실 또는 밤의 안뜰처럼 여러 삶이 건물을 공유하거나 한 삶이 여러 창 중 하나일 때 사용한다. 다른 방을 고려하지 않는 인물상 뒤의 예쁜 빗물 창문으로 쓰지 않는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "비슷한 기법과 비교",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Frame within Frame은 대개 하나의 내부 경계다. Windows는 이를 여러 개로 늘린다."
+        },
+        {
+          "index": 1,
+          "text": "Screen in Screen은 전자 화면을 겹친다. Windows는 건축물의 화면이다."
+        },
+        {
+          "index": 2,
+          "text": "Voyeur는 숨어서 창 하나를 볼 수 있다. Windows는 도시가 스스로를 보여 주는 공개된 입면일 수도 있다."
+        },
+        {
+          "index": 3,
+          "text": "Repetition and Pattern은 격자를 세지만 여기서는 각 칸의 내용이 중요하다."
+        },
+        {
+          "index": 4,
+          "text": "Reflections는 같은 유리 위에 거리의 모습을 겹칠 수 있다."
+        },
+        {
+          "index": 5,
+          "text": "Frame within Frame\n인물이 감시당하거나 갇히거나 그림처럼 보인다."
+        },
+        {
+          "index": 6,
+          "text": "Screen in Screen\n누군가 다른 사람의 화면을 본다."
+        },
+        {
+          "index": 7,
+          "text": "Rule of Thirds\n기본적인 동적 균형이며 의도적으로 깰 수 있다."
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Frame within Frame"
+        },
+        {
+          "index": 2,
+          "alt": "Screen in Screen"
+        },
+        {
+          "index": 3,
+          "alt": "Rule of Thirds"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "영화 속 활용 사례",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Rear Window는 안뜰의 창문들을 동시에 진행되는 짧은 이야기로 만든다. The Hours는 창문을 실내의 삶과 도시 날씨 사이의 문턱으로 사용한다."
+        },
+        {
+          "index": 1,
+          "text": "건물이 정지된 편집 기계가 된다. 하나의 예쁜 빗물 유리보다 여러 창의 표현을 참고한다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "영문 프롬프트",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "흔한 실수와 해결 방법",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "비에 젖은 창문 하나의 인물상이나 문간 Frame within Frame이 될 수 있다. 얼굴 하나와 유리 하나만 있고 다른 칸이 없는지 살핀다."
+        },
+        {
+          "index": 1,
+          "text": "여러 개구부의 격자를 보여 주고 적어도 한 창에는 조명과 빈 의자만이라도 별도의 삶을 담는다."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "영화에서 Windows 구도란 무엇인가요?"
+        },
+        {
+          "index": 1,
+          "text": "겹친 창문과 그 안의 여러 삶이 중심이 되어 건물이 가능한 화면들의 격자가 되는 구도입니다. 한 사람은 한 칸을 차지하고 다른 칸도 역할을 합니다."
+        },
+        {
+          "index": 2,
+          "text": "Windows와 Frame within Frame의 차이는 무엇인가요?"
+        },
+        {
+          "index": 3,
+          "text": "Frame within Frame은 보통 문이나 아치 하나의 내부 경계입니다. Windows는 여러 개구부를 늘려 건물 전체가 화면의 집합이 됩니다."
+        },
+        {
+          "index": 4,
+          "text": "Windows는 언제 사용하나요?"
+        },
+        {
+          "index": 5,
+          "text": "아파트, 사무실, 밤의 안뜰이나 도시 블록처럼 여러 삶이 창문을 공유할 때 사용합니다. 하나의 만남을 감싸는 문턱만 필요하다면 적합하지 않습니다."
+        },
+        {
+          "index": 6,
+          "text": "AI 이미지나 영상에서 Windows를 구현하려면 어떻게 작성하나요?"
+        },
+        {
+          "index": 7,
+          "text": "[Subject] 주변의 여러 창과 사각형 속 여러 삶을 지정하세요. 건물 정면이나 안뜰과 둘 이상 불이 켜진 실내를 밝히고 인물을 한 칸에 둡니다."
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Windows example"
+    },
+    {
+      "index": 1,
+      "alt": "Frame within Frame"
+    },
+    {
+      "index": 3,
+      "alt": "Screen in Screen"
+    },
+    {
+      "index": 4,
+      "alt": "Rule of Thirds"
+    },
+    {
+      "index": 5,
+      "alt": "Windows"
+    }
+  ]
+}

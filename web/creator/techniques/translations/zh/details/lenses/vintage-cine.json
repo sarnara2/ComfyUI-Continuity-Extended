@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lenses/vintage-cine",
+  "sourceHtmlSha256": "1521fd266db369468870647058536866261c137f53c04b516e0140c9e5a07720",
+  "description": "Vintage Cine Glass 是镀膜、反差与像差不同于现代锐利定焦的旧电影镜头；低反差、柔和高光晕染和可能旋转或滚动的边缘来自光学，而非仅给锐利数字画面加调色。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "使用 Cooke、K35 或类似老镜头拍脸，高光柔和滚降而非锐利咬合。"
+        },
+        {
+          "index": 1,
+          "text": "反差降低，背景在边缘可能旋转或呼吸。"
+        },
+        {
+          "index": 2,
+          "text": "在调色之前镜头已服务于记忆、时代或美感；VFX 需要硬边缘或纪录需要清晰事实时不适合。"
+        },
+        {
+          "index": 3,
+          "text": "只想给现代镜头加褪色调色应使用 Filmic Faded 或 Vintage；晕染也可来自胶片或滤镜，但旋转和反差属于镜头。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "选择真实或复古风格电影定焦，适当开大光圈显示像差；若像差是重点，不要缩到像现代镜头。"
+        },
+        {
+          "index": 1,
+          "text": "让皮肤高光略亮到产生柔和晕染；与变形压缩分开，许多旧电影镜头是 Spherical。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Vintage cine glass on [Subject], lower contrast, gentle halation, swirling edges, Cooke or K35 character, not clinical sharpness."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "记忆、年代或不应像商品目录的面孔适用；不要把现代变焦加褪色 LUT 当同义词。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Anamorphic 是压缩系统；部分旧镜头为变形，但此处多指球面旧镀膜。Halation 只是高光晕染这一特性。"
+        },
+        {
+          "index": 1,
+          "text": "Filmic Faded 是印片模拟调色；Vintage 是整体年代处理。"
+        },
+        {
+          "index": 2,
+          "text": "Vintage Cine 是拍摄镜头本身。"
+        },
+        {
+          "index": 3,
+          "text": "Halation\n高光应像胶片般渗开，而非视频式截断。"
+        },
+        {
+          "index": 4,
+          "text": "Anamorphic\n让画面宣告电影光学。"
+        },
+        {
+          "index": 5,
+          "text": "14mm Ultra-Wide\n让观众进入过大或过近的空间。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Halation"
+        },
+        {
+          "index": 2,
+          "alt": "Anamorphic"
+        },
+        {
+          "index": 4,
+          "alt": "14mm Ultra-Wide"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《大师》和《魅影缝匠》常被用作面部镜头特性的例子：较柔和锐度、温和泛光及拒绝临床数字边缘；借用光学性格而非逐像素复制。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是锐利现代镜头叠 Filmic Faded 或复古染料褪色；棕色 LUT 下的硬边缘，或只有颗粒而无光学旋转与晕染是信号。"
+        },
+        {
+          "index": 1,
+          "text": "在拍摄影像中降低反差，以柔和高光泛光及镜头边缘特性表现。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Vintage Cine Glass 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "旧电影镜头以镀膜和像差降低反差、柔化高光，有时使边缘旋转；性格来自光学而非仅调色。"
+        },
+        {
+          "index": 2,
+          "text": "Vintage Cine Glass 与 Filmic Faded 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Filmic Faded 是抬黑位、柔化高光的印片模拟调色；Vintage Cine 指镀膜、旋转和光学泛光，可分别存在。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Vintage Cine Glass？"
+        },
+        {
+          "index": 5,
+          "text": "记忆、年代或面孔需要比现代定焦柔和时；硬边 VFX 素材不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Vintage Cine Glass 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "例如：Vintage cine glass on [Subject], lower contrast, gentle halation, swirling edges, Cooke or K35 character, not clinical sharpness. 除非另有需要，不要只加 LUT 褪色或变形压缩。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Vintage Cine Glass 示例"
+    },
+    {
+      "index": 1,
+      "alt": "Halation"
+    },
+    {
+      "index": 3,
+      "alt": "Anamorphic"
+    },
+    {
+      "index": 5,
+      "alt": "14mm Ultra-Wide"
+    },
+    {
+      "index": 6,
+      "alt": "Vintage Cine Glass"
+    }
+  ]
+}

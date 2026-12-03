@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "locale": "zh",
+  "id": "lighting/chiaroscuro",
+  "sourceHtmlSha256": "b34880cbe359678baf83457f2f31d31e7a00dca7dafd23a090b2ffb1b2d1de65",
+  "description": "Chiaroscuro 以强烈明暗反差塑造体积并制造道德、心理或戏剧张力；暗部隐藏，受光平面是场景允许看见的部分。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "叙事作用",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "单一暖光、脸转入光中、房间其他部分消失；观众通过可见之物理解人物。Tenebrism 是更极端的一端，手臂之外几乎全黑。"
+        },
+        {
+          "index": 1,
+          "text": "犯罪、年代夜景和宗教怀疑可用相同物理；需要描述建筑的广景或阴影中须看到第二张脸的喜剧不适合。"
+        },
+        {
+          "index": 2,
+          "text": "均匀房间整体欠曝不是 Chiaroscuro；必须设置主光并利用衰减切分。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "工作原理",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "设置窗、灯或蜡烛等有动机的单一主光，减少补光并遮溢光；主光常偏暖、略高且足够小以快速衰减。"
+        },
+        {
+          "index": 1,
+          "text": "可使用中等偏硬光让面部平面快速转暗，同时保证光池中的眼和手可辨。"
+        },
+        {
+          "index": 2,
+          "text": "提示词：Chiaroscuro lighting on [Subject], Caravaggio tenebrism, a single warm source, everything beyond arm’s reach falling into black."
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "适用场景",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "光具有道德意义、黑暗隐藏或审判时使用，如台灯下的忏悔；不要当成日光街道的全局调色。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "与相近技法比较",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Low-Key 是更广的反差策略；Chiaroscuro 要求明暗塑造体积，不只是暗画面。Rembrandt 是常包含其中的脸颊三角图案。"
+        },
+        {
+          "index": 1,
+          "text": "Cameo Lighting 将人物隔离在虚空前，可能使世界像舞台剪影；硬光有助切分，但衰减足够陡时不一定必须。"
+        },
+        {
+          "index": 2,
+          "text": "Low-Key Lighting\n悬疑、犯罪或道德困境的夜晚。"
+        },
+        {
+          "index": 3,
+          "text": "Rembrandt Lighting\n经典戏剧肖像。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n易教授的肖像基础，可再打破。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Low-Key Lighting"
+        },
+        {
+          "index": 1,
+          "alt": "Rembrandt Lighting"
+        },
+        {
+          "index": 2,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "视觉例子",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "《教父》中黑暗办公室与室外婚礼对照，是隐藏信息的典型；《第三人》让人物在维也纳夜色中出现又消失。"
+        },
+        {
+          "index": 1,
+          "text": "《巴里·林登》和《猎人之夜》以单一光源塑造脸，让房间逐渐沉入黑暗。"
+        },
+        {
+          "index": 2,
+          "text": "《教父》（1972）\n教父的暗办公室与室外婚礼对照。"
+        },
+        {
+          "index": 3,
+          "text": "《第三人》（1949）\n维也纳夜街和隐藏人物。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "The Godfather 1972"
+        },
+        {
+          "index": 1,
+          "alt": "The Third Man 1949"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "提示词",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "常见问题",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "常见错误是浑浊欠曝：没有主光方向且黑位无特征。"
+        },
+        {
+          "index": 1,
+          "text": "放置一个暖光源、遮反射补光，并正确曝光受光平面。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "常见问题解答",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "电影中的 Chiaroscuro 是什么？"
+        },
+        {
+          "index": 1,
+          "text": "以强烈明暗反差塑造体积并制造张力，选定区域受光，大部分画面有意保持黑暗。"
+        },
+        {
+          "index": 2,
+          "text": "Chiaroscuro 与 Rembrandt Lighting 的区别"
+        },
+        {
+          "index": 3,
+          "text": "Chiaroscuro 是整体明暗语言；Rembrandt 是阴影侧脸颊形成光三角的具体肖像图案。"
+        },
+        {
+          "index": 4,
+          "text": "什么时候使用 Chiaroscuro？"
+        },
+        {
+          "index": 5,
+          "text": "隐藏与展示同样重要的忏悔、犯罪和夜间交易时；整个房间都必须可读时不适合。"
+        },
+        {
+          "index": 6,
+          "text": "如何为 AI 图像或视频编写 Chiaroscuro 提示词？"
+        },
+        {
+          "index": 7,
+          "text": "指定单一暖光、塑形面孔、手臂之外逐渐全黑；不加额外补光或均匀室内光。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 2,
+      "alt": "Chiaroscuro 的连续画面"
+    },
+    {
+      "index": 3,
+      "alt": "Low-Key Lighting"
+    },
+    {
+      "index": 4,
+      "alt": "Rembrandt Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 6,
+      "alt": "The Godfather 1972"
+    },
+    {
+      "index": 7,
+      "alt": "The Third Man 1949"
+    },
+    {
+      "index": 8,
+      "alt": "Chiaroscuro"
+    }
+  ]
+}

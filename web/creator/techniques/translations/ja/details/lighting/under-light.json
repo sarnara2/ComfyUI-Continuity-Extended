@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "id": "lighting/under-light",
+  "sourceHtmlSha256": "aac959ab98f10c0da0268ab403dbcbec6835cc5a05170d1872720d06df9a15c5",
+  "description": "Underlightingは顔の下から光を当て、頬骨や目のくぼみに向かって影を上へ伸ばす照明です。通常の昼光と陰影が逆になり、不気味に感じられることが多いです。",
+  "sections": [
+    {
+      "id": "narrative",
+      "title": "物語上の役割",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔の下の火、床の画面、顎の下の懐中電灯、怪物などを光源にします。眉の隆起が暗くなり、鼻の穴と顎が明るくなって顔の陰影が逆転します。"
+        },
+        {
+          "index": 1,
+          "text": "ホラーとキャンプファイヤーの会話は同じ物理を使い、光源だけが異なります。天井の下での普通の会話には向きません。"
+        },
+        {
+          "index": 2,
+          "text": "卓上のろうそくが顎より低ければUnderlightingになりますが、Candlelightは顔の横にも置ける光源の種類です。Underlightingは方向を指します。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "how",
+      "title": "仕組み",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ランプ、炎、パネルを顎の下に置いて上へ向けます。近くに置けば距離による減衰で顔を照らし、天井には光が届きにくくなります。"
+        },
+        {
+          "index": 1,
+          "text": "硬い光や、電話画面のような比較的小さく柔らかい光を使います。色は炎の暖色、画面の寒色、舞台の緑などで、上へ伸びる影が特徴です。"
+        },
+        {
+          "index": 2,
+          "text": "プロンプト例：[Subject]の顎の下のテーブルにランプを置き上へ向ける。影が頬骨と目のくぼみへ上る。"
+        },
+        {
+          "index": 3,
+          "text": "光源は顔の横ではなく下に置きます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "when",
+      "title": "使いどころ",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "顔の下の炎、床の画面、顎の下からの脅威に使います。不安感を狙わない限り、白いカードからの普通の美顔用補助光にはしません。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "vs",
+      "title": "似た技法との比較",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "Top Lightは反対方向です。Candlelightは炎が低ければ下から照らせますが、顔の高さの燭台は小さな正面光や横光に近くなります。"
+        },
+        {
+          "index": 1,
+          "text": "Practical Lightingは見える器具、Underlightingは器具の位置です。Glamでも弱い下からの反射を使えますが、顔の陰影が逆転しないよう主光より十分弱くします。"
+        },
+        {
+          "index": 2,
+          "text": "Top Light\n椅子の権力や罪悪感を表します。"
+        },
+        {
+          "index": 3,
+          "text": "Candlelight\n時代物の夜や儀式を表します。"
+        },
+        {
+          "index": 4,
+          "text": "Three-Point Lighting\n基本的な人物照明として学び、必要に応じて崩します。"
+        }
+      ],
+      "media": [
+        {
+          "index": 0,
+          "alt": "Top Light"
+        },
+        {
+          "index": 1,
+          "alt": "Candlelight"
+        },
+        {
+          "index": 3,
+          "alt": "Three-Point Lighting"
+        }
+      ]
+    },
+    {
+      "id": "examples-film",
+      "title": "映画での使用例",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "ジェームズ・ホエールの『フランケンシュタイン』は怪物を下から照らして眉と目のくぼみの陰影を逆転させます。『ヘレディタリー／継承』も低い光源と儀式の光で不気味さを作ります。"
+        },
+        {
+          "index": 1,
+          "text": "影は横ではなく上へ伸びる必要があります。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "prompt",
+      "title": "英語プロンプト",
+      "blocks": [],
+      "media": []
+    },
+    {
+      "id": "mistakes",
+      "title": "よくある問題と対処法",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "よく混同されるのはSide Lightingや横に置いたろうそくです。上へ伸びる影ではなく左右に分かれることが手掛かりです。"
+        },
+        {
+          "index": 1,
+          "text": "光源を顎より低くして上へ向けます。"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "faq",
+      "title": "よくある質問",
+      "blocks": [
+        {
+          "index": 0,
+          "text": "映画におけるUnderlightingとは？"
+        },
+        {
+          "index": 1,
+          "text": "顔の下から照らし、影を頬や目のくぼみへ上らせる方法です。通常の昼光の陰影を逆転させ、不気味な印象になります。"
+        },
+        {
+          "index": 2,
+          "text": "UnderlightingとTop Lightの違い"
+        },
+        {
+          "index": 3,
+          "text": "Top Lightは上から目のくぼみを暗くします。Underlightingは下から顎と鼻の穴を照らし、眉を暗くします。"
+        },
+        {
+          "index": 4,
+          "text": "Underlightingはいつ使うべきですか？"
+        },
+        {
+          "index": 5,
+          "text": "顔の下の炎、床の画面、ホラー的な陰影の逆転に使います。普通の昼の会話には向きません。"
+        },
+        {
+          "index": 6,
+          "text": "AI画像や動画でUnderlightingを表現するには？"
+        },
+        {
+          "index": 7,
+          "text": "ランプや炎を顎の下に置き上へ向け、影が頬骨と目のくぼみへ上ると指定します。光源は顔の横ではなく下です。"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "media": [
+    {
+      "index": 0,
+      "alt": "Underlightingの例"
+    },
+    {
+      "index": 1,
+      "alt": "Top Light"
+    },
+    {
+      "index": 2,
+      "alt": "Candlelight"
+    },
+    {
+      "index": 4,
+      "alt": "Three-Point Lighting"
+    },
+    {
+      "index": 5,
+      "alt": "Underlighting"
+    }
+  ]
+}
