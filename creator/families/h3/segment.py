@@ -249,7 +249,8 @@ class MiniMaxH3TimelineSegment(io.ComfyNode):
         # without adding references or sections to the supplied override.
         override = payload.get("prompt_override")
         if override:
-            compiled.prompt = contextir.normalize_model_prompt(override)
+            compiled.prompt = contextir.normalize_model_prompt(
+                override, bfs=compiled.aligned_guide is not None)
 
         # Nothing to patch, and nothing to hand back: the multi-GPU backend
         # loads the transformer inside Ray's workers and merges the LoRAs there,

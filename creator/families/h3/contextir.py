@@ -38,6 +38,8 @@ from ...prompt_techniques import technique_spans, mask_techniques, unwrap_techni
 BODY_FIELD = "integrated_multimodal_description"
 SOUNDSCAPE_FIELD = "overall_soundscape"
 MUSIC_FIELD = "non_diegetic_music"
+BFS_TRIGGER = "body_swap:"
+_BFS_TRIGGER_PREFIX = re.compile(r"^[ \t]*(?:body_swap[ \t]*:[ \t]*(?:,[ \t]*)?)+", re.IGNORECASE)
 
 # Ref2VA is a different, six-section form, and its body field is
 # `detailed_description`. Its other three sections used to be the refiner's
@@ -1224,13 +1226,27 @@ def consolidate_references(text):
         for key, value in order))
 
 
-def normalize_model_prompt(text):
+def without_bfs_trigger(text):
+    """Remove explicit BFS directives on prose line starts, preserving literal text."""
+    if not text or "body_swap" not in text.lower():
+        return text
+    return "".join(line if literal else _BFS_TRIGGER_PREFIX.sub("", line)
+                   for line, literal in _protocol_lines(text))
+
+
+def bfs_model_prompt(text):
+    return f"{BFS_TRIGGER} {text.lstrip()}" if text.strip() else BFS_TRIGGER
+
+
+def normalize_model_prompt(text, *, bfs=False):
     """Format an existing model prompt without inventing sections or bindings.
 
     Overrides bypass composition, but not the common outgoing text contract.
     Only known outer headings outside literal dialogue/code are recognized;
     their first occurrence determines order and unknown prose remains text.
     """
+    if bfs:
+        text = without_bfs_trigger(text)
     names = (*REF_SECTIONS, *BODY_FIELDS, SOUNDSCAPE_FIELD, MUSIC_FIELD)
     heading = re.compile(r"^[ \t]*(" + "|".join(map(re.escape, names)) + r")[ \t]*:[ \t]*(.*)$")
     groups, order, lines = {}, [], []
@@ -1265,7 +1281,8 @@ def normalize_model_prompt(text):
             text = normalize_summary(text)
         text = consolidate_references(model_prose(text))
         out.append(text if name is None else name + ":\n" + text)
-    return native_speech_tokens(unwrap_techniques(join_paragraphs(*out)))
+    prompt = native_speech_tokens(unwrap_techniques(join_paragraphs(*out)))
+    return bfs_model_prompt(prompt) if bfs else prompt
 
 
 def compose(mode, body, soundscape="", music="", seconds=0.0, preamble="", shots=1,

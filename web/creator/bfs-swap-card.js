@@ -6,6 +6,7 @@ import { parseTechniques, serializeTechnique } from "./technique-syntax.js";
 const AA_SWAP_CHIP = "personal-prompt/swap-composer";
 const DEFAULT_GUIDE = "the guide video";
 const SOURCE_SLOT = /^(?:(At the start of |In )(the guide video|@[A-Za-z][\w-]*)(?=, (?:identify |replace the object ))|(Replace the (?:main )?person in )(the guide video|@[A-Za-z][\w-]*)(?= with ))/gmu;
+const FIRST_DESTINATION = /^(Replace the (?:main )?person in (?:the guide video|@[A-Za-z][\w-]*) with )(@[A-Za-z][\w-]*)(?=\.)/u;
 
 const stringList = values => Array.isArray(values) ? [...new Set(values.filter(value => typeof value === "string" && value))] : [];
 
@@ -14,7 +15,21 @@ function swapSource(text, from, to) {
     (firstTag || secondTag) === from ? (first || second) + to : full);
 }
 
-// This belongs to the prompt editor. The source body alone is sent to H3.
+function defaultBfsPrompt(source, target) {
+  const replace = `Replace the main person in ${source} with ${target}.`;
+  return {
+    summary: `${replace} Keep the source scene, camera, timing, and complete performance.`,
+    body: [
+      `${replace} Have the replacement take the original person's exact place throughout the shot. ` +
+      "Match the source timing, pose, gestures, hand and arm movements, head turns, gaze, lip movements, and facial expressions. " +
+      "Keep the other people and the source environment, background, lighting, colors, camera movement, and framing.",
+      "Use the attached replacement references for the new person's identity, face, hair, skin, body shape, proportions, and clothing. " +
+      "Keep that appearance consistent from frame to frame. Prevent identity drift, clothing changes, texture crawling, and flicker.",
+    ].join("\n\n"),
+  };
+}
+
+// This belongs to the prompt editor. Generation reads the card's prompt fields.
 export function cleanBfsSwapPreset(value) {
   if (!value || !Array.isArray(value.rows)) return null;
   const insertions = stringList(value.insertions);
@@ -25,6 +40,7 @@ export function cleanBfsSwapPreset(value) {
       : []) : [];
   return { rows: normalizeSwapRows(value.rows),
     ...(typeof value.block === "string" && value.block ? { block: value.block } : {}),
+    ...(typeof value.default_summary === "string" && value.default_summary ? { default_summary: value.default_summary } : {}),
     ...(value.pending === true && value.block ? { pending: true } : {}),
     ...(value.suspended === true && (value.block || paused.length) ? { suspended: true } : {}),
     ...(insertions.length ? { insertions } : {}),
@@ -46,16 +62,19 @@ export function remapBfsSwapPreset(value, rewrite, newOwner = false) {
   if (!value) return value;
   const rows = value.rows?.map(row => ({ ...row, tag: rewrite(row.tag) }));
   const block = value.block ? rewrite(value.block) : undefined;
+  const defaultSummary = value.default_summary ? rewrite(value.default_summary) : undefined;
   const insertions = value.insertions?.map(rewrite);
   const pausedGuide = value.pausedGuide ? rewrite(value.pausedGuide) : undefined;
   const paused = value.paused?.map(row => ({ ...row, before: rewrite(row.before), after: rewrite(row.after),
     ...(row.speech ? { speech: transformSpeechRangeRecord(row.speech, rewrite) } : {}) }));
   if (!rows || (rows.every((row, i) => row.tag === value.rows[i].tag)
-    && block === value.block && insertions?.every((text, i) => text === value.insertions[i]) !== false
+    && block === value.block && defaultSummary === value.default_summary
+    && insertions?.every((text, i) => text === value.insertions[i]) !== false
     && paused?.every((row, i) => row.before === value.paused[i].before && row.after === value.paused[i].after) !== false
     && pausedGuide === value.pausedGuide && !(newOwner && value.pending))) return value;
   const next = { ...value, rows, ...(block ? { block } : {}),
     ...(insertions ? { insertions } : {}), ...(paused ? { paused } : {}) };
+  if (defaultSummary) next.default_summary = defaultSummary;
   if (pausedGuide) next.pausedGuide = pausedGuide;
   if (newOwner) delete next.pending;
   return next;
@@ -76,6 +95,7 @@ export function initializeBfsSwapPrompt(card, targets, previousTag) {
     if (saved.suspended) {
       if (!saved.paused && saved.block && !card.prompt) card.prompt = saved.block;
       const paused = new Map(saved.paused?.map(row => [row.slot, row]));
+      if (paused.has("source:summary")) card.prompt_sections ??= {};
       for (const field of bfsTextFields(card)) {
         const row = paused.get(field.slot);
         if (row && (field.owner[field.key] ?? "") === row.after) storeField(field, row.before, row.speech);
@@ -93,9 +113,14 @@ export function initializeBfsSwapPrompt(card, targets, previousTag) {
   card.bfs_swap_preset = { rows: [] };
   if (card.prompt?.trim() || card.refined?.body?.trim() || card.translations?.prompt?.text?.trim()) return;
   const rows = bfsSwapRows(card, targets);
-  const block = composeSwapPrompt(rows, {guideTag:guideTagForPrompt(card)}).text;
-  card.prompt = block;
-  card.bfs_swap_preset = { rows, block, ...(!targets.length ? { pending: true } : {}) };
+  const { body, summary } = defaultBfsPrompt(guideTagForPrompt(card) || DEFAULT_GUIDE, rows[0].tag);
+  card.prompt = body;
+  const preset = card.bfs_swap_preset = { rows, block: body, ...(!targets.length ? { pending: true } : {}) };
+  if (!card.prompt_sections?.summary?.trim() && !card.refined?.sections?.summary?.trim()
+      && !card.translations?.summary?.text?.trim()) {
+    (card.prompt_sections ??= {}).summary = summary;
+    preset.default_summary = summary;
+  }
 }
 
 export function suspendBfsSwapPrompt(card) {
@@ -118,12 +143,16 @@ export function resolvePendingBfsTarget(card, targets) {
   if (!targets.length) return;
   // The source can also be a citation. Bind only the destination slot.
   const [row] = saved.rows ?? [];
-  const destination = /^(Replace the (?:main )?person in (?:the guide video|@[A-Za-z][\w-]*) with )(@[A-Za-z][\w-]*)(?=\.)/u;
-  if (saved.rows?.length === 1 && destination.exec(saved.block)?.[2] === row.tag) {
+  if (saved.rows?.length === 1 && FIRST_DESTINATION.exec(saved.block)?.[2] === row.tag) {
     const tag = targets[0].tag;
-    saved.block = saved.block.replace(destination, (_, prefix) => prefix + tag);
+    const replaceTarget = text => text.replace(FIRST_DESTINATION, (_, prefix) => prefix + tag);
+    saved.block = replaceTarget(saved.block);
     saved.rows = [{ ...row, tag }];
     card.prompt = saved.block;
+    if (saved.default_summary && card.prompt_sections?.summary === saved.default_summary) {
+      saved.default_summary = replaceTarget(saved.default_summary);
+      card.prompt_sections.summary = saved.default_summary;
+    }
   }
   delete saved.pending;
 }
@@ -178,7 +207,7 @@ function updateSwapFields(card, from, to) {
     const before = field.owner[field.key];
     if (typeof before !== "string" || !before) continue;
     const speech = sourceSpeechRangeRecord(field.recordOwner, field.recordKey, before);
-    const edits = swapFieldEdits(before, speech, from, to, saved, field.slot === "prompt");
+    const edits = swapFieldEdits(before, speech, from, to, saved, field.slot);
     if (!edits.length) continue;
     let after = before, ranges = speech?.ranges;
     for (const original of edits) {
@@ -190,9 +219,13 @@ function updateSwapFields(card, from, to) {
       paused.push({ slot: field.slot, before, after, ...(speech ? { speech } : {}) });
     }
     storeField(field, after, ranges ? { version:1, text:after, ranges } : null);
+    if (to === null && !after && field.slot === "source:summary" && before === saved?.default_summary) {
+      delete field.owner[field.key];
+    }
   }
   if (to !== null && saved) {
     if (saved.block) saved.block = swapSource(saved.block, from, to);
+    if (saved.default_summary) saved.default_summary = swapSource(saved.default_summary, from, to);
     if (saved.insertions) saved.insertions = saved.insertions.map(text => swapSource(text, from, to));
   }
   return paused;
@@ -210,7 +243,7 @@ function removeParagraph(text, edit) {
   return edit;
 }
 
-function swapFieldEdits(before, speech, from, to, saved, originalPrompt) {
+function swapFieldEdits(before, speech, from, to, saved, slot) {
   const edits = [];
   const changed = text => swapSource(text, from, to ?? "");
   const add = (start, end, text) => {
@@ -223,7 +256,8 @@ function swapFieldEdits(before, speech, from, to, saved, originalPrompt) {
     const text = changed(span.text);
     if (text !== span.text) add(span.start, span.end, to === null ? "" : serializeTechnique({ ...span, text }));
   }
-  const known = stringList([originalPrompt && saved?.block, ...(saved?.insertions ?? [])]);
+  const known = stringList([slot === "prompt" && saved?.block, slot === "source:summary" && saved?.default_summary,
+    ...(saved?.insertions ?? [])]);
   const edited = known.filter(text => !before.includes(text));
   const legacy = saved?.insertions?.length ? [] : before.split(/\n\s*\n/u).map(text => text.trim())
     .filter(text => legacySwapParagraph(text) && !edited.some(prior => sameLegacySwapStart(prior, text)));
@@ -272,7 +306,8 @@ export function writeBfsSwapPrompt(card, rows) {
   const result = composeSwapPrompt(rows, {guideTag:guideTagForPrompt(card)});
   if (!result.text || result.issues.length) return null;
   const before = String(card.prompt ?? "");
-  const block = card.bfs_swap_preset?.block;
+  const saved = card.bfs_swap_preset;
+  const block = saved?.block;
   const record = sourceSpeechRangeRecord(card, "prompt", before);
   const at = ownedBlockPosition(before, block, record);
   const replace = at >= 0;
@@ -287,7 +322,11 @@ export function writeBfsSwapPrompt(card, rows) {
     if (ranges) card.speech_ranges.prompt = { version: 1, text, ranges };
   }
   card.prompt = text;
+  if (saved?.default_summary && card.prompt_sections?.summary === saved.default_summary) {
+    delete card.prompt_sections.summary;
+    if (card.speech_ranges) delete card.speech_ranges.summary;
+  }
   card.bfs_swap_preset = { rows: normalizeSwapRows(rows), block: result.text,
-    ...(card.bfs_swap_preset?.insertions ? { insertions: card.bfs_swap_preset.insertions } : {}) };
+    ...(saved?.insertions ? { insertions: saved.insertions } : {}) };
   return text;
 }

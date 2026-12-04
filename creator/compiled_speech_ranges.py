@@ -119,11 +119,12 @@ def _sections(text):
     """Actual outer section spans; a heading inside dialogue/code is literal."""
     result, current, beginning, offset = [], None, 0, 0
     for line, literal in contextir._protocol_lines(text):
-        match = _HEAD.match(line) if not literal else None
+        prefix = len(contextir.BFS_TRIGGER) if offset == 0 and line.startswith(contextir.BFS_TRIGGER) else 0
+        match = _HEAD.match(line[prefix:]) if not literal else None
         if match:
             if offset > beginning:
                 result.append((current, beginning, offset))
-            current, beginning = match[1], offset + match.end()
+            current, beginning = match[1], offset + prefix + match.end()
         offset += len(line)
     if offset > beginning:
         result.append((current, beginning, offset))

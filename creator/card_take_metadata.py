@@ -75,7 +75,7 @@ def readable_prompt(payload, compiled, family):
         return getattr(compiled, "prompt", "")
     if family == "h3":
         from .families.h3.contextir import normalize_model_prompt
-        return normalize_model_prompt(override)
+        return normalize_model_prompt(override, bfs=getattr(compiled, "aligned_guide", None) is not None)
     if family == "ltx25":
         from .prompt_text import terminal_period
         return terminal_period(override)

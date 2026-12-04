@@ -18,8 +18,9 @@ withTimelinePage(async page => {
     const snapshot = JSON.stringify(JSON.parse(S.serializeTimeline(piece)).segments[1]);
     S.setAlignedGuide(card, true, guide, piece);
     const currentGuide = S.getAlignedGuideTag(piece, card);
-    checks.push(check(currentGuide && card.prompt === composeSwapPrompt([{ tag: "@subject" }],{guideTag:currentGuide}).text && card.bfs_swap_preset.pending,
-      "empty guide starts with a one-person template"));
+    const opening = `Replace the main person in ${currentGuide} with @subject.`;
+    checks.push(check(currentGuide && card.prompt.startsWith(opening) && card.prompt_sections.summary.startsWith(opening)
+      && card.bfs_swap_preset.pending, "empty guide starts with one matching default for body and summary"));
     card.assets.push(asset("img-7", "new-portrait.png"));
     S.syncTimeline(piece);
     checks.push(check(card.prompt.includes("@img-7") && !card.bfs_swap_preset.pending, "late card attachment binds its actual handle"));

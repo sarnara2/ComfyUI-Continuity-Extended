@@ -230,10 +230,13 @@ class RoutingPreview(unittest.TestCase):
                     **asset, "track": "picture", "role": "guide", "start_frame": (0, 22)[index],
                 })
                 self.assertIn("in the guide video with <Subject 1>", row["prompt"])
+                self.assertTrue(row["prompt"].startswith("body_swap: subject_definitions:"))
+                self.assertEqual(row["prompt"].count("body_swap:"), 1)
                 self.assertEqual({tag["label"] for tag in row["tags"]}, {"<Picture 1>", "<Subject 1>"})
                 self.assertFalse(any(source["filename"] == asset["filename"]
                                      for tag in row["tags"] for source in tag["assets"]))
             self.assertNotIn("aligned_guide", preview[2])
+            self.assertNotIn("body_swap:", preview[2]["prompt"])
             _, selected = handler({"creator_data": data, "card": 1})
             self.assertEqual(selected["passes"][0], {"index": 0, "skipped": True})
             self.assertEqual(selected["passes"][1]["aligned_guide"], preview[1]["aligned_guide"])

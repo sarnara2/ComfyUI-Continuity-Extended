@@ -1487,7 +1487,7 @@ def refined_sections(data, family_grammar=None):
     return kept if any(kept.values()) else None
 
 
-def apply_field_refinement(segment):
+def apply_field_refinement(segment, *, bfs=False):
     """Replace only the refined card's manual fields on a disposable copy.
 
     This happens before standing inputs are inherited. Shared Cast rules and
@@ -1510,7 +1510,8 @@ def apply_field_refinement(segment):
                 if key not in {"summary", "retention_analysis"} or key in fields} \
         if isinstance(draft.get("sections"), dict) else {}
     owned = dict(out["prompt_sections"]) if isinstance(out.get("prompt_sections"), dict) else {}
-    body, legacy = contextir.split_sections(str(out.get("prompt") or ""))
+    text = str(out.get("prompt") or "")
+    body, legacy = contextir.split_sections(contextir.without_bfs_trigger(text) if bfs else text)
     for name in selected:
         if name not in sections:
             continue
@@ -1580,12 +1581,13 @@ def inherited_prompt_inputs(piece, segment):
     return request
 
 
-def prompt_parts(data, family_grammar):
+def prompt_parts(data, family_grammar, *, bfs=False):
     """User-owned section inputs, separate from the refiner's replaceable prose."""
-    body, sections = contextir.split_sections(str(data.get("prompt") or ""))
+    written = str(data.get("prompt") or "")
+    body, sections = contextir.split_sections(contextir.without_bfs_trigger(written) if bfs else written)
     rewritten = refined_body(data)
     if rewritten:
-        body, refined = contextir.split_sections(rewritten)
+        body, refined = contextir.split_sections(contextir.without_bfs_trigger(rewritten) if bfs else rewritten)
         for name, value in refined.items():
             if value != sections.get(name):
                 sections[name] = contextir.join_paragraphs(sections.get(name), value)
@@ -2160,7 +2162,9 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     if not isinstance(data, dict):
         raise CompileError("creator_data must be a JSON object")
 
-    data = apply_field_refinement(canonicalize_prompt_inputs(data, expressions=None if family == h3.ID else "omit"))
+    bfs = family == h3.ID and aligned_guide_enabled(data)
+    data = apply_field_refinement(canonicalize_prompt_inputs(data, expressions=None if family == h3.ID else "omit"),
+                                  bfs=bfs)
     asset_pattern = HANDLE_RE
     if family == h3.ID:
         if aligned_guide_tag(data) or data.get("_bfs_repair_prose"):
@@ -2189,7 +2193,7 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
         cast = subjects.parse(data.get("subjects"), family)
     except subjects.SubjectError as exc:
         raise CompileError(str(exc)) from exc
-    raw_body, manual_sections = prompt_parts(data, family_grammar)
+    raw_body, manual_sections = prompt_parts(data, family_grammar, bfs=bfs)
     raw_sections = refined_sections(data, family_grammar)
     if raw_sections:
         raw_sections = {name: text for name, text in raw_sections.items()
@@ -2479,6 +2483,8 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     speaker_ids = subjects.speakers(cast, prose, picture_labels)
 
     def resolve_text(text, where="prompt"):
+        if bfs:
+            text = contextir.without_bfs_trigger(text)
         # Expand the whole speaker token before an ordinary @ substitution
         # can leave it as (S<Picture N>) or (S<Subject N>).
         try:
@@ -2501,6 +2507,9 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     # instruction has to be the prompt's first line, so words prefixed above it
     # would push it out of position.
     triggers = collect_triggers(active_loras(data.get("loras"), checkpoint, family))
+    if bfs:
+        triggers = [word for word in triggers
+                    if word.removesuffix(":").rstrip().lower() != "body_swap"]
     if triggers:
         prefix = ", ".join(triggers)
         body = f"{prefix}, {body}" if body.strip() else prefix
@@ -2730,6 +2739,8 @@ def compile_request(data, image_size_lookup=None, continues=False, canvas_spec=N
     # cannot become sibling fields.  Only literal technique prose reaches the
     # encoder and the compiled-prompt viewer, for every generation family.
     prompt = unwrap_techniques(prompt)
+    if bfs:
+        prompt = contextir.bfs_model_prompt(prompt)
     body = unwrap_techniques(body)
     soundscape = unwrap_techniques(soundscape)
     music = unwrap_techniques(music)
@@ -3713,7 +3724,7 @@ def _duration_seconds(segment):
         raise CompileError("duration_s must be a number of seconds") from exc
 
 
-def _join_prompt(global_prompt, segment_prompt):
+def _join_prompt(global_prompt, segment_prompt, *, bfs=False):
     """The global prompt in front of the segment's own.
 
     Separate paragraphs rather than a comma splice: the global prompt is a standing
@@ -3725,6 +3736,9 @@ def _join_prompt(global_prompt, segment_prompt):
     lands. A segment-asset handle stays what it always was — a name that means
     a different file in every card, and prose to this pass.
     """
+    if bfs:
+        global_prompt = contextir.without_bfs_trigger(global_prompt)
+        segment_prompt = contextir.without_bfs_trigger(segment_prompt)
     global_body, global_sections = contextir.split_sections(global_prompt)
     segment_body, segment_sections = contextir.split_sections(segment_prompt)
     # The global field is a separate contribution even when both end up in
@@ -4442,11 +4456,13 @@ def _timeline_payloads(data, image_size_lookup=None, reference_bindings=None, *,
         if "request" in payload:
             override = payload["request"].pop("prompt_override", None)
             if override:
-                payload["prompt_override"] = (contextir.normalize_model_prompt(override)
+                payload["prompt_override"] = (contextir.normalize_model_prompt(
+                    override, bfs=aligned_guide_enabled(payload["request"]))
                     if piece_family(data) == h3.ID else unwrap_techniques(terminal_period(override)))
         if position in runtime_overrides:
             text = runtime_overrides[position]["text"]
-            payload["prompt_override"] = (contextir.normalize_model_prompt(text)
+            payload["prompt_override"] = (contextir.normalize_model_prompt(
+                text, bfs=aligned_guide_enabled(payload["request"]))
                 if piece_family(data) == h3.ID else unwrap_techniques(terminal_period(text)))
             payload["prompt_override_binding"] = runtime_overrides[position]["binding"]
 
@@ -5097,13 +5113,14 @@ def _chained_request(data, segment, pool, global_prompt, cast=(), *, cited_only=
     override = card_global_overrides(segment)
     if override is not None:
         segment = _without_legacy_card_refinement(segment)
-    segment = inherited_prompt_inputs(data, apply_field_refinement(segment))
+    bfs = piece_family(data) == h3.ID and aligned_guide_enabled(segment)
+    segment = inherited_prompt_inputs(data, apply_field_refinement(segment, bfs=bfs))
     if override is not None:
         segment = _card_with_global_audio(segment, override)
         global_prompt = _without_prompt_audio(override["prompt"])
     request = dict(segment)
     request.pop("global_overrides", None)
-    if not aligned_guide_enabled(segment) or piece_family(data) != h3.ID:
+    if not bfs:
         request.pop("aligned_guide", None)
     elif "head_frames" in request["aligned_guide"]:
         request["aligned_guide"] = {key: value for key, value in request["aligned_guide"].items() if key != "head_frames"}
@@ -5146,7 +5163,7 @@ def _chained_request(data, segment, pool, global_prompt, cast=(), *, cited_only=
     #   input. Assigning/recovering an identity must not re-encode a shot.
     for key in ("seed", "inherited_seed", "take", "hold", "card_no", "card_id"):
         request.pop(key, None)
-    request["prompt"] = _join_prompt(global_prompt, segment.get("prompt"))
+    request["prompt"] = _join_prompt(global_prompt, segment.get("prompt"), bfs=bfs)
     # A shot-scoped rewrite gets the same join: it stands in for the
     # segment's own sentence, not for the piece, so the global prompt goes
     # in front of it here exactly as it goes in front of typed text — which
@@ -5156,7 +5173,7 @@ def _chained_request(data, segment, pool, global_prompt, cast=(), *, cited_only=
     if refined_scope(segment) == "shot":
         request["refined"] = {**segment["refined"],
                               "body": _join_prompt(global_prompt,
-                                                   segment["refined"].get("body"))}
+                                                   segment["refined"].get("body"), bfs=bfs)}
     request["aspect"] = data.get("aspect", "16:9")
     request["short_edge"] = data.get("short_edge", rules_of(data).native_short_edge)
     # The two-pass choice travels with the canvas it is a property of.
@@ -5446,6 +5463,7 @@ def _group_payload(data, start=0, end=None, reference_bindings=None, *, cited_on
     aligned_index = (next((index for index, card in enumerate(cards)
                            if aligned_guide_enabled(card)), None)
                      if piece_family(data) == h3.ID else None)
+    bfs = aligned_index is not None
     if aligned_index is not None and len(cards) > 1:
         card_no = cards[aligned_index].get("card_no") or start + aligned_index + 1
         raise CompileError(f"segment {card_no}: An aligned guide requires its own generation pass. "
@@ -5460,10 +5478,10 @@ def _group_payload(data, start=0, end=None, reference_bindings=None, *, cited_on
         request = _chained_request(data, cards[0], timeline_pool(data), "", timeline_cast(data),
                                    cited_only=cited_only)
         family_grammar = grammar.of(piece_family(data))
-        body, _ = prompt_parts(request, family_grammar)
+        body, _ = prompt_parts(request, family_grammar, bfs=bfs)
         return {"request": request, "shots": family_grammar.count_shots(body, 1),
                 "continue": False, "continue_audio": False}
-    group = [apply_field_refinement(segment)
+    group = [apply_field_refinement(segment, bfs=bfs)
              for segment in cards]
     if not group:
         raise CompileError("a pass needs at least one segment")
@@ -5472,6 +5490,8 @@ def _group_payload(data, start=0, end=None, reference_bindings=None, *, cited_on
     first_number = start + 1
     last_number = start + len(group)
     global_prompt = str(data.get("prompt") or "").strip()
+    if bfs:
+        global_prompt = contextir.without_bfs_trigger(global_prompt)
     family_grammar = grammar.of(piece_family(data))
     citation_grammar = family_grammar if cited_only else None
     sectioned = "retention_analysis" in family_grammar.written_sections
@@ -5728,7 +5748,7 @@ def _group_payload(data, start=0, end=None, reference_bindings=None, *, cited_on
         # could turn this shot's img-1 into img-2 and then that into img-3.
         section_source = ({**segment, "retention_blocks": inherited["retention_blocks"]}
                           if isinstance(inherited.get("retention_blocks"), list) else segment)
-        source_text, local_sections = prompt_parts(section_source, family_grammar)
+        source_text, local_sections = prompt_parts(section_source, family_grammar, bfs=bfs)
         if sectioned:
             for name, value in (refined_sections(segment, family_grammar) or {}).items():
                 if value != local_sections.get(name):

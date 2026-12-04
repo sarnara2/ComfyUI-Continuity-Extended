@@ -165,6 +165,7 @@ class AlignedGuide(unittest.TestCase):
              patch.object(encoder.media, "load_video", return_value=(torch.zeros(42,64,64,3),None)) as load:
             positive, _ = encoder.encode(clip, Vae(), None, compiled, references)
         load.assert_called_once()
+        self.assertTrue(clip.prompt.startswith("body_swap: subject_definitions:"))
         self.assertIn("the guide video with <Subject 1>", clip.prompt)
         self.assertEqual([item["type"] for item in clip.items], ["image"])
         guide, = positive[0][1]["minimax_keyframes"]
@@ -192,6 +193,148 @@ class AlignedGuide(unittest.TestCase):
         self.assertEqual(guided.frames, ordinary.frames)
         self.assertEqual(compiler.compile_single({"segments": [piece["segments"][1]]}).aligned_guide,
                          guided.aligned_guide)
+
+    def test_bfs_trigger_is_local_to_the_active_aligned_guide(self):
+        guided = self.registered()
+        disabled = {**guided, "aligned_guide": {**guided["aligned_guide"], "enabled": False}}
+        ordinary = {key: value for key, value in guided.items() if key != "aligned_guide"}
+        ordinary_guide = {"handle": "gde-1", "role": "guide", "kind": "video",
+                          "filename": "control-guide.mp4"}
+        controlled = {**ordinary, "assets": [*ordinary["assets"], ordinary_guide]}
+        self.assertIsNotNone(compiler.compile_request(controlled).guide)
+        for name, request in (("ordinary", ordinary), ("disabled", disabled), ("control guide", controlled)):
+            with self.subTest(name=name):
+                self.assertNotIn("body_swap", compiler.compile_request(request).prompt.lower())
+        piece = {"assets": guided["assets"], "subjects": guided["subjects"],
+                 "segments": [{key: value for key, value in card.items() if key not in ("assets", "subjects")}
+                              for card in (ordinary, guided)]}
+        first, second = compiler.compile_timeline(piece)
+        self.assertNotIn("body_swap", first.prompt.lower())
+        self.assertTrue(second.prompt.startswith("body_swap: subject_definitions:"))
+
+    def test_bfs_trigger_deduplicates_manual_and_lora_spelling(self):
+        shot = self.registered()
+        style = {"name": "style.safetensors", "triggers": ["FilmicLook"], "modes": ["ref2va"]}
+        for manual in ("", "BODY_SWAP: "):
+            for trigger in ("body_swap", "body_swap:"):
+                with self.subTest(manual=manual, trigger=trigger):
+                    swap = {"name": "character-swap.safetensors", "triggers": [trigger], "modes": ["ref2va"]}
+                    compiled = compiler.compile_request({**shot, "loras": [swap, style],
+                                                         "prompt": manual + shot["prompt"]})
+                    self.assertTrue(compiled.prompt.startswith("body_swap: subject_definitions:"))
+                    self.assertEqual(compiled.prompt.lower().count("body_swap"), 1)
+                    self.assertEqual(compiled.prompt.count("FilmicLook"), 1)
+                    self.assertTrue(compiled.body.startswith("FilmicLook, Replace"))
+
+        disabled = {**shot, "aligned_guide": {**shot["aligned_guide"], "enabled": False},
+                    "prompt": "BODY_SWAP: " + shot["prompt"], "loras": [style]}
+        compiled = compiler.compile_request(disabled)
+        self.assertIn("FilmicLook, BODY_SWAP: Replace", compiled.body)
+        self.assertEqual(compiled.prompt.lower().count("body_swap"), 1)
+
+    def test_bfs_trigger_after_global_prose_preserves_multiline_dialogue(self):
+        shot = self.registered()
+        dialogue = "<d>Read the next line.\n\nBODY_SWAP: is the file label.</d>"
+        card = {"aligned_guide": shot["aligned_guide"], "duration_s": shot["duration_s"],
+                "prompt": "BODY_SWAP: " + shot["prompt"] + " " + dialogue}
+        piece = {"assets": shot["assets"], "subjects": shot["subjects"],
+                 "prompt": "Preserve the surrounding scene.", "segments": [card]}
+        compiled = compiler.compile_timeline(piece)[0]
+        self.assertTrue(compiled.prompt.startswith("body_swap: subject_definitions:"))
+        self.assertIn("Preserve the surrounding scene.", compiled.body)
+        self.assertIn("Replace the person in the guide video with <Subject 1>.", compiled.body)
+        self.assertIn(dialogue, compiled.body)
+        self.assertEqual(compiled.prompt.lower().count("body_swap:"), 2)
+
+    def test_bfs_legacy_prompt_override_receives_only_the_active_prefix(self):
+        shot = self.registered()
+        guide = shot["aligned_guide"]
+        piece = {"assets": shot["assets"], "subjects": shot["subjects"]}
+        template = ("subject_definitions:\n<Subject 1> is the person in <Picture 1>.\n\n"
+                    "detailed_description:\nReplace the guide subject with <Subject 1>.")
+        for manual in ("", "BODY_SWAP: "):
+            with self.subTest(manual=manual):
+                legacy = manual + template
+                card = {"duration_s": shot["duration_s"], "prompt": shot["prompt"], "prompt_override": legacy}
+                request = {**piece, "segments": [{**card, "aligned_guide": guide}]}
+                active = compiler.timeline_payloads(request)[0]["prompt_override"]
+                self.assertTrue(active.startswith("body_swap: subject_definitions:"))
+                self.assertEqual(active.lower().count("body_swap:"), 1)
+                self.assertIn("Replace the guide subject with <Subject 1>.", active)
+                off = {**piece, "segments": [{**card, "aligned_guide": {**guide, "enabled": False}}]}
+                inactive = compiler.timeline_payloads(off)[0]["prompt_override"]
+                self.assertEqual(inactive, compiler.contextir.normalize_model_prompt(legacy))
+
+    def test_bfs_template_preserves_sections_in_chain_and_onepass(self):
+        shot = self.registered()
+        card = {"aligned_guide": shot["aligned_guide"], "duration_s": shot["duration_s"],
+                "prompt": "BODY_SWAP: subject_definitions:\n<Subject 1> has a yellow scarf.\n\n"
+                          "summary:\nThe subject walks away.\n\n"
+                          "detailed_description:\n" + shot["prompt"]}
+        refined = {**card, "refined": {"fields": ["summary"],
+                                      "sections": {"summary": "The replacement walks forward."}}}
+        piece = {"assets": shot["assets"], "subjects": shot["subjects"],
+                 "prompt": "BODY_SWAP: subject_definitions:\n<Subject 1> wears a silver pin."}
+        for segment, summary in ((card, "The subject walks away."), (refined, "The replacement walks forward.")):
+            request = {**piece, "segments": [segment]}
+            for mode, compiled in (("chain", compiler.compile_timeline(request)[0]),
+                                   ("onepass", compiler.compile_single(request))):
+                with self.subTest(summary=summary, mode=mode):
+                    self.assertTrue(compiled.prompt.startswith("body_swap: subject_definitions:"))
+                    self.assertEqual(compiled.prompt.lower().count("body_swap:"), 1)
+                    definitions, _, after = compiled.prompt.partition("summary:")
+                    self.assertIn("yellow scarf", definitions)
+                    self.assertIn("silver pin", definitions)
+                    self.assertIn(summary, after.partition("detailed_description:")[0])
+
+    def test_bfs_automatic_card_prompt_compiles_with_real_guide_and_replacement_labels(self):
+        script = r"""
+const S = await import(process.argv[1]);
+const guide = { handle: "ref-17", role: "reference", kind: "video", filename: "guide.mp4" };
+const photo = { handle: "ref-20", role: "reference", kind: "image", filename: "portrait.png" };
+const cast = { handle: "subject_2", takes: "person", from: [photo.handle], description: "wearing a gray coat" };
+const appended = "Keep the bicycle stationary in the background.";
+const cases = [{ subjects: [cast] }, { subjects: [] }, { subjects: [cast], appended }].map(({ subjects, appended }) => {
+  const piece = S.parseTimeline(JSON.stringify({ family: "h3", render: "chained", assets: [guide, photo],
+    subjects, segments: [{ card_id: "guided", prompt: "", duration_s: 3 }] }));
+  if (!S.setAlignedGuide(piece.segments[0], true, guide, piece)) throw Error("Failed to activate the guide");
+  if (appended) piece.segments[0].prompt += "\n\n" + appended;
+  return { data: JSON.parse(S.serializeTimelineForGeneration(piece)), appended };
+});
+console.log(JSON.stringify(cases));
+"""
+        cases = layout.run(script, Path(layout.js("state.js")).as_uri())
+        labels = (("@subject_2", "<Subject 1>"), ("@ref-20", "<Picture 1>"), ("@subject_2", "<Subject 1>"))
+        for case, (tag, model_label) in zip(cases, labels, strict=True):
+            data, appended = case["data"], case.get("appended")
+            with self.subTest(tag=tag, appended=bool(appended)):
+                saved_card, = data["segments"]
+                self.assertTrue(saved_card["prompt"].startswith(f"Replace the main person in @ref-17 with {tag}."))
+                self.assertNotIn("bfs_swap_preset", saved_card)
+                compiled = compiler.compile_timeline(data)[0]
+                self.assertEqual(compiled.aligned_guide.filename, "guide.mp4")
+                self.assertEqual([asset.filename for asset in compiled.ref_images], ["portrait.png"])
+                self.assertFalse(compiled.ref_videos)
+                self.assertTrue(compiled.prompt.startswith("body_swap: subject_definitions:"))
+                self.assertEqual(compiled.prompt.count("body_swap:"), 1)
+                self.assertNotIn("@ref-17", compiled.prompt)
+                self.assertNotIn(tag, compiled.prompt)
+                self.assertNotIn("<Video 1>", compiled.prompt)
+                definitions, _, following = compiled.prompt.partition("summary:")
+                summary = following.partition("retention_analysis:")[0]
+                self.assertIn("<Picture 1>", definitions)
+                self.assertIn(model_label, definitions)
+                if tag == "@subject_2":
+                    self.assertIn("wearing a gray coat", definitions)
+                self.assertIn(f"Replace the main person in the guide video with {model_label}.", summary)
+                self.assertIn(f"Replace the main person in the guide video with {model_label}.", compiled.body)
+                self.assertIn("replacement references for the new person's identity, face", compiled.body)
+                self.assertIn("source timing, pose, gestures", compiled.body)
+                for term in ("hair", "clothing", "camera", "expressions", "flicker"):
+                    self.assertIn(term, compiled.body.lower())
+                if appended:
+                    self.assertIn(appended, compiled.body)
+                    self.assertNotIn(appended, definitions)
 
     def test_compiler_refuses_invalid_same_frame_and_shared_pass_inputs(self):
         guided = {**SHOT, "aligned_guide": GUIDE}

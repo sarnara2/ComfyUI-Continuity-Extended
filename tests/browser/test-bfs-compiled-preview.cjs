@@ -4,7 +4,11 @@ const path = require("node:path");
 const { withTimelinePage } = require("./timeline-page.cjs");
 
 const filename = `project-ref:${"a".repeat(32)}/${"b".repeat(64)}/stage-guide.mp4`;
-const prompt = "detailed_description:\nReplace the person in the guide video with <Subject 1>.";
+const definition = "<Subject 1> is the person in the reference picture.";
+const prompt = [
+  "body_swap: subject_definitions:", definition, "",
+  "detailed_description:", "Replace the person in the guide video with <Subject 1>.",
+].join("\n");
 const clip = fs.readFileSync(path.join(__dirname, "../../docs/vid/motion-fix-burst.mp4"));
 
 withTimelinePage(async page => {
@@ -49,6 +53,10 @@ withTimelinePage(async page => {
   const dock = prepared.locator(".mmc-prepared-handles");
   await guide.waitFor({ state: "visible" });
   assert.match(await guide.innerText(), /BFS guide · @ref-1[\s\S]*stage-guide\.mp4[\s\S]*Frame-aligned video input/);
+  const headings = main.locator(".mmc-final-prompt-heading");
+  assert.deepEqual(await headings.allTextContents(), ["body_swap: subject_definitions:", "detailed_description:"]);
+  assert.equal(await headings.first().isVisible(), true);
+  assert.doesNotMatch(await guide.textContent(), /body_swap/);
   assert.equal(await main.locator("pre").textContent(), prompt);
   assert.equal(await main.locator("pre").evaluate(node => {
     const selection = getSelection(), range = document.createRange();
@@ -77,12 +85,26 @@ withTimelinePage(async page => {
   await prepared.getByRole("button", { name: "Close", exact: true }).click();
 
   const force = main.getByRole("switch");
+  const copy = main.getByRole("button", { name: "Copy prompt", exact: true });
   await force.click();
-  await main.locator(".mmc-final-prompt-edit").waitFor({ state: "visible" });
+  const definitions = main.locator('[data-compiled-field="subject_definitions"]');
+  await definitions.waitFor({ state: "visible" });
+  assert.equal(await definitions.locator(".mmc-final-prompt-field-label").textContent(), "body_swap: subject_definitions:");
+  assert.equal(await definitions.locator(".mmc-final-prompt-field-label").getAttribute("contenteditable"), "false");
+  const body = definitions.locator(".mmc-final-prompt-edit");
+  assert.equal((await body.textContent()).replaceAll("\u200b", ""), definition);
   assert.equal(await guide.isVisible(), true);
   assert.equal(await page.evaluate(() => fixture.draft), prompt);
+  const revisedDefinition = "<Subject 1> is the person in the replacement picture.";
+  const revisedPrompt = prompt.replace(definition, revisedDefinition);
+  await body.fill(revisedDefinition);
+  assert.equal(await page.evaluate(() => fixture.draft), revisedPrompt);
+  await copy.click();
+  assert.equal(await page.evaluate(() => fixture.copied), revisedPrompt);
   await force.click();
   await main.locator("pre").waitFor({ state: "visible" });
+  assert.equal(await main.locator("pre").textContent(), prompt);
+  assert.deepEqual(await headings.allTextContents(), ["body_swap: subject_definitions:", "detailed_description:"]);
 
   await page.evaluate(() => {
     fixture.pending = true;
@@ -94,16 +116,36 @@ withTimelinePage(async page => {
   await page.waitForFunction(() => document.querySelector(".mmc-final-prompt-doc")?.textContent === "Next pass.");
   assert.equal(await guide.isVisible(), false);
 
-  await page.evaluate(() => {
-    fixture.answer = { text: "Use the guide video.", tags: [], aligned_guide: fixture.guide };
+  const summaryOnly = "body_swap: summary:\nUse the guide video.";
+  await page.evaluate(text => {
+    fixture.answer = { text, tags: [], aligned_guide: fixture.guide };
     fixture.view.refresh();
-  });
+  }, summaryOnly);
+  assert.deepEqual(await headings.allTextContents(), ["body_swap: summary:"]);
+  assert.equal(await main.locator("pre").textContent(), summaryOnly);
   assert.equal(await main.locator(".mmc-compiled-guide-alias").getAttribute("data-guide-alias"), "@" + "ref-1");
   await main.getByRole("button", { name: "Prepared references", exact: true }).click();
   await dock.waitFor({ state: "visible" });
   assert.equal(await rows.locator("option").count(), 1);
   assert.equal(await dock.getAttribute("data-input-role"), "aligned-guide");
   await prepared.getByRole("button", { name: "Close", exact: true }).click();
+
+  const prose = "body_swap: Keep the guide framing.";
+  await page.evaluate(text => {
+    fixture.answer = { ...fixture.answer, text };
+    fixture.view.refresh();
+  }, prose);
+  assert.equal(await main.locator("pre").textContent(), prose);
+  await copy.click();
+  assert.equal(await page.evaluate(() => fixture.copied), prose);
+  await force.click();
+  const proseField = main.locator(".mmc-final-prompt-field");
+  assert.equal(await proseField.locator(".mmc-final-prompt-field-label").textContent(), "body_swap:");
+  await proseField.locator(".mmc-final-prompt-edit").fill("Keep the guide timing.");
+  await copy.click();
+  assert.equal(await page.evaluate(() => fixture.copied), "body_swap: Keep the guide timing.");
+  await force.click();
+
   await page.evaluate(() => { fixture.answer = { problem: "Fixture failure", aligned_guide: fixture.guide }; fixture.view.refresh(); });
   await page.waitForFunction(() => document.querySelector(".mmc-final-prompt-doc")?.classList.contains("problem"));
   assert.equal(await guide.isVisible(), false);
@@ -118,5 +160,5 @@ withTimelinePage(async page => {
   });
   assert.deepEqual(rendered, ["@ref-3"]);
 
-  console.log("PASS BFS guide display, unchanged prompt copy and Force Edit, separately planned guide, prepared cast, authorized source and stale/disabled handling");
+  console.log("PASS one visible BFS prompt prefix, exact copy, editable definition, separately planned guide, authorized source and stale/disabled handling");
 }).catch(error => { console.error(error); process.exitCode = 1; });

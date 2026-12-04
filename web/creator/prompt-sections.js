@@ -31,6 +31,7 @@ export { splitExplicitPrompt } from "./prompt-source.js";
 
 const FIELDS = new Set(["subject_definitions", "summary", "retention_analysis",
   "detailed_description", "integrated_multimodal_description", "overall_soundscape", "non_diegetic_music"]);
+const COMPILED_HEADING = /^[ \t]*([a-z_]+)[ \t]*:/;
 const LOCK_HELP = "These rules were written in Cast. Edit their contents in the Cast tab.";
 
 /** Bind reading-layer handles to the same current catalog as the prompt box.
@@ -542,6 +543,17 @@ export class SegmentPromptSections {
   }
 }
 
+function compiledFraming(text, first) {
+  // H3 can prepend its mode before a section heading or a plain-text override.
+  const mode = first ? text.match(/^[ \t]*body_swap:[ \t]*/)?.[0] ?? "" : "";
+  const heading = text.slice(mode.length).match(COMPILED_HEADING);
+  if (heading && FIELDS.has(heading[1])) {
+    const prefix = mode + heading[0];
+    return { field: heading[1], prefix, label: mode ? prefix.trimEnd() : heading[1] };
+  }
+  return mode ? { field: "", prefix: mode, label: mode.trimEnd() } : null;
+}
+
 function compiledPromptParts(text) {
   const offsets = [0];
   // Spoken lines are literal even when they contain section-looking words,
@@ -566,12 +578,12 @@ function compiledPromptParts(text) {
         && !line.trimStart().slice(marker[1].length).trim()) fence = null;
       continue;
     }
-    const heading = !fence && !quote && line.match(/^[ \t]*([a-z_]+)[ \t]*:[ \t]*(.*)$/);
-    const known = heading && FIELDS.has(heading[1])
-      && rawLine.match(/^[ \t]*([a-z_]+)[ \t]*:/)?.[1] === heading[1];
-    if (known && match.index) offsets.push(match.index);
+    const first = match.index === 0;
+    const heading = !fence && !quote && compiledFraming(line, first);
+    const known = heading && compiledFraming(rawLine, first)?.field === heading.field;
+    if (known && heading.field && !first) offsets.push(match.index);
     if (fence) continue;
-    const value = known ? heading[2] : line;
+    const value = known ? line.slice(heading.prefix.length) : line;
     if (quote) {
       const end = quote.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       if (new RegExp(`(?<!\\\\)${end}`).test(value)) quote = "";
@@ -590,13 +602,13 @@ function compiledPromptParts(text) {
  * Keep their exact bytes outside each editable body so Ctrl+A, Delete and paste
  * can only change the field the viewer is actually editing. */
 function compiledEditParts(text) {
-  return compiledPromptParts(text).map((part) => {
-    const match = part.match(/^([ \t]*([a-z_]+)[ \t]*:)([ \t]*(?:\r?\n)?)/);
-    const heading = match && FIELDS.has(match[2]) ? match : null;
-    const prefix = heading ? heading[0] : "";
+  return compiledPromptParts(text).map((part, index) => {
+    const heading = compiledFraming(part, index === 0);
+    const framing = heading?.prefix ?? "";
+    const prefix = heading ? framing + part.slice(framing.length).match(/^[ \t]*(?:\r?\n)?/)[0] : "";
     const value = part.slice(prefix.length);
     const suffix = value.match(/(?:\r?\n)+$/)?.[0] ?? "";
-    return { label: heading?.[1] ?? "", field: heading?.[2] ?? "",
+    return { label: heading?.label ?? "", field: heading?.field ?? "",
       prefix, body: suffix ? value.slice(0, -suffix.length) : value, suffix };
   });
 }
@@ -639,12 +651,13 @@ function renderCompiledPrompt(doc, text, tags = [], onOpen = null, ranges = null
   for (const part of parts) {
     const gap = part.match(/(?:\r?\n)+$/)?.[0] ?? "";
     const value = gap ? part.slice(0, -gap.length) : part;
-    const heading = value.match(/^[ \t]*([a-z_]+)[ \t]*:/);
+    const heading = compiledFraming(value, offset === 0);
     const block = el("span", { class: "mmc-final-prompt-block" });
-    if (heading && FIELDS.has(heading[1])) {
-      block.append(el("strong", { class: "mmc-final-prompt-heading", text: heading[0] }),
-        ...compiledTagNodes(value.slice(heading[0].length), tags, onOpen,
-          { ranges: sliceSpeechRanges(ranges, offset + heading[0].length, offset + value.length) ?? undefined, guideHandle }));
+    if (heading) {
+      const length = heading.prefix.length;
+      block.append(el("strong", { class: "mmc-final-prompt-heading", text: heading.prefix }),
+        ...compiledTagNodes(value.slice(length), tags, onOpen,
+          { ranges: sliceSpeechRanges(ranges, offset + length, offset + value.length) ?? undefined, guideHandle }));
     } else block.append(...compiledTagNodes(value, tags, onOpen,
       { ranges: sliceSpeechRanges(ranges, offset, offset + value.length) ?? undefined, guideHandle }));
     nodes.push(block);
